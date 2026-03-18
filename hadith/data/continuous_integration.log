@@ -1,0 +1,91 @@
+========================================
+CONTINUOUS INTEGRATION PIPELINE
+Started: Mon Mar 16 04:06:01 +00 2026
+========================================
+
+=== NEW BOOKS DETECTED: 18 ===
+Mon Mar 16 04:06:01 +00 2026: 18 new books completed (Total:       18)
+Mon Mar 16 04:06:01 +00 2026: Running extraction...
+Mon Mar 16 04:06:01 +00 2026: Running comprehensive math extraction...
+2026-03-16 04:06:01,439 - INFO - ================================================================================
+2026-03-16 04:06:01,439 - INFO - COMPREHENSIVE MATHEMATICAL KNOWLEDGE EXTRACTION
+2026-03-16 04:06:01,439 - INFO - ================================================================================
+2026-03-16 04:06:01,439 - INFO - 
+================================================================================
+2026-03-16 04:06:01,439 - INFO - Extracting from Al-Albany Library (204 books)
+2026-03-16 04:06:01,439 - INFO - ================================================================================
+2026-03-16 04:06:01,444 - INFO - Found 204 PDF files
+2026-03-16 04:06:04,368 - INFO - Processing book 20/204: K0057.pdf
+2026-03-16 04:06:07,371 - INFO - Processing book 40/204: K0198.pdf
+2026-03-16 04:06:09,059 - INFO - Processing book 60/204: K0274.pdf
+2026-03-16 04:06:10,041 - INFO - Processing book 80/204: K0330.pdf
+2026-03-16 04:06:11,053 - INFO - Processing book 100/204: K0403.pdf
+2026-03-16 04:06:12,947 - INFO - Processing book 120/204: K0460.pdf
+2026-03-16 04:06:14,458 - INFO - Processing book 140/204: K0485.pdf
+2026-03-16 04:06:16,388 - INFO - Processing book 160/204: K0517.pdf
+2026-03-16 04:06:18,266 - INFO - Processing book 180/204: K0598.pdf
+2026-03-16 04:06:19,963 - INFO - Processing book 200/204: Kalemat_albany_faisal.pdf
+2026-03-16 04:06:20,915 - INFO - Processed 204 books from Al-Albany Library
+2026-03-16 04:06:20,916 - INFO - 
+================================================================================
+2026-03-16 04:06:20,916 - INFO - Extracting from Misquoting Muhammad (Jonathan Brown, 2014)
+2026-03-16 04:06:20,916 - INFO - ================================================================================
+Traceback (most recent call last):
+  File "/Users/mac/Desktop/QuranFrontier/hadith/scripts/comprehensive_math_extraction.py", line 1224, in <module>
+    main()
+    ~~~~^^
+  File "/Users/mac/Desktop/QuranFrontier/hadith/scripts/comprehensive_math_extraction.py", line 1210, in main
+    results = extractor.extract_all()
+  File "/Users/mac/Desktop/QuranFrontier/hadith/scripts/comprehensive_math_extraction.py", line 150, in extract_all
+    self._extract_from_misquoting_muhammad()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/mac/Desktop/QuranFrontier/hadith/scripts/comprehensive_math_extraction.py", line 426, in _extract_from_misquoting_muhammad
+    self.formulations.append(MathematicalFormulation(
+                             ~~~~~~~~~~~~~~~~~~~~~~~^
+        id="brown_2014_probabilistic",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        notes="Core insight from Chapter 6"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^
+TypeError: MathematicalFormulation.__init__() got an unexpected keyword argument 'english_text'
+Mon Mar 16 04:06:21 +00 2026: Running AraBERT extraction...
+2026-03-16 04:06:29,793 - INFO - Loading AraBERT model: aubmindlab/bert-base-arabertv2
+2026-03-16 04:06:29,794 - INFO - Using device: cpu
+2026-03-16 04:06:30,106 - INFO - HTTP Request: HEAD https://huggingface.co/aubmindlab/bert-base-arabertv2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 04:06:30,147 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/aubmindlab/bert-base-arabertv2/97522efce17efa33036ac619802d5cec238dcad9/config.json "HTTP/1.1 200 OK"
+2026-03-16 04:06:30,311 - INFO - HTTP Request: HEAD https://huggingface.co/aubmindlab/bert-base-arabertv2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-03-16 04:06:30,318 - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-03-16 04:06:30,361 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/aubmindlab/bert-base-arabertv2/97522efce17efa33036ac619802d5cec238dcad9/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-03-16 04:06:30,520 - INFO - HTTP Request: GET https://huggingface.co/api/models/aubmindlab/bert-base-arabertv2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-03-16 04:06:30,678 - INFO - HTTP Request: GET https://huggingface.co/api/models/aubmindlab/bert-base-arabertv2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-03-16 04:06:31,066 - INFO - HTTP Request: HEAD https://huggingface.co/aubmindlab/bert-base-arabertv2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-03-16 04:06:31,107 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/aubmindlab/bert-base-arabertv2/97522efce17efa33036ac619802d5cec238dcad9/config.json "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21916.02it/s]
+[1mBertForTokenClassification LOAD REPORT[0m from: aubmindlab/bert-base-arabertv2
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+bert.pooler.dense.weight                   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+bert.embeddings.position_ids               | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+bert.pooler.dense.bias                     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+2026-03-16 04:06:31,295 - INFO - ✅ AraBERT loaded successfully
+2026-03-16 04:06:31,295 - INFO - ================================================================================
+2026-03-16 04:06:31,295 - INFO - ARABERT-POWERED MATHEMATICAL EXTRACTION
+2026-03-16 04:06:31,295 - INFO - ================================================================================
+2026-03-16 04:06:31,298 - INFO - Found 18 OCR text files
+2026-03-16 04:47:10,852 - INFO - Processing file 10/18: K0009-0002.txt

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "classical_auth_001",
+    "name_arabic": "خوارزمية التوثيق الكلاسيكية",
+    "name_english": "Classical Authentication Pipeline",
+    "source_book": "Muqaddimah Ibn al-Salah",
+    "source_author": "Ibn al-Salah al-Shahrazuri",
+    "source_page_range": "Sections 1-30",
+    "purpose": "Authenticate hadith through systematic evaluation",
+    "inputs": {
+      "hadith_text": "Full hadith with isnad and matn",
+      "narrator_list": "List of all narrators in chain"
+    },
+    "outputs": {
+      "grade": "Authentication grade (Sahih, Hasan, Da'if)",
+      "confidence": "Confidence score [0,1]"
+    },
+    "steps": [
+      "1. Verify chain continuity (ittisal al-sanad)",
+      "2. Evaluate each narrator's ʿAdālah (moral uprightness)",
+      "3. Evaluate each narrator's Ḍabṭ (precision)",
+      "4. Check for hidden defects (illah)",
+      "5. Check for irregularities (shudhudh)",
+      "6. Apply grading criteria",
+      "7. Assign final grade"
+    ],
+    "mathematical_representation": "\n            authenticate(H) → (G, c)\n            \n            where:\n              G ∈ {Sahih, Hasan, Da'if, Mawdu'}\n              c ∈ [0, 1] = confidence\n            \n            G = Sahih iff:\n              ∀n ∈ narrators: ʿAdālah(n) ≥ 0.9 ∧ Ḍabṭ(n) ≥ 0.9 ∧\n              chain_continuous(H) = True ∧\n              illah(H) = None ∧\n              shudhudh(H) = None\n            ",
+    "pseudocode": "\n            FUNCTION authenticate(hadith):\n                narrators = extract_narrators(hadith.isnad)\n                \n                # Step 1: Chain continuity\n                IF NOT is_continuous(hadith.isnad):\n                    RETURN (Da'if, 0.9)\n                \n                # Step 2-3: Narrator evaluation\n                min_adalah = 1.0\n                min_dabt = 1.0\n                \n                FOR narrator IN narrators:\n                    adalah = evaluate_adalah(narrator)\n                    dabt = evaluate_dabt(narrator)\n                    min_adalah = MIN(min_adalah, adalah)\n                    min_dabt = MIN(min_dabt, dabt)\n                \n                # Step 4-5: Check for defects\n                has_illah = detect_illah(hadith)\n                has_shudhudh = detect_shudhudh(hadith)\n                \n                # Step 6-7: Grade assignment\n                IF min_adalah >= 0.9 AND min_dabt >= 0.9 AND NOT has_illah AND NOT has_shudhudh:\n                    RETURN (Sahih, 0.95)\n                ELIF min_adalah >= 0.7 AND min_dabt >= 0.7:\n                    RETURN (Hasan, 0.80)\n                ELSE:\n                    RETURN (Da'if, 0.60)\n            ",
+    "examples": [
+      {
+        "input": "Hadith with continuous chain, all narrators thiqah",
+        "output": "Sahih, 0.95"
+      },
+      {
+        "input": "Hadith with one narrator graded suduq",
+        "output": "Hasan, 0.80"
+      }
+    ],
+    "edge_cases": [
+      "Mursal hadith (successor narrates from Prophet)",
+      "Mu'allaq hadith (chain suspended at top)",
+      "Mudallas hadith (concealed weakness)"
+    ],
+    "complexity": "O(n) where n = number of narrators",
+    "validation_criteria": [
+      "All narrators evaluated",
+      "Chain continuity verified",
+      "No hidden defects",
+      "Consistent with scholarly consensus"
+    ]
+  },
+  {
+    "id": "narrator_score_002",
+    "name_arabic": "خوارزمية حساب موثوقية الراوي",
+    "name_english": "Narrator Reliability Computation",
+    "source_book": "Mizan al-I'tidal",
+    "source_author": "Al-Dhahabi",
+    "source_page_range": "Biographical entries",
+    "purpose": "Compute narrator reliability score from multiple evaluations",
+    "inputs": {
+      "narrator_id": "Unique narrator identifier",
+      "scholar_evaluations": "List of (scholar, grade, era) tuples"
+    },
+    "outputs": {
+      "reliability_score": "Score in [0, 1]",
+      "confidence_interval": "Confidence in score"
+    },
+    "steps": [
+      "1. Collect all scholar evaluations for narrator",
+      "2. Weight each evaluation by scholar's era and expertise",
+      "3. Convert grades to numerical scores",
+      "4. Compute weighted average",
+      "5. Calculate confidence based on agreement"
+    ],
+    "mathematical_representation": "\n            ρ(n) = (1/W) × Σᵢ₌₁ᵏ wᵢ × sᵢ\n            \n            where:\n              wᵢ = era_weight(scholarᵢ) × expertise_weight(scholarᵢ)\n              sᵢ = grade_to_score(gradeᵢ)\n              W = Σᵢ₌₁ᵏ wᵢ\n            \n            confidence = 1 / (1 + variance(scores))\n            ",
+    "pseudocode": "\n            FUNCTION compute_reliability(narrator, evaluations):\n                weighted_scores = []\n                weights = []\n                \n                FOR (scholar, grade, era) IN evaluations:\n                    # Era weighting (earlier = higher weight)\n                    IF era <= 3:  # First 3 centuries\n                        era_weight = 1.0\n                    ELIF era <= 5:\n                        era_weight = 0.9\n                    ELSE:\n                        era_weight = 0.8\n                    \n                    # Grade to score conversion\n                    score = grade_to_numeric(grade)\n                    \n                    weight = era_weight\n                    weighted_scores.append(score * weight)\n                    weights.append(weight)\n                \n                # Weighted average\n                total_weight = SUM(weights)\n                IF total_weight > 0:\n                    reliability = SUM(weighted_scores) / total_weight\n                ELSE:\n                    reliability = 0.5  # Default\n                \n                # Confidence based on agreement\n                IF len(evaluations) > 1:\n                    variance = COMPUTE_VARIANCE(weighted_scores)\n                    confidence = 1 / (1 + variance)\n                ELSE:\n                    confidence = 0.5\n                \n                RETURN (reliability, confidence)\n            ",
+    "examples": [
+      {
+        "input": "Narrator with 5 evaluations: 3x Thiqah, 2x Suduq",
+        "output": "ρ = 0.85, confidence = 0.75"
+      }
+    ],
+    "edge_cases": [
+      "No evaluations available",
+      "Contradictory evaluations",
+      "Only late evaluations (post-5th century)"
+    ],
+    "complexity": "O(k) where k = number of evaluations",
+    "validation_criteria": [
+      "Score in [0, 1]",
+      "Confidence reflects agreement",
+      "Era weighting applied correctly"
+    ]
+  },
+  {
+    "id": "contradiction_003",
+    "name_arabic": "خوارزمية حل التعارض",
+    "name_english": "Contradiction Resolution",
+    "source_book": "Al-Risalah",
+    "source_author": "Al-Shafi'i",
+    "source_page_range": "Sections on naskh and tarjih",
+    "purpose": "Resolve apparent contradictions between hadiths",
+    "inputs": {
+      "hadith_1": "First hadith",
+      "hadith_2": "Second hadith"
+    },
+    "outputs": {
+      "resolution_method": "Method used (naskh, takhsis, jam', tarjih)",
+      "preferred_hadith": "Which hadith prevails (if any)",
+      "explanation": "Reasoning for resolution"
+    },
+    "steps": [
+      "1. Verify both hadiths are authentic enough to consider",
+      "2. Check if contradiction is real or apparent",
+      "3. Check for temporal ordering (naskh)",
+      "4. Check for general vs specific (takhsis)",
+      "5. Check for different contexts (jam')",
+      "6. If none apply, prefer stronger hadith (tarjih)"
+    ],
+    "mathematical_representation": "\n            resolve(H₁, H₂) → (method, preferred, explanation)\n            \n            method ∈ {naskh, takhsis, jam', tarjih, unresolved}\n            \n            IF date(H₁) < date(H₂) AND subject_same(H₁, H₂):\n                method = naskh, preferred = H₂\n            \n            ELIF is_general(H₁) AND is_specific(H₂):\n                method = takhsis, preferred = H₁ with H₂ as exception\n            \n            ELIF context(H₁) ≠ context(H₂):\n                method = jam', preferred = both (context-dependent)\n            \n            ELIF authenticity(H₁) > authenticity(H₂):\n                method = tarjih, preferred = H₁\n            \n            ELSE:\n                method = unresolved\n            ",
+    "pseudocode": "\n            FUNCTION resolve_contradiction(H1, H2):\n                # Step 1: Verify authenticity\n                IF auth_score(H1) < 0.5 OR auth_score(H2) < 0.5:\n                    RETURN (unresolved, None, \"One hadith too weak\")\n                \n                # Step 2: Verify real contradiction\n                IF NOT contradicts(H1, H2):\n                    RETURN (no_contradiction, None, \"No real contradiction\")\n                \n                # Step 3: Check naskh (abrogation)\n                IF date(H1) < date(H2) AND same_subject(H1, H2):\n                    RETURN (naskh, H2, \"Later hadith abrogates earlier\")\n                \n                # Step 4: Check takhsis (specification)\n                IF is_general(H1) AND is_specific(H2):\n                    RETURN (takhsis, H1, \"H2 specifies exception to H1\")\n                \n                # Step 5: Check jam' (reconciliation)\n                IF different_context(H1, H2):\n                    RETURN (jam', both, \"Both valid in different contexts\")\n                \n                # Step 6: Tarjih (preference)\n                IF auth_score(H1) > auth_score(H2):\n                    RETURN (tarjih, H1, \"H1 has stronger authentication\")\n                ELIF auth_score(H2) > auth_score(H1):\n                    RETURN (tarjih, H2, \"H2 has stronger authentication\")\n                \n                RETURN (unresolved, None, \"Cannot resolve contradiction\")\n            ",
+    "examples": [
+      {
+        "input": "H1: 'Pray at home' (earlier), H2: 'Pray in mosque' (later)",
+        "output": "(naskh, H2, 'Later hadith abrogates earlier')"
+      }
+    ],
+    "edge_cases": [
+      "Both hadiths same date",
+      "Both equally authentic",
+      "Multiple possible resolutions"
+    ],
+    "complexity": "O(1) constant time (fixed number of checks)",
+    "validation_criteria": [
+      "Resolution method clearly identified",
+      "Explanation consistent with usul al-fiqh",
+      "Preferred hadith justified"
+    ]
+  }
+]

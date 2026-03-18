@@ -1,0 +1,31 @@
+
+type Query {
+  concepts: [Concept!]!
+  sources: [Source!]!
+  claims: [Claim!]!
+  uncertainty(claimId: ID!): Uncertainty!
+}
+
+type Concept {
+  id: ID!
+  name: String!
+  domain: String!
+}
+
+type Source {
+  id: ID!
+  doi: String!
+  title: String!
+}
+
+type Claim {
+  id: ID!
+  text: String!
+  confidence: Float!
+}
+
+type Uncertainty {
+  claimId: ID!
+  confidence: Float!
+  evidence: [Evidence!]!
+}

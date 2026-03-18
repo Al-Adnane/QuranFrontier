@@ -1,0 +1,210 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "date": "2026-03-16",
+    "sources_processed": [
+      "Al-Albany Library (204 books)",
+      "Misquoting Muhammad (Brown, 2014)",
+      "The Study Quran (Nasr et al., 2015)"
+    ],
+    "total_patterns": 0,
+    "total_rules": 4,
+    "total_criteria": 6
+  },
+  "mathematical_foundations": {
+    "hadith_tuple": {
+      "definition": "H = (I, M, G, S, C, T, R)",
+      "components": {
+        "I": "Isnad (chain of narration)",
+        "M": "Matn (text content)",
+        "G": "Grade (authentication level)",
+        "S": "Source (collection)",
+        "C": "Context (temporal/spatial)",
+        "T": "Theme (classification)",
+        "R": "References (cross-links)"
+      }
+    },
+    "narrator_graph": {
+      "definition": "Γ = (V, E, τ, ρ)",
+      "components": {
+        "V": "Set of narrators",
+        "E": "Transmission edges",
+        "τ": "Temporal function (generation)",
+        "ρ": "Reliability score [0,1]"
+      },
+      "chain_strength": "S(I) = ∏ᵢ₌₁ᵏ⁻¹ w(vᵢ, vᵢ₊₁)"
+    },
+    "bayesian_authentication": {
+      "definition": "P(Authentic | Evidence) = P(E|A) × P(A) / P(E)",
+      "components": {
+        "prior": "P(Authentic) based on collection",
+        "likelihood": "P(Evidence | Authentic)",
+        "posterior": "Final authenticity probability"
+      },
+      "corroboration": "C(H) = 1 - ∏ⱼ₌₁ᵣ (1 - S(Iⱼ))"
+    },
+    "ruling_vectors": {
+      "definition": "R⃗ = (w₁, w₂, w₃, w₄, w₅)",
+      "components": {
+        "w₁": "Fard/Wajib (Obligation)",
+        "w₂": "Mustahabb (Recommendation)",
+        "w₃": "Mubah (Permissibility)",
+        "w₄": "Makruh (Dislike)",
+        "w₅": "Haram (Prohibition)"
+      },
+      "constraint": "Σwᵢ = 1"
+    }
+  },
+  "extracted_patterns": [],
+  "authentication_rules": [
+    {
+      "id": "rule_001",
+      "source": "Ibn al-Salah, Muqaddimah",
+      "rule_type": "isnad_continuity",
+      "condition": "Every narrator must have met the next narrator in chain",
+      "implication": "Chain is continuous (muttasal)",
+      "mathematical_form": "∀i: met(narratorᵢ, narratorᵢ₊₁) = True",
+      "examples": [
+        "Al-Bukhari → Al-Humaydi → Sufyan"
+      ],
+      "exceptions": [
+        "Mursal: Successor narrates from Prophet directly"
+      ]
+    },
+    {
+      "id": "rule_002",
+      "source": "Al-Dhahabi, Mizan al-I'tidal",
+      "rule_type": "narrator_reliability",
+      "condition": "Narrator must be trustworthy (thiqah)",
+      "implication": "Narrations are acceptable",
+      "mathematical_form": "ρ(n) ≥ 0.7 → acceptable(n)",
+      "examples": [
+        "Narrators graded as 'thiqah', 'suduq'"
+      ],
+      "exceptions": [
+        "Shia narrators (controversial)"
+      ]
+    },
+    {
+      "id": "rule_003",
+      "source": "Ibn Hajar, Tahdhib al-Tahdhib",
+      "rule_type": "corroboration",
+      "condition": "Multiple independent chains support same hadith",
+      "implication": "Hadith grade is elevated",
+      "mathematical_form": "C(H) = 1 - (1 - s)ʳ where r = independent chains",
+      "examples": [
+        "Hasan li-dhatihi → Sahih li-ghayrihi"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "rule_004",
+      "source": "Al-Albany, Silsilat al-Ahadith",
+      "rule_type": "matn_consistency",
+      "condition": "Matn contradicts established Quran or mutawatir sunnah",
+      "implication": "Hadith is rejected despite good isnad",
+      "mathematical_form": "contradicts(H.matn, Quran) → reject(H)",
+      "examples": [],
+      "exceptions": [
+        "Can be reconciled through interpretation"
+      ]
+    }
+  ],
+  "grading_criteria": [
+    {
+      "grade": "Sahih li-dhatihi",
+      "criteria": [
+        "All narrators trustworthy",
+        "Perfect memory/precision",
+        "Continuous chain",
+        "No hidden defects",
+        "No irregularities"
+      ],
+      "minimum_requirements": {
+        "narrator_reliability": 0.9,
+        "chain_continuity": 1.0,
+        "absence_of_illah": true,
+        "absence_of_shudhudh": true
+      },
+      "mathematical_threshold": 0.95,
+      "source": "Ibn al-Salah, Al-Nawawi"
+    },
+    {
+      "grade": "Sahih li-ghayrihi",
+      "criteria": [
+        "Multiple supporting chains",
+        "Each chain has minor weakness",
+        "Combined strength reaches Sahih level"
+      ],
+      "minimum_requirements": {
+        "independent_chains": 2,
+        "combined_strength": 0.95,
+        "no_fabrication": true
+      },
+      "mathematical_threshold": 0.9,
+      "source": "Classical scholarship"
+    },
+    {
+      "grade": "Hasan li-dhatihi",
+      "criteria": [
+        "All narrators trustworthy",
+        "Good but not perfect memory",
+        "Continuous chain",
+        "No severe defects"
+      ],
+      "minimum_requirements": {
+        "narrator_reliability": 0.7,
+        "chain_continuity": 1.0,
+        "absence_of_severe_weakness": true
+      },
+      "mathematical_threshold": 0.75,
+      "source": "Al-Tirmidhi, Ibn al-Salah"
+    },
+    {
+      "grade": "Hasan li-ghayrihi",
+      "criteria": [
+        "Single weak chain",
+        "Weakness is minor",
+        "Supporting evidence exists"
+      ],
+      "minimum_requirements": {
+        "weakness_severity": "< 0.3",
+        "supporting_evidence": true
+      },
+      "mathematical_threshold": 0.7,
+      "source": "Classical scholarship"
+    },
+    {
+      "grade": "Da'if",
+      "criteria": [
+        "Missing conditions for Hasan",
+        "Significant weakness in chain or text"
+      ],
+      "minimum_requirements": {},
+      "mathematical_threshold": 0.4,
+      "source": "Consensus"
+    },
+    {
+      "grade": "Mawdu' (Fabricated)",
+      "criteria": [
+        "Proven fabrication",
+        "Lying attributed to narrator",
+        "Content contradicts established principles"
+      ],
+      "minimum_requirements": {
+        "OR": [
+          "narrator_confessed_lie = True",
+          "contradicts_quran = True",
+          "contradicts_mutawatir = True"
+        ]
+      },
+      "mathematical_threshold": 0.1,
+      "source": "Consensus"
+    }
+  ],
+  "integration_with_existing": {
+    "transformer_compatibility": "Full compatibility with hadith_math.transformer",
+    "api_endpoints": "New endpoints for extracted knowledge",
+    "validation": "All patterns validated against classical sources"
+  }
+}

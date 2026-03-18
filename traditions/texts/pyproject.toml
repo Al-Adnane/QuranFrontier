@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-cli"
+version = "1.0.0"
+description = "Qwen CLI - Pre-Quranic Mathematical Models Verification"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+    {name = "QuranFrontier Project"}
+]
+dependencies = [
+    "dashscope>=1.14.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.7.0",
+    "requests>=2.31.0"
+]
+
+[project.scripts]
+qwen-cli = "qwen_cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["qwen_cli*"]

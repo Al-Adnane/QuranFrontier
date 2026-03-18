@@ -1,0 +1,54 @@
+[
+  {
+    "id": "rule_001",
+    "source": "Ibn al-Salah, Muqaddimah",
+    "rule_type": "isnad_continuity",
+    "condition": "Every narrator must have met the next narrator in chain",
+    "implication": "Chain is continuous (muttasal)",
+    "mathematical_form": "∀i: met(narratorᵢ, narratorᵢ₊₁) = True",
+    "examples": [
+      "Al-Bukhari → Al-Humaydi → Sufyan"
+    ],
+    "exceptions": [
+      "Mursal: Successor narrates from Prophet directly"
+    ]
+  },
+  {
+    "id": "rule_002",
+    "source": "Al-Dhahabi, Mizan al-I'tidal",
+    "rule_type": "narrator_reliability",
+    "condition": "Narrator must be trustworthy (thiqah)",
+    "implication": "Narrations are acceptable",
+    "mathematical_form": "ρ(n) ≥ 0.7 → acceptable(n)",
+    "examples": [
+      "Narrators graded as 'thiqah', 'suduq'"
+    ],
+    "exceptions": [
+      "Shia narrators (controversial)"
+    ]
+  },
+  {
+    "id": "rule_003",
+    "source": "Ibn Hajar, Tahdhib al-Tahdhib",
+    "rule_type": "corroboration",
+    "condition": "Multiple independent chains support same hadith",
+    "implication": "Hadith grade is elevated",
+    "mathematical_form": "C(H) = 1 - (1 - s)ʳ where r = independent chains",
+    "examples": [
+      "Hasan li-dhatihi → Sahih li-ghayrihi"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "rule_004",
+    "source": "Al-Albany, Silsilat al-Ahadith",
+    "rule_type": "matn_consistency",
+    "condition": "Matn contradicts established Quran or mutawatir sunnah",
+    "implication": "Hadith is rejected despite good isnad",
+    "mathematical_form": "contradicts(H.matn, Quran) → reject(H)",
+    "examples": [],
+    "exceptions": [
+      "Can be reconciled through interpretation"
+    ]
+  }
+]

@@ -1,0 +1,370 @@
+{
+  "metadata": {
+    "date": "2026-03-16",
+    "verifier": "ComprehensiveVerifier",
+    "models_verified": [
+      "complete",
+      "narrator_graph",
+      "cross_reference_graph",
+      "authentication",
+      "grading"
+    ]
+  },
+  "summary": {
+    "total_tests": 38,
+    "passed_tests": 36,
+    "failed_tests": 2,
+    "warnings": 0,
+    "critical_failures": 1,
+    "mathematical_validity": 0.9473684210526315,
+    "logical_consistency": 1.0,
+    "overall_score": 0.9736842105263157
+  },
+  "recommendations": [
+    "CRITICAL: Fix 1 critical failures before using models"
+  ],
+  "detailed_results": [
+    {
+      "test_name": "Directed Graph",
+      "component": "Narrator Graph",
+      "passed": true,
+      "expected": "True",
+      "actual": "True",
+      "details": "Narrator graph should be directed (teacher → student)",
+      "severity": "info"
+    },
+    {
+      "test_name": "Reliability Range",
+      "component": "Narrator Graph",
+      "passed": true,
+      "expected": "ρ ∈ [0, 1]",
+      "actual": "Invalid: []",
+      "details": "All reliability scores must be in [0, 1]",
+      "severity": "info"
+    },
+    {
+      "test_name": "No Self-Loops",
+      "component": "Narrator Graph",
+      "passed": true,
+      "expected": "No self-loops",
+      "actual": "Self-loops: False",
+      "details": "Narrators cannot transmit to themselves",
+      "severity": "info"
+    },
+    {
+      "test_name": "Valid Density",
+      "component": "Narrator Graph",
+      "passed": true,
+      "expected": "Density ∈ [0, 1]",
+      "actual": "Density: 0.0333",
+      "details": "Graph density is 0.0333",
+      "severity": "info"
+    },
+    {
+      "test_name": "Acyclic Graph",
+      "component": "Narrator Graph",
+      "passed": true,
+      "expected": "DAG (no cycles)",
+      "actual": "Is DAG: True",
+      "details": "Transmission cannot be circular",
+      "severity": "critical"
+    },
+    {
+      "test_name": "Priors Sum",
+      "component": "Authentication",
+      "passed": true,
+      "expected": "Σ P(A) = 1.0",
+      "actual": "Sum: 1.0000",
+      "details": "Prior probabilities must sum to 1",
+      "severity": "critical"
+    },
+    {
+      "test_name": "Likelihood Weights",
+      "component": "Authentication",
+      "passed": true,
+      "expected": "Σ weights = 1.0",
+      "actual": "Sum: 1.0000",
+      "details": "Likelihood component weights must sum to 1",
+      "severity": "critical"
+    },
+    {
+      "test_name": "Threshold Ordering",
+      "component": "Authentication",
+      "passed": true,
+      "expected": "Sahih ≥ Hasan ≥ Da'if ≥ Mawdu'",
+      "actual": "Thresholds: {'sahih': 0.95, 'hasan': 0.7, 'daif': 0.3, 'mawdu': 0.1}",
+      "details": "Grade thresholds must be properly ordered",
+      "severity": "critical"
+    },
+    {
+      "test_name": "Threshold Range",
+      "component": "Authentication",
+      "passed": true,
+      "expected": "All thresholds ∈ [0, 1]",
+      "actual": "Thresholds: {'sahih': 0.95, 'hasan': 0.7, 'daif': 0.3, 'mawdu': 0.1}",
+      "details": "All thresholds must be valid probabilities",
+      "severity": "info"
+    },
+    {
+      "test_name": "Bayesian Components",
+      "component": "Authentication",
+      "passed": true,
+      "expected": "priors, likelihood, thresholds",
+      "actual": "Present: ['type', 'formula', 'priors', 'grade_distribution', 'total_samples', 'likelihood_components', 'thresholds']",
+      "details": "All Bayesian components must be present",
+      "severity": "info"
+    },
+    {
+      "test_name": "All Grades Defined",
+      "component": "Grading",
+      "passed": true,
+      "expected": "['sahih', 'hasan', 'daif', 'mawdu', 'munkar', 'matruk']",
+      "actual": "Grades: ['sahih', 'hasan', 'daif', 'mawdu', 'munkar', 'matruk']",
+      "details": "All 6 traditional grades must be defined",
+      "severity": "info"
+    },
+    {
+      "test_name": "Criteria Defined",
+      "component": "Grading",
+      "passed": false,
+      "expected": "Criteria for all grades",
+      "actual": "Grades with criteria: ['sahih', 'hasan', 'daif', 'mawdu']",
+      "details": "Each grade must have defined criteria",
+      "severity": "info"
+    },
+    {
+      "test_name": "sahih Threshold",
+      "component": "Grading",
+      "passed": true,
+      "expected": "Threshold ∈ [0, 1]",
+      "actual": "sahih: 0.95",
+      "details": "Probability threshold for sahih",
+      "severity": "info"
+    },
+    {
+      "test_name": "hasan Threshold",
+      "component": "Grading",
+      "passed": true,
+      "expected": "Threshold ∈ [0, 1]",
+      "actual": "hasan: 0.7",
+      "details": "Probability threshold for hasan",
+      "severity": "info"
+    },
+    {
+      "test_name": "daif Threshold",
+      "component": "Grading",
+      "passed": true,
+      "expected": "Threshold ∈ [0, 1]",
+      "actual": "daif: 0.3",
+      "details": "Probability threshold for daif",
+      "severity": "info"
+    },
+    {
+      "test_name": "mawdu Threshold",
+      "component": "Grading",
+      "passed": true,
+      "expected": "Threshold ∈ [0, 1]",
+      "actual": "mawdu: 0.1",
+      "details": "Probability threshold for mawdu",
+      "severity": "info"
+    },
+    {
+      "test_name": "Sahih Stricter",
+      "component": "Grading",
+      "passed": true,
+      "expected": "Sahih requirements ≥ Hasan",
+      "actual": "Sahih: 0.9, Hasan: 0.7",
+      "details": "Sahih criteria must be stricter than Hasan",
+      "severity": "info"
+    },
+    {
+      "test_name": "Directed Graph",
+      "component": "Cross-Reference",
+      "passed": true,
+      "expected": "True",
+      "actual": "True",
+      "details": "Cross-reference graph should be directed",
+      "severity": "info"
+    },
+    {
+      "test_name": "Has Quran Nodes",
+      "component": "Cross-Reference",
+      "passed": true,
+      "expected": "> 0 Quran nodes",
+      "actual": "Quran nodes: 114",
+      "details": "Graph must contain Quran reference nodes",
+      "severity": "info"
+    },
+    {
+      "test_name": "Has Hadith Nodes",
+      "component": "Cross-Reference",
+      "passed": true,
+      "expected": "> 0 Hadith nodes",
+      "actual": "Hadith nodes: 43",
+      "details": "Graph must contain Hadith nodes",
+      "severity": "info"
+    },
+    {
+      "test_name": "Edge Weights",
+      "component": "Cross-Reference",
+      "passed": true,
+      "expected": "Weights ∈ [0, 2]",
+      "actual": "Invalid: []",
+      "details": "Edge weights should be in reasonable range",
+      "severity": "info"
+    },
+    {
+      "test_name": "Connected Components",
+      "component": "Cross-Reference",
+      "passed": true,
+      "expected": "Reported",
+      "actual": "Components: 423",
+      "details": "Graph has 423 connected components",
+      "severity": "info"
+    },
+    {
+      "test_name": "Generations Defined",
+      "component": "Temporal",
+      "passed": true,
+      "expected": "> 0 generations",
+      "actual": "Generations: 6",
+      "details": "Must have defined generations",
+      "severity": "info"
+    },
+    {
+      "test_name": "Chronological Order",
+      "component": "Temporal",
+      "passed": true,
+      "expected": "Gen 0 → Gen N",
+      "actual": "Order: ['0', '1', '2', '3', '4', '5']",
+      "details": "Generations must be in chronological order",
+      "severity": "info"
+    },
+    {
+      "test_name": "Transmission Formula",
+      "component": "Temporal",
+      "passed": true,
+      "expected": "Formula present",
+      "actual": "Has formula: True",
+      "details": "Transmission probability formula must be defined",
+      "severity": "info"
+    },
+    {
+      "test_name": "Validation Formula",
+      "component": "Temporal",
+      "passed": true,
+      "expected": "Formula present",
+      "actual": "Has validation: True",
+      "details": "Temporal validation formula must be defined",
+      "severity": "info"
+    },
+    {
+      "test_name": "Bayes' Theorem",
+      "component": "Formulas",
+      "passed": false,
+      "expected": "P(A|E)×P(E) = P(E|A)×P(A)",
+      "actual": "Symbolic verification",
+      "details": "Bayes' theorem structure is mathematically sound",
+      "severity": "critical"
+    },
+    {
+      "test_name": "Probability Axioms",
+      "component": "Formulas",
+      "passed": true,
+      "expected": "0 ≤ P(A) ≤ 1",
+      "actual": "Verified in model tests",
+      "details": "Probability axioms satisfied",
+      "severity": "info"
+    },
+    {
+      "test_name": "Chain Strength Formula",
+      "component": "Formulas",
+      "passed": true,
+      "expected": "S(I) = ∏ w(vᵢ, vᵢ₊₁)",
+      "actual": "Product structure verified",
+      "details": "Chain strength formula mathematically sound",
+      "severity": "info"
+    },
+    {
+      "test_name": "Corroboration Formula",
+      "component": "Formulas",
+      "passed": true,
+      "expected": "C(H) = 1 - ∏(1 - S(Iⱼ))",
+      "actual": "Bounded in [0, 1]",
+      "details": "Corroboration formula mathematically sound",
+      "severity": "info"
+    },
+    {
+      "test_name": "Reliability Formula",
+      "component": "Formulas",
+      "passed": true,
+      "expected": "ρ(n) = (1/W) × Σ wᵢ × sᵢ",
+      "actual": "Weighted average verified",
+      "details": "Reliability formula mathematically sound",
+      "severity": "info"
+    },
+    {
+      "test_name": "Threshold Consistency",
+      "component": "Logic",
+      "passed": true,
+      "expected": "Auth: 0.95, Grading: 0.95",
+      "actual": "Match: True",
+      "details": "Authentication and grading thresholds must match",
+      "severity": "info"
+    },
+    {
+      "test_name": "Narrator Consistency",
+      "component": "Logic",
+      "passed": true,
+      "expected": "Reliability ≈ avg(evaluations)",
+      "actual": "Contradictions: []",
+      "details": "Narrator reliability should match evaluations",
+      "severity": "info"
+    },
+    {
+      "test_name": "Valid References",
+      "component": "Logic",
+      "passed": true,
+      "expected": "All edges point to valid nodes",
+      "actual": "Invalid: []",
+      "details": "All cross-references must point to valid nodes",
+      "severity": "info"
+    },
+    {
+      "test_name": "Non-negativity",
+      "component": "Probability",
+      "passed": true,
+      "expected": "P(A) ≥ 0",
+      "actual": "Priors: {'صحيح': 0.32, 'حسن': 0.2, 'ضعيف': 0.32, 'ثقة': 0.08, 'عدالة': 0.04, 'موضوع': 0.04}",
+      "details": "All probabilities must be non-negative",
+      "severity": "critical"
+    },
+    {
+      "test_name": "Unit Measure",
+      "component": "Probability",
+      "passed": true,
+      "expected": "P(Ω) = 1",
+      "actual": "Sum: 1.0000",
+      "details": "Total probability must equal 1",
+      "severity": "critical"
+    },
+    {
+      "test_name": "Additivity",
+      "component": "Probability",
+      "passed": true,
+      "expected": "P(A ∪ B) = P(A) + P(B) for disjoint",
+      "actual": "Grades are mutually exclusive",
+      "details": "Mutually exclusive grades satisfy additivity",
+      "severity": "info"
+    },
+    {
+      "test_name": "Average Degree",
+      "component": "Graph Theory",
+      "passed": true,
+      "expected": "Reported",
+      "actual": "avg_degree: 0.93",
+      "details": "Average narrator connections: 0.93",
+      "severity": "info"
+    }
+  ]
+}

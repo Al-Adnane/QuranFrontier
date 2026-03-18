@@ -1,0 +1,216 @@
+{
+  "neo4j": {
+    "uri": "bolt://localhost:7687",
+    "user": "neo4j",
+    "password": "quran-frontier-2026",
+    "database": "neo4j",
+    "encrypted": false,
+    "trust": "TRUST_SYSTEM_CA_SIGNED_CERTIFICATES"
+  },
+  "import": {
+    "batch_size": 1000,
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "timeout_seconds": 600
+  },
+  "data": {
+    "quran_csv": "import/normalized_quran.csv",
+    "physics_csv": "import/physics_principles.csv",
+    "math_csv": "import/mathematics_principles.csv",
+    "base_path": "/Users/mac/Desktop/QuranFrontier/quran"
+  },
+  "scripts": {
+    "verses": "verse_relationships.cypher",
+    "concepts": "concept_graph.cypher",
+    "queries": "query_examples.cypher"
+  },
+  "performance": {
+    "heap_size": "4g",
+    "pagecache_size": "2g",
+    "thread_pool_size": 400,
+    "query_timeout_ms": 600000
+  },
+  "backup": {
+    "enabled": true,
+    "directory": "backups/",
+    "retention_days": 30,
+    "schedule": "0 2 * * *"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "neo4j.log",
+    "max_size_mb": 100,
+    "rotation_count": 5
+  },
+  "graph": {
+    "verse_count": 6236,
+    "concept_count": 1000,
+    "principle_count": 20,
+    "domain_count": 15,
+    "theme_count": 24,
+    "application_count": 15
+  },
+  "indexes": [
+    {
+      "label": "Verse",
+      "properties": ["surah", "ayah"],
+      "name": "verse_surah_ayah"
+    },
+    {
+      "label": "Verse",
+      "properties": ["surah"],
+      "name": "verse_surah"
+    },
+    {
+      "label": "Verse",
+      "properties": ["text_en"],
+      "name": "verse_text_search"
+    },
+    {
+      "label": "Concept",
+      "properties": ["name"],
+      "name": "concept_name"
+    },
+    {
+      "label": "Concept",
+      "properties": ["domain"],
+      "name": "concept_domain"
+    },
+    {
+      "label": "Principle",
+      "properties": ["type"],
+      "name": "principle_type"
+    },
+    {
+      "label": "Domain",
+      "properties": ["name"],
+      "name": "domain_name"
+    }
+  ],
+  "constraints": [
+    {
+      "label": "Verse",
+      "property": "id",
+      "type": "UNIQUE"
+    },
+    {
+      "label": "Verse",
+      "properties": ["surah", "ayah"],
+      "type": "UNIQUE"
+    },
+    {
+      "label": "Concept",
+      "property": "id",
+      "type": "UNIQUE"
+    },
+    {
+      "label": "Principle",
+      "property": "id",
+      "type": "UNIQUE"
+    },
+    {
+      "label": "Domain",
+      "property": "name",
+      "type": "UNIQUE"
+    }
+  ],
+  "relationships": {
+    "verse_to_verse": [
+      "THEMATIC_SIMILARITY",
+      "TEXTUAL_REFERENCE",
+      "LINGUISTIC",
+      "NARRATIVE",
+      "CORROBORATIVE",
+      "TAGGED_WITH"
+    ],
+    "concept_to_concept": [
+      "PART_OF",
+      "CONTRASTS_WITH",
+      "IMPLIES",
+      "EXEMPLIFIED_BY",
+      "RELATED_TO",
+      "IN_DOMAIN",
+      "HAS_APPLICATION",
+      "DERIVED_FROM"
+    ],
+    "cross_graph": [
+      "REFERENCED_IN"
+    ]
+  },
+  "weight_ranges": {
+    "THEMATIC_SIMILARITY": [0.6, 1.0],
+    "TEXTUAL_REFERENCE": [0.5, 1.0],
+    "LINGUISTIC": [0.25, 1.0],
+    "NARRATIVE": [0.7, 1.0],
+    "CORROBORATIVE": [0.8, 1.0],
+    "PART_OF": [0.75, 0.9],
+    "CONTRASTS_WITH": [0.6, 0.7],
+    "IMPLIES": [0.75, 0.85],
+    "EXEMPLIFIED_BY": [0.85, 0.9],
+    "RELATED_TO": [0.5, 0.9]
+  },
+  "domains": [
+    "cosmology",
+    "gravity",
+    "mechanics",
+    "relativity",
+    "thermodynamics",
+    "arithmetic",
+    "geometry",
+    "algebra",
+    "proportionality",
+    "optics",
+    "meteorology",
+    "hydrology",
+    "astronomy",
+    "particle physics",
+    "theology"
+  ],
+  "themes": [
+    "prophecy",
+    "redemption",
+    "guidance",
+    "mercy",
+    "justice",
+    "wisdom",
+    "covenant",
+    "faith",
+    "trial",
+    "reward",
+    "punishment",
+    "knowledge",
+    "creation",
+    "signs",
+    "gratitude",
+    "patience",
+    "charity",
+    "family",
+    "community",
+    "ethics",
+    "law",
+    "science",
+    "nature",
+    "spirituality"
+  ],
+  "query_settings": {
+    "default_limit": 10,
+    "max_limit": 1000,
+    "enable_stats": true,
+    "enable_explain": false,
+    "enable_profile": false
+  },
+  "export": {
+    "formats": ["json", "csv", "graphml"],
+    "destination": "export/",
+    "include_properties": true,
+    "include_relationships": true
+  },
+  "metadata": {
+    "version": "1.0",
+    "created_at": "2026-03-16",
+    "updated_at": "2026-03-16",
+    "status": "production-ready",
+    "author": "Quran Frontier Team",
+    "license": "MIT"
+  }
+}

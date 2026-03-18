@@ -1,0 +1,43 @@
+{
+  "type": "Multi-class Classification",
+  "grades": [
+    "sahih",
+    "hasan",
+    "daif",
+    "mawdu",
+    "munkar",
+    "matruk"
+  ],
+  "criteria": {
+    "sahih": {
+      "min_narrator_reliability": 0.9,
+      "chain_continuity": 1.0,
+      "absence_of_illah": true,
+      "absence_of_shudhudh": true,
+      "probability_threshold": 0.95
+    },
+    "hasan": {
+      "min_narrator_reliability": 0.7,
+      "chain_continuity": 1.0,
+      "probability_threshold": 0.7
+    },
+    "daif": {
+      "OR": [
+        "min_narrator_reliability < 0.7",
+        "chain_continuity < 1.0",
+        "presence_of_weakness"
+      ],
+      "probability_threshold": 0.3
+    },
+    "mawdu": {
+      "OR": [
+        "narrator_confessed_lie",
+        "contradicts_quran",
+        "contradicts_mutawatir"
+      ],
+      "probability_threshold": 0.1
+    }
+  },
+  "samples": 78,
+  "formalization": "Grade(H) = argmax_g P(g | features(H))"
+}
