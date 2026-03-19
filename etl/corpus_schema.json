@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "corpus_type": "unified_islamic_knowledge_base",
-  "description": "Unified corpus containing Quranic verses, tafsir commentary, hadith references, and Islamic scholarship",
+  "description": "Unified corpus containing Quranic verses, word corpus, morphological database, qiraat variants, asbab al-nuzul, and semantic fields",
   "structure": {
     "metadata": {
       "description": "Corpus-level metadata",
@@ -10,35 +10,72 @@
         "created_at": "ISO 8601 timestamp",
         "last_updated": "ISO 8601 timestamp",
         "total_verses": "Number of Quranic verses (6236)",
-        "total_hadiths": "Number of hadith records",
-        "total_commentary_entries": "Number of tafsir entries",
-        "sources": "Array of source metadata",
-        "language": "ar-SA for Arabic, en-US for English",
-        "schema_version": "Current schema version"
+        "total_chapters": "Number of surahs (114)",
+        "total_roots": "Number of unique Arabic roots (4106)",
+        "qiraat_traditions": "Number of canonical reading traditions (10)",
+        "qiraat_variants": "Number of documented variant readings",
+        "corpus_hash": "SHA-256 hash of entire verse corpus",
+        "sources": "Array of source metadata"
       }
     },
     "verses": {
-      "description": "Core Quranic text and metadata",
+      "description": "Core Quranic text and metadata (6236 verses, Uthmani script)",
       "item_schema": {
-        "verse_id": "Unique identifier (surah_ayah format, e.g., '1_1')",
+        "verse_id": "Unique identifier (surah_ayah, e.g., '1_1')",
+        "verse_key": "Chapter:verse format (e.g., '1:1')",
         "surah_number": "Surah index (1-114)",
         "surah_name_ar": "Arabic surah name",
         "surah_name_en": "English surah name",
         "ayah_number": "Verse index within surah",
-        "text_ar": "Arabic Quranic text (King Fahd Madinah Mushaf)",
-        "text_en": "English translation",
-        "text_hash": "SHA-256 hash of original Arabic text",
+        "text_ar": "Arabic Quranic text (Uthmani script from Quran.com)",
+        "text_en": "English translation (Sahih International)",
+        "text_hash": "SHA-256 hash of Arabic text",
+        "juz_number": "Juz/Para number (1-30)",
+        "page_number": "Mushaf page number (1-604)",
+        "hizb_number": "Hizb number (1-60)",
+        "rub_el_hizb_number": "Rub el-Hizb number (1-240)",
+        "ruku_number": "Ruku number within surah",
+        "manzil_number": "Manzil number (1-7)",
+        "sajdah_number": "Sajdah number if prostration verse",
         "source": {
-          "name": "King Fahd Madinah Mushaf",
-          "version": "1.0",
-          "url": "https://quran.com"
+          "name": "Source attribution",
+          "version": "Version string",
+          "url": "Source URL",
+          "api": "API endpoint used"
         },
         "revelation_context": {
           "revelation_type": "Meccan or Medinan",
           "revelation_order": "Order of revelation (1-114)",
-          "asbab_al_nuzul": "Occasions of revelation (optional)",
+          "revelation_place": "makkah or madinah",
+          "asbab_al_nuzul": {
+            "occasion": "Occasion of revelation (if known)",
+            "source": "Scholarly source",
+            "context_type": "general/legislative/event/community/comfort/etiquette",
+            "scholarly_consensus": "unanimous/strong/general_classification"
+          },
           "related_verses": "Array of related verse IDs"
         },
+        "words": [
+          {
+            "word_id": "W000001 format",
+            "text_ar": "Word with diacritics",
+            "text_stripped": "Word without diacritics",
+            "position": "Position in verse (0-indexed)",
+            "root": "Arabic root (3-letter)",
+            "word_class": "verb/noun/particle",
+            "form_number": "Arabic form number (I-X)",
+            "has_definite_article": "Boolean",
+            "occurrence_number": "Global occurrence count of this word form",
+            "semantic_fields": [
+              {
+                "field": "Semantic domain name",
+                "description": "Domain description",
+                "matched_keyword": "Matched keyword",
+                "confidence": "0.0-1.0"
+              }
+            ]
+          }
+        ],
         "tafsir": [
           {
             "commentary_id": "UUID",
@@ -63,131 +100,202 @@
         ]
       }
     },
-    "hadiths": {
-      "description": "Hadith collection index",
+    "chapters": {
+      "description": "Surah metadata for all 114 chapters",
       "item_schema": {
-        "hadith_id": "Unique identifier",
-        "collection": "Source collection name",
-        "book": "Book within collection",
-        "number": "Hadith number",
-        "text_ar": "Arabic hadith text",
-        "text_en": "English translation",
-        "chain_ar": "Isnad (chain of narration)",
-        "grading": "Sahih/Hasan/Dhaif/Mursal",
-        "grader_authority": "Who graded it",
-        "related_verses": "Array of related verse IDs",
-        "source_hash": "SHA-256 hash",
-        "source": {
-          "name": "Source collection",
-          "version": "Edition version"
+        "number": "Chapter number (1-114)",
+        "name_ar": "Arabic name",
+        "name_en": "Simple English name",
+        "name_complex": "Diacritically marked name",
+        "name_translated": "Translated meaning",
+        "revelation_place": "makkah or madinah",
+        "revelation_order": "Chronological revelation order",
+        "bismillah_pre": "Whether Bismillah precedes",
+        "verses_count": "Number of verses in chapter",
+        "pages": "[start, end] page numbers"
+      }
+    },
+    "morphological_database": {
+      "description": "Arabic root morphological database (4106 roots)",
+      "metadata_fields": {
+        "total_roots": "Number of unique roots",
+        "total_derivations": "Total derived forms",
+        "avg_derivations_per_root": "Average derivations per root"
+      },
+      "root_schema": {
+        "root": "3-letter Arabic root",
+        "root_length": "Root length",
+        "derivations": [
+          {
+            "word_id": "Word identifier",
+            "text": "Full Arabic text",
+            "text_stripped": "Text without diacritics",
+            "word_class": "verb/noun/particle",
+            "form_number": "Form I-X",
+            "verse_key": "Source verse"
+          }
+        ],
+        "form_distribution": "Count by word class",
+        "surahs_appearing_in": "Array of surah numbers",
+        "total_occurrences": "Total usage count"
+      }
+    },
+    "qiraat": {
+      "description": "Qiraat variant corpus (10 canonical reading traditions)",
+      "traditions": [
+        {
+          "id": "Tradition identifier",
+          "name_ar": "Arabic name",
+          "name_en": "English name",
+          "narrator": "Narrator name",
+          "teacher": "Teacher chain",
+          "region": "Geographic origin",
+          "status": "mutawatir",
+          "current_prevalence": "Where used today"
+        }
+      ],
+      "variants": {
+        "verse_key": "Key verse differences between traditions",
+        "variant_schema": {
+          "verse_key": "Chapter:verse format",
+          "hafs_text": "Standard Hafs reading",
+          "variant_readings": {
+            "tradition_name": {
+              "text": "Variant text",
+              "tradition_id": "Tradition identifier"
+            }
+          },
+          "note": "Explanation of difference"
         }
       }
+    },
+    "word_corpus": {
+      "description": "All 77,647 word instances with morphological tagging",
+      "item_schema": {
+        "word_id": "W000001 format",
+        "text_ar_full": "Word with full diacritics",
+        "text_ar_stripped": "Word without diacritics",
+        "verse_key": "Source verse",
+        "verse_id": "Verse identifier",
+        "surah_number": "Chapter number",
+        "position_in_verse": "0-indexed position",
+        "root": "Arabic root",
+        "word_class": "verb/noun/particle",
+        "form_number": "Form I-X",
+        "has_definite_article": "Boolean",
+        "occurrence_number": "Global occurrence of this word form",
+        "semantic_fields": "Array of semantic domain classifications"
+      }
+    },
+    "asbab_corpus": {
+      "description": "Asbab al-Nuzul (Causes of Revelation) mapping for all 6236 verses",
+      "metadata_fields": {
+        "total_entries": "Total verse entries (6236)",
+        "specific_occasions": "Verses with known revelation occasions (27)",
+        "general_classifications": "Verses with Meccan/Medinan classification only"
+      },
+      "entry_schema": {
+        "verse_key": "Chapter:verse format",
+        "occasion": "Description of revelation occasion",
+        "source": "Scholarly source",
+        "context_type": "general/legislative/event/community/comfort/etiquette",
+        "scholarly_consensus": "unanimous/strong/general_classification"
+      }
+    },
+    "semantic_fields": {
+      "description": "20 semantic domain categories for Quranic vocabulary",
+      "categories": [
+        "التوحيد (Monotheism)",
+        "الإيمان (Faith)",
+        "النبوة (Prophethood)",
+        "القرآن (Quran)",
+        "الصلاة (Prayer)",
+        "الزكاة (Charity)",
+        "الصيام (Fasting)",
+        "الحج (Pilgrimage)",
+        "الآخرة (Hereafter)",
+        "الخلق (Creation)",
+        "الأخلاق (Ethics)",
+        "العلم (Knowledge)",
+        "الجهاد (Struggle)",
+        "الأسرة (Family)",
+        "الطبيعة (Nature)",
+        "الحيوان (Animals)",
+        "التاريخ (History)",
+        "القصص (Stories)",
+        "التشريع (Legislation)",
+        "الكون (Cosmology)"
+      ]
     }
   },
   "validation_rules": {
-    "verse_completeness": "All 6236 verses must be present",
-    "verse_structure": "Every verse must have text_ar, text_en, verse_id",
+    "verse_completeness": "All 6236 verses must be present with real Arabic text",
+    "verse_structure": "Every verse must have text_ar, text_en, verse_id, verse_key",
     "utf8_encoding": "All Arabic text must be valid UTF-8",
     "hash_verification": "Each verse hash must match source text",
-    "no_duplicates": "No duplicate verse IDs or hadith IDs",
+    "no_duplicates": "No duplicate verse IDs",
     "source_attribution": "Every source must be documented",
-    "copyright_compliance": "All sources must have verified legal status",
-    "encoding_consistency": "No mixed encodings within single corpus"
+    "real_text": "No placeholder text (e.g., '1:1') - all must be actual Uthmani script"
   },
   "quality_gates": [
     {
       "gate_name": "UTF-8 Validation",
       "description": "All Arabic text must be valid UTF-8",
-      "criterion": "No encoding errors in corpus",
       "pass_condition": "100% of text valid UTF-8"
     },
     {
       "gate_name": "Verse Completeness",
       "description": "All 6,236 Quranic verses present",
-      "criterion": "verse_count == 6236",
       "pass_condition": "All verses 1:1 through 114:6 present"
-    },
-    {
-      "gate_name": "Copyright Clearance",
-      "description": "No copyright violations in final corpus",
-      "criterion": "All sources verified for legal use",
-      "pass_condition": "100% of sources documented as legal"
-    },
-    {
-      "gate_name": "Source Documentation",
-      "description": "All sources documented in metadata",
-      "criterion": "Every verse references source",
-      "pass_condition": "0 verses without source attribution"
     },
     {
       "gate_name": "Hash Verification",
       "description": "Source integrity hashes match",
-      "criterion": "hash(text) == stored_hash",
       "pass_condition": "100% of hashes verified"
+    },
+    {
+      "gate_name": "Source Attribution",
+      "description": "All sources documented in metadata",
+      "pass_condition": "0 verses without source attribution"
+    },
+    {
+      "gate_name": "Real Text Verification",
+      "description": "No placeholder text in corpus",
+      "pass_condition": "0 verses with placeholder text"
     }
   ],
   "sources": [
     {
-      "source_id": "quran_mushaf",
-      "name": "King Fahd Madinah Mushaf",
+      "source_id": "quran_com_api",
+      "name": "Quran.com API v4",
       "type": "Canonical Text",
+      "script": "Uthmani",
       "language": "ar-SA",
       "verses_count": 6236,
-      "copyright_status": "Public Domain (Saudi Government)",
-      "verification_status": "VERIFIED",
-      "hash": "SHA-256 of entire corpus",
-      "last_verified": "2026-03-14"
-    },
-    {
-      "source_id": "study_quran",
-      "name": "The Study Quran (English Commentary)",
-      "type": "Classical Commentary",
-      "language": "en-US",
-      "verses_count": 6236,
-      "copyright_status": "Licensed - HarperOne",
-      "verification_status": "PENDING_LICENSE",
-      "contributors": ["Sohail Hanif (Editor)", "Classical Scholars"],
-      "last_verified": "2026-03-14"
-    },
-    {
-      "source_id": "tafsir_api",
-      "name": "Tafsir.com API",
-      "type": "Modern Tafsir",
-      "language": "en-US",
-      "copyright_status": "MIT License",
-      "verification_status": "VERIFIED",
-      "url": "https://api.tafsir.app",
-      "last_verified": "2026-03-14"
-    },
-    {
-      "source_id": "hadith_dorar",
-      "name": "Dorar.net Hadith Database",
-      "type": "Hadith Collection",
-      "language": "ar-SA",
-      "copyright_status": "Open Access",
-      "verification_status": "VERIFIED",
-      "url": "https://dorar.net",
-      "last_verified": "2026-03-14"
-    },
-    {
-      "source_id": "quran_com",
-      "name": "Quran.com Reference Data",
-      "type": "Quranic Reference",
-      "language": "Multiple",
       "copyright_status": "Open License",
       "verification_status": "VERIFIED",
-      "url": "https://quran.com",
-      "last_verified": "2026-03-14"
+      "url": "https://api.quran.com/api/v4"
     },
     {
-      "source_id": "tanzil",
-      "name": "Tanzil.net Quranic Text Variants",
-      "type": "Text Variants",
-      "language": "ar-SA",
-      "copyright_status": "LGPL",
+      "source_id": "sahih_international",
+      "name": "Sahih International Translation",
+      "type": "English Translation",
+      "language": "en-US",
+      "verses_count": 6236,
+      "copyright_status": "Open License",
       "verification_status": "VERIFIED",
-      "url": "https://tanzil.net",
-      "last_verified": "2026-03-14"
+      "translation_id": 20
     }
-  ]
+  ],
+  "dataset_stats": {
+    "verses": 6236,
+    "chapters": 114,
+    "word_instances": 77647,
+    "unique_words": 15514,
+    "unique_roots": 4106,
+    "qiraat_traditions": 10,
+    "qiraat_variants": 10,
+    "asbab_specific_occasions": 27,
+    "semantic_fields": 20
+  }
 }

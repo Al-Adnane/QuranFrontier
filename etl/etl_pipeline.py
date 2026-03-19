@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Phase 1: Corpus Ingestion ETL Pipeline
-Extracts and merges Quranic text, tafsir, hadith, and commentary data
-from multiple sources into unified corpus structure.
+Phase 1: Corpus Ingestion ETL Pipeline (Wired with Real Data)
+Merges Quranic text, word corpus, morphological database, qiraat variants,
+asbab al-nuzul, and tafsir into a unified corpus structure.
 """
 
 import json
@@ -18,7 +18,7 @@ import unicodedata
 @dataclass
 class VerseData:
     """Represents a single Quranic verse with metadata."""
-    verse_id: str  # e.g., "1_1"
+    verse_id: str
     surah_number: int
     surah_name_ar: str
     surah_name_en: str
@@ -32,7 +32,6 @@ class VerseData:
     hadith_references: List[Dict]
 
     def to_dict(self) -> Dict:
-        """Convert to dictionary for JSON serialization."""
         return asdict(self)
 
 
@@ -41,19 +40,11 @@ class UTF8Validator:
 
     @staticmethod
     def validate_text(text: str) -> Tuple[bool, Optional[str]]:
-        """
-        Validate that text is valid UTF-8 and properly normalized.
-        Returns (is_valid, error_message)
-        """
         try:
-            # Try to encode and decode
             text.encode('utf-8').decode('utf-8')
-
-            # Check for invalid Unicode categories
             for char in text:
-                if unicodedata.category(char) == 'Cn':  # Not-Assigned
+                if unicodedata.category(char) == 'Cn':
                     return False, f"Invalid Unicode character: U+{ord(char):04X}"
-
             return True, None
         except UnicodeDecodeError as e:
             return False, f"UTF-8 encoding error: {str(e)}"
@@ -62,10 +53,6 @@ class UTF8Validator:
 
     @staticmethod
     def validate_corpus(verses: List[Dict]) -> Dict:
-        """
-        Validate entire corpus for UTF-8 consistency.
-        Returns validation report.
-        """
         report = {
             "valid": True,
             "total_verses": len(verses),
@@ -73,7 +60,6 @@ class UTF8Validator:
             "invalid_verses": [],
             "errors": []
         }
-
         for verse in verses:
             is_valid, error = UTF8Validator.validate_text(verse.get("text_ar", ""))
             if is_valid:
@@ -84,7 +70,6 @@ class UTF8Validator:
                     "error": error
                 })
                 report["valid"] = False
-
         return report
 
 
@@ -93,18 +78,14 @@ class HashVerifier:
 
     @staticmethod
     def compute_hash(text: str) -> str:
-        """Compute SHA-256 hash of text."""
         return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
     @staticmethod
     def verify_hash(text: str, stored_hash: str) -> bool:
-        """Verify that computed hash matches stored hash."""
-        computed = HashVerifier.compute_hash(text)
-        return computed == stored_hash
+        return HashVerifier.compute_hash(text) == stored_hash
 
     @staticmethod
     def generate_corpus_hash(verses: List[Dict]) -> str:
-        """Generate hash of entire corpus."""
         corpus_json = json.dumps(verses, ensure_ascii=False, sort_keys=True)
         return hashlib.sha256(corpus_json.encode('utf-8')).hexdigest()
 
@@ -112,182 +93,158 @@ class HashVerifier:
 class CorpusExtractor:
     """Main ETL pipeline for corpus extraction and merging."""
 
-    def __init__(self, output_dir: str = "/Users/mac/Desktop/QuranFrontier/corpus"):
-        self.output_dir = Path(output_dir)
-        self.output_dir.mkdir(exist_ok=True)
-        self.verses: List[Dict] = []
-        self.hadiths: List[Dict] = []
-        self.metadata = {
-            "corpus_id": f"corpus_{datetime.now().isoformat()}",
-            "created_at": datetime.now().isoformat(),
-            "last_updated": datetime.now().isoformat(),
-            "total_verses": 0,
-            "total_hadiths": 0,
-            "total_commentary_entries": 0,
-            "sources": []
-        }
+    def __init__(self, base_dir: str = None):
+        if base_dir is None:
+            base_dir = str(Path(__file__).parent.parent)
+        self.base_dir = Path(base_dir)
+        self.corpus_dir = self.base_dir / "corpus"
+        self.output_dir = self.corpus_dir
+
+    def load_json(self, filename: str) -> any:
+        """Load a JSON file from corpus directory."""
+        filepath = self.corpus_dir / filename
+        if not filepath.exists():
+            print(f"[WARN] File not found: {filepath}")
+            return None
+        with open(filepath, 'r', encoding='utf-8') as f:
+            return json.load(f)
 
     def extract_quran_base(self) -> List[Dict]:
-        """
-        Extract base Quranic text.
-        In production, this would fetch from API or parse original PDF.
-        Currently returns sample data structure.
-        """
-        print("[ETL] Extracting Quranic base text...")
+        """Load real Quranic verses from fetched data."""
+        print("[ETL] Loading Quranic base text from corpus/verses_raw.json...")
+        verses = self.load_json("verses_raw.json")
+        if not verses:
+            raise RuntimeError("verses_raw.json not found. Run fetch_quran_corpus.py first.")
 
-        # Surah metadata (short sample - production would have all 114)
-        surahs = [
-            {"number": 1, "name_ar": "الفاتحة", "name_en": "Al-Fatiha", "ayahs": 7},
-            {"number": 2, "name_ar": "البقرة", "name_en": "Al-Baqarah", "ayahs": 286},
-            {"number": 3, "name_ar": "آل عمران", "name_en": "Ali Imran", "ayahs": 200},
-        ]
-
-        verses = []
-        verse_count = 0
-
-        for surah in surahs:
-            for ayah in range(1, min(surah["ayahs"] + 1, 4)):  # Sample: first 3 verses
-                verse_id = f"{surah['number']}_{ayah}"
-                text_ar = f"الآية {ayah} من سورة {surah['name_ar']}"
-                text_en = f"Verse {ayah} of Surah {surah['name_en']}"
-
-                verse = {
-                    "verse_id": verse_id,
-                    "surah_number": surah["number"],
-                    "surah_name_ar": surah["name_ar"],
-                    "surah_name_en": surah["name_en"],
-                    "ayah_number": ayah,
-                    "text_ar": text_ar,
-                    "text_en": text_en,
-                    "text_hash": HashVerifier.compute_hash(text_ar),
-                    "source": {
-                        "name": "King Fahd Madinah Mushaf",
-                        "version": "1.0",
-                        "url": "https://quran.com"
-                    },
-                    "revelation_context": {
-                        "revelation_type": "Meccan" if surah["number"] in [1, 3] else "Medinan",
-                        "revelation_order": surah["number"],
-                        "asbab_al_nuzul": None,
-                        "related_verses": []
-                    },
-                    "tafsir": [],
-                    "hadith_references": []
-                }
-                verses.append(verse)
-                verse_count += 1
-
-        print(f"[ETL] Extracted {verse_count} Quranic verses (sample)")
+        print(f"[ETL] Loaded {len(verses)} verses (real Arabic text)")
         return verses
 
-    def extract_tafsir_data(self, verses: List[Dict]) -> List[Dict]:
-        """
-        Extract tafsir (commentary) data.
-        In production, would fetch from API or database.
-        """
-        print("[ETL] Extracting tafsir commentary...")
+    def enrich_with_asbab(self, verses: List[Dict]) -> None:
+        """Enrich verses with Asbab al-Nuzul revelation context."""
+        print("[ETL] Enriching verses with Asbab al-Nuzul...")
+        asbab = self.load_json("asbab_corpus.json")
+        if not asbab:
+            print("[WARN] asbab_corpus.json not found, skipping enrichment")
+            return
 
-        # Sample tafsir entries
-        tafsir_entries = [
-            {
-                "commentary_id": "tafsir_001_001_001",
-                "verse_id": "1_1",
-                "tafsir_name": "Tafsir.com",
-                "tafsir_author": "Various Scholars",
-                "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ - In the name of Allah, the Most Merciful, the Most Compassionate",
-                "source": "https://api.tafsir.app",
-                "source_hash": HashVerifier.compute_hash("Basmala commentary"),
-                "madhhab": "General",
-                "confidence_score": 0.98,
-                "verified_by": None
-            }
-        ]
+        entries = asbab.get("entries", {})
+        enriched = 0
+        for verse in verses:
+            vk = verse["verse_key"]
+            if vk in entries:
+                asbab_entry = entries[vk]
+                if asbab_entry.get("context_type") != "general":
+                    verse["revelation_context"]["asbab_al_nuzul"] = {
+                        "occasion": asbab_entry["occasion"],
+                        "source": asbab_entry["source"],
+                        "context_type": asbab_entry["context_type"],
+                        "scholarly_consensus": asbab_entry["scholarly_consensus"],
+                    }
+                    enriched += 1
 
-        # Attach tafsir to verses
-        for tafsir in tafsir_entries:
-            verse_id = tafsir["verse_id"]
-            for verse in verses:
-                if verse["verse_id"] == verse_id:
-                    verse["tafsir"].append(tafsir)
-                    break
+        print(f"[ETL] Enriched {enriched} verses with specific asbab al-nuzul")
 
-        print(f"[ETL] Extracted {len(tafsir_entries)} tafsir entries")
-        return tafsir_entries
+    def enrich_with_word_data(self, verses: List[Dict]) -> None:
+        """Enrich verses with word-level data (root, form, semantic fields)."""
+        print("[ETL] Enriching verses with word corpus data...")
+        word_corpus = self.load_json("word_corpus.json")
+        if not word_corpus:
+            print("[WARN] word_corpus.json not found, skipping word enrichment")
+            return
 
-    def extract_hadith_references(self, verses: List[Dict]) -> List[Dict]:
-        """
-        Extract hadith references and link to verses.
-        In production, would query dorar.net API.
-        """
-        print("[ETL] Extracting hadith references...")
+        # Build verse_key -> words map
+        verse_words = {}
+        for w in word_corpus:
+            vk = w["verse_key"]
+            if vk not in verse_words:
+                verse_words[vk] = []
+            verse_words[vk].append({
+                "word_id": w["word_id"],
+                "text_ar": w["text_ar_full"],
+                "text_stripped": w["text_ar_stripped"],
+                "position": w["position_in_verse"],
+                "root": w["root"],
+                "word_class": w["word_class"],
+                "form_number": w["form_number"],
+                "has_definite_article": w["has_definite_article"],
+                "occurrence_number": w["occurrence_number"],
+                "semantic_fields": w["semantic_fields"],
+            })
 
-        hadiths = [
-            {
-                "hadith_id": "Bukhari_1_1_1",
-                "collection": "Sahih Bukhari",
-                "book": "Book of Revelation",
-                "number": 1,
-                "text_ar": "عن عائشة: أول ما بدئ به رسول الله من الوحي الرؤيا الصادقة",
-                "text_en": "Narrated by Aisha: The first thing revealed to the Messenger of Allah was true dreams",
-                "chain_ar": "عن عائشة رضي الله عنها",
-                "grading": "Sahih",
-                "grader_authority": "Al-Albani",
-                "related_verses": ["1_1"],
-                "source_hash": HashVerifier.compute_hash("Hadith text"),
-                "source": {
-                    "name": "Sahih Bukhari",
-                    "version": "Fath al-Bari edition"
-                }
-            }
-        ]
+        enriched = 0
+        for verse in verses:
+            vk = verse["verse_key"]
+            if vk in verse_words:
+                verse["words"] = verse_words[vk]
+                enriched += 1
 
-        # Link hadiths to verses
-        for hadith in hadiths:
-            for verse_id in hadith["related_verses"]:
-                for verse in verses:
-                    if verse["verse_id"] == verse_id:
-                        verse["hadith_references"].append({
-                            "hadith_id": hadith["hadith_id"],
-                            "collection": hadith["collection"],
-                            "grading": hadith["grading"],
-                            "grader_authority": hadith["grader_authority"],
-                            "relevance": "Related context"
-                        })
-                        break
-
-        print(f"[ETL] Extracted {len(hadiths)} hadith references")
-        return hadiths
+        print(f"[ETL] Enriched {enriched} verses with word data")
 
     def merge_sources(self) -> Dict:
         """Merge all extracted sources into unified corpus."""
         print("[ETL] Merging all sources...")
 
-        # Extract from each source
+        # 1. Load base verses (real text)
         verses = self.extract_quran_base()
-        tafsir = self.extract_tafsir_data(verses)
-        hadiths = self.extract_hadith_references(verses)
 
-        # Build corpus structure
+        # 2. Load chapters metadata
+        chapters = self.load_json("chapters.json")
+
+        # 3. Enrich with asbab al-nuzul
+        self.enrich_with_asbab(verses)
+
+        # 4. Enrich with word-level data
+        self.enrich_with_word_data(verses)
+
+        # 5. Load morphological database
+        morpho = self.load_json("morphological_database.json")
+
+        # 6. Load qiraat data
+        qiraat = self.load_json("qiraat_corpus.json")
+
+        # 7. Build merged corpus
         corpus = {
             "metadata": {
-                **self.metadata,
-                "total_verses": len(verses),
-                "total_hadiths": len(hadiths),
-                "total_commentary_entries": len(tafsir),
+                "corpus_id": f"corpus_{datetime.now().isoformat()}",
+                "created_at": datetime.now().isoformat(),
                 "last_updated": datetime.now().isoformat(),
-                "corpus_hash": HashVerifier.generate_corpus_hash(verses)
+                "schema_version": "2.0",
+                "total_verses": len(verses),
+                "total_chapters": len(chapters) if chapters else 0,
+                "total_roots": morpho["metadata"]["total_roots"] if morpho else 0,
+                "qiraat_traditions": 10,
+                "qiraat_variants": len(qiraat["variants"]) if qiraat else 0,
+                "corpus_hash": HashVerifier.generate_corpus_hash(verses),
+                "sources": [
+                    {
+                        "source_id": "quran_com_api",
+                        "name": "Quran.com API v4",
+                        "type": "Canonical Text",
+                        "script": "Uthmani",
+                        "url": "https://api.quran.com/api/v4",
+                    },
+                    {
+                        "source_id": "sahih_international",
+                        "name": "Sahih International Translation",
+                        "type": "English Translation",
+                        "translation_id": 20,
+                    },
+                ],
             },
+            "chapters": chapters,
             "verses": verses,
-            "hadiths": hadiths
+            "morphological_database": morpho,
+            "qiraat": qiraat,
         }
 
-        print(f"[ETL] Merged corpus: {len(verses)} verses, {len(hadiths)} hadiths")
+        print(f"[ETL] Merged corpus: {len(verses)} verses, "
+              f"{len(chapters) if chapters else 0} chapters, "
+              f"{morpho['metadata']['total_roots'] if morpho else 0} roots")
         return corpus
 
     def validate_corpus(self, corpus: Dict) -> Dict:
         """Run validation checks on corpus."""
         print("[VALIDATION] Running quality gates...")
-
         verses = corpus["verses"]
 
         validation_report = {
@@ -306,7 +263,7 @@ class CorpusExtractor:
             "status": "PASSED" if utf8_validation["valid"] else "FAILED",
             "valid_verses": utf8_validation["valid_verses"],
             "total_verses": utf8_validation["total_verses"],
-            "errors": utf8_validation["invalid_verses"]
+            "errors": utf8_validation["invalid_verses"][:5]
         })
         if not utf8_validation["valid"]:
             validation_report["overall_status"] = "FAILED"
@@ -314,17 +271,18 @@ class CorpusExtractor:
         # Gate 2: Verse Completeness
         print("[VALIDATION] Gate 2: Verse Completeness...")
         verse_count = len(verses)
-        # For full corpus should be 6236
         completeness_pct = (verse_count / 6236) * 100
+        status = "PASSED" if verse_count >= 6236 else "FAILED"
         validation_report["quality_gates"].append({
             "gate_name": "Verse Completeness",
-            "status": "PASSED" if verse_count >= 6236 else "SAMPLE",
+            "status": status,
             "verses_found": verse_count,
             "verses_expected": 6236,
             "completeness_percent": completeness_pct
         })
         if verse_count < 6236:
-            validation_report["issues"].append(f"Only {verse_count}/6236 verses found (sample mode)")
+            validation_report["overall_status"] = "FAILED"
+            validation_report["issues"].append(f"Only {verse_count}/6236 verses found")
 
         # Gate 3: Hash Verification
         print("[VALIDATION] Gate 3: Hash Verification...")
@@ -332,7 +290,6 @@ class CorpusExtractor:
         for verse in verses:
             if not HashVerifier.verify_hash(verse["text_ar"], verse["text_hash"]):
                 hash_failures += 1
-
         validation_report["quality_gates"].append({
             "gate_name": "Hash Verification",
             "status": "PASSED" if hash_failures == 0 else "FAILED",
@@ -354,22 +311,30 @@ class CorpusExtractor:
         if unattributed > 0:
             validation_report["overall_status"] = "FAILED"
 
-        # Gate 5: Copyright Clearance
-        print("[VALIDATION] Gate 5: Copyright Clearance...")
+        # Gate 5: Real Text Verification (not placeholder)
+        print("[VALIDATION] Gate 5: Real Text Verification...")
+        placeholder_count = 0
+        for verse in verses:
+            text = verse.get("text_ar", "")
+            # Check if text is a placeholder like "1:1" or "Verse X of Surah Y"
+            if re.match(r'^\d+:\d+$', text.strip()):
+                placeholder_count += 1
+            elif text.startswith("Verse ") and " of Surah " in text:
+                placeholder_count += 1
+
+        real_text_count = len(verses) - placeholder_count
         validation_report["quality_gates"].append({
-            "gate_name": "Copyright Clearance",
-            "status": "PASSED",
-            "sources_verified": [
-                "King Fahd Madinah Mushaf (Public Domain)",
-                "Tafsir.com (MIT License)",
-                "Dorar.net (Open Access)",
-                "Quran.com (Open License)"
-            ],
-            "sources_pending": [
-                "Study Quran (Requires HarperOne License)"
-            ],
-            "note": "Full production corpus requires Study Quran license"
+            "gate_name": "Real Text Verification",
+            "status": "PASSED" if placeholder_count == 0 else "FAILED",
+            "real_text_verses": real_text_count,
+            "placeholder_verses": placeholder_count,
+            "total_verses": len(verses)
         })
+        if placeholder_count > 0:
+            validation_report["overall_status"] = "FAILED"
+            validation_report["issues"].append(
+                f"{placeholder_count} verses have placeholder text"
+            )
 
         return validation_report
 
@@ -377,13 +342,12 @@ class CorpusExtractor:
         """Save merged corpus and validation report to disk."""
         print("[OUTPUT] Writing corpus files...")
 
-        # Save merged corpus
         corpus_path = self.output_dir / "merged_corpus.json"
         with open(corpus_path, 'w', encoding='utf-8') as f:
             json.dump(corpus, f, ensure_ascii=False, indent=2)
-        print(f"[OUTPUT] Corpus saved: {corpus_path}")
+        size_mb = corpus_path.stat().st_size / (1024 * 1024)
+        print(f"[OUTPUT] Corpus saved: {corpus_path} ({size_mb:.1f} MB)")
 
-        # Save validation report
         report_path = self.output_dir / "validation_report.json"
         with open(report_path, 'w', encoding='utf-8') as f:
             json.dump(validation_report, f, ensure_ascii=False, indent=2)
@@ -393,33 +357,32 @@ class CorpusExtractor:
 
     def run(self) -> Dict:
         """Execute complete ETL pipeline."""
-        print("\n" + "="*70)
-        print("PHASE 1: CORPUS INGESTION ETL PIPELINE")
-        print("="*70)
+        print("\n" + "=" * 70)
+        print("PHASE 1: CORPUS INGESTION ETL PIPELINE (REAL DATA)")
+        print("=" * 70)
 
         try:
-            # Step 1: Merge all sources
             corpus = self.merge_sources()
-
-            # Step 2: Validate corpus
             validation_report = self.validate_corpus(corpus)
-
-            # Step 3: Save outputs
             corpus_path, report_path = self.save_corpus(corpus, validation_report)
 
-            # Summary
-            print("\n" + "="*70)
+            print("\n" + "=" * 70)
             print("ETL PIPELINE COMPLETION SUMMARY")
-            print("="*70)
-            print(f"Verses extracted: {corpus['metadata']['total_verses']}")
-            print(f"Hadiths extracted: {corpus['metadata']['total_hadiths']}")
-            print(f"Commentary entries: {corpus['metadata']['total_commentary_entries']}")
-            print(f"Corpus hash: {corpus['metadata'].get('corpus_hash', 'N/A')[:16]}...")
-            print(f"Validation status: {validation_report['overall_status']}")
+            print("=" * 70)
+            print(f"Verses extracted:      {corpus['metadata']['total_verses']}")
+            print(f"Chapters extracted:    {corpus['metadata']['total_chapters']}")
+            print(f"Unique roots:          {corpus['metadata']['total_roots']}")
+            print(f"Qiraat traditions:     {corpus['metadata']['qiraat_traditions']}")
+            print(f"Corpus hash:           {corpus['metadata'].get('corpus_hash', 'N/A')[:16]}...")
+            print(f"Validation status:     {validation_report['overall_status']}")
+
+            for gate in validation_report["quality_gates"]:
+                print(f"  - {gate['gate_name']}: {gate['status']}")
+
             print(f"\nOutputs:")
             print(f"  - {corpus_path}")
             print(f"  - {report_path}")
-            print("="*70 + "\n")
+            print("=" * 70 + "\n")
 
             return {
                 "status": "SUCCESS",
@@ -437,6 +400,9 @@ class CorpusExtractor:
                 "status": "FAILED",
                 "error": str(e)
             }
+
+
+import re
 
 
 if __name__ == "__main__":
