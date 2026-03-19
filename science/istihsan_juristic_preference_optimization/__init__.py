@@ -1,0 +1,3 @@
+from .istihsan_juristic_preference_optimization import IstihsanJuristicPreferenceOptimization
+
+__all__ = ["IstihsanJuristicPreferenceOptimization"]
