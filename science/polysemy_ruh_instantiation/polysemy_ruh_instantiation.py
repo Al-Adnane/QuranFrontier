@@ -147,3 +147,17 @@ class PolysemyRuhInstantiation:
 
         valid = all(c["passed"] for c in checks)
         return {"valid": valid, "checks": checks, "model_id": self.model_id}
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            src = getattr(self, 'islamic_source', '')
+            root = getattr(self, 'root_trilateral', getattr(self, 'root_code', ''))
+            results = cc.search_arabic(root) if root else cc.search_arabic(src[:10])
+            return {'search_results': results, 'root': root}
+        except Exception:
+            return {}

@@ -1,7 +1,7 @@
 # Naskh Abrogation Homotopy Theory
 
 **Model ID:** QSM-018  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI legal systems that handle normative evolution without contradiction - abrogat
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current legal AI treats norm changes as inconsistencies requiring resolution. Naskh theory provides formal framework for productive normative evolution |
+| **Why Novel** | Current legal AI treats norm changes as inconsistencies requiring resolution. Naskh theory provides formal framework for productive normative evolution |
 | **Existing Gap** | No normative reasoning uses homotopy equivalence for legal abrogation |
 
-**Testable Prediction:** Naskh-AI handles 10x more normative revisions without contradiction explosion vs standard defeasible logic
+**Testable Prediction:** Naskh-AI may handle more normative revisions without contradiction explosion compared to standard defeasible logic (hypothesis)
 
 ---
 

@@ -1,7 +1,7 @@
 # Tafakkur Reflective Computation Theory
 
 **Model ID:** QSM-013  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI that genuinely improves its reasoning through tafakkur - not just parameter t
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current AI self-improvement is either manual or gradient-based. Tafakkur provides formal framework for genuine architectural reflection |
+| **Why Novel** | Current AI self-improvement is either manual or gradient-based. Tafakkur provides formal framework for genuine architectural reflection |
 | **Existing Gap** | No reflective AI theory uses homotopy type theory for self-modification |
 
-**Testable Prediction:** Tafakkur-AI achieves recursive self-improvement without alignment drift that plagues standard self-modifying AI
+**Testable Prediction:** Tafakkur-AI may achieve recursive self-improvement without alignment drift that plagues standard self-modifying AI (hypothesis)
 
 ---
 

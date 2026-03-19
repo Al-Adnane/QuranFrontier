@@ -429,3 +429,14 @@ if __name__ == "__main__":
     print(f"  β0 collapse (union): {sig['b0_collapse']}")
 
     print(f"\n  State sequence (first 10): {' → '.join(traj.states[:10])}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

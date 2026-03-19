@@ -1,7 +1,7 @@
 # Jinn Hidden Sector Physics
 
 **Model ID:** QSM-019  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ LHC searches for jinn-like hidden sector particles through portal interactions -
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current hidden sector models are ad-hoc. Jinn physics provides theological motivation for specific portal structure and coupling strengths |
+| **Why Novel** | Current hidden sector models are ad-hoc. Jinn physics provides theological motivation for specific portal structure and coupling strengths |
 | **Existing Gap** | No BSM physics derives hidden sector structure from theological principles |
 
-**Testable Prediction:** Jinn-portal produces distinctive displaced vertex signatures at LHC Run 3 with cross-section ~10 fb
+**Testable Prediction:** Jinn-portal may produce distinctive displaced vertex signatures at LHC Run 3 (hypothesis)
 
 ---
 

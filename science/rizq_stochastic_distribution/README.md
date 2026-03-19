@@ -1,7 +1,7 @@
 # Rizq Stochastic Resonance Economics
 
 **Model ID:** QSM-004  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Blockchain-free resource allocation with probabilistic routing but deterministic
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current systems choose between deterministic (expensive) or probabilistic (unreliable) delivery. Rizq theory achieves both simultaneously |
+| **Why Novel** | Current systems choose between deterministic (expensive) or probabilistic (unreliable) delivery. Rizq theory achieves both simultaneously |
 | **Existing Gap** | No transport theory combines stochastic dynamics with almost-sure target achievement |
 
-**Testable Prediction:** Rizq-routing achieves 99.99% delivery with 40% fewer resources than deterministic protocols under identical failure rates
+**Testable Prediction:** Rizq-routing may achieve high delivery rates with fewer resources than deterministic protocols under identical failure rates (hypothesis)
 
 ---
 

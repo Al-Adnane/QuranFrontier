@@ -172,3 +172,14 @@ if __name__ == "__main__":
     r = model.compute({"ego_score": 0.90, "iterations": 20, "purification_factor": 0.12})
     print(f"Initial: ammara -> Final: {r['refined_state']}")
     print(f"Stages: {' -> '.join(r['stages_traversed'])}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

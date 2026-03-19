@@ -1,7 +1,7 @@
 # Ummah Network Resilience Theory
 
 **Model ID:** QSM-007  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Mesh networks with sheaf-theoretic coherence - removing any number of nodes pres
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current distributed systems sacrifice either autonomy or coherence. Ummah theory achieves both through sheaf structure |
+| **Why Novel** | Current distributed systems sacrifice either autonomy or coherence. Ummah theory achieves both through sheaf structure |
 | **Existing Gap** | No network theory uses sheaf cohomology for resilience characterization |
 
-**Testable Prediction:** Ummah-networks maintain >80% functionality after 50% node removal vs <20% for standard mesh
+**Testable Prediction:** Ummah-networks may maintain improved functionality after significant node removal compared to standard mesh (hypothesis)
 
 ---
 

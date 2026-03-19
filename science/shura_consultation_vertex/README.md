@@ -1,7 +1,7 @@
 # Shura Consultation Vertex Algebra Theory
 
 **Model ID:** QSM-038  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI-mediated consultation systems using VOA structure - extracting collective wis
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current collective intelligence uses voting/averaging. Shura theory provides CFT-based aggregation capturing non-linear wisdom emergence |
+| **Why Novel** | Current collective intelligence uses voting/averaging. Shura theory provides CFT-based aggregation capturing non-linear wisdom emergence |
 | **Existing Gap** | No group decision theory uses vertex operator algebras |
 
-**Testable Prediction:** VOA-shura achieves 35% better decision quality vs Delphi method in complex multi-stakeholder scenarios
+**Testable Prediction:** VOA-shura may achieve improved decision quality compared to Delphi method in complex multi-stakeholder scenarios (hypothesis)
 
 ---
 

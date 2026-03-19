@@ -165,7 +165,7 @@ For each model:
 
 **Current State:**
 - Mixed code quality across models
-- Some models have production-ready code
+- Some models have theoretical code implementations (not validated)
 - Many models have placeholder code
 
 **Improvements Needed:**

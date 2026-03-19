@@ -14,6 +14,8 @@ See VERIFICATION_STATUS.md for complete audit.
 
 **12 Product Integration Plans with Commercial Aspects**
 
+> **⚠️ SPECULATIVE PROJECTIONS**: The revenue, market size, and ARR figures in this document are SPECULATIVE and have NOT been validated. No market research, customer validation, or financial due diligence has been conducted. These are hypothetical projections for planning purposes only.
+
 ---
 
 ## Executive Summary
@@ -22,7 +24,7 @@ This document presents **12 strategic product integrations** combining Quranic S
 
 **Total Portfolio Value:**
 - **Combined Investment:** $28.8M
-- **Combined ARR Potential (Year 3):** $1.03B
+- **Combined ARR Potential (Year 3):** $1.03B (SPECULATIVE - not validated)
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 
@@ -30,20 +32,20 @@ This document presents **12 strategic product integrations** combining Quranic S
 
 ## Integration Portfolio Matrix
 
-| # | Integration | QSM Model | NOMOS Product | Investment | ARR (Y3) | Timeline | Priority |
+| # | Integration | QSM Model | NOMOS Product | Investment | ARR (Y3) (speculative) | Timeline | Priority |
 |---|-------------|-----------|---------------|------------|----------|----------|----------|
-| 1 | Tawhid Alignment | QSM-001 | ComplianceOS | $1.2M | $150M | 6-9 mo | Tier 1 |
-| 2 | Furqan Detection | QSM-034 | FormalVerify | $0.8M | $95M | 4-6 mo | Tier 1 |
-| 3 | Barzakh QNN | QSM-002 | QuantumStack | $2.5M | $45M | 9-12 mo | Tier 2 |
-| 4 | Khilafa Accountability | QSM-009 | ConsciousnessMetrics | $1.8M | $120M | 8-10 mo | Tier 1 |
-| 5 | Qalb Emotional | QSM-021 | HealthcareAI | $3.5M | $85M | 12-15 mo | Tier 2 |
-| 6 | Rizq Routing | QSM-004 | SupplyChainOS | $1.1M | $110M | 6-8 mo | Tier 1 |
-| 7 | Jama'ah Consensus | QSM-024 | BlockchainConsensus | $0.9M | $75M | 5-7 mo | Tier 1 |
-| 8 | Hikmah Discovery | QSM-011 | ScientificDiscovery | $2.2M | $55M | 10-14 mo | Tier 2 |
-| 9 | Tazkiyah Therapy | QSM-005 | MentalHealthAI | $4.0M | $70M | 14-18 mo | Tier 2 |
-| 10 | Mizan Climate | QSM-035 | ClimateModeling | $3.8M | $48M | 12-16 mo | Tier 2 |
-| 11 | Nur QKD | QSM-046 | QuantumCrypto | $5.5M | $95M | 18-24 mo | Tier 3 |
-| 12 | Wasatiyyah Social | QSM-053 | SocialMediaAnalytics | $1.5M | $82M | 8-10 mo | Tier 1 |
+| 1 | Tawhid Alignment | QSM-001 | ComplianceOS | $1.2M | $150M (speculative) | 6-9 mo | Tier 1 |
+| 2 | Furqan Detection | QSM-034 | FormalVerify | $0.8M | $95M (speculative) | 4-6 mo | Tier 1 |
+| 3 | Barzakh QNN | QSM-002 | QuantumStack | $2.5M | $45M (speculative) | 9-12 mo | Tier 2 |
+| 4 | Khilafa Accountability | QSM-009 | ConsciousnessMetrics | $1.8M | $120M (speculative) | 8-10 mo | Tier 1 |
+| 5 | Qalb Emotional | QSM-021 | HealthcareAI | $3.5M | $85M (speculative) | 12-15 mo | Tier 2 |
+| 6 | Rizq Routing | QSM-004 | SupplyChainOS | $1.1M | $110M (speculative) | 6-8 mo | Tier 1 |
+| 7 | Jama'ah Consensus | QSM-024 | BlockchainConsensus | $0.9M | $75M (speculative) | 5-7 mo | Tier 1 |
+| 8 | Hikmah Discovery | QSM-011 | ScientificDiscovery | $2.2M | $55M (speculative) | 10-14 mo | Tier 2 |
+| 9 | Tazkiyah Therapy | QSM-005 | MentalHealthAI | $4.0M | $70M (speculative) | 14-18 mo | Tier 2 |
+| 10 | Mizan Climate | QSM-035 | ClimateModeling | $3.8M | $48M (speculative) | 12-16 mo | Tier 2 |
+| 11 | Nur QKD | QSM-046 | QuantumCrypto | $5.5M | $95M (speculative) | 18-24 mo | Tier 3 |
+| 12 | Wasatiyyah Social | QSM-053 | SocialMediaAnalytics | $1.5M | $82M (speculative) | 8-10 mo | Tier 1 |
 
 ---
 
@@ -97,8 +99,8 @@ class TawhidComplianceEngine:
 #### Commercial Aspects
 
 **Market Opportunity:**
-- **TAM:** $47B (global compliance software by 2028)
-- **SAM:** $12B (AI governance & alignment specifically)
+- **TAM:** $47B (industry estimate, not validated for this product)
+- **SAM:** $12B (industry estimate, not validated for this product)
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 
@@ -153,8 +155,8 @@ class FurqanMisinformationDetector:
 #### Commercial Aspects
 
 **Market Opportunity:**
-- **TAM:** $23B (content moderation & fact-checking)
-- **SAM:** $8B (misinformation detection specifically)
+- **TAM:** $23B (industry estimate, not validated for this product)
+- **SAM:** $8B (industry estimate, not validated for this product)
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 - **Pricing:** Per-API-call model at 10x standard classification rates
 
@@ -212,8 +214,8 @@ class RizqSupplyChainRouter:
 #### Commercial Aspects
 
 **Market Opportunity:**
-- **TAM:** $37B (supply chain optimization software by 2028)
-- **SAM:** $14B (last-mile delivery specifically)
+- **TAM:** $37B (industry estimate, not validated for this product)
+- **SAM:** $14B (industry estimate, not validated for this product)
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 - **Revenue Model:** Per-shipment pricing + enterprise licensing
 
@@ -278,8 +280,8 @@ class JamaahConsensusProtocol:
 #### Commercial Aspects
 
 **Market Opportunity:**
-- **TAM:** $67B (blockchain enterprise market by 2027)
-- **SAM:** $18B (consensus protocols specifically)
+- **TAM:** $67B (industry estimate, not validated for this product)
+- **SAM:** $18B (industry estimate, not validated for this product)
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 - **Revenue Model:** Licensing to blockchain platforms, consortium networks
 
@@ -315,7 +317,7 @@ class JamaahConsensusProtocol:
 | Metric | Value |
 |--------|-------|
 | **Total Investment Required** | $28.8M |
-| **Combined ARR (Year 3)** | $1.03B |
+| **Combined ARR (Year 3)** | $1.03B (SPECULATIVE - not validated) |
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 

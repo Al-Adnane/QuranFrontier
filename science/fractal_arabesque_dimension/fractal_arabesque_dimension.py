@@ -334,3 +334,14 @@ if __name__ == "__main__":
     for pname, config in PATTERN_IFS.items():
         ifs_p = ArabesqueIFS(pname, config["maps"])
         print(f"    {pname:25s}: symmetry={config['symmetry_order']:2d}, H_d = {ifs_p.hausdorff_dimension_theory():.4f}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

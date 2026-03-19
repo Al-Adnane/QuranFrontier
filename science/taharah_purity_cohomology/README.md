@@ -1,7 +1,7 @@
 # Taharah Purity Cohomology Theory
 
 **Model ID:** QSM-023  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Quantum error correction where errors are cohomology classes and correction is f
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current QEC uses syndrome measurement. Taharah theory provides cohomological framework for error classification and correction |
+| **Why Novel** | Current QEC uses syndrome measurement. Taharah theory provides cohomological framework for error classification and correction |
 | **Existing Gap** | No quantum error correction uses Deligne cohomology for purification |
 
-**Testable Prediction:** Taharah-QEC achieves 10x lower logical error rates than surface codes at same physical error rate
+**Testable Prediction:** Taharah-QEC may achieve lower logical error rates than surface codes at same physical error rate (hypothesis)
 
 ---
 

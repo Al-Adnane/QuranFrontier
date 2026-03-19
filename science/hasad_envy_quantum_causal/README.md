@@ -1,7 +1,7 @@
 # Hasad Envy Quantum Causal History
 
 **Model ID:** QSM-044  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Quantum error mitigation inspired by hasad protection - protecting quantum state
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current QEC uses redundancy. Hasad theory provides projection-based protection against trace-decreasing channels |
+| **Why Novel** | Current QEC uses redundancy. Hasad theory provides projection-based protection against trace-decreasing channels |
 | **Existing Gap** | No quantum error mitigation uses envy-inspired subspace protection |
 
-**Testable Prediction:** Hasad-protection extends quantum coherence time by 10x in NISQ devices vs standard error mitigation
+**Testable Prediction:** Hasad-protection may extend quantum coherence time in NISQ devices compared to standard error mitigation (hypothesis)
 
 ---
 

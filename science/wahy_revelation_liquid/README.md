@@ -1,7 +1,7 @@
 # Wahy Revelation Liquid Tensor Theory
 
 **Model ID:** QSM-036  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Translation systems using perfectoid tilting - achieving lossless translation be
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current translation uses statistical/neural methods with inherent loss. Wahy theory provides mathematical framework for perfect translation via tilting |
+| **Why Novel** | Current translation uses statistical/neural methods with inherent loss. Wahy theory provides mathematical framework for perfect translation via tilting |
 | **Existing Gap** | No NLP theory uses perfectoid spaces for translation |
 
-**Testable Prediction:** Perfectoid-translation achieves 99% semantic preservation between Arabic-Chinese vs 70% for best transformer models
+**Testable Prediction:** Perfectoid-translation may achieve improved semantic preservation between Arabic-Chinese compared to best transformer models (hypothesis)
 
 ---
 

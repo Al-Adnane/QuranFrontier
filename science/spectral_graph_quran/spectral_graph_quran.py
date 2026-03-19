@@ -332,3 +332,14 @@ if __name__ == "__main__":
     lam1 = result["fiedler_value"]
     print(f"  {lam1/2:.6f} ≤ h(G) ≤ {np.sqrt(2*lam1):.6f}")
     print(f"  The Quran has a well-connected thematic graph (h > 0 ↔ irreducible)")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

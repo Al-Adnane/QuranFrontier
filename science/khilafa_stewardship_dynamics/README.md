@@ -1,7 +1,7 @@
 # Khilafa Stewardship Control Theory
 
 **Model ID:** QSM-009  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI systems with built-in accountability constraints - autonomous operation withi
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | AI alignment currently uses either hard constraints (brittle) or soft rewards (unreliable). Khilafa theory provides principled middle ground |
+| **Why Novel** | AI alignment currently uses either hard constraints (brittle) or soft rewards (unreliable). Khilafa theory provides principled middle ground |
 | **Existing Gap** | No control theory combines stochastic autonomy with chance-constrained accountability |
 
-**Testable Prediction:** Khilafa-AI maintains alignment under distributional shift where reward-based methods fail catastrophically
+**Testable Prediction:** Khilafa-AI may maintain alignment under distributional shift where reward-based methods fail (hypothesis)
 
 ---
 

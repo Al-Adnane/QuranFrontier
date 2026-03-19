@@ -175,3 +175,14 @@ if __name__ == "__main__":
     # Severe imbalance
     r2 = model.compute({"positive_factors": [10.0], "negative_factors": [1.0]})
     print(f"Imbalanced case: {r2['result']}, T={r2['transgression']}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

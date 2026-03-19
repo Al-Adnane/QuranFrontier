@@ -1,7 +1,7 @@
 # Wahy Revelation Information Theory
 
 **Model ID:** QSM-015  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Quantum communication systems using topological invariants for noise-immune tran
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current quantum communication suffers from decoherence. Wahy theory provides topological protection mechanism |
+| **Why Novel** | Current quantum communication suffers from decoherence. Wahy theory provides topological protection mechanism |
 | **Existing Gap** | No quantum communication theory uses TQFT for channel construction |
 
-**Testable Prediction:** Wahy-channels maintain >99% fidelity at distances/conditions where standard quantum channels decohere completely
+**Testable Prediction:** Wahy-channels may maintain high fidelity at distances/conditions where standard quantum channels decohere (hypothesis)
 
 ---
 

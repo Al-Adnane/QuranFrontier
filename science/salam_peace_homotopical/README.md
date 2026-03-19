@@ -1,7 +1,7 @@
 # Salam Peace Homotopical Type Theory
 
 **Model ID:** QSM-060  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Conflict resolution frameworks using homotopical truncation - reducing higher-or
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current conflict resolution addresses surface issues. Salam theory provides homotopical framework for eliminating higher-order conflict structure |
+| **Why Novel** | Current conflict resolution addresses surface issues. Salam theory provides homotopical framework for eliminating higher-order conflict structure |
 | **Existing Gap** | No conflict theory uses homotopy type theory |
 
-**Testable Prediction:** HITT-resolution achieves 75% long-term peace vs 30% for standard mediation in intractable conflicts
+**Testable Prediction:** HITT-resolution may achieve improved long-term peace compared to standard mediation in intractable conflicts (hypothesis)
 
 ---
 

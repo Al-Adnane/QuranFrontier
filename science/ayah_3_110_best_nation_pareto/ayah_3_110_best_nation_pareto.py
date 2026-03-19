@@ -100,3 +100,22 @@ class Ayah3110BestNationPareto:
         
         valid = all(c["passed"] for c in checks)
         return {"valid": valid, "checks": checks, "model_id": self.model_id}
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os, re
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            src = getattr(self, 'islamic_source', '')
+            m = re.search(r'(\d+):(\d+)', src)
+            if m:
+                surah, ayah = int(m.group(1)), int(m.group(2))
+                verse = cc.get_verse(surah, ayah)
+                qiraat = cc.get_qiraat_variants(f"{surah}:{ayah}")
+                asbab = cc.get_asbab(f"{surah}:{ayah}")
+                return {'verse': verse, 'qiraat_variants': qiraat, 'asbab': asbab}
+            return {}
+        except Exception:
+            return {}

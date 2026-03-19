@@ -1,7 +1,7 @@
 # Hijrah Migration Floer Homology
 
 **Model ID:** QSM-032  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -65,10 +65,10 @@ AI systems computing optimal migration trajectories for refugees - minimizing su
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current migration policy uses economic/demographic models. Hijrah theory provides geometric framework for optimal sacred/secular migration path planning |
+| **Why Novel** | Current migration policy uses economic/demographic models. Hijrah theory provides geometric framework for optimal sacred/secular migration path planning |
 | **Existing Gap** | No migration theory uses Floer homology for trajectory optimization |
 
-**Testable Prediction:** Floer-optimized migration paths show 40% higher successful integration rates and 50% lower mortality vs standard humanitarian routing
+**Testable Prediction:** Floer-optimized migration paths may show improved successful integration rates and reduced mortality compared to standard humanitarian routing (hypothesis)
 
 ---
 

@@ -179,3 +179,14 @@ if __name__ == "__main__":
     model = HijrahMigrationOptimizer()
     r = model.compute({"push_factors": {"oppression": 0.80}, "resources": 0.70})
     print(f"Optimal: {r['optimal_destination']}, Score: {r['migration_score']}, Ruling: {r['hijrah_ruling']}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

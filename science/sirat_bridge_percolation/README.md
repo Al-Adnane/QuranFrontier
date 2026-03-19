@@ -1,7 +1,7 @@
 # Sirat Bridge Percolation Theory
 
 **Model ID:** QSM-022  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Early warning systems for critical transitions (financial crashes, ecosystem col
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current early warning systems use variance/correlation. Sirat theory provides percolation-based threshold detection with sharp phase transition |
+| **Why Novel** | Current early warning systems use variance/correlation. Sirat theory provides percolation-based threshold detection with sharp phase transition |
 | **Existing Gap** | No risk assessment uses percolation threshold for moral/ethical system collapse |
 
-**Testable Prediction:** Sirat-indicators predict financial crashes 6-12 months earlier than standard systemic risk measures
+**Testable Prediction:** Sirat-indicators may predict financial crashes earlier than standard systemic risk measures (hypothesis)
 
 ---
 

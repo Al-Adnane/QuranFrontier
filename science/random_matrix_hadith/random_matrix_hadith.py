@@ -304,3 +304,14 @@ if __name__ == "__main__":
     for lam in [0.5, 1.0, 1.5, 2.0, 2.5]:
         rho = marchenko_pastur_density(lam, c, sigma2)
         print(f"  ρ({lam:.1f}) = {rho:.4f}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

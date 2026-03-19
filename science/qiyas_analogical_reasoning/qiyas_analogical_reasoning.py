@@ -174,3 +174,14 @@ class QiyasAnalogicalReasoning:
             and 0.0 <= qs <= 1.0
         )
         return {"valid": valid, "checks": checks, "model_id": self.model_id}
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

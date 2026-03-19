@@ -157,3 +157,14 @@ if __name__ == "__main__":
     model = TawakkulTrustDecision()
     r = model.compute({"preparation_effort": 0.85, "outcome_attachment": 0.20, "contentment": 0.80})
     print(f"Tawakkul: {r['tawakkul_score']}, Level: {r['tawakkul_description']}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

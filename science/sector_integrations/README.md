@@ -14,11 +14,13 @@ See VERIFICATION_STATUS.md for complete audit.
 
 **10 Industry Sectors with Validated Integration Pathways**
 
+> **⚠️ SPECULATIVE PROJECTIONS**: The revenue, market size, and ARR figures in this document are SPECULATIVE and have NOT been validated. No market research, customer validation, or financial due diligence has been conducted. These are hypothetical projections for planning purposes only.
+
 ---
 
 ## Sector Overview
 
-| Sector | Primary QSM | Innovation | Market Size | ARR (Y3) |
+| Sector | Primary QSM | Innovation | Market Size (industry estimate) | ARR (Y3) (speculative) |
 |--------|-------------|------------|-------------|----------|
 | Biotechnology | QSM-003 (Fitra) | Topological cell identity | $280B | $85M |
 | Energy | QSM-004 (Rizq) | 99.99% renewable delivery | $2.8T | $110M |
@@ -31,8 +33,8 @@ See VERIFICATION_STATUS.md for complete audit.
 | Transportation | QSM-004 (Rizq) | 40% fewer vehicles | $2.2T | $82M |
 | Telecommunications | QSM-046 (Nur) | 1000x QKD distances | $900B | $95M |
 
-**Total Addressable Market: $12.8T**
-**Combined ARR Potential: $965M by Year 3**
+**Total Addressable Market: $12.8T (industry estimate, not validated)**
+**Combined ARR Potential: $965M by Year 3 (SPECULATIVE - not validated)**
 
 ---
 
@@ -62,7 +64,7 @@ Platform: Topologically-Guided Cellular Reprogramming
 - Enables "reversible differentiation" - cells return to original state on demand
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 
-- **Market Size:** $62B (synthetic biology 2026) → $280B by 2035
+- **Market Size:** $62B (synthetic biology 2026) → $280B by 2035 (industry estimate, not validated for this product)
 - **Competitive Advantage:** 
   - 10x higher reprogramming efficiency vs Yamanaka factors
   - Zero tumorigenesis (topological constraints prevent dedifferentiation)
@@ -103,7 +105,7 @@ Energy Grid Manifold with:
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 
-- **Market Size:** $2.8T (global energy infrastructure)
+- **Market Size:** $2.8T (global energy infrastructure) (industry estimate, not validated for this product)
 - **Competitive Advantage:**
   - 40% fewer resources than deterministic protocols
   - Early warning for grid failures (Mizan stability analysis)
@@ -144,7 +146,7 @@ Platform: Cohomological Self-Healing Metamaterials
 - Ihsan fractons enable on-demand property switching (stiff ↔ flexible)
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 
-- **Market Size:** $145B (advanced materials 2026) → $520B by 2035
+- **Market Size:** $145B (advanced materials 2026) → $520B by 2035 (industry estimate, not validated for this product)
 - **Competitive Advantage:**
   - 10x lower logical error rates in quantum materials
 <!-- REMOVED: Speculative claim - requires empirical validation -->
@@ -167,8 +169,8 @@ Platform: Cohomological Self-Healing Metamaterials
 
 | Metric | Value |
 |--------|-------|
-| **Total Addressable Market** | $12.8T |
-| **Combined ARR Potential (Y3)** | $965M |
+| **Total Addressable Market** | $12.8T (industry estimate, not validated) |
+| **Combined ARR Potential (Y3)** | $965M (SPECULATIVE - not validated) |
 | **Average Implementation Time** | 14 months |
 | **Total Investment Required** | $32.5M |
 <!-- REMOVED: Speculative claim - requires empirical validation -->

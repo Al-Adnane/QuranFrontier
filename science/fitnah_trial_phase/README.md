@@ -1,7 +1,7 @@
 # Fitnah Trial Phase Transition Theory
 
 **Model ID:** QSM-028  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Early warning systems for community moral collapse under fitnah stress - identif
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current radicalization models are deterministic. Fitnah theory captures stochastic nature of moral trials with phase transition prediction |
+| **Why Novel** | Current radicalization models are deterministic. Fitnah theory captures stochastic nature of moral trials with phase transition prediction |
 | **Existing Gap** | No social dynamics uses spin glass theory for moral phase transitions |
 
-**Testable Prediction:** Fitnah-indicators predict community radicalization 18 months before observable behavioral changes
+**Testable Prediction:** Fitnah-indicators may predict community radicalization before observable behavioral changes (hypothesis)
 
 ---
 

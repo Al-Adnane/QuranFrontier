@@ -1,7 +1,7 @@
 # Taghyir Change Stochastic Thermodynamics
 
 **Model ID:** QSM-058  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Policy design using taghyir thermodynamics - interventions targeting internal en
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current policy targets external conditions. Taghyir theory provides thermodynamic framework for internal-first change |
+| **Why Novel** | Current policy targets external conditions. Taghyir theory provides thermodynamic framework for internal-first change |
 | **Existing Gap** | No social policy uses large deviation theory for intervention design |
 
-**Testable Prediction:** Taghyir-interventions achieve 3x higher behavior change persistence vs standard nudging in RCTs
+**Testable Prediction:** Taghyir-interventions may achieve higher behavior change persistence compared to standard nudging in RCTs (hypothesis)
 
 ---
 

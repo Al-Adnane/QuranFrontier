@@ -1,7 +1,7 @@
 # Afiyah Wellness Sheaf-Theoretic Medicine
 
 **Model ID:** QSM-045  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -65,10 +65,10 @@ AI diagnostic systems using sheaf cohomology - detecting illness as gluing obstr
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current medicine treats organs/systems separately. Afiyah theory provides sheaf-theoretic framework for genuine holistic medicine |
+| **Why Novel** | Current medicine treats organs/systems separately. Afiyah theory provides sheaf-theoretic framework for genuine holistic medicine |
 | **Existing Gap** | No systems medicine uses sheaf cohomology for wellness characterization |
 
-**Testable Prediction:** Sheaf-medicine achieves 60% better outcomes in multi-system diseases (diabetes, autoimmune) vs standard specialist-based care
+**Testable Prediction:** Sheaf-medicine may achieve improved outcomes in multi-system diseases (diabetes, autoimmune) compared to standard specialist-based care (hypothesis)
 
 ---
 

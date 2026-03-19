@@ -1,7 +1,7 @@
 # Falah Success Tensor Network Theory
 
 **Model ID:** QSM-047  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Quantum ML optimizers using falah-inspired disentanglement - escaping local mini
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current optimizers get trapped in local minima. Falah theory provides tensor network framework for systematic landscape navigation |
+| **Why Novel** | Current optimizers get trapped in local minima. Falah theory provides tensor network framework for systematic landscape navigation |
 | **Existing Gap** | No optimization theory uses MERA disentanglers for local minimum escape |
 
-**Testable Prediction:** Falah-optimizers achieve global optimum in 90% of non-convex problems vs 40% for Adam/SGD
+**Testable Prediction:** Falah-optimizers may achieve global optimum more frequently in non-convex problems compared to Adam/SGD (hypothesis)
 
 ---
 

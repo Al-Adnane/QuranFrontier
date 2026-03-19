@@ -1,7 +1,7 @@
 # Fitra Topological Learning Theory
 
 **Model ID:** QSM-003  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI systems with topological priors that resist catastrophic forgetting - learnin
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Catastrophic forgetting remains unsolved in neural networks. Fitra theory provides topological mechanism for stability-plasticity balance |
+| **Why Novel** | Catastrophic forgetting remains unsolved in neural networks. Fitra theory provides topological mechanism for stability-plasticity balance |
 | **Existing Gap** | Current continual learning uses replay or parameter isolation; none leverage persistent topological invariants |
 
-**Testable Prediction:** Fitra-networks retain >90% of original task performance after 100 sequential tasks without replay
+**Testable Prediction:** Fitra-networks may retain high original task performance after many sequential tasks without replay (hypothesis)
 
 ---
 

@@ -14,7 +14,7 @@ Usage:
     modules = get_modules_for_verse("2:30")
 """
 
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Known Quran verse links for science modules
@@ -190,6 +190,83 @@ def get_coverage_stats() -> Dict[str, int]:
             sum(len(v) for v in QURAN_LINKS.values()) / max(1, len(QURAN_LINKS)), 2
         ),
     }
+
+
+def get_verse_arabic(surah: int, ayah: int) -> Optional[str]:
+    """Return Arabic text for a verse from the corpus.
+
+    Args:
+        surah: Surah number (1-114).
+        ayah: Ayah number.
+
+    Returns:
+        Arabic text string, or None if not found.
+    """
+    from science.corpus_bridge import get_corpus
+
+    return get_corpus().get_verse_arabic(surah, ayah)
+
+
+def get_verse_english(surah: int, ayah: int) -> Optional[str]:
+    """Return English translation for a verse from the corpus.
+
+    Args:
+        surah: Surah number (1-114).
+        ayah: Ayah number.
+
+    Returns:
+        English translation string, or None if not found.
+    """
+    from science.corpus_bridge import get_corpus
+
+    return get_corpus().get_verse_english(surah, ayah)
+
+
+def get_verses_for_module(module_name: str) -> List[Dict[str, Any]]:
+    """Return verse data (with text) linked to this module.
+
+    Each entry includes the verse key, Arabic text, and English
+    translation from the corpus.
+
+    Args:
+        module_name: Name of the science module (directory name).
+
+    Returns:
+        List of dicts with keys: verse_key, text_ar, text_en.
+        Returns empty list if the module is unknown.
+    """
+    from science.corpus_bridge import get_corpus
+
+    bridge = get_corpus()
+    verse_keys = QURAN_LINKS.get(module_name, [])
+    results = []
+    for vk in verse_keys:
+        parts = vk.split(":")
+        if len(parts) != 2:
+            continue
+        try:
+            surah, ayah = int(parts[0]), int(parts[1])
+        except ValueError:
+            continue
+        verse = bridge.get_verse(surah, ayah)
+        results.append({
+            "verse_key": vk,
+            "text_ar": verse.get("text_ar") if verse else None,
+            "text_en": verse.get("text_en") if verse else None,
+        })
+    return results
+
+
+def get_verses_for_module_keys(module_name: str) -> List[str]:
+    """Return list of verse keys linked to this module (legacy name).
+
+    Args:
+        module_name: Name of the science module (directory name).
+
+    Returns:
+        List of verse keys like ["2:30", "6:165"], or empty list if unknown.
+    """
+    return QURAN_LINKS.get(module_name, [])
 
 
 if __name__ == "__main__":

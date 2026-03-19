@@ -252,3 +252,14 @@ if __name__ == "__main__":
     print(f"\nSpiritual drag coefficient C_d = {C_d:.4f}")
     print(f"  (C_d > 1: riba-dominated, C_d < 1: zakat-dominated)")
     print(f"  This network is {'RIBA-dominated' if C_d > 1 else 'ZAKAT-dominated'}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

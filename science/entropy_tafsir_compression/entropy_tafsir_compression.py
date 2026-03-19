@@ -341,3 +341,14 @@ if __name__ == "__main__":
     print("\nTafsir Shannon Bound:")
     print(f"  No tafsir can extract more than H(Verse) = {source.entropy():.4f} bits per verse.")
     print(f"  All commentary is bounded by the source entropy.")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

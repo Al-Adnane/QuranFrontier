@@ -152,3 +152,39 @@ class QiraatMalikMaalikFatiha:
 
         valid = all(c["passed"] for c in checks)
         return {"valid": valid, "checks": checks, "model_id": self.model_id}
+
+    # ------------------------------------------------------------------
+    # Corpus-connected data retrieval
+    # ------------------------------------------------------------------
+
+    def get_corpus_data(self) -> Dict[str, Any]:
+        """Retrieve real corpus data for the Malik/Maalik variant at 1:4.
+
+        Returns
+        -------
+        dict with keys:
+            verse            : dict       — full verse record for 1:4.
+            qiraat_variants  : dict       — variant readings from the qiraat corpus.
+            traditions       : list[dict] — all 10 reading traditions.
+            hafs_text        : str        — Hafs reading text.
+            warsh_text       : str        — Warsh reading text.
+            note             : str        — scholarly note on the variant.
+        """
+        from science.corpus_connector import CorpusConnector
+        cc = CorpusConnector()
+        verse = cc.get_verse(1, 4)
+        variants = cc.get_qiraat_variants("1:4")
+        traditions = cc.get_qiraat_traditions()
+
+        readings = variants.get("variant_readings", {})
+        hafs_text = readings.get("hafs", {}).get("text", "")
+        warsh_text = readings.get("warsh", {}).get("text", "")
+
+        return {
+            "verse": verse,
+            "qiraat_variants": variants,
+            "traditions": traditions,
+            "hafs_text": hafs_text,
+            "warsh_text": warsh_text,
+            "note": variants.get("note", ""),
+        }

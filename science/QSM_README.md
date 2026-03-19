@@ -1,9 +1,11 @@
 # Quran Frontier Science
 
-**Project:** QuranFrontier  
-**Version:** 1.0  
-**Date:** 2026-03-18  
+**Project:** QuranFrontier
+**Version:** 1.0
+**Date:** 2026-03-18
 **Total Models:** 60 Quranic Scientific Models (QSM-001 through QSM-060)
+
+> **⚠️ RESEARCH AGENDA**: These are theoretical frameworks, not validated implementations. No empirical testing has been completed. See ACTUAL_STATUS_REPORT.md for honest assessment.
 
 ---
 
@@ -66,12 +68,12 @@ Quran_Frontier_Science/
 | Metric | Value |
 |--------|-------|
 | **Total Models** | 60 |
-| **Fully Documented** | 60 (100%) |
+| **Documented** | 60 (100%) |
 | **With Testable Predictions** | 60 (100%) |
 | **Falsifiable** | 60 (100%) |
 | **Mathematical Frameworks** | 40+ distinct frameworks |
 | **Application Domains** | 25+ domains |
-| **Total Estimated Cost** | ~$150M - $200M (all models) |
+| **Estimated Cost** | $150M-200M+ (speculative, requires validation) |
 | **Total Timeline** | 60 months (5 years) for complete verification |
 
 ---

@@ -129,3 +129,34 @@ class AsbabSafaaMarwaRitualChain:
 
         valid = all(c["passed"] for c in checks)
         return {"valid": valid, "checks": checks, "model_id": self.model_id}
+
+    # ------------------------------------------------------------------
+    # Corpus-connected data retrieval
+    # ------------------------------------------------------------------
+
+    def get_corpus_data(self) -> Dict[str, Any]:
+        """Retrieve real corpus data for the asbab of 2:158 (Safa/Marwa).
+
+        Returns
+        -------
+        dict with keys:
+            verse       : dict — full verse record for 2:158.
+            text_ar     : str  — Arabic text of the verse.
+            text_en     : str  — English translation.
+            asbab       : dict — asbab al-nuzul entry for 2:158.
+            occasion    : str  — occasion of revelation narrative.
+            source      : str  — scholarly source for the asbab.
+        """
+        from science.corpus_connector import CorpusConnector
+        cc = CorpusConnector()
+        verse = cc.get_verse(2, 158)
+        asbab = cc.get_asbab("2:158")
+
+        return {
+            "verse": verse,
+            "text_ar": verse.get("text_ar", ""),
+            "text_en": verse.get("text_en", ""),
+            "asbab": asbab,
+            "occasion": asbab.get("occasion", ""),
+            "source": asbab.get("source", ""),
+        }

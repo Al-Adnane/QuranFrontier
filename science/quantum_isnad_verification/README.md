@@ -1,7 +1,7 @@
 # Qisas Retribution Optimal Transport Theory
 
 **Model ID:** QSM-041  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI sentencing systems using qisas optimal transport - computing sentences that e
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current sentencing uses guidelines/statutory ranges. Qisas theory provides optimal transport framework for exact harm-justice balancing |
+| **Why Novel** | Current sentencing uses guidelines/statutory ranges. Qisas theory provides optimal transport framework for exact harm-justice balancing |
 | **Existing Gap** | No criminal justice uses entropic optimal transport for sentencing |
 
-**Testable Prediction:** Qisas-sentencing reduces recidivism by 45% vs guideline-based sentencing in randomized controlled trials
+**Testable Prediction:** Qisas-sentencing may reduce recidivism compared to guideline-based sentencing in randomized controlled trials (hypothesis)
 
 ---
 

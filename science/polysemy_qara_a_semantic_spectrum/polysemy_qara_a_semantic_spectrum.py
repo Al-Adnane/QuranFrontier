@@ -165,3 +165,34 @@ class PolysemyQaraASemanticSpectrum:
 
         valid = all(c["passed"] for c in checks)
         return {"valid": valid, "checks": checks, "model_id": self.model_id}
+
+    # ------------------------------------------------------------------
+    # Corpus-connected data retrieval
+    # ------------------------------------------------------------------
+
+    def get_corpus_data(self) -> Dict[str, Any]:
+        """Retrieve real corpus data for the root qara'a (قرأ).
+
+        Returns
+        -------
+        dict with keys:
+            verse_96_1       : dict       — verse record for Al-Alaq 96:1 ('Iqra').
+            root_derivations : list[dict] — all word-corpus entries for root قرأ.
+            derivation_count : int        — number of word tokens with this root.
+            word_occurrences : list[dict] — occurrences of the exact word 'قرأ'.
+            search_hits      : list[dict] — verses containing 'ٱقْرَأْ'.
+        """
+        from science.corpus_connector import CorpusConnector
+        cc = CorpusConnector()
+        verse = cc.get_verse(96, 1)
+        root_derivs = cc.get_root_derivations("قرأ")
+        word_occ = cc.get_word_occurrences("قرأ")
+        search_hits = cc.search_arabic("ٱقْرَأْ")
+
+        return {
+            "verse_96_1": verse,
+            "root_derivations": root_derivs,
+            "derivation_count": len(root_derivs),
+            "word_occurrences": word_occ,
+            "search_hits": search_hits,
+        }

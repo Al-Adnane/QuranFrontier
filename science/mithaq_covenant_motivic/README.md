@@ -1,7 +1,7 @@
 # Mithaq Covenant Motivic Theory
 
 **Model ID:** QSM-031  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -65,10 +65,10 @@ Neuroimaging protocols detecting motivic invariants in human cognition - fMRI/EE
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current cognitive science of religion uses memetic or byproduct theories. Mithaq theory provides mathematical framework for genuine universals detectable through motivic invariants |
+| **Why Novel** | Current cognitive science of religion uses memetic or byproduct theories. Mithaq theory provides mathematical framework for genuine universals detectable through motivic invariants |
 | **Existing Gap** | No cognitive theory uses motivic cohomology for universal cognition detection |
 
-**Testable Prediction:** Mithaq-signatures appear in fMRI across all cultures during transcendence experiences, even in self-declared atheists, with p < 10^{-6}
+**Testable Prediction:** Mithaq-signatures may appear in fMRI across cultures during transcendence experiences (hypothesis)
 
 ---
 

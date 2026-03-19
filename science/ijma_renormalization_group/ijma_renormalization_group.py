@@ -273,3 +273,14 @@ if __name__ == "__main__":
     print(f"\n  At T_c = {T_c:.2f}, opinion clusters are scale-free —")
     print(f"  any minority opinion can nucleate a majority given sufficient coupling.")
     print(f"  This is the mathematical foundation of ijma' formation.")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

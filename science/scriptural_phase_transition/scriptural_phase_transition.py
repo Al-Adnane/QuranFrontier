@@ -333,3 +333,14 @@ if __name__ == "__main__":
     print(f"\nMost thermodynamically stable qiraat: {most_stable}")
     print("  (This variant preserves the network's critical behavior most robustly —")
     print("   the 'thermodynamically natural' reading of the canonical text.)")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

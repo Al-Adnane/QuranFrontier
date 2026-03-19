@@ -1,7 +1,7 @@
 # Mizan Balance Optimization Theory
 
 **Model ID:** QSM-014  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Earth system management maintaining Pareto balance across ecological, economic, 
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current sustainability uses single-objective or weighted approaches. Mizan theory maintains true Pareto balance |
+| **Why Novel** | Current sustainability uses single-objective or weighted approaches. Mizan theory maintains true Pareto balance |
 | **Existing Gap** | No planetary boundary framework uses adaptive multi-objective optimization with transgression detection |
 
-**Testable Prediction:** Mizan-management achieves sustainable outcomes where single-objective optimization causes boundary collapse
+**Testable Prediction:** Mizan-management may achieve sustainable outcomes where single-objective optimization causes boundary collapse (hypothesis)
 
 ---
 

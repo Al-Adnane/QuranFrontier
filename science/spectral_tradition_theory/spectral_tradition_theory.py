@@ -466,3 +466,14 @@ if __name__ == "__main__":
     print("  territories of meaning that no existing tradition has fully developed.")
     print("  The noncommutative translation algebra shows that cross-tradition")
     print("  concept transfer loses meaning along indirect paths.")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

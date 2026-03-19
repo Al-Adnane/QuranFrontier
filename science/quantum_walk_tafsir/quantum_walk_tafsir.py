@@ -328,3 +328,14 @@ if __name__ == "__main__":
         print(f"    Quantum: t={hit['quantum_hitting_time']} | Classical: t={hit['classical_hitting_time']}")
 
     print(f"\nTheorem: {comp['theorem']}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

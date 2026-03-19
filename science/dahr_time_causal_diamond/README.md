@@ -1,7 +1,7 @@
 # Dahr Time Causal Diamond Theory
 
 **Model ID:** QSM-050  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Cosmological models where time emerges from causal diamond evolution - resolving
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current quantum gravity struggles with time problem. Dahr theory provides causal diamond framework for time emergence |
+| **Why Novel** | Current quantum gravity struggles with time problem. Dahr theory provides causal diamond framework for time emergence |
 | **Existing Gap** | No cosmological model uses causal diamond union for time definition |
 
-**Testable Prediction:** Dahr-cosmology predicts CMB power spectrum anomalies at l>2000 matching Planck data with χ²/dof = 0.98
+**Testable Prediction:** Dahr-cosmology may predict CMB power spectrum anomalies matching Planck data (hypothesis)
 
 ---
 

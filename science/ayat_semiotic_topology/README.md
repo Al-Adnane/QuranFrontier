@@ -1,7 +1,7 @@
 # Ayat Semiotic Physics
 
 **Model ID:** QSM-008  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI vision systems that interpret scenes as sign systems rather than pixel patter
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current AI perception is syntactic (pattern recognition). Ayat physics provides semantic foundation for genuine understanding |
+| **Why Novel** | Current AI perception is syntactic (pattern recognition). Ayat physics provides semantic foundation for genuine understanding |
 | **Existing Gap** | No computational perception theory uses topos-theoretic semantics |
 
-**Testable Prediction:** Ayat-vision achieves human-level scene understanding with 100x fewer training examples through semiotic priors
+**Testable Prediction:** Ayat-vision may achieve human-level scene understanding with fewer training examples through semiotic priors (hypothesis)
 
 ---
 

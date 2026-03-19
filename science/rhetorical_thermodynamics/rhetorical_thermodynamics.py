@@ -454,3 +454,14 @@ if __name__ == "__main__":
     print("  maximally expressive per unit of formal structure.")
     print("  The Fisher spectral gap at β_c is the quantitative signature of")
     print("  literary quality — wider gap = sharper phase transition = higher artistry.")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

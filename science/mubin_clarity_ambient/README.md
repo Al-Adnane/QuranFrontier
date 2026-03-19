@@ -1,7 +1,7 @@
 # Mubin Clarity Ambient Light Intensity Theory
 
 **Model ID:** QSM-057  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ NLP systems that optimize text for mubin-clarity - rewriting ambiguous texts to 
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current text simplification uses surface features. Mubin theory provides radiative transfer framework for semantic clarity |
+| **Why Novel** | Current text simplification uses surface features. Mubin theory provides radiative transfer framework for semantic clarity |
 | **Existing Gap** | No NLP uses ambient light theory for clarity measurement |
 
-**Testable Prediction:** Mubin-clarification achieves 80% comprehension improvement vs 35% for standard simplification on technical texts
+**Testable Prediction:** Mubin-clarification may achieve improved comprehension compared to standard simplification on technical texts (hypothesis)
 
 ---
 

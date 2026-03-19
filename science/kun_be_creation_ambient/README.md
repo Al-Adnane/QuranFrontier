@@ -1,7 +1,7 @@
 # Kun Be Creation Ambient Logic Theory
 
 **Model ID:** QSM-056  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Programming languages using kun-semantics - objects created through type-level i
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current object creation has runtime cost. Kun theory provides topos-theoretic framework for instant creation |
+| **Why Novel** | Current object creation has runtime cost. Kun theory provides topos-theoretic framework for instant creation |
 | **Existing Gap** | No type theory uses internal logic for zero-cost object creation |
 
-**Testable Prediction:** Kun-languages achieve 50% runtime reduction for object-heavy workloads vs Rust/Haskell
+**Testable Prediction:** Kun-languages may achieve runtime reduction for object-heavy workloads compared to Rust/Haskell (hypothesis)
 
 ---
 

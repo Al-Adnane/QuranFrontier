@@ -389,3 +389,14 @@ if __name__ == "__main__":
     result = functor.verify_mirror_symmetry(rulings, sheaves)
     print(f"  HF-Ext correlation: {result['hf_ext_correlation']:.4f}")
     print(f"  Mirror symmetry holds: {result['mirror_holds']}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

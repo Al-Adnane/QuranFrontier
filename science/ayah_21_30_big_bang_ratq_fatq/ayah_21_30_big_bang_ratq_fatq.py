@@ -129,3 +129,38 @@ class Ayah2130BigBangRatqFatq:
 
         valid = all(c["passed"] for c in checks)
         return {"valid": valid, "checks": checks, "model_id": self.model_id}
+
+    # ------------------------------------------------------------------
+    # Corpus-connected data retrieval
+    # ------------------------------------------------------------------
+
+    def get_corpus_data(self) -> Dict[str, Any]:
+        """Retrieve real corpus data for ayah 21:30 via CorpusConnector.
+
+        Returns
+        -------
+        dict with keys:
+            verse          : dict       — full verse record for 21:30.
+            text_ar        : str        — Arabic text.
+            text_en        : str        — English translation.
+            surah_verses   : int        — total verse count in surah 21.
+            keyword_hits   : list[dict] — verses containing 'رَتْقًا' or 'فَفَتَقْنَا'.
+        """
+        from science.corpus_connector import CorpusConnector
+        cc = CorpusConnector()
+        verse = cc.get_verse(21, 30)
+        surah_verses = cc.get_verses_by_surah(21)
+
+        # Search for key theological terms from this ayah
+        keyword_hits: list = []
+        for kw in ["رَتْقًا", "فَفَتَقْنَا"]:
+            hits = cc.search_arabic(kw)
+            keyword_hits.extend(hits)
+
+        return {
+            "verse": verse,
+            "text_ar": verse.get("text_ar", ""),
+            "text_en": verse.get("text_en", ""),
+            "surah_verses": len(surah_verses),
+            "keyword_hits": keyword_hits,
+        }

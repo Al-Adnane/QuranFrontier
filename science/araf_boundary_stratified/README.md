@@ -1,7 +1,7 @@
 # A'raf Boundary Stratified Space Theory
 
 **Model ID:** QSM-049  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI diagnostic systems for borderline cases - recognizing disease markers in pati
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current diagnostics fail on borderline cases. A'raf theory provides mathematical framework for singular locus recognition |
+| **Why Novel** | Current diagnostics fail on borderline cases. A'raf theory provides mathematical framework for singular locus recognition |
 | **Existing Gap** | No medical AI uses intersection homology for boundary case classification |
 
-**Testable Prediction:** A'raf-diagnostics achieves 85% accuracy on borderline cases vs 45% for standard classifiers
+**Testable Prediction:** A'raf-diagnostics may achieve improved accuracy on borderline cases compared to standard classifiers (hypothesis)
 
 ---
 

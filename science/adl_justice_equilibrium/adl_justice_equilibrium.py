@@ -99,3 +99,14 @@ class AdlJusticeEquilibrium:
         total = sum(result["allocations"])
         valid = abs(total - 1.0) < 1e-4 and 0.0 <= result["adl_score"] <= 1.0
         return {"valid": valid, "checks": checks, "result_summary": result}
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

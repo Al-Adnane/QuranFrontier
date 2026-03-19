@@ -415,3 +415,14 @@ if __name__ == "__main__":
     for cls, count in sorted(classes.items()):
         avg_lz = np.mean([r["lz_complexity"] for r in sweep if r["wolfram_class"] == cls])
         print(f"  {cls}: {count} rules, avg LZ={avg_lz:.4f}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

@@ -1,7 +1,7 @@
 # Sakinah Peace Equilibrium Dynamics
 
 **Model ID:** QSM-012  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Real-time brain state monitoring with Sakinah-optimized interventions that expan
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current mental health treats symptoms, not dynamical structure. Sakinah theory targets attractor landscape directly |
+| **Why Novel** | Current mental health treats symptoms, not dynamical structure. Sakinah theory targets attractor landscape directly |
 | **Existing Gap** | No computational psychiatry uses stochastic control for peace/tranquility optimization |
 
-**Testable Prediction:** Sakinah-neurofeedback achieves 3x longer remission in anxiety disorders vs standard protocols
+**Testable Prediction:** Sakinah-neurofeedback may achieve longer remission in anxiety disorders compared to standard protocols (hypothesis)
 
 ---
 

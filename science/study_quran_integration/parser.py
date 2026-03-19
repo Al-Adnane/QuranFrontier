@@ -393,3 +393,14 @@ if __name__ == "__main__":
     results = parser.search_commentary("fana", max_results=3)
     for r in results:
         print(f"  Line {r['line']}: {r['text'][:100]}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

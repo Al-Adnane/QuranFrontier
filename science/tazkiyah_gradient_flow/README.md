@@ -1,7 +1,7 @@
 # Tazkiyah Gradient Flow Psychology
 
 **Model ID:** QSM-005  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI therapy systems that compute optimal purification trajectories on patient's m
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current therapy lacks mathematical foundation for optimal intervention sequencing. Tazkiyah flow provides provably optimal paths |
+| **Why Novel** | Current therapy lacks mathematical foundation for optimal intervention sequencing. Tazkiyah flow provides provably optimal paths |
 | **Existing Gap** | No computational psychiatry model uses information geometric gradient flows for treatment planning |
 
-**Testable Prediction:** Tazkiyah-guided CBT shows 2x faster symptom reduction vs standard protocols in randomized trials
+**Testable Prediction:** Tazkiyah-guided CBT may show faster symptom reduction compared to standard protocols in randomized trials (hypothesis)
 
 ---
 

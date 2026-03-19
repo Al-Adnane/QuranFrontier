@@ -1,7 +1,7 @@
 # Qalb Heart Dynamical Systems Theory
 
 **Model ID:** QSM-021  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI systems that model emotional states as chaotic dynamics - providing optimal i
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current emotional AI uses static categories. Qalb theory captures dynamic, chaotic nature of emotional experience with control-theoretic intervention |
+| **Why Novel** | Current emotional AI uses static categories. Qalb theory captures dynamic, chaotic nature of emotional experience with control-theoretic intervention |
 | **Existing Gap** | No affective computing uses chaos control for emotional regulation |
 
-**Testable Prediction:** Qalb-based intervention reduces emotional dysregulation episodes by 60% vs CBT in borderline personality disorder
+**Testable Prediction:** Qalb-based intervention may reduce emotional dysregulation episodes compared to CBT in borderline personality disorder (hypothesis)
 
 ---
 

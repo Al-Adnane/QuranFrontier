@@ -1,7 +1,7 @@
 # Nur Divine Light Geometric Langlands Theory
 
 **Model ID:** QSM-046  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ QKD protocols using geometric Langlands correspondence - security guaranteed by 
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current QKD uses quantum mechanics alone. Nur theory provides number-theoretic security through Langlands duality - unbreakable even with unlimited quantum power |
+| **Why Novel** | Current QKD uses quantum mechanics alone. Nur theory provides number-theoretic security through Langlands duality - potentially more secure even with unlimited quantum power |
 | **Existing Gap** | No cryptographic protocol uses geometric Langlands for security |
 
-**Testable Prediction:** Nur-QKD achieves information-theoretic security with 1000x longer key distribution distances than BB84 protocol
+**Testable Prediction:** Nur-QKD may achieve information-theoretic security with longer key distribution distances than BB84 protocol (hypothesis)
 
 ---
 

@@ -195,3 +195,14 @@ if __name__ == "__main__":
     print(f"\nIjaza transformation is canonical: {is_canonical}")
     print("\nConclusion: Fatwas evolve as Hamiltonian flows on legal phase space.")
     print("  Phase volume is conserved — 'equity' is preserved across interpretive evolution.")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

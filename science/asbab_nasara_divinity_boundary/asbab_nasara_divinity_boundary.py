@@ -131,3 +131,19 @@ class AsbabNasaraDivinityBoundary:
 
         valid = all(c["passed"] for c in checks)
         return {"valid": valid, "checks": checks, "model_id": self.model_id}
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os, re
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            src = getattr(self, 'islamic_source', '')
+            m = re.search(r'(\d+):(\d+)', src)
+            if m:
+                verse_key = f"{m.group(1)}:{m.group(2)}"
+                return {'asbab': cc.get_asbab(verse_key)}
+            return {'asbab': {}}
+        except Exception:
+            return {}

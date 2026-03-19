@@ -1,7 +1,7 @@
 # Barzakh Information Horizon Theory
 
 **Model ID:** QSM-002  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Quantum neural networks with information-preserving module boundaries enabling p
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current modular AI suffers from either information silos or destructive interference. Barzakh theory provides optimal information exchange rate while preserving module integrity |
+| **Why Novel** | Current modular AI suffers from either information silos or destructive interference. Barzakh theory provides optimal information exchange rate while preserving module integrity |
 | **Existing Gap** | No theory characterizes optimal boundary conditions for information flow in composite quantum systems |
 
-**Testable Prediction:** Barzakh-structured QNNs maintain coherence 10-100x longer than standard modular architectures under identical noise
+**Testable Prediction:** Barzakh-structured QNNs may maintain coherence longer than standard modular architectures under identical noise (hypothesis)
 
 ---
 

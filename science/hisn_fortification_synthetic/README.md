@@ -1,7 +1,7 @@
 # Hisn Fortification Synthetic Differential Geometry
 
 **Model ID:** QSM-048  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Security systems that eliminate attack surfaces at infinitesimal level - vulnera
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current security patches known vulnerabilities. Hisn theory provides framework for eliminating vulnerability formation at infinitesimal level |
+| **Why Novel** | Current security patches known vulnerabilities. Hisn theory provides framework for eliminating vulnerability formation at infinitesimal level |
 | **Existing Gap** | No cybersecurity uses synthetic differential geometry for attack surface modeling |
 
-**Testable Prediction:** Hisn-security shows zero-day vulnerability rate 95% lower than standard hardening under identical attack conditions
+**Testable Prediction:** Hisn-security may show reduced zero-day vulnerability rate compared to standard hardening under identical attack conditions (hypothesis)
 
 ---
 

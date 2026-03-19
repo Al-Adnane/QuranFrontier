@@ -1,7 +1,7 @@
 # Qarin Companion Higher Gauge Theory
 
 **Model ID:** QSM-051  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Multi-agent AI systems where adversarial agents are bound through higher gauge c
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current multi-agent systems eliminate adversaries. Qarin theory provides framework for binding adversaries through higher structure |
+| **Why Novel** | Current multi-agent systems eliminate adversaries. Qarin theory provides framework for binding adversaries through higher structure |
 | **Existing Gap** | No multi-agent theory uses 2-connections for adversarial binding |
 
-**Testable Prediction:** Qarin-binding achieves 99% adversarial neutralization with 70% less computational cost than adversarial training
+**Testable Prediction:** Qarin-binding may achieve high adversarial neutralization with less computational cost than adversarial training (hypothesis)
 
 ---
 

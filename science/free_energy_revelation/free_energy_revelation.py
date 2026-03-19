@@ -397,3 +397,14 @@ if __name__ == "__main__":
     print("  1. Direction: top-down (Ruh→Aql→Nafs) not bottom-up")
     print("  2. Precision ratio: >5.0 (Ruh precision dominates Nafs precision)")
     print("  3. Free energy: rapid stable reduction (not monotone drift)")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

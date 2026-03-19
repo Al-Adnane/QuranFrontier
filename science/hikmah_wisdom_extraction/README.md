@@ -1,7 +1,7 @@
 # Hikmah Wisdom Extraction Framework
 
 **Model ID:** QSM-011  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI systems that extract wisdom (not just patterns) from data through renormaliza
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current ML extracts correlations, not wisdom. Hikmah framework provides mathematical basis for genuine insight extraction |
+| **Why Novel** | Current ML extracts correlations, not wisdom. Hikmah framework provides mathematical basis for genuine insight extraction |
 | **Existing Gap** | No ML theory uses renormalization group for insight/wisdom characterization |
 
-**Testable Prediction:** Hikmah-AI discovers physical laws from raw data with 10x less data than symbolic regression methods
+**Testable Prediction:** Hikmah-AI may discover physical laws from raw data with less data than symbolic regression methods (hypothesis)
 
 ---
 

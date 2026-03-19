@@ -1,7 +1,7 @@
 # Furqan Discrimination Learning Theory
 
 **Model ID:** QSM-034  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI misinformation detection systems using Furqan kernel - achieving optimal trut
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current misinformation detection uses supervised learning with massive datasets. Furqan theory provides optimal kernel achieving maximum margin with minimal data |
+| **Why Novel** | Current misinformation detection uses supervised learning with massive datasets. Furqan theory provides optimal kernel achieving maximum margin with minimal data |
 | **Existing Gap** | No classification theory uses NTK with revelation-inspired augmentation |
 
-**Testable Prediction:** Furqan-classifiers achieve 95% accuracy on misinformation with 100x fewer labeled examples than transformer-based detectors
+**Testable Prediction:** Furqan-classifiers may achieve high accuracy on misinformation with fewer labeled examples than transformer-based detectors (hypothesis)
 
 ---
 

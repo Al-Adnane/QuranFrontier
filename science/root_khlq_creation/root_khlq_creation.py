@@ -108,3 +108,48 @@ class RootKhlqCreation:
         
         valid = all(c["passed"] for c in checks)
         return {"valid": valid, "checks": checks, "model_id": self.model_id}
+
+    # ------------------------------------------------------------------
+    # Corpus-connected data retrieval
+    # ------------------------------------------------------------------
+
+    def get_corpus_data(self) -> Dict[str, Any]:
+        """Retrieve real corpus data for root خ-ل-ق via CorpusConnector.
+
+        Returns
+        -------
+        dict with keys:
+            root             : str        — the trilateral root.
+            root_in_database : bool       — whether the root exists in the morphological DB.
+            derivation_count : int        — number of word tokens derived from this root.
+            derivations      : list[dict] — all word-corpus entries for this root.
+            sample_verses    : list[dict] — up to 10 unique verses containing this root.
+        """
+        from science.corpus_connector import CorpusConnector
+        cc = CorpusConnector()
+        root = "خلق"
+        derivations = cc.get_root_derivations(root)
+        root_in_db = cc.root_exists(root)
+
+        # Collect unique verses (by verse_key) for a sample
+        seen_keys: set = set()
+        sample_verses: list = []
+        for d in derivations:
+            vk = d.get("verse_key", "")
+            if vk and vk not in seen_keys:
+                seen_keys.add(vk)
+                parts = vk.split(":")
+                if len(parts) == 2:
+                    verse = cc.get_verse(int(parts[0]), int(parts[1]))
+                    if verse:
+                        sample_verses.append(verse)
+                if len(sample_verses) >= 10:
+                    break
+
+        return {
+            "root": root,
+            "root_in_database": root_in_db,
+            "derivation_count": len(derivations),
+            "derivations": derivations,
+            "sample_verses": sample_verses,
+        }

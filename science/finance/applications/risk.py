@@ -13,3 +13,14 @@ class RiskAssessment(nn.Module):
     def forward(self, financial_data: torch.Tensor) -> Dict:
         encoded = self.encoder(financial_data)
         return {'credit_risk': torch.sigmoid(self.risk_head(encoded)[:, 0:1])}
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

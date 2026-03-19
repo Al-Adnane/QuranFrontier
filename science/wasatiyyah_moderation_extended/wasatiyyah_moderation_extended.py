@@ -152,3 +152,14 @@ if __name__ == "__main__":
     model = WasatiyyahModerationIndex()
     r = model.compute({"positions": {"generosity": 0.50, "anger": 0.80, "humility": 0.45}})
     print(f"Moderation: {r['moderation_index']}, Extreme: {r['extreme_positions']}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

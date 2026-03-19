@@ -1,7 +1,7 @@
 # Sidrat Al-Muntaha Boundary Topology
 
 **Model ID:** QSM-020  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI systems with explicit modeling of their own epistemic boundaries - knowing wh
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current AI has no formal notion of epistemic boundary. Sidrat theory provides derived geometric framework for modeling knowledge limits |
+| **Why Novel** | Current AI has no formal notion of epistemic boundary. Sidrat theory provides derived geometric framework for modeling knowledge limits |
 | **Existing Gap** | No AI epistemology uses derived algebraic geometry for boundary modeling |
 
-**Testable Prediction:** Sidrat-AI shows 80% reduction in hallucination on out-of-distribution queries vs standard LLMs
+**Testable Prediction:** Sidrat-AI may show reduced hallucination on out-of-distribution queries compared to standard LLMs (hypothesis)
 
 ---
 

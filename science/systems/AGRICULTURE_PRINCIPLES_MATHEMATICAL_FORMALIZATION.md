@@ -2462,5 +2462,5 @@ Y_final = Stand_P4 × ∑[Grain_weight(t) × Stage_efficiency(t)]
 - Algorithms: 3 complete pseudocode implementations
 - Validation: 35+ quantitative metrics
 - Integration: All 4 principles mathematically linked
-- Rigor Level: Production-ready, publishable scientific standard
+- Rigor Level: Theoretical framework (not validated)
 

@@ -1,7 +1,7 @@
 # Mizan Balance Non-Abelian Hodge Theory
 
 **Model ID:** QSM-035  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Earth system models using Higgs bundle stability - detecting tipping points as s
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current climate models use differential equations without geometric stability theory. Mizan theory provides Higgs bundle framework for planetary boundary detection |
+| **Why Novel** | Current climate models use differential equations without geometric stability theory. Mizan theory provides Higgs bundle framework for planetary boundary detection |
 | **Existing Gap** | No Earth system model uses non-Abelian Hodge theory for stability analysis |
 
-**Testable Prediction:** Mizan-analysis predicts climate tipping points 5-10 years earlier than standard early warning signals
+**Testable Prediction:** Mizan-analysis may predict climate tipping points earlier than standard early warning signals (hypothesis)
 
 ---
 

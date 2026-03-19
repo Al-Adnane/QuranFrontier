@@ -1,7 +1,7 @@
 # Ni'mah Gratitude Amplification Theory
 
 **Model ID:** QSM-027  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Digital therapeutics that optimize gratitude interventions to trigger self-susta
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current gratitude research is correlational. Ni'mah theory provides causal feedback model with testable amplification dynamics |
+| **Why Novel** | Current gratitude research is correlational. Ni'mah theory provides causal feedback model with testable amplification dynamics |
 | **Existing Gap** | No positive psychology uses control theory for gratitude amplification |
 
-**Testable Prediction:** Ni'mah-interventions show 3x faster depression remission vs standard gratitude journaling through optimized feedback timing
+**Testable Prediction:** Ni'mah-interventions may show faster depression remission compared to standard gratitude journaling through optimized feedback timing (hypothesis)
 
 ---
 

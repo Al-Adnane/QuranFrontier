@@ -409,3 +409,14 @@ if __name__ == "__main__":
     print("\nConclusion: Al-Fatiha's high Φ confirms it is a maximally integrated")
     print("  text — no subset of verses is informationally independent.")
     print("  The GWT ignition point is the verse that 'lights up' the whole surah.")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

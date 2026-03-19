@@ -12,7 +12,7 @@ See VERIFICATION_STATUS.md for complete audit.
 
 # 🔬 QSM Fusion Opportunities
 
-<!-- REMOVED: Speculative claim - requires empirical validation -->
+> **⚠️ SPECULATIVE PROJECTIONS**: The revenue, market size, and ARR figures in this document are SPECULATIVE and have NOT been validated. No market research, customer validation, or financial due diligence has been conducted. These are hypothetical projections for planning purposes only.
 
 ---
 
@@ -67,8 +67,8 @@ Unified Structure: ∞-Topos with Spectral Triple Boundaries
 **Emergent Capability:** AGI with **goal-stable modular cognition** - singular objective structure with infinitely adaptable behavioral modules.
 
 **Commercial Value:**
-- Market: $34B AI safety & governance
-- ARR Potential: $150M by Year 3
+- Market: $34B AI safety & governance (industry estimate, not validated for this product)
+- ARR Potential: $150M by Year 3 (SPECULATIVE - not validated)
 - Implementation: 6 months, $1.2M
 
 ---
@@ -90,8 +90,8 @@ Langlands-I'jaz Security:
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 
 **Commercial Value:**
-- Market: $14B quantum cryptography
-- ARR Potential: $95M by Year 3
+- Market: $14B quantum cryptography (industry estimate, not validated for this product)
+- ARR Potential: $95M by Year 3 (SPECULATIVE - not validated)
 - Implementation: 18-24 months, $5.5M
 
 ---
@@ -114,8 +114,8 @@ Crystalline Purification:
 <!-- REMOVED: Speculative claim - requires empirical validation -->
 
 **Commercial Value:**
-- Market: $8.3B quantum computing software
-- ARR Potential: $45M by Year 3
+- Market: $8.3B quantum computing software (industry estimate, not validated for this product)
+- ARR Potential: $45M by Year 3 (SPECULATIVE - not validated)
 - Implementation: 12 months, $2.5M
 
 ---
@@ -134,11 +134,11 @@ Crystalline Purification:
 
 ## Implementation Roadmap
 
-| Phase | Timeline | Fusions | Investment | Expected ARR |
+| Phase | Timeline | Fusions | Investment | Expected ARR (speculative) |
 |-------|----------|---------|------------|--------------|
-| Phase 1 | Months 1-6 | 001, 005, 013 | $9.2M | $290M |
-| Phase 2 | Months 7-18 | 002, 003, 004, 007, 008, 009, 011, 012, 015 | $14.5M | $520M |
-| Phase 3 | Months 19-36 | 006, 010, 014, 016, 017, 018 | $12.8M | $380M |
+| Phase 1 | Months 1-6 | 001, 005, 013 | $9.2M | $290M (speculative) |
+| Phase 2 | Months 7-18 | 002, 003, 004, 007, 008, 009, 011, 012, 015 | $14.5M | $520M (speculative) |
+| Phase 3 | Months 19-36 | 006, 010, 014, 016, 017, 018 | $12.8M | $380M (speculative) |
 
 ---
 

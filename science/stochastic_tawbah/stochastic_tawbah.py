@@ -337,3 +337,14 @@ if __name__ == "__main__":
     curv_map = geom.spiritual_curvature_map()
     for state, data in list(curv_map.items())[:5]:
         print(f"  {state:15s}: R = {data['ricci_scalar']:+.4f} ({data['curvature_type']})")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

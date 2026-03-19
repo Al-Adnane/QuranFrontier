@@ -1,7 +1,7 @@
 # Qadar Causal Inference Framework
 
 **Model ID:** QSM-006  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI systems that make decisions respecting human epistemic freedom while operatin
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | AI safety struggles with human autonomy. Qadar framework provides formal notion of freedom compatible with causal determinism |
+| **Why Novel** | AI safety struggles with human autonomy. Qadar framework provides formal notion of freedom compatible with causal determinism |
 | **Existing Gap** | No decision theory reconciles causal determinism with meaningful freedom through complexity bounds |
 
-**Testable Prediction:** Qadar-AI achieves higher human trust scores while maintaining decision quality vs standard autonomy-respecting AI
+**Testable Prediction:** Qadar-AI may achieve higher human trust scores while maintaining decision quality compared to standard autonomy-respecting AI (hypothesis)
 
 ---
 

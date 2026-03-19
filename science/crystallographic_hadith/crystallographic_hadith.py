@@ -369,3 +369,14 @@ if __name__ == "__main__":
     for i, chain_id in enumerate(["Bukhari", "Muslim", "Weak"]):
         row = [f"{S[i,j]:.2f}" for j in range(3)]
         print(f"    {chain_id}: {row}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

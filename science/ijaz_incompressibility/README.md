@@ -1,7 +1,7 @@
 # I'jaz Incompressibility Theory
 
 **Model ID:** QSM-010  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Cryptographic primitives based on semantic incompressibility rather than computa
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current cryptography relies on computational assumptions. I'jaz theory provides information-theoretic security through semantic structure |
+| **Why Novel** | Current cryptography relies on computational assumptions. I'jaz theory provides information-theoretic security through semantic structure |
 | **Existing Gap** | No cryptographic theory uses algorithmic depth hierarchies for security |
 
-**Testable Prediction:** I'jaz-signatures remain secure even against adversaries with unlimited computational power but bounded semantic depth
+**Testable Prediction:** I'jaz-signatures may remain secure against adversaries with unlimited computational power but bounded semantic depth (hypothesis)
 
 ---
 

@@ -1,7 +1,7 @@
 # Jama'ah Consensus Sheaf Theory
 
 **Model ID:** QSM-024  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Consensus algorithms where agreement is global section construction - errors det
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current BFT uses voting thresholds. Jama'ah theory provides topological consensus with error detection through cohomology |
+| **Why Novel** | Current BFT uses voting thresholds. Jama'ah theory provides topological consensus with error detection through cohomology |
 | **Existing Gap** | No distributed consensus uses sheaf cohomology for error detection |
 
-**Testable Prediction:** Jama'ah-consensus achieves agreement with 30% fewer messages and detects subtle Byzantine faults missed by standard BFT
+**Testable Prediction:** Jama'ah-consensus may achieve agreement with fewer messages and detect subtle Byzantine faults missed by standard BFT (hypothesis)
 
 ---
 

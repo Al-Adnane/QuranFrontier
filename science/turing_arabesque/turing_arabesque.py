@@ -379,3 +379,14 @@ if __name__ == "__main__":
         print(f"    χ (Euler): {topo['euler_characteristic']}")
         print(f"    Coverage: {topo['pattern_coverage']:.1%}")
         print(f"    Interlaced: {topo['is_interlaced']}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

@@ -369,3 +369,14 @@ if __name__ == "__main__":
     for i in range(min(4, len(G.nodes))):
         row = [f"{D[i,j]:.1f}" if D[i,j] < 99 else "∞" for j in range(min(4, len(G.nodes)))]
         print(f"    {G.nodes[i][:20]:<22}: {row}")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

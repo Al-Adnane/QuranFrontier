@@ -1,7 +1,7 @@
 # Ihsan Excellence Fracton Order Theory
 
 **Model ID:** QSM-052  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Quantum memory using fracton order - information stored in immobile fractons pro
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current quantum memory uses energy gaps. Ihsan theory provides fracton framework for mobility-protected memory |
+| **Why Novel** | Current quantum memory uses energy gaps. Ihsan theory provides fracton framework for mobility-protected memory |
 | **Existing Gap** | No quantum memory uses fracton order for protection |
 
-**Testable Prediction:** Ihsan-memory achieves coherence times 1000x longer than toric code at same temperature
+**Testable Prediction:** Ihsan-memory may achieve longer coherence times than toric code at same temperature (hypothesis)
 
 ---
 

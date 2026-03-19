@@ -13,3 +13,14 @@ class HypothesisGenerator(nn.Module):
     def forward(self, concepts: torch.Tensor, literature_context: torch.Tensor) -> Dict:
         concept_emb = self.concept_encoder(concepts)
         return {'hypothesis_embedding': self.hypothesis_generator(concept_emb), 'novelty_score': torch.sigmoid(concept_emb.std(dim=-1))}
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

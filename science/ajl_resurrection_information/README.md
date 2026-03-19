@@ -1,7 +1,7 @@
 # Ajl Resurrection Information Recovery
 
 **Model ID:** QSM-026  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Quantum error correction inspired by resurrection principle - recovering informa
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current QEC requires redundancy at encoding. Ajl theory provides recovery from scrambling using global unitary structure |
+| **Why Novel** | Current QEC requires redundancy at encoding. Ajl theory provides recovery from scrambling using global unitary structure |
 | **Existing Gap** | No quantum recovery uses divine-memory analogue for information reconstruction |
 
-**Testable Prediction:** Ajl-recovery achieves 99% fidelity from scrambled states where standard QEC fails completely
+**Testable Prediction:** Ajl-recovery may achieve high fidelity from scrambled states where standard QEC fails (hypothesis)
 
 ---
 

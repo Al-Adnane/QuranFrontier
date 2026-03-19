@@ -1,7 +1,7 @@
 # Sabr Patience Causal Fermion Theory
 
 **Model ID:** QSM-037  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Quantum gravity models where spacetime emerges as stable causal fermion system -
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current quantum gravity struggles with stability of emergent spacetime. Sabr theory provides causal fermion framework for stability analysis |
+| **Why Novel** | Current quantum gravity struggles with stability of emergent spacetime. Sabr theory provides causal fermion framework for stability analysis |
 | **Existing Gap** | No causal set theory uses patience principle for stability |
 
-**Testable Prediction:** Sabr-stabilized models predict spacetime dimensionality D=4 as unique stable solution, resolving the landscape problem
+**Testable Prediction:** Sabr-stabilized models may predict spacetime dimensionality D=4 as unique stable solution, addressing the landscape problem (hypothesis)
 
 ---
 

@@ -1,7 +1,7 @@
 # Tawakkul Trust Random Matrix Theory
 
 **Model ID:** QSM-040  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Investment strategies using tawakkul spectral concentration - achieving risk red
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current portfolio theory uses diversification. Tawakkul theory provides spectral concentration framework for trust-based risk reduction |
+| **Why Novel** | Current portfolio theory uses diversification. Tawakkul theory provides spectral concentration framework for trust-based risk reduction |
 | **Existing Gap** | No financial theory uses random matrix concentration for trust modeling |
 
-**Testable Prediction:** Tawakkul-portfolios achieve Sharpe ratio 2x higher than mean-variance optimization under identical market conditions
+**Testable Prediction:** Tawakkul-portfolios may achieve improved Sharpe ratio compared to mean-variance optimization under identical market conditions (hypothesis)
 
 ---
 

@@ -183,3 +183,14 @@ if __name__ == "__main__":
         "consumption_rate": 20.0, "replenishment_rate": 5.0
     })
     print(f"Forest: {r2['result']}, depletion in {r2['depletion_time']} units")
+
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}

@@ -1,7 +1,7 @@
 # Mithaq Covenant Homotopy Contract Theory
 
 **Model ID:** QSM-030  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ Blockchain identity systems where core commitments are topologically protected -
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current smart contracts are revocable or forkable. Mithaq theory provides topological commitment persistence |
+| **Why Novel** | Current smart contracts are revocable or forkable. Mithaq theory provides topological commitment persistence |
 | **Existing Gap** | No digital contract theory uses homotopy fixed points for commitment |
 
-**Testable Prediction:** Mithaq-contracts achieve 100% commitment persistence across chain forks and identity migrations
+**Testable Prediction:** Mithaq-contracts may achieve improved commitment persistence across chain forks and identity migrations (hypothesis)
 
 ---
 

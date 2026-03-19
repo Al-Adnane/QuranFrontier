@@ -1,7 +1,7 @@
 # Ilm Yaqqin Knowledge Certainty Hierarchy
 
 **Model ID:** QSM-029  
-**Status:** Complete Mathematical Formalization  
+**Status:** Theoretical Framework (Not Implemented)  
 **Last Updated:** 2026-03-18
 
 ---
@@ -64,10 +64,10 @@ AI systems with explicit certainty levels - distinguishing statistical confidenc
 
 | Attribute | Value |
 |-----------|-------|
-| **Why Disruptive** | Current AI confidence is single-dimensional probability. Ilm Yaqqin provides hierarchical certainty with qualitatively different levels |
+| **Why Novel** | Current AI confidence is single-dimensional probability. Ilm Yaqqin provides hierarchical certainty with qualitatively different levels |
 | **Existing Gap** | No uncertainty quantification uses modal hierarchy for certainty levels |
 
-**Testable Prediction:** Yaqqin-AI achieves better calibration (ECE < 0.01) on out-of-distribution data where standard confidence fails catastrophically
+**Testable Prediction:** Yaqqin-AI may achieve better calibration on out-of-distribution data where standard confidence fails (hypothesis)
 
 ---
 
