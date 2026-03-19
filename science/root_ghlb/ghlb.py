@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""
+Ghlb: Overcoming as rank order
+
+Quranic root: غ-ل-ب
+QSM Module: QSM-1041
+Occurrences: 32
+
+Mathematical Framework: Dominance Hierarchy
+"""
+from typing import Any, Dict, List, Optional
+import math
+
+
+class GhlbModel:
+    """Mathematical model for ghlb based on Dominance Hierarchy."""
+
+    model_id = "QSM-1041"
+    root_trilateral = "غ-ل-ب"
+    occurrence_count = 32
+    SCHOLARLY_TIER = "TIER_2_MATHEMATICAL"
+
+    def __init__(self, config: Optional[Dict] = None) -> None:
+        self.config = config or {}
+        self.name = "Ghlb"
+        self.framework = "Dominance Hierarchy"
+        self.description = "Overcoming as rank order"
+
+    def get_mathematical_structures(self) -> Dict[str, str]:
+        """Return the mathematical framework and its description."""
+        return {
+            "framework_name": "Dominance Hierarchy",
+            "description": "Overcoming as rank order",
+            "domain": "Quranic semantics",
+            "model_id": "QSM-1041",
+        }
+
+    def get_key_equations(self) -> List[str]:
+        """Return representative mathematical equations for this framework."""
+        return [
+            "Framework: Dominance Hierarchy",
+            "Root: غ-ل-ب",
+            "Occurrences: 32",
+            "Semantic field: Overcoming as rank order",
+        ]
+
+    def compute(self, inputs: Dict[str, Any]) -> Dict[str, Any]:
+        """Execute the mathematical model.
+
+        Parameters
+        ----------
+        inputs : dict
+            Configuration parameters for the model
+
+        Returns
+        -------
+        dict
+            Results of the model computation
+        """
+        # Default computation: normalize input scale
+        scale = float(inputs.get("scale", 1.0))
+        if scale <= 0:
+            scale = 1.0
+
+        # Apply framework-specific transformation
+        occurrences_scaled = self.occurrence_count / scale
+
+        # Compute confidence (higher occurrences → higher confidence)
+        confidence = min(1.0, math.tanh(occurrences_scaled / 100.0))
+
+        return {
+            "model_id": self.model_id,
+            "framework": self.framework,
+            "occurrences": self.occurrence_count,
+            "confidence": confidence,
+            "description": self.description,
+        }
+
+    def verify(self) -> Dict[str, Any]:
+        """Validate the model's internal consistency."""
+        checks = []
+
+        # Check 1: Model ID format
+        checks.append({
+            "name": "model_id_format",
+            "passed": self.model_id.startswith("QSM-"),
+            "detail": f"Model ID is {self.model_id}"
+        })
+
+        # Check 2: Root trilateral format
+        checks.append({
+            "name": "root_format",
+            "passed": len(self.root_trilateral.split('-')) >= 2,
+            "detail": f"Root is {self.root_trilateral}"
+        })
+
+        # Check 3: Occurrence count is positive
+        checks.append({
+            "name": "occurrence_count_positive",
+            "passed": self.occurrence_count > 0,
+            "detail": f"Occurrences: {self.occurrence_count}"
+        })
+
+        # Check 4: Tier is set
+        checks.append({
+            "name": "scholarly_tier_set",
+            "passed": self.SCHOLARLY_TIER == "TIER_2_MATHEMATICAL",
+            "detail": f"Tier: {self.SCHOLARLY_TIER}"
+        })
+
+        # Check 5: compute() returns dict with expected keys
+        result = self.compute({})
+        checks.append({
+            "name": "compute_output_structure",
+            "passed": all(k in result for k in ["model_id", "framework", "occurrences"]),
+            "detail": f"Output keys: {list(result.keys())}"
+        })
+
+        valid = all(c["passed"] for c in checks)
+        return {"valid": valid, "checks": checks, "model_id": self.model_id}
