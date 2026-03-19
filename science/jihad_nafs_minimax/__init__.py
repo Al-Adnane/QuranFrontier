@@ -1,0 +1,1 @@
+from .jihad_nafs_minimax import JihadNafsMinimax
