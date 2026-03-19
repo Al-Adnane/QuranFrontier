@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from mithaqcovenanthomotopycontracttheory import MithaqCovenantHomotopyContractTheory
+    from science.mithaq_covenant_contract.mithaq_covenant_contract import MithaqCovenantVerification as MithaqCovenantHomotopyContractTheory
 except ImportError:
     MithaqCovenantHomotopyContractTheory = None
 

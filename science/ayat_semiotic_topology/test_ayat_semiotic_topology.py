@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from ayatsemioticphysics import AyatSemioticPhysics
+    from science.ayat_semiotic_topology.ayat_semiotic_topology import AyatSemioticPhysics as AyatSemioticPhysics
 except ImportError:
     AyatSemioticPhysics = None
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from hikmahwisdomextractionframework import HikmahWisdomExtractionFramework
+    from science.hikmah_wisdom_extraction.hikmah_wisdom_extraction import HikmahWisdomExtraction as HikmahWisdomExtractionFramework
 except ImportError:
     HikmahWisdomExtractionFramework = None
 

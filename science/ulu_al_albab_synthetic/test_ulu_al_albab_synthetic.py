@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from ulual_albabintellectsynthetictopology import UluAl_AlbabIntellectSyntheticTopology
+    from science.ulu_al_albab_synthetic.ulu_al_albab_synthetic import UluAl_AlbabIntellectSyntheticTopology as UluAl_AlbabIntellectSyntheticTopology
 except ImportError:
     UluAl_AlbabIntellectSyntheticTopology = None
 

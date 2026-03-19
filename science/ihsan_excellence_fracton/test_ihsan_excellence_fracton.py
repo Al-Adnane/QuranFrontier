@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from ihsanexcellencefractonordertheory import IhsanExcellenceFractonOrderTheory
+    from science.ihsan_excellence_fracton.ihsan_excellence_fracton import IhsanExcellenceFractonOrderTheory as IhsanExcellenceFractonOrderTheory
 except ImportError:
     IhsanExcellenceFractonOrderTheory = None
 

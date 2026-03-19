@@ -3,7 +3,7 @@
 import pytest
 
 try:
-    from quantum_isnad_verification import BayesianIsnadVerification
+    from science.quantum_isnad_verification.quantum_isnad_verification import BayesianIsnadVerification
 except ImportError:
     BayesianIsnadVerification = None
 

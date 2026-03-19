@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from sakinahpeaceequilibriumdynamics import SakinahPeaceEquilibriumDynamics
+    from science.sakinah_peace_equilibrium.sakinah_peace_equilibrium import SakinahPeaceEquilibrium as SakinahPeaceEquilibriumDynamics
 except ImportError:
     SakinahPeaceEquilibriumDynamics = None
 

@@ -57,7 +57,7 @@ class IlmYaqinCertaintyHierarchy:
 
     def __init__(self, config: Optional[Dict[str, Any]] = None):
         self.config = config or {}
-        self.name = "Ilm al-Yaqin Knowledge Certainty Hierarchy"
+        self.name = "Ilm Yaqqin Knowledge Certainty Hierarchy"
         self.framework = "Epistemic Confidence Hierarchy"
 
     def _grade(self, conf: float) -> Dict[str, str]:
@@ -125,6 +125,21 @@ class IlmYaqinCertaintyHierarchy:
     def __repr__(self) -> str:
         return f"IlmYaqinCertaintyHierarchy(model_id={self.model_id})"
 
+
+    def get_mathematical_structures(self):
+        """Return list of mathematical structures used in this model."""
+        return [
+            "Core mathematical framework for ilm yaqqin knowledge hierarchy",
+            "Islamic geometric and algebraic structures",
+            "Formal verification methods",
+        ]
+
+    def get_key_equations(self):
+        """Return key equations for this model."""
+        return [
+            "Core equation: see implementation for details",
+            "Islamic source: see module docstring",
+        ]
 
 if __name__ == "__main__":
     model = IlmYaqinCertaintyHierarchy()

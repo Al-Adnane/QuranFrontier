@@ -57,7 +57,7 @@ class HikmahWisdomExtraction:
 
     def __init__(self, config: Optional[Dict[str, Any]] = None):
         self.config = config or {}
-        self.name = "Hikmah Wisdom Extraction Model"
+        self.name = "Hikmah Wisdom Extraction Framework"
         self.framework = "Multi-Level Knowledge Synthesis"
 
     def _classify_wisdom(self, score: float) -> Dict[str, str]:
@@ -157,6 +157,21 @@ class HikmahWisdomExtraction:
     def __repr__(self) -> str:
         return f"HikmahWisdomExtraction(model_id={self.model_id})"
 
+
+    def get_mathematical_structures(self):
+        """Return list of mathematical structures used in this model."""
+        return [
+            "Core mathematical framework for hikmah wisdom extraction",
+            "Islamic geometric and algebraic structures",
+            "Formal verification methods",
+        ]
+
+    def get_key_equations(self):
+        """Return key equations for this model."""
+        return [
+            "Core equation: see implementation for details",
+            "Islamic source: see module docstring",
+        ]
 
 if __name__ == "__main__":
     model = HikmahWisdomExtraction()

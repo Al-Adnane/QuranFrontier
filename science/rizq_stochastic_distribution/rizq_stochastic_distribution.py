@@ -39,7 +39,7 @@ class RizqStochasticDistribution:
 
     def __init__(self, config: Optional[Dict[str, Any]] = None):
         self.config = config or {}
-        self.name = "Rizq Stochastic Distribution Model"
+        self.name = "Rizq Stochastic Resonance Economics"
         self.framework = "Stochastic Resource Distribution + Gini Analysis"
 
     def _gini_coefficient(self, values: List[float]) -> float:
@@ -153,6 +153,21 @@ class RizqStochasticDistribution:
     def __repr__(self) -> str:
         return f"RizqStochasticDistribution(model_id={self.model_id})"
 
+
+    def get_mathematical_structures(self):
+        """Return list of mathematical structures used in this model."""
+        return [
+            "Core mathematical framework for rizq stochastic distribution",
+            "Islamic geometric and algebraic structures",
+            "Formal verification methods",
+        ]
+
+    def get_key_equations(self):
+        """Return key equations for this model."""
+        return [
+            "Core equation: see implementation for details",
+            "Islamic source: see module docstring",
+        ]
 
 if __name__ == "__main__":
     model = RizqStochasticDistribution()

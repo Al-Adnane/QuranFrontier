@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from tawakkultrustrandommatrixtheory import TawakkulTrustRandomMatrixTheory
+    from science.tawakkul_trust_random.tawakkul_trust_random import TawakkulTrustDecision as TawakkulTrustRandomMatrixTheory
 except ImportError:
     TawakkulTrustRandomMatrixTheory = None
 

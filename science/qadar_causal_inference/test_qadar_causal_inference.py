@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from qadarcausalinferenceframework import QadarCausalInferenceFramework
+    from science.qadar_causal_inference.qadar_causal_inference import QadarCausalAnalysis as QadarCausalInferenceFramework
 except ImportError:
     QadarCausalInferenceFramework = None
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from asmaul_husnaattributetopostheory import AsmaUl_HusnaAttributeToposTheory
+    from science.asma_ul_husna_attribution.asma_ul_husna_attribution import AsmaUl_HusnaAttributeToposTheory as AsmaUl_HusnaAttributeToposTheory
 except ImportError:
     AsmaUl_HusnaAttributeToposTheory = None
 

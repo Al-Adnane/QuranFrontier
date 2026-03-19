@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from dahrtimecausaldiamondtheory import DahrTimeCausalDiamondTheory
+    from science.dahr_time_causal_diamond.dahr_time_causal_diamond import DahrTimeCausalDiamondTheory as DahrTimeCausalDiamondTheory
 except ImportError:
     DahrTimeCausalDiamondTheory = None
 

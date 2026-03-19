@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from dhikrremembrancecrystallinecohomology import DhikrRemembranceCrystallineCohomology
+    from science.dhikr_remembrance_crystalline.dhikr_remembrance_crystalline import DhikrRemembranceCrystallineCohomology as DhikrRemembranceCrystallineCohomology
 except ImportError:
     DhikrRemembranceCrystallineCohomology = None
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from kunbecreationambientlogictheory import KunBeCreationAmbientLogicTheory
+    from science.kun_be_creation_ambient.kun_be_creation_ambient import KunBeCreationAmbientLogicTheory as KunBeCreationAmbientLogicTheory
 except ImportError:
     KunBeCreationAmbientLogicTheory = None
 

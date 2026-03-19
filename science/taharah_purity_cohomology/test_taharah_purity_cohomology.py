@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from taharahpuritycohomologytheory import TaharahPurityCohomologyTheory
+    from science.taharah_purity_cohomology.taharah_purity_cohomology import TaharahPurityCohomologyTheory as TaharahPurityCohomologyTheory
 except ImportError:
     TaharahPurityCohomologyTheory = None
 

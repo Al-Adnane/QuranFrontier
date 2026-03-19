@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from nurdivinelightgeometriclanglandstheory import NurDivineLightGeometricLanglandsTheory
+    from science.nur_divine_light_langlands.nur_divine_light_langlands import NurDivineLightGeometricLanglandsTheory as NurDivineLightGeometricLanglandsTheory
 except ImportError:
     NurDivineLightGeometricLanglandsTheory = None
 

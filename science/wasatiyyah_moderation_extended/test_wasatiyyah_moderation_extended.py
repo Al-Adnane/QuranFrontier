@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from wasatiyyahmoderationextendedtqfttheory import WasatiyyahModerationExtendedTQFTTheory
+    from science.wasatiyyah_moderation_extended.wasatiyyah_moderation_extended import WasatiyyahModerationIndex as WasatiyyahModerationExtendedTQFTTheory
 except ImportError:
     WasatiyyahModerationExtendedTQFTTheory = None
 

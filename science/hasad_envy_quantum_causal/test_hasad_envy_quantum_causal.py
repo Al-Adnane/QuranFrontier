@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from hasadenvyquantumcausalhistory import HasadEnvyQuantumCausalHistory
+    from science.hasad_envy_quantum_causal.hasad_envy_quantum_causal import HasadEnvyQuantumCausalHistory as HasadEnvyQuantumCausalHistory
 except ImportError:
     HasadEnvyQuantumCausalHistory = None
 

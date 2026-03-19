@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from tayyibatpurityoperadtheory import TayyibatPurityOperadTheory
+    from science.tayyibat_purity_operad.tayyibat_purity_operad import TayyibatPurityOperadTheory as TayyibatPurityOperadTheory
 except ImportError:
     TayyibatPurityOperadTheory = None
 

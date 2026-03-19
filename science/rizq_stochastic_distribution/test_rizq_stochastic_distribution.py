@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from rizqstochasticresonanceeconomics import RizqStochasticResonanceEconomics
+    from science.rizq_stochastic_distribution.rizq_stochastic_distribution import RizqStochasticDistribution as RizqStochasticResonanceEconomics
 except ImportError:
     RizqStochasticResonanceEconomics = None
 

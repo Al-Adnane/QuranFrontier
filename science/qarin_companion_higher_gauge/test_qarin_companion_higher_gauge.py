@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from qarincompanionhighergaugetheory import QarinCompanionHigherGaugeTheory
+    from science.qarin_companion_higher_gauge.qarin_companion_higher_gauge import QarinCompanionHigherGaugeTheory as QarinCompanionHigherGaugeTheory
 except ImportError:
     QarinCompanionHigherGaugeTheory = None
 

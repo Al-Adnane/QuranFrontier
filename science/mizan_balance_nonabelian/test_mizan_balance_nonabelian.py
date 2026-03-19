@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from mizanbalancenon_abelianhodgetheory import MizanBalanceNon_AbelianHodgeTheory
+    from science.mizan_balance_nonabelian.mizan_balance_nonabelian import MizanBalanceNon_AbelianHodgeTheory as MizanBalanceNon_AbelianHodgeTheory
 except ImportError:
     MizanBalanceNon_AbelianHodgeTheory = None
 

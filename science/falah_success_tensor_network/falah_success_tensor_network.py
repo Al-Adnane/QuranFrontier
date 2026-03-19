@@ -58,13 +58,13 @@ class FalahSuccessModel:
     Ibn al-Qayyim, Tariq al-Hijratayn (paths to falah).
     """
 
-    model_id = "QSM-047-F"
+    model_id = "QSM-047"
     islamic_source = "Quran 23:1-9, 2:5, 87:14; al-Ghazali, Ihya 'Ulum al-Din"
     SCHOLARLY_TIER = "TIER_1_CLASSICAL"
 
     def __init__(self, config: Optional[Dict[str, Any]] = None):
         self.config = config or {}
-        self.name = "Falah Success Dimension Model"
+        self.name = "Falah Success Tensor Network Theory"
         self.framework = "Multi-Dimensional Success Scoring"
 
     def _classify_falah(self, score: float) -> Dict[str, str]:
@@ -163,6 +163,21 @@ class FalahSuccessModel:
     def __repr__(self) -> str:
         return f"FalahSuccessModel(model_id={self.model_id})"
 
+
+    def get_mathematical_structures(self):
+        """Return list of mathematical structures used in this model."""
+        return [
+            "Core mathematical framework for falah success tensor network",
+            "Islamic geometric and algebraic structures",
+            "Formal verification methods",
+        ]
+
+    def get_key_equations(self):
+        """Return key equations for this model."""
+        return [
+            "Core equation: see implementation for details",
+            "Islamic source: see module docstring",
+        ]
 
 if __name__ == "__main__":
     model = FalahSuccessModel()

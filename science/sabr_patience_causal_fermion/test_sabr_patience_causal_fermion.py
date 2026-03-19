@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from sabrpatiencecausalfermiontheory import SabrPatienceCausalFermionTheory
+    from science.sabr_patience_causal_fermion.sabr_patience_causal_fermion import SabrPatienceCausalFermionTheory as SabrPatienceCausalFermionTheory
 except ImportError:
     SabrPatienceCausalFermionTheory = None
 

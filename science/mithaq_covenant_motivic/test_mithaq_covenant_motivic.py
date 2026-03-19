@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from mithaqcovenantmotivictheory import MithaqCovenantMotivicTheory
+    from science.mithaq_covenant_motivic.mithaq_covenant_motivic import MithaqCovenantMotivicTheory as MithaqCovenantMotivicTheory
 except ImportError:
     MithaqCovenantMotivicTheory = None
 

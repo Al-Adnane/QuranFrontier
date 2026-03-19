@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from fitratopologicallearningtheory import FitraTopologicalLearningTheory
+    from science.fitra_topological_learning.fitra_topological_learning import FitraTopologicalLearningTheory as FitraTopologicalLearningTheory
 except ImportError:
     FitraTopologicalLearningTheory = None
 

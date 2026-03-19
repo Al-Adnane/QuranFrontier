@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from ruhspiritinformationintegrationtheory import RuhSpiritInformationIntegrationTheory
+    from science.Ruh_spirit_integration.Ruh_spirit_integration import RuhSpiritInformationIntegrationTheory as RuhSpiritInformationIntegrationTheory
 except ImportError:
     RuhSpiritInformationIntegrationTheory = None
 

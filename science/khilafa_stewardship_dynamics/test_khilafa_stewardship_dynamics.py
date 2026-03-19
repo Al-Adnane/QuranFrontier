@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from khilafastewardshipcontroltheory import KhilafaStewardshipControlTheory
+    from science.khilafa_stewardship_dynamics.khilafa_stewardship_dynamics import KhilafaStewardshipControlTheory as KhilafaStewardshipControlTheory
 except ImportError:
     KhilafaStewardshipControlTheory = None
 

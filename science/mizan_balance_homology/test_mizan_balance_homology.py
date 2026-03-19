@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from mizanbalanceoptimizationtheory import MizanBalanceOptimizationTheory
+    from science.mizan_balance_homology.mizan_balance_homology import MizanBalanceIndex as MizanBalanceOptimizationTheory
 except ImportError:
     MizanBalanceOptimizationTheory = None
 

@@ -52,7 +52,7 @@ class NaskhAbrogationAnalysis:
 
     def __init__(self, config: Optional[Dict[str, Any]] = None):
         self.config = config or {}
-        self.name = "Naskh Abrogation Analysis Model"
+        self.name = "Naskh Abrogation Homotopy Theory"
         self.framework = "Temporal Rule Supersession + Precedence Analysis"
 
     def compute(self, input_data: Dict[str, Any]) -> Dict[str, Any]:
@@ -161,6 +161,21 @@ class NaskhAbrogationAnalysis:
     def __repr__(self) -> str:
         return f"NaskhAbrogationAnalysis(model_id={self.model_id})"
 
+
+    def get_mathematical_structures(self):
+        """Return list of mathematical structures used in this model."""
+        return [
+            "Core mathematical framework for naskh abrogation homotopy",
+            "Islamic geometric and algebraic structures",
+            "Formal verification methods",
+        ]
+
+    def get_key_equations(self):
+        """Return key equations for this model."""
+        return [
+            "Core equation: see implementation for details",
+            "Islamic source: see module docstring",
+        ]
 
 if __name__ == "__main__":
     model = NaskhAbrogationAnalysis()

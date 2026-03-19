@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from wahyrevelationinformationtheory import WahyRevelationInformationTheory
+    from science.wahy_revelation_channel.wahy_revelation_channel import WahyRevelationInformationTheory as WahyRevelationInformationTheory
 except ImportError:
     WahyRevelationInformationTheory = None
 

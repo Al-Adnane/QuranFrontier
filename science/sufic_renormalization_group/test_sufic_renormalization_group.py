@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from sunnahcontinuitycondensedfieldtheory import SunnahContinuityCondensedFieldTheory
+    from science.sufic_renormalization_group.sufic_renormalization_group import SufiNafsPurification as SunnahContinuityCondensedFieldTheory
 except ImportError:
     SunnahContinuityCondensedFieldTheory = None
 

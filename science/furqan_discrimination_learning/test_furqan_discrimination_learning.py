@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from furqandiscriminationlearningtheory import FurqanDiscriminationLearningTheory
+    from science.furqan_discrimination_learning.furqan_discrimination_learning import FurqanDiscriminationLearningTheory as FurqanDiscriminationLearningTheory
 except ImportError:
     FurqanDiscriminationLearningTheory = None
 

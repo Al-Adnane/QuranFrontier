@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from khalifastewardshipprismaticcohomology import KhalifaStewardshipPrismaticCohomology
+    from science.khalifa_stewardship_prismatic.khalifa_stewardship_prismatic import KhalifaResourceStewardship as KhalifaStewardshipPrismaticCohomology
 except ImportError:
     KhalifaStewardshipPrismaticCohomology = None
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from tafakkurreflectivecomputationtheory import TafakkurReflectiveComputationTheory
+    from science.tafakkur_reflective_computation.tafakkur_reflective_computation import TafakkurReflectiveComputationTheory as TafakkurReflectiveComputationTheory
 except ImportError:
     TafakkurReflectiveComputationTheory = None
 

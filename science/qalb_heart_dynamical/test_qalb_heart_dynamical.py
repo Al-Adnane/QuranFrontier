@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from qalbheartdynamicalsystemstheory import QalbHeartDynamicalSystemsTheory
+    from science.qalb_heart_dynamical.qalb_heart_dynamical import QalbHeartDynamicalSystemsTheory as QalbHeartDynamicalSystemsTheory
 except ImportError:
     QalbHeartDynamicalSystemsTheory = None
 

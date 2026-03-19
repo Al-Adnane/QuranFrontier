@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from ajlresurrectioninformationrecovery import AjlResurrectionInformationRecovery
+    from science.ajl_resurrection_information.ajl_resurrection_information import AjlResurrectionInformationRecovery as AjlResurrectionInformationRecovery
 except ImportError:
     AjlResurrectionInformationRecovery = None
 

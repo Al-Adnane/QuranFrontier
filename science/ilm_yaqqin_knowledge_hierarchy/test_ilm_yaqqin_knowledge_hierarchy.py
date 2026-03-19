@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from ilmyaqqinknowledgecertaintyhierarchy import IlmYaqqinKnowledgeCertaintyHierarchy
+    from science.ilm_yaqqin_knowledge_hierarchy.ilm_yaqqin_knowledge_hierarchy import IlmYaqinCertaintyHierarchy as IlmYaqqinKnowledgeCertaintyHierarchy
 except ImportError:
     IlmYaqqinKnowledgeCertaintyHierarchy = None
 

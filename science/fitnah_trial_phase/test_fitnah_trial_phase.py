@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from fitnahtrialphasetransitiontheory import FitnahTrialPhaseTransitionTheory
+    from science.fitnah_trial_phase.fitnah_trial_phase import FitnahTrialPhaseTransitionTheory as FitnahTrialPhaseTransitionTheory
 except ImportError:
     FitnahTrialPhaseTransitionTheory = None
 

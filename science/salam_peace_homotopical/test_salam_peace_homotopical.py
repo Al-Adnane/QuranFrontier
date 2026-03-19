@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from salampeacehomotopicaltypetheory import SalamPeaceHomotopicalTypeTheory
+    from science.salam_peace_homotopical.salam_peace_homotopical import SalamPeaceHomotopicalTypeTheory as SalamPeaceHomotopicalTypeTheory
 except ImportError:
     SalamPeaceHomotopicalTypeTheory = None
 

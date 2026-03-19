@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from shuraconsultationvertexalgebratheory import ShuraConsultationVertexAlgebraTheory
+    from science.shura_consultation_vertex.shura_consultation_vertex import ShuraConsultationVertexAlgebraTheory as ShuraConsultationVertexAlgebraTheory
 except ImportError:
     ShuraConsultationVertexAlgebraTheory = None
 

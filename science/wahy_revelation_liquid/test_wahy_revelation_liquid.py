@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from wahyrevelationliquidtensortheory import WahyRevelationLiquidTensorTheory
+    from science.wahy_revelation_liquid.wahy_revelation_liquid import WahyRevelationLiquidTensorTheory as WahyRevelationLiquidTensorTheory
 except ImportError:
     WahyRevelationLiquidTensorTheory = None
 

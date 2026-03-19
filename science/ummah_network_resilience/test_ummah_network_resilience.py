@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from ummahnetworkresiliencetheory import UmmahNetworkResilienceTheory
+    from science.ummah_network_resilience.ummah_network_resilience import UmmahNetworkResilience as UmmahNetworkResilienceTheory
 except ImportError:
     UmmahNetworkResilienceTheory = None
 

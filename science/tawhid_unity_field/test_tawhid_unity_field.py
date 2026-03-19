@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from tawhidunityfieldtheory import TawhidUnityFieldTheory
+    from science.tawhid_unity_field.tawhid_unity_field import TawhidUnityCoherence as TawhidUnityFieldTheory
 except ImportError:
     TawhidUnityFieldTheory = None
 

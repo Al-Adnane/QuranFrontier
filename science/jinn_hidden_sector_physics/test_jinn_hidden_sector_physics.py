@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from jinnhiddensectorphysics import JinnHiddenSectorPhysics
+    from science.jinn_hidden_sector_physics.jinn_hidden_sector_physics import JinnHiddenSectorPhysics as JinnHiddenSectorPhysics
 except ImportError:
     JinnHiddenSectorPhysics = None
 

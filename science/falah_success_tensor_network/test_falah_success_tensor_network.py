@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from falahsuccesstensornetworktheory import FalahSuccessTensorNetworkTheory
+    from science.falah_success_tensor_network.falah_success_tensor_network import FalahSuccessModel as FalahSuccessTensorNetworkTheory
 except ImportError:
     FalahSuccessTensorNetworkTheory = None
 

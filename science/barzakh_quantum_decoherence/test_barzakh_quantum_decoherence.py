@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from barzakhinformationhorizontheory import BarzakhInformationHorizonTheory
+    from science.barzakh_quantum_decoherence.barzakh_quantum_decoherence import BarzakhInformationHorizonTheory as BarzakhInformationHorizonTheory
 except ImportError:
     BarzakhInformationHorizonTheory = None
 

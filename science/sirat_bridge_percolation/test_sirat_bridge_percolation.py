@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from siratbridgepercolationtheory import SiratBridgePercolationTheory
+    from science.sirat_bridge_percolation.sirat_bridge_percolation import SiratBridgePercolationTheory as SiratBridgePercolationTheory
 except ImportError:
     SiratBridgePercolationTheory = None
 

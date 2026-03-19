@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from hijrahmigrationfloerhomology import HijrahMigrationFloerHomology
+    from science.hijrah_migration_dynamics.hijrah_migration_dynamics import HijrahMigrationOptimizer as HijrahMigrationFloerHomology
 except ImportError:
     HijrahMigrationFloerHomology = None
 

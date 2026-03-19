@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from taghyirchangestochasticthermodynamics import TaghyirChangeStochasticThermodynamics
+    from science.taghyir_change_stochastic.taghyir_change_stochastic import TaghyirChangeStochasticThermodynamics as TaghyirChangeStochasticThermodynamics
 except ImportError:
     TaghyirChangeStochasticThermodynamics = None
 

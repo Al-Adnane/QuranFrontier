@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from sidratal_muntahaboundarytopology import SidratAl_MuntahaBoundaryTopology
+    from science.sidrat_al_muntaha_boundary.sidrat_al_muntaha_boundary import SidratAl_MuntahaBoundaryTopology as SidratAl_MuntahaBoundaryTopology
 except ImportError:
     SidratAl_MuntahaBoundaryTopology = None
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from mubinclarityambientlightintensitytheory import MubinClarityAmbientLightIntensityTheory
+    from science.mubin_clarity_ambient.mubin_clarity_ambient import MubinClarityAmbientLightIntensityTheory as MubinClarityAmbientLightIntensityTheory
 except ImportError:
     MubinClarityAmbientLightIntensityTheory = None
 

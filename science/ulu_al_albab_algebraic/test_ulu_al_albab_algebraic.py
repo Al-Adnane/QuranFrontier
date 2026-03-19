@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from ulual_albabunderstandingalgebraick_theory import Ulual_AlbabUnderstandingAlgebraicK_Theory
+    from science.ulu_al_albab_algebraic.ulu_al_albab_algebraic import UluAlAlbabWisdomQuotient as Ulual_AlbabUnderstandingAlgebraicK_Theory
 except ImportError:
     Ulual_AlbabUnderstandingAlgebraicK_Theory = None
 

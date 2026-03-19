@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from hisnfortificationsyntheticdifferentialgeometry import HisnFortificationSyntheticDifferentialGeometry
+    from science.hisn_fortification_synthetic.hisn_fortification_synthetic import HisnFortificationSyntheticDifferentialGeometry as HisnFortificationSyntheticDifferentialGeometry
 except ImportError:
     HisnFortificationSyntheticDifferentialGeometry = None
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from fanaannihilationcategorytheory import FanaAnnihilationCategoryTheory
+    from science.fana_annihilation_category.fana_annihilation_category import FanaAnnihilationCategoryTheory as FanaAnnihilationCategoryTheory
 except ImportError:
     FanaAnnihilationCategoryTheory = None
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from afiyahwellnesssheaf_theoreticmedicine import AfiyahWellnessSheaf_TheoreticMedicine
+    from science.afiyah_wellness_sheaf.afiyah_wellness_sheaf import AfiyahWellnessSheaf_TheoreticMedicine as AfiyahWellnessSheaf_TheoreticMedicine
 except ImportError:
     AfiyahWellnessSheaf_TheoreticMedicine = None
 

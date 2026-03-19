@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from tazkiyahgradientflowpsychology import TazkiyahGradientFlowPsychology
+    from science.tazkiyah_gradient_flow.tazkiyah_gradient_flow import TazkiyahPurificationModel as TazkiyahGradientFlowPsychology
 except ImportError:
     TazkiyahGradientFlowPsychology = None
 

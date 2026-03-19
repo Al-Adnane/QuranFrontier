@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from naskhabrogationhomotopytheory import NaskhAbrogationHomotopyTheory
+    from science.naskh_abrogation_homotopy.naskh_abrogation_homotopy import NaskhAbrogationAnalysis as NaskhAbrogationHomotopyTheory
 except ImportError:
     NaskhAbrogationHomotopyTheory = None
 

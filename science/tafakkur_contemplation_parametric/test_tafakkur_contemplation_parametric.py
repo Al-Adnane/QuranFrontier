@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Import the model
 try:
-    from tafakkurcontemplationparametricitytheory import TafakkurContemplationParametricityTheory
+    from science.tafakkur_contemplation_parametric.tafakkur_contemplation_parametric import TafakkurContemplationParametricityTheory as TafakkurContemplationParametricityTheory
 except ImportError:
     TafakkurContemplationParametricityTheory = None
 
