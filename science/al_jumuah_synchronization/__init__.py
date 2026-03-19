@@ -1,0 +1,1 @@
+from .al_jumuah_synchronization import AlJumuahSynchronization

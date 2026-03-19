@@ -1,0 +1,1 @@
+from .al_maidah_contract_automaton import AlMaidahContractAutomaton

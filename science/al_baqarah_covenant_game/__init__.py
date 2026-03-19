@@ -1,0 +1,1 @@
+from .al_baqarah_covenant_game import AlBaqarahCovenantGame

@@ -1,0 +1,1 @@
+from .al_waqiah_three_groups import AlWaqiahThreeGroups

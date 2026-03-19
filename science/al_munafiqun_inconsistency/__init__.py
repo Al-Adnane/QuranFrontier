@@ -1,0 +1,1 @@
+from .al_munafiqun_inconsistency import AlMunafiqunInconsistency
