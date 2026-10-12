@@ -37,15 +37,15 @@ while true; do
             
             # Run comprehensive extraction
             echo "$(date): Running comprehensive math extraction..." >> "$LOG_FILE"
-            python3 hadith/scripts/comprehensive_math_extraction.py >> "$LOG_FILE" 2>&1
+            python3 hadith/tools/scripts/extract/comprehensive_math_extraction.py >> "$LOG_FILE" 2>&1
             
             # Run AraBERT extraction
             echo "$(date): Running AraBERT extraction..." >> "$LOG_FILE"
-            python3 hadith/scripts/arabert_extraction.py >> "$LOG_FILE" 2>&1
+            python3 hadith/tools/scripts/extract/arabert_extraction.py >> "$LOG_FILE" 2>&1
             
             # Run advanced integration
             echo "$(date): Running advanced integration..." >> "$LOG_FILE"
-            python3 hadith/scripts/complete_advanced_integration.py >> "$LOG_FILE" 2>&1
+            python3 hadith/tools/scripts/complete_advanced_integration.py >> "$LOG_FILE" 2>&1
             
             echo "$(date): Integration complete!" >> "$LOG_FILE"
             
@@ -67,9 +67,9 @@ while true; do
         cd /Users/mac/Desktop/QuranFrontier
         source venv/bin/activate
         
-        python3 hadith/scripts/comprehensive_math_extraction.py >> "$LOG_FILE" 2>&1
-        python3 hadith/scripts/arabert_extraction.py >> "$LOG_FILE" 2>&1
-        python3 hadith/scripts/complete_advanced_integration.py >> "$LOG_FILE" 2>&1
+        python3 hadith/tools/scripts/extract/comprehensive_math_extraction.py >> "$LOG_FILE" 2>&1
+        python3 hadith/tools/scripts/extract/arabert_extraction.py >> "$LOG_FILE" 2>&1
+        python3 hadith/tools/scripts/complete_advanced_integration.py >> "$LOG_FILE" 2>&1
         
         echo "========================================" >> "$LOG_FILE"
         echo "COMPLETE INTEGRATION FINISHED" >> "$LOG_FILE"

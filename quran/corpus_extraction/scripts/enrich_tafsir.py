@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 WORKTREE = Path(__file__).parent.parent.parent.parent  # worktree root
 CORPUS_PATH = WORKTREE / "quran" / "corpus_extraction" / "output" / "complete_corpus.json"
-TAFSIR_SRC = WORKTREE / "quran" / "quran-core" / "src"
+TAFSIR_SRC = WORKTREE / "quran_core" / "src"
 
 # ---------------------------------------------------------------------------
 # Scholar catalogue (from tafsir_integration.py TafsirSource enum + metadata)
@@ -263,8 +263,8 @@ def enrich_corpus(corpus_path: Path) -> None:
     corpus["metadata"]["tafsir_enrichment"] = {
         "scholars": list(SCHOLARS.keys()),
         "scholars_count": len(SCHOLARS),
-        "source": "quran-core/src/data/tafsir_integration.py",
-        "enrichment_script": "corpus_extraction/scripts/enrich_tafsir.py",
+        "source": "islamic/quran_core/src/data/tafsir_integration.py",
+        "enrichment_script": "corpus_extraction/tools/scripts/enrich_tafsir.py",
         "total_enriched": enriched_count,
     }
 

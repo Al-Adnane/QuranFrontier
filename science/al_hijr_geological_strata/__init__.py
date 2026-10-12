@@ -1,1 +1,0 @@
-from .al_hijr_geological_strata import AlHijrGeologicalStrata

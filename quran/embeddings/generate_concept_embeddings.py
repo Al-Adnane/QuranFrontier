@@ -351,10 +351,10 @@ if __name__ == "__main__":
     # Paths relative to the worktree root
     PROJECT_ROOT = BASE.parent.parent
 
-    ARABERT_EMB = Path("/Users/mac/Desktop/QuranFrontier/quran/embeddings/arabert_embeddings.json")
+    ARABERT_EMB = Path(str(Path(__file__).resolve().parents[2]) + '/quran/embeddings/arabert_embeddings.json')
     VERSE_TO_CONCEPTS = PROJECT_ROOT / "quran/corpus_extraction/ontology/verse_to_concepts_real.json"
     ONTOLOGY = PROJECT_ROOT / "quran/corpus_extraction/ontology/master_ontology.json"
-    EXISTING_CONCEPTS = Path("/Users/mac/Desktop/QuranFrontier/quran/embeddings/concept_embeddings.json")
+    EXISTING_CONCEPTS = Path(str(Path(__file__).resolve().parents[2]) + '/quran/embeddings/concept_embeddings.json')
 
     OUTPUT_EMB = BASE / "concept_embeddings_extended.json"
     OUTPUT_REPORT = BASE / "concept_embedding_coverage_report.json"

@@ -36,8 +36,8 @@ tail -f hadith/data/books/alalbany_library/ocr_pymupdf.log
 ### Extraction Scaling
 ```python
 # After OCR completes, run full extraction pipeline
-python3 hadith/scripts/enhanced_extract_from_ocr.py
-python3 hadith/scripts/ocr_model_integration.py
+python3 hadith/tools/scripts/enhanced_extract_from_ocr.py
+python3 hadith/tools/scripts/ocr_model_integration.py
 
 # Expected: 50,000+ total extractions
 ```
@@ -45,7 +45,7 @@ python3 hadith/scripts/ocr_model_integration.py
 ### Data Quality Audit
 ```python
 # Validate extraction quality
-python3 hadith/scripts/verify_mathematical_models.py
+python3 hadith/tools/scripts/verify_mathematical_models.py
 
 # Metrics:
 # - Precision per category

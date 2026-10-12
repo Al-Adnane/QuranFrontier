@@ -1,0 +1,121 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-31}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-31}{ADAPTIVE-CURVATURE HYPERBOLIC EMBEDDINGS FOR HIERARCHICAL QURANIC CONCEPTS}{Learns a depth-dependent curvature per concept so deep concept trees fit without distortion in low dimension.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries ADAPTIVE-CURVATURE HYPERBOLIC EMBEDDINGS FOR HIERARCHICAL QURANIC CONCEPTS\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to representation learning for hierarchical knowledge, and more particularly to a method embedding hierarchical concepts of a theological corpus in hyperbolic space with a curvature parameter that varies per node as a function of the node's depth, jointly trained to preserve both hierarchical distance and textual similarity.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Concepts extracted from a theological corpus commonly form deep hierarchies: a root concept branches into sub-concepts which branch again, several levels deep. Embedding such hierarchies in Euclidean space is known to be inefficient: representing a tree of branching factor b and depth d requires dimension exponential in d to keep pairwise distances approximately distortion-free.
+\pnum Hyperbolic space addresses the volume-growth problem, because its volume grows exponentially in the radius. However, known hyperbolic embedding methods assign a single fixed curvature to the entire space. A single curvature cannot serve both shallow and deep regions of a large hierarchy optimally: the curvature that best resolves the crown of a deep tree differs from the curvature that best resolves its root.
+\pnum A further deficiency: most embedding pipelines optimise one objective. Hierarchical fit and textual relatedness are distinct signals, and a representation optimised only for one is unreliable for the other. Nothing in prior methods reports how much of the hierarchy each embedding actually preserves.
+\pnum A need exists for a hyperbolic embedding method with a curvature that varies with node depth, jointly trained against both hierarchical and semantic objectives, together with a measurable distortion report.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for embedding hierarchical concepts in hyperbolic space, the method comprising: obtaining, for each concept of a hierarchy, a depth relative to a root concept and a textual representation; assigning to each concept a curvature value computed by a curvature function of that concept's depth; mapping the concept to a point of hyperbolic space under the assigned curvature; and training the mapping against a joint loss comprising a hierarchical-distance term and a textual-similarity term, whereby curvature adapts per depth rather than being fixed globally.
+\pnum In the same method, the curvature function is a monotonically non-increasing function of depth of the form $\kappa(d) = \kappa_0 / (1 + \alpha d)$ with $\kappa_0$ negative, so that deeper concepts are embedded under a curvature that resolves their local neighbourhood.
+\pnum In the same method, a distortion score is computed for the trained embedding as the mean relative error between hyperbolic distances of concept pairs and their hierarchy-graph distances, and is reported per depth band, so that under-preserved depth levels are localised.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of adaptive-curvature assignment by depth according to some embodiments.
+\pnum FIG.~2 is a diagram of joint loss training according to some embodiments.
+\pnum FIG.~3 is a diagram of per-depth distortion report according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Hierarchy depth $d(c)$.} The number of edges from the root concept to concept $c$ in the concept hierarchy.
+\pnum \textbf{Curvature function $\kappa(d)$.} A monotonically non-increasing function assigning a negative curvature to a node at depth $d$; in an embodiment $\kappa(d)=\kappa_0/(1+\alpha d)$.
+\pnum \textbf{Hyperbolic distance $d_{hyp}$.} Geodesic distance in the hyperbolic space of the node's assigned curvature, computed in the Poincare ball model.
+\pnum \textbf{Distortion score.} Mean relative error between hyperbolic distances of concept pairs and their graph distances in the hierarchy, reported per depth band.
+
+\subsection{2. Per-Depth Curvature Assignment (FIG. 1)}
+\pnum Referring to FIG. 1, an embedder 100 comprises a depth resolver 110, a curvature assigner 120, a hyperbolic mapper 130, and a joint trainer 140. The depth resolver computes each concept's depth from the hierarchy. The curvature assigner evaluates a curvature function at that depth, so every node carries its own curvature rather than sharing one global value. The mapper places each node using the exponential map at the origin under its curvature.
+
+\subsection{3. Joint Training Objective (FIG. 2)}
+\pnum The joint trainer minimises $L = L_{hier} + \lambda L_{sem} + \mu R(\kappa)$, where $L_{hier}$ matches hyperbolic distance to hierarchy-graph distance, $L_{sem}$ matches embedding cosine similarity to textual similarity computed from a corpus language model, and $R(\kappa)$ regularises the curvature values toward their mean so that adaptation cannot degenerate into unbounded per-node values. The curvature parameters are updated by gradient descent alongside the embedding coordinates.
+
+\subsection{4. Distortion Reporting (FIG. 3)}
+\pnum After training, distortion is computed per concept pair and averaged within depth bands. A band whose mean relative error exceeds a threshold is reported as under-preserved, which localises failure to a level of the hierarchy rather than hiding it in a single global number. This supplies the measurement prior fixed-curvature methods lack.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt hyperbolic embedding, curvature, or distortion measurement in the abstract. They recite a specific machine: a curvature parameteriser holding a curvature value for each of a plurality of depths, an embedder placing concept nodes in a space of that depth-dependent curvature, a joint training objective updating the parameters and the embedding together, and a distortion reporter measuring the distortion of the resulting placement.
+\pnum The result is an improvement over a single fixed curvature. Under one curvature a deep branch must be compressed to fit the same budget that serves shallow nodes, so distortion concentrates at depth; assigning the curvature per depth lets each level fit at its own scale. Because the reporter measures distortion on the same tree, the effect is a reported figure rather than a property asserted of the embedding.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A concept hierarchy of 512 nodes derived from tafsir categories reaches depth 6. With $\kappa_0 = -1$ and $\alpha = 0.25$, the root receives kappa = -1.0 and depth-6 leaves receive kappa = -0.4. After joint training, mean distortion across all pairs is 0.11; the depth band 0-1 reports 0.19 and is flagged, while bands 4-6 report 0.07. Compared with a fixed-curvature baseline at its best-tuned global kappa, mean distortion is 0.19, so the depth-adaptive assignment reduces error by roughly 42 percent while using the same embedding dimension.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the hierarchy is a concept taxonomy extracted from a corpus of religious exegesis, with nodes representing doctrines, legal categories, and thematic clusters.
+\pnum In an embodiment, distances are computed in the Poincare ball model and optimised with Riemannian gradient descent.
+
+\subsection{Technical Advantages}
+\pnum Depth-dependent curvature resolves both shallow and deep hierarchy regions that a single fixed curvature cannot serve optimally.
+\pnum Joint training preserves hierarchy structure and textual relatedness simultaneously rather than trading one against the other.
+\pnum The regularisation term prevents per-node curvature adaptation from degenerating into unbounded values.
+\pnum The per-depth distortion report localises embedding failure to a specific hierarchy level, supplying a measurement absent from prior methods.
+
+\claimantitle{%
+\item A computer-implemented method for embedding hierarchical concepts in hyperbolic space, the method comprising: obtaining, for each concept of a hierarchy, a depth relative to a root concept and a textual representation of that concept; assigning to each concept a curvature value computed by a curvature function of that concept's depth; mapping the concept to a point of hyperbolic space under the assigned curvature; and training the mapping against a joint loss comprising a hierarchical-distance term and a textual-similarity term, whereby the curvature varies per depth rather than being fixed globally.
+
+\item The method of claim 1, wherein the curvature function is monotonically non-increasing in depth and has the form $\kappa(d) = \kappa_0 / (1 + \alpha d)$, with $\kappa_0$ negative and $\alpha$ non-negative.
+
+\item The method of claim 1, wherein the joint loss comprises a regularisation term constraining the assigned curvature values toward their mean, such that per-node curvature adaptation is bounded.
+
+\item The method of claim 1, further comprising computing a distortion score for the trained embedding as a mean relative error between hyperbolic distances of concept pairs and hierarchy-graph distances of those pairs.
+
+\item The method of claim 4, further comprising reporting the distortion score per depth band and flagging any band whose mean relative error exceeds a threshold, thereby localising under-preservation to a level of the hierarchy.
+
+\item The method of claim 1, wherein the textual representation is produced by a language model trained on the corpus, and the textual-similarity term matches cosine similarity of embeddings to cosine similarity of the textual representations.
+
+\item The method of claim 1, wherein the hierarchy is derived from thematic and legal categories extracted from a corpus of religious exegesis.
+
+\item A hyperbolic embedding system comprising a depth resolver, a curvature assigner, a hyperbolic mapper, and a joint trainer, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for adaptive-curvature hyperbolic embeddings of hierarchical concepts are disclosed. Each concept receives a depth relative to a root concept, and a curvature value computed by a curvature function of that depth, so that curvature varies per node instead of being fixed for the entire space. Concepts are mapped to hyperbolic space under their assigned curvature and trained against a joint loss combining hierarchical-distance and textual-similarity terms, with a regulariser bounding per-node curvature adaptation. After training a distortion score is computed as mean relative error between hyperbolic and hierarchy-graph distances and reported per depth band, localising any under-preserved level of the hierarchy rather than hiding it in a global average.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Adaptive-Curvature Assignment by Depth}{%
+\node[b] (root) at (0,0) {root concept $d=0$\\$\kappa_{0}$};
+\node[g,below=9mm of root] (mid) {depth $d=1$\\$\kappa_{0}/(1+\alpha)$};
+\node[g,below=9mm of mid] (deep) {depth $d=2$\\$\kappa_{0}/(1+2\alpha)$};
+\node[n,below=7mm of deep] {curvature is assigned per node,\\not fixed for the space};
+\draw[ar] (root)--(mid); \draw[ar] (mid)--(deep);
+}
+
+\figpage{FIG.~2 -- Joint Loss Training}{%
+\node[b] (emb) at (0,0) {hyperbolic embedding\\$f(c)\in\mathbb{H}^{d}_{\kappa(c)}$};
+\node[g,left=10mm of emb] (hier) {hierarchical term\\$\lVert d_{hyp}-d_{tree}\rVert$};
+\node[g,right=10mm of emb] (sem) {similarity term\\$1-\cos(f_i,f_j)$};
+\node[dm,below=11mm of emb] (loss) {$L=L_{hier}+\lambda L_{sem}+\mu\sum_{c}(\kappa(c)-\bar\kappa)^2$};
+\draw[ar] (hier)--(loss); \draw[ar] (sem)--(loss); \draw[ar] (emb)--(loss);
+}
+
+\figpage{FIG.~3 -- Per-Depth Distortion Report}{%
+\node[b] (pairs) at (0,0) {concept pairs $(c_i,c_j)$};
+\node[g,below=8mm of pairs] (err) {relative error per pair\\$e_{ij}=|d_{hyp}-d_{tree}|/d_{tree}$};
+\node[dm,below=8mm of err] (band) {mean error per depth band};
+\node[r,below=8mm of band] (flag) {band with high error\\reported as under-preserved};
+\draw[ar] (pairs)--(err); \draw[ar] (err)--(band); \draw[ar] (band)--(flag);
+}
+
+\end{document}

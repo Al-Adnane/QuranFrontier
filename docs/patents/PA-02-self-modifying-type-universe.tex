@@ -1,0 +1,415 @@
+% PA-02 -- Self-Modifying Type Universe
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-02}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-02}{SELF-MODIFYING TYPE UNIVERSE WITH COMPUTATION-DRIVEN
+PATH INDUCTION}{A type system whose own graph is rewritten by the results
+of the computations it types, subject to strangeness-loop and univalence
+checks.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries SELF-MODIFYING TYPE UNIVERSE WITH
+COMPUTATION-DRIVEN PATH INDUCTION\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+
+\pnum This disclosure relates to type systems for verified computation,
+and more particularly to a type universe whose identity graph is itself
+rewritten as a consequence of computations performed under the typing
+discipline.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+
+\pnum Dependent type systems relate a term to a type that depends on
+other types, permitting a machine-checked correspondence between a
+program and a specification. In such systems the type graph is normally
+fixed by a human author before execution, and the checker's duty is to
+verify that the program inhabits the declared type.
+
+\pnum That arrangement has a limitation in systems that must operate on
+novel structure. Where the structure encountered at run time is not
+anticipated at authoring time, a fixed type graph forces a choice
+between a type declaration loose enough to admit the new structure and
+one so tight that the structure is rejected. Neither yields a checker
+that both admits and verifies.
+
+\pnum Higher order type theory addresses part of this by admitting an
+univalence principle, under which a type is equivalent to the type of
+its own equivalences, and an identity type whose inhabitants are
+proofs of equality between terms. Under these principles the type
+theory can reason about equivalences between types. What is not
+provided is a mechanism by which the \emph{contents} of the identity
+graph are determined by computational results, rather than being
+supplied as proof obligations.
+
+\pnum A need therefore exists for a type universe in which the identity
+graph evolves in response to computation, with each graph mutation
+subject to automated checks preventing pathological self-reference and
+requiring witnessed equivalence for any identity introduced.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+
+\pnum A method for maintaining a self-modifying type universe comprises
+registering types at universe levels within a bounded level lattice;
+asserting an identity between a source type and a target type by
+installing a path equality carrying per-axis transport functions;
+computing a transport along a discovered path chain and applying the
+transport to a value; and evolving a registered type by merging a new
+attribute set into an existing one, the evolution being performed in
+response to a computational result rather than to an authorial
+declaration.
+
+\pnum In the same method, a mutation proposed to the identity graph is
+submitted to a strangeness-loop detector that rejects any proposed
+identity lying on a nontrivial cycle in the graph; and an equivalence
+between two types is admitted only when accompanied by an univalence
+witness carrying a transport function for each attribute axis of the
+first type.
+
+\pnum In the same method, the universe maintains a winding number equal
+to the signed count of nontrivial cycles in the identity graph, the
+winding number being a measure of how far the identity graph has
+departed from a tree structure.
+
+\pnum A system and a non-transitory computer-readable medium are
+provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+
+\pnum FIG.~1 is a diagram of a bounded universe level lattice with a
+registered type set.
+
+\pnum FIG.~2 is a diagram of the identity graph with a path chain
+resolved from source to target.
+
+\pnum FIG.~3 is a diagram of the strangeness-loop detector rejecting a
+proposed cyclic identity.
+
+\pnum FIG.~4 is a flow diagram of a computation-driven type evolution.
+
+\pnum FIG.~5 is a diagram of an univalence witness and per-axis
+transport.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+
+\pnum The following description is illustrative and not limiting.
+
+\subsection{1. Terminology}
+
+\pnum \textbf{Type universe.} A collection of registered types, each
+assigned a universe level from a bounded lattice
+$\{0,1,\dots,L\}$.
+
+\pnum \textbf{Identity graph.} A directed graph $G_{=}=(V_{=},E_{=})$
+over registered types, in which a directed edge $(A,B)$ represents an
+installed identity asserting $A = B$.
+
+\pnum \textbf{Path equality.} An edge of $G_{=}$ carrying, for each
+attribute axis $i$ of its source type, a transport function
+$f_{i}: A_{i} \to B_{i}$.
+
+\pnum \textbf{Strangeness loop.} A directed cycle in $G_{=}$ of length
+greater than one. In dependent type theory this corresponds to the
+exclusion of loops that would permit a type to be provably equal to
+its proper transformation.
+
+\pnum \textbf{Univalence witness.} A certificate accompanying an
+admitted identity between two types, comprising one transport function
+per attribute axis and a witness that the two types are propositionally
+equal.
+
+\pnum \textbf{Winding number.} The signed total count of nontrivial
+directed cycles in $G_{=}$.
+
+\subsection{2. Universe Structure (FIG. 1)}
+
+\pnum Referring to FIG.~1, a self-modifying type universe 100 comprises a
+level lattice 110, a type registry 120, an identity graph 130, a
+strangeness detector 140, a path resolver 150, a transport applier 160,
+and a metrics collector 170.
+
+\pnum The level lattice 110 admits levels $0..L$ for a configured bound
+$L$, and orders levels by inclusion such that a type at level
+$\ell$ may reference types at levels $\le \ell$.
+
+\pnum The type registry 120 stores, for each registered type, a name,
+a universe level, an attribute dictionary, and a set of structural
+operations.
+
+\subsection{3. Identity Assertion and Path Resolution (FIG. 2)}
+
+\pnum Asserting an identity installs a directed edge in $G_{=}$. Given
+a source $A$, a target $B$, and a per-axis transport dictionary, the
+assertion installs an edge carrying a path equality.
+
+\pnum Transport of a value $v$ of type $A$ to type $B$ requires a
+directed path from $A$ to $B$ in $G_{=}$. The resolver computes a
+shortest such chain
+\[
+  (P_{1},\dots,P_{k}), \qquad P_{1}.src = A,\; P_{k}.tgt = B,\;
+  P_{i}.tgt = P_{i+1}.src .
+\]
+Transport composes the per-axis functions:
+\[
+  (f_{k}\circ\cdots\circ f_{1})(v).
+\]
+
+\pnum A type evolution merges an attribute dictionary into a registered
+type. A merge is admitted only when, for every key present in both
+dictionaries, the existing function and the incoming function agree on
+the intersection of their domains, thereby preserving the type's
+meaning rather than overwriting it.
+
+\subsection{4. Strangeness Detection (FIG. 3)}
+
+\pnum Before an identity is installed, the detector tests whether the
+proposed edge closes a directed cycle in $G_{=}$. Let $N^{+}$ denote
+the set of types reachable from $B$ by directed paths of positive
+length. The proposed identity is rejected when $A \in N^{+}$.
+
+\pnum The winding number is updated on each accepted mutation:
+\[
+  W \;\leftarrow\; W + \sigma(\Delta),
+\]
+where $\sigma(\Delta) \in \{-1,0,+1\}$ is the signed contribution of
+cycles created or destroyed by the mutation.
+
+\subsection{5. Univalence (FIG. 5)}
+
+\pnum An equivalence between types $A$ and $B$ is admitted only when
+accompanied by an univalence witness. For each attribute axis $i$, the
+witness supplies a transport function, and additionally asserts
+propositional equality of the two types. Absent a witness, the system
+refuses the equivalence, so that no identity enters $G_{=}$ on the
+authority of mere structural resemblance.
+
+\subsection{6. Computation-Driven Evolution (FIG. 4)}
+
+\pnum A type evolution is triggered by a computational result. A caller
+supplies a registered type name and a new attribute dictionary; the
+system performs the merge of Section~3; the detector is rerun; and the
+metrics collector records the resulting winding number, the registry
+size, and the set of types modified.
+
+\pnum Because the evolution path originates in a computation rather than
+an authorial declaration, the type graph serves as a record of what the
+system has actually established, rather than of what was anticipated.
+
+\subsection{7. Type Splitting and Merging}
+
+\pnum A split partitions a type's attribute dictionary by a key,
+producing two types each carrying one partition. A merge combines two
+registered types subject to the agreement condition of Section~3. Split
+and merge are the two primitives by which the registry adapts; no
+operation permits deleting an attribute whose transport functions are
+referenced by an installed path equality.
+
+\subsection{8. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt type systems, rule substitution, or identity
+checking in the abstract. They recite a specific machine: a type universe store
+holding types and their attributes, an identity assertion module recording an
+identity with transports on each axis, a path resolver evaluating an installed
+path equality, a strangeness detector testing a computed type against the
+universe, an evolution module admitting a new rule only together with a proof
+carried with that rule, and a splitter and merger adjusting the universe while
+keeping recorded identities resolvable.
+\pnum The result is an improvement over a static type universe. A static
+universe cannot be extended while the system runs, and one that admits an
+unverified rule admits a rule whose consequences are not known until they
+appear; here the strangeness detector reports a computed type that the universe
+does not contain, and the evolution module admits a rule only where its proof
+is carried, so an extension is checked before it takes effect rather than
+after. Because the splitter and merger preserve the recorded transports,
+identities asserted before the extension remain resolvable after it, which a
+re-derivation of the universe would not preserve.
+\pnum The claims are limited to proof-carrying admission of a rule and to the
+strangeness check performed on the resulting computed type. They do not reach
+type systems as such, nor rule substitution generally, which remain freely
+available.
+
+\subsection{9. Example Embodiment Walkthrough}
+
+\pnum Register type \textsc{Ledger} at level 0 and type
+$\textsc{Ledger}_{\mathrm{ext}}$ at level 1. Assert an identity with
+transports on each axis. A computation over the extended type returns a
+result requiring a new attribute; the system merges the attribute into
+$\textsc{Ledger}_{\mathrm{ext}}$ and reruns the detector. A proposed
+identity from \textsc{Ledger} back to $\textsc{Ledger}_{\mathrm{ext}}$ is
+rejected, because $\textsc{Ledger}_{\mathrm{ext}}$ is reachable from
+\textsc{Ledger}, closing a strangeness loop. An equivalence between two
+further types is admitted on presentation of a complete univalence
+witness, and refused without it.
+
+\subsection{10. Advantages}
+
+\pnum The universe records what a system has established rather than
+what was anticipated. Identities may not close a strangeness loop.
+Equivalences may not enter without a witness. Each accepted mutation
+yields an updated winding number measuring structural departure from a
+tree.
+
+\claimantitle{
+\item A computer-implemented method for maintaining a self-modifying
+type universe, the method comprising:
+
+maintaining a bounded lattice of universe levels and, at each level, a
+registry of types each having a name, a universe level, and an attribute
+dictionary;
+
+maintaining an identity graph comprising directed edges over the
+registry, each directed edge asserting an identity between a source type
+and a target type and carrying a path equality comprising, for each
+attribute axis of the source type, a transport function;
+
+asserting a new identity by installing a directed edge in the identity
+graph;
+
+resolving, in response to a request to transport a value from the source
+type to the target type, a directed path chain in the identity graph and
+composing the transport functions of the chain to transport the value;
+
+evolving a registered type, in response to a computational result, by
+merging a new attribute dictionary into the attribute dictionary of the
+registered type, the merging comprising, for each key present in both
+dictionaries, verifying that an existing function and an incoming
+function agree on the intersection of their domains;
+
+maintaining a winding number equal to a signed total count of nontrivial
+directed cycles in the identity graph; and
+
+outputting the winding number together with a registry size and a set of
+types modified by the evolving.
+
+\item The method of claim 1, further comprising, before installing the
+directed edge, determining whether the source type is reachable from the
+target type by a directed path of positive length in the identity graph,
+and rejecting the new identity when the source type is so reachable.
+
+\item The method of claim 1, wherein evolving the registered type
+comprises splitting the attribute dictionary of the registered type into
+a first partition and a second partition according to a split key,
+thereby producing two types each carrying one of the partitions.
+
+\item The method of claim 3, further comprising refusing to delete an
+attribute of the registered type while a transport function of the
+attribute is referenced by an installed path equality.
+
+\item The method of claim 1, further comprising admitting an equivalence
+between two types only when accompanied by an univalence witness
+comprising one transport function per attribute axis of a first of the
+two types together with an assertion of propositional equality of the two
+types.
+
+\item The method of claim 1, further comprising updating the winding
+number in response to each accepted mutation by a signed contribution
+$\sigma(\Delta)$ of cycles created or destroyed by the mutation.
+
+\item A self-modifying type universe comprising a level lattice, a type
+registry, an identity graph, a strangeness detector, a path resolver, and
+a transport applier, configured to perform the method of any one of
+claims 1 through 6.
+
+\item A non-transitory computer-readable medium storing instructions
+that, when executed by one or more processors, cause the one or more
+processors to perform the method of any one of claims 1 through 6.
+}
+
+\abstracttitle
+Systems and methods for a self-modifying type universe are disclosed. A
+bounded lattice of universe levels carries a registry of types, each with
+an attribute dictionary. An identity graph over the registry carries, per
+edge, per-axis transport functions. A value is transported by composing
+the functions along a resolved directed path chain. A type evolves by
+merging an attribute dictionary in response to a computational result,
+subject to agreement on the intersection of domains. A proposed identity
+that would close a directed cycle is rejected as a strangeness loop. An
+equivalence enters the graph only on presentation of a complete
+univalence witness. A winding number records the signed count of
+nontrivial cycles.
+
+\appendix
+\figpage{FIG.~1 -- Bounded Universe Level Lattice with Registered Types}{%
+\node[b] (L0) at (0,0) {level 0\\\textsc{Ledger}};
+\node[b,right=7mm of L0] (L1) {level 1\\\textsc{Ledger}$_{\text{ext}}$};
+\node[b,right=7mm of L1] (L2) {level 2\\\textsc{Derived}};
+\node[b,right=7mm of L2] (Ld) {level $L$\\\textsc{Top}};
+\node[r,below=9mm of L1] (reg) {Type Registry 120\\name, level, attributes};
+\node[g,right=10mm of reg] (idg) {Identity Graph 130\\$G_{=}=(V_{=},E_{=})$};
+\node[dm,below=9mm of idg] (sld) {reachable $A\in N^{+}$?};
+\node[r,below=9mm of sld] (rej) {Reject as strangeness loop};
+\node[g,left=10mm of sld] (acc) {Accept; update $W$};
+\draw[ar] (L0)--(L1); \draw[ar] (L1)--(L2); \draw[ar] (L2)--(Ld);
+\draw[ar] (reg)--(idg); \draw[ar] (idg)--(sld);
+\draw[ar] (sld)--node[right,font=\scriptsize]{yes} (rej);
+\draw[ar] (sld)--node[above,font=\scriptsize]{no} (acc);
+}
+
+\figpage{FIG.~2 -- Identity Graph and Resolved Path Chain}{%
+\node[b] (A) at (0,0) {$A$};
+\node[b,right=10mm of A] (C) {$C$};
+\node[b,right=10mm of C] (E) {$E$};
+\node[b,right=10mm of E] (B) {$B$};
+\node[b,below=10mm of C] (D) {$D$};
+\draw[ar] (A)--node[above,font=\scriptsize]{$f^{(1)}$} (C);
+\draw[ar] (C)--node[above,font=\scriptsize]{$f^{(2)}$} (E);
+\draw[ar] (E)--node[above,font=\scriptsize]{$f^{(3)}$} (B);
+\draw[ar] (C)--node[left,font=\scriptsize]{$g^{(1)}$} (D);
+\draw[ar] (D)--node[left,font=\scriptsize]{$g^{(2)}$} (B);
+\node[g,below=13mm of D] (tr) {Transport\\$(f^{(3)}\!\circ f^{(2)}\!\circ f^{(1)})(v)$};
+\node[n,below=5mm of tr] {$\ell_k$ edges, $k\le |V_{=}|$};
+\draw[ar] (A.south) to[out=-160,in=160] (tr.west);
+\draw[ar] (B.south) to[out=-20,in=20] (tr.east);
+}
+
+\figpage{FIG.~3 -- Strangeness-Loop Detection}{%
+\node[b] (A) at (0,0) {$A$};
+\node[b,right=16mm of A] (B) {$B$};
+\node[b,right=16mm of B] (C) {$C$};
+\node[n,above=6mm of B] {existing path $A\to B\to C$};
+\draw[ar] (A)--(B); \draw[ar] (B)--(C);
+\draw[ar,red!70,thick,dashed] (C) to[out=180,in=0] node[above,font=\scriptsize]{proposed $C\to A$} (A);
+\node[dm,below=13mm of B] {$A\in N^{+}(C)$ ?};
+\node[r,below=12mm of B] {Reject: strangeness loop};
+\draw[ar,red!70,thick] (B)--(A);
+\node[n,below=5mm of A] {$W \mathrel{+}= \sigma(\Delta)$ on acceptance only};
+}
+
+\figpage{FIG.~4 -- Computation-Driven Type Evolution}{%
+\node[b] (res) at (0,0) {computational result\\requires new attribute};
+\node[g,right=8mm of res] (merge) {merge into\\$\mathrm{attr}(T)$};
+\node[dm,right=8mm of merge] (agree) {agree on\\domain overlap?};
+\node[b,below=9mm of agree] (sld) {strangeness\\detector};
+\node[r,below=9mm of sld,xshift=-30mm] (rej) {Reject merge};
+\node[g,below=9mm of sld,xshift=32mm] (ok) {Commit; record\\$W$, $\lvert\text{registry}\rvert$};
+\draw[ar] (res)--(merge); \draw[ar] (merge)--(agree); \draw[ar] (agree)--(sld);
+\draw[ar] (sld)--node[above,font=\scriptsize]{loop} (rej);
+\draw[ar] (sld)--node[below,font=\scriptsize]{clear} (ok);
+}
+
+\figpage{FIG.~5 -- Univalence Witness and Per-Axis Transport}{%
+\node[b] (t1) at (-4.6,0) {$A$, axes $i\in\{1..k\}$};
+\node[b] (t2) at (4.6,0) {$B$, axes $i\in\{1..k\}$};
+\draw[ar] (t1.east)--node[above,font=\scriptsize]{transport} (t2.west);
+\node[g,below=13mm of t1.east] (fa) {$f_{1}:A_{1}\to B_{1}$};
+\node[g,below=13mm of fa] (fb) {$f_{2}:A_{2}\to B_{2}$};
+\node[n,below=13mm of fb] {$\vdots$};
+\node[g,below=13mm of fb] (fk) {$f_{k}:A_{k}\to B_{k}$};
+\node[g,right=13mm of fa,yshift=-13mm] (wit) {Witness $A \equiv B$};
+\node[dm,right=13mm of wit] (chk) {complete?};
+\node[g,below=11mm of chk] (adm) {Admit};
+\node[r,above=11mm of chk] (ref) {Refuse};
+\draw[ar] (t1)--(fa); \draw[ar] (fa)--(fb); \draw[ar] (fb)--(fk);
+\draw[ar] (fb.east)--($(fb.east)+(2mm,0)$) |- (wit.west);
+\draw[ar] (wit)--(chk);
+\draw[ar] (chk)--(adm);
+\draw[ar] (chk)--(ref);
+\node[n,below=6mm of adm] {No identity enters\\on resemblance alone};
+}
+
+\end{document}

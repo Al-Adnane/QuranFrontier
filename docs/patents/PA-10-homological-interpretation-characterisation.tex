@@ -1,0 +1,160 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-10}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-10}{HOMOLOGICAL CHARACTERISATION OF AN INTERPRETATION SPACE BY PERSISTENCE AND STABILITY}{Describes an interpretation space by its topological shape rather than by pairwise similarity alone.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries HOMOLOGICAL CHARACTERISATION OF AN INTERPRETATION SPACE BY PERSISTENCE AND STABILITY\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to characterisation of a space of competing interpretations, and more particularly to a method computing homotopy invariants of an embedding of that space and reporting whether the space is topologically spherical, topologically split, or unstable under resampling.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Where several interpretations of a text are represented as points in an embedding space, the set of points is ordinarily characterised by pairwise distances alone, or by a single aggregate similarity.
+\pnum That characterisation is incomplete in a specific way. Two spaces with identical pairwise distance distributions can differ topologically: one may be a single connected cluster and the other several disjoint clusters of the same internal geometry. Under any distance-only measure the two are indistinguishable, though they support entirely different conclusions about whether the interpretations form one coherent reading or several competing ones.
+\pnum A further deficiency concerns stability. A characterisation computed on one embedding of one sample of the interpretations is not known to persist. Two embeddings of the same underlying set may yield different distance distributions, and a conclusion drawn from one has no stated reliability with respect to the other.
+\pnum A need exists for a characterisation that reports the shape of the space rather than the distances within it, and that quantifies how reliably that shape is reproduced across resamplings.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for characterising an interpretation space comprises: embedding a plurality of interpretations as points in a metric space; constructing, for each of a plurality of dimension thresholds, a graph over the points adjoining two points whose distance is below that threshold; and computing a Betti number of each degree for each threshold from the connected components, the cycles, and the higher-order independent loops of that graph.
+\pnum In the same method, an Euler characteristic is computed across the thresholds, and a homological-sphericity determination is produced by testing whether the computed Betti numbers match those of a sphere of corresponding dimension.
+\pnum In the same method, a persistence diagram is computed by pairing each Betti number with the threshold at which it is born and the threshold at which it dies, and a semantic-cohesion value is computed as a weighted sum of an edge density of the threshold graph and a connectivity of that graph.
+\pnum In the same method, a homological stability value is computed by recomputing the invariants on a plurality of resamplings of the point set and measuring the variation of the computed invariants across resamplings.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of betti number computation across thresholds according to some embodiments.
+\pnum FIG.~2 is a diagram of homological sphericity test according to some embodiments.
+\pnum FIG.~3 is a diagram of persistence diagram construction according to some embodiments.
+\pnum FIG.~4 is a diagram of cohesion and stability according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Interpretation space.} An embedding of a set of competing interpretations as points in a metric space.
+\pnum \textbf{Threshold graph $G_{\varepsilon}$.} A graph over the points adjoining two points whose distance is below $\varepsilon$.
+\pnum \textbf{Betti number $\beta_{k}$.} The $k$th homology rank of a threshold graph: components at $k=0$, independent cycles at $k=1$, and so on.
+\pnum \textbf{Homological sphericity.} The property that the Betti numbers match those of a sphere of corresponding dimension.
+\pnum \textbf{Persistence diagram.} The set of triples recording, for each Betti number, the threshold at which it is born and the threshold at which it dies.
+\pnum \textbf{Semantic cohesion $C$.} A weighted sum of edge density and connectivity of a threshold graph.
+
+\subsection{2. Invariant Computation (FIG. 1)}
+\pnum Referring to FIG. 1, a characteriser 100 comprises an embedder 110, a threshold-graph builder 120, a Betti analyzer 130, a persistence recorder 140, a sphericity tester 150, a cohesion computer 160, and a stability estimator 170.
+\pnum For each of a plurality of thresholds $\varepsilon$ the graph $G_{\varepsilon}$ is built and its Betti numbers computed. The Euler characteristic $\chi=\sum_{k}(-1)^{k}\beta_{k}$ follows directly.
+
+\subsection{3. Sphericity and Cohesion (FIG. 2, FIG. 4)}
+\pnum Homological sphericity is tested by comparing the computed profile against the profile of a sphere: $\beta_{0}=1$, $\beta_{d}=1$, and $\beta_{k}=0$ otherwise. A match certifies that the interpretation space, at that threshold, has the shape of a sphere. A non-match is reported as a Betti profile rather than as a failure, because the profile is the informative output.
+\pnum Semantic cohesion combines the two properties a reader of a distance matrix would otherwise have to assess by inspection: whether the space is densely joined, and whether it is joined at all. $C=\tfrac12 d+\tfrac12 c$ where $d$ is the fraction of admissible edges present and $c$ is $1-(k-1)/(n-1)$ for $k$ components. A high $d$ with a low $c$ is a space of several tight but disconnected clusters, which a distance-only summary would report as uniformly well-spread.
+
+\subsection{4. Persistence and Stability (FIG. 3)}
+\pnum Each Betti number is paired with its birth and death thresholds. A feature persisting across a wide threshold interval reflects a robust topological property of the interpretation set; a feature living only in a narrow interval is an artefact of the particular sample and will not survive resampling.
+\pnum Stability is measured directly: the invariants are recomputed on a plurality of resamplings of the point set, and the dispersion of the computed $\chi$ across resamplings is reported. The stability value distinguishes a space whose shape is a property of the interpretations from one whose shape is a property of the sample.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt homology, Betti numbers, or persistence diagrams in the abstract. They recite a specific machine: an embedder that fixes a plurality of interpretations as points in a metric space; a threshold-graph builder that, for each of a plurality of dimension thresholds, constructs a graph adjoining two points whose distance falls below that threshold; a Betti analyzer computing a number of each degree from the connected components, the independent cycles and the higher-order independent loops of that graph; a persistence recorder pairing each computed Betti number with the threshold at which it is born and the threshold at which it dies; and a stability estimator that recomputes the invariants over a plurality of resamplings of the point set and reports their dispersion.
+\pnum The result is an improvement in what the apparatus reports, and it is a characterisation no distance-based apparatus produces. Two spaces with identical pairwise distance distributions are reported as different, one connected and one split, though they are identical under every pairwise-distance or aggregate-similarity measurement, since such a measurement returns the same value for both. The stability estimator supplies an output absent from the prior arrangement: a shape whose computed invariants disperse across resamplings is reported as a property of the sample rather than of the interpretations, and is flagged accordingly rather than relied upon.
+\pnum The claims are limited to graphs formed over an embedding of competing interpretations at dimension thresholds, and to a sphericity determination reached by comparing the computed profile against the reference profile of a sphere of corresponding dimension. They do not reach homology computed on an arbitrary filtered complex, and they do not reach the mathematical results themselves, which remain freely available.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum Twelve interpretations are embedded. At $\varepsilon$ low, twelve components give $\beta_{0}=12$, $\chi=12$, and cohesion near zero on the connectivity term. As $\varepsilon$ rises, $\beta_{0}$ falls to three and $\beta_{1}$ rises to two, indicating three clusters containing two independent loops between them. No threshold yields a spherical profile, so the space is reported as topologically split with a $\beta$ profile of $(3,2)$ persisting over a wide interval. Across twenty resamplings $\chi$ varies between $1$ and $5$, and the stability value is reported as low, indicating that the exact counts are sample-dependent even though the split is robust.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, thresholds are selected by a filtration induced by a distance quantile rather than uniformly, concentrating resolution in the region where components merge.
+\pnum In an embodiment, the Betti analyzer is applied to a Vietoris-Rips complex rather than to a threshold graph, permitting a persistence diagram computed under a field coefficient.
+
+\subsection{Technical Advantages}
+\pnum Two spaces with identical distance distributions are distinguished.
+\pnum Robust topological features are separated from sampling artefacts without requiring a labelled validation set.
+\pnum A densely joined but disconnected space is distinguishable from a uniformly sparse one.
+\pnum The reported quantity is a property of the space, not merely of a particular embedding.
+
+\claimantitle{%
+\item A computer-implemented method for characterising a space of competing interpretations, the method comprising:
+
+embedding a plurality of interpretations as points in a metric space;
+
+constructing, for each of a plurality of dimension thresholds, a graph over the plurality of points, the graph at a threshold adjoining two points of the plurality of points whose distance is below that threshold;
+
+computing, for each threshold, a Betti number of each of a plurality of degrees from the connected components, the independent cycles, and the higher-order independent loops of the graph at that threshold;
+
+computing an Euler characteristic across the plurality of Betti numbers at that threshold as a signed alternating sum; and
+
+outputting the plurality of Betti numbers together with the threshold at which each was computed.
+
+\item The method of claim 1, further comprising producing a homological-sphericity determination by comparing the computed Betti numbers against the Betti numbers of a sphere of corresponding dimension.
+
+\item The method of claim 2, wherein a determination other than spherical is reported as a Betti profile rather than as an indication of failure.
+
+\item The method of claim 1, further comprising computing a persistence diagram by pairing, for each of the plurality of degrees, the threshold at which the Betti number of that degree first becomes nonzero with the threshold at which it returns to zero, such that a Betti number persisting across a wide threshold interval indicates a robust topological property and a Betti number persisting across a narrow interval indicates a sampling artefact.
+
+\item The method of claim 1, further comprising computing a semantic-cohesion value as a weighted sum of a density of the graph at a threshold, expressed as a fraction of admissible edges, and a connectivity of that graph, expressed as one minus a ratio of a number of connected components less one to a number of points less one.
+
+\item The method of claim 5, further comprising reporting separately the density and the connectivity terms, such that a space of several densely joined but disconnected clusters is distinguishable from a uniformly sparse space.
+
+\item The method of claim 1, further comprising computing a homological stability value by recomputing the plurality of Betti numbers on a plurality of resamplings of the plurality of points and measuring a dispersion of the computed Euler characteristic across the plurality of resamplings.
+
+\item The method of claim 7, further comprising reporting a topology of the space as robust where the stability value exceeds a threshold notwithstanding that the computed Betti numbers vary across resamplings.
+
+\item An interpretation-space characterisation system comprising an embedder, a threshold-graph builder, a Betti analyzer, a persistence recorder, a sphericity tester, a cohesion computer, and a stability estimator, configured to perform the method of any one of claims 1 through 8.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 8.
+}
+
+\abstracttitle
+Systems and methods for homological characterisation of an interpretation space are disclosed. Competing interpretations are embedded as points in a metric space, and for each of a plurality of thresholds a graph is constructed adjoining two points whose distance is below that threshold. Betti numbers of each degree are computed from the connected components, independent cycles, and higher-order independent loops of that graph, and an Euler characteristic is formed as a signed alternating sum. A homological-sphericity determination is produced by comparison against the Betti numbers of a sphere, a non-spherical result being reported as a Betti profile rather than as a failure. A persistence diagram pairs each Betti number with the thresholds at which it is born and dies, distinguishing robust topological features from sampling artefacts. A semantic-cohesion value combines edge density with graph connectivity, and the density and connectivity terms are reported separately so that densely joined but disconnected clusters are distinguishable from uniformly sparse spaces. A stability value computed across resamplings reports whether the topology is a property of the interpretations or of the sample.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Betti Number Computation Across Thresholds}{%
+\node[b] (X) at (0,0) {embedded points\\$X=\{x_{1}\dots x_{n}\}$};
+\node[g,below=9mm of X] (adj) {threshold graph\\$\varepsilon$};
+\node[dm,below=10mm of adj] (b0) {$\beta_{0}(\varepsilon)$: components};
+\node[dm,right=9mm of b0] (b1) {$\beta_{1}$: cycles};
+\node[dm,right=9mm of b1] (b2) {$\beta_{2}$: voids};
+\node[g,below=10mm of b1] (eul) {$\chi=\sum_{k}(-1)^{k}\beta_{k}$};
+\draw[ar] (X)--(adj); \draw[ar] (adj)--(b0);
+\draw[ar] (b0)--(b1); \draw[ar] (b1)--(b2);
+\draw[ar] (b1)--(eul);
+}
+
+\figpage{FIG.~2 -- Homological Sphericity Test}{%
+\node[b] (comp) at (0,0) {computed $\beta_{0..d}$};
+\node[g,right=9mm of comp] (sph) at (3.0,0) {sphere reference\\$\beta_{0}=1$, $\beta_{d}=1$, else $0$};
+\node[dm,below=9mm of sph] (eq) {$\beta_{k}=\beta^{\,sph}_{k}$ for all $k$ ?};
+\node[g,below=9mm of eq,xshift=-30mm] (yes) {topologically\\spherical};
+\node[r,below=9mm of eq,xshift=32mm] (no) {not spherical;\\report $\beta$ profile};
+\draw[ar] (comp)--(sph); \draw[ar] (sph)--(eq);
+\draw[ar] (eq)--node[above,font=\scriptsize]{yes} (yes);
+\draw[ar] (eq)--node[above,font=\scriptsize]{no} (no);
+}
+
+\figpage{FIG.~3 -- Persistence Diagram Construction}{%
+\node[b] (thr) at (0,0) {thresholds\\$\varepsilon_{1}<\dots<\varepsilon_{m}$};
+\node[g,right=9mm of thr] (birth) at (3.0,0) {birth: $\varepsilon$ at which\\$\beta_{k}$ appears};
+\node[g,below=9mm of birth] (death) {death: $\varepsilon$ at which\\$\beta_{k}$ vanishes};
+\node[g,below=9mm of death] (diag) {diagram: one point\\per $(k,\mathrm{birth},\mathrm{death})$};
+\node[n,below=7mm of diag] {long-lived $\Rightarrow$ robust feature\\short-lived $\Rightarrow$ sampling noise};
+\draw[ar] (thr)--(birth); \draw[ar] (birth)--(death); \draw[ar] (death)--(diag);
+}
+
+\figpage{FIG.~4 -- Cohesion and Stability}{%
+\node[b] (g) at (0,0) {threshold graph\\$\varepsilon$};
+\node[g,below=9mm of g] (dens) {edge density\\$d=|E|/\binom{n}{2}$};
+\node[g,right=9mm of dens] (conn) {connectivity\\$1-\frac{c-1}{n-1}$};
+\node[dm,below=10mm of dens] (coh) {cohesion $C=\tfrac12 d+\tfrac12\!\cdot\!\mathrm{conn}$};
+\node[g,below=10mm of coh] (stab) {stability over $m$ resamplings\\$S=1-\mathrm{Var}[\chi]$};
+\node[r,below=10mm of stab] (unstable) {$S$ low: shape is a\\sampling artefact};
+\draw[ar] (g)--(dens); \draw[ar] (dens)--(coh); \draw[ar] (conn)--(coh);
+\draw[ar] (coh)--(stab); \draw[ar] (stab)--(unstable.north);
+}
+
+\end{document}

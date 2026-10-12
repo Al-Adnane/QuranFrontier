@@ -76,7 +76,7 @@ Hadith Mathematics applies rigorous mathematical formalization to hadith scholar
 | **Authentication** | Bayesian authentication | `src/hadith_math/authentication.py` |
 | **Isnad Analysis** | Graph analysis | `src/hadith_math/isnad_analysis.py` |
 | **API** | REST API | `src/hadith_math/api.py` |
-| **Scripts** | Processing pipelines | `scripts/` |
+| **Scripts** | Processing pipelines | `tools/scripts/` |
 | **Data** | Results & models | `data/` |
 
 ---
@@ -94,22 +94,22 @@ python3 run_hadith_transformation.py --transform \
 
 **Download Hadith Data**:
 ```bash
-python3 scripts/download_hadith_enhanced.py --source all
+python3 tools/scripts/download_hadith_enhanced.py --source all
 ```
 
 **Extract Mathematical Knowledge**:
 ```bash
-python3 scripts/comprehensive_math_extraction.py
+python3 tools/scripts/comprehensive_math_extraction.py
 ```
 
 **Run Advanced Models**:
 ```bash
-python3 scripts/complete_advanced_integration.py
+python3 tools/scripts/complete_advanced_integration.py
 ```
 
 **Verify Models**:
 ```bash
-python3 scripts/verify_mathematical_models.py
+python3 tools/scripts/verify_mathematical_models.py
 ```
 
 ---

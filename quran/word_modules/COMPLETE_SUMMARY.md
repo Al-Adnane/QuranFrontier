@@ -97,13 +97,13 @@ quran/word_modules/
 ├── api/                        # REST API
 │   └── server.py               # FastAPI server
 │
-├── scripts/                    # Utility scripts
+├── tools/scripts/                    # Utility scripts
 │   └── build_corpus.py         # Corpus builder
 │
 ├── tests/                      # Test suite
 │   └── test_extraction.py
 │
-└── output/                     # Generated (after run)
+└── tools/artifacts/output/                     # Generated (after run)
     ├── corpus/
     │   ├── complete_corpus.json    # All 77,430 words
     │   ├── corpus_stats.json       # Statistics
@@ -215,7 +215,7 @@ cd /Users/mac/Desktop/QuranFrontier/quran/word_modules
 ### Extract Corpus Only
 
 ```bash
-python3 scripts/build_corpus.py
+python3 tools/scripts/build_corpus.py
 ```
 
 ### Use Generated Modules
@@ -318,7 +318,7 @@ def get_verses(): ...
 def get_similar_words(threshold=0.8): ...
 ```
 
-### Corpus Data (`output/corpus/complete_corpus.json`)
+### Corpus Data (`tools/artifacts/output/corpus/complete_corpus.json`)
 
 ```json
 [

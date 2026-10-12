@@ -1,0 +1,4197 @@
+{
+ "manifest": {
+  "cqrfVersion": "1.1.0",
+  "surah": 99,
+  "range": [
+   1,
+   8
+  ],
+  "recordCount": 8,
+  "builtAt": "2026-10-11T23:09:59.113916+00:00",
+  "offline": true,
+  "convention": "Sigma-28 letters, dagger alif stripped; Abjad al-Hisab; 20 riwayat",
+  "datasetSha256": "28afe7a858b352e2354187f888ca2afa92f71a8cc46f74142154ea0faaca908a",
+  "sources": {
+   "verses": "corpus/verses_raw.json",
+   "searchable": "corpus/normalized_quran_searchable.json",
+   "tafsir": "output/qurancom_surah_{surah:03d}.json",
+   "verse_matrix": "output/verse_matrix_{surah:03d}.json",
+   "qiraat": "corpus/qiraat_variants_selected.json",
+   "asbab": "corpus/asbab_corpus.json",
+   "words": "corpus/word_corpus.json",
+   "morphology": "output/qurancom_morphology_{surah:03d}.json",
+   "tafsir_spans": "output/tafsir_spans_{surah:03d}.json"
+  },
+  "model": {
+   "ledger": {
+    "letterFunctionals.ell": "derived",
+    "letterFunctionals.alpha": "derived",
+    "parikh": "derived",
+    "ngramProfile": "derived",
+    "letterCount_sigma28": "derived",
+    "abjadValue": "derived",
+    "charCount_uthmani": "derived",
+    "wordCount": "derived",
+    "morphologicalRoots": "source",
+    "embedding": "derived",
+    "nullBaselines": "derived",
+    "reception": "derived",
+    "rootProfile": "derived",
+    "quantumProfile": "derived",
+    "wordProfile": "derived",
+    "ontologyFusion": "authored",
+    "residualOmega": "categorical"
+   },
+   "claims": [
+    {
+     "id": "P1",
+     "kind": "derived",
+     "statement": "π is a monoid homomorphism: π(u·w) = π(u) + π(w), π(ε) = 0.",
+     "checkedBy": "test_P1_pi_is_a_monoid_homomorphism"
+    },
+    {
+     "id": "P2",
+     "kind": "derived",
+     "statement": "π(a) = π(b) ⟺ a ~ b (anagram); π is the isomorphism Σ₂₈*/~ ≅ ℕ²⁸.",
+     "checkedBy": "test_P2_kernel_is_the_anagram_relation"
+    },
+    {
+     "id": "P3",
+     "kind": "derived",
+     "statement": "rank([𝟙;A]) = 2, dim ker = 26; S_letter is a rank-2 quotient.",
+     "checkedBy": "test_P3_rank_and_kernel_of_L"
+    },
+    {
+     "id": "P4",
+     "kind": "derived",
+     "statement": "S_letter is not injective; equal S_letter does not imply anagram.",
+     "checkedBy": "test_P4_S_is_not_injective_and_not_sufficient"
+    },
+    {
+     "id": "P5",
+     "kind": "derived",
+     "statement": "α moves by up to ±1000 per letter while ℓ moves by ±1.",
+     "checkedBy": "test_P5_alpha_is_high_variance"
+    },
+    {
+     "id": "P6",
+     "kind": "derived",
+     "statement": "W_word is not a function of v (word monoid ≠ letter monoid).",
+     "checkedBy": "test_P6_word_monoid_is_independent_of_v"
+    },
+    {
+     "id": "P7",
+     "kind": "derived",
+     "statement": "α = Abjad total and ℓ = letter count, on every shipped record.",
+     "checkedBy": "test_P7_shipped_numbers_equal_the_definitions"
+    },
+    {
+     "id": "P8",
+     "kind": "derived",
+     "statement": "On al-Baqarah the non-trivial S_letter-classes are exactly the verbatim repetitions; the layer cannot separate a verse from its repeat.",
+     "checkedBy": "test_P8_S_equivalence_is_verbatim_repetition"
+    },
+    {
+     "id": "P9",
+     "kind": "derived",
+     "statement": "The n-gram lift Φ_n is a homomorphism into the sliding-window monoid W_n = Σ^(n-1) × ℕ^(Σⁿ) × Σ^(n-1), not into ℕ^(Σⁿ) — n-grams straddle the join. Φ_1 reduces to π.",
+     "checkedBy": "test_P9_ngram_lift_is_a_sliding_window_homomorphism"
+    },
+    {
+     "id": "P10",
+     "kind": "derived",
+     "statement": "CORRECTED. Φ_n is injective on w IFF the n-gram multigraph of the sentinel-bracketed word admits a UNIQUE Eulerian path; the number of words sharing the deck equals the Eulerian path count (BEST theorem). It is NOT injective in general: the earlier claim ('injective for n ≥ 2, unique Eulerian path') was FALSE — Eulerian paths in a multigraph with repeated n-grams are not unique. Witness at n=3: aaaabaa ~ aaabaaa ~ aabaaaa. See THEOREM.md.",
+     "checkedBy": "test_P10_refuted_unconditional_injectivity_is_false"
+    }
+   ],
+   "rank": {
+    "shape": "2x28",
+    "rank": 2,
+    "kernel_dim": 26,
+    "witness": {
+     "A_min_letter": "ا",
+     "A_min": 1,
+     "A_max_letter": "غ",
+     "A_max": 1000
+    },
+    "consequence": "S_letter fixes at most a 2-dimensional slice of the 28-dimensional letter distribution; it is not injective."
+   },
+   "alphaSensitivity": {
+    "ell_per_letter": 1,
+    "alpha_max_per_letter": 1000,
+    "alpha_min_per_letter": 1,
+    "consequence": "α is dominated by its heaviest letters (غ=1000, ظ=900, ض=800); a single such letter outweighs 800 words' worth of letter count. ℓ and α are not commensurable summaries."
+   },
+   "identityNotice": "A verse's identity is its verse key. S_letter is a structural summary, never an identifier or fingerprint of meaning.",
+   "scopeNotice": "NOT exhaustive, and cannot be: the Quran's meanings are inexhaustible (18:109, 31:27). This is comprehensive only within a defined scope — the respects listed in disciplineCoverage — with everything outside that scope declared absent."
+  },
+  "level2Coverage": {
+   "citations": 8,
+   "distinctSpans": 0,
+   "note": "attributions counts citations; distinctSpans counts unique retrieved texts. A gap means the work comments on verse-ranges, so the same passage serves several verses.",
+   "perEdition": {
+    "?": {
+     "attributions": 8,
+     "verseSpecific": 8,
+     "passageShared": 0,
+     "distinct": 0
+    }
+   }
+  },
+  "receptionSummary": {
+   "verses": 8,
+   "statusCounts": {
+    "EPISTEMIC_SILENCE": 8
+   },
+   "statusShares": {
+    "EPISTEMIC_SILENCE": 1.0
+   },
+   "statusIsConstant": true,
+   "worksPerVerse": {
+    "min": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "discriminatingDisciplines": {},
+   "discriminates": false,
+   "disciplineCoverage": {
+    "tafsir_mathur": 0,
+    "asbab": 0,
+    "nasikh": 0,
+    "muhkam": 0,
+    "qiraat": 0,
+    "gharib": 0,
+    "irab": 0,
+    "balagha": 0,
+    "munasabat": 0,
+    "ahkam": 0,
+    "tafsir_ray": 0,
+    "wujuh": 0,
+    "ijaz": 0,
+    "hadith": 0,
+    "tajwid": 0,
+    "fadail": 0,
+    "mawdui": 0,
+    "qisas": 0,
+    "amthal": 0,
+    "aqsam": 0
+   },
+   "note": "A status or a discipline that holds for 100% of verses is a constant, not a finding. `discriminates` is True only when the per-discipline pattern varies across the corpus."
+  },
+  "nullSummary": {
+   "frequencyNull": {
+    "statistic": "Abjad total vs corpus-frequency null (tests letter mix)",
+    "percentileMedian": 0.615,
+    "percentileP25": 0.325,
+    "percentileP75": 0.87,
+    "fractionBelowP05": 0.25,
+    "zScoreRange": [
+     -1.694,
+     1.149
+    ],
+    "calibrated": true
+   },
+   "permutationNull": {
+    "statistic": "bigram entropy vs letter permutation (tests order)",
+    "percentileSaturated": true,
+    "zScoreMedian": 0.246,
+    "zScoreRange": [
+     -2.3,
+     0.343
+    ],
+    "note": "the percentile saturates low because natural text is more ordered than its own shuffle; the z-score discriminates."
+   },
+   "note": "A null whose percentile is constant is a tautology, not a contrast. v4.7's uniform-letter null put 99.7% of verses below p05; this frequency null is calibrated (median ≈ 0.5) and is reported as such."
+  },
+  "wordProfileSummary": {
+   "versesWithProfile": 8,
+   "withMaxExponentAtLeast3": 0,
+   "meanDistinctSquares": 0.625,
+   "meanRuns": 0.5,
+   "meanAbelianSquares": 0.625,
+   "note": "Raw order-sensitive statistics per verse. Contrasted against a permutation null at corpus level in quran_index.json (wordProfileContrast), where all five discriminate."
+  },
+  "quantumSummary": {
+   "versesWithProfile": 8,
+   "vonNeumannEntropy": {
+    "min": 1.8798,
+    "median": 2.8727,
+    "max": 3.2721
+   },
+   "chsh": {
+    "maxAbsS": 0.9333,
+    "classicalBound": 2.0,
+    "violations": 0,
+    "negativeControl": "PASSED (no violation, as required for classical text)"
+   },
+   "kind": "quantum information theory used as MATHEMATICS on text",
+   "noPhysicalClaim": "No verse is a quantum system."
+  },
+  "rootLevelSummary": {
+   "versesRendered": 8,
+   "rootTokensTotal": 27,
+   "rootMultisetCollisionClasses": 0,
+   "largestClass": [],
+   "note": "The root-level analogue of pi: order-invariant, so it conflates verses built from the same roots in a different order."
+  },
+  "disciplineCoverage": {
+   "disciplines": {
+    "tafsir_mathur": {
+     "name": "Tafsīr bi-l-maʾthūr",
+     "tier": "essential",
+     "status": "absent",
+     "verses": 0,
+     "how": "cited: al-Ṭabarī, Ibn Kathīr",
+     "works": []
+    },
+    "asbab": {
+     "name": "Asbāb al-nuzūl",
+     "tier": "essential",
+     "status": "absent",
+     "verses": 0,
+     "how": "cited: al-Wāḥidī, Asbāb al-Nuzūl",
+     "works": []
+    },
+    "nasikh": {
+     "name": "al-Nāsikh wa-l-mansūkh",
+     "tier": "essential",
+     "status": "absent",
+     "verses": 0,
+     "how": "field present; NOT assessed (naskhStatus defaults to Unassessed)",
+     "works": []
+    },
+    "muhkam": {
+     "name": "al-Muḥkam wa-l-mutashābih",
+     "tier": "essential",
+     "status": "absent",
+     "verses": 0,
+     "how": "not assessed; dalalahClaims is empty by design",
+     "works": []
+    },
+    "qiraat": {
+     "name": "ʿUlūm al-qirāʾāt",
+     "tier": "essential",
+     "status": "absent",
+     "verses": 0,
+     "how": "NOT AVAILABLE: neither quran.com nor ansari.chat exposes qirāʾāt",
+     "works": []
+    },
+    "gharib": {
+     "name": "Gharīb al-Qurʾān wa-l-lugha",
+     "tier": "essential",
+     "status": "absent",
+     "verses": 0,
+     "how": "cited: Ibn Qutaybah, Gharīb al-Qurʾān",
+     "works": []
+    },
+    "irab": {
+     "name": "al-Iʿrāb (naḥw/ṣarf)",
+     "tier": "essential",
+     "status": "partial",
+     "verses": 8,
+     "how": "partial: morphology gives root/lemma/stem/POS, not full iʿrāb",
+     "works": []
+    },
+    "balagha": {
+     "name": "al-Balāgha (maʿānī/bayān/badīʿ)",
+     "tier": "essential",
+     "status": "absent",
+     "verses": 0,
+     "how": "cited: al-Kashshāf",
+     "works": []
+    },
+    "munasabat": {
+     "name": "al-Munāsabāt",
+     "tier": "essential",
+     "status": "absent",
+     "verses": 0,
+     "how": "cited: al-Biqāʿī, Naẓm al-Durar",
+     "works": []
+    },
+    "ahkam": {
+     "name": "Aḥkām al-Qurʾān",
+     "tier": "essential",
+     "status": "absent",
+     "verses": 0,
+     "how": "cited: al-Qurṭubī",
+     "works": []
+    },
+    "tafsir_ray": {
+     "name": "Tafsīr bi-l-raʾy",
+     "tier": "important",
+     "status": "absent",
+     "verses": 0,
+     "how": "cited: al-Jalālayn and further editions",
+     "works": []
+    },
+    "wujuh": {
+     "name": "al-Wujūh wa-l-naẓāʾir",
+     "tier": "important",
+     "status": "absent",
+     "verses": 0,
+     "how": "not modelled",
+     "works": []
+    },
+    "ijaz": {
+     "name": "Iʿjāz al-Qurʾān",
+     "tier": "important",
+     "status": "absent",
+     "verses": 0,
+     "how": "not modelled (and no miracle scoring permitted)",
+     "works": []
+    },
+    "hadith": {
+     "name": "ʿUlūm al-ḥadīth (isnād)",
+     "tier": "important",
+     "status": "absent",
+     "verses": 0,
+     "how": "not modelled; hadith are not an integer",
+     "works": []
+    },
+    "tajwid": {
+     "name": "al-Tajwīd",
+     "tier": "important",
+     "status": "absent",
+     "verses": 0,
+     "how": "not modelled",
+     "works": []
+    },
+    "fadail": {
+     "name": "Faḍāʾil al-suwar",
+     "tier": "important",
+     "status": "absent",
+     "verses": 0,
+     "how": "not modelled",
+     "works": []
+    },
+    "mawdui": {
+     "name": "al-Tafsīr al-mawḍūʿī",
+     "tier": "supplementary",
+     "status": "absent",
+     "verses": 0,
+     "how": "not modelled",
+     "works": []
+    },
+    "qisas": {
+     "name": "al-Qiṣaṣ wa-l-akhbār",
+     "tier": "supplementary",
+     "status": "absent",
+     "verses": 0,
+     "how": "not modelled",
+     "works": []
+    },
+    "amthal": {
+     "name": "al-Amthāl",
+     "tier": "supplementary",
+     "status": "absent",
+     "verses": 0,
+     "how": "not modelled",
+     "works": []
+    },
+    "aqsam": {
+     "name": "al-Aqsām",
+     "tier": "supplementary",
+     "status": "absent",
+     "verses": 0,
+     "how": "not modelled",
+     "works": []
+    }
+   },
+   "covered": [],
+   "partial": [
+    "irab"
+   ],
+   "absent": [
+    "tafsir_mathur",
+    "asbab",
+    "nasikh",
+    "muhkam",
+    "qiraat",
+    "gharib",
+    "balagha",
+    "munasabat",
+    "ahkam",
+    "tafsir_ray",
+    "wujuh",
+    "ijaz",
+    "hadith",
+    "tajwid",
+    "fadail",
+    "mawdui",
+    "qisas",
+    "amthal",
+    "aqsam"
+   ],
+   "scopeNotice": "NOT exhaustive, and cannot be: the Quran's meanings are inexhaustible (18:109, 31:27). This is comprehensive only within a defined scope — the respects listed in disciplineCoverage — with everything outside that scope declared absent."
+  },
+  "ontologyCoverage": {
+   "scored": 0,
+   "undefined": 8,
+   "undefinedVerses": [
+    "99:1",
+    "99:2",
+    "99:3",
+    "99:4",
+    "99:5",
+    "99:6",
+    "99:7",
+    "99:8"
+   ],
+   "note": "the embedding is undefined for non-lexical openings; those verses are excluded from any μ over the ontology partition"
+  }
+ },
+ "records": [
+  {
+   "@id": "cqrf:verse/99/1",
+   "@type": "CQRFVerseRecord",
+   "verseKey": "99:1",
+   "cqrfVersion": "1.1.0",
+   "generatedAt": "2026-10-11T23:09:59.065624+00:00",
+   "disclaimer": "Auxiliary research tool. NOT tafsir, NOT a religious authority, and it does NOT formalize divine meaning.",
+   "epistemologicalHierarchy": {
+    "primary_sources": [
+     "Qur'an",
+     "Sahih Hadith"
+    ],
+    "secondary_sources": [
+     "Classical tafsir",
+     "Usul al-fiqh"
+    ],
+    "tertiary_tools": [
+     "computational analysis",
+     "vector embeddings"
+    ]
+   },
+   "level1_textualFoundation": {
+    "textUthmani": " إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا",
+    "revelationType": "Medinan",
+    "primaryQiraah": "Hafs 'an 'Asim (baseline)",
+    "qiraatSummary": {
+     "differs": 0,
+     "agrees": 0,
+     "unverified": 20,
+     "total": 20
+    },
+    "qiraatNote": "'unverified' means no source was consulted for that riwāyah here — it does NOT mean the reading agrees. Absence of a recorded variant is not evidence of agreement.",
+    "canonicalReadings": [
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Warsh",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Qālūn",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "al-Bazzī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "Qunbul",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Sūsī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Hishām",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Ibn Dhakwān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Ḥafṣ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Shuʿbah",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khalaf",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khallād",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "Abū al-Ḥārith",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Wardān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Jammāz",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Ruways",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Rawḥ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Isḥāq",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Idrīs",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     }
+    ],
+    "translation": "When the earth is shaken with its [final] earthquake"
+   },
+   "level2_classicalScholarship": {
+    "classicalTafsir": [
+     {
+      "scholarName": "Ibn Kathīr",
+      "workTitle": "Tafsīr al-Qurʾān al-ʿAẓīm",
+      "tafsirType": "bi-l-Maʾthūr",
+      "summary": "Retrieved span for 99:1: 0 characters.",
+      "summaryKind": "retrieval_coverage",
+      "naskhStatus": "Unassessed",
+      "naskhSource": null,
+      "scholarlyConsensus": null,
+      "volumePage": null,
+      "locator": null,
+      "citationStatus": "locator_pending",
+      "citationUrl": null,
+      "contentSha256": null,
+      "contentChars": null,
+      "editionId": null,
+      "discipline": null,
+      "attributedTo": null,
+      "verseSpecific": true
+     }
+    ],
+    "asbabCitations": [],
+    "reception": {
+     "verseKey": "99:1",
+     "status": "EPISTEMIC_SILENCE",
+     "worksPresent": [],
+     "editionsPresent": [],
+     "nVerseSpecific": 0,
+     "nPassageOnly": 0,
+     "asbab": false,
+     "disciplinesCovered": [],
+     "disciplinesSilent": [
+      "tafsir_mathur",
+      "asbab",
+      "nasikh",
+      "muhkam",
+      "qiraat",
+      "gharib",
+      "irab",
+      "balagha",
+      "munasabat",
+      "ahkam",
+      "tafsir_ray",
+      "wujuh",
+      "ijaz",
+      "hadith",
+      "tajwid",
+      "fadail",
+      "mawdui",
+      "qisas",
+      "amthal",
+      "aqsam"
+     ],
+     "perDiscipline": {
+      "tafsir_mathur": "silent",
+      "asbab": "silent",
+      "nasikh": "silent",
+      "muhkam": "silent",
+      "qiraat": "silent",
+      "gharib": "silent",
+      "irab": "silent",
+      "balagha": "silent",
+      "munasabat": "silent",
+      "ahkam": "silent",
+      "tafsir_ray": "silent",
+      "wujuh": "silent",
+      "ijaz": "silent",
+      "hadith": "silent",
+      "tajwid": "silent",
+      "fadail": "silent",
+      "mawdui": "silent",
+      "qisas": "silent",
+      "amthal": "silent",
+      "aqsam": "silent"
+     },
+     "note": "Coverage and silence only. This records which works were retrieved for this verse and which disciplines are silent — it does NOT adjudicate scholarly disagreement (ikhtilāf), which is a judgement over meaning and cannot be made by comparing strings."
+    },
+    "studyQuran": null,
+    "note": "Level 2 is citation material only. Each entry carries a locator, a citation URL and a content SHA-256; the verbatim text lives in output/tafsir_spans_*.json. No entry paraphrases or generates exegesis."
+   },
+   "level3_methodology": {
+    "rhetoricalFramework": null,
+    "rhetoricalCitations": [],
+    "rhetoricalNote": "Balāgha observations are citations to the balāgha works, not devices the framework determined for itself.",
+    "speechAct": null,
+    "logicSmt2": null,
+    "dalalahClaims": [],
+    "dalalahNote": "qat'i/dhanni al-dalalah is a property of a specific dalīl for a specific ḥukm, not of a verse as a whole; it may differ within one verse. A blanket per-verse label would be methodological overreach and requires, at minimum, a named school and a classical source.",
+    "residualOmega": {
+     "positionsRecorded": [],
+     "normativeStance": "none",
+     "scholarsDiffer": false,
+     "basis": "muqattaʿāt: the classical positions are (a) tafwīḍ — meaning known only to God, (b) taʾwīl — symbolic/linguistic interpretation, (c) attention-markers with no semantic content. The tool records them and takes no side.",
+     "disclaimer": "Categorical catalogue only. No level is marked maximal and no position is normative; the ghayb is not quantifiable."
+    },
+    "ontologyAssignment": null,
+    "ontologyFusion": {
+     "dataKind": "authored",
+     "rule": "μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah) (aṣl); μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) (kamāl)",
+     "disclaimer": "A modelling choice about how sub-measures combine, not a computation. Authored content belongs to Level 3."
+    }
+   },
+   "level4_auxiliaryMetrics": {
+    "disclaimer": "Auxiliary research metrics for indexing/concordance. No religious authority; not tafsir.",
+    "dataKind": {
+     "letterFunctionals": "derived",
+     "parikh": "derived",
+     "ngramProfile": "derived",
+     "wordCount": "derived",
+     "letterCount_sigma28": "derived",
+     "abjadValue": "derived",
+     "charCount_uthmani": "derived",
+     "morphologicalRoots": "source",
+     "embedding": "derived",
+     "nullBaselines": "derived",
+     "wordProfile": "derived",
+     "quantumProfile": "derived",
+     "rootProfile": "derived",
+     "reception": "derived"
+    },
+    "wordCount": 4,
+    "wordMonoid": "W_word(a) = |τ(a)|, τ = whitespace segmentation",
+    "letterCount_sigma28": 20,
+    "charCount_uthmani": 36,
+    "letterFunctionals": {
+     "ell": 20,
+     "alpha": 2289,
+     "namespace": "letters"
+    },
+    "parikh": {
+     "dim": 28,
+     "nonzero": {
+      "ا": 6,
+      "ت": 1,
+      "ذ": 1,
+      "ر": 1,
+      "ز": 4,
+      "ض": 1,
+      "ل": 5,
+      "ه": 1
+     },
+     "digest": "e93d1a00c26080888914e66f28e367fe694026a986b158665dd9f97172765cb1"
+    },
+    "ngramProfile": {
+     "n": 2,
+     "definition": "Φ_n(w) = (head, counts of n-grams of ^(n-1) w $(n-1), tail); a homomorphism into the sliding-window monoid W_n (P9); injective iff the n-gram multigraph has a unique Eulerian path (P10)",
+     "distinctGrams": 17,
+     "totalGrams": 21,
+     "digest": "cbd952d5897753c1a79e19847e74fe2cdefc570807435ebcf816d6b2fff412f9",
+     "conflatesAnagrams": false
+    },
+    "abjadValue": {
+     "total": 2289,
+     "breakdown": "ا(1) + ذ(700) + ا(1) + ز(7) + ل(30) + ز(7) + ل(30) + ت(400) + ا(1) + ل(30) + ا(1) + ر(200) + ض(800) + ز(7) + ل(30) + ز(7) + ا(1) + ل(30) + ه(5) + ا(1) = 2289",
+     "disclaimer": "Historical scribal notation (al-Hisab al-Jumali) for manuscript indexing and concordance only. No intrinsic theological authority; Ibn Taymiyyah warned against 'ilm al-huruf speculation. CQRF Level 4 auxiliary metric."
+    },
+    "morphologicalRoots": [
+     "زلزل",
+     "ارض"
+    ],
+    "vectorEmbedding": null,
+    "nullBaselines": {
+     "frequency": {
+      "defined": true,
+      "model": "corpus_frequency",
+      "tests": "letter mix (choice of letters), given the corpus distribution",
+      "observedAlpha": 2289,
+      "nullMean": 2134.95,
+      "nullP05": 841.0,
+      "nullP95": 3497.0,
+      "percentile": 0.565,
+      "zScore": 0.19,
+      "degenerate": false,
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     },
+     "permutation": {
+      "defined": true,
+      "model": "letter_permutation",
+      "tests": "order, given the letter multiset",
+      "observedBigramEntropy": 3.7871,
+      "nullMean": 3.8434,
+      "nullP05": 3.5766,
+      "nullP95": 4.0374,
+      "percentile": 0.43,
+      "zScore": -0.38,
+      "degenerate": false,
+      "percentileSaturated": true,
+      "saturationNote": "natural text has MORE ordered, lower-entropy bigrams than a shuffle of its own letters, so the observed value sits at the low end for ~all verses. That is a real corpus-level property, not a per-verse discriminator: use zScore, which varies (observed range ≈ −14 … +2).",
+      "note": "alpha and ell are invariant under this shuffle; use the frequency null for those.",
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     }
+    },
+    "wordProfile": {
+     "defined": true,
+     "n": 20,
+     "distinctSquares": 1,
+     "runs": 1,
+     "maxExponent": 2.0,
+     "distinctPalindromes": 12,
+     "abelianSquares": 1,
+     "note": "order-sensitive statistics; a permutation null is the right contrast because every one of them changes when the letters are shuffled"
+    },
+    "quantumProfile": {
+     "defined": true,
+     "n": 20,
+     "vonNeumannEntropy": 1.8798,
+     "purity": 0.333564,
+     "maximallyMixedPurity": 0.035714,
+     "spectralGap": 0.2653,
+     "shannonLetterEntropy": 2.566,
+     "vonNeumannMinusShannon": -0.6862,
+     "chsh": {
+      "S": -0.6,
+      "absS": 0.6,
+      "classicalBound": 2.0,
+      "violatesClassicalBound": false,
+      "defined": true,
+      "note": "text is a classical system; |S| ≤ 2 is expected, and a violation would indicate an implementation error"
+     },
+     "kind": "quantum information theory used as MATHEMATICS on text",
+     "noPhysicalClaim": "No verse is a quantum system. S(ρ) here is a spectral entropy of a positive semidefinite matrix, nothing more."
+    },
+    "rootProfile": {
+     "defined": true,
+     "rootTokens": 3,
+     "distinctRoots": 2,
+     "rootParikhDigest": "48035a486e0c24df1d9401852d209fc388817ee04fcbef8af597ee015cda5cbd",
+     "rootBigramDigest": "237857bb5de59f92eb28e2af353b2c2abdb0ed98e6658a24eb224b6f7508d14e",
+     "rootBigrams": 2,
+     "sequence": [
+      "زلزل",
+      "ارض",
+      "زلزل"
+     ],
+     "note": "π_R is a monoid homomorphism on root sequences, exactly as π is on letters; the root bigram map is the morphological analogue of Φ_n. Abjad has no root-level counterpart and is not invented here."
+    }
+   },
+   "epistemologicalCompliance": "VERIFIED_DYNAMIC",
+   "provenance": {
+    "text": "corpus/verses_raw.json",
+    "tafsir": "output/qurancom_surah_099.json",
+    "qiraat": "corpus/qiraat_variants_selected.json",
+    "roots": "output/qurancom_morphology_099.json",
+    "embedding": "output/verse_matrix_099.json"
+   }
+  },
+  {
+   "@id": "cqrf:verse/99/2",
+   "@type": "CQRFVerseRecord",
+   "verseKey": "99:2",
+   "cqrfVersion": "1.1.0",
+   "generatedAt": "2026-10-11T23:09:59.072152+00:00",
+   "disclaimer": "Auxiliary research tool. NOT tafsir, NOT a religious authority, and it does NOT formalize divine meaning.",
+   "epistemologicalHierarchy": {
+    "primary_sources": [
+     "Qur'an",
+     "Sahih Hadith"
+    ],
+    "secondary_sources": [
+     "Classical tafsir",
+     "Usul al-fiqh"
+    ],
+    "tertiary_tools": [
+     "computational analysis",
+     "vector embeddings"
+    ]
+   },
+   "level1_textualFoundation": {
+    "textUthmani": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+    "revelationType": "Medinan",
+    "primaryQiraah": "Hafs 'an 'Asim (baseline)",
+    "qiraatSummary": {
+     "differs": 0,
+     "agrees": 0,
+     "unverified": 20,
+     "total": 20
+    },
+    "qiraatNote": "'unverified' means no source was consulted for that riwāyah here — it does NOT mean the reading agrees. Absence of a recorded variant is not evidence of agreement.",
+    "canonicalReadings": [
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Warsh",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Qālūn",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "al-Bazzī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "Qunbul",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Sūsī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Hishām",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Ibn Dhakwān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Ḥafṣ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Shuʿbah",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khalaf",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khallād",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "Abū al-Ḥārith",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Wardān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Jammāz",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Ruways",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Rawḥ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Isḥāq",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Idrīs",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     }
+    ],
+    "translation": "And the earth discharges its burdens 1"
+   },
+   "level2_classicalScholarship": {
+    "classicalTafsir": [
+     {
+      "scholarName": "Ibn Kathīr",
+      "workTitle": "Tafsīr al-Qurʾān al-ʿAẓīm",
+      "tafsirType": "bi-l-Maʾthūr",
+      "summary": "Retrieved span for 99:2: 0 characters.",
+      "summaryKind": "retrieval_coverage",
+      "naskhStatus": "Unassessed",
+      "naskhSource": null,
+      "scholarlyConsensus": null,
+      "volumePage": null,
+      "locator": null,
+      "citationStatus": "locator_pending",
+      "citationUrl": null,
+      "contentSha256": null,
+      "contentChars": null,
+      "editionId": null,
+      "discipline": null,
+      "attributedTo": null,
+      "verseSpecific": true
+     }
+    ],
+    "asbabCitations": [],
+    "reception": {
+     "verseKey": "99:2",
+     "status": "EPISTEMIC_SILENCE",
+     "worksPresent": [],
+     "editionsPresent": [],
+     "nVerseSpecific": 0,
+     "nPassageOnly": 0,
+     "asbab": false,
+     "disciplinesCovered": [],
+     "disciplinesSilent": [
+      "tafsir_mathur",
+      "asbab",
+      "nasikh",
+      "muhkam",
+      "qiraat",
+      "gharib",
+      "irab",
+      "balagha",
+      "munasabat",
+      "ahkam",
+      "tafsir_ray",
+      "wujuh",
+      "ijaz",
+      "hadith",
+      "tajwid",
+      "fadail",
+      "mawdui",
+      "qisas",
+      "amthal",
+      "aqsam"
+     ],
+     "perDiscipline": {
+      "tafsir_mathur": "silent",
+      "asbab": "silent",
+      "nasikh": "silent",
+      "muhkam": "silent",
+      "qiraat": "silent",
+      "gharib": "silent",
+      "irab": "silent",
+      "balagha": "silent",
+      "munasabat": "silent",
+      "ahkam": "silent",
+      "tafsir_ray": "silent",
+      "wujuh": "silent",
+      "ijaz": "silent",
+      "hadith": "silent",
+      "tajwid": "silent",
+      "fadail": "silent",
+      "mawdui": "silent",
+      "qisas": "silent",
+      "amthal": "silent",
+      "aqsam": "silent"
+     },
+     "note": "Coverage and silence only. This records which works were retrieved for this verse and which disciplines are silent — it does NOT adjudicate scholarly disagreement (ikhtilāf), which is a judgement over meaning and cannot be made by comparing strings."
+    },
+    "studyQuran": null,
+    "note": "Level 2 is citation material only. Each entry carries a locator, a citation URL and a content SHA-256; the verbatim text lives in output/tafsir_spans_*.json. No entry paraphrases or generates exegesis."
+   },
+   "level3_methodology": {
+    "rhetoricalFramework": null,
+    "rhetoricalCitations": [],
+    "rhetoricalNote": "Balāgha observations are citations to the balāgha works, not devices the framework determined for itself.",
+    "speechAct": null,
+    "logicSmt2": null,
+    "dalalahClaims": [],
+    "dalalahNote": "qat'i/dhanni al-dalalah is a property of a specific dalīl for a specific ḥukm, not of a verse as a whole; it may differ within one verse. A blanket per-verse label would be methodological overreach and requires, at minimum, a named school and a classical source.",
+    "residualOmega": {
+     "positionsRecorded": [],
+     "normativeStance": "none",
+     "scholarsDiffer": false,
+     "basis": "muqattaʿāt: the classical positions are (a) tafwīḍ — meaning known only to God, (b) taʾwīl — symbolic/linguistic interpretation, (c) attention-markers with no semantic content. The tool records them and takes no side.",
+     "disclaimer": "Categorical catalogue only. No level is marked maximal and no position is normative; the ghayb is not quantifiable."
+    },
+    "ontologyAssignment": null,
+    "ontologyFusion": {
+     "dataKind": "authored",
+     "rule": "μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah) (aṣl); μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) (kamāl)",
+     "disclaimer": "A modelling choice about how sub-measures combine, not a computation. Authored content belongs to Level 3."
+    }
+   },
+   "level4_auxiliaryMetrics": {
+    "disclaimer": "Auxiliary research metrics for indexing/concordance. No religious authority; not tafsir.",
+    "dataKind": {
+     "letterFunctionals": "derived",
+     "parikh": "derived",
+     "ngramProfile": "derived",
+     "wordCount": "derived",
+     "letterCount_sigma28": "derived",
+     "abjadValue": "derived",
+     "charCount_uthmani": "derived",
+     "morphologicalRoots": "source",
+     "embedding": "derived",
+     "nullBaselines": "derived",
+     "wordProfile": "derived",
+     "quantumProfile": "derived",
+     "rootProfile": "derived",
+     "reception": "derived"
+    },
+    "wordCount": 3,
+    "wordMonoid": "W_word(a) = |τ(a)|, τ = whitespace segmentation",
+    "letterCount_sigma28": 18,
+    "charCount_uthmani": 33,
+    "letterFunctionals": {
+     "ell": 18,
+     "alpha": 2880,
+     "namespace": "letters"
+    },
+    "parikh": {
+     "dim": 28,
+     "nonzero": {
+      "ا": 6,
+      "ت": 1,
+      "ث": 1,
+      "ج": 1,
+      "خ": 1,
+      "ر": 2,
+      "ض": 1,
+      "ق": 1,
+      "ل": 2,
+      "ه": 1,
+      "و": 1
+     },
+     "digest": "fe68eb1685bb75b6627a0d6dae920e5b3915aca30da051a95659a66d693147de"
+    },
+    "ngramProfile": {
+     "n": 2,
+     "definition": "Φ_n(w) = (head, counts of n-grams of ^(n-1) w $(n-1), tail); a homomorphism into the sliding-window monoid W_n (P9); injective iff the n-gram multigraph has a unique Eulerian path (P10)",
+     "distinctGrams": 18,
+     "totalGrams": 19,
+     "digest": "88d1be2f5ac809d509aa9b8a3c0db99101affe195e04872ee11444a2f0c826db",
+     "conflatesAnagrams": false
+    },
+    "abjadValue": {
+     "total": 2880,
+     "breakdown": "و(6) + ا(1) + خ(600) + ر(200) + ج(3) + ت(400) + ا(1) + ل(30) + ا(1) + ر(200) + ض(800) + ا(1) + ث(500) + ق(100) + ا(1) + ل(30) + ه(5) + ا(1) = 2880",
+     "disclaimer": "Historical scribal notation (al-Hisab al-Jumali) for manuscript indexing and concordance only. No intrinsic theological authority; Ibn Taymiyyah warned against 'ilm al-huruf speculation. CQRF Level 4 auxiliary metric."
+    },
+    "morphologicalRoots": [
+     "خرج",
+     "ارض",
+     "ثقل"
+    ],
+    "vectorEmbedding": null,
+    "nullBaselines": {
+     "frequency": {
+      "defined": true,
+      "model": "corpus_frequency",
+      "tests": "letter mix (choice of letters), given the corpus distribution",
+      "observedAlpha": 2880,
+      "nullMean": 1959.82,
+      "nullP05": 667.0,
+      "nullP95": 3354.0,
+      "percentile": 0.88,
+      "zScore": 1.149,
+      "degenerate": false,
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     },
+     "permutation": {
+      "defined": true,
+      "model": "letter_permutation",
+      "tests": "order, given the letter multiset",
+      "observedBigramEntropy": 3.9698,
+      "nullMean": 3.9333,
+      "nullP05": 3.7345,
+      "nullP95": 4.0875,
+      "percentile": 0.805,
+      "zScore": 0.331,
+      "degenerate": false,
+      "percentileSaturated": true,
+      "saturationNote": "natural text has MORE ordered, lower-entropy bigrams than a shuffle of its own letters, so the observed value sits at the low end for ~all verses. That is a real corpus-level property, not a per-verse discriminator: use zScore, which varies (observed range ≈ −14 … +2).",
+      "note": "alpha and ell are invariant under this shuffle; use the frequency null for those.",
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     }
+    },
+    "wordProfile": {
+     "defined": true,
+     "n": 18,
+     "distinctSquares": 0,
+     "runs": 0,
+     "maxExponent": 1.0,
+     "distinctPalindromes": 12,
+     "abelianSquares": 0,
+     "note": "order-sensitive statistics; a permutation null is the right contrast because every one of them changes when the letters are shuffled"
+    },
+    "quantumProfile": {
+     "defined": true,
+     "n": 18,
+     "vonNeumannEntropy": 2.0067,
+     "purity": 0.361809,
+     "maximallyMixedPurity": 0.035714,
+     "spectralGap": 0.4102,
+     "shannonLetterEntropy": 3.086,
+     "vonNeumannMinusShannon": -1.0794,
+     "chsh": {
+      "S": 0.0,
+      "absS": 0.0,
+      "classicalBound": 2.0,
+      "violatesClassicalBound": false,
+      "defined": true,
+      "note": "text is a classical system; |S| ≤ 2 is expected, and a violation would indicate an implementation error"
+     },
+     "kind": "quantum information theory used as MATHEMATICS on text",
+     "noPhysicalClaim": "No verse is a quantum system. S(ρ) here is a spectral entropy of a positive semidefinite matrix, nothing more."
+    },
+    "rootProfile": {
+     "defined": true,
+     "rootTokens": 3,
+     "distinctRoots": 3,
+     "rootParikhDigest": "19124cbc756cc1cac41f34e4a7f8a5669a6576256d0758caf4709bf717be165d",
+     "rootBigramDigest": "193aedd98c130fd9ceb6378bb0e0950a0abeef9bebf1de0e820aa812d2117c79",
+     "rootBigrams": 2,
+     "sequence": [
+      "خرج",
+      "ارض",
+      "ثقل"
+     ],
+     "note": "π_R is a monoid homomorphism on root sequences, exactly as π is on letters; the root bigram map is the morphological analogue of Φ_n. Abjad has no root-level counterpart and is not invented here."
+    }
+   },
+   "epistemologicalCompliance": "VERIFIED_DYNAMIC",
+   "provenance": {
+    "text": "corpus/verses_raw.json",
+    "tafsir": "output/qurancom_surah_099.json",
+    "qiraat": "corpus/qiraat_variants_selected.json",
+    "roots": "output/qurancom_morphology_099.json",
+    "embedding": "output/verse_matrix_099.json"
+   }
+  },
+  {
+   "@id": "cqrf:verse/99/3",
+   "@type": "CQRFVerseRecord",
+   "verseKey": "99:3",
+   "cqrfVersion": "1.1.0",
+   "generatedAt": "2026-10-11T23:09:59.077172+00:00",
+   "disclaimer": "Auxiliary research tool. NOT tafsir, NOT a religious authority, and it does NOT formalize divine meaning.",
+   "epistemologicalHierarchy": {
+    "primary_sources": [
+     "Qur'an",
+     "Sahih Hadith"
+    ],
+    "secondary_sources": [
+     "Classical tafsir",
+     "Usul al-fiqh"
+    ],
+    "tertiary_tools": [
+     "computational analysis",
+     "vector embeddings"
+    ]
+   },
+   "level1_textualFoundation": {
+    "textUthmani": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا",
+    "revelationType": "Medinan",
+    "primaryQiraah": "Hafs 'an 'Asim (baseline)",
+    "qiraatSummary": {
+     "differs": 0,
+     "agrees": 0,
+     "unverified": 20,
+     "total": 20
+    },
+    "qiraatNote": "'unverified' means no source was consulted for that riwāyah here — it does NOT mean the reading agrees. Absence of a recorded variant is not evidence of agreement.",
+    "canonicalReadings": [
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Warsh",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Qālūn",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "al-Bazzī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "Qunbul",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Sūsī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Hishām",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Ibn Dhakwān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Ḥafṣ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Shuʿbah",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khalaf",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khallād",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "Abū al-Ḥārith",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Wardān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Jammāz",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Ruways",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Rawḥ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Isḥāq",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Idrīs",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     }
+    ],
+    "translation": "And man says, 1 \"What is [wrong] with it?\" -"
+   },
+   "level2_classicalScholarship": {
+    "classicalTafsir": [
+     {
+      "scholarName": "Ibn Kathīr",
+      "workTitle": "Tafsīr al-Qurʾān al-ʿAẓīm",
+      "tafsirType": "bi-l-Maʾthūr",
+      "summary": "Retrieved span for 99:3: 0 characters.",
+      "summaryKind": "retrieval_coverage",
+      "naskhStatus": "Unassessed",
+      "naskhSource": null,
+      "scholarlyConsensus": null,
+      "volumePage": null,
+      "locator": null,
+      "citationStatus": "locator_pending",
+      "citationUrl": null,
+      "contentSha256": null,
+      "contentChars": null,
+      "editionId": null,
+      "discipline": null,
+      "attributedTo": null,
+      "verseSpecific": true
+     }
+    ],
+    "asbabCitations": [],
+    "reception": {
+     "verseKey": "99:3",
+     "status": "EPISTEMIC_SILENCE",
+     "worksPresent": [],
+     "editionsPresent": [],
+     "nVerseSpecific": 0,
+     "nPassageOnly": 0,
+     "asbab": false,
+     "disciplinesCovered": [],
+     "disciplinesSilent": [
+      "tafsir_mathur",
+      "asbab",
+      "nasikh",
+      "muhkam",
+      "qiraat",
+      "gharib",
+      "irab",
+      "balagha",
+      "munasabat",
+      "ahkam",
+      "tafsir_ray",
+      "wujuh",
+      "ijaz",
+      "hadith",
+      "tajwid",
+      "fadail",
+      "mawdui",
+      "qisas",
+      "amthal",
+      "aqsam"
+     ],
+     "perDiscipline": {
+      "tafsir_mathur": "silent",
+      "asbab": "silent",
+      "nasikh": "silent",
+      "muhkam": "silent",
+      "qiraat": "silent",
+      "gharib": "silent",
+      "irab": "silent",
+      "balagha": "silent",
+      "munasabat": "silent",
+      "ahkam": "silent",
+      "tafsir_ray": "silent",
+      "wujuh": "silent",
+      "ijaz": "silent",
+      "hadith": "silent",
+      "tajwid": "silent",
+      "fadail": "silent",
+      "mawdui": "silent",
+      "qisas": "silent",
+      "amthal": "silent",
+      "aqsam": "silent"
+     },
+     "note": "Coverage and silence only. This records which works were retrieved for this verse and which disciplines are silent — it does NOT adjudicate scholarly disagreement (ikhtilāf), which is a judgement over meaning and cannot be made by comparing strings."
+    },
+    "studyQuran": null,
+    "note": "Level 2 is citation material only. Each entry carries a locator, a citation URL and a content SHA-256; the verbatim text lives in output/tafsir_spans_*.json. No entry paraphrases or generates exegesis."
+   },
+   "level3_methodology": {
+    "rhetoricalFramework": null,
+    "rhetoricalCitations": [],
+    "rhetoricalNote": "Balāgha observations are citations to the balāgha works, not devices the framework determined for itself.",
+    "speechAct": null,
+    "logicSmt2": null,
+    "dalalahClaims": [],
+    "dalalahNote": "qat'i/dhanni al-dalalah is a property of a specific dalīl for a specific ḥukm, not of a verse as a whole; it may differ within one verse. A blanket per-verse label would be methodological overreach and requires, at minimum, a named school and a classical source.",
+    "residualOmega": {
+     "positionsRecorded": [],
+     "normativeStance": "none",
+     "scholarsDiffer": false,
+     "basis": "muqattaʿāt: the classical positions are (a) tafwīḍ — meaning known only to God, (b) taʾwīl — symbolic/linguistic interpretation, (c) attention-markers with no semantic content. The tool records them and takes no side.",
+     "disclaimer": "Categorical catalogue only. No level is marked maximal and no position is normative; the ghayb is not quantifiable."
+    },
+    "ontologyAssignment": null,
+    "ontologyFusion": {
+     "dataKind": "authored",
+     "rule": "μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah) (aṣl); μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) (kamāl)",
+     "disclaimer": "A modelling choice about how sub-measures combine, not a computation. Authored content belongs to Level 3."
+    }
+   },
+   "level4_auxiliaryMetrics": {
+    "disclaimer": "Auxiliary research metrics for indexing/concordance. No religious authority; not tafsir.",
+    "dataKind": {
+     "letterFunctionals": "derived",
+     "parikh": "derived",
+     "ngramProfile": "derived",
+     "wordCount": "derived",
+     "letterCount_sigma28": "derived",
+     "abjadValue": "derived",
+     "charCount_uthmani": "derived",
+     "morphologicalRoots": "source",
+     "embedding": "derived",
+     "nullBaselines": "derived",
+     "wordProfile": "derived",
+     "quantumProfile": "derived",
+     "rootProfile": "derived",
+     "reception": "derived"
+    },
+    "wordCount": 4,
+    "wordMonoid": "W_word(a) = |τ(a)|, τ = whitespace segmentation",
+    "letterCount_sigma28": 15,
+    "charCount_uthmani": 27,
+    "letterFunctionals": {
+     "ell": 15,
+     "alpha": 406,
+     "namespace": "letters"
+    },
+    "parikh": {
+     "dim": 28,
+     "nonzero": {
+      "ا": 5,
+      "س": 1,
+      "ق": 1,
+      "ل": 3,
+      "م": 1,
+      "ن": 2,
+      "ه": 1,
+      "و": 1
+     },
+     "digest": "1e2fd04a3bdb57de270f12226d103cb2b4425c72139bd4108e1eaa0cbd1d91a4"
+    },
+    "ngramProfile": {
+     "n": 2,
+     "definition": "Φ_n(w) = (head, counts of n-grams of ^(n-1) w $(n-1), tail); a homomorphism into the sliding-window monoid W_n (P9); injective iff the n-gram multigraph has a unique Eulerian path (P10)",
+     "distinctGrams": 13,
+     "totalGrams": 16,
+     "digest": "f122b0baf04ab78d31f4a066f175175e7e242afe5a174bb1f00802ebf6faee8b",
+     "conflatesAnagrams": false
+    },
+    "abjadValue": {
+     "total": 406,
+     "breakdown": "و(6) + ق(100) + ا(1) + ل(30) + ا(1) + ل(30) + ا(1) + ن(50) + س(60) + ن(50) + م(40) + ا(1) + ل(30) + ه(5) + ا(1) = 406",
+     "disclaimer": "Historical scribal notation (al-Hisab al-Jumali) for manuscript indexing and concordance only. No intrinsic theological authority; Ibn Taymiyyah warned against 'ilm al-huruf speculation. CQRF Level 4 auxiliary metric."
+    },
+    "morphologicalRoots": [
+     "قول",
+     "انس"
+    ],
+    "vectorEmbedding": null,
+    "nullBaselines": {
+     "frequency": {
+      "defined": true,
+      "model": "corpus_frequency",
+      "tests": "letter mix (choice of letters), given the corpus distribution",
+      "observedAlpha": 406,
+      "nullMean": 1688.15,
+      "nullP05": 497.0,
+      "nullP95": 3081.0,
+      "percentile": 0.03,
+      "zScore": -1.694,
+      "degenerate": false,
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     },
+     "permutation": {
+      "defined": true,
+      "model": "letter_permutation",
+      "tests": "order, given the letter multiset",
+      "observedBigramEntropy": 3.3249,
+      "nullMean": 3.6084,
+      "nullP05": 3.3249,
+      "nullP95": 3.8074,
+      "percentile": 0.06,
+      "zScore": -2.09,
+      "degenerate": false,
+      "percentileSaturated": true,
+      "saturationNote": "natural text has MORE ordered, lower-entropy bigrams than a shuffle of its own letters, so the observed value sits at the low end for ~all verses. That is a real corpus-level property, not a per-verse discriminator: use zScore, which varies (observed range ≈ −14 … +2).",
+      "note": "alpha and ell are invariant under this shuffle; use the frequency null for those.",
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     }
+    },
+    "wordProfile": {
+     "defined": true,
+     "n": 15,
+     "distinctSquares": 2,
+     "runs": 1,
+     "maxExponent": 2.5,
+     "distinctPalindromes": 12,
+     "abelianSquares": 2,
+     "note": "order-sensitive statistics; a permutation null is the right contrast because every one of them changes when the letters are shuffled"
+    },
+    "quantumProfile": {
+     "defined": true,
+     "n": 15,
+     "vonNeumannEntropy": 1.9826,
+     "purity": 0.330293,
+     "maximallyMixedPurity": 0.035714,
+     "spectralGap": 0.356,
+     "shannonLetterEntropy": 2.6826,
+     "vonNeumannMinusShannon": -0.6999,
+     "chsh": {
+      "S": 0.9333,
+      "absS": 0.9333,
+      "classicalBound": 2.0,
+      "violatesClassicalBound": false,
+      "defined": true,
+      "note": "text is a classical system; |S| ≤ 2 is expected, and a violation would indicate an implementation error"
+     },
+     "kind": "quantum information theory used as MATHEMATICS on text",
+     "noPhysicalClaim": "No verse is a quantum system. S(ρ) here is a spectral entropy of a positive semidefinite matrix, nothing more."
+    },
+    "rootProfile": {
+     "defined": true,
+     "rootTokens": 2,
+     "distinctRoots": 2,
+     "rootParikhDigest": "8ee845940a7ba6aafa71329af03bc83c9ae9af34499b0f1dc54e81e65a42f61a",
+     "rootBigramDigest": "7eb128f532e220773ecdc61d8a0457ab213e4db32a878110bf94af538e499f8c",
+     "rootBigrams": 1,
+     "sequence": [
+      "قول",
+      "انس"
+     ],
+     "note": "π_R is a monoid homomorphism on root sequences, exactly as π is on letters; the root bigram map is the morphological analogue of Φ_n. Abjad has no root-level counterpart and is not invented here."
+    }
+   },
+   "epistemologicalCompliance": "VERIFIED_DYNAMIC",
+   "provenance": {
+    "text": "corpus/verses_raw.json",
+    "tafsir": "output/qurancom_surah_099.json",
+    "qiraat": "corpus/qiraat_variants_selected.json",
+    "roots": "output/qurancom_morphology_099.json",
+    "embedding": "output/verse_matrix_099.json"
+   }
+  },
+  {
+   "@id": "cqrf:verse/99/4",
+   "@type": "CQRFVerseRecord",
+   "verseKey": "99:4",
+   "cqrfVersion": "1.1.0",
+   "generatedAt": "2026-10-11T23:09:59.082999+00:00",
+   "disclaimer": "Auxiliary research tool. NOT tafsir, NOT a religious authority, and it does NOT formalize divine meaning.",
+   "epistemologicalHierarchy": {
+    "primary_sources": [
+     "Qur'an",
+     "Sahih Hadith"
+    ],
+    "secondary_sources": [
+     "Classical tafsir",
+     "Usul al-fiqh"
+    ],
+    "tertiary_tools": [
+     "computational analysis",
+     "vector embeddings"
+    ]
+   },
+   "level1_textualFoundation": {
+    "textUthmani": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+    "revelationType": "Medinan",
+    "primaryQiraah": "Hafs 'an 'Asim (baseline)",
+    "qiraatSummary": {
+     "differs": 1,
+     "agrees": 0,
+     "unverified": 19,
+     "total": 20
+    },
+    "qiraatNote": "'unverified' means no source was consulted for that riwāyah here — it does NOT mean the reading agrees. Absence of a recorded variant is not evidence of agreement.",
+    "canonicalReadings": [
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Warsh",
+      "status": "differs",
+      "differs": true,
+      "type": "imalah",
+      "note": "Warsh applies imalah on يَوْمَئِذٍ; the fatha of meem inclines toward 'e'; his consistent treatment of this form",
+      "source": "corpus/qiraat_variants_selected.json"
+     },
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Qālūn",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "al-Bazzī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "Qunbul",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Sūsī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Hishām",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Ibn Dhakwān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Ḥafṣ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Shuʿbah",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khalaf",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khallād",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "Abū al-Ḥārith",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Wardān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Jammāz",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Ruways",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Rawḥ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Isḥāq",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Idrīs",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     }
+    ],
+    "translation": "That Day, it will report its news"
+   },
+   "level2_classicalScholarship": {
+    "classicalTafsir": [
+     {
+      "scholarName": "Ibn Kathīr",
+      "workTitle": "Tafsīr al-Qurʾān al-ʿAẓīm",
+      "tafsirType": "bi-l-Maʾthūr",
+      "summary": "Retrieved span for 99:4: 0 characters.",
+      "summaryKind": "retrieval_coverage",
+      "naskhStatus": "Unassessed",
+      "naskhSource": null,
+      "scholarlyConsensus": null,
+      "volumePage": null,
+      "locator": null,
+      "citationStatus": "locator_pending",
+      "citationUrl": null,
+      "contentSha256": null,
+      "contentChars": null,
+      "editionId": null,
+      "discipline": null,
+      "attributedTo": null,
+      "verseSpecific": true
+     }
+    ],
+    "asbabCitations": [],
+    "reception": {
+     "verseKey": "99:4",
+     "status": "EPISTEMIC_SILENCE",
+     "worksPresent": [],
+     "editionsPresent": [],
+     "nVerseSpecific": 0,
+     "nPassageOnly": 0,
+     "asbab": false,
+     "disciplinesCovered": [],
+     "disciplinesSilent": [
+      "tafsir_mathur",
+      "asbab",
+      "nasikh",
+      "muhkam",
+      "qiraat",
+      "gharib",
+      "irab",
+      "balagha",
+      "munasabat",
+      "ahkam",
+      "tafsir_ray",
+      "wujuh",
+      "ijaz",
+      "hadith",
+      "tajwid",
+      "fadail",
+      "mawdui",
+      "qisas",
+      "amthal",
+      "aqsam"
+     ],
+     "perDiscipline": {
+      "tafsir_mathur": "silent",
+      "asbab": "silent",
+      "nasikh": "silent",
+      "muhkam": "silent",
+      "qiraat": "silent",
+      "gharib": "silent",
+      "irab": "silent",
+      "balagha": "silent",
+      "munasabat": "silent",
+      "ahkam": "silent",
+      "tafsir_ray": "silent",
+      "wujuh": "silent",
+      "ijaz": "silent",
+      "hadith": "silent",
+      "tajwid": "silent",
+      "fadail": "silent",
+      "mawdui": "silent",
+      "qisas": "silent",
+      "amthal": "silent",
+      "aqsam": "silent"
+     },
+     "note": "Coverage and silence only. This records which works were retrieved for this verse and which disciplines are silent — it does NOT adjudicate scholarly disagreement (ikhtilāf), which is a judgement over meaning and cannot be made by comparing strings."
+    },
+    "studyQuran": null,
+    "note": "Level 2 is citation material only. Each entry carries a locator, a citation URL and a content SHA-256; the verbatim text lives in output/tafsir_spans_*.json. No entry paraphrases or generates exegesis."
+   },
+   "level3_methodology": {
+    "rhetoricalFramework": null,
+    "rhetoricalCitations": [],
+    "rhetoricalNote": "Balāgha observations are citations to the balāgha works, not devices the framework determined for itself.",
+    "speechAct": null,
+    "logicSmt2": null,
+    "dalalahClaims": [],
+    "dalalahNote": "qat'i/dhanni al-dalalah is a property of a specific dalīl for a specific ḥukm, not of a verse as a whole; it may differ within one verse. A blanket per-verse label would be methodological overreach and requires, at minimum, a named school and a classical source.",
+    "residualOmega": {
+     "positionsRecorded": [],
+     "normativeStance": "none",
+     "scholarsDiffer": false,
+     "basis": "muqattaʿāt: the classical positions are (a) tafwīḍ — meaning known only to God, (b) taʾwīl — symbolic/linguistic interpretation, (c) attention-markers with no semantic content. The tool records them and takes no side.",
+     "disclaimer": "Categorical catalogue only. No level is marked maximal and no position is normative; the ghayb is not quantifiable."
+    },
+    "ontologyAssignment": null,
+    "ontologyFusion": {
+     "dataKind": "authored",
+     "rule": "μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah) (aṣl); μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) (kamāl)",
+     "disclaimer": "A modelling choice about how sub-measures combine, not a computation. Authored content belongs to Level 3."
+    }
+   },
+   "level4_auxiliaryMetrics": {
+    "disclaimer": "Auxiliary research metrics for indexing/concordance. No religious authority; not tafsir.",
+    "dataKind": {
+     "letterFunctionals": "derived",
+     "parikh": "derived",
+     "ngramProfile": "derived",
+     "wordCount": "derived",
+     "letterCount_sigma28": "derived",
+     "abjadValue": "derived",
+     "charCount_uthmani": "derived",
+     "morphologicalRoots": "source",
+     "embedding": "derived",
+     "nullBaselines": "derived",
+     "wordProfile": "derived",
+     "quantumProfile": "derived",
+     "rootProfile": "derived",
+     "reception": "derived"
+    },
+    "wordCount": 3,
+    "wordMonoid": "W_word(a) = |τ(a)|, τ = whitespace segmentation",
+    "letterCount_sigma28": 16,
+    "charCount_uthmani": 31,
+    "letterFunctionals": {
+     "ell": 16,
+     "alpha": 2488,
+     "namespace": "letters"
+    },
+    "parikh": {
+     "dim": 28,
+     "nonzero": {
+      "ا": 3,
+      "ب": 1,
+      "ت": 1,
+      "ث": 1,
+      "ح": 1,
+      "خ": 1,
+      "د": 1,
+      "ذ": 1,
+      "ر": 1,
+      "م": 1,
+      "ه": 1,
+      "و": 1,
+      "ي": 2
+     },
+     "digest": "a6f4e8f2a722424532fc333996940bae526b93714142e079f4eb6f4976a1b57a"
+    },
+    "ngramProfile": {
+     "n": 2,
+     "definition": "Φ_n(w) = (head, counts of n-grams of ^(n-1) w $(n-1), tail); a homomorphism into the sliding-window monoid W_n (P9); injective iff the n-gram multigraph has a unique Eulerian path (P10)",
+     "distinctGrams": 17,
+     "totalGrams": 17,
+     "digest": "cd5c2d36b31246cd13c083d884bdda8d2573692f09ce925204268214dc256df8",
+     "conflatesAnagrams": false
+    },
+    "abjadValue": {
+     "total": 2488,
+     "breakdown": "ي(10) + و(6) + م(40) + ي(10) + ذ(700) + ت(400) + ح(8) + د(4) + ث(500) + ا(1) + خ(600) + ب(2) + ا(1) + ر(200) + ه(5) + ا(1) = 2488",
+     "disclaimer": "Historical scribal notation (al-Hisab al-Jumali) for manuscript indexing and concordance only. No intrinsic theological authority; Ibn Taymiyyah warned against 'ilm al-huruf speculation. CQRF Level 4 auxiliary metric."
+    },
+    "morphologicalRoots": [
+     "حدث",
+     "خبر"
+    ],
+    "vectorEmbedding": null,
+    "nullBaselines": {
+     "frequency": {
+      "defined": true,
+      "model": "corpus_frequency",
+      "tests": "letter mix (choice of letters), given the corpus distribution",
+      "observedAlpha": 2488,
+      "nullMean": 1686.71,
+      "nullP05": 584.0,
+      "nullP95": 3115.0,
+      "percentile": 0.87,
+      "zScore": 1.052,
+      "degenerate": false,
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     },
+     "permutation": {
+      "defined": true,
+      "model": "letter_permutation",
+      "tests": "order, given the letter multiset",
+      "observedBigramEntropy": 3.9069,
+      "nullMean": 3.8962,
+      "nullP05": 3.7736,
+      "nullP95": 3.9069,
+      "percentile": 1.0,
+      "zScore": 0.295,
+      "degenerate": false,
+      "percentileSaturated": true,
+      "saturationNote": "natural text has MORE ordered, lower-entropy bigrams than a shuffle of its own letters, so the observed value sits at the low end for ~all verses. That is a real corpus-level property, not a per-verse discriminator: use zScore, which varies (observed range ≈ −14 … +2).",
+      "note": "alpha and ell are invariant under this shuffle; use the frequency null for those.",
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     }
+    },
+    "wordProfile": {
+     "defined": true,
+     "n": 16,
+     "distinctSquares": 0,
+     "runs": 0,
+     "maxExponent": 1.0,
+     "distinctPalindromes": 13,
+     "abelianSquares": 0,
+     "note": "order-sensitive statistics; a permutation null is the right contrast because every one of them changes when the letters are shuffled"
+    },
+    "quantumProfile": {
+     "defined": true,
+     "n": 16,
+     "vonNeumannEntropy": 3.2721,
+     "purity": 0.121528,
+     "maximallyMixedPurity": 0.035714,
+     "spectralGap": 0.0,
+     "shannonLetterEntropy": 3.5778,
+     "vonNeumannMinusShannon": -0.3058,
+     "chsh": {
+      "S": -0.25,
+      "absS": 0.25,
+      "classicalBound": 2.0,
+      "violatesClassicalBound": false,
+      "defined": true,
+      "note": "text is a classical system; |S| ≤ 2 is expected, and a violation would indicate an implementation error"
+     },
+     "kind": "quantum information theory used as MATHEMATICS on text",
+     "noPhysicalClaim": "No verse is a quantum system. S(ρ) here is a spectral entropy of a positive semidefinite matrix, nothing more."
+    },
+    "rootProfile": {
+     "defined": true,
+     "rootTokens": 2,
+     "distinctRoots": 2,
+     "rootParikhDigest": "e5160058adf35fab94b1ccd1eeec78587a63c69f71a3e538b18465aface13c87",
+     "rootBigramDigest": "8477092cacd9d41197727bd2d65b5a5017abc41e18f975e77d118456e72e8796",
+     "rootBigrams": 1,
+     "sequence": [
+      "حدث",
+      "خبر"
+     ],
+     "note": "π_R is a monoid homomorphism on root sequences, exactly as π is on letters; the root bigram map is the morphological analogue of Φ_n. Abjad has no root-level counterpart and is not invented here."
+    }
+   },
+   "epistemologicalCompliance": "VERIFIED_DYNAMIC",
+   "provenance": {
+    "text": "corpus/verses_raw.json",
+    "tafsir": "output/qurancom_surah_099.json",
+    "qiraat": "corpus/qiraat_variants_selected.json",
+    "roots": "output/qurancom_morphology_099.json",
+    "embedding": "output/verse_matrix_099.json"
+   }
+  },
+  {
+   "@id": "cqrf:verse/99/5",
+   "@type": "CQRFVerseRecord",
+   "verseKey": "99:5",
+   "cqrfVersion": "1.1.0",
+   "generatedAt": "2026-10-11T23:09:59.087797+00:00",
+   "disclaimer": "Auxiliary research tool. NOT tafsir, NOT a religious authority, and it does NOT formalize divine meaning.",
+   "epistemologicalHierarchy": {
+    "primary_sources": [
+     "Qur'an",
+     "Sahih Hadith"
+    ],
+    "secondary_sources": [
+     "Classical tafsir",
+     "Usul al-fiqh"
+    ],
+    "tertiary_tools": [
+     "computational analysis",
+     "vector embeddings"
+    ]
+   },
+   "level1_textualFoundation": {
+    "textUthmani": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+    "revelationType": "Medinan",
+    "primaryQiraah": "Hafs 'an 'Asim (baseline)",
+    "qiraatSummary": {
+     "differs": 0,
+     "agrees": 0,
+     "unverified": 20,
+     "total": 20
+    },
+    "qiraatNote": "'unverified' means no source was consulted for that riwāyah here — it does NOT mean the reading agrees. Absence of a recorded variant is not evidence of agreement.",
+    "canonicalReadings": [
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Warsh",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Qālūn",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "al-Bazzī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "Qunbul",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Sūsī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Hishām",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Ibn Dhakwān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Ḥafṣ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Shuʿbah",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khalaf",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khallād",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "Abū al-Ḥārith",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Wardān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Jammāz",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Ruways",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Rawḥ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Isḥāq",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Idrīs",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     }
+    ],
+    "translation": "Because your Lord has inspired [i.e., commanded] it."
+   },
+   "level2_classicalScholarship": {
+    "classicalTafsir": [
+     {
+      "scholarName": "Ibn Kathīr",
+      "workTitle": "Tafsīr al-Qurʾān al-ʿAẓīm",
+      "tafsirType": "bi-l-Maʾthūr",
+      "summary": "Retrieved span for 99:5: 0 characters.",
+      "summaryKind": "retrieval_coverage",
+      "naskhStatus": "Unassessed",
+      "naskhSource": null,
+      "scholarlyConsensus": null,
+      "volumePage": null,
+      "locator": null,
+      "citationStatus": "locator_pending",
+      "citationUrl": null,
+      "contentSha256": null,
+      "contentChars": null,
+      "editionId": null,
+      "discipline": null,
+      "attributedTo": null,
+      "verseSpecific": true
+     }
+    ],
+    "asbabCitations": [],
+    "reception": {
+     "verseKey": "99:5",
+     "status": "EPISTEMIC_SILENCE",
+     "worksPresent": [],
+     "editionsPresent": [],
+     "nVerseSpecific": 0,
+     "nPassageOnly": 0,
+     "asbab": false,
+     "disciplinesCovered": [],
+     "disciplinesSilent": [
+      "tafsir_mathur",
+      "asbab",
+      "nasikh",
+      "muhkam",
+      "qiraat",
+      "gharib",
+      "irab",
+      "balagha",
+      "munasabat",
+      "ahkam",
+      "tafsir_ray",
+      "wujuh",
+      "ijaz",
+      "hadith",
+      "tajwid",
+      "fadail",
+      "mawdui",
+      "qisas",
+      "amthal",
+      "aqsam"
+     ],
+     "perDiscipline": {
+      "tafsir_mathur": "silent",
+      "asbab": "silent",
+      "nasikh": "silent",
+      "muhkam": "silent",
+      "qiraat": "silent",
+      "gharib": "silent",
+      "irab": "silent",
+      "balagha": "silent",
+      "munasabat": "silent",
+      "ahkam": "silent",
+      "tafsir_ray": "silent",
+      "wujuh": "silent",
+      "ijaz": "silent",
+      "hadith": "silent",
+      "tajwid": "silent",
+      "fadail": "silent",
+      "mawdui": "silent",
+      "qisas": "silent",
+      "amthal": "silent",
+      "aqsam": "silent"
+     },
+     "note": "Coverage and silence only. This records which works were retrieved for this verse and which disciplines are silent — it does NOT adjudicate scholarly disagreement (ikhtilāf), which is a judgement over meaning and cannot be made by comparing strings."
+    },
+    "studyQuran": null,
+    "note": "Level 2 is citation material only. Each entry carries a locator, a citation URL and a content SHA-256; the verbatim text lives in output/tafsir_spans_*.json. No entry paraphrases or generates exegesis."
+   },
+   "level3_methodology": {
+    "rhetoricalFramework": null,
+    "rhetoricalCitations": [],
+    "rhetoricalNote": "Balāgha observations are citations to the balāgha works, not devices the framework determined for itself.",
+    "speechAct": null,
+    "logicSmt2": null,
+    "dalalahClaims": [],
+    "dalalahNote": "qat'i/dhanni al-dalalah is a property of a specific dalīl for a specific ḥukm, not of a verse as a whole; it may differ within one verse. A blanket per-verse label would be methodological overreach and requires, at minimum, a named school and a classical source.",
+    "residualOmega": {
+     "positionsRecorded": [],
+     "normativeStance": "none",
+     "scholarsDiffer": false,
+     "basis": "muqattaʿāt: the classical positions are (a) tafwīḍ — meaning known only to God, (b) taʾwīl — symbolic/linguistic interpretation, (c) attention-markers with no semantic content. The tool records them and takes no side.",
+     "disclaimer": "Categorical catalogue only. No level is marked maximal and no position is normative; the ghayb is not quantifiable."
+    },
+    "ontologyAssignment": null,
+    "ontologyFusion": {
+     "dataKind": "authored",
+     "rule": "μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah) (aṣl); μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) (kamāl)",
+     "disclaimer": "A modelling choice about how sub-measures combine, not a computation. Authored content belongs to Level 3."
+    }
+   },
+   "level4_auxiliaryMetrics": {
+    "disclaimer": "Auxiliary research metrics for indexing/concordance. No religious authority; not tafsir.",
+    "dataKind": {
+     "letterFunctionals": "derived",
+     "parikh": "derived",
+     "ngramProfile": "derived",
+     "wordCount": "derived",
+     "letterCount_sigma28": "derived",
+     "abjadValue": "derived",
+     "charCount_uthmani": "derived",
+     "morphologicalRoots": "source",
+     "embedding": "derived",
+     "nullBaselines": "derived",
+     "wordProfile": "derived",
+     "quantumProfile": "derived",
+     "rootProfile": "derived",
+     "reception": "derived"
+    },
+    "wordCount": 4,
+    "wordMonoid": "W_word(a) = |τ(a)|, τ = whitespace segmentation",
+    "letterCount_sigma28": 13,
+    "charCount_uthmani": 27,
+    "letterFunctionals": {
+     "ell": 13,
+     "alpha": 336,
+     "namespace": "letters"
+    },
+    "parikh": {
+     "dim": 28,
+     "nonzero": {
+      "ا": 3,
+      "ب": 2,
+      "ح": 1,
+      "ر": 1,
+      "ك": 1,
+      "ل": 1,
+      "ن": 1,
+      "ه": 1,
+      "و": 1,
+      "ي": 1
+     },
+     "digest": "e8f38e6e59a5ff9984f500ec9aac81b8dfa119db816196a185145879c010092d"
+    },
+    "ngramProfile": {
+     "n": 2,
+     "definition": "Φ_n(w) = (head, counts of n-grams of ^(n-1) w $(n-1), tail); a homomorphism into the sliding-window monoid W_n (P9); injective iff the n-gram multigraph has a unique Eulerian path (P10)",
+     "distinctGrams": 14,
+     "totalGrams": 14,
+     "digest": "d98323e9c43f445718645039d4ba04691b123cc4cf1c08b3ddc4fef787d3169f",
+     "conflatesAnagrams": false
+    },
+    "abjadValue": {
+     "total": 336,
+     "breakdown": "ب(2) + ا(1) + ن(50) + ر(200) + ب(2) + ك(20) + ا(1) + و(6) + ح(8) + ي(10) + ل(30) + ه(5) + ا(1) = 336",
+     "disclaimer": "Historical scribal notation (al-Hisab al-Jumali) for manuscript indexing and concordance only. No intrinsic theological authority; Ibn Taymiyyah warned against 'ilm al-huruf speculation. CQRF Level 4 auxiliary metric."
+    },
+    "morphologicalRoots": [
+     "ربب",
+     "وحي"
+    ],
+    "vectorEmbedding": null,
+    "nullBaselines": {
+     "frequency": {
+      "defined": true,
+      "model": "corpus_frequency",
+      "tests": "letter mix (choice of letters), given the corpus distribution",
+      "observedAlpha": 336,
+      "nullMean": 1444.91,
+      "nullP05": 365.0,
+      "nullP95": 2648.0,
+      "percentile": 0.04,
+      "zScore": -1.585,
+      "degenerate": false,
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     },
+     "permutation": {
+      "defined": true,
+      "model": "letter_permutation",
+      "tests": "order, given the letter multiset",
+      "observedBigramEntropy": 3.585,
+      "nullMean": 3.5675,
+      "nullP05": 3.4183,
+      "nullP95": 3.585,
+      "percentile": 1.0,
+      "zScore": 0.343,
+      "degenerate": false,
+      "percentileSaturated": true,
+      "saturationNote": "natural text has MORE ordered, lower-entropy bigrams than a shuffle of its own letters, so the observed value sits at the low end for ~all verses. That is a real corpus-level property, not a per-verse discriminator: use zScore, which varies (observed range ≈ −14 … +2).",
+      "note": "alpha and ell are invariant under this shuffle; use the frequency null for those.",
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     }
+    },
+    "wordProfile": {
+     "defined": true,
+     "n": 13,
+     "distinctSquares": 0,
+     "runs": 0,
+     "maxExponent": 1.0,
+     "distinctPalindromes": 10,
+     "abelianSquares": 0,
+     "note": "order-sensitive statistics; a permutation null is the right contrast because every one of them changes when the letters are shuffled"
+    },
+    "quantumProfile": {
+     "defined": true,
+     "n": 13,
+     "vonNeumannEntropy": 2.9774,
+     "purity": 0.141975,
+     "maximallyMixedPurity": 0.035714,
+     "spectralGap": 0.0877,
+     "shannonLetterEntropy": 3.1808,
+     "vonNeumannMinusShannon": -0.2035,
+     "chsh": {
+      "S": 0.7692,
+      "absS": 0.7692,
+      "classicalBound": 2.0,
+      "violatesClassicalBound": false,
+      "defined": true,
+      "note": "text is a classical system; |S| ≤ 2 is expected, and a violation would indicate an implementation error"
+     },
+     "kind": "quantum information theory used as MATHEMATICS on text",
+     "noPhysicalClaim": "No verse is a quantum system. S(ρ) here is a spectral entropy of a positive semidefinite matrix, nothing more."
+    },
+    "rootProfile": {
+     "defined": true,
+     "rootTokens": 2,
+     "distinctRoots": 2,
+     "rootParikhDigest": "1e182391f6a4254d7cabd4829b7b5ee546321d8552c6f96023c7602f6072816c",
+     "rootBigramDigest": "238da48408c079ca55760ba7c2c0e1f440eb1634f7acb94600f123166bb35142",
+     "rootBigrams": 1,
+     "sequence": [
+      "ربب",
+      "وحي"
+     ],
+     "note": "π_R is a monoid homomorphism on root sequences, exactly as π is on letters; the root bigram map is the morphological analogue of Φ_n. Abjad has no root-level counterpart and is not invented here."
+    }
+   },
+   "epistemologicalCompliance": "VERIFIED_DYNAMIC",
+   "provenance": {
+    "text": "corpus/verses_raw.json",
+    "tafsir": "output/qurancom_surah_099.json",
+    "qiraat": "corpus/qiraat_variants_selected.json",
+    "roots": "output/qurancom_morphology_099.json",
+    "embedding": "output/verse_matrix_099.json"
+   }
+  },
+  {
+   "@id": "cqrf:verse/99/6",
+   "@type": "CQRFVerseRecord",
+   "verseKey": "99:6",
+   "cqrfVersion": "1.1.0",
+   "generatedAt": "2026-10-11T23:09:59.098992+00:00",
+   "disclaimer": "Auxiliary research tool. NOT tafsir, NOT a religious authority, and it does NOT formalize divine meaning.",
+   "epistemologicalHierarchy": {
+    "primary_sources": [
+     "Qur'an",
+     "Sahih Hadith"
+    ],
+    "secondary_sources": [
+     "Classical tafsir",
+     "Usul al-fiqh"
+    ],
+    "tertiary_tools": [
+     "computational analysis",
+     "vector embeddings"
+    ]
+   },
+   "level1_textualFoundation": {
+    "textUthmani": "يَوْمَئِذٍ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًا لِّيُرَوْا۟ أَعْمَـٰلَهُمْ",
+    "revelationType": "Medinan",
+    "primaryQiraah": "Hafs 'an 'Asim (baseline)",
+    "qiraatSummary": {
+     "differs": 0,
+     "agrees": 0,
+     "unverified": 20,
+     "total": 20
+    },
+    "qiraatNote": "'unverified' means no source was consulted for that riwāyah here — it does NOT mean the reading agrees. Absence of a recorded variant is not evidence of agreement.",
+    "canonicalReadings": [
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Warsh",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Qālūn",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "al-Bazzī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "Qunbul",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Sūsī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Hishām",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Ibn Dhakwān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Ḥafṣ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Shuʿbah",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khalaf",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khallād",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "Abū al-Ḥārith",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Wardān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Jammāz",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Ruways",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Rawḥ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Isḥāq",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Idrīs",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     }
+    ],
+    "translation": "That Day, the people will depart 1 separated [into categories] to be shown [the result of] their deeds."
+   },
+   "level2_classicalScholarship": {
+    "classicalTafsir": [
+     {
+      "scholarName": "Ibn Kathīr",
+      "workTitle": "Tafsīr al-Qurʾān al-ʿAẓīm",
+      "tafsirType": "bi-l-Maʾthūr",
+      "summary": "Retrieved span for 99:6: 0 characters.",
+      "summaryKind": "retrieval_coverage",
+      "naskhStatus": "Unassessed",
+      "naskhSource": null,
+      "scholarlyConsensus": null,
+      "volumePage": null,
+      "locator": null,
+      "citationStatus": "locator_pending",
+      "citationUrl": null,
+      "contentSha256": null,
+      "contentChars": null,
+      "editionId": null,
+      "discipline": null,
+      "attributedTo": null,
+      "verseSpecific": true
+     }
+    ],
+    "asbabCitations": [],
+    "reception": {
+     "verseKey": "99:6",
+     "status": "EPISTEMIC_SILENCE",
+     "worksPresent": [],
+     "editionsPresent": [],
+     "nVerseSpecific": 0,
+     "nPassageOnly": 0,
+     "asbab": false,
+     "disciplinesCovered": [],
+     "disciplinesSilent": [
+      "tafsir_mathur",
+      "asbab",
+      "nasikh",
+      "muhkam",
+      "qiraat",
+      "gharib",
+      "irab",
+      "balagha",
+      "munasabat",
+      "ahkam",
+      "tafsir_ray",
+      "wujuh",
+      "ijaz",
+      "hadith",
+      "tajwid",
+      "fadail",
+      "mawdui",
+      "qisas",
+      "amthal",
+      "aqsam"
+     ],
+     "perDiscipline": {
+      "tafsir_mathur": "silent",
+      "asbab": "silent",
+      "nasikh": "silent",
+      "muhkam": "silent",
+      "qiraat": "silent",
+      "gharib": "silent",
+      "irab": "silent",
+      "balagha": "silent",
+      "munasabat": "silent",
+      "ahkam": "silent",
+      "tafsir_ray": "silent",
+      "wujuh": "silent",
+      "ijaz": "silent",
+      "hadith": "silent",
+      "tajwid": "silent",
+      "fadail": "silent",
+      "mawdui": "silent",
+      "qisas": "silent",
+      "amthal": "silent",
+      "aqsam": "silent"
+     },
+     "note": "Coverage and silence only. This records which works were retrieved for this verse and which disciplines are silent — it does NOT adjudicate scholarly disagreement (ikhtilāf), which is a judgement over meaning and cannot be made by comparing strings."
+    },
+    "studyQuran": null,
+    "note": "Level 2 is citation material only. Each entry carries a locator, a citation URL and a content SHA-256; the verbatim text lives in output/tafsir_spans_*.json. No entry paraphrases or generates exegesis."
+   },
+   "level3_methodology": {
+    "rhetoricalFramework": null,
+    "rhetoricalCitations": [],
+    "rhetoricalNote": "Balāgha observations are citations to the balāgha works, not devices the framework determined for itself.",
+    "speechAct": null,
+    "logicSmt2": null,
+    "dalalahClaims": [],
+    "dalalahNote": "qat'i/dhanni al-dalalah is a property of a specific dalīl for a specific ḥukm, not of a verse as a whole; it may differ within one verse. A blanket per-verse label would be methodological overreach and requires, at minimum, a named school and a classical source.",
+    "residualOmega": {
+     "positionsRecorded": [],
+     "normativeStance": "none",
+     "scholarsDiffer": false,
+     "basis": "muqattaʿāt: the classical positions are (a) tafwīḍ — meaning known only to God, (b) taʾwīl — symbolic/linguistic interpretation, (c) attention-markers with no semantic content. The tool records them and takes no side.",
+     "disclaimer": "Categorical catalogue only. No level is marked maximal and no position is normative; the ghayb is not quantifiable."
+    },
+    "ontologyAssignment": null,
+    "ontologyFusion": {
+     "dataKind": "authored",
+     "rule": "μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah) (aṣl); μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) (kamāl)",
+     "disclaimer": "A modelling choice about how sub-measures combine, not a computation. Authored content belongs to Level 3."
+    }
+   },
+   "level4_auxiliaryMetrics": {
+    "disclaimer": "Auxiliary research metrics for indexing/concordance. No religious authority; not tafsir.",
+    "dataKind": {
+     "letterFunctionals": "derived",
+     "parikh": "derived",
+     "ngramProfile": "derived",
+     "wordCount": "derived",
+     "letterCount_sigma28": "derived",
+     "abjadValue": "derived",
+     "charCount_uthmani": "derived",
+     "morphologicalRoots": "source",
+     "embedding": "derived",
+     "nullBaselines": "derived",
+     "wordProfile": "derived",
+     "quantumProfile": "derived",
+     "rootProfile": "derived",
+     "reception": "derived"
+    },
+    "wordCount": 6,
+    "wordMonoid": "W_word(a) = |τ(a)|, τ = whitespace segmentation",
+    "letterCount_sigma28": 31,
+    "charCount_uthmani": 61,
+    "letterFunctionals": {
+     "ell": 31,
+     "alpha": 2748,
+     "namespace": "letters"
+    },
+    "parikh": {
+     "dim": 28,
+     "nonzero": {
+      "ا": 7,
+      "ت": 2,
+      "د": 1,
+      "ذ": 1,
+      "ر": 2,
+      "س": 1,
+      "ش": 1,
+      "ص": 1,
+      "ع": 1,
+      "ل": 3,
+      "م": 3,
+      "ن": 1,
+      "ه": 1,
+      "و": 2,
+      "ي": 4
+     },
+     "digest": "73a5433370162a24cb6f1fbf2f82b4f23f0320fa72bd03e36e00e5c536bc3782"
+    },
+    "ngramProfile": {
+     "n": 2,
+     "definition": "Φ_n(w) = (head, counts of n-grams of ^(n-1) w $(n-1), tail); a homomorphism into the sliding-window monoid W_n (P9); injective iff the n-gram multigraph has a unique Eulerian path (P10)",
+     "distinctGrams": 30,
+     "totalGrams": 32,
+     "digest": "d9794be7d7dd1d2fbc7af9f6d33f5a9ad02becaf839b8e0e3a4c7c033314472b",
+     "conflatesAnagrams": false
+    },
+    "abjadValue": {
+     "total": 2748,
+     "breakdown": "ي(10) + و(6) + م(40) + ي(10) + ذ(700) + ي(10) + ص(90) + د(4) + ر(200) + ا(1) + ل(30) + ن(50) + ا(1) + س(60) + ا(1) + ش(300) + ت(400) + ا(1) + ت(400) + ا(1) + ل(30) + ي(10) + ر(200) + و(6) + ا(1) + ا(1) + ع(70) + م(40) + ل(30) + ه(5) + م(40) = 2748",
+     "disclaimer": "Historical scribal notation (al-Hisab al-Jumali) for manuscript indexing and concordance only. No intrinsic theological authority; Ibn Taymiyyah warned against 'ilm al-huruf speculation. CQRF Level 4 auxiliary metric."
+    },
+    "morphologicalRoots": [
+     "صدر",
+     "نوس",
+     "شتت",
+     "راي",
+     "عمل"
+    ],
+    "vectorEmbedding": null,
+    "nullBaselines": {
+     "frequency": {
+      "defined": true,
+      "model": "corpus_frequency",
+      "tests": "letter mix (choice of letters), given the corpus distribution",
+      "observedAlpha": 2748,
+      "nullMean": 3251.76,
+      "nullP05": 1475.0,
+      "nullP95": 5061.0,
+      "percentile": 0.325,
+      "zScore": -0.468,
+      "degenerate": false,
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     },
+     "permutation": {
+      "defined": true,
+      "model": "letter_permutation",
+      "tests": "order, given the letter multiset",
+      "observedBigramEntropy": 4.7736,
+      "nullMean": 4.7521,
+      "nullP05": 4.6151,
+      "nullP95": 4.9069,
+      "percentile": 0.725,
+      "zScore": 0.246,
+      "degenerate": false,
+      "percentileSaturated": true,
+      "saturationNote": "natural text has MORE ordered, lower-entropy bigrams than a shuffle of its own letters, so the observed value sits at the low end for ~all verses. That is a real corpus-level property, not a per-verse discriminator: use zScore, which varies (observed range ≈ −14 … +2).",
+      "note": "alpha and ell are invariant under this shuffle; use the frequency null for those.",
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     }
+    },
+    "wordProfile": {
+     "defined": true,
+     "n": 31,
+     "distinctSquares": 2,
+     "runs": 2,
+     "maxExponent": 2.0,
+     "distinctPalindromes": 20,
+     "abelianSquares": 2,
+     "note": "order-sensitive statistics; a permutation null is the right contrast because every one of them changes when the letters are shuffled"
+    },
+    "quantumProfile": {
+     "defined": true,
+     "n": 31,
+     "vonNeumannEntropy": 2.7806,
+     "purity": 0.183078,
+     "maximallyMixedPurity": 0.035714,
+     "spectralGap": 0.3465,
+     "shannonLetterEntropy": 3.5619,
+     "vonNeumannMinusShannon": -0.7813,
+     "chsh": {
+      "S": 0.1935,
+      "absS": 0.1935,
+      "classicalBound": 2.0,
+      "violatesClassicalBound": false,
+      "defined": true,
+      "note": "text is a classical system; |S| ≤ 2 is expected, and a violation would indicate an implementation error"
+     },
+     "kind": "quantum information theory used as MATHEMATICS on text",
+     "noPhysicalClaim": "No verse is a quantum system. S(ρ) here is a spectral entropy of a positive semidefinite matrix, nothing more."
+    },
+    "rootProfile": {
+     "defined": true,
+     "rootTokens": 5,
+     "distinctRoots": 5,
+     "rootParikhDigest": "03018bcfdf1b7fc35943ba754ae8151742153415cff5381e3c9232529a1919ef",
+     "rootBigramDigest": "b65a3374250119256e6fac120b5e3446654197dc7d2300a017c062529111d83f",
+     "rootBigrams": 4,
+     "sequence": [
+      "صدر",
+      "نوس",
+      "شتت",
+      "راي",
+      "عمل"
+     ],
+     "note": "π_R is a monoid homomorphism on root sequences, exactly as π is on letters; the root bigram map is the morphological analogue of Φ_n. Abjad has no root-level counterpart and is not invented here."
+    }
+   },
+   "epistemologicalCompliance": "VERIFIED_DYNAMIC",
+   "provenance": {
+    "text": "corpus/verses_raw.json",
+    "tafsir": "output/qurancom_surah_099.json",
+    "qiraat": "corpus/qiraat_variants_selected.json",
+    "roots": "output/qurancom_morphology_099.json",
+    "embedding": "output/verse_matrix_099.json"
+   }
+  },
+  {
+   "@id": "cqrf:verse/99/7",
+   "@type": "CQRFVerseRecord",
+   "verseKey": "99:7",
+   "cqrfVersion": "1.1.0",
+   "generatedAt": "2026-10-11T23:09:59.106031+00:00",
+   "disclaimer": "Auxiliary research tool. NOT tafsir, NOT a religious authority, and it does NOT formalize divine meaning.",
+   "epistemologicalHierarchy": {
+    "primary_sources": [
+     "Qur'an",
+     "Sahih Hadith"
+    ],
+    "secondary_sources": [
+     "Classical tafsir",
+     "Usul al-fiqh"
+    ],
+    "tertiary_tools": [
+     "computational analysis",
+     "vector embeddings"
+    ]
+   },
+   "level1_textualFoundation": {
+    "textUthmani": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ",
+    "revelationType": "Medinan",
+    "primaryQiraah": "Hafs 'an 'Asim (baseline)",
+    "qiraatSummary": {
+     "differs": 0,
+     "agrees": 0,
+     "unverified": 20,
+     "total": 20
+    },
+    "qiraatNote": "'unverified' means no source was consulted for that riwāyah here — it does NOT mean the reading agrees. Absence of a recorded variant is not evidence of agreement.",
+    "canonicalReadings": [
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Warsh",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Qālūn",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "al-Bazzī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "Qunbul",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Sūsī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Hishām",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Ibn Dhakwān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Ḥafṣ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Shuʿbah",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khalaf",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khallād",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "Abū al-Ḥārith",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Wardān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Jammāz",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Ruways",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Rawḥ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Isḥāq",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Idrīs",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     }
+    ],
+    "translation": "So whoever does an atom's weight 1 of good will see it,"
+   },
+   "level2_classicalScholarship": {
+    "classicalTafsir": [
+     {
+      "scholarName": "Ibn Kathīr",
+      "workTitle": "Tafsīr al-Qurʾān al-ʿAẓīm",
+      "tafsirType": "bi-l-Maʾthūr",
+      "summary": "Retrieved span for 99:7: 0 characters.",
+      "summaryKind": "retrieval_coverage",
+      "naskhStatus": "Unassessed",
+      "naskhSource": null,
+      "scholarlyConsensus": null,
+      "volumePage": null,
+      "locator": null,
+      "citationStatus": "locator_pending",
+      "citationUrl": null,
+      "contentSha256": null,
+      "contentChars": null,
+      "editionId": null,
+      "discipline": null,
+      "attributedTo": null,
+      "verseSpecific": true
+     }
+    ],
+    "asbabCitations": [],
+    "reception": {
+     "verseKey": "99:7",
+     "status": "EPISTEMIC_SILENCE",
+     "worksPresent": [],
+     "editionsPresent": [],
+     "nVerseSpecific": 0,
+     "nPassageOnly": 0,
+     "asbab": false,
+     "disciplinesCovered": [],
+     "disciplinesSilent": [
+      "tafsir_mathur",
+      "asbab",
+      "nasikh",
+      "muhkam",
+      "qiraat",
+      "gharib",
+      "irab",
+      "balagha",
+      "munasabat",
+      "ahkam",
+      "tafsir_ray",
+      "wujuh",
+      "ijaz",
+      "hadith",
+      "tajwid",
+      "fadail",
+      "mawdui",
+      "qisas",
+      "amthal",
+      "aqsam"
+     ],
+     "perDiscipline": {
+      "tafsir_mathur": "silent",
+      "asbab": "silent",
+      "nasikh": "silent",
+      "muhkam": "silent",
+      "qiraat": "silent",
+      "gharib": "silent",
+      "irab": "silent",
+      "balagha": "silent",
+      "munasabat": "silent",
+      "ahkam": "silent",
+      "tafsir_ray": "silent",
+      "wujuh": "silent",
+      "ijaz": "silent",
+      "hadith": "silent",
+      "tajwid": "silent",
+      "fadail": "silent",
+      "mawdui": "silent",
+      "qisas": "silent",
+      "amthal": "silent",
+      "aqsam": "silent"
+     },
+     "note": "Coverage and silence only. This records which works were retrieved for this verse and which disciplines are silent — it does NOT adjudicate scholarly disagreement (ikhtilāf), which is a judgement over meaning and cannot be made by comparing strings."
+    },
+    "studyQuran": null,
+    "note": "Level 2 is citation material only. Each entry carries a locator, a citation URL and a content SHA-256; the verbatim text lives in output/tafsir_spans_*.json. No entry paraphrases or generates exegesis."
+   },
+   "level3_methodology": {
+    "rhetoricalFramework": null,
+    "rhetoricalCitations": [],
+    "rhetoricalNote": "Balāgha observations are citations to the balāgha works, not devices the framework determined for itself.",
+    "speechAct": null,
+    "logicSmt2": null,
+    "dalalahClaims": [],
+    "dalalahNote": "qat'i/dhanni al-dalalah is a property of a specific dalīl for a specific ḥukm, not of a verse as a whole; it may differ within one verse. A blanket per-verse label would be methodological overreach and requires, at minimum, a named school and a classical source.",
+    "residualOmega": {
+     "positionsRecorded": [],
+     "normativeStance": "none",
+     "scholarsDiffer": false,
+     "basis": "muqattaʿāt: the classical positions are (a) tafwīḍ — meaning known only to God, (b) taʾwīl — symbolic/linguistic interpretation, (c) attention-markers with no semantic content. The tool records them and takes no side.",
+     "disclaimer": "Categorical catalogue only. No level is marked maximal and no position is normative; the ghayb is not quantifiable."
+    },
+    "ontologyAssignment": null,
+    "ontologyFusion": {
+     "dataKind": "authored",
+     "rule": "μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah) (aṣl); μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) (kamāl)",
+     "disclaimer": "A modelling choice about how sub-measures combine, not a computation. Authored content belongs to Level 3."
+    }
+   },
+   "level4_auxiliaryMetrics": {
+    "disclaimer": "Auxiliary research metrics for indexing/concordance. No religious authority; not tafsir.",
+    "dataKind": {
+     "letterFunctionals": "derived",
+     "parikh": "derived",
+     "ngramProfile": "derived",
+     "wordCount": "derived",
+     "letterCount_sigma28": "derived",
+     "abjadValue": "derived",
+     "charCount_uthmani": "derived",
+     "morphologicalRoots": "source",
+     "embedding": "derived",
+     "nullBaselines": "derived",
+     "wordProfile": "derived",
+     "quantumProfile": "derived",
+     "rootProfile": "derived",
+     "reception": "derived"
+    },
+    "wordCount": 6,
+    "wordMonoid": "W_word(a) = |τ(a)|, τ = whitespace segmentation",
+    "letterCount_sigma28": 22,
+    "charCount_uthmani": 43,
+    "letterFunctionals": {
+     "ell": 22,
+     "alpha": 2922,
+     "namespace": "letters"
+    },
+    "parikh": {
+     "dim": 28,
+     "nonzero": {
+      "ا": 2,
+      "ث": 1,
+      "خ": 1,
+      "ذ": 1,
+      "ر": 3,
+      "ع": 1,
+      "ف": 1,
+      "ق": 1,
+      "ل": 2,
+      "م": 3,
+      "ن": 1,
+      "ه": 2,
+      "ي": 3
+     },
+     "digest": "b6f15c219addaf300065fd03da61ee3185666a5c41fd5ba8a1327c270933536c"
+    },
+    "ngramProfile": {
+     "n": 2,
+     "definition": "Φ_n(w) = (head, counts of n-grams of ^(n-1) w $(n-1), tail); a homomorphism into the sliding-window monoid W_n (P9); injective iff the n-gram multigraph has a unique Eulerian path (P10)",
+     "distinctGrams": 21,
+     "totalGrams": 23,
+     "digest": "a67b3da9fe15c59e3f978f6715e451232a08c76d5199228eba336a2d11b624ff",
+     "conflatesAnagrams": false
+    },
+    "abjadValue": {
+     "total": 2922,
+     "breakdown": "ف(80) + م(40) + ن(50) + ي(10) + ع(70) + م(40) + ل(30) + م(40) + ث(500) + ق(100) + ا(1) + ل(30) + ذ(700) + ر(200) + ه(5) + خ(600) + ي(10) + ر(200) + ا(1) + ي(10) + ر(200) + ه(5) = 2922",
+     "disclaimer": "Historical scribal notation (al-Hisab al-Jumali) for manuscript indexing and concordance only. No intrinsic theological authority; Ibn Taymiyyah warned against 'ilm al-huruf speculation. CQRF Level 4 auxiliary metric."
+    },
+    "morphologicalRoots": [
+     "عمل",
+     "ثقل",
+     "ذرر",
+     "خير",
+     "راي"
+    ],
+    "vectorEmbedding": null,
+    "nullBaselines": {
+     "frequency": {
+      "defined": true,
+      "model": "corpus_frequency",
+      "tests": "letter mix (choice of letters), given the corpus distribution",
+      "observedAlpha": 2922,
+      "nullMean": 2358.43,
+      "nullP05": 1069.0,
+      "nullP95": 3954.0,
+      "percentile": 0.775,
+      "zScore": 0.638,
+      "degenerate": false,
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     },
+     "permutation": {
+      "defined": true,
+      "model": "letter_permutation",
+      "tests": "order, given the letter multiset",
+      "observedBigramEntropy": 4.2018,
+      "nullMean": 4.3399,
+      "nullP05": 4.2018,
+      "nullP95": 4.3923,
+      "percentile": 0.065,
+      "zScore": -2.3,
+      "degenerate": false,
+      "percentileSaturated": true,
+      "saturationNote": "natural text has MORE ordered, lower-entropy bigrams than a shuffle of its own letters, so the observed value sits at the low end for ~all verses. That is a real corpus-level property, not a per-verse discriminator: use zScore, which varies (observed range ≈ −14 … +2).",
+      "note": "alpha and ell are invariant under this shuffle; use the frequency null for those.",
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     }
+    },
+    "wordProfile": {
+     "defined": true,
+     "n": 22,
+     "distinctSquares": 0,
+     "runs": 0,
+     "maxExponent": 1.0,
+     "distinctPalindromes": 14,
+     "abelianSquares": 0,
+     "note": "order-sensitive statistics; a permutation null is the right contrast because every one of them changes when the letters are shuffled"
+    },
+    "quantumProfile": {
+     "defined": true,
+     "n": 22,
+     "vonNeumannEntropy": 2.9648,
+     "purity": 0.150294,
+     "maximallyMixedPurity": 0.035714,
+     "spectralGap": 0.1002,
+     "shannonLetterEntropy": 3.5383,
+     "vonNeumannMinusShannon": -0.5735,
+     "chsh": {
+      "S": 0.3636,
+      "absS": 0.3636,
+      "classicalBound": 2.0,
+      "violatesClassicalBound": false,
+      "defined": true,
+      "note": "text is a classical system; |S| ≤ 2 is expected, and a violation would indicate an implementation error"
+     },
+     "kind": "quantum information theory used as MATHEMATICS on text",
+     "noPhysicalClaim": "No verse is a quantum system. S(ρ) here is a spectral entropy of a positive semidefinite matrix, nothing more."
+    },
+    "rootProfile": {
+     "defined": true,
+     "rootTokens": 5,
+     "distinctRoots": 5,
+     "rootParikhDigest": "e4bfa863647f3104963027bf59fe0a93fa098433321c60bf8cb9ead2ef850dcd",
+     "rootBigramDigest": "c1a5fd54a788ec45c901c6e2335ee5b65aef141dd80a23b777dd9e46df046334",
+     "rootBigrams": 4,
+     "sequence": [
+      "عمل",
+      "ثقل",
+      "ذرر",
+      "خير",
+      "راي"
+     ],
+     "note": "π_R is a monoid homomorphism on root sequences, exactly as π is on letters; the root bigram map is the morphological analogue of Φ_n. Abjad has no root-level counterpart and is not invented here."
+    }
+   },
+   "epistemologicalCompliance": "VERIFIED_DYNAMIC",
+   "provenance": {
+    "text": "corpus/verses_raw.json",
+    "tafsir": "output/qurancom_surah_099.json",
+    "qiraat": "corpus/qiraat_variants_selected.json",
+    "roots": "output/qurancom_morphology_099.json",
+    "embedding": "output/verse_matrix_099.json"
+   }
+  },
+  {
+   "@id": "cqrf:verse/99/8",
+   "@type": "CQRFVerseRecord",
+   "verseKey": "99:8",
+   "cqrfVersion": "1.1.0",
+   "generatedAt": "2026-10-11T23:09:59.112275+00:00",
+   "disclaimer": "Auxiliary research tool. NOT tafsir, NOT a religious authority, and it does NOT formalize divine meaning.",
+   "epistemologicalHierarchy": {
+    "primary_sources": [
+     "Qur'an",
+     "Sahih Hadith"
+    ],
+    "secondary_sources": [
+     "Classical tafsir",
+     "Usul al-fiqh"
+    ],
+    "tertiary_tools": [
+     "computational analysis",
+     "vector embeddings"
+    ]
+   },
+   "level1_textualFoundation": {
+    "textUthmani": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ",
+    "revelationType": "Medinan",
+    "primaryQiraah": "Hafs 'an 'Asim (baseline)",
+    "qiraatSummary": {
+     "differs": 0,
+     "agrees": 0,
+     "unverified": 20,
+     "total": 20
+    },
+    "qiraatNote": "'unverified' means no source was consulted for that riwāyah here — it does NOT mean the reading agrees. Absence of a recorded variant is not evidence of agreement.",
+    "canonicalReadings": [
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Warsh",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Nāfiʿ",
+      "transmission": "Qālūn",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "al-Bazzī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn Kathīr",
+      "transmission": "Qunbul",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū ʿAmr",
+      "transmission": "al-Sūsī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Hishām",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ibn ʿĀmir",
+      "transmission": "Ibn Dhakwān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Ḥafṣ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "ʿĀṣim",
+      "transmission": "Shuʿbah",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khalaf",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Ḥamza",
+      "transmission": "Khallād",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "al-Dūrī",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "al-Kisāʾī",
+      "transmission": "Abū al-Ḥārith",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Wardān",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Abū Jaʿfar",
+      "transmission": "Ibn Jammāz",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Ruways",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Yaʿqūb",
+      "transmission": "Rawḥ",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Isḥāq",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     },
+     {
+      "reader": "Khalaf",
+      "transmission": "Idrīs",
+      "status": "unverified",
+      "differs": null,
+      "type": "",
+      "note": "",
+      "source": null
+     }
+    ],
+    "translation": "And whoever does an atom's weight of evil will see it."
+   },
+   "level2_classicalScholarship": {
+    "classicalTafsir": [
+     {
+      "scholarName": "Ibn Kathīr",
+      "workTitle": "Tafsīr al-Qurʾān al-ʿAẓīm",
+      "tafsirType": "bi-l-Maʾthūr",
+      "summary": "Retrieved span for 99:8: 0 characters.",
+      "summaryKind": "retrieval_coverage",
+      "naskhStatus": "Unassessed",
+      "naskhSource": null,
+      "scholarlyConsensus": null,
+      "volumePage": null,
+      "locator": null,
+      "citationStatus": "locator_pending",
+      "citationUrl": null,
+      "contentSha256": null,
+      "contentChars": null,
+      "editionId": null,
+      "discipline": null,
+      "attributedTo": null,
+      "verseSpecific": true
+     }
+    ],
+    "asbabCitations": [],
+    "reception": {
+     "verseKey": "99:8",
+     "status": "EPISTEMIC_SILENCE",
+     "worksPresent": [],
+     "editionsPresent": [],
+     "nVerseSpecific": 0,
+     "nPassageOnly": 0,
+     "asbab": false,
+     "disciplinesCovered": [],
+     "disciplinesSilent": [
+      "tafsir_mathur",
+      "asbab",
+      "nasikh",
+      "muhkam",
+      "qiraat",
+      "gharib",
+      "irab",
+      "balagha",
+      "munasabat",
+      "ahkam",
+      "tafsir_ray",
+      "wujuh",
+      "ijaz",
+      "hadith",
+      "tajwid",
+      "fadail",
+      "mawdui",
+      "qisas",
+      "amthal",
+      "aqsam"
+     ],
+     "perDiscipline": {
+      "tafsir_mathur": "silent",
+      "asbab": "silent",
+      "nasikh": "silent",
+      "muhkam": "silent",
+      "qiraat": "silent",
+      "gharib": "silent",
+      "irab": "silent",
+      "balagha": "silent",
+      "munasabat": "silent",
+      "ahkam": "silent",
+      "tafsir_ray": "silent",
+      "wujuh": "silent",
+      "ijaz": "silent",
+      "hadith": "silent",
+      "tajwid": "silent",
+      "fadail": "silent",
+      "mawdui": "silent",
+      "qisas": "silent",
+      "amthal": "silent",
+      "aqsam": "silent"
+     },
+     "note": "Coverage and silence only. This records which works were retrieved for this verse and which disciplines are silent — it does NOT adjudicate scholarly disagreement (ikhtilāf), which is a judgement over meaning and cannot be made by comparing strings."
+    },
+    "studyQuran": null,
+    "note": "Level 2 is citation material only. Each entry carries a locator, a citation URL and a content SHA-256; the verbatim text lives in output/tafsir_spans_*.json. No entry paraphrases or generates exegesis."
+   },
+   "level3_methodology": {
+    "rhetoricalFramework": null,
+    "rhetoricalCitations": [],
+    "rhetoricalNote": "Balāgha observations are citations to the balāgha works, not devices the framework determined for itself.",
+    "speechAct": null,
+    "logicSmt2": null,
+    "dalalahClaims": [],
+    "dalalahNote": "qat'i/dhanni al-dalalah is a property of a specific dalīl for a specific ḥukm, not of a verse as a whole; it may differ within one verse. A blanket per-verse label would be methodological overreach and requires, at minimum, a named school and a classical source.",
+    "residualOmega": {
+     "positionsRecorded": [],
+     "normativeStance": "none",
+     "scholarsDiffer": false,
+     "basis": "muqattaʿāt: the classical positions are (a) tafwīḍ — meaning known only to God, (b) taʾwīl — symbolic/linguistic interpretation, (c) attention-markers with no semantic content. The tool records them and takes no side.",
+     "disclaimer": "Categorical catalogue only. No level is marked maximal and no position is normative; the ghayb is not quantifiable."
+    },
+    "ontologyAssignment": null,
+    "ontologyFusion": {
+     "dataKind": "authored",
+     "rule": "μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah) (aṣl); μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) (kamāl)",
+     "disclaimer": "A modelling choice about how sub-measures combine, not a computation. Authored content belongs to Level 3."
+    }
+   },
+   "level4_auxiliaryMetrics": {
+    "disclaimer": "Auxiliary research metrics for indexing/concordance. No religious authority; not tafsir.",
+    "dataKind": {
+     "letterFunctionals": "derived",
+     "parikh": "derived",
+     "ngramProfile": "derived",
+     "wordCount": "derived",
+     "letterCount_sigma28": "derived",
+     "abjadValue": "derived",
+     "charCount_uthmani": "derived",
+     "morphologicalRoots": "source",
+     "embedding": "derived",
+     "nullBaselines": "derived",
+     "wordProfile": "derived",
+     "quantumProfile": "derived",
+     "rootProfile": "derived",
+     "reception": "derived"
+    },
+    "wordCount": 6,
+    "wordMonoid": "W_word(a) = |τ(a)|, τ = whitespace segmentation",
+    "letterCount_sigma28": 21,
+    "charCount_uthmani": 42,
+    "letterFunctionals": {
+     "ell": 21,
+     "alpha": 2538,
+     "namespace": "letters"
+    },
+    "parikh": {
+     "dim": 28,
+     "nonzero": {
+      "ا": 2,
+      "ث": 1,
+      "ذ": 1,
+      "ر": 3,
+      "ش": 1,
+      "ع": 1,
+      "ق": 1,
+      "ل": 2,
+      "م": 3,
+      "ن": 1,
+      "ه": 2,
+      "و": 1,
+      "ي": 2
+     },
+     "digest": "4232feef5d1acf7b1ef1c19400c4e9136dd4c552f0605ed9873f1f7c3b259524"
+    },
+    "ngramProfile": {
+     "n": 2,
+     "definition": "Φ_n(w) = (head, counts of n-grams of ^(n-1) w $(n-1), tail); a homomorphism into the sliding-window monoid W_n (P9); injective iff the n-gram multigraph has a unique Eulerian path (P10)",
+     "distinctGrams": 21,
+     "totalGrams": 22,
+     "digest": "faf1110ec3562138eaeeb69d47a89dd87d6e134736f63e5a1590a87013127ec2",
+     "conflatesAnagrams": false
+    },
+    "abjadValue": {
+     "total": 2538,
+     "breakdown": "و(6) + م(40) + ن(50) + ي(10) + ع(70) + م(40) + ل(30) + م(40) + ث(500) + ق(100) + ا(1) + ل(30) + ذ(700) + ر(200) + ه(5) + ش(300) + ر(200) + ا(1) + ي(10) + ر(200) + ه(5) = 2538",
+     "disclaimer": "Historical scribal notation (al-Hisab al-Jumali) for manuscript indexing and concordance only. No intrinsic theological authority; Ibn Taymiyyah warned against 'ilm al-huruf speculation. CQRF Level 4 auxiliary metric."
+    },
+    "morphologicalRoots": [
+     "عمل",
+     "ثقل",
+     "ذرر",
+     "شرر",
+     "راي"
+    ],
+    "vectorEmbedding": null,
+    "nullBaselines": {
+     "frequency": {
+      "defined": true,
+      "model": "corpus_frequency",
+      "tests": "letter mix (choice of letters), given the corpus distribution",
+      "observedAlpha": 2538,
+      "nullMean": 2316.47,
+      "nullP05": 809.0,
+      "nullP95": 3873.0,
+      "percentile": 0.615,
+      "zScore": 0.243,
+      "degenerate": false,
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     },
+     "permutation": {
+      "defined": true,
+      "model": "letter_permutation",
+      "tests": "order, given the letter multiset",
+      "observedBigramEntropy": 4.2219,
+      "nullMean": 4.2884,
+      "nullP05": 4.2219,
+      "nullP95": 4.3219,
+      "percentile": 0.3,
+      "zScore": -1.229,
+      "degenerate": false,
+      "percentileSaturated": true,
+      "saturationNote": "natural text has MORE ordered, lower-entropy bigrams than a shuffle of its own letters, so the observed value sits at the low end for ~all verses. That is a real corpus-level property, not a per-verse discriminator: use zScore, which varies (observed range ≈ −14 … +2).",
+      "note": "alpha and ell are invariant under this shuffle; use the frequency null for those.",
+      "disclaimer": "Descriptive contrast only — not evidence of design or miracle."
+     }
+    },
+    "wordProfile": {
+     "defined": true,
+     "n": 21,
+     "distinctSquares": 0,
+     "runs": 0,
+     "maxExponent": 1.0,
+     "distinctPalindromes": 14,
+     "abelianSquares": 0,
+     "note": "order-sensitive statistics; a permutation null is the right contrast because every one of them changes when the letters are shuffled"
+    },
+    "quantumProfile": {
+     "defined": true,
+     "n": 21,
+     "vonNeumannEntropy": 3.0039,
+     "purity": 0.147759,
+     "maximallyMixedPurity": 0.035714,
+     "spectralGap": 0.0917,
+     "shannonLetterEntropy": 3.5585,
+     "vonNeumannMinusShannon": -0.5546,
+     "chsh": {
+      "S": -0.0952,
+      "absS": 0.0952,
+      "classicalBound": 2.0,
+      "violatesClassicalBound": false,
+      "defined": true,
+      "note": "text is a classical system; |S| ≤ 2 is expected, and a violation would indicate an implementation error"
+     },
+     "kind": "quantum information theory used as MATHEMATICS on text",
+     "noPhysicalClaim": "No verse is a quantum system. S(ρ) here is a spectral entropy of a positive semidefinite matrix, nothing more."
+    },
+    "rootProfile": {
+     "defined": true,
+     "rootTokens": 5,
+     "distinctRoots": 5,
+     "rootParikhDigest": "7495b81b8563c9bdaac8d1a065d7caf56f10c5853748c75495561cacafb2c5b1",
+     "rootBigramDigest": "7333c0c1b6afee503d4329107aa54431eb13ddb0c6c9ce0a5ae4d4fa3ae43730",
+     "rootBigrams": 4,
+     "sequence": [
+      "عمل",
+      "ثقل",
+      "ذرر",
+      "شرر",
+      "راي"
+     ],
+     "note": "π_R is a monoid homomorphism on root sequences, exactly as π is on letters; the root bigram map is the morphological analogue of Φ_n. Abjad has no root-level counterpart and is not invented here."
+    }
+   },
+   "epistemologicalCompliance": "VERIFIED_DYNAMIC",
+   "provenance": {
+    "text": "corpus/verses_raw.json",
+    "tafsir": "output/qurancom_surah_099.json",
+    "qiraat": "corpus/qiraat_variants_selected.json",
+    "roots": "output/qurancom_morphology_099.json",
+    "embedding": "output/verse_matrix_099.json"
+   }
+  }
+ ]
+}

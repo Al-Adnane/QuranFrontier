@@ -1,0 +1,121 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-19}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-19}{CROSS-DOMAIN STRUCTURAL ANALOGY BY ROLE-BASED SUBGRAPH ISOMORPHISM WITH ANALOGY DISCOUNT}{Match roles, score edges, discount for analogy-not-identity.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries CROSS-DOMAIN STRUCTURAL ANALOGY BY ROLE-BASED SUBGRAPH ISOMORPHISM WITH ANALOGY DISCOUNT\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to analogical reasoning over labelled graphs, and more particularly to scoring cross-domain analogies by role-based node matching with edge correspondence and a fixed analogy discount.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Cross-domain analogy systems commonly embed both domains and compare vectors. Vector similarity conflates surface wording with structural correspondence: two domains sharing vocabulary score highly with no relational alignment.
+\pnum Subgraph isomorphism is exact but brittle: it admits no fuzzy edge match and reports a boolean rather than a graded fidelity with caveats.
+\pnum A need exists for a graded structural score combining role-based node coverage, edge coverage, and exact-relation fidelity, discounted because analogy is not identity, with thresholded caveats.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for scoring a cross-domain analogy comprises: representing source and target as labelled graphs with role-labelled nodes and relation-labelled edges; computing node score as mapped nodes over max node count, edge score as matched edges over source edge count, and relation score as exact matches over matched edges; computing structural similarity as $0.4\cdot$node $+0.4\cdot$edge $+0.2\cdot$relation; multiplying by a $0.90$ analogy discount; and emitting a caveat by threshold. A system and a non-transitory computer-readable medium are provided. The improvement is to reasoning accuracy: structural alignment replaces surface similarity.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of role-based matching according to some embodiments.
+\pnum FIG.~2 is a diagram of weighted score according to some embodiments.
+\pnum FIG.~3 is a diagram of caveat thresholds according to some embodiments.
+\pnum FIG.~4 is a diagram of analogy pipeline according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Node score.} Mapped nodes over the larger node count.
+\pnum \textbf{Edge score.} Matched edges over the source edge count.
+\pnum \textbf{Relation score.} Exact matches over matched edges.
+
+\subsection{2. Scoring (FIGS. 1, 2)}
+\pnum Referring to FIGS. 1--2, an analogy engine 100 comprises a role matcher 110, an edge aligner 120, a weighted scorer 130, and a caveat emitter 140. The 0.4/0.4/0.2 weights balance coverage and fidelity; the 0.90 discount encodes analogy-not-identity.
+
+\subsection{3. Caveats (FIG. 3)}
+\pnum Thresholds at 0.85 and 0.65 emit high, moderate, or weak-analogy caveats, so a low score is reported as weak analogy rather than no analogy.
+
+\subsection{4. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt similarity scoring or graph matching in the abstract; a comparison computed under any other weighting remains available. The claims are limited to scoring matched roles and edges and then applying a stored discount where the relation is one of analogy rather than identity, so the general practice of comparing two structures, and the arithmetic of a weighted sum, are not reached.
+\pnum The claims recite a specific graph-alignment machine with fixed weights and a fixed discount producing a graded fidelity and a caveat — a technical improvement in reasoning accuracy, not similarity in the abstract.
+
+\subsection{5. Example Embodiment Walkthrough}
+\pnum Node 6/8 $=0.75$, edge 5/7 $\approx0.71$, relation 4/5 $=0.80$: similarity $0.744$, discounted $0.670$, caveat moderate.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, fuzzy edges carry a per-edge penalty weight.
+
+\subsection{Technical Advantages}
+\pnum Structure over surface wording.
+\pnum Graded fidelity with caveats.
+\pnum Discount prevents overclaiming identity.
+
+\claimantitle{%
+\item A computer-implemented method for scoring a cross-domain analogy, the method comprising:
+
+representing source and target domains as labelled graphs with role-labelled nodes and relation-labelled edges;
+
+computing a node score, an edge score, and a relation score;
+
+computing structural similarity as $0.4\cdot$node $+0.4\cdot$edge $+0.2\cdot$relation;
+
+multiplying by a $0.90$ analogy discount; and
+
+emitting a caveat by threshold.
+
+\item The method of claim 1, wherein relation score penalises fuzzy matches.
+
+\item The method of claim 1, wherein caveats are high at $\ge0.85$, moderate at $\ge0.65$, else weak.
+
+\item The method of claim 1, further comprising emitting the node mapping with the score.
+
+\item A structural-analogy system comprising a role matcher, an edge aligner, a weighted scorer, and a caveat emitter, configured to perform the method of any one of claims 1 through 4.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 4.
+}
+
+\abstracttitle
+Systems and methods for graded structural analogy are disclosed. Role-based node matching and edge correspondence yield node, edge and relation scores combined 0.4/0.4/0.2 with a 0.90 analogy discount. Thresholded caveats report fidelity.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Role-Based Matching}{%
+\node[b] (se) at (0,0) {source graph\\roles + relations};
+\node[b,right=10mm of se] (tg) at (3.8,0) {target graph\\roles + relations};
+\node[g,below=10mm of tg] (mp) {role node map +\\edge correspondence};
+\draw[ar] (se)--(mp); \draw[ar] (tg)--(mp);
+}
+
+\figpage{FIG.~2 -- Weighted Score}{%
+\node[b] (ns) at (0,0) {node, edge,\\relation scores};
+\node[g,below=9mm of ns] (w) {$0.4N+0.4E+0.2R$};
+\node[g,below=9mm of w] (d) {$\times 0.90$ discount};
+\draw[ar] (ns)--(w); \draw[ar] (w)--(d);
+}
+
+\figpage{FIG.~3 -- Caveat Thresholds}{%
+\node[dm] (c) at (0,0) {confidence};
+\node[g,below=9mm of c,xshift=-30mm] (hi) {$\ge 0.85$: high};
+\node[g,below=9mm of c] (md) {$\ge 0.65$: moderate};
+\node[r,below=9mm of c,xshift=30mm] (lo) {else weak};
+\draw[ar] (c)--(hi); \draw[ar] (c)--(md); \draw[ar] (c)--(lo);
+}
+
+\figpage{FIG.~4 -- Analogy Pipeline}{%
+\node[b] (g) at (0,0) {domain graphs};
+\node[g,below=9mm of g] (s) {structural score};
+\node[g,below=9mm of s] (v) {caveat + mapping};
+\draw[ar] (g)--(s); \draw[ar] (s)--(v);
+}
+
+\end{document}

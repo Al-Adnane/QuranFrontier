@@ -39,11 +39,11 @@ class Phase3Coordinator:
         self.num_agents = 32
         self.verses_per_agent = 195  # Roughly 6236 / 32
         self.base_path = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
+            str(Path(__file__).resolve().parents[2]) + '/.claude/worktrees/magical-faraday'
             '/quran/corpus_extraction/extraction'
         )
         self.output_dir = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
+            str(Path(__file__).resolve().parents[2]) + '/.claude/worktrees/magical-faraday'
             '/quran/corpus_extraction/output'
         )
 

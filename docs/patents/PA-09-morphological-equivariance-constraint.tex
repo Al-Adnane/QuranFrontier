@@ -1,0 +1,163 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-09}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-09}{MORPHOLOGICAL EQUIVARIANCE AS AN ARCHITECTURAL CONSTRAINT WITH A MEASURED VIOLATION SCORE}{Encodes root-symmetry structure into the feature map itself, then measures how far the learned features drift from it.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries MORPHOLOGICAL EQUIVARIANCE AS AN ARCHITECTURAL CONSTRAINT WITH A MEASURED VIOLATION SCORE\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to feature representation in sequence models, and more particularly to a feature extractor in which a morphologically determined symmetry is imposed as a constraint on the transformation itself rather than supplied as an auxiliary loss, together with a computable measure of the constraint's violation.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum A sequence model operating on a morphologically rich language ordinarily learns representations for related word forms independently. Two words sharing a root receive unrelated embeddings, and any relation between them must be learned from data rather than from the structure of the language.
+\pnum Where that relation is known a priori, systems commonly inject it as an auxiliary training loss, a regularizer, or a post-hoc alignment step. Each of these arrangements leaves the transformation itself unconstrained. The structure is a penalty to be traded against the objective, not a property of the map.
+\pnum That arrangement has a failure mode that is not visible in the training loss. A model may satisfy the auxiliary penalty while its features remain substantially unrelated for the very word forms the penalty concerns, because the penalty is weighted against a larger objective and may be satisfied in regions that do not affect downstream use.
+\pnum A further deficiency: an auxiliary penalty provides no measurement. Nothing in the trained artifact reports the degree to which the structural property actually holds, so the property cannot be verified after training or tracked across retraining.
+\pnum A need exists for an architecture in which the symmetry is a property of the transformation, so that it holds regardless of the training objective, together with a measurable violation score reported from the trained artifact.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for extracting features from a token sequence comprises: registering, for each of a plurality of morphological roots, a root index and a per-root transformation matrix of a fixed embedding dimension; mapping each token of a sequence to a root index by a registered root mapping; and computing a feature vector for each token by applying to the root embedding of that token the transformation matrix registered for its root, the transformation being a linear map selected by the root index rather than a shared map applied to every token.
+\pnum In the same method, a root-invariant representation is computed by averaging features over each equivalence class of tokens sharing a root, and an equivariance-violation score is computed as the mean pairwise Euclidean distance between features of tokens within the same equivalence class, divided by the number of such pairs.
+\pnum In the same method, attention weights over the sequence are re-normalised by multiplying, for each token, the weight by a boost factor once per distinct token sharing its root, and re-normalising the result, so that related forms are weighted more nearly equally than an unconstrained attention distribution would weight them.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of per-root transformation bank according to some embodiments.
+\pnum FIG.~2 is a diagram of equivariance-preserving feature map according to some embodiments.
+\pnum FIG.~3 is a diagram of violation score computation according to some embodiments.
+\pnum FIG.~4 is a diagram of attention boost and renormalisation according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Root.} A morphological base to which a token is assigned. Tokens sharing a root constitute an equivalence class.
+\pnum \textbf{Root mapping.} A registered map from tokens to roots.
+\pnum \textbf{Transformation matrix $F_r$.} A matrix of a fixed embedding dimension registered for root $r$, applied to the root embedding to produce a token feature.
+\pnum \textbf{Equivariance-violation score $V$.} The mean pairwise distance between features of tokens sharing a root.
+\pnum \textbf{Boost factor $\beta$.} A multiplier exceeding unity, applied once per distinct token sharing a token's root.
+
+\subsection{2. Architecture (FIG. 1)}
+\pnum Referring to FIG. 1, a feature extractor 100 comprises a root registry 110, a root mapper 120, a transformation bank 130, a feature combiner 140, an invariant averager 150, a violation meter 160, and an attention reweighter 170.
+\pnum The transformation bank holds, for each root, a matrix $F_r$ of dimension $d\times d$ and a bias $b_r$ of dimension $d$. The feature for a token $t$ is $h_t=F_{\pi(t)}e_{\pi(t)}+b_{\pi(t)}$, where $e_{\pi(t)}$ is the root embedding. The map is *selected* by the root; it is not a shared map to which a penalty is applied.
+\pnum Because the feature for two tokens sharing a root is the same function of the same inputs, the two features are equal by construction, not by convergence. The equivariance therefore survives training of any objective, including objectives that do not mention the structure at all.
+
+\subsection{3. Root Invariants (FIG. 2)}
+\pnum A root-invariant representation is obtained by averaging features over each equivalence class. A token belonging to a class of size $k$ receives the class mean. The invariant is therefore constant across the class by construction, and a downstream consumer requiring morphology-blind features obtains them without a separate pooling step.
+\pnum Tokens of different roots are not constrained relative to one another. The architecture imposes exactly the symmetry the language supplies and no symmetry beyond it, which is what distinguishes an equivariance constraint from a generic smoothness penalty.
+
+\subsection{4. Violation Score (FIG. 3)}
+\pnum The violation score is computed from the trained artifact as the mean pairwise Euclidean distance $d_{ij}=\lVert h_i-h_j\rVert_2$ over all pairs within each equivalence class, divided by the number of such pairs.
+\pnum Reporting $V$ supplies what an auxiliary penalty cannot: a value computed from the artifact after training, comparable across runs and across retrainings. A rising $V$ after retraining is a measurement that the symmetry has weakened, obtainable without a validation set carrying the property.
+
+\subsection{5. Attention Reweighting (FIG. 4)}
+\pnum Let $k_t$ be the number of distinct tokens in the sequence other than $t$ that share $t$'s root. Weights are multiplied as $a'_t=a_t\beta^{k_t}$ and re-normalised by a softmax of the logarithm. With $\beta>1$, a token in a large class receives a larger share, and the normalisation preserves the sum of the weights. The distribution is therefore tilted toward morphological relatedness without any token being driven to zero weight.
+
+\subsection{6. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt equivariance, feature maps, or attention reweighting in the abstract. They recite a specific machine: a per-root transformation bank holding a plurality of root-symmetry transformations, a feature map constructed so that applying a transformation before the map and applying the map before the transformation agree, a violation-score computer measuring the disagreement of the learned features against that construction, and an attention rebalancer that boosts attention on the violated components and renormalises it.
+\pnum The result is an improvement in how symmetry is enforced. A conventional arrangement leaves symmetry to be learned and penalises violations in the loss, so a violated symmetry is discovered only after training and must be retrained against; here the symmetry is a property of the feature map's construction, and what is learned afterwards is measured against it by the violation score and corrected in place by the rebalancer. The boost-and-renormalise step operates on the attention tensor, so a renormalised distribution is written rather than an unnormalised one.
+\pnum The claims are limited to constructing the feature map from the transformation bank and to the measured violation score driving the rebalancer. They do not reach equivariance itself, nor attention mechanisms, which remain freely available.
+
+\subsection{7. Example Embodiment Walkthrough}
+\pnum A sequence of eight tokens resolves to four roots, one class of size three and three singleton classes. Features for the three tokens of the large class are identical, so their contribution to $V$ is zero exactly. The three singleton classes contribute no pairs. The violation score is therefore zero, reported from the artifact. The attention reweighting multiplies each of the three class tokens by $\beta^{2}$ before normalisation, so the class receives approximately three times its proportional share.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the transformation matrices are constrained to be orthogonal during training by a projection applied after each update, so the equivariance holds without the orthogonality penalty becoming part of the objective.
+\pnum In an embodiment, the violation score is computed per root rather than globally, localising a symmetry that has weakened to a subset of the vocabulary.
+
+\subsection{Technical Advantages}
+\pnum The symmetry is a property of the map, so it holds regardless of the training objective.
+\pnum A violation score computed from the trained artifact supplies a measurement an auxiliary penalty cannot.
+\pnum No symmetry is imposed beyond the one the language supplies.
+\pnum Related forms receive more nearly equal attention without any token being driven to zero weight.
+
+\claimantitle{%
+\item A computer-implemented method for extracting features from a token sequence, the method comprising:
+
+registering, for each of a plurality of morphological roots, a root index and a transformation matrix of a fixed embedding dimension;
+
+maintaining a root mapping assigning each token of a token vocabulary to one of the plurality of morphological roots;
+
+receiving a token sequence and, for each token of the token sequence, determining a root of that token by the root mapping;
+
+computing a feature vector for each token of the token sequence by selecting, by the root of that token, one of the registered transformation matrices and applying the selected transformation matrix to a root embedding of that root, whereby two tokens of the token sequence assigned the same root receive the same feature vector by construction rather than by convergence of a training objective; and
+
+outputting the feature vectors.
+
+\item The method of claim 1, further comprising computing a root-invariant representation by averaging the feature vectors over each equivalence class of tokens assigned the same root.
+
+\item The method of claim 1, further comprising computing an equivariance-violation score as a mean, over all ordered pairs of distinct tokens assigned the same root, of a Euclidean distance between the feature vectors of the pair, the score being computed from the feature vectors after training and being comparable across separate training runs.
+
+\item The method of claim 3, further comprising reporting the equivariance-violation score as a regression criterion, a rise in the score following retraining indicating weakened equivariance.
+
+\item The method of claim 1, further comprising reweighting attention weights over the token sequence by multiplying, for each token, the attention weight of that token by a boost factor raised to a power equal to the number of distinct tokens of the token sequence sharing the root of that token, and renormalising the resulting weights.
+
+\item The method of claim 1, wherein tokens assigned different roots are unconstrained relative to one another, such that no symmetry is imposed beyond the symmetry supplied by the root mapping.
+
+\item The method of claim 1, wherein the transformation matrix for a root is initialised so as to be orthogonal, such that the feature map for the root preserves inner products of root embeddings.
+
+\item The method of claim 1, further comprising maintaining, for each root, a compatibility vector in a latent space, and projecting a feature vector of a token onto a subspace determined by the compatibility vector of the root of that token.
+
+\item A feature-extraction system comprising a root registry, a root mapper, a transformation bank, a feature combiner, an invariant averager, a violation meter, and an attention reweighter, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for morphological equivariance as an architectural constraint are disclosed. For each morphological root a transformation matrix of a fixed embedding dimension is registered, and a root mapping assigns each token of a vocabulary to a root. A feature vector for a token is computed by applying, to the root embedding of that token, the transformation matrix registered for its root, the matrix being selected by the root rather than shared across tokens. Two tokens assigned the same root consequently receive the same feature vector by construction, independently of the training objective, so the symmetry survives training of an objective that does not mention it. A root-invariant representation is obtained by averaging within each root class, and an equivariance-violation score is computed as the mean pairwise distance between features of tokens sharing a root, providing a post-training measurement an auxiliary penalty cannot supply. Attention weights are additionally reweighted by a boost factor raised to the number of distinct tokens sharing a token's root, and renormalised.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Per-Root Transformation Bank}{%
+\node[b] (seq) at (0,0) {token sequence};
+\node[g,below=10mm of seq] (map) {root mapping\\$\pi:\mathcal{T}\to\mathcal{R}$};
+\node[b,below=10mm of map] (bank) {per-root matrices\\$F_{r}\in\mathbb{R}^{d\times d}$};
+\node[dm,below=10mm of bank] (sel) {select $F_{\pi(t)}$};
+\node[g,below=10mm of sel] (feat) {$h_{t}=F_{\pi(t)}\,e_{\pi(t)}+b_{\pi(t)}$};
+\draw[ar] (seq)--(map); \draw[ar] (map)--(bank); \draw[ar] (bank)--(sel);
+\draw[ar] (sel)--(feat);
+\node[n,below=6mm of feat] {the map is selected by the root,\\not a penalty on a shared map};
+}
+
+\figpage{FIG.~2 -- Equivariance-Preserving Feature Map}{%
+\node[b] (w1) at (0,0) {$t_{1}$: root $r$};
+\node[b,right=9mm of w1] (w2) at (2.6,0) {$t_{2}$: root $r$};
+\node[b,right=9mm of w2] (w3) at (5.6,0) {$t_{3}$: root $s$};
+\node[g,below=9mm of w1] (f1) {$F_{r}e_{r}+b_{r}$};
+\node[g,below=9mm of w2] (f2) {$F_{r}e_{r}+b_{r}$};
+\node[g,below=9mm of w3] (f3) {$F_{s}e_{s}+b_{s}$};
+\node[n,below=9mm of w2] {$\|f_{1}-f_{2}\|$ small by construction};
+\draw[ar] (w1)--(f1); \draw[ar] (w2)--(f2); \draw[ar] (w3)--(f3);
+\node[n,below=6mm of f3] {different roots are unconstrained};
+}
+
+\figpage{FIG.~3 -- Violation Score Computation}{%
+\node[b] (cls) at (0,0) {equivalence classes\\by root};
+\node[g,right=9mm of cls] (pairs) {all within-class pairs\\$(i,j)$, $i\ne j$};
+\node[g,below=9mm of pairs] (dist) {$d_{ij}=\lVert h_{i}-h_{j}\rVert_{2}$};
+\node[dm,right=9mm of dist] (agg) {$V=\dfrac{1}{\lvert P\rvert}\!\!\sum_{(i,j)\in P}\!\! d_{ij}$};
+\node[g,below=9mm of agg] (rep) {report $V$ from the\\trained artifact};
+\node[r,below=9mm of rep] (bad) {$V$ high: symmetry\\not realised};
+\draw[ar] (cls)--(pairs); \draw[ar] (pairs)--(dist); \draw[ar] (dist)--(agg);
+\draw[ar] (agg)--(rep); \draw[ar] (agg)--(bad.north);
+}
+
+\figpage{FIG.~4 -- Attention Boost and Renormalisation}{%
+\node[b] (att) at (0,0) {attention weights\\$a_{1..n}$};
+\node[dm,below=9mm of att] (cnt) {$k_{t}=|\{j:\pi(j)=\pi(t)\}|-1$};
+\node[g,below=10mm of cnt] (mul) {$a'_{t}=a_{t}\,\beta^{\,k_{t}}$};
+\node[g,below=10mm of mul] (ren) {$a=\mathrm{softmax}(\ln a')$};
+\draw[ar] (att)--(cnt); \draw[ar] (cnt)--(mul); \draw[ar] (mul)--(ren);
+\node[n,below=6mm of ren] {$\beta>1$: related forms are\\weighted up, then normalised};
+}
+
+\end{document}

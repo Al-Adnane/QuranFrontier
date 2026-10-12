@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 from hadith_math.integrity.narrator_tokenizer import NarratorTokenValidator
 from hadith_math.integrity.graph_validator import GraphValidator
 
-HADITH_DIR = Path("/Users/mac/Desktop/QuranFrontier/hadith")
+HADITH_DIR = Path(str(Path(__file__).resolve().parents[3]) + '/hadith')
 ISNAD_FILE = HADITH_DIR / "data/model_ready_data/isnad_chains.json"
 GRAPH_FILE = HADITH_DIR / "data/mathematical_models/narrator_graph.json"
 AUDIT_DIR = HADITH_DIR / "data/verification_reports"

@@ -499,7 +499,7 @@ if __name__ == "__main__":
 
     worktree = os.environ.get(
         "QURAN_WORKTREE",
-        "/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday",
+        str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday',
     )
     reconciler = OntologyReconciler(worktree)
     reconciler.run()

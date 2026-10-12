@@ -1,1 +1,0 @@
-from .al_haqqah_singularity import AlHaqqahSingularity

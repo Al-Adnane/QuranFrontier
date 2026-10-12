@@ -1,1 +1,0 @@
-from .halal_haram_type_theory import HalalHaramTypeTheory

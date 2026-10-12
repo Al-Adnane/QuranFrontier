@@ -1,0 +1,118 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-22}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-22}{QUANTUM CIRCUIT ENCODING OF VERSE SEMANTICS AS ROTATION ANGLES WITH ENTANGLEMENT AND CATEGORY READOUT}{Four semantic features become four qubit rotations; the bitstring names the category.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries QUANTUM CIRCUIT ENCODING OF VERSE SEMANTICS AS ROTATION ANGLES WITH ENTANGLEMENT AND CATEGORY READOUT\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to quantum circuits for text analysis, and more particularly to encoding verse semantic features as qubit rotation angles with entanglement and a bitstring-to-category readout.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Text classifiers on classical hardware extract features and apply a linear layer. Feature interactions must be learned pairwise at quadratic cost.
+\pnum Quantum classifiers offer entanglement as a native interaction, but text to-qubit mappings are ad hoc: features are loaded without a stated angle law and readout is a single expectation rather than a category map.
+\pnum A need exists for a fixed feature-to-angle law, adjacent-qubit entanglement, and a bitstring-to-category table covering the semantic space.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for classifying a verse comprises: extracting four features (length, divine-name fraction, root density, sentence complexity); mapping each to a Ry angle $\theta_i=\pi\cdot$feature; applying Ry rotations on four qubits with CNOT entanglement between adjacent qubits; measuring bitstrings; and mapping bitstrings to categories of a fixed table. A system and a non-transitory computer-readable medium are provided. The improvement is a reproducible quantum text pipeline with a stated angle law and a complete readout.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of feature-to-angle law according to some embodiments.
+\pnum FIG.~2 is a diagram of entanglement ladder according to some embodiments.
+\pnum FIG.~3 is a diagram of category table according to some embodiments.
+\pnum FIG.~4 is a diagram of pipeline according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Angle law.} $\theta_i=\pi$ times the $i$th normalised feature.
+\pnum \textbf{Category table.} A fixed map from 4-bit strings to semantic categories.
+
+\subsection{2. Circuit (FIGS. 1, 2)}
+\pnum Referring to FIGS. 1--2, a circuit builder 100 comprises a feature extractor 110, an angle mapper 120, an entangler 130, and a readout 140. Adjacent CNOTs create a ladder; features interact natively.
+
+\subsection{3. Readout (FIG. 3)}
+\pnum The bitstring maps through a complete table, so every shot yields a category and shots vote.
+
+\subsection{4. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt classification, feature encoding, or rotation in the abstract; a classifier mapping features to a decision by any other transform remains available. The claims are limited to assigning one stored rotation to each of four designated features and reading the category from the resulting bitstring, so the general practice of classification, and the mathematics of rotation generally, are not reached.
+\pnum The claims recite a specific circuit with a stated angle law and table readout — a machine improving text analysis, not quantum mechanics in the abstract.
+
+\subsection{5. Example Embodiment Walkthrough}
+\pnum Features $[0.3,0.1,0.6,0.4]$ give angles $[0.3\pi,0.1\pi,0.6\pi,0.4\pi]$; modal shot $0010$ maps to Aqeedah.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, a numpy fallback reproduces the circuit statistics without hardware.
+
+\subsection{Technical Advantages}
+\pnum Stated reproducible angle law.
+\pnum Native feature interaction via entanglement.
+\pnum Complete category readout.
+
+\claimantitle{%
+\item A computer-implemented method for classifying a verse with a quantum circuit, the method comprising:
+
+extracting four normalised semantic features;
+
+mapping each to a Ry angle $\theta_i=\pi\cdot$feature;
+
+applying Ry rotations on four qubits with CNOT entanglement between adjacent qubits;
+
+measuring bitstrings; and
+
+mapping bitstrings to categories of a fixed table.
+
+\item The method of claim 1, wherein the four features are length, divine-name fraction, root density and sentence complexity.
+
+\item The method of claim 1, wherein entanglement is a CNOT ladder $0\to1$, $1\to2$, $2\to3$.
+
+\item The method of claim 1, further comprising classifying by modal bitstring over shots.
+
+\item A quantum-text system comprising a feature extractor, an angle mapper, an entangler, and a readout, configured to perform the method of any one of claims 1 through 4.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 4.
+}
+
+\abstracttitle
+Systems and methods for quantum verse classification are disclosed. Four semantic features map by a fixed angle law to Ry rotations on four qubits with adjacent CNOT entanglement. Measured bitstrings map through a fixed category table.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Feature-to-Angle Law}{%
+\node[b] (f) at (0,0) {4 features};
+\node[g,below=9mm of f] (th) {$\theta_i=\pi\cdot$ feature$_i$};
+\node[g,below=9mm of th] (ry) {Ry$(\theta_i)$ on qubit $i$};
+\draw[ar] (f)--(th); \draw[ar] (th)--(ry);
+}
+
+\figpage{FIG.~2 -- Entanglement Ladder}{%
+\node[b] (q) at (0,0) {4 rotated qubits};
+\node[g,below=9mm of q] (cx) {CNOT $0\to1$, $1\to2$, $2\to3$};
+\node[g,below=9mm of cx] (m) {measure bitstring};
+\draw[ar] (q)--(cx); \draw[ar] (cx)--(m);
+}
+
+\figpage{FIG.~3 -- Category Table}{%
+\node[b] (bs) at (0,0) {bitstring};
+\node[g,below=9mm of bs] (tb) {table: $0000\to$Ghayb,\\$0001\to$Ahkam, $\dots$};
+\draw[ar] (bs)--(tb);
+}
+
+\figpage{FIG.~4 -- Pipeline}{%
+\node[b] (v) at (0,0) {verse};
+\node[g,below=9mm of v] (c) {circuit + readout};
+\node[g,below=9mm of c] (k) {category};
+\draw[ar] (v)--(c); \draw[ar] (c)--(k);
+}
+
+\end{document}

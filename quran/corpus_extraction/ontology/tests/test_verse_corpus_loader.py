@@ -18,7 +18,7 @@ def loader():
 @pytest.fixture
 def quran_file():
     """Get path to the Quran JSON file."""
-    return Path("/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/ontology/verse_to_concepts.json")
+    return Path(str(Path(__file__).resolve().parents[4]) + '/quran/corpus_extraction/ontology/verse_to_concepts.json')
 
 
 class TestVerseCorpusLoaderCount:

@@ -22,7 +22,7 @@ All components for modeling **77,430 Quran words** have been successfully implem
 - ✅ `pipeline.py` - End-to-end orchestration
 
 ### Scripts & Tests (2 files)
-- ✅ `scripts/build_corpus.py` - Corpus builder
+- ✅ `tools/scripts/build_corpus.py` - Corpus builder
 - ✅ `tests/test_extraction.py` - Unit tests
 
 ### Documentation (7 files)
@@ -120,7 +120,7 @@ cd quran/word_modules
 
 ### Option 2: Extract Corpus Only
 ```bash
-python3 scripts/build_corpus.py
+python3 tools/scripts/build_corpus.py
 ```
 
 ### Option 3: Use API
@@ -141,7 +141,7 @@ print(allah.OCCURRENCE_COUNT)  # After modules generated
 ## 📁 Output Structure (After Running)
 
 ```
-output/
+tools/artifacts/output/
 ├── corpus/
 │   ├── complete_corpus.json    # 77,430 words with metadata
 │   ├── corpus_stats.json       # Statistics

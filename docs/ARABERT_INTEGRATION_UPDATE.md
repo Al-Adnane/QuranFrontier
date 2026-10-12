@@ -17,7 +17,7 @@
    - Status: ✅ Loaded and working
 
 2. **Created AraBERT Extraction Script**
-   - `hadith/scripts/arabert_extraction.py`
+   - `hadith/tools/scripts/arabert_extraction.py`
    - Uses NLP for semantic understanding (not just pattern matching)
    - Extracts mathematical concepts from Arabic text
 
@@ -132,7 +132,7 @@ Expected Final: 10-15 GB, 2M+ lines
 
 ### AraBERT Integration
 
-1. **`hadith/scripts/arabert_extraction.py`** (450 lines)
+1. **`hadith/tools/scripts/arabert_extraction.py`** (450 lines)
    - AraBERT-powered extraction
    - Semantic understanding of Arabic
    - NER for entity recognition
@@ -218,7 +218,7 @@ tail -20 hadith/data/books/alalbany_library/ocr_progress.log
 source venv/bin/activate
 
 # Run extraction
-python3 hadith/scripts/arabert_extraction.py
+python3 hadith/tools/scripts/arabert_extraction.py
 
 # View results
 cat hadith/data/extracted_knowledge/arabert_extraction_summary.json
@@ -304,7 +304,7 @@ cat hadith/data/extracted_knowledge/arabert_extraction_summary.json
 ### New Files
 
 1. **`ARABERT_INTEGRATION_UPDATE.md`** - This report
-2. **`hadith/scripts/arabert_extraction.py`** - AraBERT extraction script
+2. **`hadith/tools/scripts/arabert_extraction.py`** - AraBERT extraction script
 3. **6 AraBERT category JSON files** - Extracted items by category
 
 ### Existing Files (Still Valid)

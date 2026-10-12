@@ -1,20 +1,23 @@
 """
-Qiraat Sciences - Seven Canonical Recitations
+Qiraat Sciences - Canonical Recitations
 
-This module implements computational models for the seven canonical Qiraat
-(recitations) of the Quran.
+Computational models for the canonical Qiraat (recitations) of the Quran.
+
+Only the modules that exist are exported here. Two names the class docstring
+previously promised -- ``SevenQiraatModels`` and ``RecitationAnalyzer`` -- were
+never implemented (no such files in the repo or its git history), so importing
+the package raised ModuleNotFoundError. The public surface below matches the
+three modules that do exist.
 """
 
 from .qiraat_detector import QiraatDetector
-from .seven_qiraat_models import SevenQiraatModels
+from .qiraat_detector_ar import كاشف_القراءات as QiraatDetectorAr
 from .tajweed_engine import TajweedEngine
-from .recitation_analyzer import RecitationAnalyzer
 
 __all__ = [
     'QiraatDetector',
-    'SevenQiraatModels',
+    'QiraatDetectorAr',
     'TajweedEngine',
-    'RecitationAnalyzer'
 ]
 
 __version__ = '1.0.0'

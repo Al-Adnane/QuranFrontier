@@ -1,0 +1,157 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-13}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-13}{TEMPORAL ATTRIBUTION BY DECAY-WEIGHTED RELATION ACCUMULATION WITH EXCITATION-SUPPRESSED EVIDENCE}{Weights each relation by both age and excitation, so evidence that already fired cannot be double-counted.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries TEMPORAL ATTRIBUTION BY DECAY-WEIGHTED RELATION ACCUMULATION WITH EXCITATION-SUPPRESSED EVIDENCE\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to temporal attribution of relations within a corpus of dated events, and more particularly to a method scoring a candidate relation by an accumulated contribution that decays with the age of each supporting event and is suppressed where the event has already contributed to a competing relation.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Where a corpus carries dated events and relations among them, a candidate relation is commonly scored by counting supporting events. Counting ignores time entirely, so a relation supported by three events clustered in one period is scored identically to a relation supported by three events distributed across the corpus.
+\pnum Weighting each support by recency addresses this but introduces a second problem. Under pure recency weighting, a relation supported only by events in a narrow recent window is scored highly, and a relation supported by a broad distribution of events across the corpus is scored lower despite being better attested. Neither behaviour is correct: what is wanted is contribution that decays with age *and* accumulates with breadth.
+\pnum A third deficiency concerns double counting. Where an event supports more than one candidate relation, a rule that counts each event fully for each relation it supports allows a single event to license several mutually exclusive conclusions. In attribution this is a structural error: the evidence has been spent once and cannot be spent again.
+\pnum A need exists for a scoring method that combines recency decay with breadth accumulation and that suppresses the contribution of an event already expended on a competing relation.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for scoring a candidate relation among a plurality of candidate relations comprises: receiving, for each of a plurality of events, a timestamp and an identification of each candidate relation the event supports; and computing, for each candidate relation, a score as an exponentially decayed accumulation of the supporting events, the accumulation being taken over a plurality of temporal buckets such that a contribution is discounted by the age of its bucket and a contribution in an additional bucket increases the score.
+\pnum In the same method, an excitation value is computed for each event as a decaying function of the most recent time at which the event's subject was itself the subject of a supporting event, and an excitation-suppressed contribution is computed as a product of a contribution of the event and one minus the excitation value.
+\pnum In the same method, where an event supports more than one candidate relation, the event's contribution is allocated across the supported relations in proportion to their respective scores before the contribution is added, so that a single event cannot license two conclusions at full strength.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of binned temporal accumulation according to some embodiments.
+\pnum FIG.~2 is a diagram of excitation suppression according to some embodiments.
+\pnum FIG.~3 is a diagram of competitive allocation of evidence according to some embodiments.
+\pnum FIG.~4 is a diagram of score comparison and excitation schedule according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Event.} A dated element of the corpus carrying an identification of the relations it supports.
+\pnum \textbf{Temporal bucket.} An interval of width $\Delta$ into which an event's timestamp falls.
+\pnum \textbf{Accumulator $T_{r}$.} The running decayed total for a candidate relation $r$.
+\pnum \textbf{Excitation value $q_{u}$.} A decaying function of the time since the subject $u$ was last itself attributed.
+\pnum \textbf{Suppressed contribution $c_{e}$.} A contribution multiplied by $1-q_{u}$ and, where the event supports several relations, allocated across them in proportion to current score.
+
+\subsection{2. Binned Accumulation (FIG. 1)}
+\pnum Referring to FIG. 1, a scorer 100 comprises a temporal binner 110, a decay evaluator 120, an excitation tracker 130, an allocator 140, and a score normaliser 150.
+\pnum An event at time $t_{e}$ falls in bucket $b=\lfloor(t_{e}-t_{0})/\Delta\rfloor$ and contributes $w_{e}e^{-\lambda b}$ to the accumulator of each relation it supports. The score is $\sigma(T_{r}-\theta_{r})$, so an accumulator below the threshold yields a score below one half irrespective of how many events contributed weakly.
+
+\subsection{3. Excitation Suppression (FIG. 2)}
+\pnum Let $q_{u}=\exp\!\bigl(-\mu(t-t^{+}_{u})\bigr)$ where $t^{+}_{u}$ is the most recent time the subject $u$ was itself the subject of a supporting event. A fresh subject has $q_{u}\approx 0$ and its events contribute in full; a subject that has just fired has $q_{u}\approx 1$ and its events contribute almost nothing.
+\pnum The mechanism addresses double counting directly. A repeated observation of the same subject is not independent corroboration of a second relation; it is the same corroboration counted twice. The excitation value makes the second count small.
+
+\subsection{4. Competitive Allocation (FIG. 3)}
+\pnum Where an event supports several candidate relations, its raw contributions are allocated as $c'_{i}=c_{i}\dfrac{P_{i}}{\sum_{j}P_{j}}$. A single event therefore confers at most one unit of evidence in total, distributed among the relations it bears on in proportion to their current standing.
+\pnum Allocation by current standing is a claim that the relations already supported are the ones an ambiguous event should count toward, which is what a human does when an event is consistent with several readings and no further discrimination is available.
+
+\subsection{5. Comparison (FIG. 4)}
+\pnum Under counting, a relation supported by three events in one period and one supported by three events across three periods score identically. Under pure recency weighting the first scores higher, which misreports the narrower attestation as the better attested. Under the binned accumulation the second scores at least as highly as the first, because breadth contributes additional buckets while recency contributes weight within a bucket.
+
+\subsection{6. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt decay weighting, temporal attribution, or evidence accumulation in the abstract. They recite a specific machine: a binned accumulator placing relations into a plurality of time bins and weighting each by its age, an excitation-suppression module marking relations that have already fired, a competitive allocator distributing evidence among the relations so that a claimed portion is removed from the others, and a comparison module evaluating the accumulated score against an excitation schedule.
+\pnum The result is an improvement in what the accumulated score counts. Under plain decay weighting a single event supporting several relations inflates each of them, so a score reflects the redundancy of the support rather than its strength; competitive allocation divides the fixed quantity of evidence among the competing relations, so the total contributed is conserved, and suppression prevents a relation that has already fired from contributing again. Both corrections are performed on stored bin values before the comparison reads them.
+\pnum The claims are limited to the competitive allocation among aged bins and to suppression of already-fired relations. They do not reach decay weighting as such, nor temporal accumulation generally, which remain freely available.
+
+\subsection{7. Example Embodiment Walkthrough}
+\pnum Four candidate relations compete. An event at $t_{0}$ supports $r_{1}$ and $r_{2}$; an event twelve buckets later supports $r_{1}$ alone; an event whose subject has just fired supports $r_{3}$. The first event's contribution is split between $r_{1}$ and $r_{2}$ in proportion to their current standing. The third event's subject has $q_{u}\approx 0.92$, so its contribution to $r_{3}$ is scaled by $0.08$ and $r_{3}$ does not accumulate on the strength of evidence that has already been spent.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the decay parameter is fitted per relation from the empirical distribution of supporting-event ages in a labelled sample.
+\pnum In an embodiment, excitation is computed per subject *class* rather than per subject, so that repeated observations of different members of a class are also suppressed.
+
+\subsection{Technical Advantages}
+\pnum Breadth of attestation is distinguished from concentration of attestation.
+\pnum A single event cannot license two conclusions at full strength.
+\pnum Recency and breadth are combined rather than traded off.
+\pnum The count of contributing buckets is reported, so a low score on broad attestation is distinguishable from a low score overall.
+
+\claimantitle{%
+\item A computer-implemented method for scoring a candidate relation among a plurality of candidate relations, the method comprising:
+
+receiving, for each of a plurality of events, a timestamp and an identification of each candidate relation of the plurality of candidate relations that the event supports;
+
+assigning each event to a temporal bucket according to the timestamp of the event;
+
+computing, for each candidate relation, a score as a decayed accumulation over the events supporting that candidate relation, the accumulation being discounted by an age of a temporal bucket of each event, such that an event in a more recent temporal bucket contributes more than an event in an older temporal bucket of equal weight; and
+
+outputting the plurality of scores.
+
+\item The method of claim 1, wherein the accumulation is discounted by an exponential function of a bucket index, and the score is a logistic function of the accumulation less a per-relation threshold, such that a candidate relation accumulating below the threshold scores below one half irrespective of a number of weakly contributing events.
+
+\item The method of claim 1, further comprising computing an excitation value for each event as a decaying function of an elapsed time since a most recent attribution of a subject of the event, and multiplying a contribution of the event by one minus the excitation value, such that a repeated observation of a subject already attributed contributes less than a first observation of that subject.
+
+\item The method of claim 3, further comprising updating the most recent attribution time of the subject upon allocating a contribution of the event to a candidate relation.
+
+\item The method of claim 1, wherein an event supports more than one candidate relation, further comprising allocating a contribution of the event across the candidate relations supported thereby in proportion to their respective scores, such that a single event confers at most one unit of evidence in total.
+
+\item The method of claim 5, further comprising withholding a contribution entirely where the sum of the respective scores of the supported candidate relations is below a threshold, on the ground that the event does not discriminate between them.
+
+\item The method of claim 1, further comprising reporting, for each candidate relation, a number of distinct temporal buckets contributing to the score, such that breadth of attestation is distinguishable from concentration of attestation.
+
+\item The method of claim 7, wherein breadth of attestation is reported as robust where the number of contributing buckets exceeds a threshold notwithstanding that the score is below a ranking threshold.
+
+\item A relation-scoring system comprising a temporal binner, a decay evaluator, an excitation tracker, an allocator, and a score normaliser, configured to perform the method of any one of claims 1 through 8.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 8.
+}
+
+\abstracttitle
+Systems and methods for temporal attribution by decayed relation accumulation with excitation-suppressed evidence are disclosed. Each event carries a timestamp and an identification of the candidate relations it supports. Events are assigned to temporal buckets, and a score for each candidate relation is a decayed accumulation over its supporting events, discounted by the age of each contributing bucket, so that recency supplies weight within a bucket and breadth supplies additional buckets. The score is a logistic function of the accumulation less a per-relation threshold, so that weak accumulation scores below one half regardless of event count. An excitation value decays from the most recent attribution of an event's subject, and each contribution is multiplied by one minus that value, so a repeated observation of an already-attributed subject contributes little. Where an event supports several candidate relations its contribution is allocated across them in proportion to their current scores, so one event confers at most one unit of evidence. The number of contributing buckets is reported alongside the score, distinguishing breadth of attestation from concentration.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Binned Temporal Accumulation}{%
+\node[b] (ev) at (0,0) {event $e$ with\\timestamp $t_{e}$};
+\node[g,below=9mm of ev] (bk) {bucket $b=\lfloor (t_{e}-t_{0})/\Delta \rfloor$};
+\node[dm,below=10mm of bk] (age) {$x_{e}=e^{-\lambda\,b}$};
+\node[g,below=10mm of age] (acc) {$T_{r}\leftarrow T_{r}+w_{e}\,x_{e}$};
+\node[g,below=9mm of acc] (score) {$P_{r}=\sigma\!\bigl(T_{r}-\theta_{r}\bigr)$};
+\draw[ar] (ev)--(bk); \draw[ar] (bk)--(age); \draw[ar] (age)--(acc);
+\draw[ar] (acc)--(score);
+\node[n,below=6mm of score] {many buckets $\Rightarrow$ breadth;\\recent buckets $\Rightarrow$ weight};
+}
+
+\figpage{FIG.~2 -- Excitation Suppression}{%
+\node[b] (sub) at (0,0) {event subject $u$};
+\node[b,below=9mm of sub] (last) {last excitation\\time $t^{+}_{u}$};
+\node[dm,below=10mm of last] (exc) {$q_{u}=e^{-\mu\,(t-t^{+}_{u})}$};
+\node[g,below=10mm of exc] (sup) {suppressed\\contribution $c_{e}=w_{e}\,x_{e}\,(1-q_{u})$};
+\node[n,below=7mm of sup] {$q_{u}\to 1$: the evidence has\\already fired; it cannot fire again};
+\draw[ar] (sub)--(last); \draw[ar] (last)--(exc); \draw[ar] (exc)--(sup);
+}
+
+\figpage{FIG.~3 -- Competitive Allocation of Evidence}{%
+\node[b] (multi) at (0,0) {event $e$ supports\\$r_{1}, r_{2}, r_{3}$};
+\node[g,below=9mm of multi] (raw) {raw contributions\\$c_{1}, c_{2}, c_{3}$};
+\node[dm,below=10mm of raw] (alloc) {$c'_{i}=c_{i}\cdot\dfrac{P_{i}}{\sum_{j}P_{j}}$};
+\node[g,below=10mm of alloc] (use) {add $c'_{i}$ only};
+\node[r,below=9mm of alloc,xshift=34mm] (naive) {naive: add all\\of $c_{1..3}$ in full};
+\draw[ar] (multi)--(raw); \draw[ar] (raw)--(alloc); \draw[ar] (alloc)--(use);
+\draw[ar] (alloc)--(naive);
+\node[n,below=7mm of use] {one event, one unit of evidence};
+}
+
+\figpage{FIG.~4 -- Score Comparison and Excitation Schedule}{%
+\node[b] (unif) at (0,0) {uniform support\\three events, one period};
+\node[b,below=9mm of unif] (spread) {spread support\\three events, three periods};
+\node[r,right=10mm of unif] (ubad) {counting: identical\\recency: spread penalised};
+\node[g,right=10mm of spread] (sgood) {counting: identical\\recency: spread rewarded};
+\node[g,below=9mm of unif,xshift=52mm] (sched) {excitation schedule\\$t^{+}_{u}\leftarrow t_{e}$ on attribution};
+\draw[ar] (unif)--(ubad); \draw[ar] (spread)--(sgood);
+\draw[ar] (sgood.south)--($(sgood.south)+(0,-3mm)$) |- (sched.north);
+}
+
+\end{document}

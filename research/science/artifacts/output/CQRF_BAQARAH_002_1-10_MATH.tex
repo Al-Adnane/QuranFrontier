@@ -1,0 +1,223 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\newfontfamily\arabicfont[Script=Arabic,Path=/System/Library/Fonts/Supplemental/]{Damascus.ttc}
+\newcommand{\ar}[1]{{\arabicfont #1}}
+\usepackage{amsmath,amssymb}\usepackage{booktabs}\usepackage{longtable}
+\usepackage[margin=16mm]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.15em}\sloppy
+\newcommand{\N}{\mathbb{N}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Wk}{\mathcal{T}}\newcommand{\Rt}{\mathcal{R}}
+\newcommand{\Wt}{\mathcal{W}}\newcommand{\Qc}{\mathcal{Q}}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\rank}{rank}
+\begin{document}
+{\bfseries\large al-Baqarah 2:1--2:10 as mathematics}\par\vspace{0.1em}
+{\footnotesize $a_i \;=\; (\,v_i,\; r_i,\; \Phi_i,\; \rho_i,\; W_i,\; \Wk_i,\; \Qc_i,\; \sigma_i,\; \Omega_i,\; \mathbf{d}_i\,)$}\par
+\vspace{0.2em}\noindent\rule{\textwidth}{0.8pt}\par\vspace{0.3em}
+\section*{0\quad Notation}
+{\footnotesize\begin{longtable}{@{}p{2.6cm}p{14.0cm}@{}}
+$\Sigma_{28}$ & alphabet, $28$ generators (Abjad order) \\
+$A$ & Abjad weight vector, $A\in\N^{28}$, $\max A=1000$, $\min A=1$ \\
+$\nu$ & $\nu:$ text $\to \Sigma_{28}^{*}$ (normalisation) \\
+$\pi$ & $\pi(w)=\sum_k e_{w_k}\in\N^{28}$ (Parikh; monoid homomorphism) \\
+$v_i$ & $v_i=\pi(\nu(a_i))$ \\
+$\ell_i,\ \alpha_i$ & $\ell_i=\mathbf{1}\!\cdot\!v_i$, $\alpha_i=A\!\cdot\!v_i$ \\
+$S_i$ & $S_i=(\ell_i,\alpha_i)=Lv_i$, $L=[\mathbf{1};A]:\Q^{28}\to\Q^{2}$, $\rank L=2$, $\dim\ker L=26$ \\
+$\Phi_i$ & n-gram lift: homomorphism $\Sigma^{*}\to W_n$, injective for $n\ge 2$ \\
+$\rho_i$ & density matrix $\rho_i=M_iM_i^{\mathsf T}/\tr(M_iM_i^{\mathsf T})$, $M_i$ row-stochastic transition operator \\
+$\pi_R$ & root Parikh: $r_i=\pi_R(\varrho(a_i))\in\N^{R}$, $R$ the root inventory \\
+$W_i$ & word-combinatorics tuple $(s,r,e,p,b)$ \\
+$\Wk_i$ & set of works carrying a located span for $a_i$ \\
+$\Qc_i$ & qirāʾāt relation: pairs (reader, divergence type) \\
+$\sigma_i$ & specific-sabab indicator, $\sigma_i\in\{0,1\}$ \\
+$\Omega_i$ & categorical residual vector (no numeric value) \\
+$\mathbf{d}_i$ & dimension incidence vector, $\mathbf{d}_i\in\{0,1\}^{18}$ \\
+$E$ & citation relation $E\subseteq \mathcal{V}\times\mathcal{V}$ \\
+$\varnothing$ & component not available (no source of that kind) \\
+$\bot$ & no source consulted --- not a positive finding \\
+\bottomrule\end{longtable}}
+\vspace{0.3em}\section*{1\quad Block}
+$\displaystyle W=\sum_i w_i=92$, $\quad L=\sum_i \ell_i=406$, $\quad \alpha=\sum_i \alpha_i=28524$
+\par\vspace{0.2em}
+$D=[\,\mathbf{d}_1;\dots;\mathbf{d}_{10}\,]\in\{0,1\}^{10\times 18}$
+\vspace{0.3em}\section*{2\quad Verses}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:1}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{ا ل م} \\
+$v_i$ & $1\,e_{0} + 1\,e_{22} + 1\,e_{23}$ \\
+$S_i$ & $(3,\,71)$, $\quad \mathbf{1}\!\cdot\! v_i=3$, $A\!\cdot\! v_i=71$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=4$, $\mathrm{digest}=be7de74799$ \\
+$r_i$ & $\varnothing$ \\
+$\rho_i$ & $\varnothing$ \\
+$W_i$ & $\varnothing$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.32$, $z=-0.529$; $\quad$ bigram $z=\varnothing$ \\
+$\Wk_i$ & $|\Wk_i|=7$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}\;\tau_{7}$ \\
+$\Qc_i$ & $\bot$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=9$, $\deg^{\mathrm{in}}=2$ \\
+$\Omega_i$ & $\langle$ \texttt{tafwid}, \texttt{tawil}, \texttt{attention\_marker} $\rangle$ \\
+$\mathbf{d}_i$ & $(1,0,1,1,0,1,0,0,1,1,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:2}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{ذ ل ك ا ل ك ت ب ل ا ر ي ب ف ي ه ه د ي ل ل م ت ق ي ن} \\
+$v_i$ & $2\,e_{0} + 2\,e_{1} + 2\,e_{2} + 1\,e_{7} + 1\,e_{8} + 1\,e_{9} + 1\,e_{19} + 1\,e_{20} + 2\,e_{21} + 5\,e_{22} + 1\,e_{23} + 1\,e_{24} + 2\,e_{25} + 4\,e_{27}$ \\
+$S_i$ & $(26,\,2220)$, $\quad \mathbf{1}\!\cdot\! v_i=26$, $A\!\cdot\! v_i=2220$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=26$, $\mathrm{digest}=db1a2525a2$ \\
+$r_i$ & \ar{كتب ريب هدي وقي}$\quad |r_i|=4$, $|\mathrm{supp}\,r_i|=4$, bigrams $3$ \\
+$\rho_i$ & $S(\rho_i)=2.4315$, $\tr\rho_i^2=0.262579$, $1-|\lambda_2|/|\lambda_1|=0.318$, $|S|_{\mathrm{CHSH}}=0.1538$ \\
+$W_i$ & $(2,\,2,\,2.0,\,16,\,2)$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.715$, $z=0.505$; $\quad$ bigram $z=0.103$ \\
+$\Wk_i$ & $|\Wk_i|=7$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}\;\tau_{7}$ \\
+$\Qc_i$ & $\bot$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=15$, $\deg^{\mathrm{in}}=4$ \\
+$\Omega_i$ & $\varnothing$ \\
+$\mathbf{d}_i$ & $(1,1,1,1,0,1,0,0,1,1,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:3}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{ا ل ذ ي ن ي و م ن و ن ب ا ل غ ي ب و ي ق ي م و ن ا ل ص ل و ه و م م ا ر ز ق ن ه م ي ن ف ق و ن} \\
+$v_i$ & $4\,e_{0} + 2\,e_{1} + 1\,e_{8} + 1\,e_{9} + 1\,e_{10} + 1\,e_{13} + 1\,e_{18} + 1\,e_{19} + 3\,e_{20} + 4\,e_{22} + 5\,e_{23} + 7\,e_{24} + 2\,e_{25} + 7\,e_{26} + 6\,e_{27}$ \\
+$S_i$ & $(46,\,3167)$, $\quad \mathbf{1}\!\cdot\! v_i=46$, $A\!\cdot\! v_i=3167$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=41$, $\mathrm{digest}=35f446562e$ \\
+$r_i$ & \ar{امن غيب قوم صلو رزق نفق}$\quad |r_i|=6$, $|\mathrm{supp}\,r_i|=6$, bigrams $5$ \\
+$\rho_i$ & $S(\rho_i)=2.7795$, $\tr\rho_i^2=0.1738$, $1-|\lambda_2|/|\lambda_1|=0.4166$, $|S|_{\mathrm{CHSH}}=0.3478$ \\
+$W_i$ & $(1,\,1,\,2.0,\,21,\,1)$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.49$, $z=-0.087$; $\quad$ bigram $z=-0.359$ \\
+$\Wk_i$ & $|\Wk_i|=7$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}\;\tau_{7}$ \\
+$\Qc_i$ & $\bot$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=7$, $\deg^{\mathrm{in}}=3$ \\
+$\Omega_i$ & $\varnothing$ \\
+$\mathbf{d}_i$ & $(1,1,1,1,0,1,0,0,1,1,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:4}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{و ا ل ذ ي ن ي و م ن و ن ب م ا ا ن ز ل ا ل ي ك و م ا ا ن ز ل م ن ق ب ل ك و ب ا ل ا خ ر ه ه م ي و ق ن و ن} \\
+$v_i$ & $8\,e_{0} + 3\,e_{1} + 1\,e_{6} + 1\,e_{8} + 1\,e_{9} + 2\,e_{10} + 2\,e_{20} + 2\,e_{21} + 6\,e_{22} + 5\,e_{23} + 8\,e_{24} + 2\,e_{25} + 7\,e_{26} + 4\,e_{27}$ \\
+$S_i$ & $(52,\,2640)$, $\quad \mathbf{1}\!\cdot\! v_i=52$, $A\!\cdot\! v_i=2640$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=39$, $\mathrm{digest}=7eb8250467$ \\
+$r_i$ & \ar{امن نزل نزل قبل اخر يقن}$\quad |r_i|=6$, $|\mathrm{supp}\,r_i|=5$, bigrams $5$ \\
+$\rho_i$ & $S(\rho_i)=3.0317$, $\tr\rho_i^2=0.137798$, $1-|\lambda_2|/|\lambda_1|=0.4799$, $|S|_{\mathrm{CHSH}}=0.1538$ \\
+$W_i$ & $(2,\,3,\,2.0,\,20,\,3)$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.17$, $z=-1.041$; $\quad$ bigram $z=-2.453$ \\
+$\Wk_i$ & $|\Wk_i|=6$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}$ \\
+$\Qc_i$ & $\bot$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=7$, $\deg^{\mathrm{in}}=2$ \\
+$\Omega_i$ & $\varnothing$ \\
+$\mathbf{d}_i$ & $(1,1,1,1,0,1,0,0,1,1,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:5}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{ا و ل ي ك ع ل ي ه د ي م ن ر ب ه م و ا و ل ي ك ه م ا ل م ف ل ح و ن} \\
+$v_i$ & $3\,e_{0} + 1\,e_{1} + 1\,e_{5} + 1\,e_{7} + 1\,e_{9} + 1\,e_{17} + 1\,e_{19} + 2\,e_{21} + 5\,e_{22} + 4\,e_{23} + 2\,e_{24} + 3\,e_{25} + 4\,e_{26} + 4\,e_{27}$ \\
+$S_i$ & $(33,\,896)$, $\quad \mathbf{1}\!\cdot\! v_i=33$, $A\!\cdot\! v_i=896$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=28$, $\mathrm{digest}=3a3addd0ee$ \\
+$r_i$ & \ar{هدي ربب فلح}$\quad |r_i|=3$, $|\mathrm{supp}\,r_i|=3$, bigrams $2$ \\
+$\rho_i$ & $S(\rho_i)=3.0225$, $\tr\rho_i^2=0.143308$, $1-|\lambda_2|/|\lambda_1|=0.3134$, $|S|_{\mathrm{CHSH}}=0.0606$ \\
+$W_i$ & $(0,\,0,\,1.0,\,15,\,0)$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.025$, $z=-1.709$; $\quad$ bigram $z=-3.525$ \\
+$\Wk_i$ & $|\Wk_i|=7$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}\;\tau_{7}$ \\
+$\Qc_i$ & $\bot$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=0$, $\deg^{\mathrm{in}}=1$ \\
+$\Omega_i$ & $\varnothing$ \\
+$\mathbf{d}_i$ & $(1,1,1,1,0,1,0,0,1,0,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:6}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{ا ن ا ل ذ ي ن ك ف ر و ا س و ا ا ع ل ي ه م ا ا ن ذ ر ت ه م ا م ل م ت ن ذ ر ه م ل ا ي و م ن و ن} \\
+$v_i$ & $9\,e_{0} + 2\,e_{2} + 3\,e_{8} + 3\,e_{9} + 1\,e_{11} + 1\,e_{17} + 1\,e_{19} + 1\,e_{21} + 4\,e_{22} + 6\,e_{23} + 6\,e_{24} + 3\,e_{25} + 4\,e_{26} + 3\,e_{27}$ \\
+$S_i$ & $(47,\,4468)$, $\quad \mathbf{1}\!\cdot\! v_i=47$, $A\!\cdot\! v_i=4468$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=39$, $\mathrm{digest}=98172771f7$ \\
+$r_i$ & \ar{كفر سوي نذر نذر امن}$\quad |r_i|=5$, $|\mathrm{supp}\,r_i|=4$, bigrams $4$ \\
+$\rho_i$ & $S(\rho_i)=3.0189$, $\tr\rho_i^2=0.138524$, $1-|\lambda_2|/|\lambda_1|=0.4357$, $|S|_{\mathrm{CHSH}}=0.1277$ \\
+$W_i$ & $(1,\,2,\,2.0,\,19,\,3)$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.875$, $z=1.128$; $\quad$ bigram $z=-1.318$ \\
+$\Wk_i$ & $|\Wk_i|=6$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}$ \\
+$\Qc_i$ & $\bot$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=7$, $\deg^{\mathrm{in}}=2$ \\
+$\Omega_i$ & $\varnothing$ \\
+$\mathbf{d}_i$ & $(1,1,1,1,0,1,0,0,1,1,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:7}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{خ ت م ا ل ل ه ع ل ي ق ل و ب ه م و ع ل ي س م ع ه م و ع ل ي ا ب ص ر ه م غ ش و ه و ل ه م ع ذ ا ب ع ظ ي م} \\
+$v_i$ & $3\,e_{0} + 3\,e_{1} + 1\,e_{2} + 1\,e_{6} + 1\,e_{8} + 1\,e_{9} + 1\,e_{11} + 1\,e_{12} + 1\,e_{13} + 1\,e_{16} + 6\,e_{17} + 1\,e_{18} + 1\,e_{20} + 7\,e_{22} + 7\,e_{23} + 6\,e_{25} + 5\,e_{26} + 4\,e_{27}$ \\
+$S_i$ & $(51,\,5369)$, $\quad \mathbf{1}\!\cdot\! v_i=51$, $A\!\cdot\! v_i=5369$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=40$, $\mathrm{digest}=1a09041af9$ \\
+$r_i$ & \ar{ختم اله قلب سمع بصر غشو عذب عظم}$\quad |r_i|=8$, $|\mathrm{supp}\,r_i|=8$, bigrams $7$ \\
+$\rho_i$ & $S(\rho_i)=3.4014$, $\tr\rho_i^2=0.108267$, $1-|\lambda_2|/|\lambda_1|=0.3961$, $|S|_{\mathrm{CHSH}}=0.0392$ \\
+$W_i$ & $(1,\,1,\,2.0,\,20,\,1)$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.955$, $z=1.798$; $\quad$ bigram $z=-3.967$ \\
+$\Wk_i$ & $|\Wk_i|=7$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}\;\tau_{7}$ \\
+$\Qc_i$ & $\bot$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=8$, $\deg^{\mathrm{in}}=1$ \\
+$\Omega_i$ & $\varnothing$ \\
+$\mathbf{d}_i$ & $(1,1,1,1,0,1,0,0,1,1,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:8}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{و م ن ا ل ن ا س م ن ي ق و ل ا ا م ن ا ب ا ل ل ه و ب ا ل ي و م ا ل ا خ ر و م ا ه م ب م و م ن ي ن} \\
+$v_i$ & $10\,e_{0} + 3\,e_{1} + 1\,e_{6} + 1\,e_{9} + 1\,e_{11} + 1\,e_{20} + 6\,e_{22} + 8\,e_{23} + 6\,e_{24} + 2\,e_{25} + 6\,e_{26} + 3\,e_{27}$ \\
+$S_i$ & $(48,\,1852)$, $\quad \mathbf{1}\!\cdot\! v_i=48$, $A\!\cdot\! v_i=1852$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=34$, $\mathrm{digest}=d89eae2dac$ \\
+$r_i$ & \ar{نوس قول امن اله يوم اخر امن}$\quad |r_i|=7$, $|\mathrm{supp}\,r_i|=6$, bigrams $6$ \\
+$\rho_i$ & $S(\rho_i)=2.4039$, $\tr\rho_i^2=0.229954$, $1-|\lambda_2|/|\lambda_1|=0.4276$, $|S|_{\mathrm{CHSH}}=0.1667$ \\
+$W_i$ & $(2,\,2,\,2.0,\,19,\,2)$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.055$, $z=-1.467$; $\quad$ bigram $z=-3.418$ \\
+$\Wk_i$ & $|\Wk_i|=6$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}$ \\
+$\Qc_i$ & $\bot$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=6$, $\deg^{\mathrm{in}}=1$ \\
+$\Omega_i$ & $\varnothing$ \\
+$\mathbf{d}_i$ & $(1,1,1,1,0,1,0,0,1,1,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:9}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{ي خ د ع و ن ا ل ل ه و ا ل ذ ي ن ا ا م ن و ا و م ا ي خ د ع و ن ا ل ا ا ن ف س ه م و م ا ي ش ع ر و ن} \\
+$v_i$ & $10\,e_{0} + 2\,e_{6} + 2\,e_{7} + 1\,e_{8} + 1\,e_{9} + 1\,e_{11} + 1\,e_{12} + 3\,e_{17} + 1\,e_{19} + 4\,e_{22} + 4\,e_{23} + 6\,e_{24} + 2\,e_{25} + 7\,e_{26} + 4\,e_{27}$ \\
+$S_i$ & $(49,\,3440)$, $\quad \mathbf{1}\!\cdot\! v_i=49$, $A\!\cdot\! v_i=3440$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=35$, $\mathrm{digest}=91a998f30b$ \\
+$r_i$ & \ar{خدع اله امن خدع نفس شعر}$\quad |r_i|=6$, $|\mathrm{supp}\,r_i|=5$, bigrams $5$ \\
+$\rho_i$ & $S(\rho_i)=3.1598$, $\tr\rho_i^2=0.130938$, $1-|\lambda_2|/|\lambda_1|=0.3476$, $|S|_{\mathrm{CHSH}}=0.0408$ \\
+$W_i$ & $(2,\,3,\,2.0,\,20,\,3)$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.55$, $z=-0.038$; $\quad$ bigram $z=-3.93$ \\
+$\Wk_i$ & $|\Wk_i|=7$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}\;\tau_{7}$ \\
+$\Qc_i$ & $\{ibn\_kathir,\;qalun,\;warsh\}\times\{vowel\_length\}$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=6$, $\deg^{\mathrm{in}}=2$ \\
+$\Omega_i$ & $\varnothing$ \\
+$\mathbf{d}_i$ & $(1,1,1,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\noindent\begin{minipage}{\textwidth}
+\textbf{$a_{2:10}$}\par\vspace{0.05em}
+{\footnotesize\begin{longtable}{@{}p{3.4cm}p{13.2cm}@{}}
+$\nu(a_i)$ & \ar{ف ي ق ل و ب ه م م ر ض ف ز ا د ه م ا ل ل ه م ر ض ا و ل ه م ع ذ ا ب ا ل ي م ب م ا ك ا ن و ا ي ك ذ ب و ن} \\
+$v_i$ & $8\,e_{0} + 4\,e_{1} + 1\,e_{7} + 2\,e_{8} + 2\,e_{9} + 1\,e_{10} + 2\,e_{14} + 1\,e_{17} + 2\,e_{19} + 1\,e_{20} + 2\,e_{21} + 5\,e_{22} + 7\,e_{23} + 2\,e_{24} + 4\,e_{25} + 4\,e_{26} + 3\,e_{27}$ \\
+$S_i$ & $(51,\,4401)$, $\quad \mathbf{1}\!\cdot\! v_i=51$, $A\!\cdot\! v_i=4401$ \\
+$\Phi_i$ & $n=2$, $|\mathrm{supp}\,\Phi_i|=44$, $\mathrm{digest}=98ba2699e1$ \\
+$r_i$ & \ar{قلب مرض زيد اله مرض عذب الم كون كذب}$\quad |r_i|=9$, $|\mathrm{supp}\,r_i|=8$, bigrams $8$ \\
+$\rho_i$ & $S(\rho_i)=3.2748$, $\tr\rho_i^2=0.120287$, $1-|\lambda_2|/|\lambda_1|=0.3267$, $|S|_{\mathrm{CHSH}}=0.1961$ \\
+$W_i$ & $(2,\,2,\,2.0,\,22,\,2)$ \\
+$\mathrm{null}$ & $\alpha\!:\;p=0.765$, $z=0.757$; $\quad$ bigram $z=-2.054$ \\
+$\Wk_i$ & $|\Wk_i|=7$, $\quad\tau_{1}\;\tau_{2}\;\tau_{3}\;\tau_{4}\;\tau_{5}\;\tau_{6}\;\tau_{7}$ \\
+$\Qc_i$ & $\bot$ \\
+$\sigma_i$ & $0$ \\
+$E_i$ & $\deg^{\mathrm{out}}=8$, $\deg^{\mathrm{in}}=1$ \\
+$\Omega_i$ & $\varnothing$ \\
+$\mathbf{d}_i$ & $(1,1,1,1,0,1,0,0,1,1,1,1,0,0,0,0,0,0)$ \\
+\bottomrule\end{longtable}}\end{minipage}\vspace{0.3em}
+\end{document}

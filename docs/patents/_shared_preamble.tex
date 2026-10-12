@@ -1,0 +1,130 @@
+% Shared preamble for the PA-xx provisional family.
+% Each family file begins with:
+%     \documentclass[12pt]{article}
+%     \newcommand{\PATNO}{PA-xx}
+%     \input{_shared_preamble.tex}
+% Compile from the patents/ directory:  tectonic -X compile <family>.tex
+
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+\newcounter{para}
+\newcommand{\pnum}{\refstepcounter{para}\noindent\textnormal{[\thepara]}\enspace}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Confidential -- Attorney Work Product}
+\fancyhead[R]{\footnotesize Provisional Application \PATNO}
+\fancyfoot[C]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------------------------------------------------------------------
+% Cover-page helper.
+%   \cover{Patent Application No.}{Short Title}{One-line summary}
+% ---------------------------------------------------------------------
+\newcommand{\cover}[3]{%
+\begin{center}
+{\LARGE\bfseries CONFIDENTIAL -- ATTORNEY WORK PRODUCT\par}
+\vspace{0.4em}
+{\large\bfseries PROVISIONAL PATENT APPLICATION\par}
+\vspace{0.3em}
+{\normalsize #1\par}
+\vspace{1.2em}
+{\large\bfseries #2\par}
+\vspace{0.4em}
+{\normalsize\itshape #3\par}
+\vspace{1.4em}
+{\normalsize
+Applicant: \rule{3.2in}{0.4pt}\\[0.5em]
+Inventors: \rule{3.2in}{0.4pt}\\[0.5em]
+Filing Date: \rule{2.0in}{0.4pt}\\[0.5em]
+Attorney Ref.\ No.: \rule{2.0in}{0.4pt}\\[0.5em]
+Correspondence: \rule{4.6in}{0.4pt}\par}
+\end{center}
+
+\vspace{1.0em}
+
+\noindent\textbf{CROSS-REFERENCE TO RELATED APPLICATIONS}\par
+This application claims no priority. No earlier application has been
+identified by the applicant.
+
+\vspace{0.8em}
+
+\noindent\textbf{STATEMENT REGARDING FEDERALLY SPONSORED RESEARCH
+OR DEVELOPMENT}\par
+No federal funds were used in the conception or development of the
+subject matter disclosed herein.
+
+\vspace{0.8em}
+
+\noindent\textbf{NAMES OF PARTIES TO A JOINT RESEARCH AGREEMENT}\par
+Not applicable.
+
+\vspace{0.8em}
+
+\noindent\textbf{INCORPORATION BY REFERENCE OF MATERIAL SUBMITTED
+ELECTRONICALLY}\par
+Not applicable.
+
+\vspace{0.8em}
+
+\noindent\textbf{NAMES AND ADDRESSES OF APPLICANT(S)}\par
+\rule{5.4in}{0.4pt}
+
+\vspace{0.8em}
+
+\noindent\textbf{INVENTOR NAME(S) AND CORRESPONDENCE INFORMATION}\par
+\rule{5.4in}{0.4pt}
+}
+
+% ---------------------------------------------------------------------
+% Standard claim-preamble blocks used across the family.
+% ---------------------------------------------------------------------
+\newcommand{\claimantitle}[1]{%
+\begin{center}\bfseries CLAIMS\end{center}
+\pnum What is claimed is:
+\begin{enumerate}[label=\arabic*., leftmargin=2.6em, itemsep=1.1em]
+\relax#1
+\end{enumerate}
+}
+
+\newcommand{\abstracttitle}{%
+\clearpage
+\begin{center}\bfseries ABSTRACT\end{center}
+\noindent\ignorespaces
+}
+
+\newcommand{\figpage}[2]{%
+\clearpage
+\begin{center}
+{\bfseries #1}\\[2em]
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  b/.style={draw,rounded corners=2pt,minimum width=30mm,minimum height=9mm,
+            align=center,fill=blue!6,inner sep=4pt},
+  g/.style={draw,rounded corners=2pt,minimum width=34mm,minimum height=10mm,
+            align=center,fill=green!8,inner sep=4pt,thick},
+  dm/.style={diamond,aspect=2.4,draw,align=center,fill=yellow!12,
+            inner sep=2.5pt,font=\small},
+  r/.style={draw,rounded corners=2pt,minimum width=32mm,minimum height=9mm,
+            align=center,fill=red!7,inner sep=4pt,thick},
+  n/.style={font=\scriptsize,align=center},
+  ar/.style={-{Latex[length=2.5mm]},thick}]
+#2
+\end{tikzpicture}
+\end{center}
+}

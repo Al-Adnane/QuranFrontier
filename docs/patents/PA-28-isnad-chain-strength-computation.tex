@@ -1,0 +1,116 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-28}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-28}{ISNAD CHAIN STRENGTH COMPUTATION WITH TEMPORAL VALIDITY CHECKING}{Product of narrator reliability scores, edge weights, and temporal validity bonus}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries ISNAD CHAIN STRENGTH COMPUTATION WITH TEMPORAL VALIDITY CHECKING\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to hadith chain strength quantification, and more particularly to a computed strength score that combines narrator reliability products, edge connectivity weights, and temporal validity assessment into a single metric for hadith authentication.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Hadith authentication traditionally evaluates isnad chains through qualitative scholarly assessment of narrator 'adalah and dabt. No standardized quantitative strength metric exists that combines multiple independent factors into a single score.
+\pnum Existing ad-hoc approaches may compute reliability as a simple average of narrator scores, or count the number of narrators without weighting. These approaches fail to account for (1) the varying precision of individual narrators, (2) the connectivity strength between consecutive narrators, and (3) the temporal feasibility of the transmission (e.g., a narrator born after the purported narration date cannot have transmitted it).
+\pnum A further deficiency: without temporal validity checking, a chain may receive a high qualitative score despite being historically impossible, undermining the metric's credibility.
+\pnum A need exists for a quantitative chain strength metric that combines narrator reliability products, connectivity weights, and temporal validity into a single, computable score.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for computing a hadith chain strength score comprises: obtaining narrator reliability scores for each narrator in an isnad chain; computing a narrator reliability product as the product of individual narrator reliability scores; obtaining edge weight values between consecutive narrators; computing a weighted edge mean from the edge weights; assessing temporal validity of the chain against narrator birth/death dates and the purported narration date; computing a temporal validity bonus of 1.0 if the chain is temporally valid, or 0.5 if invalid; and multiplying the narrator reliability product, the weighted edge mean, and the temporal validity bonus to produce the chain strength score.
+\pnum In the same method, each narrator's reliability score is derived from scholarly evaluations of 'adalah (moral uprightness) and dabt (precision), scored in [0, 1].
+\pnum In the same method, edge weights represent the connectivity strength between consecutive narrators, defaulting to 1.0 when not explicitly specified.
+\pnum In the same method, temporal validity is assessed by comparing narrator lifetimes (birth/death, Islamic Hijri calendar) against the purported narration date, with the chain deemed valid only if all narrators were contemporary with the reported transmission.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of components multiplied into the chain strength score according to some embodiments.
+\pnum FIG.~2 is a diagram of temporal validity test against narrator lifetimes according to some embodiments.
+\pnum FIG.~3 is a diagram of score output with component breakdown according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Reliability product.} The product of the individual narrator reliability scores, each in the unit interval and derived from scholarly evaluation of moral uprightness and precision.
+\pnum \textbf{Edge weight.} The connectivity strength between consecutive narrators, defaulting to one when not specified.
+\pnum \textbf{Temporal validity bonus.} One point zero when every narrator was alive at the purported narration date, one half otherwise.
+\pnum \textbf{Weighted edge mean.} The arithmetic mean of the edge weights along the chain.
+
+\subsection{2. Multiplicative Combination (FIG. 1)}
+\pnum Referring to FIG. 1, a scorer 100 comprises a reliability computer 110, an edge weight computer 120, a temporal assessor 130 and a multiplier 140. The three inputs are multiplied rather than averaged. Multiplication is what makes each factor necessary: a chain that fails any one factor is pulled down in proportion to that factor's value, whereas averaging would let a strong factor conceal a failing one.
+
+\subsection{3. Temporal Validity (FIG. 2)}
+\pnum The assessor compares the purported narration date against every narrator's lifetime, taken in the Hijri calendar. A narrator born after the date could not have transmitted the report, so the chain is marked temporally impossible and receives the reduced bonus. The check is reported separately from the score, so a temporally impossible chain is distinguishable from one that is merely weakly attested.
+
+\subsection{4. Output and Breakdown (FIG. 3)}
+\pnum The score is emitted together with a breakdown naming the reliability product, the edge mean and the bonus. Emitting the breakdown is what allows a reviewer to see which factor set the score rather than receiving a single number whose cause is opaque.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt scoring, weighting, or reliability assessment in the abstract. They recite a specific machine: a narrator reliability store, an edge-weight computer computing a weight for each transmission link, a temporal-validity module computing a bonus from the interval between transmission events, a multiplier combining the three stored values, and a breakdown emitter reporting each factor separately.
+\pnum The result is an improvement over a static product. Two chains identical in narrator reliability and link weight are scored differently when one is transmitted contemporaneously and the other centuries later, because the temporal module contributes a distinct factor; and because the breakdown is written, a low total is attributable to a named factor instead of to an opaque product.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A chain of four narrators with reliability scores whose product is moderate, edges all at the default weight, and a narration date within every lifetime yields the product multiplied by the edge mean and by the full bonus. Repeating with a narration date preceding the last narrator's birth reduces the bonus to one half and halves the score, and the breakdown shows the bonus as the cause. A third chain with the same temporal result but weak reliabilities shows the product as the cause, so the two failures are not confused.
+
+\claimantitle{%
+\item A computer-implemented method for computing a hadith chain strength score, the method comprising: obtaining narrator reliability scores for each narrator in an isnad chain; computing a narrator reliability product as the product of individual narrator reliability scores; obtaining edge weight values between consecutive narrators; computing a weighted edge mean from the edge weights; assessing temporal validity of the chain against narrator lifetimes and the purported narration date; computing a temporal validity bonus of 1.0 if the chain is temporally valid, or 0.5 if invalid; and multiplying the narrator reliability product, the weighted edge mean, and the temporal validity bonus to produce the chain strength score.
+
+\item The method of claim 1, wherein each narrator's reliability score is derived from scholarly evaluations of 'adalah and dabt, scored in [0, 1].
+
+\item The method of claim 1, wherein edge weights default to 1.0 when not explicitly specified, and the weighted edge mean is computed as the arithmetic mean of the edge weights.
+
+\item The method of claim 1, wherein temporal validity is assessed by comparing narrator lifetimes (birth/death, Islamic Hijri calendar) against the purported narration date.
+
+\item The method of claim 1, further comprising outputting the chain strength score together with a breakdown of the contributing components (reliability product, edge mean, temporal bonus).
+
+\item A chain strength system comprising a reliability product computer, an edge weight computer, a temporal validity assessor, and a score multiplier, configured to perform the method of any one of claims 1 through 5.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 5.
+}
+
+\abstracttitle
+Systems and methods for computing hadith chain strength scores are disclosed. A quantitative strength score is computed by combining narrator reliability products, edge connectivity weights, and temporal validity assessment into a single metric.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- components multiplied into the chain strength score}{%
+\node[b] (nr) at (0,0) {narrator reliabilities\\$r_{1},\ldots,r_{k}$};
+\node[g,below=9mm of nr] (rp) {reliability product\\$\prod r_{i}$};
+\node[g,right=15mm of rp] (ew) {edge weights\\weighted mean};
+\node[g,right=15mm of ew] (tv) {temporal validity\\bonus 1.0 or 0.5};
+\node[dm,below=13mm of ew] (m) {multiply the three};
+\node[r,below=9mm of m] (sc) {chain strength score};
+\draw[ar] (nr)--(rp); \draw[ar] (rp)--(m); \draw[ar] (ew)--(m);
+\draw[ar] (tv)--(m); \draw[ar] (m)--(sc);
+}
+
+\figpage{FIG.~2 -- temporal validity test against narrator lifetimes}{%
+\node[b] (d) at (0,0) {purported narration date};
+\node[g,below=9mm of d] (l1) {narrator 1 lifetime\\birth to death};
+\node[g,right=14mm of l1] (l2) {narrator 2 lifetime\\birth to death};
+\node[dm,below=11mm of l1] (q) {all narrators alive\\at that date?};
+\node[g,left=15mm of q] (ok) {valid: bonus 1.0};
+\node[r,right=15mm of q] (no) {impossible: bonus 0.5};
+\draw[ar] (d)--(q); \draw[ar] (l1)--(q); \draw[ar] (l2)--(q);
+\draw[ar] (q)--node[above,font=\scriptsize]{yes} (ok);
+\draw[ar] (q)--node[above,font=\scriptsize]{no} (no);
+}
+
+\figpage{FIG.~3 -- score output with component breakdown}{%
+\node[b] (sc) at (0,0) {chain strength score};
+\node[dm,below=9mm of sc] (bd) {break down the factors};
+\node[g,left=15mm of bd] (p1) {reliability product};
+\node[g,right=15mm of bd] (p2) {edge mean and bonus};
+\node[n,below=7mm of bd] {reviewer sees which factor set the score};
+\draw[ar] (sc)--(bd); \draw[ar] (bd)--(p1); \draw[ar] (bd)--(p2);
+}
+
+\end{document}

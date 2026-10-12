@@ -1,0 +1,1 @@
+../../traditions/analysis/models/holistic/quranic_gnn.py

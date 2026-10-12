@@ -43,8 +43,8 @@
 **Files**:
 - `core/extractor.py` - Extraction engine
 - `core/corpus_extractor.py` - Complete corpus builder
-- `scripts/build_corpus.py` - Corpus generation script
-- `output/corpus/complete_corpus.json` - Sample output (15 words)
+- `tools/scripts/build_corpus.py` - Corpus generation script
+- `tools/artifacts/output/corpus/complete_corpus.json` - Sample output (15 words)
 
 ---
 
@@ -283,14 +283,14 @@ class AsbabAlNuzul:
 ## 📦 Generated Files (Current)
 
 ```
-output/corpus/
+tools/artifacts/output/corpus/
 ├── complete_corpus.json    # 15 words (sample)
 ├── corpus_stats.json       # Statistics
 ├── word_occurrences.json   # Word data structure
 └── root_index.json         # Root mapping
 
-output/modules/             # Will contain ~15,000 modules after full run
-output/graphs/              # Will contain relationship graphs
+tools/artifacts/output/modules/             # Will contain ~15,000 modules after full run
+tools/artifacts/output/graphs/              # Will contain relationship graphs
 ```
 
 ---

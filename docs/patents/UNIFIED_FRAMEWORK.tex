@@ -1,0 +1,482 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Confidential -- Attorney Work Product}
+\fancyhead[R]{\footnotesize Unified Mathematical Framework}
+\fancyfoot[C]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Dsup}{\mathcal{D}}
+\newcommand{\Tau}{\mathcal{T}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries UNIFIED MATHEMATICAL FRAMEWORK\par}
+\vspace{0.3em}
+{\large\bfseries Twenty-Three Mechanisms as One System\par}
+\vspace{0.3em}
+{\normalsize\itshape One complex: twenty-three mechanisms as operators on a single
+substrate--evidence--norm system, each explained in plain words before it is
+stated in symbols\par}
+\end{center}
+
+\noindent\textbf{Status.} Drafting exhibit prepared for registered patent counsel.
+Inventorship fields intentionally blank. Not legal advice.
+
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{How to Read This Document}
+% =====================================================================
+
+This document needs no companion. Everything it uses is defined inside it:
+every symbol in Section~2, every mechanism in Sections~4--10, every term in
+the glossary (Section~12). There are no external references: no citations, no code paths, no companion filings.
+
+\textbf{What this document is.} Twenty-three related mechanisms, each of
+which checks, combines, or grades pieces of information, are described here as
+\emph{operators}: boxes that take stated inputs and produce stated outputs.
+Section~11 chains the boxes into one pipeline and proves two facts about the
+chain: no failure is ever dropped silently, and two worked numerical anchors
+pass through unchanged.
+
+\textbf{Assumed background.} Secondary-school mathematics (fractions, averages,
+exponents, the idea of a set) and the everyday sense of words like
+\emph{average}, \emph{threshold}, and \emph{score}. Nothing else. Each new idea
+arrives in three steps: first a plain-words paragraph, then a numbered
+definition with the symbols, then a sentence saying why the mechanism matters.
+
+\textbf{How it is organised.} Section~2 fixes the shared vocabulary and the
+notation table. Section~3 states the one ground rule of the whole portfolio.
+Sections~4--10 present the mechanisms in pipeline order: combine evidence,
+keep the computers running and talking, constrain representations, map the
+shape of disagreement, authenticate chains, calculate shares, and report.
+Section~11 is the payoff: the single pipeline, the no-silent-failure result,
+and the worked numbers. Section~12 is a glossary of every technical term.
+
+\textbf{Running example.} A single question runs through the document:
+\emph{should the system act on the claim before it?} Scores arrive from
+several domains (Section~4); the computers producing them must be alive and
+speaking the same protocol (Section~5); their representations must respect
+known structure (Section~6); disagreement must be mapped, not averaged away
+(Section~7); chains of testimony must be authenticated link by link
+(Section~8); any division of shares must follow exact rules (Section~9); and
+the final answer must be graded and explained (Section~10).
+
+% =====================================================================
+\section{Shared Vocabulary and Notation}
+% =====================================================================
+
+A \emph{substrate} is one computing component among several that cooperate
+(a model, a rules engine, a sensor front-end). An \emph{evidence vector} is
+the list of numbers in $[0,1]$ one substrate reports about the claim.
+A \emph{tier} records where a number came from: a stated rule outranks a
+verification, which outranks an engine output, and so on down to bare logic.
+\emph{Applicability} records whether a domain even speaks to the claim; a
+domain that does not apply stays silent instead of voting zero.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Symbol & Meaning, in words \\
+\hline
+$\mathcal{S}=\{S_1,\dots,S_n\}$ & the cooperating computing components \\
+$e_i\in[0,1]^d$ & the evidence list reported by component $i$ \\
+$m_i\in\mathbb{R}^{d_m}$ & the message component $i$ sends to the others \\
+$h_i(t)$ & health of component $i$ at time $t$: healthy, degraded, or failed \\
+$\tau(s)$ & the tier (provenance rank) of a score $s$ \\
+$a_i\in\{0,1\}$ & $1$ if domain $i$ applies to the claim, $0$ if it abstains \\
+$S$ & the fused score after veto-fusion \\
+$A$ & the authorisation decision (act or refuse) \\
+$\beta_k$, $\chi$ & counts of holes of each dimension; their alternating sum \\
+$\Delta\in[0,1]$ & deontic intensity: how strongly a statement obliges \\
+\hline
+\end{tabular}
+\end{center}
+
+The twenty-three mechanisms and their one-line plain meanings are: fusion
+with veto (a single failed check stops everything); conjunctive authorisation
+(all four locks must click); contention-raising bar (harder test when sources
+fight); emergent protocol (components invent a shared code and measure it);
+entanglement check (a statistical test certifies the link); lifecycle
+(sick computers are quarantined and their work moved); liquid cell (spend
+compute time on informative input); self-modifying types (new rules arrive
+with their proofs); equivariance (same root, same features, drift measured);
+typed composition (obligations combine only with matching types); homology
+(map disagreement by shape, not distance); ranked supersession (later and
+stronger replaces earlier); temporal attribution (recent counts more, spent
+evidence counts once); chain authentication (grade every link, worst link
+decides); three inheritance calculators (exact classical rules computed
+without underpayment); structural analogy (graded similarity with stated
+discount); model evaluation (small safety tests count equally); quantum
+readout (features to angles to categories); defensibility gate (risky answers
+need stronger proof); verified resolver (never invent a root); art mapping
+(verse statistics pick the geometry).
+
+% =====================================================================
+\section{The One Ground Rule}
+% =====================================================================
+
+\begin{axiom}[Combination, not mechanism]
+No result in this framework claims a prediction mechanism in isolation.
+Every claim is a \emph{combination} of operators defined below. The prediction
+mechanisms themselves are prior art and are left unclaimed.
+\end{axiom}
+
+In plain words: nobody here claims to own averaging, neural networks, or
+quantum circuits. What is claimed is each specific \emph{assembly}: which
+checks exist, in which order, with which cut-offs, and what is recorded when
+something fails.
+
+% =====================================================================
+\section{The Fusion Core}
+
+In plain words: several domains score the claim. One failed check stops everything; domains that do not apply stay silent instead of voting zero; then four independent locks must all click before action; and when the sources fight each other, the bar for acting rises. What follows states each of the three exactly.
+% =====================================================================
+
+\begin{definition}[Veto-fusion]
+Let applicable scalars $\{s_i\}_{i\in A}$ carry weights $w_i>0$ and a veto
+threshold $\varepsilon>0$. The fused score is
+\begin{equation}
+S \;=\; \begin{cases}
+0, & \exists\,i\in A:\; s_i\le\varepsilon,\\[4pt]
+\exp\!\left(\dfrac{\sum_{i\in A}w_i\ln s_i}{\sum_{i\in A}w_i}\right),
+& \text{otherwise.}
+\end{cases}
+\end{equation}
+A single disqualified applicable domain vetoes; inapplicable domains abstain
+rather than contributing zero.
+\end{definition}
+
+\begin{definition}[Confidence gate]
+Let $C_1,C_2,C_3,C_4$ be conjuncts over coherence $C$, drift $\delta$,
+certification $(n,a)$ with $d=n-a\le f=\lfloor(n-1)/3\rfloor$, and tier order.
+Authorisation is the conjunction
+\begin{equation}
+A \;=\; C_1\land C_2\land C_3\land C_4,
+\end{equation}
+deliberately not a weighted sum. The audit record
+$\mathcal{R}=H(c^\star\|S\|\ell_{1..m}\|n\|a\|\Theta\|\tau_{\mathrm{stamp}})$
+records only the basis of authority, insufficient to establish correctness.
+\end{definition}
+
+\begin{definition}[Contention-raising threshold]
+Let contention $\kappa$ measure source divisiveness. The admission threshold is
+\begin{equation}
+\theta(\kappa)=\theta_0(1+\kappa),
+\end{equation}
+so a well-supported claim on a divided base is refused. Worked anchor:
+$(n,a)=(20,14)$ gives $d=6=f$, certified at margin with
+$\theta=\theta_0(1+1)$.
+\end{definition}
+
+% =====================================================================
+\section{Substrate Dynamics}
+
+In plain words: the computers producing the scores must be alive, mutually intelligible, and spending their effort wisely. Components with no common language invent one and measure how good it is; their link is certified by a statistical test that classical correlation cannot pass; sick components are quarantined while their live work moves elsewhere; and each input character gets compute time in proportion to how informative it is.
+% =====================================================================
+
+\begin{definition}[Emergent protocol]
+Substrates share message space $\R^d$ with no imposed schema. Encoding $E$
+updates by $E\leftarrow E-\eta\nabla_E\hat{I}$ where normalised mutual
+information
+\begin{equation}
+\hat{I}=\frac{H(m)+H(\Delta x)-H(m,\Delta x)}{\min(d,d_{\mathrm{out}})},
+\end{equation}
+and compositionality $c=|\bigcup_j D_j|/d\to1$ marks convergence to a code.
+\end{definition}
+
+\begin{definition}[CHSH coupling gate]
+For setting pairs $(a,b)\in\{0,1\}^2$ with $N_{ab}$ outcomes, the coupling is
+certified iff
+\begin{equation}
+S_{\mathrm{CHSH}}=|E_{00}+E_{01}+E_{10}-E_{11}|>2,
+\end{equation}
+with fidelity decay $F=F_0e^{-\gamma(t-t_0)}$ triggering re-entanglement below
+$\theta_F$.
+\end{definition}
+
+\begin{definition}[Lifecycle]
+Health assignment is graded over heartbeat metric sets; a failing substrate is
+quarantined, live state migrates to a healthy donor at its high-water mark, and
+recovery reintegrates. Formally a deterministic automaton on
+$h_i(t)$ with migration edge guarded by donor health.
+\end{definition}
+
+\begin{definition}[Liquid cell]
+Hidden state integrates by
+\begin{equation}
+x_{t+1}=x_t+dt\cdot(-x_t+f(x_t,I_t))/\tau(x_t,I_t),
+\end{equation}
+with $\tau(x,I)=\sigma(W_\tau x+U_\tau I+b_\tau)\cdot\tau_{\max}$ and
+$f=\tanh(W_fx+U_fI+b_f)$. Dwell $1/\tau_t$ marks root consonants.
+\end{definition}
+
+% =====================================================================
+\section{Structure Constraints}
+
+In plain words: representations must respect known structure, and the structure lives in the machinery rather than in a penalty term. New rules arrive carrying their own proofs; words sharing a root share features by construction with any drift measured afterwards; and obligations combine only where their types match, with refusals kept on record.
+% =====================================================================
+
+\begin{definition}[Self-modifying universe]
+A type hierarchy extends under proof-carrying rule substitution: each new rule
+carries its proof obligation, transport composes
+$(f^{(3)}\circ f^{(2)}\circ f^{(1)})(v)$, and the identity graph
+$G_== (V_=,E_=)$ records merges into $\mathrm{attr}(T)$.
+\end{definition}
+
+\begin{definition}[Morphological equivariance]
+For root map $\pi:\mathcal{T}\to\mathcal{R}$ with per-root matrices
+$F_r\in\R^{d\times d}$, features $h_t=F_{\pi(t)}e_{\pi(t)}+b_{\pi(t)}$ are equal
+for same-root tokens by construction. Violation
+$V=|P|^{-1}\sum_{(i,j)\in P}\|h_i-h_j\|_2$ is reported post-training.
+Attention reweights $a'_t=a_t\beta^{k_t}$ with renormalisation.
+\end{definition}
+
+\begin{definition}[Typed normative category]
+Objects carry deontic types $\tau_A$; morphism $f:A\to B$ composes with
+$g:B\to C$ only if $\tau_B^{(f)}=\tau_B^{(g)}$ and the pair is in the
+composition table $\mathrm{Comp}$. Refusals are logged with both morphisms and
+types. Natural transformation $\alpha:F\Rightarrow G$ is admitted only with a
+type-compatible component $\alpha_A:F(A)\to G(A)$ for every $A$, commuting with
+every morphism.
+\end{definition}
+
+% =====================================================================
+\section{Interpretation Geometry}
+
+In plain words: when readings disagree, do not average them away --- map the shape of the disagreement. Count the clusters and loops at every scale and keep only the features that persist; admit a replacement only if it is later and at least as strong; and when scoring evidence over time, let recent evidence weigh more while never spending the same evidence twice.
+% =====================================================================
+
+\begin{definition}[Homological characterisation]
+For embedded interpretations $X=\{x_1\dots x_n\}$ and threshold graph
+$G_\varepsilon$, Betti numbers $\beta_k(\varepsilon)$ give
+$\chi=\sum_k(-1)^k\beta_k$. Sphericity holds iff
+$\beta_0=1,\beta_d=1$, else $0$. Cohesion
+$C=\tfrac12d+\tfrac12\mathrm{conn}$ with $d=|E|/\binom{n}{2}$ and
+$\mathrm{conn}=1-(c-1)/(n-1)$; stability $S=1-\mathrm{Var}[\chi]$ over
+resamplings.
+\end{definition}
+
+\begin{definition}[Ranked supersession]
+Candidate pairs rank by confidence; admission requires chronology plus
+$\Delta_A\ge\Delta_B$ on deontic scale $\Delta\in[0,1]$, with accepted-set
+cardinality bounded. Inadmissible candidates remain visible as diagnostics.
+\end{definition}
+
+\begin{definition}[Temporal attribution]
+Bucket $b=\lfloor(t_e-t_0)/\Delta\rfloor$ contributes $w_ee^{-\lambda b}$;
+excitation $q_u=e^{-\mu(t-t^+_u)}$ suppresses to $c_e=w_ex_e(1-q_u)$;
+multi-relation events allocate
+$c'_i=c_i\cdot P_i/\sum_jP_j$. One event, one unit of evidence.
+\end{definition}
+
+% =====================================================================
+\section{Chain Authentication}
+
+In plain words: testimony is graded link by link, not person by person. Each link is scored on directness, on whether the two parties could have met, and on whether it was written down; the chain reports both its average link and its worst link, and admission needs the worst link to pass --- with the failing reason named.
+% =====================================================================
+
+\begin{definition}[Typed transmission graph]
+Speakers carry grade $g$, generation $k$; edges carry directness $d$,
+contemporaneity $c=1/(1+g_{\mathrm{gap}})$, written $\omega\in\{0,1\}$.
+Link strength $L=d\cdot c\cdot\omega'$. Message passing
+$h_i^{(t+1)}=\sigma(Wh_i^{(t)}+\sum_ja_{ij}^{(t)})$ aggregates nodes and edges
+jointly. Both mean $\bar{L}$ and minimum $L_{\min}$ report; admission requires
+$L_{\min}\ge\tau$, else the failing attribute is named.
+\end{definition}
+
+% =====================================================================
+\section{Correctness-Critical Calculators}
+
+In plain words: dividing shares is exact arithmetic under classical rules, and three configurations need special handling so nobody is underpaid. The grandfather takes the best of three computed options; a global shrink triggers a 2:1 re-split of the affected combined share; and where spouse, father and mother coincide, the mother takes a third of what remains after the spouse.
+% =====================================================================
+
+\begin{definition}[Grandfather max-of-three]
+$A=1/6$ of estate; $B=\tfrac13$ of remainder; $C=$ brother-share at 2:1 with
+two-thirds-zone sisters excluded. Assign $\max(A,B,C)$ with awl fallback
+flooring the grandfather at $1/6$.
+\end{definition}
+
+\begin{definition}[Akdariyyah trigger]
+Where proportional reduction fires with grandfather plus sisters present,
+combined share re-splits over $2+n$ parts, grandfather two parts, each sister
+one.
+\end{definition}
+
+\begin{definition}[Umariyyah override]
+Spouse $+$ father $+$ mother without offspring: mother takes $(1-S)/3$ of the
+remainder after spouse share $S$; father takes the balance. Fixed triples:
+husband $1/2,1/6,1/3$; wife $1/4,1/4,1/2$.
+\end{definition}
+
+% =====================================================================
+\section{Graded Analogy, Evaluation, Risk, Generation}
+
+In plain words: the remaining six mechanisms all grade, evaluate, or generate, and every one reports its limits. Analogies carry a stated discount and a fidelity caveat; model scores weight small safety tests equally and multiply trust down on hallucination; verse features map to qubit angles by a fixed law with a complete readout table; risky answers need stronger proof with coverage decided up front; roots are never guessed; and artwork parameters derive deterministically from the verse so any party can verify them.
+% =====================================================================
+
+\begin{definition}[Structural analogy]
+Node, edge, relation scores combine $0.4N+0.4E+0.2R$ times a $0.90$ analogy
+discount; caveats at $0.85/0.65$.
+\end{definition}
+
+\begin{definition}[Mizan evaluation]
+Each of five dimensions normalises by equally-weighted category mean;
+trust $=a\times(1-h)$ with hallucination rate $h$; Wilson $z=1.96$ intervals;
+weighted composite.
+\end{definition}
+
+\begin{definition}[Quantum verse circuit]
+Features map $\theta_i=\pi\cdot\mathrm{feature}_i$ to Ry rotations on four
+qubits with CNOT ladder $0\to1\to2\to3$; modal bitstring maps through a fixed
+category table.
+\end{definition}
+
+\begin{definition}[Defensibility gate]
+Base $\{0.95,0.75,0.50,0.10\}$, $+0.05$ sourced, $-0.15$ reasoning; tiers at
+$0.85/0.70/0.50$; liability covered at $\ge0.70$ with reasoning at half
+coverage.
+\end{definition}
+
+\begin{definition}[Verified resolver]
+Irregulars table first (particles $\to$ no-root); else bounded stripping,
+acceptance only from a verified corpus after geminate expansion, fewest strips
+wins, else unresolved with method and confidence tags.
+\end{definition}
+
+\begin{definition}[Verse art map]
+Fold $=\mathrm{VALID}[L\bmod5]$, layers $=\max(2,\min(5,R//3+1))$, ratio
+$=0.35+0.05\,(W\bmod6)$; dominant-root ties break by corpus frequency.
+\end{definition}
+
+% =====================================================================
+\section{Grand Composition}
+
+In plain words: everything above chains into one pipeline with one guarantee --- each stage's output satisfies its stage's invariant before the next stage reads it, and no negative determination anywhere is ever dropped silently. The two theorems state this precisely, with two worked numbers that pass through unchanged as anchors.
+% =====================================================================
+
+\begin{theorem}[Single-pipeline composition]
+The operators compose into one pipeline
+\begin{align}
+\text{resolve}\;&\to\;
+\text{represent}\;\to\;
+\text{communicate} \nonumber\\
+&\to\;
+\text{sustain}\;\to\;
+\text{fuse}\;\to\;
+\text{gate} \nonumber\\
+&\to\;
+\text{structure}\;\to\;
+\text{interpret} \nonumber\\
+&\to\;
+\text{calculate} \nonumber\\
+&\to\;
+\text{report}.
+\end{align}
+Each stage's output satisfies its stage invariant before the next stage reads
+it: verified roots only, equivariant features with measured $V$, certified
+couplings only, healthy donors only, vetoed fusion, conjunctive authorisation,
+gated composition, characterised interpretations, floored shares, and graded
+reports.
+\end{theorem}
+
+\begin{corollary}[No silent failure]
+Failure at any stage is retained and reportable: refusals logged ,
+vetoes surfaced , inadmissible candidates visible , failing
+attributes named , unresolved returned , weak analogies caveated
+. The complex has no path on which a negative determination is
+discarded silently.
+\end{corollary}
+
+\begin{theorem}[Worked anchor]
+With $(s_1,s_2,s_3)=(0.99,0.97,0.00)$ the arithmetic mean is $\approx0.653$
+but veto-fusion yields $S=0$; with $(n,a)=(20,14)$, $d=6=f$, certified at
+margin with $\theta=\theta_0(1+1)$. Both anchors propagate unchanged through
+the full pipeline.
+\end{theorem}
+
+\clearpage
+\section{Glossary: Every Technical Term}
+Every term used in Sections~4--11 appears here with its plain meaning. Terms
+are grouped by the section that introduces them.
+
+\textbf{Fusion (Section~4).} \emph{Veto-fusion}: combine scores so that one
+failed check forces the total to zero. \emph{Applicability}: whether a domain
+speaks to the claim at all. \emph{Abstention}: a non-applicable domain staying
+silent rather than voting zero. \emph{Conjunct/lock}: one of several
+conditions that must \emph{all} hold. \emph{Contention}: how divided the
+sources are. \emph{Audit record}: a tamper-evident note of what the decision
+rested on. \emph{Margin}: how far inside the passing region a certification
+sits.
+
+\textbf{Substrates (Section~5).} \emph{Substrate}: one cooperating computing
+component. \emph{Heartbeat}: its periodic self-report of load, latency and
+errors. \emph{Quarantine}: isolating a sick component while its work moves.
+\emph{Donor}: the healthy component receiving moved work. \emph{High-water
+mark}: the last committed operation, so nothing is lost or repeated.
+\emph{Mutual information}: how much the message tells the receiver about what
+it needs. \emph{Compositionality}: how close the invented code is to having
+recombinable parts. \emph{Fidelity}: how intact a shared quantum link is.
+\emph{Dwell}: compute time spent on one input character.
+
+\textbf{Structure (Section~6).} \emph{Equivariance}: same root, same features,
+by construction rather than by training luck. \emph{Violation score}: the
+measured drift from that sameness after training. \emph{Deontic type}: the
+kind of obligation a statement carries. \emph{Composition table}: which type
+pairs may combine. \emph{Natural transformation}: a family of bridges between
+two structures, checked bridge by bridge.
+
+\textbf{Interpretation (Section~7).} \emph{Betti numbers}: counts of clusters,
+loops and higher holes at one scale. \emph{Persistence}: birth and death
+scales of each feature; long-lived means robust. \emph{Cohesion}: density plus
+connectedness of the interpretation graph. \emph{Supersession}: a later,
+stronger statement replacing an earlier one. \emph{Excitation}: how recently
+evidence was already spent; spent evidence counts once.
+
+\textbf{Chains, shares, reports (Sections~8--10).} \emph{Directness}: heard,
+reported, or ambiguous. \emph{Contemporaneity}: whether the two parties could
+have met, as $1/(1+\mathrm{gap})$. \emph{Awl}: proportional shrink when shares
+exceed the estate. \emph{Zone}: sisters already satisfied elsewhere and hence
+excluded from a sibling count. \emph{Remainder}: the estate less the spouse
+share. \emph{Discount}: the fixed penalty encoding that analogy is not
+identity. \emph{Caveat}: the stated fidelity band. \emph{Wilson interval}:
+the uncertainty band around a scored proportion. \emph{Angle law}: the fixed
+rule turning features into qubit rotations. \emph{Readout table}: the fixed
+map from measured bitstrings to categories. \emph{Defensibility}: the
+query-type-conditioned grade of an answer. \emph{Coverage tier}: the liability
+band the grade maps to.
+
+\clearpage
+\begin{center}\bfseries CLAIM SUPPORT MAP\end{center}
+Every definition above is supported by at least one independent claim in its
+family; the final two claims of each generated family are the apparatus and
+computer-readable-medium claims. Counsel to confirm support before filing.
+
+\vspace{1.2em}
+\noindent\textit{[End of Unified Mathematical Framework]}
+
+\end{document}

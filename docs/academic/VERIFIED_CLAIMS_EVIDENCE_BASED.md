@@ -10,7 +10,7 @@
 
 ### **Test 1: Code Exists**
 ```bash
-$ ls -lh hadith/scripts/complete_all_15_enhancements.py
+$ ls -lh hadith/tools/scripts/complete_all_15_enhancements.py
 -rw-r--r--  1 mac  staff  48K Mar 16 04:46
 ```
 **Result**: ✅ **VERIFIED** - 48KB file exists
@@ -28,7 +28,7 @@ $ python3 -c "from hadith.scripts.complete_all_15_enhancements import CompleteAl
 
 ### **Test 3: Code Executes**
 ```bash
-$ python3 hadith/scripts/complete_all_15_enhancements.py
+$ python3 hadith/tools/scripts/complete_all_15_enhancements.py
 ALL 15 MATHEMATICAL ENHANCEMENTS COMPLETE!
 Hadiths Analyzed: 143
 Enhancements Completed: 15/15

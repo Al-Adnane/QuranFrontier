@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Adhkar Content Pack",
+  "type": "object",
+  "required": ["schema_version", "metadata", "sets"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "metadata": {"type": "object"},
+    "sets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "phrase_ar", "transliteration", "translation",
+          "source", "scholar_reviewed", "consensus_level"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "target_count": {"type": ["integer", "null"]},
+          "phrase_ar": {"type": "string"},
+          "transliteration": {"type": "string"},
+          "translation": {"type": "string"},
+          "source": {
+            "type": "string",
+            "description": "Exact book + hadith number, e.g. 'Sahih Muslim 596'"
+          },
+          "consensus_level": {
+            "type": "string",
+            "enum": ["universal", "majority", "disputed"],
+            "description": "universal = agreed across all schools/madhabs; this content pack ships only 'universal' entries by policy"
+          },
+          "scholar_reviewed": {
+            "type": "boolean",
+            "description": "MUST be true before this entry ships in a production build. False = draft, blocked from release."
+          },
+          "audio_cue_on_complete": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

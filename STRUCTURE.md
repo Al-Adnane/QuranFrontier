@@ -1,74 +1,50 @@
 # Repository structure
 
-## Top-level layout (2026-10-12, cleaned)
+## Pillar layout (2026-10-12, A+ re-org)
 
-13 live directories. `products/` collapsed from 121 → 9 (5 core engines +
-4 live apps; 107 generated scaffolds archived, regenerable via
-`products/generator.py`). `_archive/` is tarballs only. Caches purged.
+6 intentional top-level pillars. Legacy top-level names are symlinks for compatibility.
 
 ```
 QuranFrontier/
-├── cqrf/              CQRF: corpus formalization, tools, lean, v4
-├── nomos/             reasoning / consciousness architecture
-├── products/          5 core engines + 4 live subpackages
-│     claim_provenance/ reasoning_audit/ interpretation_scanner/
-│     arabic_nlp/ analogy_engine/ claims_lab/ dashboard/ frontier/ papers/
-│     + catalog.py (99-product spec) + generator.py (regenerate all 99)
-├── quran/             verse text, indexes, linguistics, graph, embeddings
-├── hadith/            15,152 hadith + derived NLP output
-├── corpus/            primary texts, ~20 traditions (1.5 GB)
-├── research/          ALL math / science / algorithmic work lives here
-│   └── math_framework/  quran/ corpus/ hadith/ (guardrail test suites)
-│   └── algorithms/      ALGORITHMS*.py, MASTER_ALGORITHMS_*.py
-│   └── science/         QSM registry: tier1/ tier2/ tier3/ unclassified/
-│         + domain hubs + frontier_neuro_symbolic/ (CANONICAL reasoning)
-│         + unified_model/ mathsuite/ math_ledger/ math_content/
-│         + benchmark/ uccl/ quranic_studies/ artifacts/{output,reports}/
-│   └── bulma_engine/   strategic / defensibility engine
-├── islamic/           jurisprudence + tradition logic
-│     qf_core/  quran_core/ (reasoning/ → symlink to
-│       research/science/frontier_neuro_symbolic)  traditions/
-│       corpus_conversation/
-├── infra/             data plumbing and integrity
-│     database/  embeddings/  etl/  integrity/  verification/
-│     consolidated_data/  deploy/ (docker, k8s, huggingface)
-├── deliverable/       runnable apps + hardware concepts
-│     apps/demo/ apps/explorer/ apps/faraid-engine/
-│     physical_products/
-├── docs/              52 files (top-level reports + guides)
-│     reports/ (7 generated status reports)
-├── _archive/          cold storage (tarballs ONLY, gitignored)
+├── data/                     # canonical source corpora — read-only
+│   ├── corpus/               # cross-tradition corpora (1.5 GB)
+│   ├── _archive/             # tarballs-only quarantine
+│   └── (quran/, hadith/ remain at root until data migration complete)
+├── core/                     # production logic
+│   ├── islamic/              # jurisprudence / qf_core / traditions / corpus_conversation
+│   ├── nomos/                # nomos reasoning engine
+│   ├── infra/                # DB/ETL/embeddings/verification plumbing
+│   └── products/             # 9 canonical engines + catalog/generator
+├── research/                 # science, math primitives, experiments
+│   ├── cqrf/                 # CQRF math-frontier (moved from root)
+│   ├── math_framework/       # quran/corpus/hadith guardrails
+│   ├── science/              # frontier_neuro_symbolic (CANONICAL), algorithms, bulma_engine
+│   └── artifacts/
+├── deliverable/              # runnable apps + hardware concepts
+│   ├── apps/                 # demo, explorer, faraid-engine
+│   └── physical_products/
+├── docs/                     # hand-written notes only
+└── (legacy symlinks)
+    ├── corpus -> data/corpus
+    ├── _archive -> data/_archive
+    ├── islamic -> core/islamic
+    ├── nomos -> core/nomos
+    ├── products -> core/products
+    └── infra -> core/infra
 ```
 
-`_archive/` holds 11 tarballs (see `_archive/README.md` for restore):
-`_archive_2026-10-12.tar.gz` (38 MB), `products_generated_2026-10-12.tar.gz`
-(107 generated product scaffolds), plus `docs_data_orphaned`, `empty_shells`,
-`phantom_cross_domain`, `placeholder_stubs`, `recovered`, `stale_docs`,
-`vacuous_tests`, `output_obsolete`, `hadith_hadith_nested`.
+Root files are project scaffolding only: `README.md`, `STRUCTURE.md`, `CONTRIBUTING.md`, `LICENSE`, `pyproject.toml`, `requirements.txt`, `conftest.py`, `quranfrontier.sh`, plus Lean project files.
 
-Root files are project scaffolding only: `README.md`, `STRUCTURE.md`,
-`CONTRIBUTING.md`, `LICENSE`, `pyproject.toml`, `requirements.txt`,
-`conftest.py`, `quranfrontier.sh`, `.mcp.json`, and the Lean project files
-(`lakefile.lean`, `lake-manifest.json`, `lean-toolchain`).
+## Ownership map (pillars)
 
-Imports carry the group prefix (`import research.science`,
-`from islamic.qf_core import ...`).
-The `cqrf`, `nomos`, `products`, `quran`, `hadith` and `corpus` packages stay
-at the root because they are referenced from hundreds of path strings.
-
-## Ownership map (who owns what — no overlaps)
-
-| Domain | Canonical owner | Others must NOT duplicate |
+| Pillar | Canonical owner | Notes |
 |---|---|---|
-| Verse text, indexes, linguistics, graph | `quran/` | `research/math_framework/quran/` holds only math primitives + guardrail tests over it |
-| Math primitives + guardrail suites | `research/math_framework/{quran,corpus,hadith}/` | never verse text or corpus data |
-| Neuro-symbolic reasoning modules | `research/science/frontier_neuro_symbolic/` (CANONICAL) | `islamic/quran_core/reasoning/` is a symlink to it — no second copy |
-| Jurisprudence / tradition logic | `islamic/{qf_core,quran_core,traditions,corpus_conversation}/` | reasoning impl lives in research, islamic only consumes |
-| Data plumbing (DB, ETL, embeddings, integrity) | `infra/` | `quran/embeddings/`, `quran/corpus_extraction/` are legacy callers, not owners |
-| Generated artifacts (PDFs, ledgers, reports) | `research/science/artifacts/{output,reports}/` | `docs/reports/` holds 7 hand-written status notes only |
-| Runnables (demo, explorer, faraid-engine) | `deliverable/apps/` | `products/` holds engines, not apps |
-| Hardware concepts | `deliverable/physical_products/` | — |
-| Engines (claim, audit, scan, nlp, analogy) | `products/{claim_provenance,reasoning_audit,interpretation_scanner,arabic_nlp,analogy_engine}/` | 99 generated variants live in `catalog.py` + `generator.py`, not as dirs |
+| data/ | corpus, _archive | source corpora, never code |
+| core/ | islamic, nomos, infra, products | production code |
+| research/ | cqrf, math_framework, science | experiments + primitives |
+| deliverable/ | apps, physical_products | runnable demos |
+| docs/ | hand-written notes | no generated reports |
+
 
 ## What each top-level entry is
 

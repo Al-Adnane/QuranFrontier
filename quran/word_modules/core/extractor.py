@@ -85,8 +85,8 @@ class WordExtractor:
     def _find_corpus(self) -> str:
         """Find the Quran corpus file."""
         possible_paths = [
-            "/Users/mac/Desktop/QuranFrontier/corpus/normalized_quran_searchable.json",
-            "/Users/mac/Desktop/QuranFrontier/quran/normalized_quran.json",
+            str(Path(__file__).resolve().parents[3]) + '/corpus/normalized_quran_searchable.json',
+            str(Path(__file__).resolve().parents[3]) + '/quran/normalized_quran.json',
             "corpus/normalized_quran_searchable.json",
         ]
         for path in possible_paths:
@@ -314,7 +314,7 @@ def main():
     """CLI entry point."""
     extractor = WordExtractor()
     words = extractor.run_extraction(
-        output_path="/Users/mac/Desktop/QuranFrontier/quran/word_modules/data/extracted_words.json"
+        output_path=str(Path(__file__).resolve().parents[3]) + '/quran/word_modules/data/extracted_words.json'
     )
     
     # Print top 20 words

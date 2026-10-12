@@ -5,6 +5,7 @@ Phase 3 Extraction Agent 10 - Verses 1756-1950.
 Extracts verses 1756-1950 and saves to corpus_10.json.
 Uses checkpointing for recovery in case of interruption.
 """
+from pathlib import Path
 
 import json
 import os
@@ -65,8 +66,8 @@ class Agent10Processor:
         )
 
         self.output_file = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/output/corpus_10.json'
+            str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
+            '/quran/corpus_extraction/tools/artifacts/output/corpus_10.json'
         )
 
         logger.info(f"Agent 10 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

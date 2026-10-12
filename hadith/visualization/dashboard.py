@@ -218,7 +218,7 @@ def create_narrator_network_graph(extraction_data):
             ),
             line_width=2
         ),
-        text=node_text
+        hovertext=node_text
     )
     
     # Create figure

@@ -306,7 +306,7 @@ Create API deployment configuration:
 
 ```bash
 cat <<EOF | kubectl apply -f -
-apiVersion: apps/v1
+apiVersion: deliverable/apps/v1
 kind: Deployment
 metadata:
   name: frontierqu-api
@@ -386,7 +386,7 @@ kubectl rollout status deployment/frontierqu-api -n frontierqu
 
 ```bash
 cat <<EOF | kubectl apply -f -
-apiVersion: apps/v1
+apiVersion: deliverable/apps/v1
 kind: Deployment
 metadata:
   name: frontierqu-frontend

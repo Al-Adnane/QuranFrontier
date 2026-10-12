@@ -92,7 +92,7 @@ else
     fi
     
     # Run optimized OCR
-    bash hadith/scripts/ultra_fast_ocr.sh 2>&1 | tee "$LOG_DIR/ocr_phase1.log"
+    bash hadith/tools/scripts/ocr/ultra_fast_ocr.sh 2>&1 | tee "$LOG_DIR/ocr_phase1.log"
     
     echo -e "${GREEN}✓ OCR Processing Complete${NC}"
 fi
@@ -112,7 +112,7 @@ echo -e "${YELLOW}========================================================${NC}"
 echo "Running enhanced extraction from OCR..."
 echo "Log: $LOG_DIR/extraction_phase2.log"
 
-python3 hadith/scripts/enhanced_extract_from_ocr.py 2>&1 | tee "$LOG_DIR/extraction_phase2.log"
+python3 hadith/tools/scripts/ocr/enhanced_extract_from_ocr.py 2>&1 | tee "$LOG_DIR/extraction_phase2.log"
 
 # Check extraction results
 if [ -f "$EXTRACTION_DIR/mathematical_extractions.json" ]; then
@@ -134,7 +134,7 @@ echo -e "${YELLOW}========================================================${NC}"
 echo "Integrating OCR extractions with Tier 1-3 models..."
 echo "Log: $LOG_DIR/integration_phase3.log"
 
-python3 hadith/scripts/ocr_model_integration.py 2>&1 | tee "$LOG_DIR/integration_phase3.log"
+python3 hadith/tools/scripts/ocr/ocr_model_integration.py 2>&1 | tee "$LOG_DIR/integration_phase3.log"
 
 # Check integration results
 echo ""
@@ -160,7 +160,7 @@ if [ "$TRAIN_MODELS" = true ]; then
     python3 -c "
 import sys
 sys.path.insert(0, '$PROJECT_ROOT')
-from quran_core.reasoning.isnad_gnn import IsnadAuthenticityPredictor
+from islamic.quran_core.reasoning.isnad_gnn import IsnadAuthenticityPredictor
 
 predictor = IsnadAuthenticityPredictor()
 predictor.load_from_ocr_extractions('$MODEL_READY_DIR/isnad_chains.json')

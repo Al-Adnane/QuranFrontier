@@ -1,0 +1,131 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-32}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-32}{ARITY-PRESERVING HYPERGRAPH KNOWLEDGE BASE FOR MULTI-VERSE RELATIONSHIPS}{Stores n-way relationships between verses as single hyperedges with weights, instead of forcing them into binary links.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries ARITY-PRESERVING HYPERGRAPH KNOWLEDGE BASE FOR MULTI-VERSE RELATIONSHIPS\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to knowledge representation for religious corpora, and more particularly to a hypergraph knowledge base in which an n-way relationship among a set of verses, rulings, and reports is stored as one hyperedge of arity n carrying a weight and an evidence set, together with aggregation rules that report both mean and worst-arity evidence so that a determination cannot be carried by a favourable average.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Relationships in a religious corpus are frequently n-ary: a single legal principle may govern several verses simultaneously, a narrative episode may span a chain of transmitters, and a thematic cluster may join verses from distant chapters. Binary graph stores represent such a relationship as a sequence of pairwise edges.
+\pnum Decomposing an n-ary relation into binary edges destroys the fact that the relation holds jointly. From pairwise edges alone it is not recoverable whether the verses are related all-together or merely pairwise in unrelated ways, so queries about joint governance return either false positives or require expensive reconstruction.
+\pnum A further deficiency: where a knowledge base aggregates evidence across relations, an average weight can conceal a single weak link. A relation group with several strong edges and one degenerate edge scores well on the mean while the weak member remains unreported.
+\pnum A need exists for a store that preserves relation arity natively, attaches provenance and weight to each relation, and reports aggregations together with their worst constituent so that weak members are visible.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for operating a hypergraph knowledge base over a religious corpus, the method comprising: extracting entities comprising verses, legal rulings, and reports; identifying an n-ary relationship among a subset of the entities; storing the relationship as a single hyperedge connecting that subset, the hyperedge carrying an arity equal to the subset size, a weight, and a provenance set identifying the sources that support the relationship; indexing the hyperedge under each of its constituent entities; and answering a query by returning hyperedges containing a queried entity together with their arities, weights, and provenance.
+\pnum In the same method, aggregation over a set of hyperedges reports both the mean weight and the minimum weight of the set, so that a determination conditioned on the aggregate cannot be carried by a favourable mean while a single weak relation remains unreported.
+\pnum In the same method, a joint-governance query takes a plurality of entities and returns hyperedges containing all of them, distinguishing relations that hold jointly from relations that hold only pairwise.
+\pnum In the same method, a path between two entities is a sequence of hyperedges sharing consecutive entities, and a path strength is the minimum weight over the hyperedges of the path, the path being refused when any constituent weight falls below a threshold.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of hyperedge of arity four according to some embodiments.
+\pnum FIG.~2 is a diagram of aggregation with worst constituent according to some embodiments.
+\pnum FIG.~3 is a diagram of joint-governance query according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Hyperedge.} An edge joining an arbitrary subset of vertices; its \textbf{arity} is the size of that subset.
+\pnum \textbf{Provenance set.} The set of sources supporting a stored relationship, retained so every edge can be traced to its evidence.
+\pnum \textbf{Worst-constituent aggregation.} An aggregate reported together with the minimum member of the aggregated set.
+\pnum \textbf{Joint-governance query.} A query returning relations that contain all queried entities, as distinct from relations containing any of them.
+
+\subsection{2. Storage and Indexing (FIG. 1)}
+\pnum Referring to FIG. 1, a store 100 receives extracted entities and identified relationships. Each relationship becomes one hyperedge carrying arity, weight, and provenance, and is registered in a posting list per constituent entity. Because the arity is stored directly, joint relations are recoverable without reconstruction from pairwise edges.
+
+\subsection{3. Worst-Constituent Aggregation (FIG. 2)}
+\pnum Referring to FIG. 2, an aggregator computes both mean and minimum weight over a hyperedge set and gates a determination on the minimum. Refusal names the failing hyperedge and its provenance, so the weak member is visible rather than absorbed into the average.
+
+\subsection{4. Joint-Governance Query (FIG. 3)}
+\pnum Referring to FIG. 3, a joint query intersects the posting lists of the queried entities and filters results by arity at least the query size. Edges passing the filter govern all queried entities jointly; edges failing it hold only pairwise, and are reported separately as pairwise relations.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt graph storage, hyperedges, or query evaluation in the abstract. They recite a specific machine: a store holding an n-way relation among a plurality of passages as a single weighted edge, a worst-constituent aggregator evaluating the minimum member contribution of an edge, and a joint-governance query module answering from those stored edges.
+\pnum The result is an improvement over decomposition into binary links. Projecting an n-way relation into pairwise links records that each pair is related but not that they were related jointly, so a query for joint governance reconstructs a set that the storage never actually held, and may assemble one that was never asserted; storing the edge once preserves the constituency. The aggregator writes the worst constituent, so a weak member of a group is surfaced rather than averaged into the group's score.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A principle spanning verses 2:178, 2:179, 4:92 is stored as one hyperedge of arity 3 with weight 0.88 and provenance from three tafsir sources. A query on {2:178, 2:179, 4:92} returns the edge as jointly governing. An aggregate over four related edges reports mean 0.83 but minimum 0.34, triggering refusal at threshold 0.5 and naming the weak edge, whose provenance shows only one non-authoritative source.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the weight is computed from the count and authority of provenance sources, normalised to the unit interval.
+\pnum In an embodiment, entities additionally include persons in a chain of transmission, and hyperedges of arity greater than two represent chain segments jointly rather than as sequences of pairwise links.
+
+\subsection{Technical Advantages}
+\pnum Storing n-ary relations as single edges preserves joint structure that pairwise decomposition destroys.
+\pnum Worst-constituent gating prevents favourable averages from concealing weak links.
+\pnum Joint-governance queries answer directly from indexes and arity rather than reconstructing relations from pairwise edges.
+\pnum Retained provenance makes every determination traceable to specific evidence, and refusals name the failing constituent.
+
+\claimantitle{%
+\item A computer-implemented method for operating a hypergraph knowledge base over a corpus, the method comprising: extracting entities comprising text passages, legal rulings, and narrated reports; identifying an n-ary relationship among a subset of the entities; storing the relationship as a single hyperedge connecting that subset, the hyperedge carrying an arity equal to the subset size, a weight, and a provenance set identifying sources supporting the relationship; indexing the hyperedge under each of its constituent entities; and answering a query by returning hyperedges containing a queried entity together with their arities, weights, and provenance.
+
+\item The method of claim 1, further comprising aggregating over a set of hyperedges by reporting both a mean weight and a minimum weight of the set, and conditioning a determination on the minimum weight exceeding a threshold, such that the determination cannot be carried by a favourable mean while a single weak relation remains unreported.
+
+\item The method of claim 1, further comprising performing a joint-governance query that takes a plurality of queried entities, intersects the hyperedges indexed under each queried entity, and returns only hyperedges whose arity is at least the number of queried entities, thereby distinguishing relations that hold jointly from relations holding only pairwise.
+
+\item The method of claim 1, further comprising computing a path between two entities as a sequence of hyperedges sharing consecutive entities, a path strength being a minimum weight over the hyperedges of the path, the path being refused when any constituent weight falls below a threshold.
+
+\item The method of claim 1, further comprising, responsive to a refusal, reporting the failing hyperedge, its arity, and its provenance set, so that the reason for refusal is traceable to specific evidence.
+
+\item The method of claim 1, wherein the hyperedge is stored in a graph database supporting edges of arbitrary arity with posting-list indexes per constituent entity.
+
+\item The method of claim 1, further comprising accepting an incremental insertion of a new hyperedge without reconstruction of existing hyperedges or their indexes.
+
+\item A hypergraph knowledge-base system comprising an entity extractor, a relationship identifier, a hyperedge store, an indexer, and a query engine, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for an arity-preserving hypergraph knowledge base are disclosed. An n-ary relationship among entities is stored as a single hyperedge carrying arity, weight, and provenance, and indexed under each constituent entity, so joint relations survive storage instead of being decomposed into pairwise edges. Aggregations report mean and minimum weight together, and determinations are gated on the minimum, so a favourable mean cannot conceal a weak relation. Joint-governance queries intersect entity indexes and filter by arity, distinguishing relations that hold jointly from those holding only pairwise. Paths between entities are gated on their worst constituent and refusals name the failing edge and its provenance.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Hyperedge of Arity Four}{%
+\node[b] (v1) at (0,0) {$v_1$};
+\node[b,right=8mm of v1] (v2) {$v_2$};
+\node[b,right=8mm of v2] (v3) {$v_3$};
+\node[b,right=8mm of v3] (v4) {$v_4$};
+\node[g,below=8mm of v2] (h) {hyperedge $h$: arity 4, weight 0.91\\provenance $\{T_1,T_2,T_3\}$};
+\draw[ar] (v1)--(h); \draw[ar] (v2)--(h); \draw[ar] (v3)--(h); \draw[ar] (v4)--(h);
+\node[n,below=6mm of h] {one edge, not six pairwise edges\\joint relation preserved};
+}
+
+\figpage{FIG.~2 -- Aggregation With Worst Constituent}{%
+\node[b] (set) at (0,0) {hyperedge set\\$\{h_1,h_2,h_3,h_4\}$};
+\node[g,below=8mm of set] (mean) {mean weight $\bar w=0.83$};
+\node[r,below=8mm of mean] (min) {minimum weight $w_{min}=0.34$};
+\node[dm,below=8mm of min] (gate) {$w_{min}<\tau$ ?};
+\node[r,below=8mm of gate,xshift=-26mm] (ref) {refuse;\\name $h_3$};
+\node[g,below=8mm of gate,xshift=26mm] (acc) {admit;\\report both};
+\draw[ar] (set)--(mean); \draw[ar] (mean)--(min); \draw[ar] (min)--(gate);
+\draw[ar] (gate)--node[above,font=\scriptsize]{yes} (ref);
+\draw[ar] (gate)--node[above,font=\scriptsize]{no} (acc);
+}
+
+\figpage{FIG.~3 -- Joint-Governance Query}{%
+\node[b] (q) at (0,0) {query $\{v_1,v_2,v_3\}$\\relations containing ALL};
+\node[g,below=8mm of q] (join) {intersect entity indexes\\$I(v_1)\cap I(v_2)\cap I(v_3)$};
+\node[dm,below=8mm of join] (chk) {arity $\geq 3$ ?};
+\node[g,below=8mm of chk,xshift=-26mm] (yes) {return as\\jointly governing};
+\node[r,below=8mm of chk,xshift=26mm] (no) {pairwise only;\\not joint};
+\draw[ar] (q)--(join); \draw[ar] (join)--(chk);
+\draw[ar] (chk)--node[above,font=\scriptsize]{yes} (yes);
+\draw[ar] (chk)--node[above,font=\scriptsize]{no} (no);
+}
+
+\end{document}

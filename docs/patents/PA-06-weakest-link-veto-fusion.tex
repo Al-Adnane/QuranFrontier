@@ -1,0 +1,161 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-06}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-06}{VETO-FUSION OF VECTOR-VALUED DOMAIN SCALARS UNDER APPLICABILITY FILTERING}{A single disqualified domain cannot be outvoted; inapplicable domains abstain rather than contribute zero.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries VETO-FUSION OF VECTOR-VALUED DOMAIN SCALARS UNDER APPLICABILITY FILTERING\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to aggregation of evaluation results from heterogeneous assessment domains, and more particularly to an aggregation in which a disqualifying result in one applicable domain forces a zero aggregate regardless of all other results, and in which domains not engaged by the subject abstain rather than diluting or vetoing.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum A system that evaluates a subject against several assessment domains commonly aggregates the per-domain results. The arithmetic mean is the default choice, and convex combinations are common where domains carry weights.
+\pnum Arithmetic aggregation has a structural failure in the presence of a disqualifying result. Where one domain reports that the subject is categorically inadmissible and three others report high admissibility, the arithmetic mean reports the subject as substantially admissible. A disqualifying finding is thus arithmetically erased by its neighbours.
+\pnum Geometric aggregation mitigates but does not eliminate the failure: a geometric mean containing a zero is zero, but a geometric mean containing a small positive value remains non-zero, so a near-disqualifying result can be diluted to a negligible but non-zero aggregate that still exceeds a decision threshold.
+\pnum A second deficiency concerns domains not engaged by the subject. A domain that has no bearing on the subject typically returns a neutral or zero result. Treating that result as a participating vote either dilutes the aggregate, as a zero does in an arithmetic mean, or suppresses it incorrectly, as a zero does under veto semantics. Neither is correct: an unengaged domain should abstain.
+\pnum A need exists for an aggregation that preserves disqualifying force, applies it only to domains actually engaged, and distinguishes abstention from a negative result.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for aggregating domain evaluations comprises: receiving, for each of a plurality of assessment domains, a vector-valued result comprising a quality signal and one or more raw measurements; determining, for each assessment domain, whether that domain is applicable to a subject under evaluation; selecting, from each applicable domain, the quality signal and excluding the raw measurements; and computing a fused score from the selected quality signals of the applicable domains.
+\pnum In the same method, the fused score is computed as a weighted geometric mean, $S=\exp\!\left(\sum_{i\in A}w_{i}\ln s_{i}/\sum_{i\in A}w_{i}\right)$, where $A$ is the set of applicable domains. A domain determined to be inapplicable contributes neither to the numerator, the denominator, nor a veto condition.
+\pnum In the same method, a veto condition is evaluated: if any applicable domain reports a quality signal at or below a floor value $\epsilon$, the fused score is set to zero regardless of all other quality signals.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of vector-valued domain result and signal selection according to some embodiments.
+\pnum FIG.~2 is a diagram of applicability filtering versus abstention according to some embodiments.
+\pnum FIG.~3 is a diagram of weighted geometric mean with veto according to some embodiments.
+\pnum FIG.~4 is a diagram of aggregation comparison according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Domain.} An assessment dimension bearing on the admissibility of a subject.
+\pnum \textbf{Quality signal.} A per-domain scalar in $[0,1]$ expressing admissibility.
+\pnum \textbf{Raw measurement.} An observation of the subject that does not itself express admissibility.
+\pnum \textbf{Applicable domain.} A domain determined to be engaged by the subject under evaluation.
+\pnum \textbf{Floor value.} A threshold $\epsilon$ at or below which an applicable quality signal is treated as disqualifying.
+\pnum \textbf{Veto.} The condition under which a disqualifying quality signal forces the fused score to zero regardless of all other quality signals.
+
+\subsection{2. Vector-Valued Results and Selection (FIG. 1)}
+\pnum Referring to FIG. 1, each domain returns a vector-valued result. The selector admits the quality signal and discards the raw measurements. This separation is material: a domain may report an impressive raw measurement alongside a disqualifying quality signal, and admitting the measurement would dilute the veto.
+
+\subsection{3. Applicability Filtering (FIG. 2)}
+\pnum For a subject under evaluation, an engagement test determines the set $A$ of applicable domains. An applicable domain contributes its quality signal to both the numerator and denominator of the fusion and is subject to the veto condition. An inapplicable domain contributes nothing: not a zero to the average, and not a veto.
+\pnum The distinction is what makes the aggregation correct on both sides. A domain with no bearing on the subject must not be permitted to suppress the aggregate, and equally must not be counted as though it had found the subject wanting.
+
+\subsection{4. Fusion With Veto (FIG. 3)}
+\pnum The fused score over applicable domains is $S=\exp\!\left(\sum_{i\in A}w_{i}\ln s_{i}/\sum_{i\in A}w_{i}\right)$. The veto condition is then evaluated. If any applicable domain reports $s_{i}\le\epsilon$, then $S\leftarrow 0$ and no further computation is performed.
+\pnum The geometric mean is retained ahead of the veto because it bounds $S$ within $[0,1]$ and because it degrades smoothly, so that a quality signal near the floor value diminishes the aggregate continuously rather than discontinuously at an arbitrary cutoff. The veto then supplies the discontinuity deliberately, at the floor.
+
+\subsection{5. Comparison (FIG. 4)}
+\pnum For quality signals $(0.99,0.97,0.00)$, the arithmetic mean is approximately $0.653$, the geometric mean is $0$, and the veto fusion is $0$. For quality signals $(0.99,0.97,0.95)$, all methods agree at approximately $0.97$. The methods differ exactly and only in the disqualifying case, which is the case the aggregation exists to handle.
+
+\subsection{6. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt aggregation, or the weighted geometric mean, in the abstract. They recite a specific machine: a selector that admits a quality signal from each applicable domain and excludes the raw measurements; an engagement test that determines the set of applicable domains; a fusion register computing the fused score over that set alone; and a veto comparator which, responsive to any applicable domain reporting a quality signal at or below a floor value, writes the fused score to zero and halts further aggregation.
+\pnum The apparatus corrects two failure modes that a conventional mean exhibits by construction rather than by tuning. An inapplicable domain contributes to neither the geometric mean nor the veto: admitting such a domain with a zero value collapses the product to zero, and counting it as a dissent suppresses the aggregate without cause, so the apparatus excludes both errors by excluding the domain. The veto additionally short-circuits, the fused score being set to zero with no further domain evaluated, so that a disqualifying signal terminates computation instead of being averaged away.
+\pnum The claims are further limited to selecting the quality signal while excluding the raw measurements, and to determining the floor value from an epistemic designation of the assessment domain. These are limitations on how the apparatus orders and selects its inputs and on when it halts; they are not limitations on the arithmetic of a geometric mean, which remains freely available.
+
+\subsection{7. Additional Embodiments}
+\pnum The floor value may be domain-dependent, a lower $\epsilon$ being applied to a domain whose disqualifying findings are held to a stricter standard.
+\pnum A contribution vector may be emitted alongside the fused score, permitting identification of the most influential applicable domain.
+\pnum The applicability test may itself be delegated to a model emitting an engagement probability, with a threshold converting the probability to membership in $A$.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the veto is generalized to a graded veto in which each applicable domain contributes a partial suppression proportional to the severity of its shortfall below the floor value.
+\pnum In an embodiment, a plurality of subjects are fused jointly, permitting a domain disqualifying one subject from suppressing only that subject.
+
+\subsection{Technical Advantages}
+\pnum A disqualifying finding cannot be arithmetically erased by neighbours.
+\pnum An unengaged domain neither suppresses nor dilutes the aggregate.
+\pnum The geometric mean bounds the result in $[0,1]$ and degrades smoothly, so the only discontinuity is the deliberate one at the floor.
+\pnum The fusion is reproducible from a canonical serialization.
+
+\claimantitle{%
+\item A computer-implemented method for aggregating evaluations of a subject across a plurality of assessment domains, the method comprising:
+
+receiving, from each of the plurality of assessment domains, a vector-valued result comprising a quality signal and one or more raw measurements;
+
+determining, for each of the plurality of assessment domains, whether that assessment domain is applicable to the subject under evaluation;
+
+selecting, from each applicable assessment domain, the quality signal and excluding from aggregation each raw measurement of the applicable assessment domain;
+
+computing a fused score from the selected quality signals of the applicable assessment domains as a weighted geometric mean thereof; and
+
+evaluating a veto condition comprising whether any applicable assessment domain reports a quality signal at or below a floor value, and responsive to the veto condition holding, setting the fused score to zero regardless of all other selected quality signals;
+
+wherein an assessment domain determined to be not applicable contributes neither to the weighted geometric mean nor to the veto condition.
+
+\item The method of claim 1, wherein the weighted geometric mean is computed as an exponential of a ratio of a weighted sum of logarithms of the selected quality signals of the applicable assessment domains to a sum of their weights.
+
+\item The method of claim 1, wherein the raw measurements are excluded because a raw measurement does not itself express admissibility of the subject.
+
+\item The method of claim 1, further comprising determining the floor value from an epistemic designation of the assessment domain, a lower floor value being applied to an assessment domain whose disqualifying findings are held to a stricter standard.
+
+\item The method of claim 1, further comprising emitting a contribution vector identifying, for each applicable assessment domain, its weight and its contribution to the fused score.
+
+\item The method of claim 1, wherein determining whether an assessment domain is applicable comprises receiving an engagement probability from a model and comparing the engagement probability against a threshold.
+
+\item The method of claim 1, further comprising binding the fused score, the applicable assessment domains, and the epistemic designations thereof to a cryptographic hash, the binding being reproducible by recomputing the cryptographic hash over a canonically ordered serialization of those values.
+
+\item An aggregation system comprising a result collector, an applicability tester, a signal selector, a geometric-mean computer, and a veto evaluator, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for veto-fusion of vector-valued domain scalars under applicability filtering are disclosed. Each assessment domain returns a vector-valued result comprising a quality signal and one or more raw measurements. A selector admits the quality signal and discards the raw measurements. An applicability test determines which domains are engaged by the subject; inapplicable domains contribute neither to the fused score nor to the veto condition, abstaining rather than voting. Applicable quality signals are combined as a weighted geometric mean. A veto condition sets the fused score to zero if any applicable domain reports a quality signal at or below a floor value, so that a disqualifying finding cannot be outvoted. An optional contribution vector and a cryptographic binding of the fused score to the applicable domains and their epistemic designations are also disclosed.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Vector-Valued Domain Result and Signal Selection}{%
+\node[b] (d1) at (-4.4,0) {Domain 1\\$s_{1}=0.99$, $\mu_{1}=4.2$};
+\node[b] (d1b) at (0,0) {Domain 2\\$s_{2}=0.97$, $\mu_{2}=118$};
+\node[b] (d1c) at (4.4,0) {Domain 3\\$s_{3}=0.00$, $\mu_{3}=0$};
+\node[g,below=10mm of d1b] (sel) {selector: admit $s_{i}$,\\discard $\mu_{i}$};
+\draw[ar] (d1)--(sel); \draw[ar] (d1b)--(sel); \draw[ar] (d1c)--(sel);
+\node[n,below=6mm of sel] {a raw measurement cannot inflate $S$};
+}
+
+\figpage{FIG.~2 -- Applicability Filtering Versus Abstention}{%
+\node[b] (sub) at (0,0) {subject};
+\node[b,below=10mm of sub] (eng) {determine engaged\\domains $A$};
+\node[g,right=10mm of eng] (app) {applicable: $s_{i}$ enters\\both numerator and veto};
+\node[r,right=10mm of eng] (inapp) {inapplicable: contributes\\nothing at all};
+\draw[ar] (sub)--(eng); \draw[ar] (eng)--(app); \draw[ar] (eng)--(inapp);
+\node[n,below=7mm of inapp] {abstention $\neq$ negative vote};
+}
+
+\figpage{FIG.~3 -- Weighted Geometric Mean With Veto}{%
+\node[b] (in) at (0,0) {quality signals\\$\{(w_{i},s_{i})\}_{i\in A}$};
+\node[g,below=10mm of in] (gm) {$S=\exp\!\left(\dfrac{\sum_{i\in A}w_{i}\ln s_{i}}{\sum_{i\in A}w_{i}}\right)$};
+\node[dm,below=11mm of gm] (vt) {$\exists\,i\in A:\;s_{i}\le\epsilon$ ?};
+\node[r,below=11mm of vt] (vz) {$S\leftarrow 0$};
+\node[g,below=11mm of gm,xshift=44mm] (out) {$S$ as computed};
+\draw[ar] (in)--(gm); \draw[ar] (gm)--(vt);
+\draw[ar] (vt)--node[above,font=\scriptsize]{yes} (out.south);
+\draw[ar] (vt)--(vz.north);
+\node[n,below=6mm of vz] {a single disqualified\\applicable domain vetoes};
+}
+
+\figpage{FIG.~4 -- Aggregation Comparison}{%
+\node[b] (vals) at (0,0) {$(0.99,\,0.97,\,0.00)$\\arithmetic mean $\approx 0.653$};
+\node[b,below=9mm of vals] (geo) {geometric mean $=0$};
+\node[r,below=9mm of geo] (vf) {veto fusion $=0$};
+\node[g,below=9mm of vf] (ok) {$(0.99,\,0.97,\,0.95)$\\all methods $\approx 0.97$};
+\node[n,below=8mm of ok] {methods agree when no domain\\is disqualified};
+\draw[ar] (vals)--(geo); \draw[ar] (geo)--(vf); \draw[ar] (vf)--(ok);
+\node[n,below=6mm of vals,xshift=0,yshift=6mm] {only veto preserves\\disqualifying force};
+}
+
+\end{document}

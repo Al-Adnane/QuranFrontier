@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-10-06" />
+  <title>The Mathematical Framework of QuranFrontier A Formal Treatment of Every Subsystem as Implemented</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    div.abstract {
+      margin: 2em 2em 2em 2em;
+      text-align: left;
+      font-size: 85%;
+    }
+    div.abstract-title {
+      font-weight: bold;
+      text-align: center;
+      padding: 0;
+      margin-bottom: 0.5em;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Mathematical Framework of QuranFrontier<br />
+<span>A Formal Treatment of Every Subsystem as Implemented</span></h1>
+<p class="date">2026-10-06</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>This document formalizes, in implementation-neutral mathematics,
+every subsystem of the QuranFrontier repository as implemented. Every
+definition, equation, and theorem is tied to code in the folder. File
+citations are in monospace. Nothing is executed; everything is read.
+Constructed by static reading of the repository.</p>
+</div>
+</header>
+<h1 id="notation-universe-and-method">Notation, Universe, and
+Method</h1>
+<div class="definition">
+<p><strong>Definition 1</strong> (Universe). Let <span
+class="math inline">\(F\)</span> be the set of files under the
+repository root. For each <span class="math inline">\(f\in F\)</span>
+let <span class="math inline">\(b(f)\)</span> be byte size, <span
+class="math inline">\(l(f)\)</span> line count, <span
+class="math inline">\(h(f)\)</span> SHA-256 hash. Let <span
+class="math inline">\(P\subset F\)</span> be Python files, <span
+class="math inline">\(J\subset F\)</span> JSON files, <span
+class="math inline">\(T\subset F\)</span> text files. Let <span
+class="math inline">\(M\subset P\)</span> be mathematical files. Let
+<span class="math inline">\(C_V\)</span> be 6,236 Quran verses, <span
+class="math inline">\(C_H\)</span> 15,152 hadith narrations, <span
+class="math inline">\(C_T\)</span> 50,000 tafsir entries
+(<code>corpus_conversation/corpus.py</code>).</p>
+</div>
+<div class="definition">
+<p><strong>Definition 2</strong> (Reading rule). “The code computes
+<span class="math inline">\(X\)</span> by formula <span
+class="math inline">\(\phi\)</span>” means the AST or literal source
+contains <span class="math inline">\(\phi\)</span> as operative
+expression. “The documentation declares equation <span
+class="math inline">\(e\)</span>” means the docstring contains <span
+class="math inline">\(e\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 3</strong> (Operators and calls). <span
+class="math inline">\(O\)</span> is the realized AST operator alphabet
+(22 members: mul, eq, sub, div, add, gt, lte, lt, pow, <span
+class="math inline">\(\dots\)</span>). <span
+class="math inline">\(K\)</span> is the realized math-call alphabet (40
+members, top: sum 1784, abs 1501, mean 764, sqrt 437, exp 390, log 385,
+<span class="math inline">\(\dots\)</span>).</p>
+</div>
+<h1 id="layer-1-base-measure-spaces">Layer 1 — Base Measure Spaces</h1>
+<h2 id="repository-measure-space-unified_modelcore.py">Repository
+measure space (<code>unified_model/core.py</code>)</h2>
+<div class="definition">
+<p><strong>Definition 4</strong> (File measure). <span
+class="math inline">\(\mu(S)=\sum_{f\in S}b(f)\)</span> for <span
+class="math inline">\(S\subseteq F\)</span>. <span
+class="math inline">\((F,2^F,\mu)\)</span> is a measure space with total
+mass <span class="math inline">\(B=\mu(F)\)</span>. Measured: <span
+class="math inline">\(|F|=4696\)</span>, <span
+class="math inline">\(B=4{,}705{,}545{,}068\)</span> bytes.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 5</strong> (Normalized measure). <span
+class="math inline">\(P(f)=b(f)/B\)</span>. Then <span
+class="math inline">\(\sum_f P(f)=1\)</span> when <span
+class="math inline">\(B&gt;0\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 6</strong> (Layer partition).
+<code>RepositoryModel</code> partitions <span
+class="math inline">\(F\)</span> into seven layers by top-level
+directory prefix. Layer measures sum to <span
+class="math inline">\(B\)</span>.</p>
+</div>
+<div class="lemma">
+<p><strong>Lemma 1</strong> (Partition). Layer measures sum to <span
+class="math inline">\(B\)</span>: <span
+class="math inline">\(|\sum_{\text{layers}}-B|&lt;10^{-9}\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 7</strong> (Pushforward expectation). For <span
+class="math inline">\(g:F\to\mathbb{R}\)</span>, <span
+class="math inline">\(E[g]=\sum_f P(f)g(f)\)</span>.</p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 1</strong> (Cardinality). <span
+class="math inline">\(|F|=4696\)</span>: 4170 code (4150 Python), 340
+data (339 JSON + 1 SQLite), 85 text, 101 listed-but-gone. Python density
+<span class="math inline">\(\rho=4150/4696\approx 0.8837\)</span>.</p>
+</div>
+<h2 id="corpus-measure-spaces">Corpus measure spaces</h2>
+<div class="definition">
+<p><strong>Definition 8</strong> (Corpus sets). <span
+class="math inline">\(V\)</span> = verses, <span
+class="math inline">\(H\)</span> = hadith, <span
+class="math inline">\(Tf\)</span> = tafsir. <span
+class="math inline">\(|V|=6236\)</span>, <span
+class="math inline">\(|H|=15152\)</span>, <span
+class="math inline">\(|Tf|=50000\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 9</strong> (Normalization map). <span
+class="math inline">\(\mathrm{normalize}=\mathrm{lowercase}\circ\mathrm{fold}_{\mathrm{alif}}\circ\mathrm{strip}_{\mathrm{diac}}\circ\mathrm{NFKC}\)</span>,
+tokenizer <span class="math inline">\(\mathrm{WORD\_RE}=[\backslash
+w\u0600\text{--}\u06FF]+\)</span>. Stopword set <span
+class="math inline">\(SW\)</span> (66 forms) removed before scoring.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 10</strong> (Arabic stem). <span
+class="math inline">\(\mathrm{arabic\_stem}(t)\)</span> strips one
+longest-matching prefix then one suffix, only if <span
+class="math inline">\(\geq 3\)</span> chars remain. Idempotent
+retraction, not a root extractor.</p>
+</div>
+<h1 id="fiqh-mathematics-rule-tier">Fiqh Mathematics (RULE tier)</h1>
+<h2 id="faraid-qf_corefiqhfaraid.py">Faraid
+(<code>qf_core/fiqh/faraid.py</code>)</h2>
+<div class="definition">
+<p><strong>Definition 11</strong> (Fixed shares, Quran 4:11–12, 4:176).
+All in exact <span class="math inline">\(\mathbb{Q}\)</span>: husband
+<span class="math inline">\(1/4\)</span> if children else <span
+class="math inline">\(1/2\)</span>; wives share <span
+class="math inline">\(1/8|1/4\)</span> divided per wife; mother <span
+class="math inline">\(1/6\)</span> if children or siblings <span
+class="math inline">\(\geq 2\)</span> else <span
+class="math inline">\(1/3\)</span>; father <span
+class="math inline">\(1/6\)</span>; daughters-only <span
+class="math inline">\(1/2\)</span> or <span
+class="math inline">\(2/3\)</span>; sisters-only <span
+class="math inline">\(1/2|2/3\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 12</strong> (Awl, Asaba, Radd). Awl: <span
+class="math inline">\(s=\sum s_i\)</span>. If <span
+class="math inline">\(s&gt;1\)</span>, <span
+class="math inline">\(s_i\mapsto s_i/s\)</span>. Asaba 2:1: if <span
+class="math inline">\(s\leq 1\)</span>, <span
+class="math inline">\(r=1-s\)</span>, units <span
+class="math inline">\(=2\cdot\mathrm{sons}+\mathrm{daughters}\)</span>,
+son gets <span class="math inline">\(2r/\mathrm{units}\)</span>. Radd:
+<span class="math inline">\(s_i\mapsto
+s_i+r(s_i/\mathrm{pool})\)</span>.</p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 2</strong> (Conservation). Every output has total
+fraction <span class="math inline">\(1\)</span>. Proof by cases
+awl/asaba/radd.</p>
+</div>
+<h2 id="zakat-gharar-kaffara-rahn">Zakat, Gharar, Kaffara, Rahn</h2>
+<div class="definition">
+<p><strong>Definition 13</strong> (Zakat obligation). <span
+class="math inline">\(\mathrm{NISAB}=85\times
+p_{\mathrm{gold}}\)</span>, <span
+class="math inline">\(\mathrm{due}(w)=0.025w\cdot\mathbf{1}[w&gt;\mathrm{nisab}]\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 14</strong> (Gini). For <span
+class="math inline">\(x\in\mathbb{R}^n_+\)</span>, <span
+class="math inline">\(\mu=\bar x\)</span>: <span
+class="math display">\[\begin{equation}
+G(x)=\frac{\sum_{i,j}|x_i-x_j|}{2n^2\mu},\quad G=0\text{ if }n=0\text{
+or }\mu=0.
+\end{equation}\]</span> <span class="math inline">\(G\in[0,1]\)</span>;
+<span class="math inline">\(G=0\)</span> iff all equal. Purification:
+<span
+class="math inline">\(\mathrm{after}_i=w_i-0.025w_i\mathbf{1}[w_i&gt;\mathrm{nisab}]\)</span>.</p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 3</strong> (Zakat never worsens inequality). <span
+class="math inline">\(G_{\mathrm{after}}\leq
+G_{\mathrm{before}}\)</span>, since the levy compresses only the upper
+tail.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 15</strong> (Gharar score). <span
+class="math inline">\(u=\mathrm{unspecified}/\mathrm{total}\)</span>,
+<span class="math inline">\(d=\min(1,\sigma/\mathrm{mean})\)</span>:
+<span class="math display">\[\begin{equation}
+\mathrm{score}=w\,u+(1-w)d.
+\end{equation}\]</span> Grades: <span class="math inline">\(\leq
+0.15\)</span> yasir; <span class="math inline">\(\leq 0.40\)</span>
+mutawassit; else fahish.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 16</strong> (Kaffara chains). Oath (5:89), zihar
+(58:3–4), homicide (4:92). Affordable <span
+class="math inline">\(t\)</span> iff resources <span
+class="math inline">\(\geq\)</span> required. Prescribe first affordable
+primary, else fallback.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 17</strong> (Rahn predicate, 2:283). <span
+class="math inline">\(\mathrm{ltv}=\mathrm{debt}/\mathrm{collateral}\)</span>;
+valid iff <span class="math inline">\(\mathrm{ltv}\leq
+1\wedge\mathrm{qabd}\wedge\neg\mathrm{riba}\)</span>.</p>
+</div>
+<h1 id="practice-geodesy-and-worship-computation">Practice Geodesy and
+Worship Computation</h1>
+<div class="definition">
+<p><strong>Definition 18</strong> (Qibla bearing). With <span
+class="math inline">\(\phi_1,\lambda_1\)</span> user, <span
+class="math inline">\(\phi_2,\lambda_2\)</span> Kaaba (21.4225,
+39.8262), <span
+class="math inline">\(\Delta\lambda=\lambda_2-\lambda_1\)</span>: <span
+class="math display">\[\begin{equation}
+y=\sin\Delta\lambda\cos\phi_2,\quad
+x=\cos\phi_1\sin\phi_2-\sin\phi_1\cos\phi_2\cos\Delta\lambda,
+\end{equation}\]</span> <span
+class="math inline">\(\mathrm{bearing}=(\deg(\mathrm{atan2}(y,x))+360)\bmod
+360\)</span>. <span class="math display">\[\begin{equation}
+a=\sin^2\frac{\Delta\phi}{2}+\cos\phi_1\cos\phi_2\sin^2\frac{\Delta\lambda}{2},\quad
+d=2R\asin\sqrt{a},\ R=6371.
+\end{equation}\]</span></p>
+</div>
+<h1 id="audit-engines-engine-tier">Audit Engines (ENGINE tier)</h1>
+<div class="definition">
+<p><strong>Definition 19</strong> (Claim provenance). <span
+class="math inline">\(\mathrm{path\_conf}_i=\min(a_ir_ic_iv_i,1.0)\)</span>,
+<span class="math inline">\(v_i=1.05\)</span> if verified. Verdict by
+mean: HIGH <span class="math inline">\(\geq 0.80\)</span>, MEDIUM <span
+class="math inline">\(\geq 0.55\)</span>, LOW <span
+class="math inline">\(\geq 0.30\)</span>, else UNSUPPORTED.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 20</strong> (Reasoning audit). Chain <span
+class="math inline">\(\prod_j \mathrm{conf}_j\)</span>. TRUSTWORTHY
+<span class="math inline">\(\geq 0.70\)</span>, REVIEW <span
+class="math inline">\(\geq 0.40\)</span>, else REJECT.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 21</strong> (Interpretation scanner). Penalty
+<span class="math inline">\(c_j:=\max(0,c_j-0.05k)\)</span> for <span
+class="math inline">\(k\)</span> contradictors; unsupported <span
+class="math inline">\(c_j:=0.6c_j\)</span>. Consensus: STRONG if <span
+class="math inline">\(\max&gt;0.90\)</span>; MODERATE if <span
+class="math inline">\(\max&gt;0.70\wedge\mathrm{dis}&lt;0.20\)</span>;
+WEAK if <span class="math inline">\(\mathrm{dis}&lt;0.30\)</span>; else
+CONTESTED. Focus <span class="math inline">\(=1-H/H_{\max}\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 22</strong> (Structural analogy). <span
+class="math display">\[\begin{equation}
+\mathrm{sim}=0.4\frac{|\mathrm{map}|}{\max(|V_s|,|V_t|)}+0.4\frac{|\mathrm{ematch}|}{|E_s|}+0.2\frac{\mathrm{exact}}{|\mathrm{ematch}|}.
+\end{equation}\]</span></p>
+</div>
+<h1 id="retrieval-and-language-mathematics">Retrieval and Language
+Mathematics</h1>
+<div class="definition">
+<p><strong>Definition 23</strong> (TF-IDF). <span
+class="math inline">\(\mathrm{idf}(t)=\log(N_{\mathrm{docs}}/(1+\mathrm{df}(t)))+1\)</span>,
+L2-normalized. <span class="math inline">\(\mathrm{sim}(q,d)=\langle
+q,d\rangle\)</span> plus <span class="math inline">\(+10.0\)</span>
+exact phrase, <span class="math inline">\(+0.9\)</span> Latin hit, <span
+class="math inline">\(+1.2\)</span> Arabic hit.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 24</strong> (Embeddings). AraBERT 768-dim. Cosine
+<span class="math inline">\(\cos(u,v)=\langle
+u,v\rangle/(\|u\|\|v\|)\)</span>. Threshold <span
+class="math inline">\(0.7\)</span>, top-<span
+class="math inline">\(k=10\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 25</strong> (Morphology Jaccard). <span
+class="math inline">\(\mathrm{sim}=|\mathrm{tri}(s_1)\cap\mathrm{tri}(s_2)|/|\mathrm{tri}(s_1)\cup\mathrm{tri}(s_2)|\)</span>.</p>
+</div>
+<h1 id="verification-mathematics">Verification Mathematics</h1>
+<div class="definition">
+<p><strong>Definition 26</strong> (Qiraat BFT). <span
+class="math inline">\(n=\mathrm{traditions}\times\mathrm{transmitters}\)</span>
+(10<span class="math inline">\(\times\)</span>2=20). <span
+class="math inline">\(f=\lfloor(n-1)/3\rfloor\)</span>. Certified iff
+<span class="math inline">\(n-\mathrm{agreeing}\leq f\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 27</strong> (Hash integrity). SHA-256 per entry;
+master hash recomputation; PASSED/FAILED + TAMPERING verdict.</p>
+</div>
+<h1 id="comparative-logic-networks">Comparative Logic Networks</h1>
+<div class="definition">
+<p><strong>Definition 28</strong> (Catuskoti 4-valued). Values <span
+class="math inline">\(\{T,F,B,N\}\)</span>. Contradictory iff <span
+class="math inline">\(t&gt;0.5\wedge f&gt;0.5\)</span>. NOT fixes <span
+class="math inline">\(B,N\)</span>. No ex falso.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 29</strong> (Jain 7-valued). Saptabhangi simplex;
+indeterminacy <span class="math inline">\(=-\sum p\log p\)</span>.
+Non-absolutist iff absolutism <span
+class="math inline">\(&lt;0.5\)</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 30</strong> (I Ching 64-hexagram). Index <span
+class="math inline">\(\sum b_j2^j\in 0..63\)</span>. Markov walk on
+hypercube <span class="math inline">\(Q_6\)</span> (64 vertices, 192
+edges).</p>
+</div>
+<h1 id="solvers">Solvers</h1>
+<div class="definition">
+<p><strong>Definition 31</strong> (SMT deontic). Ruling strength in
+<span class="math inline">\([0,1]\)</span>. Conflict threshold <span
+class="math inline">\(0.3\)</span>; Kahn propagation; interval
+tightening. Deontic scale <span class="math inline">\(1.0\)</span> wajib
+<span class="math inline">\(\dots\)</span> <span
+class="math inline">\(0.0\)</span> haram.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 32</strong> (Maqasid Pareto). Weights din <span
+class="math inline">\(1.0\)</span>, nafs <span
+class="math inline">\(0.9\)</span>, aql <span
+class="math inline">\(0.85\)</span>, mal <span
+class="math inline">\(0.75\)</span>, ird <span
+class="math inline">\(0.7\)</span>. Population 30, generations 50,
+mutation <span class="math inline">\(0.1\)</span>. Non-dominated filter
+on 5 objectives.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 33</strong> (Bayesian naskh). <span
+class="math inline">\(\mathrm{naskh\_prob}=\min(1,H/\log k)\)</span>,
+occurred iff <span class="math inline">\(&gt;0.5\)</span>. Chain
+recursion success w.p. <span class="math inline">\(0.95\)</span>.</p>
+</div>
+<h1 id="strategic-fusion">Strategic Fusion</h1>
+<div class="definition">
+<p><strong>Definition 34</strong> (Six-discipline fusion). <span
+class="math display">\[\begin{equation}
+\mathrm{overall}=0.20L+0.20\mathrm{Light}+0.15\mathrm{Shi}+0.15\mathrm{Lel}+0.15\mathrm{Tan}+0.15\mathrm{Fri}.
+\end{equation}\]</span> STRONG <span class="math inline">\(\geq
+0.85\)</span>, MODERATE <span class="math inline">\(\geq 0.70\)</span>,
+WEAK <span class="math inline">\(\geq 0.50\)</span>, else
+INDEFENSIBLE.</p>
+</div>
+<h1 id="science-models-model-tier">Science Models (MODEL tier)</h1>
+<div class="definition">
+<p><strong>Definition 35</strong> (QSM functor). <span
+class="math inline">\(\mathrm{compute\_with\_corpus}=\mathrm{compute}\circ\mathrm{enrich}\)</span>.
+Reader-functor: enrich extends environment, compute is pure fiber
+map.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 36</strong> (Realized primitives). <span
+class="math inline">\(H(p)=-\sum p_i\log p_i\)</span>; <span
+class="math inline">\(\chi=\sum(-1)^n|C_n|\)</span>, balance <span
+class="math inline">\(=e^{-|\chi|}\)</span>; Kuramoto <span
+class="math inline">\(r=|\mathrm{mean}\,e^{i\theta}|\)</span>; plus
+cosine, Gini, confidence product.</p>
+</div>
+<h1 id="neuro-symbolic-systems">Neuro-Symbolic Systems</h1>
+<div class="definition">
+<p><strong>Definition 37</strong> (UCCL). Loss <span
+class="math inline">\(=1.0\,\mathrm{MSE}+0.5\,\mathrm{unity}+0.2\,\mathrm{ijaz}\)</span>.
+Dims embed 512, goal 64, behavior 256.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 38</strong> (RQL + hypergraph).
+scan/filter/traverse/project; conjunctive graph queries with transitive
+closure.</p>
+</div>
+<h1 id="evaluation">Evaluation</h1>
+<div class="definition">
+<p><strong>Definition 39</strong> (QFBench). 8 tracks; shuffle seed 99;
+accuracy, calibration, grounding rate in <span
+class="math inline">\([0,1]\)</span>.</p>
+</div>
+<h1 id="unified-fusion-four-layer-operator-algebra">Unified Fusion:
+Four-Layer Operator Algebra</h1>
+<div class="definition">
+<p><strong>Definition 40</strong> (Fusion). Scalar <span
+class="math inline">\(=\)</span> geometric mean of quality signals,
+clipped <span class="math inline">\([0,1]\)</span>. Fuse <span
+class="math inline">\(=\exp(\sum w\log s/\sum w)\)</span>; if any <span
+class="math inline">\(s\leq 10^{-12}\)</span> return 0. Coverage <span
+class="math inline">\(=|\mathrm{results}|/|\mathrm{active}|\)</span>.</p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 4</strong> (Boundedness, weakest-link). Fused <span
+class="math inline">\(\in[0,1]\)</span>; any applicable <span
+class="math inline">\(0\)</span> forces fused <span
+class="math inline">\(0\)</span>.</p>
+</div>
+<h1
+id="meta-mathematics-ledger-content-map-compendium-complexity">Meta-Mathematics:
+Ledger, Content Map, Compendium, Complexity</h1>
+<div class="definition">
+<p><strong>Definition 41</strong> (Ledger). Enumeration <span
+class="math inline">\(O(|F|)\)</span>; parse <span
+class="math inline">\(O(L)\)</span>; data <span
+class="math inline">\(O(D)\)</span>; total <span
+class="math inline">\(O(|F|+L+D)\)</span>. Measured 4696 files, 0
+errors, 16265 math functions, 58792 expressions.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 42</strong> (Content map). 3656 models, 790
+frameworks, 58772 equations. Entropy bound <span
+class="math inline">\(H(P)\leq\log|F|=8.4545\)</span> nats, measured
+<span class="math inline">\(7.3150\)</span>.</p>
+</div>
+<h1 id="epistemic-tiers-and-what-is-not-proven">Epistemic Tiers and What
+Is NOT Proven</h1>
+<p>RULE, VERIFY, ENGINE, MODEL, LOGIC, PRACTICE. This framework does NOT
+establish correctness of any model, exhaustiveness of discipline
+assignment, correspondence to religious content, inventory completeness,
+optimality, or any religious claim.</p>
+<h1 id="symbol-table">Symbol Table</h1>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(F,P,J,T,M\)</span></td>
+<td style="text-align: left;">files; python; json; text; math files</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(B,P(f)\)</span></td>
+<td style="text-align: left;">total mass; normalized measure</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(H\)</span></td>
+<td style="text-align: left;">Shannon entropy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(G\)</span></td>
+<td style="text-align: left;">Gini</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(f\)</span></td>
+<td style="text-align: left;">BFT bound <span
+class="math inline">\(\lfloor(n-1)/3\rfloor\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(r\)</span></td>
+<td style="text-align: left;">Kuramoto order</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(\chi,\beta_k\)</span></td>
+<td style="text-align: left;">Euler; Betti</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(U\)</span></td>
+<td style="text-align: left;">unified fusion map</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 id="file-to-section-index">File-to-Section Index</h1>
+<p>Secs 1–14 map to <code>unified_model/</code>, <code>qf_core/</code>,
+<code>products/</code>, <code>science/</code>, <code>traditions/</code>,
+<code>nomos/</code>, <code>bulma_engine/</code>,
+<code>benchmark/</code>, <code>math_ledger/</code>,
+<code>math_content/</code> as listed in the source markdown.</p>
+<div class="thebibliography">
+<p><span>9</span> Quran 2:144, 2:283, 4:11–12, 4:92, 4:176, 5:89, 9:103,
+58:3–4.</p>
+</div>
+</body>
+</html>

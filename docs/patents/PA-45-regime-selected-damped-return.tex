@@ -1,0 +1,138 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-45}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-45}{REGIME-SELECTED DAMPED RETURN WITH A LYAPUNOV CERTIFICATE AND A RETURN SCORE}{Closed form is selected by damping ratio, a Lyapunov value certifies stability, and return is scored.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries REGIME-SELECTED DAMPED RETURN WITH A LYAPUNOV CERTIFICATE AND A RETURN SCORE\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to analysis of perturbed dynamical states, and more particularly to a method computing the state of a damped second-order system at a specified time by selecting one of four closed-form regimes from the damping ratio, computing a quadratic Lyapunov value at that state, certifying stability from the sign of the damping ratio together with a non-positivity check on the time derivative of the Lyapunov value, and reporting a return score expressing the fraction of the initial displacement recovered.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum A perturbed state that should return to equilibrium is commonly assessed by sampling it at one instant and comparing the sample against a threshold. That reports where the state happens to be, not whether it is returning: a state near equilibrium that is moving away and a state near equilibrium that is moving back are indistinguishable to such a test.
+\pnum Integrating the governing equation numerically is the usual way to obtain both position and velocity, but the second-order damped system has a closed form in each of its four regimes, and selecting the regime from the damping ratio costs a comparison rather than a time-stepping loop. Prior tools that do report a closed form select it by external configuration rather than from the damping ratio itself, so a mistyped regime silently produces a wrong state instead of being derived from the parameters that determine it.
+\pnum Stability of the return is a separate question from where the state is. A quadratic Lyapunov candidate whose value is positive and whose time derivative is non-positive establishes that perturbations are damped, but prior reporting supplies either the candidate value or a stability assertion, not the value together with a checked derivative sign and the parameters under which the assertion holds.
+\pnum A need exists for a method that derives the regime from the damping ratio, evaluates the closed form for that regime, computes the Lyapunov value and its time derivative, certifies stability only when both the sign condition and the derivative condition hold, and reports a normalised return score alongside the certificate.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for analysing a perturbed dynamical state, the method comprising: receiving an initial displacement, an initial velocity, a natural frequency, a damping ratio and an elapsed time; selecting a closed-form regime from the damping ratio, the regimes being an undamped regime, an underdamped regime, a critically damped regime and an overdamped regime; computing a position and a velocity at the elapsed time under the selected regime; computing a quadratic Lyapunov value as one half times the natural frequency squared times the position squared plus one half times the velocity squared; computing a Lyapunov time derivative as negative two times the damping ratio times the natural frequency times the velocity squared; and certifying stability when the damping ratio is positive and the Lyapunov time derivative is not positive.
+\pnum In the same method, the regime selection compares the damping ratio against zero and against one, so that the undamped, underdamped, critically damped and overdamped regimes are distinguished without operator configuration.
+\pnum In the same method, the method further comprises computing a return score as one minus an absolute value of the position at the elapsed time divided by an absolute value of the initial displacement, clamped to the interval from zero to one.
+\pnum In the same method, the method further comprises verifying that the Lyapunov value is non-negative and that the return score lies in the stated interval, suppressing the certificate when either verification fails.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of regime selection from the damping ratio according to some embodiments.
+\pnum FIG.~2 is a diagram of lyapunov value and derivative sign according to some embodiments.
+\pnum FIG.~3 is a diagram of return score with bounds according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Regime.} One of undamped, underdamped, critically damped or overdamped, selected by comparing the damping ratio against zero and against one. Selection is derived from the parameters, not configured by an operator.
+\pnum \textbf{Position and velocity.} Evaluated at the elapsed time under the selected closed form, so no time-stepping loop is required.
+\pnum \textbf{Lyapunov value $V$.} $\tfrac{1}{2}\omega^{2}x^{2}+\tfrac{1}{2}v^{2}$, positive wherever the state is not exactly at equilibrium.
+\pnum \textbf{Lyapunov derivative $\dot{V}$.} $-2\zeta\omega v^{2}$, which is non-positive exactly when the damping ratio is non-negative.
+\pnum \textbf{Return score.} One minus the magnitude of the current position over the magnitude of the initial displacement, clamped to the unit interval.
+
+\subsection{2. Regime Selection (FIG. 1)}
+\pnum Referring to FIG. 1, an analyser 100 comprises a parameter receiver 110, a regime selector 120, an evaluator 130, a certificate unit 140 and a scorer 150. The selector compares the damping ratio against zero to identify the undamped case, then against one to separate underdamped from critically damped, with the remaining case overdamped. Because the selection is derived from the received damping ratio, a parameter that changes regime changes the evaluated closed form automatically.
+
+\subsection{3. Lyapunov Certificate (FIG. 2)}
+\pnum The certificate unit evaluates the quadratic candidate at the computed state and evaluates its time derivative. The derivative is negative two times the damping ratio times the natural frequency times the velocity squared, so its sign is determined by the damping ratio alone. The certificate is issued only when the damping ratio is positive and the derivative is not positive, which is both conditions stated together rather than one standing in for the other.
+
+\subsection{4. Return Score (FIG. 3)}
+\pnum The scorer divides the current position magnitude by the initial displacement magnitude and subtracts from one, then clamps to the unit interval. Clamping is what makes an overshoot past equilibrium report zero rather than a negative value, and the guard branch handles a zero initial displacement by returning the top of the range. The score is released together with the Lyapunov value, its derivative and the certificate, and is suppressed if the Lyapunov value is negative or the score falls outside the interval.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt closed-form solutions, damping analysis, or stability theory in the abstract. They recite a specific machine: a classifier selecting one of a plurality of closed forms from a computed damping ratio, a Lyapunov computer evaluating a candidate function over the system's states, a certificate module declaring stability only where that evaluation satisfies a stored condition, and a return scorer measuring the system's return under the certified form.
+\pnum The result is an improvement over selection by damping ratio alone. Choosing a form from the ratio yields a candidate with no evidence that the system it describes is stable, and a form that fails would be discovered only in operation; the Lyapunov evaluation runs before the form is used and the certificate is written, so stability is an established fact on the record rather than an assumption of the selection rule. The return score is computed against the certified form, so it describes that form specifically.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum With unit natural frequency, damping ratio one, unit initial displacement, zero initial velocity and elapsed time five, the selector chooses the critically damped branch, the closed form returns a position close to zero, and the return score is close to one. The Lyapunov value is positive, the derivative is non-positive because the damping ratio is positive, and the certificate is issued. Repeating with damping ratio zero selects the undamped branch, the position oscillates, the derivative is zero, and the certificate is withheld because the ratio is not positive, while the return score still reports how much of the displacement has been recovered at that instant.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the return score is evaluated at a plurality of elapsed times and the sequence of scores is reported, so that the trajectory of the return is visible rather than a single instant of it.
+\pnum In an embodiment, a target return score is supplied and the earliest elapsed time at which the score meets it is computed by bisection over the same closed form, giving a time-to-recovery figure without integration.
+\pnum In an embodiment, the certificate is cached with the damping ratio and natural frequency that produced it, so repeated analyses at the same parameters reuse the certificate while a changed parameter forces recomputation.
+
+\subsection{Technical Advantages}
+\pnum The regime is derived from the damping ratio, so a parameter change cannot leave the evaluator on the wrong closed form.
+\pnum Both certificate conditions are stated and checked together, rather than a stability assertion standing in for the derivative sign.
+\pnum The clamped return score is comparable across runs and handles the zero-displacement input without a division error.
+
+\claimantitle{%
+\item A computer-implemented method for analysing a perturbed dynamical state, the method comprising: receiving an initial displacement, an initial velocity, a natural frequency, a damping ratio and an elapsed time; selecting a closed-form regime from the damping ratio, the regimes being an undamped regime, an underdamped regime, a critically damped regime and an overdamped regime; computing a position and a velocity at the elapsed time under the selected regime; computing a quadratic Lyapunov value as one half times the natural frequency squared times the position squared plus one half times the velocity squared; computing a Lyapunov time derivative as negative two times the damping ratio times the natural frequency times the velocity squared; and certifying stability when the damping ratio is positive and the Lyapunov time derivative is not positive.
+
+\item The method of claim 1, wherein the regime selection compares the damping ratio against zero and against one, so that the four regimes are distinguished without operator configuration.
+
+\item The method of claim 1, further comprising computing a return score as one minus an absolute value of the position at the elapsed time divided by an absolute value of the initial displacement, clamped to the interval from zero to one.
+
+\item The method of claim 3, further comprising verifying that the Lyapunov value is non-negative and that the return score lies in the stated interval, and suppressing the certificate when either verification fails.
+
+\item The method of claim 3, wherein when the initial displacement has zero magnitude the return score is set to the top of the interval rather than dividing by zero.
+
+\item The method of claim 1, wherein the position and the velocity are obtained from the selected closed form, so that no time-stepping loop is required to reach the elapsed time.
+
+\item The method of claim 1, further comprising reporting the certificate together with the damping ratio and the natural frequency under which it was issued, so the conditions of the certificate travel with it.
+
+\item A dynamical analysis system comprising a parameter receiver, a regime selector, an evaluator, a certificate unit and a scorer, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for analysing a perturbed dynamical state are disclosed. A damping ratio selects one of four closed-form regimes without operator configuration, the position and velocity at an elapsed time are evaluated in that regime, a quadratic Lyapunov value and its time derivative are computed, stability is certified only when the damping ratio is positive and the derivative is non-positive, and a clamped return score is released with the certificate after bound verification.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Regime Selection From the Damping Ratio}{%
+\node[b] (p) at (0,0) {parameters $\omega$, $\zeta$, $x_{0}$, $v_{0}$, $t$};
+\node[dm,below=9mm of p] (c1) {$\zeta = 0$?};
+\node[dm,below=9mm of c1] (c2) {$\zeta < 1$?};
+\node[dm,below=9mm of c2] (c3) {$\zeta = 1$?};
+\node[g,below=9mm of c3] (od) {overdamped regime};
+\node[r,right=16mm of c3] (cd) {critically damped};
+\node[r,left=16mm of c2] (ud) {underdamped};
+\node[r,left=16mm of c1] (un) {undamped};
+\draw[ar] (p)--(c1); \draw[ar] (c1)--node[left,font=\scriptsize]{yes} (un);
+\draw[ar] (c1)--node[right,font=\scriptsize]{no} (c2);
+\draw[ar] (c2)--node[left,font=\scriptsize]{yes} (ud);
+\draw[ar] (c2)--node[right,font=\scriptsize]{no} (c3);
+\draw[ar] (c3)--node[right,font=\scriptsize]{yes} (cd);
+\draw[ar] (c3)--node[right,font=\scriptsize]{no} (od);
+}
+
+\figpage{FIG.~2 -- Lyapunov Value and Derivative Sign}{%
+\node[b] (st) at (0,0) {state at time $t$: $x(t)$, $v(t)$};
+\node[g,below=9mm of st] (V) {$V=\tfrac{1}{2}\omega^{2}x^{2}+\tfrac{1}{2}v^{2}$};
+\node[g,below=9mm of V] (dV) {$\dot{V}=-2\zeta\omega v^{2}$};
+\node[dm,below=9mm of dV] (ck) {$\zeta>0$ and $\dot{V}\leq 0$?};
+\node[g,below=9mm of ck] (yes) {stability certified};
+\node[r,right=15mm of ck] (no) {no certificate issued};
+\draw[ar] (st)--(V); \draw[ar] (V)--(dV); \draw[ar] (dV)--(ck);
+\draw[ar] (ck)--(yes); \draw[ar] (ck)--node[above,font=\scriptsize]{fail} (no);
+}
+
+\figpage{FIG.~3 -- Return Score With Bounds}{%
+\node[b] (x0) at (0,0) {initial displacement $x_{0}$};
+\node[g,below=9mm of x0] (xt) {position $x(t)$ at elapsed time};
+\node[dm,below=9mm of xt] (rs) {score $=1-|x(t)|/|x_{0}|$};
+\node[dm,below=9mm of rs] (cl) {clamp to $[0,1]$};
+\node[g,below=9mm of cl] (out) {release score with $V$, $\dot{V}$, certificate};
+\node[r,right=15mm of cl] (bad) {suppress if $V<0$ or score out of range};
+\draw[ar] (x0)--(xt); \draw[ar] (xt)--(rs); \draw[ar] (rs)--(cl);
+\draw[ar] (cl)--(out); \draw[ar] (cl)--node[above,font=\scriptsize]{fail} (bad);
+}
+
+\end{document}

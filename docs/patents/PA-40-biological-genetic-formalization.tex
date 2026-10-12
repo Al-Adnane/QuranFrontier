@@ -1,0 +1,123 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-40}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-40}{TRACEABLE FORMALIZATION OF BIOLOGICAL PROCESS DESCRIPTIONS INTO EXECUTABLE MODELS}{Turns textual process descriptions into parameterised models with span-level provenance and a coverage score.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries TRACEABLE FORMALIZATION OF BIOLOGICAL PROCESS DESCRIPTIONS INTO EXECUTABLE MODELS\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to formal methods for textual process descriptions, and more particularly to a method that extracts a biological process description from a source text, compiles it into a parameterised executable model such as a reaction network or state machine, records a provenance link from every model element back to the source span that licensed it, and computes a coverage score comparing model structure against the described structure.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Source texts describe processes in natural language: stages in sequence, conditions, transformations of material. Turning such a description into a formal model is usually done by hand, and the resulting model detaches from its source: no record shows which phrase licensed which transition or parameter, so a reader cannot verify that the model says only what the text says.
+\pnum Without provenance, two problems follow. Interpretation is invisible: a modeller's assumption is indistinguishable from an explicit statement of the text. And there is no completeness measure: nothing reports what the model failed to capture, so omission is as silent as over-reading.
+\pnum A need exists for a compilation method that carries a provenance link from every element of the generated model to the source span that licensed it, and that computes a coverage score comparing the model's structure against the structure described in the text, reporting both what is licensed and what is missing.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for formalizing a process description from a source text, the method comprising: extracting from the text a structured description comprising stages, transitions between stages, conditions, and material entities; compiling the structured description into a parameterised executable model whose states correspond to stages and whose transitions correspond to described transformations; recording for each model element a provenance link to the source span that licensed it; and computing a coverage score comparing the model's structure against the structured description, reporting the model together with the provenance links and the coverage score.
+\pnum In the same method, model elements lacking a source span are marked as inferred rather than described, and are reported in a separate list, so that assumption is distinguishable from statement.
+\pnum In the same method, the coverage score is the fraction of described stages and transitions that have a corresponding element in the model, reported with the specific omissions identified.
+\pnum In the same method, the executable model is simulated from an initial state, and the simulation trajectory is checked against the described ordering of stages, discrepancies being reported as conflicts between model behaviour and text.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of extraction and compilation with provenance according to some embodiments.
+\pnum FIG.~2 is a diagram of coverage score and omission report according to some embodiments.
+\pnum FIG.~3 is a diagram of simulation checked against described ordering according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Structured description.} The extracted account of a process: stages, transitions, conditions, and material entities.
+\pnum \textbf{Provenance link.} A pointer from a model element to the source span that licensed it.
+\pnum \textbf{Inferred element.} A model element with no licensing span, marked as such and listed separately.
+\pnum \textbf{Coverage score.} Fraction of described stages and transitions having a corresponding model element.
+
+\subsection{2. Extraction and Compilation (FIG. 1)}
+\pnum Referring to FIG. 1, stages, transitions, conditions, and entities are extracted from the source spans and compiled into an executable model: states correspond to stages and arcs to described transformations. Every element retains a provenance link to its licensing span, so the model can be audited against the text element by element.
+
+\subsection{3. Coverage and Omission Reporting (FIG. 2)}
+\pnum Referring to FIG. 2, described structure and model structure are compared, and coverage is the fraction matched. Unmatched described elements are listed as omissions with their spans, so incompleteness is reported rather than silent; elements present in the model but lacking a span are separately marked as inferred.
+
+\subsection{4. Simulation Checked Against Text (FIG. 3)}
+\pnum Referring to FIG. 3, the compiled model is simulated from an initial state and the observed ordering of stages is compared against the ordering described in the text. Discrepancies are reported as conflicts, catching models whose behaviour departs from the source even when every element individually has provenance.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt simulation, parsing, or provenance tracking in the abstract. They recite a specific machine: a parser extracting a process description from source text, a parameteriser assigning each model parameter the span of text it was derived from, a coverage scorer computing the fraction of source spans consumed by the model, a simulator executing the parameterised model, and a checker comparing the simulated output against the source description.
+\pnum The result is an improvement over an untraceable hand-built model. A model constructed without provenance cannot say which parameter rests on which sentence, so an omission is undetectable; because every parameter carries its span, an uncovered span is written by the coverage scorer and named. The checker then compares simulation against text, so a discrepancy is reported with both sources in hand rather than discovered in deployment.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A passage describing a five-stage process with four transitions and two conditions is extracted. Compilation yields a state machine with five states and four arcs, all carrying provenance; one arc required an assumed direction and is marked inferred. Coverage is 1.0 for stages and 1.0 for transitions, with the inferred arc listed separately. Simulation produces an ordering in which stage four precedes stage three, conflicting with the described order, and the conflict is reported with both spans, prompting revision of the inferred arc.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the executable model is a state machine, and simulation checks that every reachable state sequence respects the described partial order of stages.
+\pnum In an embodiment, the structured description is additionally rendered as a machine-readable schema, so the extraction itself can be reviewed without reading the generated model.
+
+\subsection{Technical Advantages}
+\pnum Every model element is auditable against its licensing span, making interpretation visible rather than implicit.
+\pnum Inferred elements are separated from described ones, so assumption cannot pass as statement.
+\pnum Coverage scoring reports incompleteness explicitly, identifying omissions by their spans.
+\pnum Simulation against described ordering catches behavioural departures that element-level provenance alone would miss.
+
+\claimantitle{%
+\item A computer-implemented method for formalizing a process description from a source text, the method comprising: extracting from the text a structured description comprising stages, transitions between stages, conditions, and material entities; compiling the structured description into a parameterised executable model whose states correspond to stages and whose transitions correspond to described transformations; recording for each model element a provenance link to the source span that licensed it; and computing a coverage score comparing the model's structure against the structured description, reporting the model together with the provenance links and the coverage score.
+
+\item The method of claim 1, wherein model elements lacking a source span are marked as inferred rather than described and reported in a separate list, such that assumption is distinguishable from statement.
+
+\item The method of claim 1, wherein the coverage score is the fraction of described stages and transitions having a corresponding model element, reported with the specific unmatched elements identified by their spans.
+
+\item The method of claim 1, further comprising simulating the executable model from an initial state and checking the observed ordering of stages against the ordering described in the text, reporting discrepancies as conflicts.
+
+\item The method of claim 1, wherein parameters of the compiled model are bound to quantities stated in the text, each binding carrying its own provenance link.
+
+\item The method of claim 1, wherein the source text is a religious scripture and the structured description is constrained to relations expressly stated in the cited passages.
+
+\item The method of claim 1, further comprising re-compiling only the elements affected by an amended source span, preserving provenance for unaffected elements.
+
+\item A formalization system comprising an extractor, a compiler, a provenance recorder, and a coverage computer, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for traceable formalization of process descriptions are disclosed. Stages, transitions, conditions, and material entities are extracted from a source text and compiled into a parameterised executable model whose states correspond to stages and whose transitions correspond to described transformations. Every model element carries a provenance link to the source span that licensed it, and elements lacking such a span are marked inferred and listed separately, making assumption distinguishable from statement. A coverage score compares model structure against described structure and reports specific omissions by span, and the compiled model is simulated with its stage ordering checked against the described ordering, discrepancies being reported as conflicts between model behaviour and text.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Extraction and Compilation With Provenance}{%
+\node[b] (src) at (0,0) {source text spans};
+\node[g,below=8mm of src] (ext) {extract stages, transitions,\\\\conditions, entities};
+\node[dm,below=8mm of ext] (mod) {compile to executable model\\\\states $=$ stages, arcs $=$ transitions};
+\node[n,below=7mm of mod] {each element carries a provenance link $\to$ span};
+\draw[ar] (src)--(ext); \draw[ar] (ext)--(mod);
+}
+
+\figpage{FIG.~2 -- Coverage Score and Omission Report}{%
+\node[b] (desc) at (0,0) {described structure\\\\stages + transitions};
+\node[b,right=11mm of desc] (model) {model structure};
+\node[g,below=9mm of model] (cov) {coverage $=$ matched / described};
+\node[dm,below=9mm of cov] (om) {unmatched described elements $=$ omissions};
+\node[r,below=7mm of om] {report each omission with its span};
+\draw[ar] (desc)--(cov); \draw[ar] (model)--(cov); \draw[ar] (cov)--(om);
+}
+
+\figpage{FIG.~3 -- Simulation Checked Against Described Ordering}{%
+\node[b] (init) at (0,0) {initial state};
+\node[g,below=8mm of init] (sim) {simulate model};
+\node[dm,below=8mm of sim] (ord) {observed ordering of stages};
+\node[dm,right=13mm of ord] (want) {described ordering};
+\node[r,below=9mm of want] (rep) {discrepancies reported as conflicts};
+\draw[ar] (init)--(sim); \draw[ar] (sim)--(ord); \draw[ar] (ord)--(want); \draw[ar] (want)--(rep);
+}
+
+\end{document}

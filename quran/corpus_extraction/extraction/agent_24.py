@@ -5,6 +5,7 @@ Phase 3 Extraction Agent 24 - Verses 4486-4680.
 Extracts verses 4486-4680 and saves to corpus_24.json.
 Uses checkpointing for recovery in case of interruption.
 """
+from pathlib import Path
 
 import json
 import os
@@ -65,8 +66,8 @@ class Agent24Processor:
         )
 
         self.output_file = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/output/corpus_24.json'
+            str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
+            '/quran/corpus_extraction/tools/artifacts/output/corpus_24.json'
         )
 
         logger.info(f"Agent 24 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

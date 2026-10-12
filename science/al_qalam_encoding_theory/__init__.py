@@ -1,1 +1,0 @@
-from .al_qalam_encoding_theory import AlQalamEncodingTheory

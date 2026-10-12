@@ -5,6 +5,7 @@ Phase 3 Extraction Agent 15 - Verses 2731-2925.
 Extracts verses 2731-2925 and saves to corpus_15.json.
 Uses checkpointing for recovery in case of interruption.
 """
+from pathlib import Path
 
 import json
 import os
@@ -65,8 +66,8 @@ class Agent15Processor:
         )
 
         self.output_file = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/output/corpus_15.json'
+            str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
+            '/quran/corpus_extraction/tools/artifacts/output/corpus_15.json'
         )
 
         logger.info(f"Agent 15 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

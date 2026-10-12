@@ -288,8 +288,8 @@ def main():
     """Main pipeline for generating embeddings."""
 
     # Paths
-    quran_path = "/Users/mac/Desktop/QuranFrontier/quran/normalized_quran.json"
-    embeddings_dir = Path("/Users/mac/Desktop/QuranFrontier/quran/embeddings")
+    quran_path = str(Path(__file__).resolve().parents[2]) + '/quran/normalized_quran.json'
+    embeddings_dir = Path(str(Path(__file__).resolve().parents[2]) + '/quran/embeddings')
     embeddings_dir.mkdir(parents=True, exist_ok=True)
 
     print("=" * 70)

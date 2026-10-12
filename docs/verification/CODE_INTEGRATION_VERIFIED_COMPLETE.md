@@ -51,17 +51,17 @@ TEST SUMMARY: 5 passed, 0 failed
 3. `hadith/src/hadith_math/isnad_analysis.py` - Graph analysis
 
 ### **Advanced Models** (1 file):
-1. `hadith/scripts/complete_all_15_enhancements.py` - All 15 enhancements
+1. `hadith/tools/scripts/complete_all_15_enhancements.py` - All 15 enhancements
 
 ### **Integration Layer** (NEW):
 1. `hadith/src/hadith_math/unified_integration.py` - **Unified integration**
 2. `hadith/tests/test_integration.py` - **Integration tests**
 
 ### **Data Pipeline** (4 files):
-1. `hadith/scripts/download_hadith.py` - Data download
-2. `hadith/scripts/download_hadith_enhanced.py` - Enhanced download
-3. `hadith/scripts/download_dorar.py` - Dorar.net integration
-4. `hadith/scripts/exhaustive_math_extraction.py` - Math extraction
+1. `hadith/tools/scripts/download_hadith.py` - Data download
+2. `hadith/tools/scripts/download_hadith_enhanced.py` - Enhanced download
+3. `hadith/tools/scripts/download_dorar.py` - Dorar.net integration
+4. `hadith/tools/scripts/exhaustive_math_extraction.py` - Math extraction
 
 ---
 

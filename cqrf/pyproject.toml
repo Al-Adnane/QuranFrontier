@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cqrf"
+version = "1.1.0"
+description = "Computational Qur'anic Research Framework — auxiliary indexing, concordance, cross-referencing (NOT tafsir)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "CC-BY-NC-SA-4.0" }
+dependencies = []                     # core has no runtime dependencies
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=2.0"]   # only for the optional Level-4 vector layer
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["cqrf*"]
+
+[tool.pytest.ini_options]
+testpaths = ["cqrf/tests"]

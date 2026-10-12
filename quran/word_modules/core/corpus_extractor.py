@@ -163,8 +163,8 @@ class CompleteCorpusExtractor:
     def _find_corpus(self) -> str:
         """Find Quran corpus."""
         paths = [
-            "/Users/mac/Desktop/QuranFrontier/corpus/normalized_quran_searchable.json",
-            "/Users/mac/Desktop/QuranFrontier/quran/normalized_quran.json",
+            str(Path(__file__).resolve().parents[3]) + '/corpus/normalized_quran_searchable.json',
+            str(Path(__file__).resolve().parents[3]) + '/quran/normalized_quran.json',
         ]
         for path in paths:
             if Path(path).exists():
@@ -511,7 +511,7 @@ def main():
     extractor = CompleteCorpusExtractor()
     
     stats = extractor.extract_complete_corpus(
-        output_dir="/Users/mac/Desktop/QuranFrontier/quran/word_modules/output/corpus"
+        output_dir=str(Path(__file__).resolve().parents[3]) + '/quran/word_modules/tools/artifacts/output/corpus'
     )
     
     print("\n" + "="*70)

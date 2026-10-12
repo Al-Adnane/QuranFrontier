@@ -414,9 +414,9 @@ class HadithMathematicalTransformer:
         )
         isnad_chain.strength_score = isnad_strength
         
-        # Extract matn
-        matn_text_ar = hadith_data.get("arabic", "")
-        matn_text_en = hadith_data.get("english", "")
+        # Extract matn - handle both key naming conventions
+        matn_text_ar = hadith_data.get("arabic", "") or hadith_data.get("hadith_text", "")
+        matn_text_en = hadith_data.get("english", "") or hadith_data.get("hadith_text_english", "")
         
         ruling_vector = self.extract_ruling_vector(matn_text_ar)
         themes = self.classify_themes(matn_text_ar)

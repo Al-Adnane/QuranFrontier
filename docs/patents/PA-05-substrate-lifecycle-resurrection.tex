@@ -1,0 +1,159 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-05}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-05}{SUBSTRATE FAILURE LIFECYCLE WITH LIVE STATE MIGRATION AND REINTEGRATION}{Detects substrate failure, quarantines it, reroutes live state to a donor, and reintegrates on recovery.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries SUBSTRATE FAILURE LIFECYCLE WITH LIVE STATE MIGRATION AND REINTEGRATION\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to fault tolerance in multi-substrate computing systems, and more particularly to a lifecycle protocol that detects substrate degradation, quarantines a failing substrate, migrates its in-flight state to a surviving donor, and reintegrates the substrate upon recovery without discarding accumulated state.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum A computing system composed of several cooperating substrates must contend with substrates that fail, hang, or degrade during operation. Conventional handling is either to restart the failed substrate, discarding its state, or to leave the failure to propagate.
+\pnum Restart-and-discard is unsatisfactory where the substrate holds in-flight state that cannot be recomputed cheaply, such as a partially accumulated aggregate, a learned statistic, or a queue of pending obligations. The work represented by that state is lost.
+\pnum A further deficiency: conventional protocols treat recovery as binary. A substrate is either up or down, with no representation of a degraded condition in which the substrate still answers correctly but slowly, or answers only for some queries. Degraded substrates are therefore either retained at full weight or discarded entirely.
+\pnum A need exists for a lifecycle protocol that distinguishes degrees of degradation, migrates live state rather than discarding it, and reintegrates a recovered substrate without duplicate application of already-migrated work.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for managing substrate failure comprises: receiving heartbeats from a plurality of substrates, each heartbeat carrying a metric set; evaluating each substrate against a plurality of graded health criteria and assigning one of a plurality of health states; and, for a substrate assigned a failed state, quiescing intake to that substrate, identifying a donor substrate from those assigned healthy states, and migrating in-flight state from the failing substrate to the donor.
+\pnum In the same method, migration comprises transferring a state snapshot together with a high-water mark identifying the last committed operation, such that on reintegration the recovered substrate resumes from the high-water mark rather than replaying committed operations.
+\pnum In the same method, a substrate assigned a degraded state continues to receive requests routed at a reduced weight, and is promoted upon sustained recovery across a plurality of consecutive heartbeats.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of health state assignment according to some embodiments.
+\pnum FIG.~2 is a diagram of detect, quarantine, reroute according to some embodiments.
+\pnum FIG.~3 is a diagram of resurrection and reintegration according to some embodiments.
+\pnum FIG.~4 is a diagram of donor selection according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Substrate.} A computing component participating in a system of cooperating substrates.
+\pnum \textbf{Heartbeat.} A periodic report from a substrate carrying a metric set. The set includes at least latency, throughput, and error count.
+\pnum \textbf{Metric set.} The measurements carried by a heartbeat. The set is the sole basis of the health assignment of Section 2.
+\pnum \textbf{Health state.} One of a plurality of graded states assigned to a substrate, comprising at least healthy, degraded, and failed. The states are graded rather than binary.
+\pnum \textbf{High-water mark.} An identifier of the last committed operation of a substrate. The mark is carried in a state snapshot.
+\pnum \textbf{Donor.} A substrate assigned a healthy state and selected to receive migrated state from a failing substrate.
+
+\subsection{2. Graded Health Assignment (FIG. 1)}
+\pnum Referring to FIG. 1, each substrate reports heartbeats carrying a metric set. A health evaluator tests the metric set against a plurality of graded criteria $c_{i}$ with thresholds $\theta_{i}$ and assigns a health state. A substrate failing only low-severity criteria is assigned the degraded state rather than the failed state, and continues to serve requests routed at reduced weight.
+\pnum Because health is graded, a substrate that answers correctly but slowly is retained at reduced weight rather than either fully trusted or discarded.
+
+\subsection{3. Failure Handling (FIG. 2)}
+\pnum A substrate assigned the failed state is quiesced, meaning intake is stopped before any snapshot is taken, so that the snapshot is consistent. A state snapshot is captured together with the high-water mark. A donor is identified, and state is migrated to it. No in-flight work is discarded, since the snapshot carries it forward.
+
+\subsection{4. Donor Selection (FIG. 4)}
+\pnum Donors are scored by available capacity and current load, and the donor of maximal score is selected. The migrated payload comprises the snapshot together with a provenance mark recording the originating substrate and the migration time, so that a later reintegration can detect that state has already been relocated.
+
+\subsection{5. Resurrection and Reintegration (FIG. 3)}
+\pnum A recovered substrate reports again. Before reintegration the system compares the substrate's high-water mark against the mark recorded at migration. On a match, the substrate resumes from the high-water mark and does not replay committed operations. On a mismatch, the substrate is quarantined as stale, because an unmatched mark indicates divergence whose reconciliation is not safe to perform automatically.
+\pnum Promotion from the degraded state to the healthy state requires sustained recovery across a plurality of consecutive heartbeats, so that a substrate oscillating near a threshold is not repeatedly reclassified.
+
+\subsection{6. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt failure detection, state migration, or recovery in the abstract. They recite a specific machine: a health-state assigner placing a substrate into one of a plurality of graded health states, a detector raising a failure event on transition out of a healthy state, a quarantine that isolates the failed substrate, a donor selector choosing a replacement from a plurality of candidate substrates, a state migrator transferring live state to the donor, and a reintegrator returning the recovered substrate to service.
+\pnum The result is an improvement in continuity of the substrate fabric. Failure is graded rather than binary, so a degrading substrate is detected while it is still partially serviceable; live state is moved to the donor rather than the workload being restarted, so in-flight work survives the failure; and recovery is a distinct, gated transition rather than an assumption, so a substrate rejoins only on passing reintegration. Each of these is a state the apparatus writes and transitions through, not a property of the failed component.
+\pnum The claims are limited to the graded assignment, the quarantine-then-migrate sequence, and the gated reintegration. They do not reach failure detection generally, nor state transfer generally, which remain freely available.
+
+\subsection{7. Example Embodiment Walkthrough}
+\pnum In a five-substrate system, substrate $S_{3}$ begins reporting latency above its threshold while error count remains nominal, and is assigned the degraded state. Its requests are routed at reduced weight. Latency subsequently exceeds the failure threshold; $S_{3}$ is quiesced, a snapshot is taken with high-water mark $h=4182$, and donor $S_{1}$ is selected. $S_{3}$ later recovers and reports high-water mark $4182$; on the match it resumes without replaying operations $1..4182$.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, a donor is itself subject to the graded health criteria, and a donor that degrades during migration causes the migration target to be recomputed.
+\pnum In an embodiment, quarantined substrates are periodically probed rather than permanently removed, permitting recovery detection without heartbeat load.
+
+\subsection{Technical Advantages}
+\pnum In-flight state is preserved rather than discarded on failure.
+\pnum Degradation is represented rather than collapsed to a binary state.
+\pnum Committed work is not replayed on recovery, avoiding duplicate application.
+\pnum Reintegration is refused when the state mark diverges, rather than reconciling divergence unsafely.
+
+\claimantitle{%
+\item A computer-implemented method for managing failure of computing substrates, the method comprising:
+
+receiving heartbeats from a plurality of computing substrates, each heartbeat of the plurality carrying a metric set comprising at least latency, throughput, and error count;
+
+evaluating each metric set against a plurality of graded health criteria and assigning to each computing substrate of the plurality one of a plurality of graded health states, the graded health states comprising at least a healthy state, a degraded state, and a failed state;
+
+responsive to a computing substrate being assigned the degraded state, continuing to route requests to the computing substrate at a reduced weight;
+
+responsive to a computing substrate being assigned the failed state, quiescing intake to the computing substrate, capturing a state snapshot together with a high-water mark identifying a last committed operation of the computing substrate, identifying a donor substrate from among those assigned the healthy state, and migrating the state snapshot to the donor substrate; and
+
+responsive to the computing substrate subsequently reporting a high-water mark equal to the high-water mark recorded at migration, reinstating the computing substrate and resuming the computing substrate from the high-water mark without replaying committed operations.
+
+\item The method of claim 1, wherein the graded health criteria comprise a plurality of criteria at differing severities, such that a computing substrate failing a low-severity criterion is assigned the degraded state rather than the failed state.
+
+\item The method of claim 1, further comprising requiring sustained recovery across a plurality of consecutive heartbeats before promoting a computing substrate from the degraded state to the healthy state.
+
+\item The method of claim 1, wherein identifying the donor substrate comprises scoring the computing substrates assigned the healthy state by available capacity and current load and selecting a substrate of maximal score.
+
+\item The method of claim 4, further comprising migrating with the state snapshot a provenance mark recording an originating substrate and a migration time.
+
+\item The method of claim 5, further comprising, responsive to a recovered computing substrate reporting a high-water mark differing from the high-water mark recorded at migration, quarantining the computing substrate as stale rather than reinstating the computing substrate.
+
+\item The method of claim 1, wherein quiescing intake precedes capturing the state snapshot, such that the state snapshot is consistent.
+
+\item A multi-substrate system comprising a heartbeat collector, a health evaluator, a quarantine controller, a donor selector, a state migrator, and a reintegrator, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for substrate failure lifecycle are disclosed. Heartbeats carrying latency, throughput, and error metrics are evaluated against graded criteria to assign each substrate one of a plurality of graded health states including healthy, degraded, and failed. A degraded substrate continues serving requests at reduced weight. A failed substrate is quiesced, snapshotted together with a high-water mark identifying its last committed operation, and its in-flight state is migrated to a donor substrate selected by capacity and load, with a provenance mark recording the migration. A recovered substrate reporting a matching high-water mark is reinstated and resumes without replaying committed operations, while a mismatched mark results in quarantine as stale. Promotion from degraded to healthy requires sustained recovery across consecutive heartbeats.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Health State Assignment}{%
+\node[b] (hb) at (0,0) {heartbeat\\metric set};
+\node[g,right=9mm of hb] (crit) {graded criteria\\$\{c_{i},\theta_{i}\}$};
+\node[dm,right=9mm of crit] (asg) {assign health\\state};
+\node[g,below=9mm of asg,xshift=-34mm] (h1) {healthy\\full weight};
+\node[b,below=9mm of asg,xshift=0mm] (h2) {degraded\\reduced weight};
+\node[r,below=9mm of asg,xshift=34mm] (h3) {failed\\quarantine};
+\draw[ar] (hb)--(crit); \draw[ar] (crit)--(asg);
+\draw[ar] (asg)--(h1); \draw[ar] (asg)--(h2); \draw[ar] (asg)--(h3);
+\node[n,below=6mm of h2] {not binary:\\degradation is graded};
+}
+
+\figpage{FIG.~2 -- Detect, Quarantine, Reroute}{%
+\node[b] (d) at (0,0) {Detect\\heartbeat violation};
+\node[b,right=6mm of d] (q) at (2.3,0) {Quarantine\\stop intake};
+\node[b,right=6mm of q] (s) at (4.6,0) {Snapshot\\state};
+\node[b,right=6mm of s] (f) at (6.9,0) {Find donor};
+\node[g,right=6mm of f] (r) at (9.2,0) {Reroute\\migrate};
+\draw[ar] (d)--(q); \draw[ar] (q)--(s); \draw[ar] (s)--(f); \draw[ar] (f)--(r);
+\node[n,below=7mm of r] {no work discarded};
+}
+
+\figpage{FIG.~3 -- Resurrection and Reintegration}{%
+\node[b] (rs) at (0,0) {substrate\\recovers};
+\node[g,right=8mm of rs] (hv) at (2.6,0) {verify high-water\\mark $h$};
+\node[dm,right=8mm of hv] (ch) at (5.4,0) {$h=h_{mig}$ ?};
+\node[g,below=9mm of ch,xshift=-28mm] (res) {resume from\\high-water mark};
+\node[r,below=9mm of ch,xshift=30mm] (frz) {quarantine\\stale};
+\draw[ar] (rs)--(hv); \draw[ar] (hv)--(ch);
+\draw[ar] (ch)--node[above,font=\scriptsize]{yes} (res);
+\draw[ar] (ch)--node[above,font=\scriptsize]{no} (frz);
+\node[n,below=6mm of res] {committed work not\\replayed};
+}
+
+\figpage{FIG.~4 -- Donor Selection}{%
+\node[b] (dl) at (0,0) {candidates in\\healthy state};
+\node[g,right=9mm of dl] (sc) at (3.0,0) {score by capacity\\and load};
+\node[dm,right=9mm of sc] (mx) {argmax\\score};
+\node[g,below=9mm of mx] (mv) {migrate snapshot\\$+\ h$};
+\draw[ar] (dl)--(sc); \draw[ar] (sc)--(mx); \draw[ar] (mx)--(mv);
+\node[n,below=6mm of mv] {donor carries state\\plus provenance mark};
+}
+
+\end{document}

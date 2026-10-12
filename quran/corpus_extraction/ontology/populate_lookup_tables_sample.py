@@ -25,7 +25,7 @@ from quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistr
 
 def populate_sample(sample_size: int = 100):
     """Populate lookup tables with first N verses."""
-    output_dir = Path("/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/ontology/lookup_tables")
+    output_dir = Path(str(Path(__file__).resolve().parents[3]) + '/quran/corpus_extraction/ontology/lookup_tables')
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Load verses

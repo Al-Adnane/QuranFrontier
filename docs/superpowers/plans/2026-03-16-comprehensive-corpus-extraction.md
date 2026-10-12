@@ -655,7 +655,7 @@ Each agent processes a range of ~195 verses in 7-verse batches:
 
 **Files (per agent):**
 - Create: `quran/corpus-extraction/extraction/agent_<N>.py`
-- Create: `quran/corpus-extraction/output/corpus_<N>.json`
+- Create: `quran/corpus-extraction/tools/artifacts/output/corpus_<N>.json`
 
 **Template:**
 
@@ -716,9 +716,9 @@ class Agent1Processor:
         pass
 
     def _save_corpus_chunk(self, results):
-        # Save to quran/corpus-extraction/output/corpus_1.json
+        # Save to quran/corpus-extraction/tools/artifacts/output/corpus_1.json
         import json
-        with open('quran/corpus-extraction/output/corpus_1.json', 'w') as f:
+        with open('quran/corpus-extraction/tools/artifacts/output/corpus_1.json', 'w') as f:
             json.dump(results, f, indent=2, ensure_ascii=False)
 
 if __name__ == '__main__':
@@ -740,8 +740,8 @@ if __name__ == '__main__':
 ### Task 43: JSON Corpus Merger
 
 **Files:**
-- Create: `quran/corpus-extraction/output/corpus_merger.py`
-- Create: `quran/corpus-extraction/output/complete_corpus.json`
+- Create: `quran/corpus-extraction/tools/artifacts/output/corpus_merger.py`
+- Create: `quran/corpus-extraction/tools/artifacts/output/complete_corpus.json`
 
 - [ ] Merge all 32 corpus chunks into single JSON
 - [ ] Validate all 6,236 verses present
@@ -752,7 +752,7 @@ if __name__ == '__main__':
 ### Task 44: Neo4j Knowledge Graph Ingestion
 
 **Files:**
-- Create: `quran/corpus-extraction/output/neo4j_ingester.py`
+- Create: `quran/corpus-extraction/tools/artifacts/output/neo4j_ingester.py`
 
 - [ ] Create Neo4j ingestion script
 - [ ] Ingest complete corpus into Neo4j
@@ -764,8 +764,8 @@ if __name__ == '__main__':
 ### Task 45: Quality Assurance & Validation Reports
 
 **Files:**
-- Create: `quran/corpus-extraction/output/quality_reporter.py`
-- Create: `quran/corpus-extraction/output/QUALITY_REPORT.md`
+- Create: `quran/corpus-extraction/tools/artifacts/output/quality_reporter.py`
+- Create: `quran/corpus-extraction/tools/artifacts/output/QUALITY_REPORT.md`
 
 - [ ] Generate validation report (coverage %, accuracy scores)
 - [ ] Verify zero-fabrication (all sources traced)

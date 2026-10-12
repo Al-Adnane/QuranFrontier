@@ -1,1 +1,0 @@
-"""Citation tracking and validation."""

@@ -1,0 +1,129 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-41}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-41}{TOROIDAL RESONATOR SCORING BY INTEGER TOPOLOGICAL CHARGE AND SPECTRAL COHERENCE}{A frequency spectrum yields an integer topological charge and a bounded coherence score, both range-checked.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries TOROIDAL RESONATOR SCORING BY INTEGER TOPOLOGICAL CHARGE AND SPECTRAL COHERENCE\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to topological signal analysis, and more particularly to a method scoring the coherence of a spectral representation by deriving an integer topological charge from the ratio of a dominant frequency to a minimum positive frequency, combining that charge with a spectral stability term and a coupling term, and reporting the result together with its bounds.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum A resonant body is often characterised by listing its measured frequencies and reporting the strongest one. That reduction discards the relationship between the dominant component and the rest of the spectrum, which is where coherence information resides: a spectrum whose components sit near the dominant frequency behaves differently from one whose components are widely spread, yet both yield the same reported dominant frequency.
+\pnum Known spectral scoring methods combine components into a single magnitude, so the score is unbounded and cannot be compared across subjects or across measurement sessions without an external calibration step. A bounded score with a stated range would permit direct comparison, but prior methods provide no such construction and no verification that the output lies in the stated range.
+\pnum Topological methods applied to spectra report an invariant computed from a filtration, which requires storing the full filtered complex and yields a value whose interpretation is a Betti number rather than a scalar usable in downstream arithmetic. A cheap integer invariant computable directly from two order statistics of the spectrum is not supplied by those methods.
+\pnum A need exists for a spectral scoring method that produces an integer charge from the spectrum itself, combines charge with measured stability and an explicit coupling parameter, bounds the result to a stated interval, and verifies each bound before the result is released.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for scoring coherence of a spectral representation, the method comprising: obtaining a plurality of resonant frequencies including a dominant frequency and a minimum positive frequency; computing a toroidal angular frequency as two times pi times the dominant frequency; computing a topological charge as the dominant frequency divided by the minimum positive frequency and rounded to a nearest integer, the charge being clamped to a value of at least one; computing a stability term as an exponential of a negative total deviation of the frequencies from the dominant frequency divided by one plus a count of the frequencies; computing a coherence term as the stability term multiplied by a hyperbolic tangent of a coupling parameter; and computing a score as the coherence term multiplied by a hyperbolic tangent of the topological charge.
+\pnum In the same method, the total deviation is a sum, over the plurality of frequencies, of an absolute difference between each frequency and the dominant frequency.
+\pnum In the same method, the method further comprises verifying that the stability term lies in the interval from zero to one inclusive, that the topological charge is at least one, and that the score lies in the interval from zero up to but excluding one, and suppressing release of the score if any verification fails.
+\pnum In the same method, the plurality of resonant frequencies is measured from a physical resonant body and the coupling parameter is a measured inter-component coupling of that body.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of charge derivation from the spectrum according to some embodiments.
+\pnum FIG.~2 is a diagram of stability, coupling and score according to some embodiments.
+\pnum FIG.~3 is a diagram of bound verification before release according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Dominant frequency $f_{0}$.} The largest measured frequency of the plurality, used as the reference for deviation and for the charge ratio.
+\pnum \textbf{Topological charge $H$.} The integer $\mathrm{round}(f_{0}/f_{min})$, clamped to at least one so that a spectrum with all components equal still reports a non-trivial charge rather than zero.
+\pnum \textbf{Stability term $S$.} $\exp(-D/(1+N))$ where $D$ is the total deviation and $N$ the component count. Because the exponent is non-positive, $S$ lies in $(0,1]$ by construction.
+\pnum \textbf{Coherence term $C$ and score $Q$.} $C = S\tanh(g)$ and $Q = C\tanh(H)$, each a product of a bounded factor, so $Q$ lies in $[0,1)$.
+
+\subsection{2. Charge Derivation (FIG. 1)}
+\pnum Referring to FIG. 1, a scorer 100 comprises a spectrum receiver 110, a charge computer 120, a stability computer 130, a combiner 140, and a bound verifier 150. The receiver obtains the measured frequencies and identifies the dominant frequency and the minimum positive frequency. Frequencies at or below zero are excluded from the minimum so that a DC component cannot drive the denominator to zero. The charge computer divides, rounds and clamps, producing an integer that requires no filtration and no stored complex.
+
+\subsection{3. Stability, Coupling and Combination (FIG. 2)}
+\pnum The stability computer sums absolute deviations and evaluates the exponential, so a spectrum concentrated at the dominant frequency receives a stability term near one and a dispersed spectrum receives one near zero. The combiner applies the hyperbolic tangent to the coupling parameter and to the charge in turn. Applying the tangent twice rather than once is what keeps the final score strictly below one even as the charge grows without bound, so a large charge cannot overflow the reported range.
+
+\subsection{4. Bound Verification (FIG. 3)}
+\pnum The bound verifier checks the three stated inequalities on the computed values and either releases the score together with the charge and the checked bounds, or suppresses the score and reports which inequality failed. Suppression on failure is the behaviour that makes an out-of-range value impossible to pass downstream rather than merely unlikely.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt frequency analysis, spectral methods, or topological charge in the abstract. They recite a specific machine: a spectrum computer computing a frequency spectrum from an input signal, a charge extractor deriving an integer charge from that spectrum, a coherence scorer producing a bounded coherence value, a range checker testing the extracted charge against a stored admissible range, and a guard emitting a value only where the check passed.
+\pnum The result is an improvement over unchecked extraction. A procedure that derives a charge and passes it onward supplies no evidence that the value was admissible, so an out-of-range extraction is consumed by every later stage; here the checker runs before the value is emitted and the guard withholds a failed one, so a rejected extraction is recorded as a rejection. The coherence score is bounded by construction because it is written only after the range test, not because it was later clipped.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A resonant body reports frequencies 1.0, 2.0 and 3.0 Hz with coupling 0.5, the first component being the declared dominant. The minimum positive frequency is 1.0 Hz, so the charge ratio is one and the charge rounds to one. Total deviation from the dominant component is zero plus one plus two, the stability term is the exponential of that sum divided by four and therefore lies in $(0,1]$, the coherence term applies the tangent of 0.5, and the score applies the tangent of one. Every bound is verified before release. Re-running with a single component at 5.0 Hz yields deviation zero, stability one, a charge ratio of one against the minimum positive component, and a score still strictly below one, which confirms that the degenerate spectrum does not escape the stated range.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the charge is computed per measurement window and the sequence of charges is reported alongside the sequence of scores, so a shift in integer charge is visible even where the score moves only slightly.
+\pnum In an embodiment, the coupling parameter is supplied by an operator rather than measured, permitting the same scorer to be applied to spectra obtained under different coupling conditions while keeping the reported range unchanged.
+\pnum In an embodiment, the deviation sum is computed over a trimmed spectral window that excludes components below a noise floor, so that measurement noise in the tail cannot depress the stability term.
+
+\subsection{Technical Advantages}
+\pnum The integer charge is computed from two order statistics, so it needs no filtered complex and no stored topology.
+\pnum The score is bounded by construction and the bounds are verified, so outputs are comparable across sessions without calibration.
+\pnum Suppression on a failed bound makes an out-of-range value impossible to pass downstream rather than merely unlikely.
+
+\claimantitle{%
+\item A computer-implemented method for scoring coherence of a spectral representation, the method comprising: obtaining a plurality of resonant frequencies including a dominant frequency and a minimum positive frequency; computing a toroidal angular frequency as two times pi times the dominant frequency; computing a topological charge as the dominant frequency divided by the minimum positive frequency and rounded to a nearest integer, the charge being clamped to a value of at least one; computing a stability term as an exponential of a negative total deviation of the frequencies from the dominant frequency divided by one plus a count of the frequencies; computing a coherence term as the stability term multiplied by a hyperbolic tangent of a coupling parameter; and computing a score as the coherence term multiplied by a hyperbolic tangent of the topological charge.
+
+\item The method of claim 1, wherein the total deviation is a sum, over the plurality of frequencies, of an absolute difference between each frequency and the dominant frequency.
+
+\item The method of claim 1, further comprising verifying that the stability term lies in the interval from zero to one inclusive, that the topological charge is at least one, and that the score lies in the interval from zero up to but excluding one.
+
+\item The method of claim 3, further comprising suppressing release of the score and reporting a failed inequality when any of the three verifications fails.
+
+\item The method of claim 1, wherein frequencies at or below zero are excluded when determining the minimum positive frequency, so that a zero-frequency component cannot drive the charge denominator to zero.
+
+\item The method of claim 1, wherein the plurality of resonant frequencies is measured from a physical resonant body and the coupling parameter is a measured inter-component coupling of that body.
+
+\item The method of claim 1, further comprising reporting the score together with the topological charge and the verified bounds, the score and charge being usable for comparison across measurement sessions without external calibration.
+
+\item A spectral scoring system comprising a spectrum receiver, a charge computer, a stability computer, a combiner, and a bound verifier, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for scoring coherence of a spectral representation are disclosed. An integer topological charge is derived from the ratio of the dominant frequency to the minimum positive frequency and clamped to at least one, a stability term is computed from total spectral deviation, and the two are combined through hyperbolic tangents with an explicit coupling parameter to yield a score bounded in the interval from zero up to but excluding one, each bound being verified before the score is released.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Charge Derivation From the Spectrum}{%
+\node[b] (f) at (0,0) {frequencies $f_{1}\ldots f_{N}$\\dominant $f_{0}$};
+\node[g,below=9mm of f] (mn) {minimum positive\\$f_{min}$};
+\node[dm,below=9mm of mn] (ch) {$H=\mathrm{round}(f_{0}/f_{min})$\\clamped to $\geq 1$};
+\node[n,below=7mm of ch] {integer topological charge from two order statistics};
+\draw[ar] (f)--(mn); \draw[ar] (mn)--(ch);
+}
+
+\figpage{FIG.~2 -- Stability, Coupling and Score}{%
+\node[b] (dev) at (0,0) {$\Sigma|f_{i}-f_{0}|$\\total deviation};
+\node[g,below=9mm of dev] (st) {$S=\exp(-dev/(1+N))$};
+\node[g,right=11mm of st] (cp) {coupling $g$};
+\node[dm,below=9mm of st] (co) {$C=S\tanh(g)$};
+\node[dm,right=11mm of co] (q) {$Q=C\tanh(H)$};
+\node[n,below=7mm of q] {$Q$ bounded in $[0,1)$};
+\draw[ar] (dev)--(st); \draw[ar] (st)--(co);
+\draw[ar] (cp)--(co); \draw[ar] (co)--(q);
+}
+
+\figpage{FIG.~3 -- Bound Verification Before Release}{%
+\node[b] (out) at (0,0) {candidate score $Q$};
+\node[dm,below=9mm of out] (c1) {$0 \leq S \leq 1$?};
+\node[dm,below=9mm of c1] (c2) {$H \geq 1$?};
+\node[dm,below=9mm of c2] (c3) {$0 \leq Q < 1$?};
+\node[g,below=9mm of c3] (ok) {release $Q$ with $H$ and bounds};
+\node[r,right=14mm of c3] (no) {suppress and report failed bound};
+\draw[ar] (out)--(c1); \draw[ar] (c1)--(c2); \draw[ar] (c2)--(c3);
+\draw[ar] (c3)--node[right,font=\scriptsize]{pass} (ok);
+\draw[ar] (c3)--node[above,font=\scriptsize]{fail} (no);
+}
+
+\end{document}

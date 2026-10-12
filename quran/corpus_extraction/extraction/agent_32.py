@@ -5,6 +5,7 @@ Phase 3 Extraction Agent 32 - Verses 6046-6236.
 Extracts verses 6046-6236 and saves to corpus_32.json.
 Uses checkpointing for recovery in case of interruption.
 """
+from pathlib import Path
 
 import json
 import os
@@ -65,8 +66,8 @@ class Agent32Processor:
         )
 
         self.output_file = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/output/corpus_32.json'
+            str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
+            '/quran/corpus_extraction/tools/artifacts/output/corpus_32.json'
         )
 
         logger.info(f"Agent 32 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

@@ -1,0 +1,128 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-44}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-44}{DEFORMATION PATH LENGTH AS A CONTRACTIBILITY SCORE BETWEEN TWO REPRESENTATION STATES}{A sampled deformation between two states yields a path length, a contractibility score and a combined strength.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries DEFORMATION PATH LENGTH AS A CONTRACTIBILITY SCORE BETWEEN TWO REPRESENTATION STATES\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to comparison of representation states, and more particularly to a method constructing a sampled deformation path between an initial state vector and a final state vector by linear interpolation, summing segment norms to obtain a path length, deriving a contractibility score as one over one plus that length, and combining the score with a directional similarity and an endpoint distance into a single reported strength.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Two representation states are conventionally compared by a single distance or by a cosine similarity. Either alone is incomplete: two states may be close in magnitude yet opposite in direction, or aligned in direction yet far apart, and a single scalar cannot distinguish the cases.
+\pnum A path-based description would say more, because it measures how much movement is required to pass from one state to the other along a stated route rather than only how far apart the endpoints sit. Yet the path length of a straight interpolation equals the endpoint distance by construction, so reporting only the length reproduces the distance measure and gains nothing.
+\pnum The value that a path length contributes is therefore not the length itself but a normalisation of it: a score that decreases as the required movement grows expresses how easily one state deforms into the other, and is bounded above by one when no movement is needed. Prior comparison methods supply no such normalised quantity and no combination of it with directional similarity.
+\pnum A need exists for a comparison that reports the path length, a contractibility score derived from it, a directional similarity, an endpoint distance, and a combined strength that uses the score and the direction together so that neither description can be mistaken for the other.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for comparing two representation states, the method comprising: receiving an initial state vector and a final state vector and a number of deformation steps; padding the two vectors to a common length; sampling a deformation path by evaluating, at each of a plurality of parameter values spanning zero to one, an interpolation that is a weighted combination of the initial vector and a difference between the final and initial vectors; summing Euclidean norms of consecutive path points to obtain a path length; computing a contractibility score as one divided by one plus the path length; computing a directional similarity as a cosine between the initial and final vectors; and computing a combined strength as the contractibility score multiplied by a non-negative part of the directional similarity.
+\pnum In the same method, the method further comprises computing an endpoint distance as a Euclidean norm of a difference between the initial and final vectors, and reporting the endpoint distance alongside the path length.
+\pnum In the same method, the method further comprises verifying that the path length is at least the endpoint distance within a numerical tolerance, and reporting a failed verification when the sampled path is shorter than its own endpoints.
+\pnum In the same method, the contractibility score is reported together with the directional similarity as separate values, so that a caller can apply its own combination rather than being limited to the combined strength.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of sampled deformation path according to some embodiments.
+\pnum FIG.~2 is a diagram of path length and contractibility according to some embodiments.
+\pnum FIG.~3 is a diagram of combined strength and verification according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Deformation path.} The set of vectors $H(t)=(1-t)f+t g$ evaluated at $k$ parameter values spanning zero to one inclusive, with $k$ at least two so that both endpoints are present.
+\pnum \textbf{Path length $L$.} The sum of Euclidean norms between consecutive sampled points.
+\pnum \textbf{Contractibility score $C$.} $1/(1+L)$, lying in $(0,1]$ and equal to one exactly when the two states coincide.
+\pnum \textbf{Directional similarity.} The cosine between the initial and final vectors, and the \textbf{combined strength} multiplies $C$ by its non-negative part so an opposed pair receives no credit for being easily deformable.
+
+\subsection{2. Path Construction (FIG. 1)}
+\pnum Referring to FIG. 1, a comparator 100 comprises a state receiver 110, a padding unit 120, a path sampler 130, a length computer 140 and a strength computer 150. The padding unit extends the shorter vector with zeros so both have equal length, which keeps the interpolation well defined without discarding coordinates. The sampler evaluates the interpolation at each parameter value, so the first point is the initial vector and the last is the final vector.
+
+\subsection{3. Length, Score and Endpoint Distance (FIG. 2)}
+\pnum The length computer sums the segment norms. Because the path is sampled at increasing parameter values and the endpoints are included, the summed length cannot be smaller than the straight distance between the endpoints; this is the relation the verification later checks. The contractibility score normalises the length so that the reported value is bounded above by one and decreases as the required movement grows.
+
+\subsection{4. Combined Strength and Verification (FIG. 3)}
+\pnum The strength computer multiplies the contractibility score by the non-negative part of the directional similarity, so a pair of opposed states is reported with no strength even though its contractibility may be high. The verification confirms that the sampled length is at least the endpoint distance within tolerance, and on failure names that check rather than releasing a length inconsistent with its own endpoints.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt deformation sampling, path length, or contractibility testing in the abstract. They recite a specific machine: a sampler generating a deformation path between two stored states, a path-length computer summing the sampled steps, a contractibility scorer evaluating the sampled path, an endpoint-distance checker verifying that the path terminates at its stated target, and a combined-strength computer weighting the verified results.
+\pnum The result is an improvement over an unverified score. A contractibility score computed without an endpoint check describes a path that need not connect the states it was said to connect, so a high score may report nothing about the pair under examination; the checker verifies the endpoint before the score is combined, so a combined strength is derived only from paths that reached their target. The length, the score and the endpoint distance are all written, so the basis of the strength figure is recoverable.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum Two two-dimensional states are compared with twenty deformation steps. The padding unit finds equal lengths and does nothing. The sampler produces twenty points, the length computer sums nineteen segment norms, and the contractibility score falls out of one plus that sum. The cosine is computed over the same pair. For identical states the length is zero, the score is one, the cosine is one and the strength is one; for a state and its negation the length is twice the norm, the score is correspondingly lower, the cosine is negative, and the non-negative part drives the strength to zero. The verification passes in both cases.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the path is sampled at a parameter spacing that is denser near the initial state, so that early divergence between the two states contributes more segment norms and lowers the score appropriately.
+\pnum In an embodiment, the interpolation is replaced by a normalised geodesic in a unit ball, giving a path length that reflects angular separation rather than chord distance, with every reported definition unchanged.
+\pnum In an embodiment, the recorded path points are retained so that a reviewer can recompute the length and the score and confirm the released values.
+
+\subsection{Technical Advantages}
+\pnum The comparison reports a distance, a similarity and a normalised score together, so no single scalar has to stand for all three.
+\pnum The score is bounded above by one and is attained only by identical states, which makes values directly comparable across pairs.
+\pnum The verification catches a sampled path inconsistent with its own endpoints before any value is released.
+
+\claimantitle{%
+\item A computer-implemented method for comparing two representation states, the method comprising: receiving an initial state vector and a final state vector and a number of deformation steps; padding the two vectors to a common length; sampling a deformation path by evaluating, at each of a plurality of parameter values spanning zero to one, an interpolation that is a weighted combination of the initial vector and a difference between the final and initial vectors; summing Euclidean norms of consecutive path points to obtain a path length; computing a contractibility score as one divided by one plus the path length; computing a directional similarity as a cosine between the initial and final vectors; and computing a combined strength as the contractibility score multiplied by a non-negative part of the directional similarity.
+
+\item The method of claim 1, further comprising computing an endpoint distance as a Euclidean norm of a difference between the initial and final vectors, and reporting the endpoint distance alongside the path length.
+
+\item The method of claim 1, further comprising verifying that the path length is at least the endpoint distance within a numerical tolerance and reporting a failed verification when the sampled path is shorter than its own endpoints.
+
+\item The method of claim 1, wherein the contractibility score and the directional similarity are reported as separate values as well as being combined, so a caller may apply a different combination.
+
+\item The method of claim 1, wherein the non-negative part of the directional similarity is used, whereby a pair of opposed states receives a combined strength of zero regardless of its contractibility score.
+
+\item The method of claim 1, wherein the number of deformation steps is at least two, so that both endpoints are present in the sampled path.
+
+\item The method of claim 1, further comprising recording the sampled path points together with the path length, so that the reported score can be recomputed from the recorded points.
+
+\item A representation comparison system comprising a state receiver, a padding unit, a path sampler, a length computer and a strength computer, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for comparing two representation states are disclosed. A deformation path is sampled by linear interpolation between a padded initial vector and a padded final vector, segment norms are summed into a path length, a contractibility score is derived as one over one plus that length, and the score is reported with an endpoint distance, a directional cosine and a combined strength that credits only the non-negative part of that cosine.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Sampled Deformation Path}{%
+\node[b] (i) at (0,0) {initial state $f$};
+\node[g,right=13mm of i] (f) {final state $g$};
+\node[dm,below=11mm of i] (p0) {$H(t)=(1-t)f+t g$};
+\node[g,below=9mm of p0] (p1) {sample at $t_{0},\ldots,t_{k}$};
+\node[n,below=7mm of p1] {each path point is the interpolation at one parameter value};
+\draw[ar] (i)--(p0); \draw[ar] (f)--(p0); \draw[ar] (p0)--(p1);
+}
+
+\figpage{FIG.~2 -- Path Length and Contractibility}{%
+\node[b] (seg) at (0,0) {consecutive path points};
+\node[g,below=9mm of seg] (len) {$L=\sum_{k}\lVert H(t_{k+1})-H(t_{k})\rVert$};
+\node[dm,below=9mm of len] (cs) {contractibility $C=1/(1+L)$};
+\node[dm,right=15mm of cs] (ep) {endpoint distance $d=\lVert f-g\rVert$};
+\node[n,below=7mm of cs] {$C$ in $(0,1]$: one when no movement is needed};
+\draw[ar] (seg)--(len); \draw[ar] (len)--(cs); \draw[ar] (len)--(ep);
+}
+
+\figpage{FIG.~3 -- Combined Strength and Verification}{%
+\node[b] (c) at (0,0) {contractibility $C$};
+\node[b,right=12mm of c] (cs) {direction $\cos\theta$};
+\node[dm,below=11mm of c] (k) {strength $\kappa$\\$=C\cdot\max(0,\cos\theta)$};
+\node[dm,below=9mm of k] (v) {$L \geq d$ within tolerance?};
+\node[g,below=9mm of v] (ok) {release $C$, $\cos\theta$, $L$, $d$, $\kappa$};
+\node[r,right=13mm of v] (no) {report failed\\verification};
+\draw[ar] (c)--(k); \draw[ar] (cs)--(k); \draw[ar] (k)--(v);
+\draw[ar] (v)--node[left,font=\scriptsize]{pass} (ok);
+\draw[ar] (v)--node[above,font=\scriptsize]{fail} (no);
+}
+
+\end{document}

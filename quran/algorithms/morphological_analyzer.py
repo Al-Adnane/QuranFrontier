@@ -22,8 +22,8 @@ _sarf_model = None
 
 try:
     import torch
-    # Add the quran-core models directory to path
-    _models_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'quran-core', 'models')
+    # Add the quran_core models directory to path
+    _models_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'quran_core', 'models')
     _models_dir = os.path.abspath(_models_dir)
     if _models_dir not in sys.path:
         sys.path.insert(0, _models_dir)

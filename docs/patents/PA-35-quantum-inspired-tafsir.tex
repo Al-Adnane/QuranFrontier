@@ -1,0 +1,122 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-35}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-35}{AMBIGUITY-PRESERVING TAFSIR VIA SUPERPOSED INTERPRETATION STATES}{Holds multiple candidate readings as a normalised superposition with interference between readings, collapsing only on query.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries AMBIGUITY-PRESERVING TAFSIR VIA SUPERPOSED INTERPRETATION STATES\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to computational text interpretation, and more particularly to a method representing a text passage's candidate readings as a normalised superposition of interpretation states, computing interference between readings of distinct passages, and collapsing to a single reading only on query under a stated collapse rule, so that ambiguity is retained rather than discarded at encode time.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Interpretation systems conventionally resolve ambiguity at ingestion: a passage is assigned one reading, or a ranked list of readings with point scores. Once resolved, the alternative readings and their relative weight are no longer available to downstream queries, and queries sensitive to different aspects of the passage must re-run the resolution.
+\pnum Ranking also loses a distinct phenomenon: readings of two passages may reinforce or cancel one another when the passages are considered together, which is central to harmonising passages in a layered corpus. Point scores per passage carry no representation of cross-passage interaction.
+\pnum A further deficiency: ambiguity resolution is typically irreversible and unauditable. Nothing records what alternatives existed, their amplitudes, or which collapse rule produced the retained reading.
+\pnum A need exists for a representation that retains candidate readings as a normalised superposition, models reinforcement and cancellation between readings across passages, and defers collapse to query time under a recorded, re-runnable collapse rule.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for interpreting a passage of a text, the method comprising: identifying a plurality of candidate readings of the passage; assigning each candidate reading a complex amplitude and normalising the amplitudes so that the sum of squared magnitudes equals one, forming a superposition state for the passage; retaining the superposition state without collapsing to any single reading; and on a query specifying an aspect of the passage, collapsing the superposition to one reading under a recorded collapse rule and outputting that reading together with the amplitudes of the alternatives.
+\pnum In the same method, an interference term between readings of two distinct passages is computed as twice the real part of the product of one passage's amplitude and the conjugate of the other's, so that readings which reinforce are distinguishable from readings which cancel when the passages are considered jointly.
+\pnum In the same method, the collapse rule is a function of the query aspect, recorded with the collapsed reading so the collapse is reproducible and re-runnable under a different rule without re-encoding.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of superposed readings of one passage according to some embodiments.
+\pnum FIG.~2 is a diagram of interference between two passages according to some embodiments.
+\pnum FIG.~3 is a diagram of aspect-conditioned collapse at query according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Candidate reading.} A distinct interpretation of a passage.
+\pnum \textbf{Amplitude.} A complex number assigned to a reading; squared magnitude gives the reading's weight, and the set is normalised to sum one.
+\pnum \textbf{Superposition state.} The retained vector of amplitudes before any collapse.
+\pnum \textbf{Interference term.} Twice the real part of the product of one reading's amplitude and the conjugate of another's, indicating reinforcement when positive and cancellation when negative.
+\pnum \textbf{Collapse rule $R_a$.} A recorded function of the query aspect selecting one reading from the superposition.
+
+\subsection{2. Encoding Without Collapse (FIG. 1)}
+\pnum Referring to FIG. 1, the encoder identifies candidate readings and assigns amplitudes, normalising them to unit squared sum. The superposition is stored as-is. Unlike ranked lists, no reading is discarded and the full ambiguity structure remains available to every later query.
+
+\subsection{3. Cross-Passage Interference (FIG. 2)}
+\pnum Referring to FIG. 2, when two passages are considered jointly, each reading pair contributes an interference term 2*Re(alpha*conj(beta)). Positive terms mark readings that reinforce across passages; negative terms mark readings that cancel, which identifies tensions that per-passage point scores cannot represent.
+
+\subsection{4. Aspect-Conditioned Collapse (FIG. 3)}
+\pnum Referring to FIG. 3, collapse is deferred to query time. The query specifies an aspect, the recorded collapse rule selects a reading, and both the selected reading and the alternative amplitudes are output. The rule is stored with the result so the collapse can be re-run under a different rule without re-encoding the passage.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt superposition, interference, or query evaluation in the abstract. They recite a specific machine: a candidate store holding a plurality of readings as a normalised superposition, an interference computer coupling a reading in one passage with a reading in another, and an aspect-conditioned collapse module computing a concrete reading only when a query specifying an aspect is received.
+\pnum The result is an improvement over resolution at load time. A merger that selects one reading when the corpus is loaded discards the alternatives and cannot represent a passage bearing on another, because the connection is never computed; here the state is held normalised and the cross-passage coupling is computed as a stored value, so the alternatives survive until they are needed. The collapsed answer is written per query aspect, so two queries over the same stored state may yield different readings without either having been overwritten.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A verse with three candidate readings receives amplitudes 0.6, 0.5, and 0.62 normalised to unit sum, and is retained uncollapsed. A second passage bearing on the same issue has readings whose interference with the first passage's primary reading is -0.21, marking cancellation and flagging a tension for review. A query on the legal aspect applies rule $R_{legal}$, collapses to the primary reading, and outputs it with the alternative weights 0.36 and 0.24 and the rule identifier, so a later query under a theological aspect can re-collapse differently from the same stored state.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, amplitudes are initialised from a language model's normalised scores over a fixed reading vocabulary and refined by expectation-maximisation against commentary evidence.
+\pnum In an embodiment, interference terms are aggregated over all reading pairs of two passages to produce a single passage-pair tension score.
+
+\subsection{Technical Advantages}
+\pnum Ambiguity is retained at encode time instead of being resolved irreversibly, keeping alternatives available to every later query.
+\pnum Cross-passage interference represents reinforcement and cancellation between readings, a phenomenon invisible to per-passage point scores.
+\pnum Aspect-conditioned collapse lets different queries yield different readings from one stored state without storage conflict.
+\pnum Recording the collapse rule makes each interpretation reproducible and auditable, including what alternatives existed and their weights.
+
+\claimantitle{%
+\item A computer-implemented method for interpreting a passage of a text, the method comprising: identifying a plurality of candidate readings of the passage; assigning each candidate reading a complex amplitude and normalising the amplitudes so that a sum of squared magnitudes equals one, forming a superposition state for the passage; retaining the superposition state without collapsing to any single reading; and on a query specifying an aspect of the passage, collapsing the superposition to one reading under a recorded collapse rule and outputting that reading together with the amplitudes of the alternatives.
+
+\item The method of claim 1, further comprising computing an interference term between a reading of the passage and a reading of a distinct passage as twice a real part of a product of one amplitude and a conjugate of the other, a positive term indicating reinforcement and a negative term indicating cancellation.
+
+\item The method of claim 1, wherein the collapse rule is a function of the query aspect, and the rule is recorded with the collapsed reading such that the collapse is reproducible and re-runnable under a different rule without re-encoding the passage.
+
+\item The method of claim 1, further comprising outputting the amplitudes of the non-selected alternatives with the selected reading, so that the residual ambiguity remains visible after collapse.
+
+\item The method of claim 2, further comprising flagging a tension when an interference term between two passages is negative beyond a threshold, the flag identifying both passages and the readings involved.
+
+\item The method of claim 1, wherein the candidate readings are identified by a language model constrained to a vocabulary of reading types, and the amplitudes are derived from the model's normalised scores over that vocabulary.
+
+\item The method of claim 1, further comprising retaining a plurality of superposition states for a plurality of passages and collapsing each independently per query, such that distinct queries over the same corpus may yield different readings without conflict in storage.
+
+\item An interpretation system comprising a reading identifier, an amplitude assigner, a superposition store, an interference computer, and a collapse engine, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for ambiguity-preserving interpretation via superposed reading states are disclosed. Candidate readings of a passage are assigned complex amplitudes and normalised to unit squared sum, and the resulting superposition is retained without collapse, so ambiguity survives ingestion. Interference between readings of distinct passages is computed as twice the real part of an amplitude-conjugate product, marking reinforcement or cancellation and exposing cross-passage tensions that point scores cannot represent. Collapse is deferred to query time under a recorded, aspect-conditioned collapse rule; the selected reading is output together with alternative amplitudes and the rule, making the collapse reproducible and re-runnable under a different rule without re-encoding.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Superposed Readings of One Passage}{%
+\node[b] (p) at (0,0) {passage $p$};
+\node[g,below=8mm of p] (readings) {readings $r_1,r_2,r_3$\\amplitudes $\alpha_1,\alpha_2,\alpha_3$};
+\node[dm,below=8mm of readings] (norm) {$|\alpha_1|^2+|\alpha_2|^2+|\alpha_3|^2=1$};
+\node[n,below=7mm of norm] {no collapse at encode;\\ambiguity retained};
+\draw[ar] (p)--(readings); \draw[ar] (readings)--(norm);
+}
+
+\figpage{FIG.~2 -- Interference Between Two Passages}{%
+\node[b] (a) at (0,0) {$\alpha$ of $r$ in $p_1$};
+\node[b,right=10mm of a] (b) {$\bar\beta$ conjugate of $s$ in $p_2$};
+\node[g,below=9mm of b] (inter) {interference $2\,\mathrm{Re}(\alpha\bar\beta)$};
+\node[dm,below=9mm of inter] (sign) {$>0$ reinforce, $<0$ cancel};
+\draw[ar] (a)--(inter); \draw[ar] (b)--(inter);
+}
+
+\figpage{FIG.~3 -- Aspect-Conditioned Collapse at Query}{%
+\node[b] (q) at (0,0) {query specifies aspect $a$};
+\node[g,below=8mm of q] (rule) {recorded collapse rule $R_a$};
+\node[dm,below=8mm of rule] (coll) {collapse to reading $r^*$};
+\node[n,below=7mm of coll] {output $r^*$ plus amplitudes of alternatives,\\rule recorded for re-run};
+\draw[ar] (q)--(rule); \draw[ar] (rule)--(coll);
+}
+
+\end{document}

@@ -1,0 +1,126 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-39}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-39}{RHETORIC-PRESERVING INFORMATION BOTTLENECK FOR STYLISTIC TEXT}{Trains a compressor to retain a set of rhetorical features through the bottleneck, scored against a gold annotation.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries RHETORIC-PRESERVING INFORMATION BOTTLENECK FOR STYLISTIC TEXT\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to representation learning and text compression, and more particularly to an information-bottleneck encoder trained so that a specified set of rhetorical features of a passage remains recoverable from the compressed code, with preservation measured as a score against a gold rhetorical annotation and reported alongside the compression ratio.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum The information bottleneck compresses a representation while retaining information about a target. In practice the target is a label or the input itself, and stylistic features of the source -- rhetorical structures, figures of speech, formal patterns -- are treated as nuisance and discarded, because they are not part of the downstream label.
+\pnum For a corpus whose value lies substantially in its rhetoric, discarding those features from the compressed code is a direct loss: a code from which rhetoric cannot be recovered cannot support later stylistic analysis, and the compression is therefore unsuitable for the domain even at favourable ratios.
+\pnum A further deficiency: preservation is not measured. A bottleneck-trained encoder reports its ratio and its label accuracy but says nothing about how much of the rhetorical structure survives, so there is no basis for choosing between encoders or for setting the bottleneck capacity.
+\pnum A need exists for a bottleneck objective that explicitly retains a declared set of rhetorical features through the code, with preservation scored against a gold annotation and reported with the ratio so capacity can be chosen on evidence.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for training a rhetoric-preserving information bottleneck, the method comprising: declaring a feature set of rhetorical properties to preserve; encoding a passage to a code of limited capacity; decoding the code to a reconstruction and to predictions of the declared rhetorical features; optimising a joint objective of reconstruction loss, bottleneck penalty, and a prediction loss over the declared features; and scoring preservation of the feature set from the code against a gold annotation, reporting the score together with the compression ratio.
+\pnum In the same method, the bottleneck penalty is the mutual information between passage and code bounded by a capacity parameter, and the capacity is selected as the smallest value at which the preservation score reaches a target, so capacity is set on evidence rather than by default.
+\pnum In the same method, the declared feature set comprises rhetorical figures identified in the corpus's rhetorical tradition, each figure annotated in the gold annotation, and the preservation score is the macro-averaged F1 over figures recovered from the code.
+\pnum In the same method, ablations are run in which each feature's prediction loss is removed in turn, and the drop in preservation score per removal is reported, identifying which figures the code actually depends on.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of joint objective of the rhetoric-preserving bottleneck according to some embodiments.
+\pnum FIG.~2 is a diagram of preservation score and capacity selection according to some embodiments.
+\pnum FIG.~3 is a diagram of ablation of feature groups according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Declared feature set.} The rhetorical properties the code must retain, fixed before training.
+\pnum \textbf{Bottleneck penalty.} A term bounding the information the code carries about the passage, controlled by capacity $C$.
+\pnum \textbf{Preservation score.} Macro-averaged F1 over declared figures recovered from the code, scored against a gold annotation.
+\pnum \textbf{Ablation delta $\\Delta_g$.} The drop in preservation score when the prediction loss for feature group $g$ is removed.
+
+\subsection{2. Joint Objective (FIG. 1)}
+\pnum Referring to FIG. 1, the encoder produces a code of limited capacity; a decoder reconstructs the passage and a predictor recovers the declared rhetorical features. The joint objective balances reconstruction, the bottleneck penalty, and the rhetorical prediction loss, so the code is pressured to retain exactly the information the declared features need.
+
+\subsection{3. Scored Selection of Capacity (FIG. 2)}
+\pnum Referring to FIG. 2, preservation is scored from the code against a gold annotation of rhetorical figures, and capacity is swept. The smallest capacity meeting the target score is selected, and the score and compression ratio are reported together, giving evidence for the capacity choice that a ratio alone cannot supply.
+
+\subsection{4. Ablation (FIG. 3)}
+\pnum Referring to FIG. 3, each feature group's prediction loss is removed in turn and the resulting score drop is recorded. Ranking groups by ablation delta identifies which figures the code genuinely depends on, distinguishing features carried incidentally from features actively retained.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt compression, bottleneck objectives, or feature retention in the abstract. They recite a specific machine: a compressor with an adjustable capacity parameter, an objective training it to retain a plurality of designated features, a scorer evaluating the retained features of the trained compressor against a stored gold annotation, a capacity selector choosing the capacity by the scored result, and an ablation module reporting which features are lost at each capacity.
+\pnum The result is an improvement over a capacity fixed in advance. A fixed capacity yields one model and no figure showing what was traded to obtain it; here the scorer writes a score per capacity and the selector reads those scores, so the chosen capacity is the best measured one and the trade-off is a reported curve. The ablation names the features lost at each point, so a loss is an explicit output rather than an unnoticed consequence.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A declared set of six rhetorical figures is annotated over 3,000 passages. Sweeping capacity, C = 128 attains a preservation score of 0.79 at ratio 9:1 while C = 64 attains 0.61, so 128 is selected as the smallest meeting the 0.75 target. Ablation shows removing the parallelism group drops the score by 0.18 while removing the ellipsis group drops it by 0.02, identifying parallelism as the figure the code most depends on.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the bottleneck penalty is implemented as a variational upper bound on mutual information with a learned prior.
+\pnum In an embodiment, the gold annotation is built by domain experts and double-annotated, with agreement reported alongside the preservation score.
+
+\subsection{Technical Advantages}
+\pnum Rhetorical structure is explicitly retained through the bottleneck instead of being discarded as nuisance.
+\pnum Capacity is chosen on evidence from a preservation target rather than by default.
+\pnum Reporting score with ratio makes encoders comparable on the dimension the domain actually values.
+\pnum Ablation deltas reveal which declared figures the code depends on, guiding annotation effort.
+
+\claimantitle{%
+\item A computer-implemented method for training a rhetoric-preserving information bottleneck, the method comprising: declaring a feature set of rhetorical properties to preserve; encoding a passage to a code of limited capacity; decoding the code to a reconstruction and to predictions of the declared rhetorical features; optimising a joint objective of reconstruction loss, bottleneck penalty, and a prediction loss over the declared features; and scoring preservation of the feature set from the code against a gold annotation, reporting the score together with the compression ratio.
+
+\item The method of claim 1, wherein the bottleneck penalty bounds mutual information between passage and code by a capacity parameter, and the capacity is selected as the smallest value at which the preservation score reaches a target.
+
+\item The method of claim 1, wherein the declared feature set comprises rhetorical figures identified in the corpus's rhetorical tradition, each annotated in the gold annotation, and the preservation score is the macro-averaged F1 over figures recovered from the code.
+
+\item The method of claim 1, further comprising ablating each feature group's prediction loss in turn and reporting the drop in preservation score per removal, thereby identifying which figures the code depends on.
+
+\item The method of claim 1, further comprising reporting a rate-distortion curve of preservation score against compression ratio over a sweep of capacities.
+
+\item The method of claim 1, wherein the code is additionally required to support a downstream label prediction, and label accuracy is reported alongside the preservation score.
+
+\item The method of claim 1, wherein the passage is a verse and the declared features are annotated by domain experts serving as the gold annotation.
+
+\item A training system comprising a feature declarer, an encoder, a decoder, a rhetorical predictor, and a scorer, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for a rhetoric-preserving information bottleneck are disclosed. A feature set of rhetorical properties is declared before training; an encoder maps a passage to a limited-capacity code; a decoder reconstructs the passage and a predictor recovers the declared features. A joint objective balances reconstruction loss, a bottleneck penalty bounding code capacity, and a prediction loss over the declared features, so the code retains exactly what the rhetoric needs. Preservation is scored from the code against a gold annotation as macro-F1 over figures and reported with the compression ratio; capacity is selected as the smallest value meeting a preservation target, and ablations of feature groups identify which figures the code depends on.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Joint Objective of the Rhetoric-Preserving Bottleneck}{%
+\node[b] (x) at (0,0) {passage $x$};
+\node[g,below=8mm of x] (enc) {encoder $q(z|x)$, capacity $C$};
+\node[dm,below=8mm of enc] (z) {code $z$};
+\node[g,left=11mm of z] (dec) {decoder: reconstruction $\hat x$};
+\node[g,right=11mm of z] (pred) {predictor: rhetorical features $\hat r$};
+\node[n,below=8mm of z] {$L=L_{rec}+\beta\,I(x;z)+\gamma L_{rhet}$};
+\draw[ar] (x)--(enc); \draw[ar] (enc)--(z);
+\draw[ar] (z)--(dec); \draw[ar] (z)--(pred);
+}
+
+\figpage{FIG.~2 -- Preservation Score and Capacity Selection}{%
+\node[b] (gold) at (0,0) {gold rhetorical annotation};
+\node[g,below=8mm of gold] (rec) {features recovered from $z$};
+\node[dm,below=8mm of rec] (f1) {macro-F1 over figures $=$ preservation score};
+\node[dm,right=13mm of f1] (cap) {sweep capacity $C$};
+\node[g,below=8mm of cap] (sel) {smallest $C$ meeting target, report score and ratio};
+\draw[ar] (gold)--(rec); \draw[ar] (rec)--(f1); \draw[ar] (f1)--(cap); \draw[ar] (cap)--(sel);
+}
+
+\figpage{FIG.~3 -- Ablation of Feature Groups}{%
+\node[b] (full) at (0,0) {score with all features $S_{full}$};
+\node[g,below=8mm of full] (drop) {remove feature group $g$'s loss};
+\node[dm,below=8mm of drop] (delta) {$\Delta_g=S_{full}-S_{-g}$};
+\node[n,below=7mm of delta] {rank groups by $\Delta_g$\\\\to which figures the code depends on};
+\draw[ar] (full)--(drop); \draw[ar] (drop)--(delta);
+}
+
+\end{document}

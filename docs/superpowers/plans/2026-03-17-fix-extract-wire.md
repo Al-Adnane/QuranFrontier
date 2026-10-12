@@ -17,7 +17,7 @@
 ### Task 1: Fix Failing Hadith Test
 
 **Files:**
-- Modify: `hadith/scripts/complete_all_15_enhancements.py` (lines 26-27)
+- Modify: `hadith/tools/scripts/complete_all_15_enhancements.py` (lines 26-27)
 - Modify: `hadith/src/hadith_math/unified_integration.py`
 - Test: `hadith/tests/test_integration.py`
 
@@ -91,7 +91,7 @@ Expected: 544+ passed, 0 failed
 
 - [ ] **Step 7: Commit**
 ```bash
-git add hadith/scripts/complete_all_15_enhancements.py hadith/src/hadith_math/unified_integration.py
+git add hadith/tools/scripts/complete_all_15_enhancements.py hadith/src/hadith_math/unified_integration.py
 git commit -m "fix(hadith): lazy-import pandas/networkx, add fallback embedding model"
 ```
 
@@ -402,11 +402,11 @@ git commit -m "feat(quran): implement madhab ruling lookup table (Hanafi/Maliki/
 ### Task 6: Fix Silent Error Swallowing in neo4j_ingester
 
 **Files:**
-- Modify: `quran/corpus_extraction/output/neo4j_ingester.py`
+- Modify: `quran/corpus_extraction/tools/artifacts/output/neo4j_ingester.py`
 
 - [ ] **Step 1: Find all bare `pass` in except blocks**
 ```bash
-grep -n "except\|pass" quran/corpus_extraction/output/neo4j_ingester.py | head -30
+grep -n "except\|pass" quran/corpus_extraction/tools/artifacts/output/neo4j_ingester.py | head -30
 ```
 
 - [ ] **Step 2: Replace each bare `pass` with a logging call**
@@ -424,7 +424,7 @@ python3 -m pytest --tb=no -q
 
 - [ ] **Step 4: Commit**
 ```bash
-git add quran/corpus_extraction/output/neo4j_ingester.py
+git add quran/corpus_extraction/tools/artifacts/output/neo4j_ingester.py
 git commit -m "fix(quran): log warnings instead of silently swallowing neo4j errors"
 ```
 

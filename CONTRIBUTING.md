@@ -16,7 +16,7 @@ frameworks for Quranic and Islamic knowledge representation.
 ### Science Module Contributions
 New science modules must include:
 - Explicit tier classification (`⚠️ TIER 1/2/3` in docstring)
-- Registration in `integrity/module_registry.py`
+- Registration in `infra/integrity/module_registry.py`
 - `@speculative` or `@research_only` decorator
 - Tests in `tests/`
 

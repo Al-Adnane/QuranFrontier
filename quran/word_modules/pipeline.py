@@ -407,7 +407,7 @@ def main():
     )
     parser.add_argument(
         "--output-dir",
-        default="/Users/mac/Desktop/QuranFrontier/quran/word_modules/output",
+        default=str(Path(__file__).resolve().parents[2]) + '/quran/word_modules/output',
         help="Output directory for all generated files"
     )
     parser.add_argument(

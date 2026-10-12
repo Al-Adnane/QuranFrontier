@@ -196,7 +196,7 @@ Complete technical codebase specification:
 - kubernetes/service.yaml
 - database/schema.sql
 - database/migrations/
-- scripts/seed_data.py
+- tools/scripts/seed_data.py
 ```
 
 #### **Testing**

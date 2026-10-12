@@ -1,0 +1,124 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-18}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-18}{TRIGGERED REDISTRIBUTION OF A COMBINED GRANDFATHER-SIBLING SHARE AFTER PROPORTIONAL REDUCTION}{Awl shrinks the pie; the grandfather and sisters then split their combined slice 2:1.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries TRIGGERED REDISTRIBUTION OF A COMBINED GRANDFATHER-SIBLING SHARE AFTER PROPORTIONAL REDUCTION\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to computerised inheritance calculation, and more particularly to a triggered redistribution applied to a combined grandfather-sibling share after proportional reduction.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Proportional reduction (awl) rescales all shares when they exceed unity. Applied naively to the grandfather-siblings case it freezes an inequitable split: the grandfather and the sisters keep whatever reduced shares the global rescaling gave them.
+\pnum The rule requires instead that after reduction their combined share be re-split at the 2:1 male-female ratio, reflecting the grandfather taking as a brother.
+\pnum A calculator that omits the trigger underpays the grandfather whenever awl fires in this configuration.
+\pnum A need exists for a triggered second-stage redistribution conditioned on both awl firing and grandfather-sibling presence.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for inheritance calculation comprises: detecting proportional reduction firing with a grandfather and at least one sister present; summing their reduced shares into a combined share; computing total parts as $2+$ sister count; computing a part value as combined share divided by total parts; and assigning the grandfather two parts and each sister one part. A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of trigger detection according to some embodiments.
+\pnum FIG.~2 is a diagram of combined share according to some embodiments.
+\pnum FIG.~3 is a diagram of 2:1 split according to some embodiments.
+\pnum FIG.~4 is a diagram of pipeline position according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Awl.} Proportional reduction when shares exceed unity.
+\pnum \textbf{Combined share.} The sum of the reduced grandfather and sister shares.
+
+\subsection{2. Trigger (FIG. 1)}
+\pnum Referring to FIG. 1, a redistribution module 100 fires only on the conjunction of awl and grandfather-sibling presence.
+
+\subsection{3. Re-split (FIGS. 2, 3)}
+\pnum Total parts $=2+n$; the grandfather takes two parts, each sister one. The re-split preserves the combined total while enforcing the ratio.
+
+\subsection{4. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt proportional division or a two-part split in the abstract; an estate divided by any other rule remains available. The claims are limited to applying the awl reduction to the base first and then splitting one combined slice between two named classes at a fixed ratio, so the general practice of division, and the computation of a fraction, are not reached.
+\pnum The claims recite a concrete two-stage calculator with a conditional trigger, producing definite fractions — a practical application, not the abstract ratio.
+
+\subsection{5. Example Embodiment Walkthrough}
+\pnum Combined reduced share $0.45$ with two sisters: parts $=4$, part $=0.1125$, grandfather $0.225$, each sister $0.1125$.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the trigger and re-split are logged with inputs.
+
+\subsection{Technical Advantages}
+\pnum Grandfather never frozen at an inequitable reduced share.
+\pnum Trigger is conjunctive, never misfires.
+\pnum Combined total preserved.
+
+\claimantitle{%
+\item A computer-implemented method for inheritance calculation, the method comprising:
+
+detecting proportional reduction firing with a grandfather and at least one sister present;
+
+summing their reduced shares into a combined share;
+
+computing total parts as two plus a sister count;
+
+computing a part value as the combined share divided by the total parts; and
+
+assigning the grandfather two parts and each sister one part.
+
+\item The method of claim 1, wherein the trigger requires both conditions conjunctively.
+
+\item The method of claim 1, wherein the re-split preserves the combined total.
+
+\item The method of claim 1, further comprising emitting the pre- and post-split shares as an audit record.
+
+\item A redistribution system comprising a trigger detector, a combiner, and a ratio splitter, configured to perform the method of any one of claims 1 through 4.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 4.
+}
+
+\abstracttitle
+Systems and methods for triggered grandfather-sibling redistribution are disclosed. Where proportional reduction fires with a grandfather and sisters present, their reduced shares combine and re-split 2:1, the grandfather taking two parts per sister's one.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Trigger Detection}{%
+\node[b] (aw) at (0,0) {awl fired?};
+\node[dm,below=9mm of aw] (gs) {grandfather +\\sister present?};
+\node[g,below=10mm of gs,xshift=-28mm] (no) {no redistribution};
+\node[g,below=10mm of gs,xshift=28mm] (yes) {redistribute};
+\draw[ar] (aw)--(gs);
+\draw[ar] (gs)--node[above,font=\scriptsize]{no} (no);
+\draw[ar] (gs)--node[above,font=\scriptsize]{yes} (yes);
+}
+
+\figpage{FIG.~2 -- Combined Share}{%
+\node[b] (sh) at (0,0) {reduced shares};
+\node[g,below=9mm of sh] (cb) {combined $=G+\sum S_i$};
+\node[g,below=9mm of cb] (pt) {parts $=2+n$};
+\node[g,below=9mm of pt] (pv) {part $=$ combined/parts};
+\draw[ar] (sh)--(cb); \draw[ar] (cb)--(pt); \draw[ar] (pt)--(pv);
+}
+
+\figpage{FIG.~3 -- 2:1 Split}{%
+\node[b] (pv) at (0,0) {part value};
+\node[g,below=9mm of pv] (gf) {grandfather $=2\times$ part};
+\node[g,right=10mm of gf] (st) at (3.6,0) {each sister $=1\times$ part};
+\draw[ar] (pv)--(gf); \draw[ar] (pv)--(st);
+}
+
+\figpage{FIG.~4 -- Pipeline Position}{%
+\node[b] (a) at (0,0) {awl reduction};
+\node[g,below=9mm of a] (k) {akdariyyah check};
+\node[g,below=9mm of k] (o) {final shares};
+\draw[ar] (a)--(k); \draw[ar] (k)--(o);
+}
+
+\end{document}

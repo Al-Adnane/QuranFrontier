@@ -1,0 +1,117 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-20}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-20}{SPOUSE-PRIORITY REMAINDER OVERRIDE FOR MATERNAL SHARE IN PRESENCE OF FATHER}{The mother takes a third of what is left after the spouse, not a third of the estate.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries SPOUSE-PRIORITY REMAINDER OVERRIDE FOR MATERNAL SHARE IN PRESENCE OF FATHER\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to computerised inheritance calculation, and more particularly to a remainder-based override of the maternal share where spouse, father and mother coincide without offspring.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Standard calculators assign the mother one-third of the estate. Where a spouse and father are also present, that assignment overpays the mother relative to the father, contradicting the rule that the father takes twice the mother in this configuration.
+\pnum The correct rule computes the mother as one-third of the remainder after the spouse's share. A fixed-order calculator cannot express a share defined on a remainder.
+\pnum A need exists for a triggered override replacing the maternal estate fraction with a remainder fraction with fixed resulting triples.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for inheritance calculation comprises: detecting spouse, father and mother present without offspring; computing the spouse share; computing the mother as one-third of the remainder after the spouse; assigning the father the balance; yielding husband 1/2, mother 1/6, father 1/3, or wife 1/4, mother 1/4, father 1/2. A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of override trigger according to some embodiments.
+\pnum FIG.~2 is a diagram of remainder computation according to some embodiments.
+\pnum FIG.~3 is a diagram of fixed triples according to some embodiments.
+\pnum FIG.~4 is a diagram of pipeline position according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Remainder.} The estate less the spouse share.
+\pnum \textbf{Override.} Replacement of the maternal estate fraction by a remainder fraction.
+
+\subsection{2. Override (FIGS. 1, 2)}
+\pnum Referring to FIGS. 1--2, an override module 100 fires on the four-party configuration and recomputes mother-on-remainder with father-on-balance, checked before normal maternal assignment.
+
+\subsection{3. Triples (FIG. 3)}
+\pnum The two fixed triples preserve the 2:1 father-mother ratio in both spouse cases.
+
+\subsection{4. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt fraction computation or estate division in the abstract; a share computed by any other sequence remains available. The claims are limited to evaluating a residue after a prior deduction and computing the fraction over that residue rather than over the gross estate, so the general practice of division, and the computation of a third, are not reached.
+\pnum The claims recite a specific machine: a calculator that evaluates a residue after the spouse's deduction, triggers the override only where that residue is the operative base, and writes a fraction of the residue rather than of the gross estate, so the fraction is not taken of the gross estate at all.
+\pnum The result is a practical application improving calculator correctness: the mother takes a third of what is left, and never a third of the whole.
+
+\subsection{5. Example Embodiment Walkthrough}
+\pnum With a wife: $S=1/4$, remainder $3/4$, mother $1/4$, father $1/2$.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the override emits the pre-override maternal share for audit.
+
+\subsection{Technical Advantages}
+\pnum Preserves the father-mother 2:1 ratio.
+\pnum Definite fixed triples.
+\pnum Checked before normal assignment.
+
+\claimantitle{%
+\item A computer-implemented method for inheritance calculation, the method comprising:
+
+detecting a spouse, a father and a mother present without offspring;
+
+computing a spouse share;
+
+computing a maternal share as one-third of a remainder after the spouse share; and
+
+assigning a father the balance.
+
+\item The method of claim 1, yielding husband 1/2, mother 1/6, father 1/3.
+
+\item The method of claim 1, yielding wife 1/4, mother 1/4, father 1/2.
+
+\item The method of claim 1, wherein the override is checked before normal maternal assignment.
+
+\item A remainder-override system comprising a configuration detector and a remainder computer, configured to perform the method of any one of claims 1 through 4.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 4.
+}
+
+\abstracttitle
+Systems and methods for a spouse-priority remainder override are disclosed. Where spouse, father and mother coincide without offspring, the mother takes one-third of the remainder after the spouse and the father takes the balance, preserving the 2:1 ratio.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Override Trigger}{%
+\node[b] (d) at (0,0) {spouse + father\\+ mother, no offspring?};
+\node[g,below=9mm of d,xshift=-28mm] (n) {normal shares};
+\node[g,below=9mm of d,xshift=28mm] (y) {remainder override};
+\draw[ar] (d)--node[above,font=\scriptsize]{no} (n);
+\draw[ar] (d)--node[above,font=\scriptsize]{yes} (y);
+}
+
+\figpage{FIG.~2 -- Remainder Computation}{%
+\node[b] (s) at (0,0) {spouse share $S$};
+\node[g,below=9mm of s] (m) {mother $=(1-S)/3$};
+\node[g,below=9mm of m] (f) {father $=$ balance};
+\draw[ar] (s)--(m); \draw[ar] (m)--(f);
+}
+
+\figpage{FIG.~3 -- Fixed Triples}{%
+\node[g] (h) at (0,0) {husband: $1/2$, $1/6$, $1/3$};
+\node[g,below=9mm of h] (w) {wife: $1/4$, $1/4$, $1/2$};
+}
+
+\figpage{FIG.~4 -- Pipeline Position}{%
+\node[b] (f) at (0,0) {prescribed shares};
+\node[g,below=9mm of f] (u) {umariyyah check};
+\node[g,below=9mm of u] (o) {final shares};
+\draw[ar] (f)--(u); \draw[ar] (u)--(o);
+}
+
+\end{document}

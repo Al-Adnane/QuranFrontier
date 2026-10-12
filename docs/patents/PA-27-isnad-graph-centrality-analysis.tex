@@ -1,0 +1,115 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-27}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-27}{ISNAD GRAPH CENTRALITY ANALYSIS FOR IDENTIFICATION OF KEY NARRATORS}{Network centrality measures (degree, betweenness, closeness, PageRank) applied to hadith transmission networks}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries ISNAD GRAPH CENTRALITY ANALYSIS FOR IDENTIFICATION OF KEY NARRATORS\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to network analysis of hadith transmission graphs, and more particularly to computing centrality measures that identify the most influential narrators in isnad chains, enabling targeted scholarly evaluation and transmission-path analysis.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Hadith corpus contains thousands of isnad chains with complex narrator relationships. Scholars manually identify key narrators, but this is subjective and incomplete for large corpora.
+\pnum Graph-theoretic analysis of isnad networks can reveal structural patterns: narrators with high betweenness control transmission flow, high PageRank indicate widespread influence, and high degree centrality indicates frequent appearance.
+\pnum Existing computational tools either produce raw graph metrics without scholarly interpretation, or focus on a single centrality measure without integrating results into a coherent influence scoring system.
+\pnum A need exists for a systematic method that computes multiple centrality measures, combines them into an influence score, and identifies key narrators for targeted hadith analysis.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for identifying key narrators in a hadith transmission network comprises: constructing a directed graph of narrator relationships from isnad data; computing degree centrality for each narrator; computing betweenness centrality for each narrator; computing closeness centrality for each narrator; computing PageRank for each narrator; combining the centrality measures into a weighted influence score; and ranking narrators by influence score for targeted analysis.
+\pnum In the same method, the influence score is computed as a weighted linear combination: influence = alpha * degree centrality + beta * betweenness centrality + gamma * closeness centrality + delta * PageRank, where alpha, beta, gamma, delta are tunable weights summing to 1.
+\pnum In the same method, centrality measures are normalized to [0, 1] prior to combination, enabling cross-network comparison.
+\pnum In the same method, the method further includes detecting communities of narrators with similar transmission patterns and generating a geographic distribution report.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of directed narrator graph built from isnad data according to some embodiments.
+\pnum FIG.~2 is a diagram of normalisation and weighted influence combination according to some embodiments.
+\pnum FIG.~3 is a diagram of ranked narrators with communities and geography according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Directed graph.} Nodes are narrators and each directed edge is one attributed transmission from source to receiver.
+\pnum \textbf{Degree centrality.} The count of edges incident on a node, indicating how often the narrator appears.
+\pnum \textbf{Betweenness centrality.} The count of shortest paths passing through a node, indicating control over transmission flow.
+\pnum \textbf{Closeness centrality.} Inverse mean distance to other nodes, and \textbf{PageRank} is the stationary importance of the random walk on the same graph.
+\pnum \textbf{Influence score.} A weighted linear combination of the four normalised measures with weights summing to one.
+
+\subsection{2. Graph Construction (FIG. 1)}
+\pnum Referring to FIG. 1, an analyst 100 comprises a graph constructor 110, four centrality computers 120, an influence combiner 130 and a ranking unit 140. The constructor reads isnad records and emits one directed edge per attributed transmission. Because every measure is read from the same graph, the four values describe one network rather than four separately constructed ones, which is what makes their combination meaningful.
+
+\subsection{3. Normalisation and Combination (FIG. 2)}
+\pnum Each measure is rescaled to the unit interval before combination. Normalising first is necessary because the four measures have different ranges and different means: combining them raw would let the numerically largest measure dominate irrespective of the weights. The weighted sum then applies, with weights constrained to sum to one so the result itself remains in the unit interval.
+
+\subsection{4. Ranking, Communities and Geography (FIG. 3)}
+\pnum The ranking unit orders narrators by influence and reports the four component values alongside each position, so a high rank can be attributed to a specific measure. Community detection groups narrators with similar transmission patterns and a geographic report maps them, giving the reviewer two independent ways to sanity-check the ranking against the underlying record.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt degree, betweenness, closeness, or PageRank in the abstract. They recite a specific machine: a chain graph builder constructing a directed graph over narrators and typed transmission links, an edge-feature constructor, a centrality computer computing each measure over that graph, a normaliser mapping the raw measures to a common range, a combiner producing a single rank from the normalised values, and a module emitting communities and geographic dispersion alongside the rank.
+\pnum The result is an improvement over raw centrality on an untyped graph. Raw measures computed over networks of differing size are not comparable to one another, so a rank drawn from them reflects network scale as much as narrator prominence; the normaliser writes comparable values before the combiner reads them. The emitted communities and dispersion are outputs a raw centrality score does not produce, and they are computed from the same typed links.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A corpus of chains yields a graph in which one narrator sits on most shortest paths between early and late generations. That narrator receives high betweenness but only moderate degree, and after normalisation the combination places it first. The report shows the four component values, so a reviewer can see that the rank rests on brokerage rather than frequency. A narrator with the highest degree but low betweenness ranks lower, and the community report places it in a dense cluster that does not bridge generations.
+
+\claimantitle{%
+\item A computer-implemented method for identifying key narrators in a hadith transmission network, the method comprising: constructing a directed graph of narrator relationships from isnad data; computing degree centrality for each narrator; computing betweenness centrality for each narrator; computing closeness centrality for each narrator; computing PageRank for each narrator; combining the centrality measures into a weighted influence score; and ranking narrators by influence score for targeted analysis.
+
+\item The method of claim 1, wherein the influence score is computed as a weighted linear combination of normalized centrality measures.
+
+\item The method of claim 1, further comprising detecting communities of narrators with similar transmission patterns and generating a geographic distribution report.
+
+\item The method of claim 1, wherein centrality measures are computed using standard network analysis algorithms applied to the directed narrator graph.
+
+\item The method of claim 1, further comprising outputting the ranked list of narrators together with their individual centrality measure values.
+
+\item A narrator analysis system comprising a directed graph constructor, a plurality of centrality computers, an influence combiner, and a ranking unit, configured to perform the method of any one of claims 1 through 5.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 5.
+}
+
+\abstracttitle
+Systems and methods for analyzing hadith transmission networks through graph centrality measures are disclosed. Multiple centrality measures (degree, betweenness, closeness, PageRank) are computed for each narrator and combined into an influence ranking for targeted scholarly evaluation.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- directed narrator graph built from isnad data}{%
+\node[b] (a) at (0,0) {narrator $A$};
+\node[b,right=13mm of a] (b) {narrator $B$};
+\node[b,right=13mm of b] (c) {narrator $C$};
+\node[g,below=13mm of b] (g) {directed graph\\each edge is one transmission};
+\node[n,below=7mm of g] {degree, betweenness, closeness and PageRank\\are read off this one graph};
+\draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (a)--(g); \draw[ar] (c)--(g);
+}
+
+\figpage{FIG.~2 -- normalisation and weighted influence combination}{%
+\node[b] (d) at (0,0) {degree};
+\node[b,right=11mm of d] (bt) {betweenness};
+\node[b,right=11mm of bt] (cl) {closeness};
+\node[b,right=11mm of cl] (pg) {PageRank};
+\node[g,below=13mm of bt] (nz) {normalise each to [0,1]};
+\node[dm,below=9mm of nz] (w) {$\alpha d+\beta b+\gamma c+\delta p$\\weights sum to one};
+\node[r,below=9mm of w] (inf) {influence score};
+\draw[ar] (d)--(nz); \draw[ar] (bt)--(nz); \draw[ar] (cl)--(nz);
+\draw[ar] (pg)--(nz); \draw[ar] (nz)--(w); \draw[ar] (w)--(inf);
+}
+
+\figpage{FIG.~3 -- ranked narrators with communities and geography}{%
+\node[b] (inf) at (0,0) {influence score per narrator};
+\node[dm,below=9mm of inf] (rk) {rank narrators};
+\node[g,left=15mm of rk] (cm) {communities by\\transmission pattern};
+\node[g,right=15mm of rk] (geo) {geographic\\distribution report};
+\node[n,below=7mm of rk] {ranked list carries the four component values};
+\draw[ar] (inf)--(rk); \draw[ar] (rk)--(cm); \draw[ar] (rk)--(geo);
+}
+
+\end{document}

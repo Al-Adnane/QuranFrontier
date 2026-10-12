@@ -166,7 +166,7 @@ quranfrontier-ansari-integration/
 │   ├── ARCHITECTURE.md              # Architecture deep-dive
 │   └── SCHEMA.md                    # Database schema documentation
 │
-├── scripts/
+├── tools/scripts/
 │   ├── setup.py                     # Initial setup
 │   ├── seed_data.py                 # Data seeding
 │   ├── migrate.py                   # Database migrations
@@ -1255,7 +1255,7 @@ services:
 
 ```yaml
 # kubernetes/deployment.yaml
-apiVersion: apps/v1
+apiVersion: deliverable/apps/v1
 kind: Deployment
 metadata:
   name: quranfrontier-api

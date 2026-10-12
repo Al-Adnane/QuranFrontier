@@ -40,7 +40,7 @@ def generate_lookup_tables(output_dir: str = None, validate: bool = True) -> Dic
         ValueError: If extraction results are invalid
     """
     if output_dir is None:
-        output_dir = "/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/data/lookups"
+        output_dir = str(Path(__file__).resolve().parents[2]) + '/quran/corpus_extraction/data/lookups'
 
     # Create output directory
     output_path = Path(output_dir)
@@ -132,7 +132,7 @@ def verify_lookups(lookup_dir: str = None) -> Dict[str, Any]:
         Verification report dict
     """
     if lookup_dir is None:
-        lookup_dir = "/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/data/lookups"
+        lookup_dir = str(Path(__file__).resolve().parents[2]) + '/quran/corpus_extraction/data/lookups'
 
     lookup_path = Path(lookup_dir)
     report = {

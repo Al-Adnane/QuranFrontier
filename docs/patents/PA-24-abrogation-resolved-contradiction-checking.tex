@@ -1,0 +1,117 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-24}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-24}{ABROGATION-RESOLVED CONTRADICTION CHECKING IN A DEONTIC KNOWLEDGE BASE}{Z3 consistency where contradictions are resolved through the naskh graph, yielding violated / abrogated / consistent verdicts}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries ABROGATION-RESOLVED CONTRADICTION CHECKING IN A DEONTIC KNOWLEDGE BASE\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to formal verification of Islamic legal claims, and more particularly to a method checking consistency of deontic claims against a principles knowledge base, where contradictory pairs are resolved through an abrogation (naskh) graph rather than merely flagged as inconsistent, distinguishing violated / abrogated / consistent verdicts with a machine-checked audit trail.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Deontic verification systems routinely check whether a claim is consistent with a principles knowledge base. The customary approach flags contradictory pairs as inconsistent and halts, losing the information that some contradictions are resolved by later-revealed text (naskh/abrogation) and others are unresolved genuine conflicts.
+\pnum That approach has a failure mode: a claim pair that is abrogated is treated identically to a claim pair that is genuinely contradictory, yet the legal ruling is opposite -- an abrogated ruling is no longer in force, whereas a contradictory ruling signals an actual conflict requiring legal resolution.
+\pnum A second deficiency: the check is often performed by human inspection or ad-hoc logic, with no machine-checked audit trail recording which naskh chain resolved the contradiction, or why a pair was deemed genuinely conflicting.
+\pnum A need exists for a formal method in which every contradiction is classified as abrogated (resolved by a naskh chain), violated (the contradicting claim is inconsistent with the naskh principle), or genuinely persistent, with the classification recorded in an auditable form.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for verifying consistency of a deontic claim comprises: encoding the claim and all principles as Z3 constraints; checking satisfiability of the claim conjoined with each principle; responsive to an unsatisfied pair, consulting a naskh chain graph recording which claims abrogate which; classifying the pair as abrogated if the contradicting claim appears in the naskh chain of the first, as violated if the contradiction persists outside any naskh chain, or as consistent otherwise; and outputting the verdict together with the audit trail of primitives and graph edges consulted.
+\pnum In the same method, the naskh chain records, for each claim, the set of claims that abrogate it, with each edge carrying the revelation context (surah, ayah, and reason).
+\pnum In the same method, the verdict is output as a triple (verdict, confidence, audit-hash) where verdict in {ABROGATED, VIOLATED, CONSISTENT}, confidence is the Z3 satisfiability margin, and audit-hash is a weighted chain hash over the primitives and graph edges consulted.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of verdict classification for a checked deontic claim according to some embodiments.
+\pnum FIG.~2 is a diagram of naskh chain graph consulted on an unsatisfied pair according to some embodiments.
+\pnum FIG.~3 is a diagram of verdict triple written to a tamper-evident ledger according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Deontic mode.} One of OBLIGATORY, RECOMMENDED, PERMISSIBLE, FORBIDDEN or SUPEREROGATORY, carried as a numeric weight over an action.
+\pnum \textbf{Naskh chain graph.} A directed record in which each node is a claim and each edge states that the target claim abrogates the source claim, the edge being keyed by revelation context: surah, ayah and reason.
+\pnum \textbf{Verdict triple.} The tuple (verdict, confidence, audit-hash) in which verdict ranges over ABROGATED, VIOLATED and CONSISTENT, confidence is the Z3 satisfiability margin in the unit interval, and audit-hash is a weighted hash over the primitives and graph edges that were consulted.
+
+\subsection{2. Encoding and Satisfiability (FIG. 1)}
+\pnum Referring to FIG. 1, a verifier 100 comprises an encoder 110, a satisfiability checker 120, a naskh graph consultant 130, a triager 140 and a recorder 150. The encoder expresses the claim and every principle as Z3 constraints. The checker tests the claim conjoined with each principle in turn. A pair that remains satisfiable is recorded as consistent. A pair that does not is passed to the consultant rather than being reported immediately, which is the step that separates this method from a checker that halts at the first contradiction.
+
+\subsection{3. Naskh Consultation (FIG. 2)}
+\pnum The consultant walks the naskh chain graph from the contradicting claim and asks whether the other claim appears among its abrogators. Each traversed edge contributes its revelation context to the audit trail, so the trail names the specific revelation-ordering that produced the verdict rather than asserting that one was used.
+
+\subsection{4. Verdict and Ledger (FIG. 3)}
+\pnum The triager selects ABROGATED when the chain resolves the pair, VIOLATED when the contradiction persists outside every chain, and CONSISTENT when no contradiction was found. The recorder writes the triple to a tamper-evident ledger, so a later change to the verdict, the confidence or the hash is detectable and cannot be made silently.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt satisfiability solving, constraint satisfaction, or naskh relations in the abstract. They recite a specific machine: a constraint store encoding a plurality of propositions, a solver evaluating that store, a naskh graph consulted to resolve a pair the solver reports as conflicting, a verdict module emitting one of a violated, an abrogated, or a consistent determination, and a ledger recording the determination.
+\pnum The result is an improvement over a solver alone. A solver reports that two constraints cannot hold together and stops there, so the operator is left to determine which one governs; the apparatus consults the graph and writes a three-valued verdict instead, so a conflict is classified rather than merely detected, and downstream queries are answered from the ledger rather than by re-solving the store.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A claim asserting an obligation and a principle asserting a permission over the same action are encoded and conjoined. Z3 reports the pair unsatisfiable. The consultant finds an edge in the naskh chain under which the principle is abrogated, records the surah, ayah and reason of that edge, and the triager returns ABROGATED with the margin as confidence and a hash over the single consulted edge. A second pair with the same unsatisfiable result but no chain edge returns VIOLATED, and the two results are distinguished in the ledger rather than collapsing into one inconsistent flag.
+
+\claimantitle{%
+\item A computer-implemented method for verifying consistency of a deontic claim in a knowledge base, the method comprising: encoding the deontic claim and each principle into Z3 constraints; checking satisfiability of the deontic claim conjoined with each principle; responsive to an unsatisfied pair, consulting a naskh chain graph recording which claims abrogate which; classifying the pair as abrogated if the contradicting claim appears in the naskh chain of the first, as violated if the contradiction persists outside any naskh chain, or as consistent otherwise; and outputting the verdict together with an audit trail of primitives and graph edges consulted.
+
+\item The method of claim 1, wherein the naskh chain records, for each claim, the set of claims that abrogate it, with each edge keyed by revelation context (surah, ayah, and reason).
+
+\item The method of claim 1, wherein the verdict is output as a triple (verdict, confidence, audit-hash) where verdict in {ABROGATED, VIOLATED, CONSISTENT}, confidence is a Z3 satisfiability margin in [0,1], and audit-hash is a weighted chain hash over the primitives and graph edges consulted.
+
+\item The method of claim 1, further comprising recording the verdict triple in a tamper-evident ledger, such that any subsequent alteration is detectable.
+
+\item The method of claim 1, wherein the Z3 constraints encode deontic modes (OBLIGATORY, RECOMMENDED, PERMISSIBLE, FORBIDDEN, SUPEREROGATORY) over actions with numeric weights.
+
+\item The method of claim 1, wherein the naskh chain is built from manual assertions, auto-derived revelation-ordering, or a combination.
+
+\item A consistency-verification system comprising a Z3 encoder, a satisfiability checker, a naskh graph consultant, and a verdict triager, configured to perform the method of any one of claims 1 through 6.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 6.
+}
+
+\abstracttitle
+Systems and methods for abrogation-resolved contradiction checking in a deontic knowledge base are disclosed. A deontic claim and each principle are encoded into Z3 constraints, and satisfiability is checked. Responsive to an unsatisfied pair, a naskh chain graph is consulted: if the contradicting claim appears in the naskh chain of the first, the pair is classified as abrogated; if the contradiction persists outside any naskh chain, it is classified as violated; otherwise it is classified as consistent. Each verdict is output with a confidence score and an audit hash providing a tamper-evident record of the determination.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- verdict classification for a checked deontic claim}{%
+\node[b] (c) at (0,0) {deontic claim $c$};
+\node[g,below=9mm of c] (z) {encode claim and\\principles as Z3};
+\node[dm,below=9mm of z] (s) {pair\\satisfiable?};
+\node[g,right=14mm of s] (ok) {CONSISTENT\\record satisfied pair};
+\node[dm,below=9mm of s] (n) {contradicting claim\\in naskh chain?};
+\node[g,left=14mm of n] (ab) {ABROGATED\\resolved by chain};
+\node[r,below=9mm of n] (vi) {VIOLATED\\persists outside chain};
+\draw[ar] (c)--(z); \draw[ar] (z)--(s); \draw[ar] (s)--node[above,font=\scriptsize]{yes} (ok);
+\draw[ar] (s)--node[left,font=\scriptsize]{no} (n);
+\draw[ar] (n)--node[above,font=\scriptsize]{yes} (ab); \draw[ar] (n)--node[left,font=\scriptsize]{no} (vi);
+}
+
+\figpage{FIG.~2 -- naskh chain graph consulted on an unsatisfied pair}{%
+\node[b] (a) at (0,0) {claim $A$};
+\node[b,right=16mm of a] (b) {claim $B$};
+\node[g,below=11mm of a] (g) {naskh chain graph\\edges keyed by surah, ayah, reason};
+\node[dm,below=9mm of g] (q) {is $B$ an abrogator of $A$?};
+\node[n,below=7mm of q] {the consulted edge set is the audit trail};
+\draw[ar] (a)--(g); \draw[ar] (b)--(g); \draw[ar] (g)--(q);
+}
+
+\figpage{FIG.~3 -- verdict triple written to a tamper-evident ledger}{%
+\node[b] (v) at (0,0) {verdict\\ABROGATED / VIOLATED\\CONSISTENT};
+\node[b,right=9mm of v] (cf) {confidence\\Z3 margin in [0,1]};
+\node[b,right=9mm of cf] (ah) {audit-hash\\weighted chain hash};
+\node[dm,below=13mm of cf] (t) {triple (verdict, confidence, audit-hash)};
+\node[g,below=9mm of t] (l) {append to tamper-evident ledger};
+\node[n,below=7mm of l] {later alteration of any element is detectable};
+\draw[ar] (v)--(t); \draw[ar] (cf)--(t); \draw[ar] (ah)--(t);
+\draw[ar] (t)--(l);
+}
+
+\end{document}

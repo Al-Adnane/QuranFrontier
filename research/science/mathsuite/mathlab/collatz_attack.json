@@ -1,0 +1,42 @@
+{
+  "problem": "Collatz",
+  "verdict_universal": "OPEN_NOT_SOLVED",
+  "plan": {
+    "statement": "Collatz conjecture: for every positive integer n, repeated application of T(n)=n/2 if n even, else T(n)=(3n+1)/2 (or the standard 3n+1 map) eventually reaches 1. Prove or refute for all positive integers.",
+    "domain": "number_theory",
+    "recommended_strategies": [
+      "circle method / exponential sums",
+      "sieve methods",
+      "L-functions and zero-free regions",
+      "modular forms / Galois representations"
+    ],
+    "pipeline": [
+      "1. Formalize statement (quantifiers, spaces, constants)",
+      "2. Check special cases / small parameters computationally",
+      "3. Reduce to known theorems if possible",
+      "4. Proof sketch with GAPS labeled explicitly",
+      "5. Encode lemmas in Lean/Isabelle; discharge or mark sorry",
+      "6. Only then claim MACHINE_CHECKED"
+    ],
+    "openai_math_lesson": "Scale of attempt + partial Lean coverage. Unformalized claims can be wrong; verification is the product.",
+    "status": "OPEN"
+  },
+  "claim": {
+    "problem_id": "collatz",
+    "statement": "Collatz conjecture: for every positive integer n, repeated application of T(n)=n/2 if n even, else T(n)=(3n+1)/2 (or the standard 3n+1 map) eventually reaches 1. Prove or refute for all positive integers.",
+    "domain": "number_theory",
+    "status": "OPEN",
+    "sketch": "\nSTATUS: OPEN (widely verified computationally to enormous bounds; no known proof).\n\nSTRATEGY OPTIONS:\n- Cycle analysis and total stopping time estimates\n- Probabilistic heuristics (not a proof)\n- Restriction to congruence classes; covering systems attempts (historical failures exist)\n- Formal verification of computational certificates for finite ranges\n\nGAPS blocking MACHINE_CHECKED of the full conjecture:\n- GAP-1: No proof for all n.\n- GAP-2: Finite verification \u2260 infinite theorem.\n- GAP-3: No Lean proof of the universal statement in this session.\n\nALLOWED MACHINE_CHECKED claims (separate, finite):\n- For all n \u2264 N0, Collatz reaches 1 (with explicit N0 and a checker).\n",
+    "formalization_language": "",
+    "formalization_status": "none",
+    "confidence_note": "Unverified model output is not a theorem. Prefer machine-checked formalization or peer review.",
+    "references": []
+  },
+  "finite_machine_checked_style": {
+    "statement": "For all n in 1..1000, Collatz orbit reaches 1 under standard 3n+1 map",
+    "status": "VERIFIED_IN_PYTHON",
+    "n_max": 1000,
+    "all_reached_one": true,
+    "note": "Finite range check only \u2014 does not prove the conjecture."
+  }
+}

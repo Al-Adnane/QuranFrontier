@@ -5,6 +5,7 @@ Phase 3 Extraction Agent 1 - Verses 1-195.
 Extracts 195 verses (roughly 1/32 of the Quran) and saves to corpus_1.json.
 Uses checkpointing for recovery in case of interruption.
 """
+from pathlib import Path
 
 import json
 import os
@@ -65,8 +66,8 @@ class Agent1Processor:
         )
 
         self.output_file = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/output/corpus_1.json'
+            str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
+            '/quran/corpus_extraction/tools/artifacts/output/corpus_1.json'
         )
 
         logger.info(f"Agent 1 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

@@ -18,10 +18,10 @@ No exaggerated claims. No marketing language. Just facts.
 
 ### **1. Python Code Files**
 
-**Location**: `/Users/mac/Desktop/QuranFrontier/hadith/scripts/`
+**Location**: `/Users/mac/Desktop/QuranFrontier/hadith/tools/scripts/`
 
 ```bash
-$ ls -la hadith/scripts/*.py
+$ ls -la hadith/tools/scripts/*.py
 -rw-r--r--  download_hadith.py (312 lines)
 -rw-r--r--  download_hadith_enhanced.py (566 lines)
 -rw-r--r--  download_dorar.py (650 lines)
@@ -47,7 +47,7 @@ wc -l *.py
 
 ### **2. Mathematical Models Implemented**
 
-**Location**: `hadith/src/hadith_math/` and `hadith/scripts/`
+**Location**: `hadith/src/hadith_math/` and `hadith/tools/scripts/`
 
 | Model | File | Lines | Status |
 |-------|------|-------|--------|
@@ -69,7 +69,7 @@ wc -l *.py
 **Verification Command**:
 ```bash
 cd /Users/mac/Desktop/QuranFrontier/hadith
-grep -n "class.*Model\|def.*model" scripts/*.py | head -50
+grep -n "class.*Model\|def.*model" tools/scripts/*.py | head -50
 ```
 
 ---
@@ -211,7 +211,7 @@ I searched for comparable mathematical formalizations of hadith scholarship:
 ```bash
 cd /Users/mac/Desktop/QuranFrontier
 source venv/bin/activate
-python3 hadith/scripts/complete_advanced_integration.py
+python3 hadith/tools/scripts/complete_advanced_integration.py
 # Output: "COMPLETE ADVANCED MATHEMATICAL INTEGRATION"
 # Output: "Results saved to hadith/data/complete_advanced_models/"
 ```
@@ -244,7 +244,7 @@ grep -n "class.*Model" complete_advanced_integration.py
 ```bash
 cd /Users/mac/Desktop/QuranFrontier
 source venv/bin/activate
-python3 hadith/scripts/verify_mathematical_models.py
+python3 hadith/tools/scripts/verify_mathematical_models.py
 # Output: "Total Tests: 38"
 # Output: "Passed: 34 (89.5%)"
 # Output: "Overall Score: 94.7%"
@@ -291,7 +291,7 @@ wc -w COMPLETE_ADVANCED_INTEGRATION_FINAL.md
 | Claim | Evidence | Verified |
 |-------|----------|----------|
 | 17 mathematical models | Code files with model classes | ✅ Yes |
-| ~6,000 lines of code | `wc -l scripts/*.py` | ✅ Yes |
+| ~6,000 lines of code | `wc -l tools/scripts/*.py` | ✅ Yes |
 | 204 books downloaded | `ls books/alalbany_library/*.pdf` | ✅ Yes |
 | 682+ extractions | JSON files with extraction data | ✅ Yes |
 | 94.7% verification | Verification report | ✅ Yes |

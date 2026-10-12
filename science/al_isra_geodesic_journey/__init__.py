@@ -1,1 +1,0 @@
-from .al_isra_geodesic_journey import AlIsraGeodesicJourney

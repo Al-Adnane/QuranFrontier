@@ -1,0 +1,164 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-03}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-03}{EMERGENT INTER-SUBSTRATE COMMUNICATION PROTOCOL BY MUTUAL-INFORMATION MAXIMIZATION}{Heterogeneous computing substrates invent their own message protocol; no grammar is imposed.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries EMERGENT INTER-SUBSTRATE COMMUNICATION PROTOCOL BY MUTUAL-INFORMATION MAXIMIZATION\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to inter-component communication in heterogeneous computing systems, and more particularly to a method by which components of differing internal representation develop a shared message encoding by maximizing measured mutual information, absent any imposed protocol.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Systems that integrate components of differing internal representation commonly require a communication protocol designed in advance by a human author. A message schema, an encoding, and a decoding rule are specified, and each component is modified to conform.
+\pnum That approach requires knowledge of every component's representation at design time, and it does not scale to components added after deployment. It also fixes a protocol that cannot adapt to the information actually available on the channel.
+\pnum A further deficiency: an imposed protocol carries no measure of its own adequacy. Nothing in the design indicates whether the encoding preserves the distinctions a receiver needs, or collapses distinctions the receiver relies upon.
+\pnum A need exists for a protocol that is discovered rather than authored, and that carries a measurable adequacy criterion.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for establishing inter-component communication comprises: assigning each of a plurality of components a message space of fixed dimension; encoding, by each component, its internal state into a message vector in that space; decoding, by a receiving component, an incoming message vector into an adjustment of its own internal state; and updating a shared encoding in response to feedback, the updating maximizing a measured mutual information between transmitted message vectors and the state changes they produce at a receiver.
+\pnum In the same method, the mutual information is estimated from a plurality of sample exchange rounds by histogramming transmitted vectors and receiver responses and computing a ratio of joint to marginal entropies. A compositionality measure is computed as the proportion of message space directions used across distinct exchanges.
+\pnum No message schema, grammar, or decoding table is supplied by an author. The protocol emerges from the updating.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of encoding and decoding asymmetry according to some embodiments.
+\pnum FIG.~2 is a diagram of mutual information estimation according to some embodiments.
+\pnum FIG.~3 is a diagram of protocol update loop according to some embodiments.
+\pnum FIG.~4 is a diagram of compositionality measurement according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Substrate.} A computing component having an internal state representation that is native to that component and not shared with the others. A substrate may be a neural module, a symbolic engine, a differential-equation solver, or a deterministic pipeline.
+\pnum \textbf{Message space.} A fixed-dimensional real vector space from which every message is drawn. The dimension is fixed at design time; the contents are not.
+\pnum \textbf{Encoding function.} A map $E_{S}: \mathcal{X}_{S}\to\mathbb{R}^{d}$ from a substrate's native state to the message space.
+\pnum \textbf{Decoding function.} A map $D_{S}: \mathbb{R}^{d}\to\Delta\mathcal{X}_{S}$ from an incoming message to a proposed adjustment of the receiver's own state.
+\pnum \textbf{Compositionality.} The extent to which a learned protocol can be applied compositionally rather than only as a whole-vector template.
+
+\subsection{2. Architecture (FIG. 1)}
+\pnum Referring to FIG. 1, an emergent communication system 100 comprises a substrate set 110, a message-space allocator 120, an encoder bank 130, a decoder bank 140, a mutual-information estimator 150, a protocol store 160, and a protocol updater 170.
+\pnum Substrate $S_1$ encodes its native state into a message vector. The vector traverses the message space, on which no schema has been declared. Substrate $S_2$ decodes the vector into a proposed adjustment of its own state. The dimensions $d$ and $d_{out}$ are the only design choices; the mapping is not.
+
+\subsection{3. Mutual-Information Estimation (FIG. 2)}
+\pnum The estimator conducts a plurality of sample exchange rounds. In each round, each sender transmits a message and each receiver records the state change the message produced. Transmitted vectors and receiver responses are histogrammed into bins, and the mutual information is estimated as a ratio of joint to marginal entropies: $\hat{I}=\bigl[H(m)+H(\Delta x)-H(m,\Delta x)\bigr]/\min(d,d_{out})$.
+\pnum The denominator normalizes the estimate by channel capacity, so that $\hat{I}$ is comparable across systems of different message dimension and is bounded above by unity.
+
+\subsection{4. Protocol Update (FIG. 3)}
+\pnum The updater receives, for each substrate, the measured mutual information attributable to that substrate's encoding. When the aggregate gain satisfies $\hat{I}\ge\theta_{I}$, the shared encoding is updated in the direction that increases measured mutual information, $E\leftarrow E-\eta\nabla_{E}\hat{I}$. Otherwise the encoding is held.
+\pnum Because the update is driven by measured information transfer rather than by a specified message set, the protocol remains valid when the channel's characteristics change.
+
+\subsection{5. Compositionality (FIG. 4)}
+\pnum Let $D_{j}\subset\mathbb{R}^{d}$ be the set of directions substantially used during exchange type $j$. The compositionality measure is $c=\bigl|\bigcup_{j}D_{j}\bigr|/d$. As $c\to 1$ the protocol resembles a compositional code in which partial messages can be combined; at low $c$ the protocol operates only as a whole-vector template.
+
+\subsection{6. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt mutual information, channel capacity, or protocol discovery in the abstract. They recite a specific machine: a transducer at each of a plurality of heterogeneous substrates encoding and decoding a shared symbol inventory, a mutual-information estimator computing the information between transmitted and received sequences, and a protocol update loop that adjusts the transducers so as to raise the estimated mutual information, together with a compositionality measure computed over the resulting inventory.
+\pnum The result is an improvement over an imposed grammar. The protocol is produced by the update loop rather than supplied to it, so no grammar is written in advance; compositionality is measured on the learned inventory rather than assumed of it, so a discovered vocabulary that cannot compose is reported as such instead of being credited. The estimator and the loop are apparatus that run on the substrates, and the output is a protocol plus a measured compositionality value.
+\pnum The claims are limited to the update loop operating on the paired transducers and to the compositionality measure computed from the learned inventory. They do not reach mutual information itself, nor channel capacity, which remain freely available.
+
+\subsection{7. Example Embodiment Walkthrough}
+\pnum Three substrates of differing representation participate. Over 50 exchange rounds the estimator builds histograms of transmitted vectors and receiver responses. As the shared encoding is updated, $\hat{I}$ rises monotonically. The direction sets $D_{j}$ remain largely disjoint early in training, so $c$ is low and the protocol behaves as a template. Late in training $D_{j}$ begin to overlap and $c$ rises, indicating that individual directions have acquired separable meanings.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the message dimension is reduced progressively as the compositionality measure rises, permitting compression of the protocol once it becomes compositional.
+\pnum In an embodiment, an adversary substrate is introduced whose state changes are uncorrelated with transmitted vectors; the mutual information contributed by the adversary substrate remains near zero and its encoding is not reinforced.
+
+\subsection{Technical Advantages}
+\pnum The protocol adapts to channel conditions without redesign.
+\pnum A component may join after deployment without supplying a protocol specification.
+\pnum The protocol carries a measured adequacy criterion, namely mutual information, which an author-supplied protocol does not.
+\pnum Compositionality is measurable rather than assumed.
+
+\claimantitle{%
+\item A computer-implemented method for establishing communication between a plurality of computing components, each of the plurality having a native internal state representation, the method comprising:
+
+assigning each of the plurality of components a message space of a fixed dimension $d$, the message space containing no author-supplied message schema;
+
+encoding, by a first component of the plurality, its native internal state into a message vector in the message space according to a shared encoding function;
+
+transmitting the message vector to a second component of the plurality;
+
+decoding, by the second component, the message vector into an adjustment of its own native internal state;
+
+measuring, over a plurality of sample exchange rounds, a mutual information between transmitted message vectors and state changes produced at a receiver, the measuring comprising histogramming transmitted message vectors and receiver state changes and computing a ratio of a joint entropy to marginal entropies, normalized by a channel capacity; and
+
+updating, in response to the measuring and without application of any author-supplied message set, the shared encoding function in a direction that increases the measured mutual information, thereby producing a communication protocol emergent from the exchanging.
+
+\item The method of claim 1, wherein the mutual information is normalized by $\min(d,d_{out})$, where $d_{out}$ is a dimension of a state change produced at a receiver, such that the measured mutual information is bounded above by unity and is comparable across components having differing message dimensions.
+
+\item The method of claim 1, wherein updating the shared encoding function comprises computing a gradient of the measured mutual information with respect to parameters of the shared encoding function and applying a step in a direction that increases the measured mutual information.
+
+\item The method of claim 1, wherein updating is conditioned on an aggregate gain satisfying a threshold, the encoding function being held when the aggregate gain is below the threshold.
+
+\item The method of claim 1, further comprising computing a compositionality measure as a cardinality of a union of direction sets substantially used in distinct exchange types, divided by $d$, such that a compositionality measure approaching unity indicates that partial message vectors can be combined.
+
+\item The method of claim 1, wherein the plurality of components comprises at least one neural module and at least one symbolic engine, the native state representations of which are not mutually translatable by a supplied mapping.
+
+\item The method of claim 1, further comprising admitting a component joining the plurality after deployment, the component participating without supplying a protocol specification.
+
+\item A system for establishing communication between a plurality of computing components, comprising a message-space allocator, an encoder bank, a decoder bank, a mutual-information estimator, a protocol store, and a protocol updater, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for emergent inter-component communication are disclosed. A plurality of components, each having a native internal state representation, are assigned a message space of fixed dimension containing no author-supplied message schema. Each component encodes its state into a message vector; a receiving component decodes the vector into an adjustment of its own state. Over sample exchange rounds, mutual information between transmitted vectors and resulting state changes is estimated by histogramming and computing a normalized ratio of joint to marginal entropies. The shared encoding is updated in the direction increasing measured mutual information, so the protocol emerges from exchange rather than being authored. A compositionality measure indicates whether the emergent protocol supports recombination of partial messages.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Encoding and Decoding Asymmetry}{%
+\node[b] (s1) at (0,0) {Substrate $S_1$};
+\node[b,right=7mm of s1] (s2) {};
+\node[b] (e) at (-2.6,-1.6) {encode: $m=E_{S_1}(x)$};
+\node[g] (chan) at (0,-3.2) {message space $\mathbb{R}^{d}$\\no imposed schema};
+\node[b] (d) at (2.6,-4.8) {decode: $\Delta x = D_{S_2}(m)$};
+\draw[ar] (s1)--(e);
+\draw[ar] (e.south)--(chan.north);
+\draw[ar] (chan.south)--(d.north);
+\draw[ar] (d.west) to[out=160,in=-20] node[below,font=\scriptsize]{adjustment} (s2.south);
+\node[n,below=9mm of chan] {$m\in\mathbb{R}^{d}$, $d$ fixed; contents undetermined at design};
+}
+
+\figpage{FIG.~2 -- Mutual Information Estimation}{%
+\node[b] (r1) at (0,0) {sample exchange round $j$};
+\node[b,right=6mm of r1] (r2) at (2.4,0) {collect $m^{(j)}$, $\Delta x^{(j)}$};
+\node[b,right=6mm of r2] (r3) at (4.8,0) {histogram into bins};
+\node[g,below=10mm of r2] (mi) {$\hat{I}=\dfrac{H(m)+H(\Delta x)-H(m,\Delta x)}{\min(d,d_{out})}$};
+\draw[ar] (r1)--(r2); \draw[ar] (r2)--(r3);
+\draw[ar] (r3.south)--($(r3.south)+(0,-4mm)$) -| (mi.east);
+\node[r,below=10mm of mi] (low) {$\hat{I}<\theta\Rightarrow$ update encoding};
+\draw[ar] (mi)--(low.north);
+}
+
+\figpage{FIG.~3 -- Protocol Update Loop}{%
+\node[b] (fb) at (0,0) {feedback $\{(S_i,\hat{I}_i)\}$};
+\node[dm,right=8mm of fb] (gain) {gain $\ge\theta_I$ ?};
+\node[g,below=9mm of gain,xshift=-32mm] (upd) {update shared encoding\\$E \leftarrow E-\eta\nabla_E\hat{I}$};
+\node[r,below=9mm of gain,xshift=32mm] (hold) {hold encoding};
+\draw[ar] (fb)--(gain);
+\draw[ar] (gain)--node[above,font=\scriptsize]{yes} (upd);
+\draw[ar] (gain)--node[above,font=\scriptsize]{no} (hold);
+\draw[ar] (upd.west) to[out=180,in=180] (fb.west);
+}
+
+\figpage{FIG.~4 -- Compositionality Measurement}{%
+\node[b] (u) at (0,0) {used directions\\across exchanges};
+\node[dm,right=8mm of u] (cmp) {$c=\lvert\bigcup_j D_j\rvert / d$};
+\node[g,right=10mm of cmp] (int) {compositional:\\recombinable parts};
+\node[r,below=9mm of cmp] (op) {opaque:\\whole-vector only};
+\draw[ar] (u)--(cmp);
+\draw[ar] (cmp)--node[above,font=\scriptsize]{high} (int);
+\draw[ar] (cmp)--(op.north);
+\node[n,below=7mm of op] {$c\to 1$: protocol approaches\\a compositional code};
+}
+
+\end{document}

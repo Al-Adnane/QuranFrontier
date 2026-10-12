@@ -1,0 +1,116 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-21}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-21}{MULTI-DIMENSIONAL MODEL EVALUATION WITH SAMPLE-COUNT-INVARIANT CATEGORY NORMALISATION AND MULTIPLICATIVE HALLUCINATION PENALTY}{Big categories do not bully small ones; hallucination multiplies trust down.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries MULTI-DIMENSIONAL MODEL EVALUATION WITH SAMPLE-COUNT-INVARIANT CATEGORY NORMALISATION AND MULTIPLICATIVE HALLUCINATION PENALTY\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to evaluation of language models, and more particularly to a five-dimension score with equally-weighted category normalisation and a multiplicative hallucination penalty.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Model benchmarks ordinarily average over samples, so the largest category dominates. A model failing a small safety category still tops the table on a large knowledge category.
+\pnum Trustworthiness is ordinarily averaged additively with knowledge, so a hallucinating model offsets fabrication with facts.
+\pnum Wilson intervals are rarely reported, so rankings ignore sample-size uncertainty.
+\pnum A need exists for a score in which each active category counts equally regardless of sample count, hallucination multiplies trust down, and each dimension carries a confidence interval.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for evaluating a model comprises: scoring five dimensions (knowledge, understanding, trustworthiness, etiquette, eloquence); normalising each dimension as an equally-weighted mean across active categories regardless of sample count; computing trustworthiness as accuracy times one-minus-hallucination-rate; reporting a Wilson score interval per dimension; and compositing by weighted average. A system and a non-transitory computer-readable medium are provided. The improvement is to benchmark validity: small safety categories cannot be outvoted and hallucination cannot be offset additively.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of equal-weight normalisation according to some embodiments.
+\pnum FIG.~2 is a diagram of multiplicative penalty according to some embodiments.
+\pnum FIG.~3 is a diagram of wilson intervals according to some embodiments.
+\pnum FIG.~4 is a diagram of composite according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Active category.} A category with at least one scored sample.
+\pnum \textbf{Equal weighting.} Each active category contributes weight one regardless of sample count.
+
+\subsection{2. Normalisation and Penalty (FIGS. 1, 2)}
+\pnum Referring to FIGS. 1--2, an evaluator 100 comprises a category scorer 110, an equal-weight normaliser 120, a hallucination multiplier 130, and an interval reporter 140.
+
+\subsection{3. Intervals and Composite (FIGS. 3, 4)}
+\pnum Wilson intervals quantify ranking uncertainty; the composite weights dimensions, not samples.
+
+\subsection{4. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt averaging, ranking, or confidence scoring in the abstract; a trust value computed by any other means remains available. The claims are limited to normalising category contributions before combination so that a large category does not dominate by size alone, and to applying a multiplicative penalty where a hallucination indicator is present, so the general practice of aggregation, and the arithmetic of multiplication, are not reached.
+\pnum The claims recite a specific evaluation machine with a count-invariant normaliser and a multiplicative penalty — a technical improvement in benchmark validity, not scoring in the abstract.
+
+\subsection{5. Example Embodiment Walkthrough}
+\pnum Knowledge: categories of 2470 and 142 samples average equally. Trust: $0.9\times(1-0.2)=0.72$, not $0.85$ additively.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, dimension weights are fitted from pairwise human preferences.
+
+\subsection{Technical Advantages}
+\pnum Small safety categories cannot be outvoted.
+\pnum Hallucination cannot be offset additively.
+\pnum Rankings carry uncertainty.
+
+\claimantitle{%
+\item A computer-implemented method for evaluating a language model, the method comprising:
+
+scoring a plurality of categories grouped into five dimensions;
+
+normalising each dimension as an equally-weighted mean across active categories regardless of sample count;
+
+computing a trustworthiness dimension as accuracy multiplied by one-minus-hallucination-rate;
+
+and outputting a composite by weighted average over the five dimensions.
+
+\item The method of claim 1, further comprising reporting a Wilson score interval with $z=1.96$ per dimension.
+
+\item The method of claim 1, wherein the five dimensions are knowledge, understanding, trustworthiness, etiquette and eloquence.
+
+\item The method of claim 1, wherein a category with no samples contributes nothing rather than zero.
+
+\item An evaluation system comprising a category scorer, an equal-weight normaliser, a hallucination multiplier, and an interval reporter, configured to perform the method of any one of claims 1 through 4.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 4.
+}
+
+\abstracttitle
+Systems and methods for sample-count-invariant model evaluation are disclosed. Each dimension normalises by equally-weighted category mean; trustworthiness multiplies accuracy by one-minus-hallucination; Wilson intervals quantify uncertainty; a weighted composite ranks models.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Equal-Weight Normalisation}{%
+\node[b] (ct) at (0,0) {category scores};
+\node[g,below=9mm of ct] (eq) {mean with weight $1$\\per active category};
+\node[n,below=7mm of eq] {sample counts\\do not enter};
+}
+
+\figpage{FIG.~2 -- Multiplicative Penalty}{%
+\node[b] (a) at (0,0) {accuracy};
+\node[b,right=10mm of a] (h) at (3.4,0) {hallucination rate};
+\node[g,below=10mm of h] (t) {trust $=a\times(1-h)$};
+\draw[ar] (a)--(t); \draw[ar] (h)--(t);
+}
+
+\figpage{FIG.~3 -- Wilson Intervals}{%
+\node[b] (p) at (0,0) {proportion + $n$};
+\node[g,below=9mm of p] (w) {Wilson $z=1.96$};
+\node[g,below=9mm of w] (ci) {95\% interval};
+\draw[ar] (p)--(w); \draw[ar] (w)--(ci);
+}
+
+\figpage{FIG.~4 -- Composite}{%
+\node[b] (d) at (0,0) {five dimensions};
+\node[g,below=9mm of d] (c) {weighted average\\by dimension weight};
+\draw[ar] (d)--(c);
+}
+
+\end{document}

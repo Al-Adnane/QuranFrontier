@@ -1,0 +1,115 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-26}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-26}{BAYESIAN HADITH AUTHENTICATION WITH COLLECTION-PRIOR KNOWLEDGE}{Collection-aware Bayesian model combining narrator chain strength, corroboration, and textual consistency}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries BAYESIAN HADITH AUTHENTICATION WITH COLLECTION-PRIOR KNOWLEDGE\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to probabilistic hadith authentication, and more particularly to a Bayesian model that combines narrator chain reliability, corroborating chains, and textual consistency with collection-specific priors to produce a posterior probability of authenticity.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Hadith authentication traditionally relies on manual isnad analysis by scholars, evaluating each narrator's 'adalah (moral uprightness) and dabt (precision). This process is time-consuming, inconsistent across jurists, and does not scale to large collections.
+\pnum Computational approaches exist but often treat authenticity as a binary classification without calibrated probability outputs. They also frequently ignore the evidentiary weight of the collection itself (e.g., Sahih al-Bukhari hadiths carry different a priori weight than Sunan Ibn Majah).
+\pnum A further deficiency: existing models do not jointly model narrator chain strength, corroboration from multiple chains, and textual consistency — three independent evidence streams that should be combined probabilistically.
+\pnum A need exists for a principled Bayesian model that (1) incorporates collection-specific priors, (2) combines narrator reliability, corroboration, and textual consistency as likelihood components, and (3) produces a calibrated posterior probability of authenticity.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for computing a posterior probability of hadith authenticity comprises: obtaining a collection-specific prior probability of authenticity; computing a chain strength score from narrator reliability scores along an isnad; computing a corroboration factor from the number of independent supporting chains; computing a textual consistency score from linguistic analysis of the matn; and combining the prior, chain strength, corroboration factor, and textual consistency using Bayes' theorem to produce a posterior probability of authenticity.
+\pnum In the same method, the chain strength score is computed as the product of narrator reliability scores, where each narrator's reliability is derived from scholarly evaluations of 'adalah and dabt.
+\pnum In the same method, the corroboration factor is modeled as 1 - (0.5 to the power of n) where n is the number of independent supporting chains, reflecting diminishing marginal utility of each additional chain.
+\pnum In the same method, the textual consistency score is computed from linguistic marker analysis of obligation, prohibition, and other Shariah ruling indicators in the matn text.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of bayesian combination of prior and three evidence streams according to some embodiments.
+\pnum FIG.~2 is a diagram of corroboration factor with diminishing marginal utility according to some embodiments.
+\pnum FIG.~3 is a diagram of threshold decision with contributing evidence weights according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Collection prior.} The a priori probability of authenticity assigned to the collection from which the report is drawn, so that reports from differently vetted collections do not start from the same weight.
+\pnum \textbf{Chain strength.} The product of narrator reliability scores along the isnad, each reliability being derived from scholarly evaluation of moral uprightness and precision.
+\pnum \textbf{Corroboration factor.} One minus one half raised to the power of the number of independent supporting chains.
+\pnum \textbf{Textual consistency.} A score from linguistic marker analysis of obligation, prohibition and other ruling indicators in the reported text.
+
+\subsection{2. Evidence Streams (FIG. 1)}
+\pnum Referring to FIG. 1, an authenticator 100 comprises a prior obtainer 110, a chain strength computer 120, a corroboration computer 130, a textual consistency computer 140 and a Bayesian combiner 150. Each computer produces one likelihood factor from one independent stream, and the combiner multiplies the factors against the prior. Keeping the streams separate until the combination step is what allows the output to name the contributing weight of each stream afterwards.
+
+\subsection{3. Corroboration Curve (FIG. 2)}
+\pnum The corroboration factor is one minus one half to the power of the chain count, so a single supporting chain contributes one half, two contribute three quarters and three contribute seven eighths. The curve is bounded below one, so corroboration alone can never drive the posterior to certainty; that bound is the property which keeps a strongly corroborated but weakly chained report from overwhelming its own chain evidence.
+
+\subsection{4. Decision and Reporting (FIG. 3)}
+\pnum The combiner compares the posterior against a threshold and emits a classification together with the contributing evidence weights. Reporting the weights is the difference between a decision that can be reviewed and one that cannot: a reviewer sees whether the result rested on the chain, on corroboration or on textual consistency, and can challenge the stream that drove it.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt Bayesian inference, prior selection, or narration grading in the abstract. They recite a specific machine: a collection classifier assigning a narration to a collection class, a chain-strength evaluator, a corroboration-curve computer, a textual-consistency evaluator, a combiner producing a posterior from those stored inputs, and a decision module emitting a determination together with the breakdown that produced it.
+\pnum The result is an improvement over a class-blind prior. A prior that treats a multiply-transmitted narration and a single-chain narration alike cannot separate them, because it never reads the collection class; here the class is a stored input to the combiner, so the posterior differs for identical chain strength and corroboration. The decision is written with its breakdown, so the basis of a determination is auditable from the record rather than reconstructed.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A report from a collection assigned a high prior is evaluated with a chain whose reliability product is moderate, three independent supporting chains, and textual markers consistent with obligation. The three factors multiply against the prior to give a posterior above threshold, and the output names the chain product, the corroboration value and the consistency score separately. Repeating with a single supporting chain reduces the corroboration factor to one half, the posterior falls below threshold, and the same weights show that corroboration rather than chain quality produced the change.
+
+\claimantitle{%
+\item A computer-implemented method for computing a posterior probability of hadith authenticity, the method comprising: obtaining a collection-specific prior probability of authenticity; computing a chain strength score from narrator reliability scores along an isnad; computing a corroboration factor from the number of independent supporting chains; computing a textual consistency score from linguistic analysis of the matn; and combining the prior, chain strength, corroboration factor, and textual consistency using Bayes' theorem to produce a posterior probability of authenticity.
+
+\item The method of claim 1, wherein the chain strength score is computed as the product of narrator reliability scores, where each narrator's reliability score is derived from scholarly evaluations of 'adalah and dabt.
+
+\item The method of claim 1, wherein the corroboration factor is modeled as 1 - (0.5 to the power of n) where n is the number of independent supporting chains, reflecting diminishing marginal utility of each additional chain.
+
+\item The method of claim 1, wherein the textual consistency score is computed from linguistic marker analysis of Shariah ruling indicators in the matn text.
+
+\item The method of claim 1, further comprising classifying the hadith as authentic if the posterior probability exceeds a threshold, and outputting the posterior probability together with the contributing evidence weights.
+
+\item A hadith authentication system comprising a prior obtainer, a chain strength computer, a corroboration computer, a textual consistency computer, and a Bayesian combiner, configured to perform the method of any one of claims 1 through 5.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 5.
+}
+
+\abstracttitle
+Systems and methods for Bayesian authentication of hadith are disclosed. A posterior probability of authenticity is computed by combining collection-specific priors with evidence from narrator chain strength, corroborating chains, and textual consistency analysis of the hadith matn.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Bayesian combination of prior and three evidence streams}{%
+\node[b] (pr) at (0,0) {collection prior $P(A)$};
+\node[g,below=9mm of pr] (ch) {chain strength\\product of reliabilities};
+\node[g,right=14mm of ch] (co) {corroboration\\$1-0.5^{n}$};
+\node[g,right=14mm of co] (tx) {textual consistency\\marker analysis};
+\node[dm,below=13mm of co] (by) {Bayes' theorem};
+\node[r,below=9mm of by] (po) {posterior $P(A|E)$ with evidence weights};
+\draw[ar] (pr)--(by); \draw[ar] (ch)--(by); \draw[ar] (co)--(by);
+\draw[ar] (tx)--(by); \draw[ar] (by)--(po);
+}
+
+\figpage{FIG.~2 -- corroboration factor with diminishing marginal utility}{%
+\node[b] (n1) at (0,0) {one chain\\$n=1$};
+\node[b,right=12mm of n1] (n2) {two chains\\$n=2$};
+\node[b,right=12mm of n2] (n3) {three chains\\$n=3$};
+\node[dm,below=13mm of n2] (f) {$f=1-0.5^{n}$};
+\node[g,right=16mm of f] (v) {$0.5,\ 0.75,\ 0.875$};
+\node[n,below=7mm of f] {each further chain adds less than the last};
+\draw[ar] (n1)--(f); \draw[ar] (n2)--(f); \draw[ar] (n3)--(f); \draw[ar] (f)--(v);
+}
+
+\figpage{FIG.~3 -- threshold decision with contributing evidence weights}{%
+\node[b] (p) at (0,0) {posterior $P(A|E)$};
+\node[dm,below=9mm of p] (t) {exceeds threshold?};
+\node[g,left=15mm of t] (au) {AUTHENTIC\\report weights};
+\node[r,right=15mm of t] (un) {NOT ESTABLISHED\\report weights};
+\node[n,below=7mm of t] {weights name which stream drove the result};
+\draw[ar] (p)--(t); \draw[ar] (t)--node[above,font=\scriptsize]{yes} (au);
+\draw[ar] (t)--node[above,font=\scriptsize]{no} (un);
+}
+
+\end{document}

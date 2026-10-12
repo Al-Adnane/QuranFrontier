@@ -269,7 +269,7 @@ tail -f hadith/data/extracted_knowledge/extraction.log
 ### Run Model Integration
 ```bash
 # Convert extractions to model-ready format
-python3 hadith/scripts/ocr_model_integration.py
+python3 hadith/tools/scripts/ocr_model_integration.py
 
 # Check model-ready data
 ls -lh hadith/data/model_ready_data/
@@ -336,7 +336,7 @@ ls -lh hadith/data/model_ready_data/
 **Run Command for Full Pipeline**:
 ```bash
 # Start/restart complete pipeline
-python3 hadith/scripts/fast_ocr_pymupdf.py
+python3 hadith/tools/scripts/fast_ocr_pymupdf.py
 ```
 
 **Monitor Command**:

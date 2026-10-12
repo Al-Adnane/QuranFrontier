@@ -1,0 +1,1161 @@
+\documentclass[9pt,a4paper]{article}
+\usepackage{fontspec}
+\newfontfamily\arabicfont[Script=Arabic,Path=/System/Library/Fonts/Supplemental/]{Damascus.ttc}
+\usepackage{amsmath,amssymb}\usepackage{multicol}
+\usepackage[margin=16mm]{geometry}\usepackage{hyperref}
+\hypersetup{pdftitle={Al-Baqarah full formalization},pdfauthor={QuranFrontier}}
+\setlength{\parindent}{0pt}\setlength{\columnsep}{7mm}
+\newcommand{\ar}[1]{{\arabicfont #1}}
+\newcommand{\F}[1]{\mathrm{#1}}
+\begin{document}
+{\Large\bfseries Al-Baqarah --- full formalization}\hfill{\small $n=286$}
+\vspace{0.3em}\hrule\vspace{0.5em}
+{\footnotesize\textbf{Operators.}\ $S=(W,L,A)$ \emph{computed} (words $=$ tokens with $\ge1$ letter of $\Sigma_{28}$).\ $E$ \emph{measured}: \texttt{paraphrase-multilingual-MiniLM-L12-v2}, $d{=}384$, L2; nn $=$ nearest group centroid, $(c_M,c_K,c_N)$ its cosine.\ $G$: $\mu^{\min}\!=\!\min(\F{Ghayb},\F{Revelation},\F{Ākhirah})$ constitutive, $\mu^{\text{complete}}$ adds $\F{Ṣalāh},\F{Rizq}$ perfecting.\ $\Omega=\Omega^{\F{tafwīḍ}}+\Omega^{\F{taʿwīl}}$ (iʿjāz).\ $\Lambda=\langle F,\psi\rangle$: authored $2{:}1$--$2{:}20$; DERIVED (root predicates) thereafter.}\par\vspace{0.5em}
+\vspace{0.4em}
+\begin{multicols}{2}\footnotesize
+\noindent\textbf{2:1}\;\ar{ الٓمٓ}\par
+$\Lambda=\langle \F{Assertive},\ \phi\ \textsc{undefined}\ (\Omega_{\text{muqaṭṭaʿāt}})\rangle$\par
+$S=(1,3,71)$; $\F{nn}=\F{K}\,(0.483,0.574,0.329)$; $G=\Omega$; $\tau=19253$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:2}\;\ar{ذَٰلِكَ ٱلْكِتَـٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Book}(\mathcal{B})\land\lnot\exists d\,\F{Doubt}(d,\mathcal{B})\land\forall x{\in}\mathcal{M}[\F{Guides}(\mathcal{B},x)]\rangle$\par
+$S=(7,26,2220)$; $\F{nn}=\F{M}\,(0.727,0.503,0.392)$; $G=\F{M}$; $\tau=7003$,\ $\chi=0$,\ $\lambda=27$\par
+\vspace{0.5em}
+\noindent\textbf{2:3}\;\ar{ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \forall x{\in}\mathcal{M}\Rightarrow[\F{Believes}(x,\F{Ghayb})\land\F{Establishes}(x,\F{Ṣalāh})\land\F{Spends}(x,\F{Rizq})]\rangle$\par
+$S=(8,46,3167)$; $\F{nn}=\F{M}\,(0.809,0.536,0.74)$; $G=\F{M}$; $\tau=9695$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:4}\;\ar{وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَبِٱلْـَٔاخِرَةِ هُمْ يُوقِنُونَ}\par
+$\Lambda=\langle \F{Directive},\ \forall x{\in}\mathcal{M}\Rightarrow[\F{Believes}(x,\F{Qur'ān})\land\F{Believes}(x,\F{PriorScripture})\land\F{Certain}(x,\F{Ākhirah})]\rangle$\par
+$S=(12,52,2640)$; $\F{nn}=\F{M}\,(0.873,0.685,0.74)$; $G=\F{M}$; $\tau=5429$,\ $\chi=0$,\ $\lambda=27$\par
+\vspace{0.5em}
+\noindent\textbf{2:5}\;\ar{أُو۟لَـٰٓئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \forall x{\in}\mathcal{M}\Rightarrow[x\in\F{Guided}(\F{Rabb})\cap\F{Successful}]\rangle$\par
+$S=(8,33,896)$; $\F{nn}=\F{M}\,(0.855,0.802,0.807)$; $G=\F{M}$; $\tau=1003$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:6}\;\ar{إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \forall x{\in}\mathcal{K}\Rightarrow[\F{Warned}(x)\equiv\lnot\F{Warned}(x)\Rightarrow\lnot\F{Believes}(x)]\rangle$\par
+$S=(11,47,4468)$; $\F{nn}=\F{K}\,(0.801,0.827,0.753)$; $G=\F{K}$; $\tau=2404$,\ $\chi=0$,\ $\lambda=26$\par
+\vspace{0.5em}
+\noindent\textbf{2:7}\;\ar{خَتَمَ ٱللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰٓ أَبْصَـٰرِهِمْ غِشَـٰوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ \forall x{\in}\mathcal{K}\Rightarrow[\F{Sealed}(\F{Heart}(x))\land\F{Sealed}(\F{Hearing}(x))\land\F{Veiled}(\F{Sight}(x))]\rangle$\par
+$S=(12,51,5369)$; $\F{nn}=\F{K}\,(0.48,0.827,0.521)$; $G=\F{K}$; $\tau=5692$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:8}\;\ar{وَمِنَ ٱلنَّاسِ مَن يَقُولُ ءَامَنَّا بِٱللَّهِ وَبِٱلْيَوْمِ ٱلْـَٔاخِرِ وَمَا هُم بِمُؤْمِنِينَ}\par
+$\Lambda=\langle \F{Assertive},\ \exists x{\in}\mathcal{N}\,[\F{Claims}(x,\F{Īmān})\land\lnot\F{Believes}_{\F{internal}}(x)]\rangle$\par
+$S=(11,48,1852)$; $\F{nn}=\F{K}\,(0.807,0.834,0.8)$; $G=\F{N}$; $\tau=7189$,\ $\chi=0$,\ $\lambda=26$\par
+\vspace{0.5em}
+\noindent\textbf{2:9}\;\ar{يُخَـٰدِعُونَ ٱللَّهَ وَٱلَّذِينَ ءَامَنُوا۟ وَمَا يَخْدَعُونَ إِلَّآ أَنفُسَهُمْ وَمَا يَشْعُرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \forall x{\in}\mathcal{N}\Rightarrow[\F{Attempts}(x,\F{Deceive}(\F{Allah}\cup\mathcal{M}))\land\F{Deceives}(x,\F{Self}(x))]\rangle$\par
+$S=(10,49,3440)$; $\F{nn}=\F{N}\,(0.711,0.592,0.916)$; $G=\F{N}$; $\tau=7189$,\ $\chi=3$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:10}\;\ar{فِى قُلُوبِهِم مَّرَضٌ فَزَادَهُمُ ٱللَّهُ مَرَضًا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌۢ بِمَا كَانُوا۟ يَكْذِبُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \forall x{\in}\mathcal{N}\Rightarrow[\F{Disease}(\F{Heart}(x),t_1)>\F{Disease}(\F{Heart}(x),t_0)\land\F{Punishment}(x,\F{Painful})]\rangle$\par
+$S=(12,51,4401)$; $\F{nn}=\F{N}\,(0.623,0.583,0.892)$; $G=\F{N}$; $\tau=4936$,\ $\chi=0$,\ $\lambda=27$\par
+\vspace{0.5em}
+\noindent\textbf{2:11}\;\ar{وَإِذَا قِيلَ لَهُمْ لَا تُفْسِدُوا۟ فِى ٱلْأَرْضِ قَالُوٓا۟ إِنَّمَا نَحْنُ مُصْلِحُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Called}(x,\lnot\F{Corrupt})\land\F{Claims}(x,\F{Reformer})\land\F{Corrupts}(x)\rangle$\par
+$S=(11,43,3189)$; $\F{nn}=\F{K}\,(0.579,0.591,0.53)$; $G=\F{N}$; $\tau=4806$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:12}\;\ar{أَلَآ إِنَّهُمْ هُمُ ٱلْمُفْسِدُونَ وَلَـٰكِن لَّا يَشْعُرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Corrupts}(x)\land\lnot\F{Perceives}(x,\F{Corrupts}(x))\rangle$\par
+$S=(7,29,1217)$; $\F{nn}=\F{N}\,(0.501,0.544,0.567)$; $G=\F{N}$; $\tau=4806$,\ $\chi=0$,\ $\lambda=26$\par
+\vspace{0.5em}
+\noindent\textbf{2:13}\;\ar{وَإِذَا قِيلَ لَهُمْ ءَامِنُوا۟ كَمَآ ءَامَنَ ٱلنَّاسُ قَالُوٓا۟ أَنُؤْمِنُ كَمَآ ءَامَنَ ٱلسُّفَهَآءُ ۗ أَلَآ إِنَّهُمْ هُمُ ٱلسُّفَهَآءُ وَلَـٰكِن لَّا يَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Called}(x,\F{Believe})\land\F{Says}(x,\F{Mock})\land\F{Fool}(x)\land\lnot\F{Knows}(x)\rangle$\par
+$S=(19,80,2627)$; $\F{nn}=\F{N}\,(0.632,0.523,0.659)$; $G=\F{N}$; $\tau=1888$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:14}\;\ar{وَإِذَا لَقُوا۟ ٱلَّذِينَ ءَامَنُوا۟ قَالُوٓا۟ ءَامَنَّا وَإِذَا خَلَوْا۟ إِلَىٰ شَيَـٰطِينِهِمْ قَالُوٓا۟ إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِءُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Meets}(x,\mathcal{M})\Rightarrow\F{Says}(x,\F{Believe})\ \land\ \F{Alone}(x)\Rightarrow\F{Says}(x,\F{WithYou}\land\F{Mocking})\rangle$\par
+$S=(16,74,4905)$; $\F{nn}=\F{M}\,(0.67,0.65,0.583)$; $G=\F{N}$; $\tau=6387$,\ $\chi=0$,\ $\lambda=26$\par
+\vspace{0.5em}
+\noindent\textbf{2:15}\;\ar{ٱللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِى طُغْيَـٰنِهِمْ يَعْمَهُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Mocks}(\F{Allah},x)\land\F{Extends}(x,\F{Transgression})\land\F{Wanders}(x)\rangle$\par
+$S=(7,33,2095)$; $\F{nn}=\F{N}\,(0.664,0.591,0.779)$; $G=\F{N}$; $\tau=6387$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:16}\;\ar{أُو۟لَـٰٓئِكَ ٱلَّذِينَ ٱشْتَرَوُا۟ ٱلضَّلَـٰلَةَ بِٱلْهُدَىٰ فَمَا رَبِحَت تِّجَـٰرَتُهُمْ وَمَا كَانُوا۟ مُهْتَدِينَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Buys}(x,\F{Error},\F{Guidance})\land\lnot\F{Profits}(x)\land\lnot\F{Guided}(x)\rangle$\par
+$S=(11,55,5127)$; $\F{nn}=\F{N}\,(0.765,0.589,0.81)$; $G=\F{N}$; $\tau=2345$,\ $\chi=0$,\ $\lambda=27$\par
+\vspace{0.5em}
+\noindent\textbf{2:17}\;\ar{مَثَلُهُمْ كَمَثَلِ ٱلَّذِى ٱسْتَوْقَدَ نَارًا فَلَمَّآ أَضَآءَتْ مَا حَوْلَهُۥ ذَهَبَ ٱللَّهُ بِنُورِهِمْ وَتَرَكَهُمْ فِى ظُلُمَـٰتٍ لَّا يُبْصِرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Simile}(x,\F{Fire})\land\F{Takes}(\F{Allah},\F{Light}(x))\land\F{Leaves}(x,\F{Darkness})\rangle$\par
+$S=(17,71,7809)$; $\F{nn}=\F{N}\,(0.634,0.549,0.688)$; $G=\F{N}$; $\tau=2156$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:18}\;\ar{صُمٌّۢ بُكْمٌ عُمْىٌ فَهُمْ لَا يَرْجِعُونَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Deaf}(x)\land\F{Dumb}(x)\land\F{Blind}(x)\land\lnot\F{Returns}(x)\rangle$\par
+$S=(6,19,807)$; $\F{nn}=\F{K}\,(0.445,0.514,0.374)$; $G=\F{N}$; $\tau=2156$,\ $\chi=0$,\ $\lambda=26$\par
+\vspace{0.5em}
+\noindent\textbf{2:19}\;\ar{أَوْ كَصَيِّبٍ مِّنَ ٱلسَّمَآءِ فِيهِ ظُلُمَـٰتٌ وَرَعْدٌ وَبَرْقٌ يَجْعَلُونَ أَصَـٰبِعَهُمْ فِىٓ ءَاذَانِهِم مِّنَ ٱلصَّوَٰعِقِ حَذَرَ ٱلْمَوْتِ ۚ وَٱللَّهُ مُحِيطٌۢ بِٱلْكَـٰفِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Simile}(x,\F{Storm})\land\F{FingersInEars}(x,\F{Death})\land\F{Allah}\ \F{Encompasses}(\mathcal{K})\rangle$\par
+$S=(19,83,5974)$; $\F{nn}=\F{M}\,(0.69,0.529,0.685)$; $G=\F{N}$; $\tau=16025$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:20}\;\ar{يَكَادُ ٱلْبَرْقُ يَخْطَفُ أَبْصَـٰرَهُمْ ۖ كُلَّمَآ أَضَآءَ لَهُم مَّشَوْا۟ فِيهِ وَإِذَآ أَظْلَمَ عَلَيْهِمْ قَامُوا۟ ۚ وَلَوْ شَآءَ ٱللَّهُ لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَـٰرِهِمْ ۚ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ \F{Lightning}\F{NearlyTakes}(x,\F{Sight})\land\F{Walks}(x,\F{Light})\land\F{Stands}(x,\F{Dark})\land\F{Allah}\ \F{Is}(\F{AllThings},\F{Competent})\rangle$\par
+$S=(25,100,7408)$; $\F{nn}=\F{N}\,(0.729,0.628,0.857)$; $G=\F{N}$; $\tau=16025$,\ $\chi=0$,\ $\lambda=26$\par
+\vspace{0.5em}
+\noindent\textbf{2:21}\;\ar{يَـٰٓأَيُّهَا ٱلنَّاسُ ٱعْبُدُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُمْ وَٱلَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلن}, \ar{ٱعب}, \ar{ربك}, \ar{ٱلذ}, \ar{خلق}, \ar{ٱلذ}, \ar{قبل}, \ar{لعل}, \ar{تتق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,52,4271)$; $\F{nn}=\F{M}\,(0.783,0.633,0.688)$; $G=\text{--}$; $\tau=11401$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:22}\;\ar{ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ فِرَٰشًا وَٱلسَّمَآءَ بِنَآءً وَأَنزَلَ مِنَ ٱلسَّمَآءِ مَآءً فَأَخْرَجَ بِهِۦ مِنَ ٱلثَّمَرَٰتِ رِزْقًا لَّكُمْ ۖ فَلَا تَجْعَلُوا۟ لِلَّهِ أَندَادًا وَأَنتُمْ تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ٱلذ}, \ar{جعل}, \ar{لكم}, \ar{ٱلر}, \ar{فرش}, \ar{ٱلس}, \ar{بنء}, \ar{نزل}, \ar{ٱلس}, \ar{ماء}, \ar{فخر}, \ar{بهۦ}, \ar{ٱلث}, \ar{رزق}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(23,97,7489)$; $\F{nn}=\F{M}\,(0.708,0.691,0.655)$; $G=\text{--}$; $\tau=11401$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:23}\;\ar{وَإِن كُنتُمْ فِى رَيْبٍ مِّمَّا نَزَّلْنَا عَلَىٰ عَبْدِنَا فَأْتُوا۟ بِسُورَةٍ مِّن مِّثْلِهِۦ وَٱدْعُوا۟ شُهَدَآءَكُم مِّن دُونِ ٱللَّهِ إِن كُنتُمْ صَـٰدِقِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وان}, \ar{كنت}, \ar{ريب}, \ar{مما}, \ar{نزل}, \ar{علي}, \ar{عبد}, \ar{فات}, \ar{بسر}, \ar{مثل}, \ar{ٱدع}, \ar{شهد}, \ar{دون}, \ar{ٱله}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(20,77,4241)$; $\F{nn}=\F{K}\,(0.736,0.753,0.656)$; $G=\text{--}$; $\tau=17931$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:24}\;\ar{فَإِن لَّمْ تَفْعَلُوا۟ وَلَن تَفْعَلُوا۟ فَٱتَّقُوا۟ ٱلنَّارَ ٱلَّتِى وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ ۖ أُعِدَّتْ لِلْكَـٰفِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فان}, \ar{تفع}, \ar{ولن}, \ar{تفع}, \ar{فٱت}, \ar{ٱلن}, \ar{ٱلت}, \ar{قده}, \ar{ٱلن}, \ar{ٱلح}, \ar{اعد}, \ar{لكف} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,65,4185)$; $\F{nn}=\F{K}\,(0.583,0.614,0.528)$; $G=\text{--}$; $\tau=17931$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:25}\;\ar{وَبَشِّرِ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أَنَّ لَهُمْ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۖ كُلَّمَا رُزِقُوا۟ مِنْهَا مِن ثَمَرَةٍ رِّزْقًا ۙ قَالُوا۟ هَـٰذَا ٱلَّذِى رُزِقْنَا مِن قَبْلُ ۖ وَأُتُوا۟ بِهِۦ مُتَشَـٰبِهًا ۖ وَلَهُمْ فِيهَآ أَزْوَٰجٌ مُّطَهَّرَةٌ ۖ وَهُمْ فِيهَا خَـٰلِدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{بشر}, \ar{ٱلذ}, \ar{ءمن}, \ar{عمل}, \ar{ٱلص}, \ar{لهم}, \ar{جنت}, \ar{تجر}, \ar{تحت}, \ar{ٱلن}, \ar{كلم}, \ar{رزق}, \ar{منه}, \ar{ثمر}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(34,139,10761)$; $\F{nn}=\F{K}\,(0.49,0.794,0.527)$; $G=\text{--}$; $\tau=4351$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:26}\;\ar{۞ إِنَّ ٱللَّهَ لَا يَسْتَحْىِۦٓ أَن يَضْرِبَ مَثَلًا مَّا بَعُوضَةً فَمَا فَوْقَهَا ۚ فَأَمَّا ٱلَّذِينَ ءَامَنُوا۟ فَيَعْلَمُونَ أَنَّهُ ٱلْحَقُّ مِن رَّبِّهِمْ ۖ وَأَمَّا ٱلَّذِينَ كَفَرُوا۟ فَيَقُولُونَ مَاذَآ أَرَادَ ٱللَّهُ بِهَـٰذَا مَثَلًا ۘ يُضِلُّ بِهِۦ كَثِيرًا وَيَهْدِى بِهِۦ كَثِيرًا ۚ وَمَا يُضِلُّ بِهِۦٓ إِلَّا ٱلْفَـٰسِقِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱله}, \ar{ستح}, \ar{ضرب}, \ar{مثل}, \ar{بعض}, \ar{فما}, \ar{فقه}, \ar{فام}, \ar{ٱلذ}, \ar{ءمن}, \ar{فعل}, \ar{انه}, \ar{ٱلح}, \ar{ربه}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(39,154,12666)$; $\F{nn}=\F{K}\,(0.372,0.756,0.414)$; $G=\text{--}$; $\tau=13846$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:27}\;\ar{ٱلَّذِينَ يَنقُضُونَ عَهْدَ ٱللَّهِ مِنۢ بَعْدِ مِيثَـٰقِهِۦ وَيَقْطَعُونَ مَآ أَمَرَ ٱللَّهُ بِهِۦٓ أَن يُوصَلَ وَيُفْسِدُونَ فِى ٱلْأَرْضِ ۚ أُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{نقض}, \ar{عهد}, \ar{ٱله}, \ar{بعد}, \ar{مثق}, \ar{قطع}, \ar{امر}, \ar{ٱله}, \ar{بهۦ}, \ar{يوص}, \ar{فسد}, \ar{ٱلر}, \ar{لئك}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(20,80,5963)$; $\F{nn}=\F{N}\,(0.728,0.676,0.782)$; $G=\text{--}$; $\tau=13846$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:28}\;\ar{كَيْفَ تَكْفُرُونَ بِٱللَّهِ وَكُنتُمْ أَمْوَٰتًا فَأَحْيَـٰكُمْ ۖ ثُمَّ يُمِيتُكُمْ ثُمَّ يُحْيِيكُمْ ثُمَّ إِلَيْهِ تُرْجَعُونَ}\par
+$\Lambda=\langle \F{Interrogative},\ $ $\langle$ \ar{كيف}, \ar{تكف}, \ar{بٱل}, \ar{كنت}, \ar{امو}, \ar{فاح}, \ar{يمي}, \ar{يحي}, \ar{الي}, \ar{ترج} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,58,5070)$; $\F{nn}=\F{M}\,(0.723,0.606,0.716)$; $G=\text{--}$; $\tau=1725$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:29}\;\ar{هُوَ ٱلَّذِى خَلَقَ لَكُم مَّا فِى ٱلْأَرْضِ جَمِيعًا ثُمَّ ٱسْتَوَىٰٓ إِلَى ٱلسَّمَآءِ فَسَوَّىٰهُنَّ سَبْعَ سَمَـٰوَٰتٍ ۚ وَهُوَ بِكُلِّ شَىْءٍ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{خلق}, \ar{لكم}, \ar{ٱلر}, \ar{جمع}, \ar{ٱست}, \ar{الي}, \ar{ٱلس}, \ar{فسو}, \ar{سبع}, \ar{سمو}, \ar{وهو}, \ar{بكل}, \ar{شيء}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(19,68,5429)$; $\F{nn}=\F{M}\,(0.56,0.421,0.472)$; $G=\text{--}$; $\tau=6045$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:30}\;\ar{وَإِذْ قَالَ رَبُّكَ لِلْمَلَـٰٓئِكَةِ إِنِّى جَاعِلٌ فِى ٱلْأَرْضِ خَلِيفَةً ۖ قَالُوٓا۟ أَتَجْعَلُ فِيهَا مَن يُفْسِدُ فِيهَا وَيَسْفِكُ ٱلدِّمَآءَ وَنَحْنُ نُسَبِّحُ بِحَمْدِكَ وَنُقَدِّسُ لَكَ ۖ قَالَ إِنِّىٓ أَعْلَمُ مَا لَا تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قال}, \ar{ربك}, \ar{لمل}, \ar{اني}, \ar{جعل}, \ar{ٱلر}, \ar{خلف}, \ar{قال}, \ar{تجع}, \ar{فيه}, \ar{فسد}, \ar{فيه}, \ar{سفك}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(28,110,6147)$; $\F{nn}=\F{K}\,(0.59,0.832,0.598)$; $G=\text{--}$; $\tau=8553$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:31}\;\ar{وَعَلَّمَ ءَادَمَ ٱلْأَسْمَآءَ كُلَّهَا ثُمَّ عَرَضَهُمْ عَلَى ٱلْمَلَـٰٓئِكَةِ فَقَالَ أَنۢبِـُٔونِى بِأَسْمَآءِ هَـٰٓؤُلَآءِ إِن كُنتُمْ صَـٰدِقِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{علم}, \ar{ءدم}, \ar{ٱلس}, \ar{كله}, \ar{عرض}, \ar{علي}, \ar{ٱلم}, \ar{فقل}, \ar{انب}, \ar{بسم}, \ar{هؤل}, \ar{كنت}, \ar{صدق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,68,3576)$; $\F{nn}=\F{K}\,(0.551,0.579,0.512)$; $G=\text{--}$; $\tau=11576$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:32}\;\ar{قَالُوا۟ سُبْحَـٰنَكَ لَا عِلْمَ لَنَآ إِلَّا مَا عَلَّمْتَنَآ ۖ إِنَّكَ أَنتَ ٱلْعَلِيمُ ٱلْحَكِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قال}, \ar{سبح}, \ar{علم}, \ar{لنا}, \ar{الا}, \ar{علم}, \ar{انك}, \ar{انت}, \ar{ٱلع}, \ar{ٱلح} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,47,2006)$; $\F{nn}=\F{M}\,(0.568,0.381,0.423)$; $G=\text{--}$; $\tau=11576$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:33}\;\ar{قَالَ يَـٰٓـَٔادَمُ أَنۢبِئْهُم بِأَسْمَآئِهِمْ ۖ فَلَمَّآ أَنۢبَأَهُم بِأَسْمَآئِهِمْ قَالَ أَلَمْ أَقُل لَّكُمْ إِنِّىٓ أَعْلَمُ غَيْبَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَأَعْلَمُ مَا تُبْدُونَ وَمَا كُنتُمْ تَكْتُمُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{قال}, \ar{يٓٔ}, \ar{نبئ}, \ar{بسم}, \ar{فلم}, \ar{انب}, \ar{بسم}, \ar{قال}, \ar{الم}, \ar{اقل}, \ar{لكم}, \ar{اني}, \ar{علم}, \ar{غيب}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(22,98,6197)$; $\F{nn}=\F{K}\,(0.501,0.759,0.536)$; $G=\text{--}$; $\tau=11576$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:34}\;\ar{وَإِذْ قُلْنَا لِلْمَلَـٰٓئِكَةِ ٱسْجُدُوا۟ لِـَٔادَمَ فَسَجَدُوٓا۟ إِلَّآ إِبْلِيسَ أَبَىٰ وَٱسْتَكْبَرَ وَكَانَ مِنَ ٱلْكَـٰفِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قلن}, \ar{لمل}, \ar{ٱسج}, \ar{لدم}, \ar{فسج}, \ar{الا}, \ar{بلس}, \ar{ابي}, \ar{ٱست}, \ar{وكا}, \ar{ٱلك} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,61,2752)$; $\F{nn}=\F{N}\,(0.685,0.591,0.745)$; $G=\text{--}$; $\tau=4141$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:35}\;\ar{وَقُلْنَا يَـٰٓـَٔادَمُ ٱسْكُنْ أَنتَ وَزَوْجُكَ ٱلْجَنَّةَ وَكُلَا مِنْهَا رَغَدًا حَيْثُ شِئْتُمَا وَلَا تَقْرَبَا هَـٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وقل}, \ar{يٓٔ}, \ar{ٱسك}, \ar{انت}, \ar{زجك}, \ar{ٱلج}, \ar{وكل}, \ar{منه}, \ar{رغد}, \ar{حيث}, \ar{شئت}, \ar{ولا}, \ar{تقر}, \ar{هذه}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,78,7279)$; $\F{nn}=\F{M}\,(0.7,0.512,0.619)$; $G=\text{--}$; $\tau=7701$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:36}\;\ar{فَأَزَلَّهُمَا ٱلشَّيْطَـٰنُ عَنْهَا فَأَخْرَجَهُمَا مِمَّا كَانَا فِيهِ ۖ وَقُلْنَا ٱهْبِطُوا۟ بَعْضُكُمْ لِبَعْضٍ عَدُوٌّ ۖ وَلَكُمْ فِى ٱلْأَرْضِ مُسْتَقَرٌّ وَمَتَـٰعٌ إِلَىٰ حِينٍ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فزل}, \ar{ٱلش}, \ar{عنه}, \ar{فخر}, \ar{مما}, \ar{كان}, \ar{فيه}, \ar{وقل}, \ar{ٱهب}, \ar{بعض}, \ar{لبع}, \ar{عدو}, \ar{لكم}, \ar{ٱلر}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(19,84,6636)$; $\F{nn}=\F{M}\,(0.544,0.51,0.464)$; $G=\text{--}$; $\tau=7701$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:37}\;\ar{فَتَلَقَّىٰٓ ءَادَمُ مِن رَّبِّهِۦ كَلِمَـٰتٍ فَتَابَ عَلَيْهِ ۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فتل}, \ar{ءدم}, \ar{ربه}, \ar{كلم}, \ar{فتب}, \ar{عله}, \ar{نهۥ}, \ar{ٱلت}, \ar{ٱلر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,43,2847)$; $\F{nn}=\F{M}\,(0.721,0.703,0.708)$; $G=\text{--}$; $\tau=2529$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:38}\;\ar{قُلْنَا ٱهْبِطُوا۟ مِنْهَا جَمِيعًا ۖ فَإِمَّا يَأْتِيَنَّكُم مِّنِّى هُدًى فَمَن تَبِعَ هُدَاىَ فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قلن}, \ar{ٱهب}, \ar{منه}, \ar{جمع}, \ar{فام}, \ar{يات}, \ar{مني}, \ar{هدي}, \ar{فمن}, \ar{تبع}, \ar{هدا}, \ar{فلا}, \ar{خوف}, \ar{علي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,68,3024)$; $\F{nn}=\F{K}\,(0.708,0.719,0.63)$; $G=\text{--}$; $\tau=2083$,\ $\chi=2$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:39}\;\ar{وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَـٰتِنَآ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{كفر}, \ar{كذب}, \ar{بٔا}, \ar{لئك}, \ar{صحب}, \ar{ٱلن}, \ar{فيه}, \ar{خلد} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,48,3584)$; $\F{nn}=\F{N}\,(0.57,0.536,0.646)$; $G=\text{--}$; $\tau=2083$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:40}\;\ar{يَـٰبَنِىٓ إِسْرَٰٓءِيلَ ٱذْكُرُوا۟ نِعْمَتِىَ ٱلَّتِىٓ أَنْعَمْتُ عَلَيْكُمْ وَأَوْفُوا۟ بِعَهْدِىٓ أُوفِ بِعَهْدِكُمْ وَإِيَّـٰىَ فَٱرْهَبُونِ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{يبن}, \ar{سرء}, \ar{ٱذك}, \ar{نعم}, \ar{ٱلت}, \ar{نعم}, \ar{علي}, \ar{واو}, \ar{بعه}, \ar{اوف}, \ar{بعه}, \ar{واي}, \ar{فٱر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,66,3834)$; $\F{nn}=\F{M}\,(0.706,0.668,0.587)$; $G=\text{--}$; $\tau=8707$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:41}\;\ar{وَءَامِنُوا۟ بِمَآ أَنزَلْتُ مُصَدِّقًا لِّمَا مَعَكُمْ وَلَا تَكُونُوٓا۟ أَوَّلَ كَافِرٍۭ بِهِۦ ۖ وَلَا تَشْتَرُوا۟ بِـَٔايَـٰتِى ثَمَنًا قَلِيلًا وَإِيَّـٰىَ فَٱتَّقُونِ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ءمن}, \ar{بما}, \ar{نزل}, \ar{مصد}, \ar{لما}, \ar{معك}, \ar{ولا}, \ar{تكن}, \ar{اول}, \ar{كفر}, \ar{بهۦ}, \ar{ولا}, \ar{تشت}, \ar{بٔا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,78,5170)$; $\F{nn}=\F{K}\,(0.564,0.768,0.475)$; $G=\text{--}$; $\tau=8707$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:42}\;\ar{وَلَا تَلْبِسُوا۟ ٱلْحَقَّ بِٱلْبَـٰطِلِ وَتَكْتُمُوا۟ ٱلْحَقَّ وَأَنتُمْ تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولا}, \ar{تلب}, \ar{ٱلح}, \ar{بٱل}, \ar{تكت}, \ar{ٱلح}, \ar{نتم}, \ar{تعل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(8,41,2854)$; $\F{nn}=\F{M}\,(0.667,0.658,0.602)$; $G=\text{--}$; $\tau=3135$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:43}\;\ar{وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَٱرْكَعُوا۟ مَعَ ٱلرَّٰكِعِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واق}, \ar{ٱلص}, \ar{وءا}, \ar{ٱلز}, \ar{ٱرك}, \ar{ٱلر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(7,41,1605)$; $\F{nn}=\F{N}\,(0.535,0.511,0.653)$; $G=\text{--}$; $\tau=3135$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:44}\;\ar{۞ أَتَأْمُرُونَ ٱلنَّاسَ بِٱلْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ وَأَنتُمْ تَتْلُونَ ٱلْكِتَـٰبَ ۚ أَفَلَا تَعْقِلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{تمر}, \ar{ٱلن}, \ar{بٱل}, \ar{تنس}, \ar{نفس}, \ar{نتم}, \ar{تتل}, \ar{ٱلك}, \ar{افل}, \ar{تعق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,54,4502)$; $\F{nn}=\F{K}\,(0.604,0.82,0.531)$; $G=\text{--}$; $\tau=5785$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:45}\;\ar{وَٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلْخَـٰشِعِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱست}, \ar{بٱل}, \ar{ٱلص}, \ar{وان}, \ar{لكب}, \ar{الا}, \ar{علي}, \ar{ٱلخ} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(8,46,2630)$; $\F{nn}=\F{M}\,(0.738,0.609,0.586)$; $G=\text{--}$; $\tau=5981$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:46}\;\ar{ٱلَّذِينَ يَظُنُّونَ أَنَّهُم مُّلَـٰقُوا۟ رَبِّهِمْ وَأَنَّهُمْ إِلَيْهِ رَٰجِعُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{يظن}, \ar{نهم}, \ar{ملق}, \ar{ربه}, \ar{وان}, \ar{الي}, \ar{رجع} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(8,37,2804)$; $\F{nn}=\F{N}\,(0.675,0.571,0.713)$; $G=\text{--}$; $\tau=5981$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:47}\;\ar{يَـٰبَنِىٓ إِسْرَٰٓءِيلَ ٱذْكُرُوا۟ نِعْمَتِىَ ٱلَّتِىٓ أَنْعَمْتُ عَلَيْكُمْ وَأَنِّى فَضَّلْتُكُمْ عَلَى ٱلْعَـٰلَمِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يبن}, \ar{سرء}, \ar{ٱذك}, \ar{نعم}, \ar{ٱلت}, \ar{نعم}, \ar{علي}, \ar{وان}, \ar{فضل}, \ar{علي}, \ar{ٱلع} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,55,4822)$; $\F{nn}=\F{M}\,(0.59,0.509,0.417)$; $G=\text{--}$; $\tau=2628$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:48}\;\ar{وَٱتَّقُوا۟ يَوْمًا لَّا تَجْزِى نَفْسٌ عَن نَّفْسٍ شَيْـًٔا وَلَا يُقْبَلُ مِنْهَا شَفَـٰعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ وَلَا هُمْ يُنصَرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱتق}, \ar{يوم}, \ar{تجز}, \ar{نفس}, \ar{نفس}, \ar{شئ}, \ar{ولا}, \ar{قبل}, \ar{منه}, \ar{شفع}, \ar{ولا}, \ar{ؤخذ}, \ar{منه}, \ar{عدل}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(19,67,4604)$; $\F{nn}=\F{K}\,(0.648,0.745,0.724)$; $G=\text{--}$; $\tau=7147$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:49}\;\ar{وَإِذْ نَجَّيْنَـٰكُم مِّنْ ءَالِ فِرْعَوْنَ يَسُومُونَكُمْ سُوٓءَ ٱلْعَذَابِ يُذَبِّحُونَ أَبْنَآءَكُمْ وَيَسْتَحْيُونَ نِسَآءَكُمْ ۚ وَفِى ذَٰلِكُم بَلَآءٌ مِّن رَّبِّكُمْ عَظِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{نجن}, \ar{ءال}, \ar{فرع}, \ar{سمن}, \ar{سوٓ}, \ar{ٱلع}, \ar{ذبح}, \ar{بنء}, \ar{ستح}, \ar{نسء}, \ar{وفي}, \ar{ذلك}, \ar{بلء}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,84,6416)$; $\F{nn}=\F{K}\,(0.658,0.671,0.639)$; $G=\text{--}$; $\tau=5676$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:50}\;\ar{وَإِذْ فَرَقْنَا بِكُمُ ٱلْبَحْرَ فَأَنجَيْنَـٰكُمْ وَأَغْرَقْنَآ ءَالَ فِرْعَوْنَ وَأَنتُمْ تَنظُرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{فرق}, \ar{بكم}, \ar{ٱلب}, \ar{فنج}, \ar{غرق}, \ar{ءال}, \ar{فرع}, \ar{نتم}, \ar{تنظ} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,50,5594)$; $\F{nn}=\F{K}\,(0.623,0.648,0.528)$; $G=\text{--}$; $\tau=5676$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:51}\;\ar{وَإِذْ وَٰعَدْنَا مُوسَىٰٓ أَرْبَعِينَ لَيْلَةً ثُمَّ ٱتَّخَذْتُمُ ٱلْعِجْلَ مِنۢ بَعْدِهِۦ وَأَنتُمْ ظَـٰلِمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{وعد}, \ar{موس}, \ar{ربع}, \ar{ليل}, \ar{ٱتخ}, \ar{ٱلع}, \ar{بعد}, \ar{نتم}, \ar{ظلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,51,5871)$; $\F{nn}=\F{M}\,(0.531,0.45,0.495)$; $G=\text{--}$; $\tau=1638$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:52}\;\ar{ثُمَّ عَفَوْنَا عَنكُم مِّنۢ بَعْدِ ذَٰلِكَ لَعَلَّكُمْ تَشْكُرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{عفو}, \ar{عنك}, \ar{بعد}, \ar{ذلك}, \ar{لعل}, \ar{تشك} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(8,30,3009)$; $\F{nn}=\F{M}\,(0.566,0.475,0.407)$; $G=\text{--}$; $\tau=1638$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:53}\;\ar{وَإِذْ ءَاتَيْنَا مُوسَى ٱلْكِتَـٰبَ وَٱلْفُرْقَانَ لَعَلَّكُمْ تَهْتَدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{ءات}, \ar{موس}, \ar{ٱلك}, \ar{ٱلف}, \ar{لعل}, \ar{تهت} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(7,37,3262)$; $\F{nn}=\F{N}\,(0.661,0.585,0.663)$; $G=\text{--}$; $\tau=1638$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:54}\;\ar{وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِۦ يَـٰقَوْمِ إِنَّكُمْ ظَلَمْتُمْ أَنفُسَكُم بِٱتِّخَاذِكُمُ ٱلْعِجْلَ فَتُوبُوٓا۟ إِلَىٰ بَارِئِكُمْ فَٱقْتُلُوٓا۟ أَنفُسَكُمْ ذَٰلِكُمْ خَيْرٌ لَّكُمْ عِندَ بَارِئِكُمْ فَتَابَ عَلَيْكُمْ ۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قال}, \ar{موس}, \ar{لقم}, \ar{يقو}, \ar{نكم}, \ar{ظلم}, \ar{نفس}, \ar{بٱت}, \ar{ٱلع}, \ar{فتب}, \ar{الي}, \ar{برئ}, \ar{فٱق}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(26,120,10175)$; $\F{nn}=\F{K}\,(0.673,0.745,0.702)$; $G=\text{--}$; $\tau=3016$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:55}\;\ar{وَإِذْ قُلْتُمْ يَـٰمُوسَىٰ لَن نُّؤْمِنَ لَكَ حَتَّىٰ نَرَى ٱللَّهَ جَهْرَةً فَأَخَذَتْكُمُ ٱلصَّـٰعِقَةُ وَأَنتُمْ تَنظُرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قلت}, \ar{يمو}, \ar{نؤم}, \ar{حتي}, \ar{نري}, \ar{ٱله}, \ar{جهر}, \ar{فخذ}, \ar{ٱلص}, \ar{نتم}, \ar{تنظ} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,58,6876)$; $\F{nn}=\F{M}\,(0.615,0.541,0.608)$; $G=\text{--}$; $\tau=4490$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:56}\;\ar{ثُمَّ بَعَثْنَـٰكُم مِّنۢ بَعْدِ مَوْتِكُمْ لَعَلَّكُمْ تَشْكُرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{بعث}, \ar{بعد}, \ar{موت}, \ar{لعل}, \ar{تشك} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(7,29,3060)$; $\F{nn}=\F{M}\,(0.567,0.424,0.365)$; $G=\text{--}$; $\tau=4490$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:57}\;\ar{وَظَلَّلْنَا عَلَيْكُمُ ٱلْغَمَامَ وَأَنزَلْنَا عَلَيْكُمُ ٱلْمَنَّ وَٱلسَّلْوَىٰ ۖ كُلُوا۟ مِن طَيِّبَـٰتِ مَا رَزَقْنَـٰكُمْ ۖ وَمَا ظَلَمُونَا وَلَـٰكِن كَانُوٓا۟ أَنفُسَهُمْ يَظْلِمُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{وظل}, \ar{علي}, \ar{ٱلغ}, \ar{نزل}, \ar{علي}, \ar{ٱلم}, \ar{ٱلس}, \ar{كلو}, \ar{طيب}, \ar{رزق}, \ar{وما}, \ar{ظلم}, \ar{لكن}, \ar{كان}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,88,6434)$; $\F{nn}=\F{M}\,(0.633,0.509,0.624)$; $G=\text{--}$; $\tau=5731$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:58}\;\ar{وَإِذْ قُلْنَا ٱدْخُلُوا۟ هَـٰذِهِ ٱلْقَرْيَةَ فَكُلُوا۟ مِنْهَا حَيْثُ شِئْتُمْ رَغَدًا وَٱدْخُلُوا۟ ٱلْبَابَ سُجَّدًا وَقُولُوا۟ حِطَّةٌ نَّغْفِرْ لَكُمْ خَطَـٰيَـٰكُمْ ۚ وَسَنَزِيدُ ٱلْمُحْسِنِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واذ}, \ar{قلن}, \ar{ٱدخ}, \ar{هذه}, \ar{ٱلق}, \ar{فكل}, \ar{منه}, \ar{حيث}, \ar{شئت}, \ar{رغد}, \ar{ٱدخ}, \ar{ٱلب}, \ar{سجد}, \ar{وقو}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(20,93,8700)$; $\F{nn}=\F{M}\,(0.724,0.609,0.596)$; $G=\text{--}$; $\tau=7395$,\ $\chi=1$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:59}\;\ar{فَبَدَّلَ ٱلَّذِينَ ظَلَمُوا۟ قَوْلًا غَيْرَ ٱلَّذِى قِيلَ لَهُمْ فَأَنزَلْنَا عَلَى ٱلَّذِينَ ظَلَمُوا۟ رِجْزًا مِّنَ ٱلسَّمَآءِ بِمَا كَانُوا۟ يَفْسُقُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{فبد}, \ar{ٱلذ}, \ar{ظلم}, \ar{قول}, \ar{غير}, \ar{ٱلذ}, \ar{قيل}, \ar{لهم}, \ar{فنز}, \ar{علي}, \ar{ٱلذ}, \ar{ظلم}, \ar{رجز}, \ar{ٱلس}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,77,7145)$; $\F{nn}=\F{N}\,(0.55,0.526,0.619)$; $G=\text{--}$; $\tau=7395$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:60}\;\ar{۞ وَإِذِ ٱسْتَسْقَىٰ مُوسَىٰ لِقَوْمِهِۦ فَقُلْنَا ٱضْرِب بِّعَصَاكَ ٱلْحَجَرَ ۖ فَٱنفَجَرَتْ مِنْهُ ٱثْنَتَا عَشْرَةَ عَيْنًا ۖ قَدْ عَلِمَ كُلُّ أُنَاسٍ مَّشْرَبَهُمْ ۖ كُلُوا۟ وَٱشْرَبُوا۟ مِن رِّزْقِ ٱللَّهِ وَلَا تَعْثَوْا۟ فِى ٱلْأَرْضِ مُفْسِدِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واذ}, \ar{ٱست}, \ar{موس}, \ar{لقم}, \ar{فقل}, \ar{ٱضر}, \ar{بعص}, \ar{ٱلح}, \ar{فٱن}, \ar{منه}, \ar{ٱثن}, \ar{عشر}, \ar{عين}, \ar{علم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(28,118,10300)$; $\F{nn}=\F{K}\,(0.486,0.797,0.527)$; $G=\text{--}$; $\tau=2040$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:61}\;\ar{وَإِذْ قُلْتُمْ يَـٰمُوسَىٰ لَن نَّصْبِرَ عَلَىٰ طَعَامٍ وَٰحِدٍ فَٱدْعُ لَنَا رَبَّكَ يُخْرِجْ لَنَا مِمَّا تُنۢبِتُ ٱلْأَرْضُ مِنۢ بَقْلِهَا وَقِثَّآئِهَا وَفُومِهَا وَعَدَسِهَا وَبَصَلِهَا ۖ قَالَ أَتَسْتَبْدِلُونَ ٱلَّذِى هُوَ أَدْنَىٰ بِٱلَّذِى هُوَ خَيْرٌ ۚ ٱهْبِطُوا۟ مِصْرًا فَإِنَّ لَكُم مَّا سَأَلْتُمْ ۗ وَضُرِبَتْ عَلَيْهِمُ ٱلذِّلَّةُ وَٱلْمَسْكَنَةُ وَبَآءُو بِغَضَبٍ مِّنَ ٱللَّهِ ۗ ذَٰلِكَ بِأَنَّهُمْ كَانُوا۟ يَكْفُرُونَ بِـَٔايَـٰتِ ٱللَّهِ وَيَقْتُلُونَ ٱلنَّبِيِّـۧنَ بِغَيْرِ ٱلْحَقِّ ۗ ذَٰلِكَ بِمَا عَصَوا۟ وَّكَانُوا۟ يَعْتَدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قلت}, \ar{يمو}, \ar{نصب}, \ar{علي}, \ar{طعم}, \ar{وحد}, \ar{فٱد}, \ar{لنا}, \ar{ربك}, \ar{خرج}, \ar{لنا}, \ar{مما}, \ar{تنب}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(59,252,21240)$; $\F{nn}=\F{K}\,(0.488,0.79,0.555)$; $G=\text{--}$; $\tau=7382$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:62}\;\ar{إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَٱلَّذِينَ هَادُوا۟ وَٱلنَّصَـٰرَىٰ وَٱلصَّـٰبِـِٔينَ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ وَعَمِلَ صَـٰلِحًا فَلَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{ءمن}, \ar{ٱلذ}, \ar{هاد}, \ar{ٱلن}, \ar{ٱلص}, \ar{ءمن}, \ar{بٱل}, \ar{ٱلم}, \ar{ٱلخ}, \ar{عمل}, \ar{صلح}, \ar{فله}, \ar{اجر}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,106,5647)$; $\F{nn}=\F{K}\,(0.386,0.768,0.424)$; $G=\text{--}$; $\tau=4860$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:63}\;\ar{وَإِذْ أَخَذْنَا مِيثَـٰقَكُمْ وَرَفَعْنَا فَوْقَكُمُ ٱلطُّورَ خُذُوا۟ مَآ ءَاتَيْنَـٰكُم بِقُوَّةٍ وَٱذْكُرُوا۟ مَا فِيهِ لَعَلَّكُمْ تَتَّقُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واذ}, \ar{اخذ}, \ar{مثق}, \ar{رفع}, \ar{فوق}, \ar{ٱلط}, \ar{خذو}, \ar{ءتن}, \ar{بقه}, \ar{ٱذك}, \ar{فيه}, \ar{لعل}, \ar{تتق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,69,7867)$; $\F{nn}=\F{M}\,(0.616,0.463,0.4)$; $G=\text{--}$; $\tau=2646$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:64}\;\ar{ثُمَّ تَوَلَّيْتُم مِّنۢ بَعْدِ ذَٰلِكَ ۖ فَلَوْلَا فَضْلُ ٱللَّهِ عَلَيْكُمْ وَرَحْمَتُهُۥ لَكُنتُم مِّنَ ٱلْخَـٰسِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{تلت}, \ar{بعد}, \ar{ذلك}, \ar{فلو}, \ar{فضل}, \ar{ٱله}, \ar{علي}, \ar{رحم}, \ar{لكن}, \ar{ٱلخ} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,53,5875)$; $\F{nn}=\F{K}\,(0.525,0.819,0.491)$; $G=\text{--}$; $\tau=2646$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:65}\;\ar{وَلَقَدْ عَلِمْتُمُ ٱلَّذِينَ ٱعْتَدَوْا۟ مِنكُمْ فِى ٱلسَّبْتِ فَقُلْنَا لَهُمْ كُونُوا۟ قِرَدَةً خَـٰسِـِٔينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لقد}, \ar{علم}, \ar{ٱلذ}, \ar{ٱعت}, \ar{منك}, \ar{ٱلس}, \ar{فقل}, \ar{لهم}, \ar{كون}, \ar{قرد}, \ar{خسٔ} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,52,4174)$; $\F{nn}=\F{M}\,(0.595,0.412,0.465)$; $G=\text{--}$; $\tau=5091$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:66}\;\ar{فَجَعَلْنَـٰهَا نَكَـٰلًا لِّمَا بَيْنَ يَدَيْهَا وَمَا خَلْفَهَا وَمَوْعِظَةً لِّلْمُتَّقِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فجع}, \ar{نكل}, \ar{لما}, \ar{بين}, \ar{يدي}, \ar{وما}, \ar{خلف}, \ar{معظ}, \ar{لمت} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(9,43,2953)$; $\F{nn}=\F{M}\,(0.465,0.346,0.342)$; $G=\text{--}$; $\tau=5091$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:67}\;\ar{وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِۦٓ إِنَّ ٱللَّهَ يَأْمُرُكُمْ أَن تَذْبَحُوا۟ بَقَرَةً ۖ قَالُوٓا۟ أَتَتَّخِذُنَا هُزُوًا ۖ قَالَ أَعُوذُ بِٱللَّهِ أَنْ أَكُونَ مِنَ ٱلْجَـٰهِلِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قال}, \ar{موس}, \ar{لقم}, \ar{ٱله}, \ar{يام}, \ar{تذب}, \ar{بقر}, \ar{قال}, \ar{تخذ}, \ar{هزو}, \ar{قال}, \ar{اعو}, \ar{بٱل}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(20,82,6670)$; $\F{nn}=\F{N}\,(0.61,0.617,0.653)$; $G=\text{--}$; $\tau=2022$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:68}\;\ar{قَالُوا۟ ٱدْعُ لَنَا رَبَّكَ يُبَيِّن لَّنَا مَا هِىَ ۚ قَالَ إِنَّهُۥ يَقُولُ إِنَّهَا بَقَرَةٌ لَّا فَارِضٌ وَلَا بِكْرٌ عَوَانٌۢ بَيْنَ ذَٰلِكَ ۖ فَٱفْعَلُوا۟ مَا تُؤْمَرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قال}, \ar{ٱدع}, \ar{لنا}, \ar{ربك}, \ar{يبي}, \ar{لنا}, \ar{قال}, \ar{نهۥ}, \ar{يقو}, \ar{انه}, \ar{بقر}, \ar{فرض}, \ar{ولا}, \ar{بكر}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(23,80,4743)$; $\F{nn}=\F{K}\,(0.686,0.75,0.691)$; $G=\text{--}$; $\tau=4015$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:69}\;\ar{قَالُوا۟ ٱدْعُ لَنَا رَبَّكَ يُبَيِّن لَّنَا مَا لَوْنُهَا ۚ قَالَ إِنَّهُۥ يَقُولُ إِنَّهَا بَقَرَةٌ صَفْرَآءُ فَاقِعٌ لَّوْنُهَا تَسُرُّ ٱلنَّـٰظِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قال}, \ar{ٱدع}, \ar{لنا}, \ar{ربك}, \ar{يبي}, \ar{لنا}, \ar{لنه}, \ar{قال}, \ar{نهۥ}, \ar{يقو}, \ar{انه}, \ar{بقر}, \ar{صفر}, \ar{فقع}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,70,4115)$; $\F{nn}=\F{K}\,(0.543,0.802,0.559)$; $G=\text{--}$; $\tau=4015$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:70}\;\ar{قَالُوا۟ ٱدْعُ لَنَا رَبَّكَ يُبَيِّن لَّنَا مَا هِىَ إِنَّ ٱلْبَقَرَ تَشَـٰبَهَ عَلَيْنَا وَإِنَّآ إِن شَآءَ ٱللَّهُ لَمُهْتَدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قال}, \ar{ٱدع}, \ar{لنا}, \ar{ربك}, \ar{يبي}, \ar{لنا}, \ar{ٱلب}, \ar{تشب}, \ar{علي}, \ar{وان}, \ar{شاء}, \ar{ٱله}, \ar{لمه} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,61,2989)$; $\F{nn}=\F{N}\,(0.679,0.53,0.731)$; $G=\text{--}$; $\tau=4015$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:71}\;\ar{قَالَ إِنَّهُۥ يَقُولُ إِنَّهَا بَقَرَةٌ لَّا ذَلُولٌ تُثِيرُ ٱلْأَرْضَ وَلَا تَسْقِى ٱلْحَرْثَ مُسَلَّمَةٌ لَّا شِيَةَ فِيهَا ۚ قَالُوا۟ ٱلْـَٔـٰنَ جِئْتَ بِٱلْحَقِّ ۚ فَذَبَحُوهَا وَمَا كَادُوا۟ يَفْعَلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قال}, \ar{نهۥ}, \ar{يقو}, \ar{انه}, \ar{بقر}, \ar{ذلو}, \ar{تثر}, \ar{ٱلر}, \ar{ولا}, \ar{تسق}, \ar{ٱلح}, \ar{مسل}, \ar{شيه}, \ar{فيه}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,96,7499)$; $\F{nn}=\F{K}\,(0.439,0.804,0.487)$; $G=\text{--}$; $\tau=4015$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:72}\;\ar{وَإِذْ قَتَلْتُمْ نَفْسًا فَٱدَّٰرَْٰٔتُمْ فِيهَا ۖ وَٱللَّهُ مُخْرِجٌ مَّا كُنتُمْ تَكْتُمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قتل}, \ar{نفس}, \ar{فٱد}, \ar{فيه}, \ar{ٱله}, \ar{مخر}, \ar{كنت}, \ar{تكت} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,43,5071)$; $\F{nn}=\F{K}\,(0.708,0.857,0.663)$; $G=\text{--}$; $\tau=3214$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:73}\;\ar{فَقُلْنَا ٱضْرِبُوهُ بِبَعْضِهَا ۚ كَذَٰلِكَ يُحْىِ ٱللَّهُ ٱلْمَوْتَىٰ وَيُرِيكُمْ ءَايَـٰتِهِۦ لَعَلَّكُمْ تَعْقِلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فقل}, \ar{ٱضر}, \ar{بعض}, \ar{كذل}, \ar{يحي}, \ar{ٱله}, \ar{ٱلم}, \ar{وير}, \ar{ءته}, \ar{لعل}, \ar{تعق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,56,5055)$; $\F{nn}=\F{M}\,(0.691,0.61,0.658)$; $G=\text{--}$; $\tau=3214$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:74}\;\ar{ثُمَّ قَسَتْ قُلُوبُكُم مِّنۢ بَعْدِ ذَٰلِكَ فَهِىَ كَٱلْحِجَارَةِ أَوْ أَشَدُّ قَسْوَةً ۚ وَإِنَّ مِنَ ٱلْحِجَارَةِ لَمَا يَتَفَجَّرُ مِنْهُ ٱلْأَنْهَـٰرُ ۚ وَإِنَّ مِنْهَا لَمَا يَشَّقَّقُ فَيَخْرُجُ مِنْهُ ٱلْمَآءُ ۚ وَإِنَّ مِنْهَا لَمَا يَهْبِطُ مِنْ خَشْيَةِ ٱللَّهِ ۗ وَمَا ٱللَّهُ بِغَـٰفِلٍ عَمَّا تَعْمَلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قست}, \ar{قلب}, \ar{بعد}, \ar{ذلك}, \ar{فهي}, \ar{كٱل}, \ar{اشد}, \ar{قسه}, \ar{وان}, \ar{ٱلح}, \ar{لما}, \ar{تفج}, \ar{منه}, \ar{ٱلن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(37,139,9649)$; $\F{nn}=\F{M}\,(0.654,0.613,0.643)$; $G=\text{--}$; $\tau=8200$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:75}\;\ar{۞ أَفَتَطْمَعُونَ أَن يُؤْمِنُوا۟ لَكُمْ وَقَدْ كَانَ فَرِيقٌ مِّنْهُمْ يَسْمَعُونَ كَلَـٰمَ ٱللَّهِ ثُمَّ يُحَرِّفُونَهُۥ مِنۢ بَعْدِ مَا عَقَلُوهُ وَهُمْ يَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فتط}, \ar{ؤمن}, \ar{لكم}, \ar{وقد}, \ar{كان}, \ar{فرق}, \ar{منه}, \ar{سمع}, \ar{كلم}, \ar{ٱله}, \ar{حرف}, \ar{بعد}, \ar{عقل}, \ar{وهم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(19,76,3582)$; $\F{nn}=\F{K}\,(0.498,0.789,0.494)$; $G=\text{--}$; $\tau=6112$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:76}\;\ar{وَإِذَا لَقُوا۟ ٱلَّذِينَ ءَامَنُوا۟ قَالُوٓا۟ ءَامَنَّا وَإِذَا خَلَا بَعْضُهُمْ إِلَىٰ بَعْضٍ قَالُوٓا۟ أَتُحَدِّثُونَهُم بِمَا فَتَحَ ٱللَّهُ عَلَيْكُمْ لِيُحَآجُّوكُم بِهِۦ عِندَ رَبِّكُمْ ۚ أَفَلَا تَعْقِلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{لقو}, \ar{ٱلذ}, \ar{ءمن}, \ar{قال}, \ar{ءام}, \ar{واذ}, \ar{خلا}, \ar{بعض}, \ar{الي}, \ar{بعض}, \ar{قال}, \ar{تحد}, \ar{بما}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(23,103,8333)$; $\F{nn}=\F{N}\,(0.765,0.745,0.771)$; $G=\text{--}$; $\tau=6112$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:77}\;\ar{أَوَلَا يَعْلَمُونَ أَنَّ ٱللَّهَ يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{اول}, \ar{علم}, \ar{ٱله}, \ar{علم}, \ar{يسر}, \ar{وما}, \ar{علن} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(9,36,1141)$; $\F{nn}=\F{N}\,(0.608,0.437,0.654)$; $G=\text{--}$; $\tau=6112$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:78}\;\ar{وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ ٱلْكِتَـٰبَ إِلَّآ أَمَانِىَّ وَإِنْ هُمْ إِلَّا يَظُنُّونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ومن}, \ar{امي}, \ar{علم}, \ar{ٱلك}, \ar{الا}, \ar{اما}, \ar{وان}, \ar{الا}, \ar{يظن} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,44,2222)$; $\F{nn}=\F{M}\,(0.568,0.475,0.511)$; $G=\text{--}$; $\tau=4709$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:79}\;\ar{فَوَيْلٌ لِّلَّذِينَ يَكْتُبُونَ ٱلْكِتَـٰبَ بِأَيْدِيهِمْ ثُمَّ يَقُولُونَ هَـٰذَا مِنْ عِندِ ٱللَّهِ لِيَشْتَرُوا۟ بِهِۦ ثَمَنًا قَلِيلًا ۖ فَوَيْلٌ لَّهُم مِّمَّا كَتَبَتْ أَيْدِيهِمْ وَوَيْلٌ لَّهُم مِّمَّا يَكْسِبُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فوي}, \ar{للذ}, \ar{كتب}, \ar{ٱلك}, \ar{باي}, \ar{يقو}, \ar{هذا}, \ar{عند}, \ar{ٱله}, \ar{لشت}, \ar{بهۦ}, \ar{ثمن}, \ar{قلي}, \ar{فوي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,101,6933)$; $\F{nn}=\F{K}\,(0.663,0.754,0.69)$; $G=\text{--}$; $\tau=4709$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:80}\;\ar{وَقَالُوا۟ لَن تَمَسَّنَا ٱلنَّارُ إِلَّآ أَيَّامًا مَّعْدُودَةً ۚ قُلْ أَتَّخَذْتُمْ عِندَ ٱللَّهِ عَهْدًا فَلَن يُخْلِفَ ٱللَّهُ عَهْدَهُۥٓ ۖ أَمْ تَقُولُونَ عَلَى ٱللَّهِ مَا لَا تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{وقا}, \ar{تمس}, \ar{ٱلن}, \ar{الا}, \ar{ايا}, \ar{معد}, \ar{تخذ}, \ar{عند}, \ar{ٱله}, \ar{عهد}, \ar{فلن}, \ar{خلف}, \ar{ٱله}, \ar{عهد}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(23,91,6319)$; $\F{nn}=\F{N}\,(0.616,0.609,0.648)$; $G=\text{--}$; $\tau=2216$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:81}\;\ar{بَلَىٰ مَن كَسَبَ سَيِّئَةً وَأَحَـٰطَتْ بِهِۦ خَطِيٓـَٔتُهُۥ فَأُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{بلي}, \ar{كسب}, \ar{سئه}, \ar{واح}, \ar{بهۦ}, \ar{خطت}, \ar{فلئ}, \ar{صحب}, \ar{ٱلن}, \ar{فيه}, \ar{خلد} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,50,3115)$; $\F{nn}=\F{K}\,(0.581,0.828,0.531)$; $G=\text{--}$; $\tau=3583$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:82}\;\ar{وَٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْجَنَّةِ ۖ هُمْ فِيهَا خَـٰلِدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{ءمن}, \ar{عمل}, \ar{ٱلص}, \ar{لئك}, \ar{صحب}, \ar{ٱلج}, \ar{فيه}, \ar{خلد} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,49,2696)$; $\F{nn}=\F{M}\,(0.689,0.527,0.625)$; $G=\text{--}$; $\tau=3583$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:83}\;\ar{وَإِذْ أَخَذْنَا مِيثَـٰقَ بَنِىٓ إِسْرَٰٓءِيلَ لَا تَعْبُدُونَ إِلَّا ٱللَّهَ وَبِٱلْوَٰلِدَيْنِ إِحْسَانًا وَذِى ٱلْقُرْبَىٰ وَٱلْيَتَـٰمَىٰ وَٱلْمَسَـٰكِينِ وَقُولُوا۟ لِلنَّاسِ حُسْنًا وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ ثُمَّ تَوَلَّيْتُمْ إِلَّا قَلِيلًا مِّنكُمْ وَأَنتُم مُّعْرِضُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واذ}, \ar{اخذ}, \ar{مثق}, \ar{بني}, \ar{سرء}, \ar{تعب}, \ar{الا}, \ar{ٱله}, \ar{بٱل}, \ar{احس}, \ar{وذي}, \ar{ٱلق}, \ar{ٱلت}, \ar{ٱلم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(29,146,10458)$; $\F{nn}=\F{N}\,(0.75,0.627,0.767)$; $G=\text{--}$; $\tau=5889$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:84}\;\ar{وَإِذْ أَخَذْنَا مِيثَـٰقَكُمْ لَا تَسْفِكُونَ دِمَآءَكُمْ وَلَا تُخْرِجُونَ أَنفُسَكُم مِّن دِيَـٰرِكُمْ ثُمَّ أَقْرَرْتُمْ وَأَنتُمْ تَشْهَدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{اخذ}, \ar{مثق}, \ar{تسف}, \ar{دمء}, \ar{ولا}, \ar{تخر}, \ar{نفس}, \ar{دير}, \ar{قرت}, \ar{نتم}, \ar{تشه} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,69,8176)$; $\F{nn}=\F{M}\,(0.658,0.6,0.42)$; $G=\text{--}$; $\tau=6821$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:85}\;\ar{ثُمَّ أَنتُمْ هَـٰٓؤُلَآءِ تَقْتُلُونَ أَنفُسَكُمْ وَتُخْرِجُونَ فَرِيقًا مِّنكُم مِّن دِيَـٰرِهِمْ تَظَـٰهَرُونَ عَلَيْهِم بِٱلْإِثْمِ وَٱلْعُدْوَٰنِ وَإِن يَأْتُوكُمْ أُسَـٰرَىٰ تُفَـٰدُوهُمْ وَهُوَ مُحَرَّمٌ عَلَيْكُمْ إِخْرَاجُهُمْ ۚ أَفَتُؤْمِنُونَ بِبَعْضِ ٱلْكِتَـٰبِ وَتَكْفُرُونَ بِبَعْضٍ ۚ فَمَا جَزَآءُ مَن يَفْعَلُ ذَٰلِكَ مِنكُمْ إِلَّا خِزْىٌ فِى ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَيَوْمَ ٱلْقِيَـٰمَةِ يُرَدُّونَ إِلَىٰٓ أَشَدِّ ٱلْعَذَابِ ۗ وَمَا ٱللَّهُ بِغَـٰفِلٍ عَمَّا تَعْمَلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{نتم}, \ar{هؤل}, \ar{تقت}, \ar{نفس}, \ar{تخر}, \ar{فرق}, \ar{منك}, \ar{دير}, \ar{تظه}, \ar{علي}, \ar{بٱل}, \ar{ٱلع}, \ar{وان}, \ar{يات}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(49,223,18992)$; $\F{nn}=\F{K}\,(0.632,0.849,0.64)$; $G=\text{--}$; $\tau=6821$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:86}\;\ar{أُو۟لَـٰٓئِكَ ٱلَّذِينَ ٱشْتَرَوُا۟ ٱلْحَيَوٰةَ ٱلدُّنْيَا بِٱلْـَٔاخِرَةِ ۖ فَلَا يُخَفَّفُ عَنْهُمُ ٱلْعَذَابُ وَلَا هُمْ يُنصَرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لئك}, \ar{ٱلذ}, \ar{ٱشت}, \ar{ٱلح}, \ar{ٱلد}, \ar{بٱل}, \ar{فلا}, \ar{يخف}, \ar{عنه}, \ar{ٱلع}, \ar{ولا}, \ar{نصر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,63,5099)$; $\F{nn}=\F{K}\,(0.774,0.872,0.73)$; $G=\text{--}$; $\tau=6821$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:87}\;\ar{وَلَقَدْ ءَاتَيْنَا مُوسَى ٱلْكِتَـٰبَ وَقَفَّيْنَا مِنۢ بَعْدِهِۦ بِٱلرُّسُلِ ۖ وَءَاتَيْنَا عِيسَى ٱبْنَ مَرْيَمَ ٱلْبَيِّنَـٰتِ وَأَيَّدْنَـٰهُ بِرُوحِ ٱلْقُدُسِ ۗ أَفَكُلَّمَا جَآءَكُمْ رَسُولٌۢ بِمَا لَا تَهْوَىٰٓ أَنفُسُكُمُ ٱسْتَكْبَرْتُمْ فَفَرِيقًا كَذَّبْتُمْ وَفَرِيقًا تَقْتُلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لقد}, \ar{ءات}, \ar{موس}, \ar{ٱلك}, \ar{وقف}, \ar{بعد}, \ar{بٱل}, \ar{وءا}, \ar{عيس}, \ar{ٱبن}, \ar{مرم}, \ar{ٱلب}, \ar{دنه}, \ar{برح}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(28,137,9273)$; $\F{nn}=\F{N}\,(0.626,0.531,0.683)$; $G=\text{--}$; $\tau=5327$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:88}\;\ar{وَقَالُوا۟ قُلُوبُنَا غُلْفٌۢ ۚ بَل لَّعَنَهُمُ ٱللَّهُ بِكُفْرِهِمْ فَقَلِيلًا مَّا يُؤْمِنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وقا}, \ar{قلب}, \ar{غلف}, \ar{لعن}, \ar{ٱله}, \ar{بكف}, \ar{فقل}, \ar{ؤمن} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,46,2537)$; $\F{nn}=\F{N}\,(0.646,0.587,0.804)$; $G=\text{--}$; $\tau=3151$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:89}\;\ar{وَلَمَّا جَآءَهُمْ كِتَـٰبٌ مِّنْ عِندِ ٱللَّهِ مُصَدِّقٌ لِّمَا مَعَهُمْ وَكَانُوا۟ مِن قَبْلُ يَسْتَفْتِحُونَ عَلَى ٱلَّذِينَ كَفَرُوا۟ فَلَمَّا جَآءَهُم مَّا عَرَفُوا۟ كَفَرُوا۟ بِهِۦ ۚ فَلَعْنَةُ ٱللَّهِ عَلَى ٱلْكَـٰفِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولم}, \ar{جاء}, \ar{كتب}, \ar{عند}, \ar{ٱله}, \ar{مصد}, \ar{لما}, \ar{معه}, \ar{وكا}, \ar{قبل}, \ar{ستف}, \ar{علي}, \ar{ٱلذ}, \ar{كفر}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(26,106,5532)$; $\F{nn}=\F{N}\,(0.665,0.605,0.807)$; $G=\text{--}$; $\tau=2650$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:90}\;\ar{بِئْسَمَا ٱشْتَرَوْا۟ بِهِۦٓ أَنفُسَهُمْ أَن يَكْفُرُوا۟ بِمَآ أَنزَلَ ٱللَّهُ بَغْيًا أَن يُنَزِّلَ ٱللَّهُ مِن فَضْلِهِۦ عَلَىٰ مَن يَشَآءُ مِنْ عِبَادِهِۦ ۖ فَبَآءُو بِغَضَبٍ عَلَىٰ غَضَبٍ ۚ وَلِلْكَـٰفِرِينَ عَذَابٌ مُّهِينٌ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{بئس}, \ar{ٱشت}, \ar{بهۦ}, \ar{نفس}, \ar{كفر}, \ar{بما}, \ar{نزل}, \ar{ٱله}, \ar{بغي}, \ar{نزل}, \ar{ٱله}, \ar{فضل}, \ar{علي}, \ar{يشا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(27,105,9855)$; $\F{nn}=\F{N}\,(0.638,0.703,0.85)$; $G=\text{--}$; $\tau=3054$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:91}\;\ar{وَإِذَا قِيلَ لَهُمْ ءَامِنُوا۟ بِمَآ أَنزَلَ ٱللَّهُ قَالُوا۟ نُؤْمِنُ بِمَآ أُنزِلَ عَلَيْنَا وَيَكْفُرُونَ بِمَا وَرَآءَهُۥ وَهُوَ ٱلْحَقُّ مُصَدِّقًا لِّمَا مَعَهُمْ ۗ قُلْ فَلِمَ تَقْتُلُونَ أَنۢبِيَآءَ ٱللَّهِ مِن قَبْلُ إِن كُنتُم مُّؤْمِنِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واذ}, \ar{قيل}, \ar{لهم}, \ar{ءمن}, \ar{بما}, \ar{نزل}, \ar{ٱله}, \ar{قال}, \ar{نؤم}, \ar{بما}, \ar{نزل}, \ar{علي}, \ar{كفر}, \ar{بما}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(30,120,5416)$; $\F{nn}=\F{N}\,(0.714,0.697,0.793)$; $G=\text{--}$; $\tau=4064$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:92}\;\ar{۞ وَلَقَدْ جَآءَكُم مُّوسَىٰ بِٱلْبَيِّنَـٰتِ ثُمَّ ٱتَّخَذْتُمُ ٱلْعِجْلَ مِنۢ بَعْدِهِۦ وَأَنتُمْ ظَـٰلِمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لقد}, \ar{جاء}, \ar{موس}, \ar{بٱل}, \ar{ٱتخ}, \ar{ٱلع}, \ar{بعد}, \ar{نتم}, \ar{ظلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,49,5325)$; $\F{nn}=\F{K}\,(0.528,0.745,0.499)$; $G=\text{--}$; $\tau=4064$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:93}\;\ar{وَإِذْ أَخَذْنَا مِيثَـٰقَكُمْ وَرَفَعْنَا فَوْقَكُمُ ٱلطُّورَ خُذُوا۟ مَآ ءَاتَيْنَـٰكُم بِقُوَّةٍ وَٱسْمَعُوا۟ ۖ قَالُوا۟ سَمِعْنَا وَعَصَيْنَا وَأُشْرِبُوا۟ فِى قُلُوبِهِمُ ٱلْعِجْلَ بِكُفْرِهِمْ ۚ قُلْ بِئْسَمَا يَأْمُرُكُم بِهِۦٓ إِيمَـٰنُكُمْ إِن كُنتُم مُّؤْمِنِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واذ}, \ar{اخذ}, \ar{مثق}, \ar{رفع}, \ar{فوق}, \ar{ٱلط}, \ar{خذو}, \ar{ءتن}, \ar{بقه}, \ar{ٱسم}, \ar{قال}, \ar{سمع}, \ar{وعص}, \ar{شرب}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(27,129,9170)$; $\F{nn}=\F{M}\,(0.66,0.588,0.623)$; $G=\text{--}$; $\tau=1600$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:94}\;\ar{قُلْ إِن كَانَتْ لَكُمُ ٱلدَّارُ ٱلْـَٔاخِرَةُ عِندَ ٱللَّهِ خَالِصَةً مِّن دُونِ ٱلنَّاسِ فَتَمَنَّوُا۟ ٱلْمَوْتَ إِن كُنتُمْ صَـٰدِقِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{كان}, \ar{لكم}, \ar{ٱلد}, \ar{ٱلخ}, \ar{عند}, \ar{ٱله}, \ar{خلص}, \ar{دون}, \ar{ٱلن}, \ar{فتم}, \ar{ٱلم}, \ar{كنت}, \ar{صدق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,66,4892)$; $\F{nn}=\F{K}\,(0.654,0.878,0.642)$; $G=\text{--}$; $\tau=7566$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:95}\;\ar{وَلَن يَتَمَنَّوْهُ أَبَدًۢا بِمَا قَدَّمَتْ أَيْدِيهِمْ ۗ وَٱللَّهُ عَلِيمٌۢ بِٱلظَّـٰلِمِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولن}, \ar{تمن}, \ar{ابد}, \ar{بما}, \ar{قدم}, \ar{ايد}, \ar{ٱله}, \ar{علم}, \ar{بٱل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(9,43,2547)$; $\F{nn}=\F{N}\,(0.444,0.446,0.488)$; $G=\text{--}$; $\tau=7566$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:96}\;\ar{وَلَتَجِدَنَّهُمْ أَحْرَصَ ٱلنَّاسِ عَلَىٰ حَيَوٰةٍ وَمِنَ ٱلَّذِينَ أَشْرَكُوا۟ ۚ يَوَدُّ أَحَدُهُمْ لَوْ يُعَمَّرُ أَلْفَ سَنَةٍ وَمَا هُوَ بِمُزَحْزِحِهِۦ مِنَ ٱلْعَذَابِ أَن يُعَمَّرَ ۗ وَٱللَّهُ بَصِيرٌۢ بِمَا يَعْمَلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لتج}, \ar{حرص}, \ar{ٱلن}, \ar{علي}, \ar{حيو}, \ar{ومن}, \ar{ٱلذ}, \ar{شرك}, \ar{يود}, \ar{احد}, \ar{عمر}, \ar{الف}, \ar{سنه}, \ar{وما}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(25,102,5216)$; $\F{nn}=\F{K}\,(0.622,0.725,0.592)$; $G=\text{--}$; $\tau=7566$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:97}\;\ar{قُلْ مَن كَانَ عَدُوًّا لِّجِبْرِيلَ فَإِنَّهُۥ نَزَّلَهُۥ عَلَىٰ قَلْبِكَ بِإِذْنِ ٱللَّهِ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ وَهُدًى وَبُشْرَىٰ لِلْمُؤْمِنِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{كان}, \ar{عدو}, \ar{لجب}, \ar{فنه}, \ar{نزل}, \ar{علي}, \ar{قلب}, \ar{بذن}, \ar{ٱله}, \ar{مصد}, \ar{لما}, \ar{بين}, \ar{يدي}, \ar{وهد}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,72,3152)$; $\F{nn}=\F{K}\,(0.44,0.788,0.477)$; $G=\text{--}$; $\tau=9439$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:98}\;\ar{مَن كَانَ عَدُوًّا لِّلَّهِ وَمَلَـٰٓئِكَتِهِۦ وَرُسُلِهِۦ وَجِبْرِيلَ وَمِيكَىٰلَ فَإِنَّ ٱللَّهَ عَدُوٌّ لِّلْكَـٰفِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كان}, \ar{عدو}, \ar{لله}, \ar{ملئ}, \ar{رسل}, \ar{جبر}, \ar{مكل}, \ar{فان}, \ar{ٱله}, \ar{عدو}, \ar{لكف} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,53,2183)$; $\F{nn}=\F{K}\,(0.456,0.778,0.559)$; $G=\text{--}$; $\tau=9439$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:99}\;\ar{وَلَقَدْ أَنزَلْنَآ إِلَيْكَ ءَايَـٰتٍۭ بَيِّنَـٰتٍ ۖ وَمَا يَكْفُرُ بِهَآ إِلَّا ٱلْفَـٰسِقُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{لقد}, \ar{نزل}, \ar{الي}, \ar{ءاي}, \ar{بين}, \ar{وما}, \ar{كفر}, \ar{بها}, \ar{الا}, \ar{ٱلف} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,42,1938)$; $\F{nn}=\F{M}\,(0.665,0.549,0.414)$; $G=\text{--}$; $\tau=17869$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:100}\;\ar{أَوَكُلَّمَا عَـٰهَدُوا۟ عَهْدًا نَّبَذَهُۥ فَرِيقٌ مِّنْهُم ۚ بَلْ أَكْثَرُهُمْ لَا يُؤْمِنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كلم}, \ar{عهد}, \ar{عهد}, \ar{نبذ}, \ar{فرق}, \ar{منه}, \ar{كثر}, \ar{ؤمن} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,43,2537)$; $\F{nn}=\F{K}\,(0.519,0.54,0.521)$; $G=\text{--}$; $\tau=17869$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:101}\;\ar{وَلَمَّا جَآءَهُمْ رَسُولٌ مِّنْ عِندِ ٱللَّهِ مُصَدِّقٌ لِّمَا مَعَهُمْ نَبَذَ فَرِيقٌ مِّنَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ كِتَـٰبَ ٱللَّهِ وَرَآءَ ظُهُورِهِمْ كَأَنَّهُمْ لَا يَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولم}, \ar{جاء}, \ar{رسل}, \ar{عند}, \ar{ٱله}, \ar{مصد}, \ar{لما}, \ar{معه}, \ar{نبذ}, \ar{فرق}, \ar{ٱلذ}, \ar{اوت}, \ar{ٱلك}, \ar{كتب}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(22,87,6258)$; $\F{nn}=\F{N}\,(0.658,0.517,0.775)$; $G=\text{--}$; $\tau=17869$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:102}\;\ar{وَٱتَّبَعُوا۟ مَا تَتْلُوا۟ ٱلشَّيَـٰطِينُ عَلَىٰ مُلْكِ سُلَيْمَـٰنَ ۖ وَمَا كَفَرَ سُلَيْمَـٰنُ وَلَـٰكِنَّ ٱلشَّيَـٰطِينَ كَفَرُوا۟ يُعَلِّمُونَ ٱلنَّاسَ ٱلسِّحْرَ وَمَآ أُنزِلَ عَلَى ٱلْمَلَكَيْنِ بِبَابِلَ هَـٰرُوتَ وَمَـٰرُوتَ ۚ وَمَا يُعَلِّمَانِ مِنْ أَحَدٍ حَتَّىٰ يَقُولَآ إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ ۖ فَيَتَعَلَّمُونَ مِنْهُمَا مَا يُفَرِّقُونَ بِهِۦ بَيْنَ ٱلْمَرْءِ وَزَوْجِهِۦ ۚ وَمَا هُم بِضَآرِّينَ بِهِۦ مِنْ أَحَدٍ إِلَّا بِإِذْنِ ٱللَّهِ ۚ وَيَتَعَلَّمُونَ مَا يَضُرُّهُمْ وَلَا يَنفَعُهُمْ ۚ وَلَقَدْ عَلِمُوا۟ لَمَنِ ٱشْتَرَىٰهُ مَا لَهُۥ فِى ٱلْـَٔاخِرَةِ مِنْ خَلَـٰقٍ ۚ وَلَبِئْسَ مَا شَرَوْا۟ بِهِۦٓ أَنفُسَهُمْ ۚ لَوْ كَانُوا۟ يَعْلَمُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ٱتب}, \ar{تتل}, \ar{ٱلش}, \ar{علي}, \ar{ملك}, \ar{سلم}, \ar{وما}, \ar{كفر}, \ar{سلم}, \ar{لكن}, \ar{ٱلش}, \ar{كفر}, \ar{علم}, \ar{ٱلن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(74,302,18517)$; $\F{nn}=\F{K}\,(0.339,0.729,0.385)$; $G=\text{--}$; $\tau=17869$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:103}\;\ar{وَلَوْ أَنَّهُمْ ءَامَنُوا۟ وَٱتَّقَوْا۟ لَمَثُوبَةٌ مِّنْ عِندِ ٱللَّهِ خَيْرٌ ۖ لَّوْ كَانُوا۟ يَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولو}, \ar{نهم}, \ar{ءمن}, \ar{ٱتق}, \ar{لمث}, \ar{عند}, \ar{ٱله}, \ar{خير}, \ar{كان}, \ar{علم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,50,2744)$; $\F{nn}=\F{N}\,(0.7,0.685,0.749)$; $G=\text{--}$; $\tau=17869$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:104}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَقُولُوا۟ رَٰعِنَا وَقُولُوا۟ ٱنظُرْنَا وَٱسْمَعُوا۟ ۗ وَلِلْكَـٰفِرِينَ عَذَابٌ أَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{تقل}, \ar{رعن}, \ar{وقو}, \ar{ٱنظ}, \ar{ٱسم}, \ar{كفر}, \ar{عذب}, \ar{الي} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,63,4627)$; $\F{nn}=\F{M}\,(0.741,0.724,0.67)$; $G=\text{--}$; $\tau=5139$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:105}\;\ar{مَّا يَوَدُّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَلَا ٱلْمُشْرِكِينَ أَن يُنَزَّلَ عَلَيْكُم مِّنْ خَيْرٍ مِّن رَّبِّكُمْ ۗ وَٱللَّهُ يَخْتَصُّ بِرَحْمَتِهِۦ مَن يَشَآءُ ۚ وَٱللَّهُ ذُو ٱلْفَضْلِ ٱلْعَظِيمِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يود}, \ar{ٱلذ}, \ar{كفر}, \ar{اهل}, \ar{ٱلك}, \ar{ولا}, \ar{ٱلم}, \ar{نزل}, \ar{علي}, \ar{خير}, \ar{ربك}, \ar{ٱله}, \ar{ختص}, \ar{برح}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(25,97,8995)$; $\F{nn}=\F{K}\,(0.711,0.841,0.729)$; $G=\text{--}$; $\tau=5139$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:106}\;\ar{۞ مَا نَنسَخْ مِنْ ءَايَةٍ أَوْ نُنسِهَا نَأْتِ بِخَيْرٍ مِّنْهَآ أَوْ مِثْلِهَآ ۗ أَلَمْ تَعْلَمْ أَنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{نسخ}, \ar{ءاي}, \ar{نسه}, \ar{نات}, \ar{بخر}, \ar{منه}, \ar{مثل}, \ar{الم}, \ar{تعل}, \ar{ٱله}, \ar{علي}, \ar{شيء}, \ar{قدر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(19,62,4536)$; $\F{nn}=\F{K}\,(0.514,0.797,0.496)$; $G=\text{--}$; $\tau=8047$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:107}\;\ar{أَلَمْ تَعْلَمْ أَنَّ ٱللَّهَ لَهُۥ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۗ وَمَا لَكُم مِّن دُونِ ٱللَّهِ مِن وَلِىٍّ وَلَا نَصِيرٍ}\par
+$\Lambda=\langle \F{Interrogative},\ $ $\langle$ \ar{الم}, \ar{تعل}, \ar{ٱله}, \ar{لهۥ}, \ar{ملك}, \ar{ٱلس}, \ar{ٱلر}, \ar{وما}, \ar{لكم}, \ar{دون}, \ar{ٱله}, \ar{ولي}, \ar{ولا}, \ar{نصر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,57,3304)$; $\F{nn}=\F{N}\,(0.646,0.608,0.667)$; $G=\text{--}$; $\tau=8047$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:108}\;\ar{أَمْ تُرِيدُونَ أَن تَسْـَٔلُوا۟ رَسُولَكُمْ كَمَا سُئِلَ مُوسَىٰ مِن قَبْلُ ۗ وَمَن يَتَبَدَّلِ ٱلْكُفْرَ بِٱلْإِيمَـٰنِ فَقَدْ ضَلَّ سَوَآءَ ٱلسَّبِيلِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ترد}, \ar{تسل}, \ar{رسل}, \ar{كما}, \ar{سئل}, \ar{موس}, \ar{قبل}, \ar{ومن}, \ar{تبد}, \ar{ٱلك}, \ar{بٱل}, \ar{فقد}, \ar{سوا}, \ar{ٱلس} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,71,4336)$; $\F{nn}=\F{M}\,(0.696,0.63,0.68)$; $G=\text{--}$; $\tau=4850$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:109}\;\ar{وَدَّ كَثِيرٌ مِّنْ أَهْلِ ٱلْكِتَـٰبِ لَوْ يَرُدُّونَكُم مِّنۢ بَعْدِ إِيمَـٰنِكُمْ كُفَّارًا حَسَدًا مِّنْ عِندِ أَنفُسِهِم مِّنۢ بَعْدِ مَا تَبَيَّنَ لَهُمُ ٱلْحَقُّ ۖ فَٱعْفُوا۟ وَٱصْفَحُوا۟ حَتَّىٰ يَأْتِىَ ٱللَّهُ بِأَمْرِهِۦٓ ۗ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كثر}, \ar{اهل}, \ar{ٱلك}, \ar{ردن}, \ar{بعد}, \ar{ايم}, \ar{كفر}, \ar{حسد}, \ar{عند}, \ar{نفس}, \ar{بعد}, \ar{تبن}, \ar{لهم}, \ar{ٱلح}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(33,121,6205)$; $\F{nn}=\F{K}\,(0.594,0.843,0.592)$; $G=\text{--}$; $\tau=6026$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:110}\;\ar{وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ ۚ وَمَا تُقَدِّمُوا۟ لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ ٱللَّهِ ۗ إِنَّ ٱللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واق}, \ar{ٱلص}, \ar{وءا}, \ar{ٱلز}, \ar{وما}, \ar{تقد}, \ar{لنف}, \ar{خير}, \ar{تجد}, \ar{عند}, \ar{ٱله}, \ar{ٱله}, \ar{بما}, \ar{تعم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,77,4255)$; $\F{nn}=\F{N}\,(0.722,0.564,0.805)$; $G=\text{--}$; $\tau=6026$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:111}\;\ar{وَقَالُوا۟ لَن يَدْخُلَ ٱلْجَنَّةَ إِلَّا مَن كَانَ هُودًا أَوْ نَصَـٰرَىٰ ۗ تِلْكَ أَمَانِيُّهُمْ ۗ قُلْ هَاتُوا۟ بُرْهَـٰنَكُمْ إِن كُنتُمْ صَـٰدِقِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{وقا}, \ar{دخل}, \ar{ٱلج}, \ar{الا}, \ar{كان}, \ar{هود}, \ar{نصر}, \ar{تلك}, \ar{اما}, \ar{هات}, \ar{بره}, \ar{كنت}, \ar{صدق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,69,3795)$; $\F{nn}=\F{M}\,(0.655,0.631,0.64)$; $G=\text{--}$; $\tau=10560$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:112}\;\ar{بَلَىٰ مَنْ أَسْلَمَ وَجْهَهُۥ لِلَّهِ وَهُوَ مُحْسِنٌ فَلَهُۥٓ أَجْرُهُۥ عِندَ رَبِّهِۦ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{بلي}, \ar{سلم}, \ar{جهۥ}, \ar{لله}, \ar{وهو}, \ar{محس}, \ar{فله}, \ar{جره}, \ar{عند}, \ar{ربه}, \ar{ولا}, \ar{خوف}, \ar{علي}, \ar{ولا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,58,2268)$; $\F{nn}=\F{K}\,(0.359,0.747,0.394)$; $G=\text{--}$; $\tau=10560$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:113}\;\ar{وَقَالَتِ ٱلْيَهُودُ لَيْسَتِ ٱلنَّصَـٰرَىٰ عَلَىٰ شَىْءٍ وَقَالَتِ ٱلنَّصَـٰرَىٰ لَيْسَتِ ٱلْيَهُودُ عَلَىٰ شَىْءٍ وَهُمْ يَتْلُونَ ٱلْكِتَـٰبَ ۗ كَذَٰلِكَ قَالَ ٱلَّذِينَ لَا يَعْلَمُونَ مِثْلَ قَوْلِهِمْ ۚ فَٱللَّهُ يَحْكُمُ بَيْنَهُمْ يَوْمَ ٱلْقِيَـٰمَةِ فِيمَا كَانُوا۟ فِيهِ يَخْتَلِفُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وقا}, \ar{ٱله}, \ar{ليس}, \ar{ٱلن}, \ar{علي}, \ar{شيء}, \ar{وقا}, \ar{ٱلن}, \ar{ليس}, \ar{ٱله}, \ar{علي}, \ar{شيء}, \ar{وهم}, \ar{يتل}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(31,137,9523)$; $\F{nn}=\F{N}\,(0.441,0.543,0.598)$; $G=\text{--}$; $\tau=10560$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:114}\;\ar{وَمَنْ أَظْلَمُ مِمَّن مَّنَعَ مَسَـٰجِدَ ٱللَّهِ أَن يُذْكَرَ فِيهَا ٱسْمُهُۥ وَسَعَىٰ فِى خَرَابِهَآ ۚ أُو۟لَـٰٓئِكَ مَا كَانَ لَهُمْ أَن يَدْخُلُوهَآ إِلَّا خَآئِفِينَ ۚ لَهُمْ فِى ٱلدُّنْيَا خِزْىٌ وَلَهُمْ فِى ٱلْـَٔاخِرَةِ عَذَابٌ عَظِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ومن}, \ar{ظلم}, \ar{ممن}, \ar{منع}, \ar{مسج}, \ar{ٱله}, \ar{ذكر}, \ar{فيه}, \ar{ٱسم}, \ar{وسع}, \ar{خرب}, \ar{لئك}, \ar{كان}, \ar{لهم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(30,112,9181)$; $\F{nn}=\F{K}\,(0.506,0.831,0.58)$; $G=\text{--}$; $\tau=7844$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:115}\;\ar{وَلِلَّهِ ٱلْمَشْرِقُ وَٱلْمَغْرِبُ ۚ فَأَيْنَمَا تُوَلُّوا۟ فَثَمَّ وَجْهُ ٱللَّهِ ۚ إِنَّ ٱللَّهَ وَٰسِعٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولل}, \ar{ٱلم}, \ar{ٱلم}, \ar{فنم}, \ar{تول}, \ar{فثم}, \ar{وجه}, \ar{ٱله}, \ar{ٱله}, \ar{وسع}, \ar{علم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,51,3749)$; $\F{nn}=\F{N}\,(0.689,0.602,0.771)$; $G=\text{--}$; $\tau=5050$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:116}\;\ar{وَقَالُوا۟ ٱتَّخَذَ ٱللَّهُ وَلَدًا ۗ سُبْحَـٰنَهُۥ ۖ بَل لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ كُلٌّ لَّهُۥ قَـٰنِتُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وقا}, \ar{ٱتخ}, \ar{ٱله}, \ar{ولد}, \ar{سبح}, \ar{لهۥ}, \ar{ٱلس}, \ar{ٱلر}, \ar{لهۥ}, \ar{قنت} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,52,4541)$; $\F{nn}=\F{N}\,(0.623,0.677,0.752)$; $G=\text{--}$; $\tau=9070$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:117}\;\ar{بَدِيعُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ وَإِذَا قَضَىٰٓ أَمْرًا فَإِنَّمَا يَقُولُ لَهُۥ كُن فَيَكُونُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{بدع}, \ar{ٱلس}, \ar{ٱلر}, \ar{واذ}, \ar{قضي}, \ar{امر}, \ar{فنم}, \ar{يقو}, \ar{لهۥ}, \ar{فيك} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,45,4110)$; $\F{nn}=\F{K}\,(0.745,0.791,0.632)$; $G=\text{--}$; $\tau=9070$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:118}\;\ar{وَقَالَ ٱلَّذِينَ لَا يَعْلَمُونَ لَوْلَا يُكَلِّمُنَا ٱللَّهُ أَوْ تَأْتِينَآ ءَايَةٌ ۗ كَذَٰلِكَ قَالَ ٱلَّذِينَ مِن قَبْلِهِم مِّثْلَ قَوْلِهِمْ ۘ تَشَـٰبَهَتْ قُلُوبُهُمْ ۗ قَدْ بَيَّنَّا ٱلْـَٔايَـٰتِ لِقَوْمٍ يُوقِنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وقا}, \ar{ٱلذ}, \ar{علم}, \ar{لول}, \ar{كلم}, \ar{ٱله}, \ar{تات}, \ar{ءاي}, \ar{كذل}, \ar{قال}, \ar{ٱلذ}, \ar{قبل}, \ar{مثل}, \ar{قول}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,102,7342)$; $\F{nn}=\F{N}\,(0.657,0.714,0.751)$; $G=\text{--}$; $\tau=4805$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:119}\;\ar{إِنَّآ أَرْسَلْنَـٰكَ بِٱلْحَقِّ بَشِيرًا وَنَذِيرًا ۖ وَلَا تُسْـَٔلُ عَنْ أَصْحَـٰبِ ٱلْجَحِيمِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{انا}, \ar{رسل}, \ar{بٱل}, \ar{بشر}, \ar{نذر}, \ar{ولا}, \ar{تسل}, \ar{صحب}, \ar{ٱلج} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,43,2874)$; $\F{nn}=\F{M}\,(0.749,0.676,0.631)$; $G=\text{--}$; $\tau=1947$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:120}\;\ar{وَلَن تَرْضَىٰ عَنكَ ٱلْيَهُودُ وَلَا ٱلنَّصَـٰرَىٰ حَتَّىٰ تَتَّبِعَ مِلَّتَهُمْ ۗ قُلْ إِنَّ هُدَى ٱللَّهِ هُوَ ٱلْهُدَىٰ ۗ وَلَئِنِ ٱتَّبَعْتَ أَهْوَآءَهُم بَعْدَ ٱلَّذِى جَآءَكَ مِنَ ٱلْعِلْمِ ۙ مَا لَكَ مِنَ ٱللَّهِ مِن وَلِىٍّ وَلَا نَصِيرٍ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ولن}, \ar{ترض}, \ar{عنك}, \ar{ٱله}, \ar{ولا}, \ar{ٱلن}, \ar{حتي}, \ar{تبع}, \ar{ملت}, \ar{هدي}, \ar{ٱله}, \ar{ٱله}, \ar{لئن}, \ar{ٱتب}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(31,111,7143)$; $\F{nn}=\F{K}\,(0.635,0.689,0.668)$; $G=\text{--}$; $\tau=8349$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:121}\;\ar{ٱلَّذِينَ ءَاتَيْنَـٰهُمُ ٱلْكِتَـٰبَ يَتْلُونَهُۥ حَقَّ تِلَاوَتِهِۦٓ أُو۟لَـٰٓئِكَ يُؤْمِنُونَ بِهِۦ ۗ وَمَن يَكْفُرْ بِهِۦ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{ءتن}, \ar{ٱلك}, \ar{تلن}, \ar{تلت}, \ar{لئك}, \ar{ؤمن}, \ar{بهۦ}, \ar{ومن}, \ar{كفر}, \ar{بهۦ}, \ar{فلئ}, \ar{ٱلخ} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,68,4990)$; $\F{nn}=\F{K}\,(0.643,0.845,0.662)$; $G=\text{--}$; $\tau=8349$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:122}\;\ar{يَـٰبَنِىٓ إِسْرَٰٓءِيلَ ٱذْكُرُوا۟ نِعْمَتِىَ ٱلَّتِىٓ أَنْعَمْتُ عَلَيْكُمْ وَأَنِّى فَضَّلْتُكُمْ عَلَى ٱلْعَـٰلَمِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يبن}, \ar{سرء}, \ar{ٱذك}, \ar{نعم}, \ar{ٱلت}, \ar{نعم}, \ar{علي}, \ar{وان}, \ar{فضل}, \ar{علي}, \ar{ٱلع} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,55,4822)$; $\F{nn}=\F{M}\,(0.59,0.509,0.417)$; $G=\text{--}$; $\tau=815$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:123}\;\ar{وَٱتَّقُوا۟ يَوْمًا لَّا تَجْزِى نَفْسٌ عَن نَّفْسٍ شَيْـًٔا وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَـٰعَةٌ وَلَا هُمْ يُنصَرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱتق}, \ar{يوم}, \ar{تجز}, \ar{نفس}, \ar{نفس}, \ar{شئ}, \ar{ولا}, \ar{قبل}, \ar{منه}, \ar{عدل}, \ar{ولا}, \ar{تنف}, \ar{شفع}, \ar{ولا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,65,3798)$; $\F{nn}=\F{K}\,(0.476,0.824,0.494)$; $G=\text{--}$; $\tau=815$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:124}\;\ar{۞ وَإِذِ ٱبْتَلَىٰٓ إِبْرَٰهِـۧمَ رَبُّهُۥ بِكَلِمَـٰتٍ فَأَتَمَّهُنَّ ۖ قَالَ إِنِّى جَاعِلُكَ لِلنَّاسِ إِمَامًا ۖ قَالَ وَمِن ذُرِّيَّتِى ۖ قَالَ لَا يَنَالُ عَهْدِى ٱلظَّـٰلِمِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{ٱبت}, \ar{ابر}, \ar{ربه}, \ar{بكل}, \ar{فتم}, \ar{قال}, \ar{اني}, \ar{جعل}, \ar{لنس}, \ar{اما}, \ar{قال}, \ar{ومن}, \ar{ذرت}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(19,79,6193)$; $\F{nn}=\F{K}\,(0.345,0.728,0.36)$; $G=\text{--}$; $\tau=9677$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:125}\;\ar{وَإِذْ جَعَلْنَا ٱلْبَيْتَ مَثَابَةً لِّلنَّاسِ وَأَمْنًا وَٱتَّخِذُوا۟ مِن مَّقَامِ إِبْرَٰهِـۧمَ مُصَلًّى ۖ وَعَهِدْنَآ إِلَىٰٓ إِبْرَٰهِـۧمَ وَإِسْمَـٰعِيلَ أَن طَهِّرَا بَيْتِىَ لِلطَّآئِفِينَ وَٱلْعَـٰكِفِينَ وَٱلرُّكَّعِ ٱلسُّجُودِ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واذ}, \ar{جعل}, \ar{ٱلب}, \ar{مثب}, \ar{لنس}, \ar{وام}, \ar{ٱتخ}, \ar{مقم}, \ar{ابر}, \ar{مصل}, \ar{عهد}, \ar{الي}, \ar{ابر}, \ar{سمع}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(22,109,6772)$; $\F{nn}=\F{M}\,(0.535,0.404,0.508)$; $G=\text{--}$; $\tau=8644$,\ $\chi=3$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:126}\;\ar{وَإِذْ قَالَ إِبْرَٰهِـۧمُ رَبِّ ٱجْعَلْ هَـٰذَا بَلَدًا ءَامِنًا وَٱرْزُقْ أَهْلَهُۥ مِنَ ٱلثَّمَرَٰتِ مَنْ ءَامَنَ مِنْهُم بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ ۖ قَالَ وَمَن كَفَرَ فَأُمَتِّعُهُۥ قَلِيلًا ثُمَّ أَضْطَرُّهُۥٓ إِلَىٰ عَذَابِ ٱلنَّارِ ۖ وَبِئْسَ ٱلْمَصِيرُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قال}, \ar{ابر}, \ar{ٱجع}, \ar{هذا}, \ar{بلد}, \ar{ءام}, \ar{ٱرز}, \ar{هله}, \ar{ٱلث}, \ar{ءمن}, \ar{منه}, \ar{بٱل}, \ar{ٱلم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(30,121,9548)$; $\F{nn}=\F{K}\,(0.394,0.767,0.449)$; $G=\text{--}$; $\tau=42520$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:127}\;\ar{وَإِذْ يَرْفَعُ إِبْرَٰهِـۧمُ ٱلْقَوَاعِدَ مِنَ ٱلْبَيْتِ وَإِسْمَـٰعِيلُ رَبَّنَا تَقَبَّلْ مِنَّآ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{رفع}, \ar{ابر}, \ar{ٱلق}, \ar{ٱلب}, \ar{سمع}, \ar{ربن}, \ar{تقب}, \ar{منا}, \ar{انك}, \ar{انت}, \ar{ٱلس}, \ar{ٱلع} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,62,4067)$; $\F{nn}=\F{M}\,(0.728,0.575,0.616)$; $G=\text{--}$; $\tau=42520$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:128}\;\ar{رَبَّنَا وَٱجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَآ أُمَّةً مُّسْلِمَةً لَّكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَآ ۖ إِنَّكَ أَنتَ ٱلتَّوَّابُ ٱلرَّحِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ربن}, \ar{ٱجع}, \ar{مسل}, \ar{ومن}, \ar{ذرت}, \ar{امه}, \ar{مسل}, \ar{وار}, \ar{منس}, \ar{وتب}, \ar{علي}, \ar{انك}, \ar{انت}, \ar{ٱلت}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,76,4722)$; $\F{nn}=\F{K}\,(0.543,0.582,0.537)$; $G=\text{--}$; $\tau=42520$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:129}\;\ar{رَبَّنَا وَٱبْعَثْ فِيهِمْ رَسُولًا مِّنْهُمْ يَتْلُوا۟ عَلَيْهِمْ ءَايَـٰتِكَ وَيُعَلِّمُهُمُ ٱلْكِتَـٰبَ وَٱلْحِكْمَةَ وَيُزَكِّيهِمْ ۚ إِنَّكَ أَنتَ ٱلْعَزِيزُ ٱلْحَكِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ربن}, \ar{ٱبع}, \ar{فهم}, \ar{رسل}, \ar{منه}, \ar{يتل}, \ar{علي}, \ar{ءتك}, \ar{علم}, \ar{ٱلك}, \ar{ٱلح}, \ar{ويز}, \ar{انك}, \ar{انت}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(16,81,4051)$; $\F{nn}=\F{M}\,(0.703,0.538,0.7)$; $G=\text{--}$; $\tau=3351$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:130}\;\ar{وَمَن يَرْغَبُ عَن مِّلَّةِ إِبْرَٰهِـۧمَ إِلَّا مَن سَفِهَ نَفْسَهُۥ ۚ وَلَقَدِ ٱصْطَفَيْنَـٰهُ فِى ٱلدُّنْيَا ۖ وَإِنَّهُۥ فِى ٱلْـَٔاخِرَةِ لَمِنَ ٱلصَّـٰلِحِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ومن}, \ar{رغب}, \ar{مله}, \ar{ابر}, \ar{الا}, \ar{سفه}, \ar{نفس}, \ar{لقد}, \ar{ٱصط}, \ar{ٱلد}, \ar{نهۥ}, \ar{ٱلخ}, \ar{لمن}, \ar{ٱلص} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,70,4112)$; $\F{nn}=\F{K}\,(0.445,0.796,0.444)$; $G=\text{--}$; $\tau=9348$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:131}\;\ar{إِذْ قَالَ لَهُۥ رَبُّهُۥٓ أَسْلِمْ ۖ قَالَ أَسْلَمْتُ لِرَبِّ ٱلْعَـٰلَمِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قال}, \ar{لهۥ}, \ar{ربه}, \ar{سلم}, \ar{قال}, \ar{سلم}, \ar{لرب}, \ar{ٱلع} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(9,32,2330)$; $\F{nn}=\F{K}\,(0.463,0.778,0.466)$; $G=\text{--}$; $\tau=9348$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:132}\;\ar{وَوَصَّىٰ بِهَآ إِبْرَٰهِـۧمُ بَنِيهِ وَيَعْقُوبُ يَـٰبَنِىَّ إِنَّ ٱللَّهَ ٱصْطَفَىٰ لَكُمُ ٱلدِّينَ فَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسْلِمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ووص}, \ar{بها}, \ar{ابر}, \ar{بنه}, \ar{عقب}, \ar{يبن}, \ar{ٱله}, \ar{ٱصط}, \ar{لكم}, \ar{ٱلد}, \ar{فلا}, \ar{تمت}, \ar{الا}, \ar{نتم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(16,67,2955)$; $\F{nn}=\F{N}\,(0.576,0.59,0.624)$; $G=\text{--}$; $\tau=9348$,\ $\chi=2$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:133}\;\ar{أَمْ كُنتُمْ شُهَدَآءَ إِذْ حَضَرَ يَعْقُوبَ ٱلْمَوْتُ إِذْ قَالَ لِبَنِيهِ مَا تَعْبُدُونَ مِنۢ بَعْدِى قَالُوا۟ نَعْبُدُ إِلَـٰهَكَ وَإِلَـٰهَ ءَابَآئِكَ إِبْرَٰهِـۧمَ وَإِسْمَـٰعِيلَ وَإِسْحَـٰقَ إِلَـٰهًا وَٰحِدًا وَنَحْنُ لَهُۥ مُسْلِمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كنت}, \ar{شهد}, \ar{حضر}, \ar{عقب}, \ar{ٱلم}, \ar{قال}, \ar{لبن}, \ar{تعب}, \ar{بعد}, \ar{قال}, \ar{نعب}, \ar{لهك}, \ar{وال}, \ar{ءبئ}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(27,110,6382)$; $\F{nn}=\F{K}\,(0.57,0.796,0.617)$; $G=\text{--}$; $\tau=3859$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:134}\;\ar{تِلْكَ أُمَّةٌ قَدْ خَلَتْ ۖ لَهَا مَا كَسَبَتْ وَلَكُم مَّا كَسَبْتُمْ ۖ وَلَا تُسْـَٔلُونَ عَمَّا كَانُوا۟ يَعْمَلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{تلك}, \ar{امه}, \ar{خلت}, \ar{لها}, \ar{كسب}, \ar{لكم}, \ar{كسب}, \ar{ولا}, \ar{تسل}, \ar{عما}, \ar{كان}, \ar{عمل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,53,3826)$; $\F{nn}=\F{M}\,(0.402,0.355,0.359)$; $G=\text{--}$; $\tau=3859$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:135}\;\ar{وَقَالُوا۟ كُونُوا۟ هُودًا أَوْ نَصَـٰرَىٰ تَهْتَدُوا۟ ۗ قُلْ بَلْ مِلَّةَ إِبْرَٰهِـۧمَ حَنِيفًا ۖ وَمَا كَانَ مِنَ ٱلْمُشْرِكِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{وقا}, \ar{كون}, \ar{هود}, \ar{نصر}, \ar{تهت}, \ar{مله}, \ar{ابر}, \ar{حنف}, \ar{وما}, \ar{كان}, \ar{ٱلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,60,2909)$; $\F{nn}=\F{K}\,(0.58,0.608,0.524)$; $G=\text{--}$; $\tau=935$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:136}\;\ar{قُولُوٓا۟ ءَامَنَّا بِٱللَّهِ وَمَآ أُنزِلَ إِلَيْنَا وَمَآ أُنزِلَ إِلَىٰٓ إِبْرَٰهِـۧمَ وَإِسْمَـٰعِيلَ وَإِسْحَـٰقَ وَيَعْقُوبَ وَٱلْأَسْبَاطِ وَمَآ أُوتِىَ مُوسَىٰ وَعِيسَىٰ وَمَآ أُوتِىَ ٱلنَّبِيُّونَ مِن رَّبِّهِمْ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّنْهُمْ وَنَحْنُ لَهُۥ مُسْلِمُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{قول}, \ar{ءام}, \ar{بٱل}, \ar{وما}, \ar{نزل}, \ar{ينا}, \ar{وما}, \ar{نزل}, \ar{الي}, \ar{ابر}, \ar{سمع}, \ar{سحق}, \ar{عقب}, \ar{ٱلس}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(31,132,4383)$; $\F{nn}=\F{N}\,(0.683,0.706,0.732)$; $G=\text{--}$; $\tau=3013$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:137}\;\ar{فَإِنْ ءَامَنُوا۟ بِمِثْلِ مَآ ءَامَنتُم بِهِۦ فَقَدِ ٱهْتَدَوا۟ ۖ وَّإِن تَوَلَّوْا۟ فَإِنَّمَا هُمْ فِى شِقَاقٍ ۖ فَسَيَكْفِيكَهُمُ ٱللَّهُ ۚ وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فان}, \ar{ءمن}, \ar{بمث}, \ar{ءمن}, \ar{بهۦ}, \ar{فقد}, \ar{ٱهت}, \ar{وان}, \ar{تول}, \ar{فنم}, \ar{شقا}, \ar{فسك}, \ar{ٱله}, \ar{وهو}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(19,81,4091)$; $\F{nn}=\F{K}\,(0.696,0.899,0.749)$; $G=\text{--}$; $\tau=1328$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:138}\;\ar{صِبْغَةَ ٱللَّهِ ۖ وَمَنْ أَحْسَنُ مِنَ ٱللَّهِ صِبْغَةً ۖ وَنَحْنُ لَهُۥ عَـٰبِدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{صبغ}, \ar{ٱله}, \ar{ومن}, \ar{حسن}, \ar{ٱله}, \ar{صبغ}, \ar{نحن}, \ar{لهۥ}, \ar{عبد} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,36,2912)$; $\F{nn}=\F{K}\,(0.596,0.81,0.569)$; $G=\text{--}$; $\tau=1328$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:139}\;\ar{قُلْ أَتُحَآجُّونَنَا فِى ٱللَّهِ وَهُوَ رَبُّنَا وَرَبُّكُمْ وَلَنَآ أَعْمَـٰلُنَا وَلَكُمْ أَعْمَـٰلُكُمْ وَنَحْنُ لَهُۥ مُخْلِصُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{تحج}, \ar{ٱله}, \ar{وهو}, \ar{ربن}, \ar{ورب}, \ar{ولن}, \ar{عمل}, \ar{لكم}, \ar{عمل}, \ar{نحن}, \ar{لهۥ}, \ar{مخل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,61,2885)$; $\F{nn}=\F{K}\,(0.593,0.795,0.593)$; $G=\text{--}$; $\tau=4421$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:140}\;\ar{أَمْ تَقُولُونَ إِنَّ إِبْرَٰهِـۧمَ وَإِسْمَـٰعِيلَ وَإِسْحَـٰقَ وَيَعْقُوبَ وَٱلْأَسْبَاطَ كَانُوا۟ هُودًا أَوْ نَصَـٰرَىٰ ۗ قُلْ ءَأَنتُمْ أَعْلَمُ أَمِ ٱللَّهُ ۗ وَمَنْ أَظْلَمُ مِمَّن كَتَمَ شَهَـٰدَةً عِندَهُۥ مِنَ ٱللَّهِ ۗ وَمَا ٱللَّهُ بِغَـٰفِلٍ عَمَّا تَعْمَلُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{تقل}, \ar{ابر}, \ar{سمع}, \ar{سحق}, \ar{عقب}, \ar{ٱلس}, \ar{كان}, \ar{هود}, \ar{نصر}, \ar{ءنت}, \ar{علم}, \ar{ٱله}, \ar{ومن}, \ar{ظلم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(30,120,7137)$; $\F{nn}=\F{K}\,(0.447,0.799,0.482)$; $G=\text{--}$; $\tau=4421$,\ $\chi=5$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:141}\;\ar{تِلْكَ أُمَّةٌ قَدْ خَلَتْ ۖ لَهَا مَا كَسَبَتْ وَلَكُم مَّا كَسَبْتُمْ ۖ وَلَا تُسْـَٔلُونَ عَمَّا كَانُوا۟ يَعْمَلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{تلك}, \ar{امه}, \ar{خلت}, \ar{لها}, \ar{كسب}, \ar{لكم}, \ar{كسب}, \ar{ولا}, \ar{تسل}, \ar{عما}, \ar{كان}, \ar{عمل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,53,3826)$; $\F{nn}=\F{M}\,(0.402,0.355,0.359)$; $G=\text{--}$; $\tau=4421$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:142}\;\ar{۞ سَيَقُولُ ٱلسُّفَهَآءُ مِنَ ٱلنَّاسِ مَا وَلَّىٰهُمْ عَن قِبْلَتِهِمُ ٱلَّتِى كَانُوا۟ عَلَيْهَا ۚ قُل لِّلَّهِ ٱلْمَشْرِقُ وَٱلْمَغْرِبُ ۚ يَهْدِى مَن يَشَآءُ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{سقل}, \ar{ٱلس}, \ar{ٱلن}, \ar{ولي}, \ar{قبل}, \ar{ٱلت}, \ar{كان}, \ar{عله}, \ar{لله}, \ar{ٱلم}, \ar{ٱلم}, \ar{يهد}, \ar{يشا}, \ar{الي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(21,88,5646)$; $\F{nn}=\F{K}\,(0.576,0.805,0.581)$; $G=\text{--}$; $\tau=20472$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:143}\;\ar{وَكَذَٰلِكَ جَعَلْنَـٰكُمْ أُمَّةً وَسَطًا لِّتَكُونُوا۟ شُهَدَآءَ عَلَى ٱلنَّاسِ وَيَكُونَ ٱلرَّسُولُ عَلَيْكُمْ شَهِيدًا ۗ وَمَا جَعَلْنَا ٱلْقِبْلَةَ ٱلَّتِى كُنتَ عَلَيْهَآ إِلَّا لِنَعْلَمَ مَن يَتَّبِعُ ٱلرَّسُولَ مِمَّن يَنقَلِبُ عَلَىٰ عَقِبَيْهِ ۚ وَإِن كَانَتْ لَكَبِيرَةً إِلَّا عَلَى ٱلَّذِينَ هَدَى ٱللَّهُ ۗ وَمَا كَانَ ٱللَّهُ لِيُضِيعَ إِيمَـٰنَكُمْ ۚ إِنَّ ٱللَّهَ بِٱلنَّاسِ لَرَءُوفٌ رَّحِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كذل}, \ar{جعل}, \ar{امه}, \ar{وسط}, \ar{لتك}, \ar{شهد}, \ar{علي}, \ar{ٱلن}, \ar{ويك}, \ar{ٱلر}, \ar{علي}, \ar{شهد}, \ar{وما}, \ar{جعل}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(45,194,10176)$; $\F{nn}=\F{N}\,(0.758,0.743,0.778)$; $G=\text{--}$; $\tau=20472$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:144}\;\ar{قَدْ نَرَىٰ تَقَلُّبَ وَجْهِكَ فِى ٱلسَّمَآءِ ۖ فَلَنُوَلِّيَنَّكَ قِبْلَةً تَرْضَىٰهَا ۚ فَوَلِّ وَجْهَكَ شَطْرَ ٱلْمَسْجِدِ ٱلْحَرَامِ ۚ وَحَيْثُ مَا كُنتُمْ فَوَلُّوا۟ وُجُوهَكُمْ شَطْرَهُۥ ۗ وَإِنَّ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ لَيَعْلَمُونَ أَنَّهُ ٱلْحَقُّ مِن رَّبِّهِمْ ۗ وَمَا ٱللَّهُ بِغَـٰفِلٍ عَمَّا يَعْمَلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{نري}, \ar{تقل}, \ar{جهك}, \ar{ٱلس}, \ar{فلن}, \ar{قبل}, \ar{ترض}, \ar{فول}, \ar{جهك}, \ar{شطر}, \ar{ٱلم}, \ar{ٱلح}, \ar{وحي}, \ar{كنت}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(34,144,9876)$; $\F{nn}=\F{K}\,(0.69,0.708,0.671)$; $G=\text{--}$; $\tau=4033$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:145}\;\ar{وَلَئِنْ أَتَيْتَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ بِكُلِّ ءَايَةٍ مَّا تَبِعُوا۟ قِبْلَتَكَ ۚ وَمَآ أَنتَ بِتَابِعٍ قِبْلَتَهُمْ ۚ وَمَا بَعْضُهُم بِتَابِعٍ قِبْلَةَ بَعْضٍ ۚ وَلَئِنِ ٱتَّبَعْتَ أَهْوَآءَهُم مِّنۢ بَعْدِ مَا جَآءَكَ مِنَ ٱلْعِلْمِ ۙ إِنَّكَ إِذًا لَّمِنَ ٱلظَّـٰلِمِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لئن}, \ar{اتي}, \ar{ٱلذ}, \ar{اوت}, \ar{ٱلك}, \ar{بكل}, \ar{ءاي}, \ar{تبع}, \ar{قبل}, \ar{وما}, \ar{انت}, \ar{بتب}, \ar{قبل}, \ar{وما}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(32,129,11179)$; $\F{nn}=\F{M}\,(0.512,0.393,0.402)$; $G=\text{--}$; $\tau=2073$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:146}\;\ar{ٱلَّذِينَ ءَاتَيْنَـٰهُمُ ٱلْكِتَـٰبَ يَعْرِفُونَهُۥ كَمَا يَعْرِفُونَ أَبْنَآءَهُمْ ۖ وَإِنَّ فَرِيقًا مِّنْهُمْ لَيَكْتُمُونَ ٱلْحَقَّ وَهُمْ يَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{ءتن}, \ar{ٱلك}, \ar{عرف}, \ar{كما}, \ar{عرف}, \ar{بنء}, \ar{وان}, \ar{فرق}, \ar{منه}, \ar{لكت}, \ar{ٱلح}, \ar{وهم}, \ar{علم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,72,4284)$; $\F{nn}=\F{M}\,(0.626,0.582,0.594)$; $G=\text{--}$; $\tau=1780$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:147}\;\ar{ٱلْحَقُّ مِن رَّبِّكَ ۖ فَلَا تَكُونَنَّ مِنَ ٱلْمُمْتَرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلح}, \ar{ربك}, \ar{فلا}, \ar{تكن}, \ar{ٱلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(7,27,1949)$; $\F{nn}=\F{M}\,(0.746,0.662,0.7)$; $G=\text{--}$; $\tau=1780$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:148}\;\ar{وَلِكُلٍّ وِجْهَةٌ هُوَ مُوَلِّيهَا ۖ فَٱسْتَبِقُوا۟ ٱلْخَيْرَٰتِ ۚ أَيْنَ مَا تَكُونُوا۟ يَأْتِ بِكُمُ ٱللَّهُ جَمِيعًا ۚ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لكل}, \ar{وجه}, \ar{مله}, \ar{فٱس}, \ar{ٱلخ}, \ar{اين}, \ar{تكن}, \ar{يات}, \ar{بكم}, \ar{ٱله}, \ar{جمع}, \ar{ٱله}, \ar{علي}, \ar{شيء}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(19,74,4249)$; $\F{nn}=\F{M}\,(0.744,0.575,0.705)$; $G=\text{--}$; $\tau=1682$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:149}\;\ar{وَمِنْ حَيْثُ خَرَجْتَ فَوَلِّ وَجْهَكَ شَطْرَ ٱلْمَسْجِدِ ٱلْحَرَامِ ۖ وَإِنَّهُۥ لَلْحَقُّ مِن رَّبِّكَ ۗ وَمَا ٱللَّهُ بِغَـٰفِلٍ عَمَّا تَعْمَلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ومن}, \ar{حيث}, \ar{خرج}, \ar{فول}, \ar{جهك}, \ar{شطر}, \ar{ٱلم}, \ar{ٱلح}, \ar{نهۥ}, \ar{لحق}, \ar{ربك}, \ar{وما}, \ar{ٱله}, \ar{بغف}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,65,5368)$; $\F{nn}=\F{K}\,(0.407,0.76,0.405)$; $G=\text{--}$; $\tau=4959$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:150}\;\ar{وَمِنْ حَيْثُ خَرَجْتَ فَوَلِّ وَجْهَكَ شَطْرَ ٱلْمَسْجِدِ ٱلْحَرَامِ ۚ وَحَيْثُ مَا كُنتُمْ فَوَلُّوا۟ وُجُوهَكُمْ شَطْرَهُۥ لِئَلَّا يَكُونَ لِلنَّاسِ عَلَيْكُمْ حُجَّةٌ إِلَّا ٱلَّذِينَ ظَلَمُوا۟ مِنْهُمْ فَلَا تَخْشَوْهُمْ وَٱخْشَوْنِى وَلِأُتِمَّ نِعْمَتِى عَلَيْكُمْ وَلَعَلَّكُمْ تَهْتَدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ومن}, \ar{حيث}, \ar{خرج}, \ar{فول}, \ar{جهك}, \ar{شطر}, \ar{ٱلم}, \ar{ٱلح}, \ar{وحي}, \ar{كنت}, \ar{فول}, \ar{وجو}, \ar{شطر}, \ar{لئل}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(31,138,11848)$; $\F{nn}=\F{K}\,(0.369,0.751,0.39)$; $G=\text{--}$; $\tau=4959$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:151}\;\ar{كَمَآ أَرْسَلْنَا فِيكُمْ رَسُولًا مِّنكُمْ يَتْلُوا۟ عَلَيْكُمْ ءَايَـٰتِنَا وَيُزَكِّيكُمْ وَيُعَلِّمُكُمُ ٱلْكِتَـٰبَ وَٱلْحِكْمَةَ وَيُعَلِّمُكُم مَّا لَمْ تَكُونُوا۟ تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كما}, \ar{رسل}, \ar{فكم}, \ar{رسل}, \ar{منك}, \ar{يتل}, \ar{علي}, \ar{ءاي}, \ar{ويز}, \ar{علم}, \ar{ٱلك}, \ar{ٱلح}, \ar{علم}, \ar{تكن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,87,4378)$; $\F{nn}=\F{M}\,(0.649,0.483,0.506)$; $G=\text{--}$; $\tau=5233$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:152}\;\ar{فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فٱذ}, \ar{ذكر}, \ar{ٱشك}, \ar{ولا}, \ar{تكف} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(6,32,3415)$; $\F{nn}=\F{M}\,(0.594,0.551,0.398)$; $G=\text{--}$; $\tau=5233$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:153}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{ٱست}, \ar{بٱل}, \ar{ٱلص}, \ar{ٱله}, \ar{ٱلص} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,52,2618)$; $\F{nn}=\F{M}\,(0.777,0.605,0.726)$; $G=\text{--}$; $\tau=4380$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:154}\;\ar{وَلَا تَقُولُوا۟ لِمَن يُقْتَلُ فِى سَبِيلِ ٱللَّهِ أَمْوَٰتٌۢ ۚ بَلْ أَحْيَآءٌ وَلَـٰكِن لَّا تَشْعُرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولا}, \ar{تقل}, \ar{لمن}, \ar{قتل}, \ar{سبل}, \ar{ٱله}, \ar{امو}, \ar{احي}, \ar{لكن}, \ar{تشع} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,49,3161)$; $\F{nn}=\F{N}\,(0.617,0.603,0.62)$; $G=\text{--}$; $\tau=4380$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:155}\;\ar{وَلَنَبْلُوَنَّكُم بِشَىْءٍ مِّنَ ٱلْخَوْفِ وَٱلْجُوعِ وَنَقْصٍ مِّنَ ٱلْأَمْوَٰلِ وَٱلْأَنفُسِ وَٱلثَّمَرَٰتِ ۗ وَبَشِّرِ ٱلصَّـٰبِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لنب}, \ar{بشء}, \ar{ٱلخ}, \ar{ٱلج}, \ar{نقص}, \ar{ٱلم}, \ar{ٱلن}, \ar{ٱلث}, \ar{بشر}, \ar{ٱلص} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,63,4210)$; $\F{nn}=\F{M}\,(0.756,0.615,0.653)$; $G=\text{--}$; $\tau=5668$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:156}\;\ar{ٱلَّذِينَ إِذَآ أَصَـٰبَتْهُم مُّصِيبَةٌ قَالُوٓا۟ إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{اذا}, \ar{صبت}, \ar{مصب}, \ar{قال}, \ar{انا}, \ar{لله}, \ar{وان}, \ar{الي}, \ar{رجع} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(10,43,2866)$; $\F{nn}=\F{N}\,(0.715,0.627,0.738)$; $G=\text{--}$; $\tau=5668$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:157}\;\ar{أُو۟لَـٰٓئِكَ عَلَيْهِمْ صَلَوَٰتٌ مِّن رَّبِّهِمْ وَرَحْمَةٌ ۖ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُهْتَدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لئك}, \ar{علي}, \ar{صلو}, \ar{ربه}, \ar{رحم}, \ar{لئك}, \ar{ٱلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(9,41,1998)$; $\F{nn}=\F{M}\,(0.763,0.671,0.762)$; $G=\text{--}$; $\tau=5668$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:158}\;\ar{۞ إِنَّ ٱلصَّفَا وَٱلْمَرْوَةَ مِن شَعَآئِرِ ٱللَّهِ ۖ فَمَنْ حَجَّ ٱلْبَيْتَ أَوِ ٱعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَن يَطَّوَّفَ بِهِمَا ۚ وَمَن تَطَوَّعَ خَيْرًا فَإِنَّ ٱللَّهَ شَاكِرٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلص}, \ar{ٱلم}, \ar{شعئ}, \ar{ٱله}, \ar{فمن}, \ar{ٱلب}, \ar{ٱعت}, \ar{فلا}, \ar{جنح}, \ar{عله}, \ar{يطو}, \ar{بهم}, \ar{ومن}, \ar{تطع}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,89,5372)$; $\F{nn}=\F{K}\,(0.52,0.778,0.488)$; $G=\text{--}$; $\tau=6779$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:159}\;\ar{إِنَّ ٱلَّذِينَ يَكْتُمُونَ مَآ أَنزَلْنَا مِنَ ٱلْبَيِّنَـٰتِ وَٱلْهُدَىٰ مِنۢ بَعْدِ مَا بَيَّنَّـٰهُ لِلنَّاسِ فِى ٱلْكِتَـٰبِ ۙ أُو۟لَـٰٓئِكَ يَلْعَنُهُمُ ٱللَّهُ وَيَلْعَنُهُمُ ٱللَّـٰعِنُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ٱلذ}, \ar{كتم}, \ar{نزل}, \ar{ٱلب}, \ar{ٱله}, \ar{بعد}, \ar{بنه}, \ar{لنس}, \ar{ٱلك}, \ar{لئك}, \ar{لعن}, \ar{ٱله}, \ar{لعن}, \ar{ٱلع} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(20,87,3961)$; $\F{nn}=\F{N}\,(0.788,0.642,0.826)$; $G=\text{--}$; $\tau=4789$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:160}\;\ar{إِلَّا ٱلَّذِينَ تَابُوا۟ وَأَصْلَحُوا۟ وَبَيَّنُوا۟ فَأُو۟لَـٰٓئِكَ أَتُوبُ عَلَيْهِمْ ۚ وَأَنَا ٱلتَّوَّابُ ٱلرَّحِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{الا}, \ar{ٱلذ}, \ar{تاب}, \ar{صلح}, \ar{وبي}, \ar{فلئ}, \ar{اتو}, \ar{علي}, \ar{وان}, \ar{ٱلت}, \ar{ٱلر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,57,2948)$; $\F{nn}=\F{M}\,(0.765,0.703,0.654)$; $G=\text{--}$; $\tau=4789$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:161}\;\ar{إِنَّ ٱلَّذِينَ كَفَرُوا۟ وَمَاتُوا۟ وَهُمْ كُفَّارٌ أُو۟لَـٰٓئِكَ عَلَيْهِمْ لَعْنَةُ ٱللَّهِ وَٱلْمَلَـٰٓئِكَةِ وَٱلنَّاسِ أَجْمَعِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{كفر}, \ar{وما}, \ar{وهم}, \ar{كفر}, \ar{لئك}, \ar{علي}, \ar{لعن}, \ar{ٱله}, \ar{ٱلم}, \ar{ٱلن}, \ar{جمع} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,63,2862)$; $\F{nn}=\F{N}\,(0.675,0.634,0.776)$; $G=\text{--}$; $\tau=4789$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:162}\;\ar{خَـٰلِدِينَ فِيهَا ۖ لَا يُخَفَّفُ عَنْهُمُ ٱلْعَذَابُ وَلَا هُمْ يُنظَرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{خلد}, \ar{فيه}, \ar{يخف}, \ar{عنه}, \ar{ٱلع}, \ar{ولا}, \ar{نظر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(9,36,3858)$; $\F{nn}=\F{K}\,(0.387,0.445,0.368)$; $G=\text{--}$; $\tau=4789$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:163}\;\ar{وَإِلَـٰهُكُمْ إِلَـٰهٌ وَٰحِدٌ ۖ لَّآ إِلَـٰهَ إِلَّا هُوَ ٱلرَّحْمَـٰنُ ٱلرَّحِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{هكم}, \ar{اله}, \ar{وحد}, \ar{اله}, \ar{الا}, \ar{ٱلر}, \ar{ٱلر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(9,34,884)$; $\F{nn}=\F{M}\,(0.756,0.622,0.649)$; $G=\text{--}$; $\tau=1318$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:164}\;\ar{إِنَّ فِى خَلْقِ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَـٰفِ ٱلَّيْلِ وَٱلنَّهَارِ وَٱلْفُلْكِ ٱلَّتِى تَجْرِى فِى ٱلْبَحْرِ بِمَا يَنفَعُ ٱلنَّاسَ وَمَآ أَنزَلَ ٱللَّهُ مِنَ ٱلسَّمَآءِ مِن مَّآءٍ فَأَحْيَا بِهِ ٱلْأَرْضَ بَعْدَ مَوْتِهَا وَبَثَّ فِيهَا مِن كُلِّ دَآبَّةٍ وَتَصْرِيفِ ٱلرِّيَـٰحِ وَٱلسَّحَابِ ٱلْمُسَخَّرِ بَيْنَ ٱلسَّمَآءِ وَٱلْأَرْضِ لَـَٔايَـٰتٍ لِّقَوْمٍ يَعْقِلُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{خلق}, \ar{ٱلس}, \ar{ٱلر}, \ar{ٱخت}, \ar{ٱلي}, \ar{ٱلن}, \ar{ٱلف}, \ar{ٱلت}, \ar{تجر}, \ar{ٱلب}, \ar{بما}, \ar{نفع}, \ar{ٱلن}, \ar{وما}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(43,181,13043)$; $\F{nn}=\F{M}\,(0.595,0.588,0.589)$; $G=\text{--}$; $\tau=5324$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:165}\;\ar{وَمِنَ ٱلنَّاسِ مَن يَتَّخِذُ مِن دُونِ ٱللَّهِ أَندَادًا يُحِبُّونَهُمْ كَحُبِّ ٱللَّهِ ۖ وَٱلَّذِينَ ءَامَنُوٓا۟ أَشَدُّ حُبًّا لِّلَّهِ ۗ وَلَوْ يَرَى ٱلَّذِينَ ظَلَمُوٓا۟ إِذْ يَرَوْنَ ٱلْعَذَابَ أَنَّ ٱلْقُوَّةَ لِلَّهِ جَمِيعًا وَأَنَّ ٱللَّهَ شَدِيدُ ٱلْعَذَابِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ومن}, \ar{ٱلن}, \ar{تخذ}, \ar{دون}, \ar{ٱله}, \ar{اند}, \ar{حبن}, \ar{كحب}, \ar{ٱله}, \ar{ٱلذ}, \ar{ءمن}, \ar{اشد}, \ar{حبا}, \ar{لله}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(31,124,9237)$; $\F{nn}=\F{N}\,(0.67,0.635,0.779)$; $G=\text{--}$; $\tau=9155$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:166}\;\ar{إِذْ تَبَرَّأَ ٱلَّذِينَ ٱتُّبِعُوا۟ مِنَ ٱلَّذِينَ ٱتَّبَعُوا۟ وَرَأَوُا۟ ٱلْعَذَابَ وَتَقَطَّعَتْ بِهِمُ ٱلْأَسْبَابُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{تبر}, \ar{ٱلذ}, \ar{ٱتب}, \ar{ٱلذ}, \ar{ٱتب}, \ar{ورا}, \ar{ٱلع}, \ar{تقط}, \ar{بهم}, \ar{ٱلس} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,57,6083)$; $\F{nn}=\F{M}\,(0.593,0.495,0.558)$; $G=\text{--}$; $\tau=9155$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:167}\;\ar{وَقَالَ ٱلَّذِينَ ٱتَّبَعُوا۟ لَوْ أَنَّ لَنَا كَرَّةً فَنَتَبَرَّأَ مِنْهُمْ كَمَا تَبَرَّءُوا۟ مِنَّا ۗ كَذَٰلِكَ يُرِيهِمُ ٱللَّهُ أَعْمَـٰلَهُمْ حَسَرَٰتٍ عَلَيْهِمْ ۖ وَمَا هُم بِخَـٰرِجِينَ مِنَ ٱلنَّارِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وقا}, \ar{ٱلذ}, \ar{ٱتب}, \ar{لنا}, \ar{كره}, \ar{فنت}, \ar{منه}, \ar{كما}, \ar{تبر}, \ar{منا}, \ar{كذل}, \ar{يري}, \ar{ٱله}, \ar{عمل}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(23,93,6870)$; $\F{nn}=\F{N}\,(0.606,0.566,0.637)$; $G=\text{--}$; $\tau=9155$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:168}\;\ar{يَـٰٓأَيُّهَا ٱلنَّاسُ كُلُوا۟ مِمَّا فِى ٱلْأَرْضِ حَلَـٰلًا طَيِّبًا وَلَا تَتَّبِعُوا۟ خُطُوَٰتِ ٱلشَّيْطَـٰنِ ۚ إِنَّهُۥ لَكُمْ عَدُوٌّ مُّبِينٌ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلن}, \ar{كلو}, \ar{مما}, \ar{ٱلر}, \ar{حلل}, \ar{طيب}, \ar{ولا}, \ar{تبع}, \ar{خطو}, \ar{ٱلش}, \ar{نهۥ}, \ar{لكم}, \ar{عدو}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(16,64,4179)$; $\F{nn}=\F{M}\,(0.663,0.621,0.626)$; $G=\text{--}$; $\tau=3417$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:169}\;\ar{إِنَّمَا يَأْمُرُكُم بِٱلسُّوٓءِ وَٱلْفَحْشَآءِ وَأَن تَقُولُوا۟ عَلَى ٱللَّهِ مَا لَا تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{انم}, \ar{يام}, \ar{بٱل}, \ar{ٱلف}, \ar{وان}, \ar{تقل}, \ar{علي}, \ar{ٱله}, \ar{تعل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,50,2374)$; $\F{nn}=\F{M}\,(0.761,0.621,0.684)$; $G=\text{--}$; $\tau=3417$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:170}\;\ar{وَإِذَا قِيلَ لَهُمُ ٱتَّبِعُوا۟ مَآ أَنزَلَ ٱللَّهُ قَالُوا۟ بَلْ نَتَّبِعُ مَآ أَلْفَيْنَا عَلَيْهِ ءَابَآءَنَآ ۗ أَوَلَوْ كَانَ ءَابَآؤُهُمْ لَا يَعْقِلُونَ شَيْـًٔا وَلَا يَهْتَدُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واذ}, \ar{قيل}, \ar{لهم}, \ar{ٱتب}, \ar{نزل}, \ar{ٱله}, \ar{قال}, \ar{نتب}, \ar{فين}, \ar{عله}, \ar{ءبء}, \ar{اول}, \ar{كان}, \ar{ءبؤ}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(22,90,3965)$; $\F{nn}=\F{N}\,(0.7,0.717,0.729)$; $G=\text{--}$; $\tau=2193$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:171}\;\ar{وَمَثَلُ ٱلَّذِينَ كَفَرُوا۟ كَمَثَلِ ٱلَّذِى يَنْعِقُ بِمَا لَا يَسْمَعُ إِلَّا دُعَآءً وَنِدَآءً ۚ صُمٌّۢ بُكْمٌ عُمْىٌ فَهُمْ لَا يَعْقِلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{مثل}, \ar{ٱلذ}, \ar{كفر}, \ar{كمث}, \ar{ٱلذ}, \ar{نعق}, \ar{بما}, \ar{سمع}, \ar{الا}, \ar{دعء}, \ar{ندء}, \ar{بكم}, \ar{عمي}, \ar{فهم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(18,66,4393)$; $\F{nn}=\F{N}\,(0.657,0.608,0.675)$; $G=\text{--}$; $\tau=2193$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:172}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُلُوا۟ مِن طَيِّبَـٰتِ مَا رَزَقْنَـٰكُمْ وَٱشْكُرُوا۟ لِلَّهِ إِن كُنتُمْ إِيَّاهُ تَعْبُدُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{كلو}, \ar{طيب}, \ar{رزق}, \ar{ٱشك}, \ar{لله}, \ar{كنت}, \ar{ايا}, \ar{تعب} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,60,3652)$; $\F{nn}=\F{M}\,(0.68,0.554,0.489)$; $G=\text{--}$; $\tau=8971$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:173}\;\ar{إِنَّمَا حَرَّمَ عَلَيْكُمُ ٱلْمَيْتَةَ وَٱلدَّمَ وَلَحْمَ ٱلْخِنزِيرِ وَمَآ أُهِلَّ بِهِۦ لِغَيْرِ ٱللَّهِ ۖ فَمَنِ ٱضْطُرَّ غَيْرَ بَاغٍ وَلَا عَادٍ فَلَآ إِثْمَ عَلَيْهِ ۚ إِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{انم}, \ar{حرم}, \ar{علي}, \ar{ٱلم}, \ar{ٱلد}, \ar{لحم}, \ar{ٱلخ}, \ar{وما}, \ar{اهل}, \ar{بهۦ}, \ar{لغر}, \ar{ٱله}, \ar{فمن}, \ar{ٱضط}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(25,93,9388)$; $\F{nn}=\F{K}\,(0.583,0.838,0.645)$; $G=\text{--}$; $\tau=8971$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:174}\;\ar{إِنَّ ٱلَّذِينَ يَكْتُمُونَ مَآ أَنزَلَ ٱللَّهُ مِنَ ٱلْكِتَـٰبِ وَيَشْتَرُونَ بِهِۦ ثَمَنًا قَلِيلًا ۙ أُو۟لَـٰٓئِكَ مَا يَأْكُلُونَ فِى بُطُونِهِمْ إِلَّا ٱلنَّارَ وَلَا يُكَلِّمُهُمُ ٱللَّهُ يَوْمَ ٱلْقِيَـٰمَةِ وَلَا يُزَكِّيهِمْ وَلَهُمْ عَذَابٌ أَلِيمٌ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ٱلذ}, \ar{كتم}, \ar{نزل}, \ar{ٱله}, \ar{ٱلك}, \ar{شتر}, \ar{بهۦ}, \ar{ثمن}, \ar{قلي}, \ar{لئك}, \ar{ياك}, \ar{بطن}, \ar{الا}, \ar{ٱلن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(29,120,6142)$; $\F{nn}=\F{N}\,(0.678,0.594,0.757)$; $G=\text{--}$; $\tau=5472$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:175}\;\ar{أُو۟لَـٰٓئِكَ ٱلَّذِينَ ٱشْتَرَوُا۟ ٱلضَّلَـٰلَةَ بِٱلْهُدَىٰ وَٱلْعَذَابَ بِٱلْمَغْفِرَةِ ۚ فَمَآ أَصْبَرَهُمْ عَلَى ٱلنَّارِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لئك}, \ar{ٱلذ}, \ar{ٱشت}, \ar{ٱلض}, \ar{بٱل}, \ar{ٱلع}, \ar{بٱل}, \ar{فما}, \ar{صبر}, \ar{علي}, \ar{ٱلن} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,60,5733)$; $\F{nn}=\F{N}\,(0.713,0.575,0.75)$; $G=\text{--}$; $\tau=5472$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:176}\;\ar{ذَٰلِكَ بِأَنَّ ٱللَّهَ نَزَّلَ ٱلْكِتَـٰبَ بِٱلْحَقِّ ۗ وَإِنَّ ٱلَّذِينَ ٱخْتَلَفُوا۟ فِى ٱلْكِتَـٰبِ لَفِى شِقَاقٍۭ بَعِيدٍ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ذلك}, \ar{بان}, \ar{ٱله}, \ar{نزل}, \ar{ٱلك}, \ar{بٱل}, \ar{وان}, \ar{ٱلذ}, \ar{ٱخت}, \ar{ٱلك}, \ar{لفي}, \ar{شقا}, \ar{بعد} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,56,4766)$; $\F{nn}=\F{N}\,(0.708,0.597,0.794)$; $G=\text{--}$; $\tau=5472$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:177}\;\ar{۞ لَّيْسَ ٱلْبِرَّ أَن تُوَلُّوا۟ وُجُوهَكُمْ قِبَلَ ٱلْمَشْرِقِ وَٱلْمَغْرِبِ وَلَـٰكِنَّ ٱلْبِرَّ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ وَٱلْمَلَـٰٓئِكَةِ وَٱلْكِتَـٰبِ وَٱلنَّبِيِّـۧنَ وَءَاتَى ٱلْمَالَ عَلَىٰ حُبِّهِۦ ذَوِى ٱلْقُرْبَىٰ وَٱلْيَتَـٰمَىٰ وَٱلْمَسَـٰكِينَ وَٱبْنَ ٱلسَّبِيلِ وَٱلسَّآئِلِينَ وَفِى ٱلرِّقَابِ وَأَقَامَ ٱلصَّلَوٰةَ وَءَاتَى ٱلزَّكَوٰةَ وَٱلْمُوفُونَ بِعَهْدِهِمْ إِذَا عَـٰهَدُوا۟ ۖ وَٱلصَّـٰبِرِينَ فِى ٱلْبَأْسَآءِ وَٱلضَّرَّآءِ وَحِينَ ٱلْبَأْسِ ۗ أُو۟لَـٰٓئِكَ ٱلَّذِينَ صَدَقُوا۟ ۖ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُتَّقُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ليس}, \ar{ٱلب}, \ar{تول}, \ar{وجو}, \ar{قبل}, \ar{ٱلم}, \ar{ٱلم}, \ar{لكن}, \ar{ٱلب}, \ar{ءمن}, \ar{بٱل}, \ar{ٱلم}, \ar{ٱلخ}, \ar{ٱلم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(51,262,14007)$; $\F{nn}=\F{K}\,(0.384,0.739,0.397)$; $G=\text{--}$; $\tau=9646$,\ $\chi=2$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:178}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُتِبَ عَلَيْكُمُ ٱلْقِصَاصُ فِى ٱلْقَتْلَى ۖ ٱلْحُرُّ بِٱلْحُرِّ وَٱلْعَبْدُ بِٱلْعَبْدِ وَٱلْأُنثَىٰ بِٱلْأُنثَىٰ ۚ فَمَنْ عُفِىَ لَهُۥ مِنْ أَخِيهِ شَىْءٌ فَٱتِّبَاعٌۢ بِٱلْمَعْرُوفِ وَأَدَآءٌ إِلَيْهِ بِإِحْسَـٰنٍ ۗ ذَٰلِكَ تَخْفِيفٌ مِّن رَّبِّكُمْ وَرَحْمَةٌ ۗ فَمَنِ ٱعْتَدَىٰ بَعْدَ ذَٰلِكَ فَلَهُۥ عَذَابٌ أَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{كتب}, \ar{علي}, \ar{ٱلق}, \ar{ٱلق}, \ar{ٱلح}, \ar{بٱل}, \ar{ٱلع}, \ar{بٱل}, \ar{ٱلن}, \ar{بٱل}, \ar{فمن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(37,162,11902)$; $\F{nn}=\F{K}\,(0.535,0.826,0.562)$; $G=\text{--}$; $\tau=8465$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:179}\;\ar{وَلَكُمْ فِى ٱلْقِصَاصِ حَيَوٰةٌ يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ لَعَلَّكُمْ تَتَّقُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لكم}, \ar{ٱلق}, \ar{حيو}, \ar{يٓا}, \ar{ٱلب}, \ar{لعل}, \ar{تتق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(8,37,1796)$; $\F{nn}=\F{M}\,(0.709,0.569,0.413)$; $G=\text{--}$; $\tau=8465$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:180}\;\ar{كُتِبَ عَلَيْكُمْ إِذَا حَضَرَ أَحَدَكُمُ ٱلْمَوْتُ إِن تَرَكَ خَيْرًا ٱلْوَصِيَّةُ لِلْوَٰلِدَيْنِ وَٱلْأَقْرَبِينَ بِٱلْمَعْرُوفِ ۖ حَقًّا عَلَى ٱلْمُتَّقِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كتب}, \ar{علي}, \ar{اذا}, \ar{حضر}, \ar{احد}, \ar{ٱلم}, \ar{ترك}, \ar{خير}, \ar{ٱلص}, \ar{للو}, \ar{ٱلق}, \ar{بٱل}, \ar{حقا}, \ar{علي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(16,76,6315)$; $\F{nn}=\F{M}\,(0.657,0.557,0.513)$; $G=\text{--}$; $\tau=7270$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:181}\;\ar{فَمَنۢ بَدَّلَهُۥ بَعْدَ مَا سَمِعَهُۥ فَإِنَّمَآ إِثْمُهُۥ عَلَى ٱلَّذِينَ يُبَدِّلُونَهُۥٓ ۚ إِنَّ ٱللَّهَ سَمِيعٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فمن}, \ar{بدل}, \ar{بعد}, \ar{سمع}, \ar{فنم}, \ar{ثمه}, \ar{علي}, \ar{ٱلذ}, \ar{بدل}, \ar{ٱله}, \ar{سمع}, \ar{علم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,54,2676)$; $\F{nn}=\F{K}\,(0.479,0.821,0.519)$; $G=\text{--}$; $\tau=7270$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:182}\;\ar{فَمَنْ خَافَ مِن مُّوصٍ جَنَفًا أَوْ إِثْمًا فَأَصْلَحَ بَيْنَهُمْ فَلَآ إِثْمَ عَلَيْهِ ۚ إِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فمن}, \ar{خاف}, \ar{موص}, \ar{جنف}, \ar{اثم}, \ar{فصل}, \ar{بين}, \ar{فلا}, \ar{اثم}, \ar{عله}, \ar{ٱله}, \ar{غفر}, \ar{رحم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(16,55,4504)$; $\F{nn}=\F{N}\,(0.755,0.715,0.809)$; $G=\text{--}$; $\tau=7270$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:183}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{كتب}, \ar{علي}, \ar{ٱلص}, \ar{كما}, \ar{كتب}, \ar{علي}, \ar{ٱلذ}, \ar{قبل}, \ar{لعل}, \ar{تتق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,61,4493)$; $\F{nn}=\F{K}\,(0.703,0.713,0.557)$; $G=\text{--}$; $\tau=6815$,\ $\chi=0$,\ $\lambda=2$\par
+\vspace{0.5em}
+\noindent\textbf{2:184}\;\ar{أَيَّامًا مَّعْدُودَٰتٍ ۚ فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ عَلَىٰ سَفَرٍ فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ ۚ وَعَلَى ٱلَّذِينَ يُطِيقُونَهُۥ فِدْيَةٌ طَعَامُ مِسْكِينٍ ۖ فَمَن تَطَوَّعَ خَيْرًا فَهُوَ خَيْرٌ لَّهُۥ ۚ وَأَن تَصُومُوا۟ خَيْرٌ لَّكُمْ ۖ إِن كُنتُمْ تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Interrogative},\ $ $\langle$ \ar{ايا}, \ar{معد}, \ar{فمن}, \ar{كان}, \ar{منك}, \ar{مرض}, \ar{علي}, \ar{سفر}, \ar{فعد}, \ar{ايا}, \ar{اخر}, \ar{وعل}, \ar{ٱلذ}, \ar{طقن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(32,122,10133)$; $\F{nn}=\F{K}\,(0.393,0.726,0.392)$; $G=\text{--}$; $\tau=6815$,\ $\chi=1$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:185}\;\ar{شَهْرُ رَمَضَانَ ٱلَّذِىٓ أُنزِلَ فِيهِ ٱلْقُرْءَانُ هُدًى لِّلنَّاسِ وَبَيِّنَـٰتٍ مِّنَ ٱلْهُدَىٰ وَٱلْفُرْقَانِ ۚ فَمَن شَهِدَ مِنكُمُ ٱلشَّهْرَ فَلْيَصُمْهُ ۖ وَمَن كَانَ مَرِيضًا أَوْ عَلَىٰ سَفَرٍ فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ ۗ يُرِيدُ ٱللَّهُ بِكُمُ ٱلْيُسْرَ وَلَا يُرِيدُ بِكُمُ ٱلْعُسْرَ وَلِتُكْمِلُوا۟ ٱلْعِدَّةَ وَلِتُكَبِّرُوا۟ ٱللَّهَ عَلَىٰ مَا هَدَىٰكُمْ وَلَعَلَّكُمْ تَشْكُرُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{شهر}, \ar{رمض}, \ar{ٱلذ}, \ar{نزل}, \ar{فيه}, \ar{ٱلق}, \ar{هدي}, \ar{لنس}, \ar{وبي}, \ar{ٱله}, \ar{ٱلف}, \ar{فمن}, \ar{شهد}, \ar{منك}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(44,185,12479)$; $\F{nn}=\F{K}\,(0.441,0.493,0.483)$; $G=\text{--}$; $\tau=10301$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:186}\;\ar{وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ ٱلدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا۟ لِى وَلْيُؤْمِنُوا۟ بِى لَعَلَّهُمْ يَرْشُدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{سلك}, \ar{عبد}, \ar{عني}, \ar{فان}, \ar{قرب}, \ar{اجي}, \ar{دعه}, \ar{ٱلد}, \ar{اذا}, \ar{دعن}, \ar{فلس}, \ar{لؤم}, \ar{لعل}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,77,4071)$; $\F{nn}=\F{M}\,(0.612,0.577,0.514)$; $G=\text{--}$; $\tau=6504$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:187}\;\ar{أُحِلَّ لَكُمْ لَيْلَةَ ٱلصِّيَامِ ٱلرَّفَثُ إِلَىٰ نِسَآئِكُمْ ۚ هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ ۗ عَلِمَ ٱللَّهُ أَنَّكُمْ كُنتُمْ تَخْتَانُونَ أَنفُسَكُمْ فَتَابَ عَلَيْكُمْ وَعَفَا عَنكُمْ ۖ فَٱلْـَٔـٰنَ بَـٰشِرُوهُنَّ وَٱبْتَغُوا۟ مَا كَتَبَ ٱللَّهُ لَكُمْ ۚ وَكُلُوا۟ وَٱشْرَبُوا۟ حَتَّىٰ يَتَبَيَّنَ لَكُمُ ٱلْخَيْطُ ٱلْأَبْيَضُ مِنَ ٱلْخَيْطِ ٱلْأَسْوَدِ مِنَ ٱلْفَجْرِ ۖ ثُمَّ أَتِمُّوا۟ ٱلصِّيَامَ إِلَى ٱلَّيْلِ ۚ وَلَا تُبَـٰشِرُوهُنَّ وَأَنتُمْ عَـٰكِفُونَ فِى ٱلْمَسَـٰجِدِ ۗ تِلْكَ حُدُودُ ٱللَّهِ فَلَا تَقْرَبُوهَا ۗ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ ءَايَـٰتِهِۦ لِلنَّاسِ لَعَلَّهُمْ يَتَّقُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{احل}, \ar{لكم}, \ar{ليل}, \ar{ٱلص}, \ar{ٱلر}, \ar{الي}, \ar{نسئ}, \ar{لبس}, \ar{لكم}, \ar{نتم}, \ar{لبس}, \ar{لهن}, \ar{علم}, \ar{ٱله}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(65,280,19778)$; $\F{nn}=\F{K}\,(0.391,0.745,0.408)$; $G=\text{--}$; $\tau=22866$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:188}\;\ar{وَلَا تَأْكُلُوٓا۟ أَمْوَٰلَكُم بَيْنَكُم بِٱلْبَـٰطِلِ وَتُدْلُوا۟ بِهَآ إِلَى ٱلْحُكَّامِ لِتَأْكُلُوا۟ فَرِيقًا مِّنْ أَمْوَٰلِ ٱلنَّاسِ بِٱلْإِثْمِ وَأَنتُمْ تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ولا}, \ar{تكل}, \ar{امو}, \ar{بين}, \ar{بٱل}, \ar{تدل}, \ar{بها}, \ar{الي}, \ar{ٱلح}, \ar{لتك}, \ar{فرق}, \ar{امو}, \ar{ٱلن}, \ar{بٱل}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,84,4279)$; $\F{nn}=\F{M}\,(0.605,0.563,0.535)$; $G=\text{--}$; $\tau=2872$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:189}\;\ar{۞ يَسْـَٔلُونَكَ عَنِ ٱلْأَهِلَّةِ ۖ قُلْ هِىَ مَوَٰقِيتُ لِلنَّاسِ وَٱلْحَجِّ ۗ وَلَيْسَ ٱلْبِرُّ بِأَن تَأْتُوا۟ ٱلْبُيُوتَ مِن ظُهُورِهَا وَلَـٰكِنَّ ٱلْبِرَّ مَنِ ٱتَّقَىٰ ۗ وَأْتُوا۟ ٱلْبُيُوتَ مِنْ أَبْوَٰبِهَا ۚ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{سلن}, \ar{ٱله}, \ar{موق}, \ar{لنس}, \ar{ٱلح}, \ar{ولي}, \ar{ٱلب}, \ar{بان}, \ar{تات}, \ar{ٱلب}, \ar{ظهر}, \ar{لكن}, \ar{ٱلب}, \ar{ٱتق}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(27,117,7398)$; $\F{nn}=\F{K}\,(0.507,0.813,0.479)$; $G=\text{--}$; $\tau=3118$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:190}\;\ar{وَقَـٰتِلُوا۟ فِى سَبِيلِ ٱللَّهِ ٱلَّذِينَ يُقَـٰتِلُونَكُمْ وَلَا تَعْتَدُوٓا۟ ۚ إِنَّ ٱللَّهَ لَا يُحِبُّ ٱلْمُعْتَدِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قتل}, \ar{سبل}, \ar{ٱله}, \ar{ٱلذ}, \ar{قتل}, \ar{ولا}, \ar{تعت}, \ar{ٱله}, \ar{يحب}, \ar{ٱلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,57,3939)$; $\F{nn}=\F{N}\,(0.703,0.632,0.733)$; $G=\text{--}$; $\tau=13528$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:191}\;\ar{وَٱقْتُلُوهُمْ حَيْثُ ثَقِفْتُمُوهُمْ وَأَخْرِجُوهُم مِّنْ حَيْثُ أَخْرَجُوكُمْ ۚ وَٱلْفِتْنَةُ أَشَدُّ مِنَ ٱلْقَتْلِ ۚ وَلَا تُقَـٰتِلُوهُمْ عِندَ ٱلْمَسْجِدِ ٱلْحَرَامِ حَتَّىٰ يُقَـٰتِلُوكُمْ فِيهِ ۖ فَإِن قَـٰتَلُوكُمْ فَٱقْتُلُوهُمْ ۗ كَذَٰلِكَ جَزَآءُ ٱلْكَـٰفِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱقت}, \ar{حيث}, \ar{ثقف}, \ar{خرج}, \ar{حيث}, \ar{خرج}, \ar{ٱلف}, \ar{اشد}, \ar{ٱلق}, \ar{ولا}, \ar{تقت}, \ar{عند}, \ar{ٱلم}, \ar{ٱلح}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(25,126,11385)$; $\F{nn}=\F{K}\,(0.584,0.606,0.567)$; $G=\text{--}$; $\tau=13528$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:192}\;\ar{فَإِنِ ٱنتَهَوْا۟ فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فان}, \ar{ٱنت}, \ar{فان}, \ar{ٱله}, \ar{غفر}, \ar{رحم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(6,24,2335)$; $\F{nn}=\F{M}\,(0.678,0.614,0.655)$; $G=\text{--}$; $\tau=13528$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:193}\;\ar{وَقَـٰتِلُوهُمْ حَتَّىٰ لَا تَكُونَ فِتْنَةٌ وَيَكُونَ ٱلدِّينُ لِلَّهِ ۖ فَإِنِ ٱنتَهَوْا۟ فَلَا عُدْوَٰنَ إِلَّا عَلَى ٱلظَّـٰلِمِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قتل}, \ar{حتي}, \ar{تكن}, \ar{فتن}, \ar{ويك}, \ar{ٱلد}, \ar{لله}, \ar{فان}, \ar{ٱنت}, \ar{فلا}, \ar{عدن}, \ar{الا}, \ar{علي}, \ar{ٱلظ} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,62,4337)$; $\F{nn}=\F{N}\,(0.71,0.664,0.759)$; $G=\text{--}$; $\tau=13528$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:194}\;\ar{ٱلشَّهْرُ ٱلْحَرَامُ بِٱلشَّهْرِ ٱلْحَرَامِ وَٱلْحُرُمَـٰتُ قِصَاصٌ ۚ فَمَنِ ٱعْتَدَىٰ عَلَيْكُمْ فَٱعْتَدُوا۟ عَلَيْهِ بِمِثْلِ مَا ٱعْتَدَىٰ عَلَيْكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ مَعَ ٱلْمُتَّقِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلش}, \ar{ٱلح}, \ar{بٱل}, \ar{ٱلح}, \ar{ٱلح}, \ar{قصا}, \ar{فمن}, \ar{ٱعت}, \ar{علي}, \ar{فٱع}, \ar{عله}, \ar{بمث}, \ar{ٱعت}, \ar{علي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(22,106,6962)$; $\F{nn}=\F{K}\,(0.695,0.78,0.682)$; $G=\text{--}$; $\tau=3191$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:195}\;\ar{وَأَنفِقُوا۟ فِى سَبِيلِ ٱللَّهِ وَلَا تُلْقُوا۟ بِأَيْدِيكُمْ إِلَى ٱلتَّهْلُكَةِ ۛ وَأَحْسِنُوٓا۟ ۛ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُحْسِنِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{نفق}, \ar{سبل}, \ar{ٱله}, \ar{ولا}, \ar{تلق}, \ar{باي}, \ar{الي}, \ar{ٱلت}, \ar{حسن}, \ar{ٱله}, \ar{يحب}, \ar{ٱلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,66,2213)$; $\F{nn}=\F{M}\,(0.704,0.617,0.698)$; $G=\text{--}$; $\tau=4737$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:196}\;\ar{وَأَتِمُّوا۟ ٱلْحَجَّ وَٱلْعُمْرَةَ لِلَّهِ ۚ فَإِنْ أُحْصِرْتُمْ فَمَا ٱسْتَيْسَرَ مِنَ ٱلْهَدْىِ ۖ وَلَا تَحْلِقُوا۟ رُءُوسَكُمْ حَتَّىٰ يَبْلُغَ ٱلْهَدْىُ مَحِلَّهُۥ ۚ فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ بِهِۦٓ أَذًى مِّن رَّأْسِهِۦ فَفِدْيَةٌ مِّن صِيَامٍ أَوْ صَدَقَةٍ أَوْ نُسُكٍ ۚ فَإِذَآ أَمِنتُمْ فَمَن تَمَتَّعَ بِٱلْعُمْرَةِ إِلَى ٱلْحَجِّ فَمَا ٱسْتَيْسَرَ مِنَ ٱلْهَدْىِ ۚ فَمَن لَّمْ يَجِدْ فَصِيَامُ ثَلَـٰثَةِ أَيَّامٍ فِى ٱلْحَجِّ وَسَبْعَةٍ إِذَا رَجَعْتُمْ ۗ تِلْكَ عَشَرَةٌ كَامِلَةٌ ۗ ذَٰلِكَ لِمَن لَّمْ يَكُنْ أَهْلُهُۥ حَاضِرِى ٱلْمَسْجِدِ ٱلْحَرَامِ ۚ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وات}, \ar{ٱلح}, \ar{ٱلع}, \ar{لله}, \ar{فان}, \ar{حصر}, \ar{فما}, \ar{ٱست}, \ar{ٱله}, \ar{ولا}, \ar{تحل}, \ar{رءس}, \ar{حتي}, \ar{بلغ}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(73,289,20616)$; $\F{nn}=\F{K}\,(0.289,0.699,0.339)$; $G=\text{--}$; $\tau=19360$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:197}\;\ar{ٱلْحَجُّ أَشْهُرٌ مَّعْلُومَـٰتٌ ۚ فَمَن فَرَضَ فِيهِنَّ ٱلْحَجَّ فَلَا رَفَثَ وَلَا فُسُوقَ وَلَا جِدَالَ فِى ٱلْحَجِّ ۗ وَمَا تَفْعَلُوا۟ مِنْ خَيْرٍ يَعْلَمْهُ ٱللَّهُ ۗ وَتَزَوَّدُوا۟ فَإِنَّ خَيْرَ ٱلزَّادِ ٱلتَّقْوَىٰ ۚ وَٱتَّقُونِ يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلح}, \ar{شهر}, \ar{معل}, \ar{فمن}, \ar{فرض}, \ar{فهن}, \ar{ٱلح}, \ar{فلا}, \ar{رفث}, \ar{ولا}, \ar{فسق}, \ar{ولا}, \ar{جدل}, \ar{ٱلح}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(29,118,8354)$; $\F{nn}=\F{M}\,(0.784,0.733,0.713)$; $G=\text{--}$; $\tau=11695$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:198}\;\ar{لَيْسَ عَلَيْكُمْ جُنَاحٌ أَن تَبْتَغُوا۟ فَضْلًا مِّن رَّبِّكُمْ ۚ فَإِذَآ أَفَضْتُم مِّنْ عَرَفَـٰتٍ فَٱذْكُرُوا۟ ٱللَّهَ عِندَ ٱلْمَشْعَرِ ٱلْحَرَامِ ۖ وَٱذْكُرُوهُ كَمَا هَدَىٰكُمْ وَإِن كُنتُم مِّن قَبْلِهِۦ لَمِنَ ٱلضَّآلِّينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ليس}, \ar{علي}, \ar{جنح}, \ar{تبت}, \ar{فضل}, \ar{ربك}, \ar{فاذ}, \ar{فضت}, \ar{عرف}, \ar{فٱذ}, \ar{ٱله}, \ar{عند}, \ar{ٱلم}, \ar{ٱلح}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(26,109,11431)$; $\F{nn}=\F{K}\,(0.716,0.767,0.686)$; $G=\text{--}$; $\tau=9160$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:199}\;\ar{ثُمَّ أَفِيضُوا۟ مِنْ حَيْثُ أَفَاضَ ٱلنَّاسُ وَٱسْتَغْفِرُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{افي}, \ar{حيث}, \ar{افا}, \ar{ٱلن}, \ar{ٱست}, \ar{ٱله}, \ar{ٱله}, \ar{غفر}, \ar{رحم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,49,6551)$; $\F{nn}=\F{N}\,(0.74,0.657,0.837)$; $G=\text{--}$; $\tau=4154$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:200}\;\ar{فَإِذَا قَضَيْتُم مَّنَـٰسِكَكُمْ فَٱذْكُرُوا۟ ٱللَّهَ كَذِكْرِكُمْ ءَابَآءَكُمْ أَوْ أَشَدَّ ذِكْرًا ۗ فَمِنَ ٱلنَّاسِ مَن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا وَمَا لَهُۥ فِى ٱلْـَٔاخِرَةِ مِنْ خَلَـٰقٍ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فاذ}, \ar{قضت}, \ar{منس}, \ar{فٱذ}, \ar{ٱله}, \ar{كذك}, \ar{ءبء}, \ar{اشد}, \ar{ذكر}, \ar{فمن}, \ar{ٱلن}, \ar{يقو}, \ar{ربن}, \ar{ءات}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,97,9004)$; $\F{nn}=\F{K}\,(0.638,0.838,0.635)$; $G=\text{--}$; $\tau=7033$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:201}\;\ar{وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْـَٔاخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ومن}, \ar{يقو}, \ar{ربن}, \ar{ءات}, \ar{ٱلد}, \ar{حسن}, \ar{وفي}, \ar{ٱلخ}, \ar{حسن}, \ar{وقن}, \ar{عذب}, \ar{ٱلن} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,58,3660)$; $\F{nn}=\F{M}\,(0.748,0.689,0.676)$; $G=\text{--}$; $\tau=7033$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:202}\;\ar{أُو۟لَـٰٓئِكَ لَهُمْ نَصِيبٌ مِّمَّا كَسَبُوا۟ ۚ وَٱللَّهُ سَرِيعُ ٱلْحِسَابِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لئك}, \ar{لهم}, \ar{نصب}, \ar{مما}, \ar{كسب}, \ar{ٱله}, \ar{سرع}, \ar{ٱلح} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(8,35,978)$; $\F{nn}=\F{M}\,(0.758,0.625,0.687)$; $G=\text{--}$; $\tau=7033$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:203}\;\ar{۞ وَٱذْكُرُوا۟ ٱللَّهَ فِىٓ أَيَّامٍ مَّعْدُودَٰتٍ ۚ فَمَن تَعَجَّلَ فِى يَوْمَيْنِ فَلَآ إِثْمَ عَلَيْهِ وَمَن تَأَخَّرَ فَلَآ إِثْمَ عَلَيْهِ ۚ لِمَنِ ٱتَّقَىٰ ۗ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّكُمْ إِلَيْهِ تُحْشَرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱذك}, \ar{ٱله}, \ar{فيٓ}, \ar{ايا}, \ar{معد}, \ar{فمن}, \ar{تعج}, \ar{يوم}, \ar{فلا}, \ar{اثم}, \ar{عله}, \ar{ومن}, \ar{تخر}, \ar{فلا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(25,102,7862)$; $\F{nn}=\F{K}\,(0.479,0.792,0.479)$; $G=\text{--}$; $\tau=4590$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:204}\;\ar{وَمِنَ ٱلنَّاسِ مَن يُعْجِبُكَ قَوْلُهُۥ فِى ٱلْحَيَوٰةِ ٱلدُّنْيَا وَيُشْهِدُ ٱللَّهَ عَلَىٰ مَا فِى قَلْبِهِۦ وَهُوَ أَلَدُّ ٱلْخِصَامِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ومن}, \ar{ٱلن}, \ar{عجب}, \ar{قله}, \ar{ٱلح}, \ar{ٱلد}, \ar{شهد}, \ar{ٱله}, \ar{علي}, \ar{قلب}, \ar{وهو}, \ar{الد}, \ar{ٱلخ} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,65,2403)$; $\F{nn}=\F{M}\,(0.771,0.704,0.752)$; $G=\text{--}$; $\tau=10678$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:205}\;\ar{وَإِذَا تَوَلَّىٰ سَعَىٰ فِى ٱلْأَرْضِ لِيُفْسِدَ فِيهَا وَيُهْلِكَ ٱلْحَرْثَ وَٱلنَّسْلَ ۗ وَٱللَّهُ لَا يُحِبُّ ٱلْفَسَادَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{تول}, \ar{سعي}, \ar{ٱلر}, \ar{لفس}, \ar{فيه}, \ar{هلك}, \ar{ٱلح}, \ar{ٱلن}, \ar{ٱله}, \ar{يحب}, \ar{ٱلف} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,59,3982)$; $\F{nn}=\F{N}\,(0.546,0.516,0.616)$; $G=\text{--}$; $\tau=10678$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:206}\;\ar{وَإِذَا قِيلَ لَهُ ٱتَّقِ ٱللَّهَ أَخَذَتْهُ ٱلْعِزَّةُ بِٱلْإِثْمِ ۚ فَحَسْبُهُۥ جَهَنَّمُ ۚ وَلَبِئْسَ ٱلْمِهَادُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قيل}, \ar{ٱتق}, \ar{ٱله}, \ar{خذت}, \ar{ٱلع}, \ar{بٱل}, \ar{فحس}, \ar{جهن}, \ar{لبئ}, \ar{ٱلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,52,4285)$; $\F{nn}=\F{N}\,(0.675,0.638,0.753)$; $G=\text{--}$; $\tau=10678$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:207}\;\ar{وَمِنَ ٱلنَّاسِ مَن يَشْرِى نَفْسَهُ ٱبْتِغَآءَ مَرْضَاتِ ٱللَّهِ ۗ وَٱللَّهُ رَءُوفٌۢ بِٱلْعِبَادِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ومن}, \ar{ٱلن}, \ar{يشر}, \ar{نفس}, \ar{ٱبت}, \ar{مرض}, \ar{ٱله}, \ar{ٱله}, \ar{رءف}, \ar{بٱل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,49,4424)$; $\F{nn}=\F{N}\,(0.76,0.578,0.827)$; $G=\text{--}$; $\tau=10678$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:208}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱدْخُلُوا۟ فِى ٱلسِّلْمِ كَآفَّةً وَلَا تَتَّبِعُوا۟ خُطُوَٰتِ ٱلشَّيْطَـٰنِ ۚ إِنَّهُۥ لَكُمْ عَدُوٌّ مُّبِينٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{ٱدخ}, \ar{ٱلس}, \ar{كفه}, \ar{ولا}, \ar{تبع}, \ar{خطو}, \ar{ٱلش}, \ar{نهۥ}, \ar{لكم}, \ar{عدو}, \ar{مبن} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,65,4575)$; $\F{nn}=\F{M}\,(0.756,0.726,0.626)$; $G=\text{--}$; $\tau=3175$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:209}\;\ar{فَإِن زَلَلْتُم مِّنۢ بَعْدِ مَا جَآءَتْكُمُ ٱلْبَيِّنَـٰتُ فَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ عَزِيزٌ حَكِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فان}, \ar{زلت}, \ar{بعد}, \ar{جءت}, \ar{ٱلب}, \ar{فٱع}, \ar{ٱله}, \ar{عزي}, \ar{حكم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(12,48,2320)$; $\F{nn}=\F{M}\,(0.805,0.703,0.682)$; $G=\text{--}$; $\tau=3175$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:210}\;\ar{هَلْ يَنظُرُونَ إِلَّآ أَن يَأْتِيَهُمُ ٱللَّهُ فِى ظُلَلٍ مِّنَ ٱلْغَمَامِ وَٱلْمَلَـٰٓئِكَةُ وَقُضِىَ ٱلْأَمْرُ ۚ وَإِلَى ٱللَّهِ تُرْجَعُ ٱلْأُمُورُ}\par
+$\Lambda=\langle \F{Interrogative},\ $ $\langle$ \ar{نظر}, \ar{الا}, \ar{يات}, \ar{ٱله}, \ar{ظلل}, \ar{ٱلغ}, \ar{ٱلم}, \ar{وقض}, \ar{ٱلم}, \ar{وال}, \ar{ٱله}, \ar{ترج}, \ar{ٱلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,71,6512)$; $\F{nn}=\F{N}\,(0.673,0.549,0.744)$; $G=\text{--}$; $\tau=2584$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:211}\;\ar{سَلْ بَنِىٓ إِسْرَٰٓءِيلَ كَمْ ءَاتَيْنَـٰهُم مِّنْ ءَايَةٍۭ بَيِّنَةٍ ۗ وَمَن يُبَدِّلْ نِعْمَةَ ٱللَّهِ مِنۢ بَعْدِ مَا جَآءَتْهُ فَإِنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{بني}, \ar{سرء}, \ar{ءتن}, \ar{ءاي}, \ar{بنه}, \ar{ومن}, \ar{بدل}, \ar{نعم}, \ar{ٱله}, \ar{بعد}, \ar{جءت}, \ar{فان}, \ar{ٱله}, \ar{شدي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(20,74,2904)$; $\F{nn}=\F{N}\,(0.679,0.554,0.791)$; $G=\text{--}$; $\tau=4506$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:212}\;\ar{زُيِّنَ لِلَّذِينَ كَفَرُوا۟ ٱلْحَيَوٰةُ ٱلدُّنْيَا وَيَسْخَرُونَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ ۘ وَٱلَّذِينَ ٱتَّقَوْا۟ فَوْقَهُمْ يَوْمَ ٱلْقِيَـٰمَةِ ۗ وَٱللَّهُ يَرْزُقُ مَن يَشَآءُ بِغَيْرِ حِسَابٍ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{زين}, \ar{للذ}, \ar{كفر}, \ar{ٱلح}, \ar{ٱلد}, \ar{سخر}, \ar{ٱلذ}, \ar{ءمن}, \ar{ٱلذ}, \ar{ٱتق}, \ar{فوق}, \ar{يوم}, \ar{ٱلق}, \ar{ٱله}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(20,93,7114)$; $\F{nn}=\F{N}\,(0.751,0.692,0.794)$; $G=\text{--}$; $\tau=4506$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:213}\;\ar{كَانَ ٱلنَّاسُ أُمَّةً وَٰحِدَةً فَبَعَثَ ٱللَّهُ ٱلنَّبِيِّـۧنَ مُبَشِّرِينَ وَمُنذِرِينَ وَأَنزَلَ مَعَهُمُ ٱلْكِتَـٰبَ بِٱلْحَقِّ لِيَحْكُمَ بَيْنَ ٱلنَّاسِ فِيمَا ٱخْتَلَفُوا۟ فِيهِ ۚ وَمَا ٱخْتَلَفَ فِيهِ إِلَّا ٱلَّذِينَ أُوتُوهُ مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَـٰتُ بَغْيًۢا بَيْنَهُمْ ۖ فَهَدَى ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ لِمَا ٱخْتَلَفُوا۟ فِيهِ مِنَ ٱلْحَقِّ بِإِذْنِهِۦ ۗ وَٱللَّهُ يَهْدِى مَن يَشَآءُ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{كان}, \ar{ٱلن}, \ar{امه}, \ar{حده}, \ar{فبع}, \ar{ٱله}, \ar{ٱلن}, \ar{مبش}, \ar{منذ}, \ar{نزل}, \ar{معه}, \ar{ٱلك}, \ar{بٱل}, \ar{ليح}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(49,210,14883)$; $\F{nn}=\F{K}\,(0.515,0.813,0.598)$; $G=\text{--}$; $\tau=5644$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:214}\;\ar{أَمْ حَسِبْتُمْ أَن تَدْخُلُوا۟ ٱلْجَنَّةَ وَلَمَّا يَأْتِكُم مَّثَلُ ٱلَّذِينَ خَلَوْا۟ مِن قَبْلِكُم ۖ مَّسَّتْهُمُ ٱلْبَأْسَآءُ وَٱلضَّرَّآءُ وَزُلْزِلُوا۟ حَتَّىٰ يَقُولَ ٱلرَّسُولُ وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ مَتَىٰ نَصْرُ ٱللَّهِ ۗ أَلَآ إِنَّ نَصْرَ ٱللَّهِ قَرِيبٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{حسب}, \ar{تدخ}, \ar{ٱلج}, \ar{ولم}, \ar{يات}, \ar{مثل}, \ar{ٱلذ}, \ar{خلو}, \ar{قبل}, \ar{مست}, \ar{ٱلب}, \ar{ٱلض}, \ar{زلز}, \ar{حتي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(30,128,9886)$; $\F{nn}=\F{K}\,(0.708,0.845,0.698)$; $G=\text{--}$; $\tau=5169$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:215}\;\ar{يَسْـَٔلُونَكَ مَاذَا يُنفِقُونَ ۖ قُلْ مَآ أَنفَقْتُم مِّنْ خَيْرٍ فَلِلْوَٰلِدَيْنِ وَٱلْأَقْرَبِينَ وَٱلْيَتَـٰمَىٰ وَٱلْمَسَـٰكِينِ وَٱبْنِ ٱلسَّبِيلِ ۗ وَمَا تَفْعَلُوا۟ مِنْ خَيْرٍ فَإِنَّ ٱللَّهَ بِهِۦ عَلِيمٌ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{سلن}, \ar{ماذ}, \ar{نفق}, \ar{نفق}, \ar{خير}, \ar{ولد}, \ar{ٱلق}, \ar{ٱلت}, \ar{ٱلم}, \ar{ٱبن}, \ar{ٱلس}, \ar{وما}, \ar{تفع}, \ar{خير}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(22,100,6390)$; $\F{nn}=\F{M}\,(0.785,0.758,0.75)$; $G=\text{--}$; $\tau=1466$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:216}\;\ar{كُتِبَ عَلَيْكُمُ ٱلْقِتَالُ وَهُوَ كُرْهٌ لَّكُمْ ۖ وَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًٔا وَهُوَ خَيْرٌ لَّكُمْ ۖ وَعَسَىٰٓ أَن تُحِبُّوا۟ شَيْـًٔا وَهُوَ شَرٌّ لَّكُمْ ۗ وَٱللَّهُ يَعْلَمُ وَأَنتُمْ لَا تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كتب}, \ar{علي}, \ar{ٱلق}, \ar{وهو}, \ar{كره}, \ar{لكم}, \ar{وعس}, \ar{تكر}, \ar{شئ}, \ar{وهو}, \ar{خير}, \ar{لكم}, \ar{وعس}, \ar{تحب}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(25,91,6421)$; $\F{nn}=\F{K}\,(0.485,0.789,0.498)$; $G=\text{--}$; $\tau=2586$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:217}\;\ar{يَسْـَٔلُونَكَ عَنِ ٱلشَّهْرِ ٱلْحَرَامِ قِتَالٍ فِيهِ ۖ قُلْ قِتَالٌ فِيهِ كَبِيرٌ ۖ وَصَدٌّ عَن سَبِيلِ ٱللَّهِ وَكُفْرٌۢ بِهِۦ وَٱلْمَسْجِدِ ٱلْحَرَامِ وَإِخْرَاجُ أَهْلِهِۦ مِنْهُ أَكْبَرُ عِندَ ٱللَّهِ ۚ وَٱلْفِتْنَةُ أَكْبَرُ مِنَ ٱلْقَتْلِ ۗ وَلَا يَزَالُونَ يُقَـٰتِلُونَكُمْ حَتَّىٰ يَرُدُّوكُمْ عَن دِينِكُمْ إِنِ ٱسْتَطَـٰعُوا۟ ۚ وَمَن يَرْتَدِدْ مِنكُمْ عَن دِينِهِۦ فَيَمُتْ وَهُوَ كَافِرٌ فَأُو۟لَـٰٓئِكَ حَبِطَتْ أَعْمَـٰلُهُمْ فِى ٱلدُّنْيَا وَٱلْـَٔاخِرَةِ ۖ وَأُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{سلن}, \ar{ٱلش}, \ar{ٱلح}, \ar{قتل}, \ar{فيه}, \ar{قتل}, \ar{فيه}, \ar{كبر}, \ar{وصد}, \ar{سبل}, \ar{ٱله}, \ar{كفر}, \ar{بهۦ}, \ar{ٱلم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(57,241,13963)$; $\F{nn}=\F{K}\,(0.3,0.706,0.343)$; $G=\text{--}$; $\tau=10917$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:218}\;\ar{إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَٱلَّذِينَ هَاجَرُوا۟ وَجَـٰهَدُوا۟ فِى سَبِيلِ ٱللَّهِ أُو۟لَـٰٓئِكَ يَرْجُونَ رَحْمَتَ ٱللَّهِ ۚ وَٱللَّهُ غَفُورٌ رَّحِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{ءمن}, \ar{ٱلذ}, \ar{هجر}, \ar{جهد}, \ar{سبل}, \ar{ٱله}, \ar{لئك}, \ar{يرج}, \ar{رحم}, \ar{ٱله}, \ar{ٱله}, \ar{غفر}, \ar{رحم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(16,72,4903)$; $\F{nn}=\F{M}\,(0.802,0.684,0.802)$; $G=\text{--}$; $\tau=10917$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:219}\;\ar{۞ يَسْـَٔلُونَكَ عَنِ ٱلْخَمْرِ وَٱلْمَيْسِرِ ۖ قُلْ فِيهِمَآ إِثْمٌ كَبِيرٌ وَمَنَـٰفِعُ لِلنَّاسِ وَإِثْمُهُمَآ أَكْبَرُ مِن نَّفْعِهِمَا ۗ وَيَسْـَٔلُونَكَ مَاذَا يُنفِقُونَ قُلِ ٱلْعَفْوَ ۗ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمُ ٱلْـَٔايَـٰتِ لَعَلَّكُمْ تَتَفَكَّرُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{سلن}, \ar{ٱلخ}, \ar{ٱلم}, \ar{فهم}, \ar{اثم}, \ar{كبر}, \ar{منف}, \ar{لنس}, \ar{واث}, \ar{كبر}, \ar{نفع}, \ar{سلن}, \ar{ماذ}, \ar{نفق}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(26,119,8445)$; $\F{nn}=\F{K}\,(0.405,0.767,0.42)$; $G=\text{--}$; $\tau=11436$,\ $\chi=2$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:220}\;\ar{فِى ٱلدُّنْيَا وَٱلْـَٔاخِرَةِ ۗ وَيَسْـَٔلُونَكَ عَنِ ٱلْيَتَـٰمَىٰ ۖ قُلْ إِصْلَاحٌ لَّهُمْ خَيْرٌ ۖ وَإِن تُخَالِطُوهُمْ فَإِخْوَٰنُكُمْ ۚ وَٱللَّهُ يَعْلَمُ ٱلْمُفْسِدَ مِنَ ٱلْمُصْلِحِ ۚ وَلَوْ شَآءَ ٱللَّهُ لَأَعْنَتَكُمْ ۚ إِنَّ ٱللَّهَ عَزِيزٌ حَكِيمٌ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ٱلد}, \ar{ٱلخ}, \ar{سلن}, \ar{ٱلت}, \ar{صلح}, \ar{لهم}, \ar{خير}, \ar{وان}, \ar{تخل}, \ar{فخن}, \ar{ٱله}, \ar{علم}, \ar{ٱلم}, \ar{ٱلم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(26,115,6948)$; $\F{nn}=\F{K}\,(0.64,0.834,0.647)$; $G=\text{--}$; $\tau=11436$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:221}\;\ar{وَلَا تَنكِحُوا۟ ٱلْمُشْرِكَـٰتِ حَتَّىٰ يُؤْمِنَّ ۚ وَلَأَمَةٌ مُّؤْمِنَةٌ خَيْرٌ مِّن مُّشْرِكَةٍ وَلَوْ أَعْجَبَتْكُمْ ۗ وَلَا تُنكِحُوا۟ ٱلْمُشْرِكِينَ حَتَّىٰ يُؤْمِنُوا۟ ۚ وَلَعَبْدٌ مُّؤْمِنٌ خَيْرٌ مِّن مُّشْرِكٍ وَلَوْ أَعْجَبَكُمْ ۗ أُو۟لَـٰٓئِكَ يَدْعُونَ إِلَى ٱلنَّارِ ۖ وَٱللَّهُ يَدْعُوٓا۟ إِلَى ٱلْجَنَّةِ وَٱلْمَغْفِرَةِ بِإِذْنِهِۦ ۖ وَيُبَيِّنُ ءَايَـٰتِهِۦ لِلنَّاسِ لَعَلَّهُمْ يَتَذَكَّرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولا}, \ar{تنك}, \ar{ٱلم}, \ar{حتي}, \ar{ؤمن}, \ar{لمه}, \ar{مؤم}, \ar{خير}, \ar{مشر}, \ar{ولو}, \ar{عجب}, \ar{ولا}, \ar{تنك}, \ar{ٱلم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(39,182,13063)$; $\F{nn}=\F{K}\,(0.615,0.835,0.623)$; $G=\text{--}$; $\tau=4986$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:222}\;\ar{وَيَسْـَٔلُونَكَ عَنِ ٱلْمَحِيضِ ۖ قُلْ هُوَ أَذًى فَٱعْتَزِلُوا۟ ٱلنِّسَآءَ فِى ٱلْمَحِيضِ ۖ وَلَا تَقْرَبُوهُنَّ حَتَّىٰ يَطْهُرْنَ ۖ فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ ٱللَّهُ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلتَّوَّٰبِينَ وَيُحِبُّ ٱلْمُتَطَهِّرِينَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{سلن}, \ar{ٱلم}, \ar{اذي}, \ar{فٱع}, \ar{ٱلن}, \ar{ٱلم}, \ar{ولا}, \ar{تقر}, \ar{حتي}, \ar{طهر}, \ar{فاذ}, \ar{تطه}, \ar{فات}, \ar{حيث}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(27,120,9622)$; $\F{nn}=\F{N}\,(0.638,0.602,0.644)$; $G=\text{--}$; $\tau=14240$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:223}\;\ar{نِسَآؤُكُمْ حَرْثٌ لَّكُمْ فَأْتُوا۟ حَرْثَكُمْ أَنَّىٰ شِئْتُمْ ۖ وَقَدِّمُوا۟ لِأَنفُسِكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّكُم مُّلَـٰقُوهُ ۗ وَبَشِّرِ ٱلْمُؤْمِنِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{نسؤ}, \ar{حرث}, \ar{لكم}, \ar{فات}, \ar{حرث}, \ar{اني}, \ar{شئت}, \ar{قدم}, \ar{لنف}, \ar{ٱتق}, \ar{ٱله}, \ar{ٱعل}, \ar{نكم}, \ar{ملق}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(16,80,5241)$; $\F{nn}=\F{M}\,(0.789,0.663,0.71)$; $G=\text{--}$; $\tau=14240$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:224}\;\ar{وَلَا تَجْعَلُوا۟ ٱللَّهَ عُرْضَةً لِّأَيْمَـٰنِكُمْ أَن تَبَرُّوا۟ وَتَتَّقُوا۟ وَتُصْلِحُوا۟ بَيْنَ ٱلنَّاسِ ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولا}, \ar{تجع}, \ar{ٱله}, \ar{عرض}, \ar{لمن}, \ar{تبر}, \ar{وتت}, \ar{تصل}, \ar{بين}, \ar{ٱلن}, \ar{ٱله}, \ar{سمع}, \ar{علم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,65,4599)$; $\F{nn}=\F{N}\,(0.638,0.571,0.652)$; $G=\text{--}$; $\tau=6185$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:225}\;\ar{لَّا يُؤَاخِذُكُمُ ٱللَّهُ بِٱللَّغْوِ فِىٓ أَيْمَـٰنِكُمْ وَلَـٰكِن يُؤَاخِذُكُم بِمَا كَسَبَتْ قُلُوبُكُمْ ۗ وَٱللَّهُ غَفُورٌ حَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ؤخذ}, \ar{ٱله}, \ar{بٱل}, \ar{فيٓ}, \ar{ايم}, \ar{لكن}, \ar{ؤخذ}, \ar{بما}, \ar{كسب}, \ar{قلب}, \ar{ٱله}, \ar{غفر}, \ar{حلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,64,6446)$; $\F{nn}=\F{M}\,(0.668,0.574,0.619)$; $G=\text{--}$; $\tau=6185$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:226}\;\ar{لِّلَّذِينَ يُؤْلُونَ مِن نِّسَآئِهِمْ تَرَبُّصُ أَرْبَعَةِ أَشْهُرٍ ۖ فَإِن فَآءُو فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{للذ}, \ar{يؤل}, \ar{نسئ}, \ar{ترب}, \ar{ربع}, \ar{شهر}, \ar{فان}, \ar{فاء}, \ar{فان}, \ar{ٱله}, \ar{غفر}, \ar{رحم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,53,4614)$; $\F{nn}=\F{N}\,(0.584,0.512,0.597)$; $G=\text{--}$; $\tau=3142$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:227}\;\ar{وَإِنْ عَزَمُوا۟ ٱلطَّلَـٰقَ فَإِنَّ ٱللَّهَ سَمِيعٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وان}, \ar{عزم}, \ar{ٱلط}, \ar{فان}, \ar{ٱله}, \ar{سمع}, \ar{علم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(7,28,878)$; $\F{nn}=\F{N}\,(0.738,0.618,0.786)$; $G=\text{--}$; $\tau=3142$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:228}\;\ar{وَٱلْمُطَلَّقَـٰتُ يَتَرَبَّصْنَ بِأَنفُسِهِنَّ ثَلَـٰثَةَ قُرُوٓءٍ ۚ وَلَا يَحِلُّ لَهُنَّ أَن يَكْتُمْنَ مَا خَلَقَ ٱللَّهُ فِىٓ أَرْحَامِهِنَّ إِن كُنَّ يُؤْمِنَّ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ ۚ وَبُعُولَتُهُنَّ أَحَقُّ بِرَدِّهِنَّ فِى ذَٰلِكَ إِنْ أَرَادُوٓا۟ إِصْلَـٰحًا ۚ وَلَهُنَّ مِثْلُ ٱلَّذِى عَلَيْهِنَّ بِٱلْمَعْرُوفِ ۚ وَلِلرِّجَالِ عَلَيْهِنَّ دَرَجَةٌ ۗ وَٱللَّهُ عَزِيزٌ حَكِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلم}, \ar{ترب}, \ar{بنف}, \ar{ثلث}, \ar{قرء}, \ar{ولا}, \ar{يحل}, \ar{لهن}, \ar{كتم}, \ar{خلق}, \ar{ٱله}, \ar{فيٓ}, \ar{رحم}, \ar{ؤمن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(40,174,11241)$; $\F{nn}=\F{N}\,(0.632,0.58,0.77)$; $G=\text{--}$; $\tau=7366$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:229}\;\ar{ٱلطَّلَـٰقُ مَرَّتَانِ ۖ فَإِمْسَاكٌۢ بِمَعْرُوفٍ أَوْ تَسْرِيحٌۢ بِإِحْسَـٰنٍ ۗ وَلَا يَحِلُّ لَكُمْ أَن تَأْخُذُوا۟ مِمَّآ ءَاتَيْتُمُوهُنَّ شَيْـًٔا إِلَّآ أَن يَخَافَآ أَلَّا يُقِيمَا حُدُودَ ٱللَّهِ ۖ فَإِنْ خِفْتُمْ أَلَّا يُقِيمَا حُدُودَ ٱللَّهِ فَلَا جُنَاحَ عَلَيْهِمَا فِيمَا ٱفْتَدَتْ بِهِۦ ۗ تِلْكَ حُدُودُ ٱللَّهِ فَلَا تَعْتَدُوهَا ۚ وَمَن يَتَعَدَّ حُدُودَ ٱللَّهِ فَأُو۟لَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ٱلط}, \ar{مرت}, \ar{فمس}, \ar{بمع}, \ar{تسر}, \ar{بحس}, \ar{ولا}, \ar{يحل}, \ar{لكم}, \ar{تخذ}, \ar{مما}, \ar{ءتم}, \ar{شئ}, \ar{الا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(46,190,12898)$; $\F{nn}=\F{N}\,(0.668,0.622,0.708)$; $G=\text{--}$; $\tau=14624$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:230}\;\ar{فَإِن طَلَّقَهَا فَلَا تَحِلُّ لَهُۥ مِنۢ بَعْدُ حَتَّىٰ تَنكِحَ زَوْجًا غَيْرَهُۥ ۗ فَإِن طَلَّقَهَا فَلَا جُنَاحَ عَلَيْهِمَآ أَن يَتَرَاجَعَآ إِن ظَنَّآ أَن يُقِيمَا حُدُودَ ٱللَّهِ ۗ وَتِلْكَ حُدُودُ ٱللَّهِ يُبَيِّنُهَا لِقَوْمٍ يَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فان}, \ar{طلق}, \ar{فلا}, \ar{تحل}, \ar{لهۥ}, \ar{بعد}, \ar{حتي}, \ar{تنك}, \ar{زوج}, \ar{غره}, \ar{فان}, \ar{طلق}, \ar{فلا}, \ar{جنح}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(30,114,6801)$; $\F{nn}=\F{K}\,(0.43,0.797,0.477)$; $G=\text{--}$; $\tau=14624$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:231}\;\ar{وَإِذَا طَلَّقْتُمُ ٱلنِّسَآءَ فَبَلَغْنَ أَجَلَهُنَّ فَأَمْسِكُوهُنَّ بِمَعْرُوفٍ أَوْ سَرِّحُوهُنَّ بِمَعْرُوفٍ ۚ وَلَا تُمْسِكُوهُنَّ ضِرَارًا لِّتَعْتَدُوا۟ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَقَدْ ظَلَمَ نَفْسَهُۥ ۚ وَلَا تَتَّخِذُوٓا۟ ءَايَـٰتِ ٱللَّهِ هُزُوًا ۚ وَٱذْكُرُوا۟ نِعْمَتَ ٱللَّهِ عَلَيْكُمْ وَمَآ أَنزَلَ عَلَيْكُم مِّنَ ٱلْكِتَـٰبِ وَٱلْحِكْمَةِ يَعِظُكُم بِهِۦ ۚ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ بِكُلِّ شَىْءٍ عَلِيمٌ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{واذ}, \ar{طلق}, \ar{ٱلن}, \ar{فبل}, \ar{اجل}, \ar{فمس}, \ar{بمع}, \ar{سرح}, \ar{بمع}, \ar{ولا}, \ar{تمس}, \ar{ضرا}, \ar{لتع}, \ar{ومن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(45,202,16931)$; $\F{nn}=\F{K}\,(0.52,0.83,0.548)$; $G=\text{--}$; $\tau=3494$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:232}\;\ar{وَإِذَا طَلَّقْتُمُ ٱلنِّسَآءَ فَبَلَغْنَ أَجَلَهُنَّ فَلَا تَعْضُلُوهُنَّ أَن يَنكِحْنَ أَزْوَٰجَهُنَّ إِذَا تَرَٰضَوْا۟ بَيْنَهُم بِٱلْمَعْرُوفِ ۗ ذَٰلِكَ يُوعَظُ بِهِۦ مَن كَانَ مِنكُمْ يُؤْمِنُ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ ۗ ذَٰلِكُمْ أَزْكَىٰ لَكُمْ وَأَطْهَرُ ۗ وَٱللَّهُ يَعْلَمُ وَأَنتُمْ لَا تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{طلق}, \ar{ٱلن}, \ar{فبل}, \ar{اجل}, \ar{فلا}, \ar{تعض}, \ar{نكح}, \ar{ازو}, \ar{اذا}, \ar{ترض}, \ar{بين}, \ar{بٱل}, \ar{ذلك}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(33,145,12697)$; $\F{nn}=\F{K}\,(0.514,0.836,0.519)$; $G=\text{--}$; $\tau=4325$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:233}\;\ar{۞ وَٱلْوَٰلِدَٰتُ يُرْضِعْنَ أَوْلَـٰدَهُنَّ حَوْلَيْنِ كَامِلَيْنِ ۖ لِمَنْ أَرَادَ أَن يُتِمَّ ٱلرَّضَاعَةَ ۚ وَعَلَى ٱلْمَوْلُودِ لَهُۥ رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِٱلْمَعْرُوفِ ۚ لَا تُكَلَّفُ نَفْسٌ إِلَّا وُسْعَهَا ۚ لَا تُضَآرَّ وَٰلِدَةٌۢ بِوَلَدِهَا وَلَا مَوْلُودٌ لَّهُۥ بِوَلَدِهِۦ ۚ وَعَلَى ٱلْوَارِثِ مِثْلُ ذَٰلِكَ ۗ فَإِنْ أَرَادَا فِصَالًا عَن تَرَاضٍ مِّنْهُمَا وَتَشَاوُرٍ فَلَا جُنَاحَ عَلَيْهِمَا ۗ وَإِنْ أَرَدتُّمْ أَن تَسْتَرْضِعُوٓا۟ أَوْلَـٰدَكُمْ فَلَا جُنَاحَ عَلَيْكُمْ إِذَا سَلَّمْتُم مَّآ ءَاتَيْتُم بِٱلْمَعْرُوفِ ۗ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلد}, \ar{رضع}, \ar{اول}, \ar{حول}, \ar{كمل}, \ar{لمن}, \ar{ارا}, \ar{يتم}, \ar{ٱلر}, \ar{وعل}, \ar{ٱلم}, \ar{لهۥ}, \ar{رزق}, \ar{كست}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(64,284,21286)$; $\F{nn}=\F{K}\,(0.281,0.692,0.317)$; $G=\text{--}$; $\tau=8844$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:234}\;\ar{وَٱلَّذِينَ يُتَوَفَّوْنَ مِنكُمْ وَيَذَرُونَ أَزْوَٰجًا يَتَرَبَّصْنَ بِأَنفُسِهِنَّ أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا ۖ فَإِذَا بَلَغْنَ أَجَلَهُنَّ فَلَا جُنَاحَ عَلَيْكُمْ فِيمَا فَعَلْنَ فِىٓ أَنفُسِهِنَّ بِٱلْمَعْرُوفِ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{يتو}, \ar{منك}, \ar{ويذ}, \ar{ازو}, \ar{ترب}, \ar{بنف}, \ar{ربع}, \ar{شهر}, \ar{عشر}, \ar{فاذ}, \ar{بلغ}, \ar{اجل}, \ar{فلا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(25,121,9795)$; $\F{nn}=\F{K}\,(0.641,0.806,0.627)$; $G=\text{--}$; $\tau=7795$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:235}\;\ar{وَلَا جُنَاحَ عَلَيْكُمْ فِيمَا عَرَّضْتُم بِهِۦ مِنْ خِطْبَةِ ٱلنِّسَآءِ أَوْ أَكْنَنتُمْ فِىٓ أَنفُسِكُمْ ۚ عَلِمَ ٱللَّهُ أَنَّكُمْ سَتَذْكُرُونَهُنَّ وَلَـٰكِن لَّا تُوَاعِدُوهُنَّ سِرًّا إِلَّآ أَن تَقُولُوا۟ قَوْلًا مَّعْرُوفًا ۚ وَلَا تَعْزِمُوا۟ عُقْدَةَ ٱلنِّكَاحِ حَتَّىٰ يَبْلُغَ ٱلْكِتَـٰبُ أَجَلَهُۥ ۚ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ يَعْلَمُ مَا فِىٓ أَنفُسِكُمْ فَٱحْذَرُوهُ ۚ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ غَفُورٌ حَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولا}, \ar{جنح}, \ar{علي}, \ar{فيم}, \ar{عرض}, \ar{بهۦ}, \ar{خطب}, \ar{ٱلن}, \ar{كنت}, \ar{فيٓ}, \ar{نفس}, \ar{علم}, \ar{ٱله}, \ar{نكم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(47,199,13833)$; $\F{nn}=\F{K}\,(0.709,0.824,0.71)$; $G=\text{--}$; $\tau=5663$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:236}\;\ar{لَّا جُنَاحَ عَلَيْكُمْ إِن طَلَّقْتُمُ ٱلنِّسَآءَ مَا لَمْ تَمَسُّوهُنَّ أَوْ تَفْرِضُوا۟ لَهُنَّ فَرِيضَةً ۚ وَمَتِّعُوهُنَّ عَلَى ٱلْمُوسِعِ قَدَرُهُۥ وَعَلَى ٱلْمُقْتِرِ قَدَرُهُۥ مَتَـٰعًۢا بِٱلْمَعْرُوفِ ۖ حَقًّا عَلَى ٱلْمُحْسِنِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{جنح}, \ar{علي}, \ar{طلق}, \ar{ٱلن}, \ar{تمس}, \ar{تفر}, \ar{لهن}, \ar{فرض}, \ar{متع}, \ar{علي}, \ar{ٱلم}, \ar{قدر}, \ar{وعل}, \ar{ٱلم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(25,110,8189)$; $\F{nn}=\F{K}\,(0.358,0.748,0.372)$; $G=\text{--}$; $\tau=980$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:237}\;\ar{وَإِن طَلَّقْتُمُوهُنَّ مِن قَبْلِ أَن تَمَسُّوهُنَّ وَقَدْ فَرَضْتُمْ لَهُنَّ فَرِيضَةً فَنِصْفُ مَا فَرَضْتُمْ إِلَّآ أَن يَعْفُونَ أَوْ يَعْفُوَا۟ ٱلَّذِى بِيَدِهِۦ عُقْدَةُ ٱلنِّكَاحِ ۚ وَأَن تَعْفُوٓا۟ أَقْرَبُ لِلتَّقْوَىٰ ۚ وَلَا تَنسَوُا۟ ٱلْفَضْلَ بَيْنَكُمْ ۚ إِنَّ ٱللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وان}, \ar{طلق}, \ar{قبل}, \ar{تمس}, \ar{وقد}, \ar{فرض}, \ar{لهن}, \ar{فرض}, \ar{فنص}, \ar{فرض}, \ar{الا}, \ar{يعف}, \ar{يعف}, \ar{ٱلذ}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(35,141,11894)$; $\F{nn}=\F{K}\,(0.718,0.763,0.652)$; $G=\text{--}$; $\tau=3713$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:238}\;\ar{حَـٰفِظُوا۟ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلْوُسْطَىٰ وَقُومُوا۟ لِلَّهِ قَـٰنِتِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{حفظ}, \ar{علي}, \ar{ٱلص}, \ar{ٱلص}, \ar{ٱلس}, \ar{وقو}, \ar{لله}, \ar{قنت} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(8,41,2780)$; $\F{nn}=\F{M}\,(0.778,0.666,0.747)$; $G=\text{--}$; $\tau=10380$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:239}\;\ar{فَإِنْ خِفْتُمْ فَرِجَالًا أَوْ رُكْبَانًا ۖ فَإِذَآ أَمِنتُمْ فَٱذْكُرُوا۟ ٱللَّهَ كَمَا عَلَّمَكُم مَّا لَمْ تَكُونُوا۟ تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فان}, \ar{خفت}, \ar{فرج}, \ar{ركب}, \ar{فاذ}, \ar{منت}, \ar{فٱذ}, \ar{ٱله}, \ar{كما}, \ar{علم}, \ar{تكن}, \ar{تعل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,65,5685)$; $\F{nn}=\F{M}\,(0.767,0.617,0.698)$; $G=\text{--}$; $\tau=10380$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:240}\;\ar{وَٱلَّذِينَ يُتَوَفَّوْنَ مِنكُمْ وَيَذَرُونَ أَزْوَٰجًا وَصِيَّةً لِّأَزْوَٰجِهِم مَّتَـٰعًا إِلَى ٱلْحَوْلِ غَيْرَ إِخْرَاجٍ ۚ فَإِنْ خَرَجْنَ فَلَا جُنَاحَ عَلَيْكُمْ فِى مَا فَعَلْنَ فِىٓ أَنفُسِهِنَّ مِن مَّعْرُوفٍ ۗ وَٱللَّهُ عَزِيزٌ حَكِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{يتو}, \ar{منك}, \ar{ويذ}, \ar{ازو}, \ar{وصي}, \ar{لزج}, \ar{متع}, \ar{الي}, \ar{ٱلح}, \ar{غير}, \ar{خرج}, \ar{فان}, \ar{خرج}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(27,113,8088)$; $\F{nn}=\F{K}\,(0.602,0.859,0.588)$; $G=\text{--}$; $\tau=9865$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:241}\;\ar{وَلِلْمُطَلَّقَـٰتِ مَتَـٰعٌۢ بِٱلْمَعْرُوفِ ۖ حَقًّا عَلَى ٱلْمُتَّقِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{مطل}, \ar{متع}, \ar{بٱل}, \ar{حقا}, \ar{علي}, \ar{ٱلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(6,32,2434)$; $\F{nn}=\F{M}\,(0.747,0.727,0.519)$; $G=\text{--}$; $\tau=9865$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:242}\;\ar{كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمْ ءَايَـٰتِهِۦ لَعَلَّكُمْ تَعْقِلُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كذل}, \ar{يبي}, \ar{ٱله}, \ar{لكم}, \ar{ءته}, \ar{لعل}, \ar{تعق} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(7,31,2261)$; $\F{nn}=\F{M}\,(0.764,0.623,0.598)$; $G=\text{--}$; $\tau=9865$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:243}\;\ar{۞ أَلَمْ تَرَ إِلَى ٱلَّذِينَ خَرَجُوا۟ مِن دِيَـٰرِهِمْ وَهُمْ أُلُوفٌ حَذَرَ ٱلْمَوْتِ فَقَالَ لَهُمُ ٱللَّهُ مُوتُوا۟ ثُمَّ أَحْيَـٰهُمْ ۚ إِنَّ ٱللَّهَ لَذُو فَضْلٍ عَلَى ٱلنَّاسِ وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَشْكُرُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{الم}, \ar{الي}, \ar{ٱلذ}, \ar{خرج}, \ar{دير}, \ar{وهم}, \ar{الو}, \ar{حذر}, \ar{ٱلم}, \ar{فقل}, \ar{لهم}, \ar{ٱله}, \ar{موت}, \ar{احي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(28,104,9225)$; $\F{nn}=\F{K}\,(0.498,0.819,0.525)$; $G=\text{--}$; $\tau=8509$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:244}\;\ar{وَقَـٰتِلُوا۟ فِى سَبِيلِ ٱللَّهِ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ سَمِيعٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قتل}, \ar{سبل}, \ar{ٱله}, \ar{ٱعل}, \ar{ٱله}, \ar{سمع}, \ar{علم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(9,37,1402)$; $\F{nn}=\F{N}\,(0.749,0.6,0.82)$; $G=\text{--}$; $\tau=8509$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:245}\;\ar{مَّن ذَا ٱلَّذِى يُقْرِضُ ٱللَّهَ قَرْضًا حَسَنًا فَيُضَـٰعِفَهُۥ لَهُۥٓ أَضْعَافًا كَثِيرَةً ۚ وَٱللَّهُ يَقْبِضُ وَيَبْصُۜطُ وَإِلَيْهِ تُرْجَعُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{قرض}, \ar{ٱله}, \ar{قرض}, \ar{حسن}, \ar{فضع}, \ar{لهۥ}, \ar{ضعف}, \ar{كثر}, \ar{ٱله}, \ar{قبض}, \ar{بصط}, \ar{وال}, \ar{ترج} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(16,68,8578)$; $\F{nn}=\F{K}\,(0.48,0.771,0.518)$; $G=\text{--}$; $\tau=8509$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:246}\;\ar{أَلَمْ تَرَ إِلَى ٱلْمَلَإِ مِنۢ بَنِىٓ إِسْرَٰٓءِيلَ مِنۢ بَعْدِ مُوسَىٰٓ إِذْ قَالُوا۟ لِنَبِىٍّ لَّهُمُ ٱبْعَثْ لَنَا مَلِكًا نُّقَـٰتِلْ فِى سَبِيلِ ٱللَّهِ ۖ قَالَ هَلْ عَسَيْتُمْ إِن كُتِبَ عَلَيْكُمُ ٱلْقِتَالُ أَلَّا تُقَـٰتِلُوا۟ ۖ قَالُوا۟ وَمَا لَنَآ أَلَّا نُقَـٰتِلَ فِى سَبِيلِ ٱللَّهِ وَقَدْ أُخْرِجْنَا مِن دِيَـٰرِنَا وَأَبْنَآئِنَا ۖ فَلَمَّا كُتِبَ عَلَيْهِمُ ٱلْقِتَالُ تَوَلَّوْا۟ إِلَّا قَلِيلًا مِّنْهُمْ ۗ وَٱللَّهُ عَلِيمٌۢ بِٱلظَّـٰلِمِينَ}\par
+$\Lambda=\langle \F{Interrogative},\ $ $\langle$ \ar{الم}, \ar{الي}, \ar{ٱلم}, \ar{بني}, \ar{سرء}, \ar{بعد}, \ar{موس}, \ar{قال}, \ar{لنب}, \ar{لهم}, \ar{ٱبع}, \ar{لنا}, \ar{ملك}, \ar{نقت}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(54,211,12992)$; $\F{nn}=\F{K}\,(0.567,0.836,0.659)$; $G=\text{--}$; $\tau=3030$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:247}\;\ar{وَقَالَ لَهُمْ نَبِيُّهُمْ إِنَّ ٱللَّهَ قَدْ بَعَثَ لَكُمْ طَالُوتَ مَلِكًا ۚ قَالُوٓا۟ أَنَّىٰ يَكُونُ لَهُ ٱلْمُلْكُ عَلَيْنَا وَنَحْنُ أَحَقُّ بِٱلْمُلْكِ مِنْهُ وَلَمْ يُؤْتَ سَعَةً مِّنَ ٱلْمَالِ ۚ قَالَ إِنَّ ٱللَّهَ ٱصْطَفَىٰهُ عَلَيْكُمْ وَزَادَهُۥ بَسْطَةً فِى ٱلْعِلْمِ وَٱلْجِسْمِ ۖ وَٱللَّهُ يُؤْتِى مُلْكَهُۥ مَن يَشَآءُ ۚ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وقا}, \ar{لهم}, \ar{نبي}, \ar{ٱله}, \ar{بعث}, \ar{لكم}, \ar{طال}, \ar{ملك}, \ar{قال}, \ar{اني}, \ar{يكو}, \ar{ٱلم}, \ar{علي}, \ar{نحن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(43,164,6067)$; $\F{nn}=\F{K}\,(0.614,0.723,0.703)$; $G=\text{--}$; $\tau=2472$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:248}\;\ar{وَقَالَ لَهُمْ نَبِيُّهُمْ إِنَّ ءَايَةَ مُلْكِهِۦٓ أَن يَأْتِيَكُمُ ٱلتَّابُوتُ فِيهِ سَكِينَةٌ مِّن رَّبِّكُمْ وَبَقِيَّةٌ مِّمَّا تَرَكَ ءَالُ مُوسَىٰ وَءَالُ هَـٰرُونَ تَحْمِلُهُ ٱلْمَلَـٰٓئِكَةُ ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَةً لَّكُمْ إِن كُنتُم مُّؤْمِنِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وقا}, \ar{لهم}, \ar{نبي}, \ar{ءاي}, \ar{ملك}, \ar{يات}, \ar{ٱلت}, \ar{فيه}, \ar{سكن}, \ar{ربك}, \ar{بقه}, \ar{مما}, \ar{ترك}, \ar{ءال}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(30,115,6120)$; $\F{nn}=\F{K}\,(0.659,0.759,0.688)$; $G=\text{--}$; $\tau=2439$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:249}\;\ar{فَلَمَّا فَصَلَ طَالُوتُ بِٱلْجُنُودِ قَالَ إِنَّ ٱللَّهَ مُبْتَلِيكُم بِنَهَرٍ فَمَن شَرِبَ مِنْهُ فَلَيْسَ مِنِّى وَمَن لَّمْ يَطْعَمْهُ فَإِنَّهُۥ مِنِّىٓ إِلَّا مَنِ ٱغْتَرَفَ غُرْفَةًۢ بِيَدِهِۦ ۚ فَشَرِبُوا۟ مِنْهُ إِلَّا قَلِيلًا مِّنْهُمْ ۚ فَلَمَّا جَاوَزَهُۥ هُوَ وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ قَالُوا۟ لَا طَاقَةَ لَنَا ٱلْيَوْمَ بِجَالُوتَ وَجُنُودِهِۦ ۚ قَالَ ٱلَّذِينَ يَظُنُّونَ أَنَّهُم مُّلَـٰقُوا۟ ٱللَّهِ كَم مِّن فِئَةٍ قَلِيلَةٍ غَلَبَتْ فِئَةً كَثِيرَةًۢ بِإِذْنِ ٱللَّهِ ۗ وَٱللَّهُ مَعَ ٱلصَّـٰبِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فلم}, \ar{فصل}, \ar{طال}, \ar{بٱل}, \ar{قال}, \ar{ٱله}, \ar{مبت}, \ar{بنه}, \ar{فمن}, \ar{شرب}, \ar{منه}, \ar{فلس}, \ar{مني}, \ar{ومن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(60,240,16160)$; $\F{nn}=\F{K}\,(0.35,0.739,0.412)$; $G=\text{--}$; $\tau=2563$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:250}\;\ar{وَلَمَّا بَرَزُوا۟ لِجَالُوتَ وَجُنُودِهِۦ قَالُوا۟ رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ولم}, \ar{برز}, \ar{لجل}, \ar{جند}, \ar{قال}, \ar{ربن}, \ar{فرغ}, \ar{علي}, \ar{صبر}, \ar{وثب}, \ar{قدم}, \ar{ٱنص}, \ar{علي}, \ar{ٱلق}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,76,5144)$; $\F{nn}=\F{M}\,(0.646,0.575,0.611)$; $G=\text{--}$; $\tau=3879$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:251}\;\ar{فَهَزَمُوهُم بِإِذْنِ ٱللَّهِ وَقَتَلَ دَاوُۥدُ جَالُوتَ وَءَاتَىٰهُ ٱللَّهُ ٱلْمُلْكَ وَٱلْحِكْمَةَ وَعَلَّمَهُۥ مِمَّا يَشَآءُ ۗ وَلَوْلَا دَفْعُ ٱللَّهِ ٱلنَّاسَ بَعْضَهُم بِبَعْضٍ لَّفَسَدَتِ ٱلْأَرْضُ وَلَـٰكِنَّ ٱللَّهَ ذُو فَضْلٍ عَلَى ٱلْعَـٰلَمِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فهز}, \ar{بذن}, \ar{ٱله}, \ar{قتل}, \ar{دۥد}, \ar{جال}, \ar{ءته}, \ar{ٱله}, \ar{ٱلم}, \ar{ٱلح}, \ar{علم}, \ar{مما}, \ar{يشا}, \ar{ولو}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(27,121,9218)$; $\F{nn}=\F{N}\,(0.609,0.604,0.78)$; $G=\text{--}$; $\tau=3879$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:252}\;\ar{تِلْكَ ءَايَـٰتُ ٱللَّهِ نَتْلُوهَا عَلَيْكَ بِٱلْحَقِّ ۚ وَإِنَّكَ لَمِنَ ٱلْمُرْسَلِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{تلك}, \ar{ءاي}, \ar{ٱله}, \ar{نتل}, \ar{علك}, \ar{بٱل}, \ar{وان}, \ar{لمن}, \ar{ٱلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(9,41,2309)$; $\F{nn}=\F{M}\,(0.74,0.586,0.677)$; $G=\text{--}$; $\tau=3879$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:253}\;\ar{۞ تِلْكَ ٱلرُّسُلُ فَضَّلْنَا بَعْضَهُمْ عَلَىٰ بَعْضٍ ۘ مِّنْهُم مَّن كَلَّمَ ٱللَّهُ ۖ وَرَفَعَ بَعْضَهُمْ دَرَجَـٰتٍ ۚ وَءَاتَيْنَا عِيسَى ٱبْنَ مَرْيَمَ ٱلْبَيِّنَـٰتِ وَأَيَّدْنَـٰهُ بِرُوحِ ٱلْقُدُسِ ۗ وَلَوْ شَآءَ ٱللَّهُ مَا ٱقْتَتَلَ ٱلَّذِينَ مِنۢ بَعْدِهِم مِّنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَـٰتُ وَلَـٰكِنِ ٱخْتَلَفُوا۟ فَمِنْهُم مَّنْ ءَامَنَ وَمِنْهُم مَّن كَفَرَ ۚ وَلَوْ شَآءَ ٱللَّهُ مَا ٱقْتَتَلُوا۟ وَلَـٰكِنَّ ٱللَّهَ يَفْعَلُ مَا يُرِيدُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{تلك}, \ar{ٱلر}, \ar{فضل}, \ar{بعض}, \ar{علي}, \ar{بعض}, \ar{منه}, \ar{كلم}, \ar{ٱله}, \ar{رفع}, \ar{بعض}, \ar{درج}, \ar{وءا}, \ar{عيس}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(52,206,15536)$; $\F{nn}=\F{K}\,(0.54,0.802,0.614)$; $G=\text{--}$; $\tau=3679$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:254}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَنفِقُوا۟ مِمَّا رَزَقْنَـٰكُم مِّن قَبْلِ أَن يَأْتِىَ يَوْمٌ لَّا بَيْعٌ فِيهِ وَلَا خُلَّةٌ وَلَا شَفَـٰعَةٌ ۗ وَٱلْكَـٰفِرُونَ هُمُ ٱلظَّـٰلِمُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{نفق}, \ar{مما}, \ar{رزق}, \ar{قبل}, \ar{يات}, \ar{يوم}, \ar{بيع}, \ar{فيه}, \ar{ولا}, \ar{خله}, \ar{ولا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(21,83,5270)$; $\F{nn}=\F{M}\,(0.624,0.491,0.481)$; $G=\text{--}$; $\tau=1713$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:255}\;\ar{ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱله}, \ar{اله}, \ar{الا}, \ar{ٱلح}, \ar{ٱلق}, \ar{تخذ}, \ar{سنه}, \ar{ولا}, \ar{نوم}, \ar{لهۥ}, \ar{ٱلس}, \ar{وما}, \ar{ٱلر}, \ar{ٱلذ}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(50,184,13671)$; $\F{nn}=\F{K}\,(0.599,0.821,0.664)$; $G=\text{--}$; $\tau=15012$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:256}\;\ar{لَآ إِكْرَاهَ فِى ٱلدِّينِ ۖ قَد تَّبَيَّنَ ٱلرُّشْدُ مِنَ ٱلْغَىِّ ۚ فَمَن يَكْفُرْ بِٱلطَّـٰغُوتِ وَيُؤْمِنۢ بِٱللَّهِ فَقَدِ ٱسْتَمْسَكَ بِٱلْعُرْوَةِ ٱلْوُثْقَىٰ لَا ٱنفِصَامَ لَهَا ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كره}, \ar{ٱلد}, \ar{تبن}, \ar{ٱلر}, \ar{ٱلغ}, \ar{فمن}, \ar{كفر}, \ar{بٱل}, \ar{ؤمن}, \ar{بٱل}, \ar{فقد}, \ar{ٱست}, \ar{بٱل}, \ar{ٱلث}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,101,7240)$; $\F{nn}=\F{N}\,(0.765,0.605,0.776)$; $G=\text{--}$; $\tau=6167$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:257}\;\ar{ٱللَّهُ وَلِىُّ ٱلَّذِينَ ءَامَنُوا۟ يُخْرِجُهُم مِّنَ ٱلظُّلُمَـٰتِ إِلَى ٱلنُّورِ ۖ وَٱلَّذِينَ كَفَرُوٓا۟ أَوْلِيَآؤُهُمُ ٱلطَّـٰغُوتُ يُخْرِجُونَهُم مِّنَ ٱلنُّورِ إِلَى ٱلظُّلُمَـٰتِ ۗ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱله}, \ar{ولي}, \ar{ٱلذ}, \ar{ءمن}, \ar{خرج}, \ar{ٱلظ}, \ar{الي}, \ar{ٱلن}, \ar{ٱلذ}, \ar{كفر}, \ar{اول}, \ar{ٱلط}, \ar{خرج}, \ar{ٱلن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,114,10342)$; $\F{nn}=\F{M}\,(0.658,0.538,0.636)$; $G=\text{--}$; $\tau=1693$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:258}\;\ar{أَلَمْ تَرَ إِلَى ٱلَّذِى حَآجَّ إِبْرَٰهِـۧمَ فِى رَبِّهِۦٓ أَنْ ءَاتَىٰهُ ٱللَّهُ ٱلْمُلْكَ إِذْ قَالَ إِبْرَٰهِـۧمُ رَبِّىَ ٱلَّذِى يُحْىِۦ وَيُمِيتُ قَالَ أَنَا۠ أُحْىِۦ وَأُمِيتُ ۖ قَالَ إِبْرَٰهِـۧمُ فَإِنَّ ٱللَّهَ يَأْتِى بِٱلشَّمْسِ مِنَ ٱلْمَشْرِقِ فَأْتِ بِهَا مِنَ ٱلْمَغْرِبِ فَبُهِتَ ٱلَّذِى كَفَرَ ۗ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّـٰلِمِينَ}\par
+$\Lambda=\langle \F{Interrogative},\ $ $\langle$ \ar{الم}, \ar{الي}, \ar{ٱلذ}, \ar{حاج}, \ar{ابر}, \ar{ربه}, \ar{ءته}, \ar{ٱله}, \ar{ٱلم}, \ar{قال}, \ar{ابر}, \ar{ربي}, \ar{ٱلذ}, \ar{يحي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(43,161,12792)$; $\F{nn}=\F{K}\,(0.484,0.802,0.543)$; $G=\text{--}$; $\tau=4621$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:259}\;\ar{أَوْ كَٱلَّذِى مَرَّ عَلَىٰ قَرْيَةٍ وَهِىَ خَاوِيَةٌ عَلَىٰ عُرُوشِهَا قَالَ أَنَّىٰ يُحْىِۦ هَـٰذِهِ ٱللَّهُ بَعْدَ مَوْتِهَا ۖ فَأَمَاتَهُ ٱللَّهُ مِا۟ئَةَ عَامٍ ثُمَّ بَعَثَهُۥ ۖ قَالَ كَمْ لَبِثْتَ ۖ قَالَ لَبِثْتُ يَوْمًا أَوْ بَعْضَ يَوْمٍ ۖ قَالَ بَل لَّبِثْتَ مِا۟ئَةَ عَامٍ فَٱنظُرْ إِلَىٰ طَعَامِكَ وَشَرَابِكَ لَمْ يَتَسَنَّهْ ۖ وَٱنظُرْ إِلَىٰ حِمَارِكَ وَلِنَجْعَلَكَ ءَايَةً لِّلنَّاسِ ۖ وَٱنظُرْ إِلَى ٱلْعِظَامِ كَيْفَ نُنشِزُهَا ثُمَّ نَكْسُوهَا لَحْمًا ۚ فَلَمَّا تَبَيَّنَ لَهُۥ قَالَ أَعْلَمُ أَنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كٱل}, \ar{علي}, \ar{قره}, \ar{وهي}, \ar{خاو}, \ar{علي}, \ar{عرش}, \ar{قال}, \ar{اني}, \ar{يحي}, \ar{هذه}, \ar{ٱله}, \ar{بعد}, \ar{مته}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(67,249,20355)$; $\F{nn}=\F{K}\,(0.304,0.702,0.348)$; $G=\text{--}$; $\tau=4546$,\ $\chi=5$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:260}\;\ar{وَإِذْ قَالَ إِبْرَٰهِـۧمُ رَبِّ أَرِنِى كَيْفَ تُحْىِ ٱلْمَوْتَىٰ ۖ قَالَ أَوَلَمْ تُؤْمِن ۖ قَالَ بَلَىٰ وَلَـٰكِن لِّيَطْمَئِنَّ قَلْبِى ۖ قَالَ فَخُذْ أَرْبَعَةً مِّنَ ٱلطَّيْرِ فَصُرْهُنَّ إِلَيْكَ ثُمَّ ٱجْعَلْ عَلَىٰ كُلِّ جَبَلٍ مِّنْهُنَّ جُزْءًا ثُمَّ ٱدْعُهُنَّ يَأْتِينَكَ سَعْيًا ۚ وَٱعْلَمْ أَنَّ ٱللَّهَ عَزِيزٌ حَكِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{واذ}, \ar{قال}, \ar{ابر}, \ar{ارن}, \ar{كيف}, \ar{تحي}, \ar{ٱلم}, \ar{قال}, \ar{اول}, \ar{تؤم}, \ar{قال}, \ar{بلي}, \ar{لكن}, \ar{لطم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(39,145,9187)$; $\F{nn}=\F{M}\,(0.643,0.534,0.601)$; $G=\text{--}$; $\tau=4393$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:261}\;\ar{مَّثَلُ ٱلَّذِينَ يُنفِقُونَ أَمْوَٰلَهُمْ فِى سَبِيلِ ٱللَّهِ كَمَثَلِ حَبَّةٍ أَنۢبَتَتْ سَبْعَ سَنَابِلَ فِى كُلِّ سُنۢبُلَةٍ مِّا۟ئَةُ حَبَّةٍ ۗ وَٱللَّهُ يُضَـٰعِفُ لِمَن يَشَآءُ ۗ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{مثل}, \ar{ٱلذ}, \ar{نفق}, \ar{امو}, \ar{سبل}, \ar{ٱله}, \ar{كمث}, \ar{حبه}, \ar{نبت}, \ar{سبع}, \ar{سنب}, \ar{سنب}, \ar{مئه}, \ar{حبه}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,94,5950)$; $\F{nn}=\F{N}\,(0.695,0.578,0.75)$; $G=\text{--}$; $\tau=3147$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:262}\;\ar{ٱلَّذِينَ يُنفِقُونَ أَمْوَٰلَهُمْ فِى سَبِيلِ ٱللَّهِ ثُمَّ لَا يُتْبِعُونَ مَآ أَنفَقُوا۟ مَنًّا وَلَآ أَذًى ۙ لَّهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ٱلذ}, \ar{نفق}, \ar{امو}, \ar{سبل}, \ar{ٱله}, \ar{تبع}, \ar{نفق}, \ar{منا}, \ar{ولا}, \ar{اذي}, \ar{لهم}, \ar{اجر}, \ar{عند}, \ar{ربه}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(24,91,5480)$; $\F{nn}=\F{N}\,(0.666,0.637,0.743)$; $G=\text{--}$; $\tau=4393$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:263}\;\ar{۞ قَوْلٌ مَّعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِّن صَدَقَةٍ يَتْبَعُهَآ أَذًى ۗ وَٱللَّهُ غَنِىٌّ حَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{قول}, \ar{معر}, \ar{مغف}, \ar{خير}, \ar{صدق}, \ar{تبع}, \ar{اذي}, \ar{ٱله}, \ar{غني}, \ar{حلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,44,5381)$; $\F{nn}=\F{K}\,(0.604,0.806,0.586)$; $G=\text{--}$; $\tau=4393$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:264}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُبْطِلُوا۟ صَدَقَـٰتِكُم بِٱلْمَنِّ وَٱلْأَذَىٰ كَٱلَّذِى يُنفِقُ مَالَهُۥ رِئَآءَ ٱلنَّاسِ وَلَا يُؤْمِنُ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ ۖ فَمَثَلُهُۥ كَمَثَلِ صَفْوَانٍ عَلَيْهِ تُرَابٌ فَأَصَابَهُۥ وَابِلٌ فَتَرَكَهُۥ صَلْدًا ۖ لَّا يَقْدِرُونَ عَلَىٰ شَىْءٍ مِّمَّا كَسَبُوا۟ ۗ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلْكَـٰفِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{تبط}, \ar{صدق}, \ar{بٱل}, \ar{ٱلذ}, \ar{كٱل}, \ar{نفق}, \ar{مله}, \ar{رئء}, \ar{ٱلن}, \ar{ولا}, \ar{ؤمن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(38,172,10418)$; $\F{nn}=\F{K}\,(0.595,0.85,0.678)$; $G=\text{--}$; $\tau=4393$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:265}\;\ar{وَمَثَلُ ٱلَّذِينَ يُنفِقُونَ أَمْوَٰلَهُمُ ٱبْتِغَآءَ مَرْضَاتِ ٱللَّهِ وَتَثْبِيتًا مِّنْ أَنفُسِهِمْ كَمَثَلِ جَنَّةٍۭ بِرَبْوَةٍ أَصَابَهَا وَابِلٌ فَـَٔاتَتْ أُكُلَهَا ضِعْفَيْنِ فَإِن لَّمْ يُصِبْهَا وَابِلٌ فَطَلٌّ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{مثل}, \ar{ٱلذ}, \ar{نفق}, \ar{امو}, \ar{ٱبت}, \ar{مرض}, \ar{ٱله}, \ar{تثب}, \ar{نفس}, \ar{كمث}, \ar{جنه}, \ar{برب}, \ar{صبه}, \ar{واب}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(27,122,10772)$; $\F{nn}=\F{N}\,(0.687,0.599,0.792)$; $G=\text{--}$; $\tau=1699$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:266}\;\ar{أَيَوَدُّ أَحَدُكُمْ أَن تَكُونَ لَهُۥ جَنَّةٌ مِّن نَّخِيلٍ وَأَعْنَابٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ لَهُۥ فِيهَا مِن كُلِّ ٱلثَّمَرَٰتِ وَأَصَابَهُ ٱلْكِبَرُ وَلَهُۥ ذُرِّيَّةٌ ضُعَفَآءُ فَأَصَابَهَآ إِعْصَارٌ فِيهِ نَارٌ فَٱحْتَرَقَتْ ۗ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمُ ٱلْـَٔايَـٰتِ لَعَلَّكُمْ تَتَفَكَّرُونَ}\par
+$\Lambda=\langle \F{Interrogative},\ $ $\langle$ \ar{ايو}, \ar{احد}, \ar{تكن}, \ar{لهۥ}, \ar{جنه}, \ar{نخل}, \ar{عنب}, \ar{تجر}, \ar{تحت}, \ar{ٱلن}, \ar{لهۥ}, \ar{فيه}, \ar{ٱلث}, \ar{صبه}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(35,145,11999)$; $\F{nn}=\F{K}\,(0.464,0.787,0.456)$; $G=\text{--}$; $\tau=4270$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:267}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَنفِقُوا۟ مِن طَيِّبَـٰتِ مَا كَسَبْتُمْ وَمِمَّآ أَخْرَجْنَا لَكُم مِّنَ ٱلْأَرْضِ ۖ وَلَا تَيَمَّمُوا۟ ٱلْخَبِيثَ مِنْهُ تُنفِقُونَ وَلَسْتُم بِـَٔاخِذِيهِ إِلَّآ أَن تُغْمِضُوا۟ فِيهِ ۚ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ غَنِىٌّ حَمِيدٌ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{نفق}, \ar{طيب}, \ar{كسب}, \ar{ومم}, \ar{خرج}, \ar{لكم}, \ar{ٱلر}, \ar{ولا}, \ar{تيم}, \ar{ٱلخ}, \ar{منه}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(29,124,12513)$; $\F{nn}=\F{M}\,(0.732,0.725,0.625)$; $G=\text{--}$; $\tau=8288$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:268}\;\ar{ٱلشَّيْطَـٰنُ يَعِدُكُمُ ٱلْفَقْرَ وَيَأْمُرُكُم بِٱلْفَحْشَآءِ ۖ وَٱللَّهُ يَعِدُكُم مَّغْفِرَةً مِّنْهُ وَفَضْلًا ۗ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلش}, \ar{يعد}, \ar{ٱلف}, \ar{ويا}, \ar{بٱل}, \ar{ٱله}, \ar{يعد}, \ar{مغف}, \ar{منه}, \ar{فضل}, \ar{ٱله}, \ar{وسع}, \ar{علم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,66,4606)$; $\F{nn}=\F{M}\,(0.816,0.663,0.725)$; $G=\text{--}$; $\tau=8288$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:269}\;\ar{يُؤْتِى ٱلْحِكْمَةَ مَن يَشَآءُ ۚ وَمَن يُؤْتَ ٱلْحِكْمَةَ فَقَدْ أُوتِىَ خَيْرًا كَثِيرًا ۗ وَمَا يَذَّكَّرُ إِلَّآ أُو۟لُوا۟ ٱلْأَلْبَـٰبِ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يؤت}, \ar{ٱلح}, \ar{يشا}, \ar{ومن}, \ar{يؤت}, \ar{ٱلح}, \ar{فقد}, \ar{اوت}, \ar{خير}, \ar{كثر}, \ar{وما}, \ar{ذكر}, \ar{الا}, \ar{اول}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(16,65,4810)$; $\F{nn}=\F{M}\,(0.618,0.421,0.543)$; $G=\text{--}$; $\tau=8288$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:270}\;\ar{وَمَآ أَنفَقْتُم مِّن نَّفَقَةٍ أَوْ نَذَرْتُم مِّن نَّذْرٍ فَإِنَّ ٱللَّهَ يَعْلَمُهُۥ ۗ وَمَا لِلظَّـٰلِمِينَ مِنْ أَنصَارٍ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وما}, \ar{نفق}, \ar{نفق}, \ar{نذر}, \ar{نذر}, \ar{فان}, \ar{ٱله}, \ar{علم}, \ar{وما}, \ar{لظل}, \ar{نصر} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,56,5401)$; $\F{nn}=\F{K}\,(0.637,0.824,0.614)$; $G=\text{--}$; $\tau=3544$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:271}\;\ar{إِن تُبْدُوا۟ ٱلصَّدَقَـٰتِ فَنِعِمَّا هِىَ ۖ وَإِن تُخْفُوهَا وَتُؤْتُوهَا ٱلْفُقَرَآءَ فَهُوَ خَيْرٌ لَّكُمْ ۚ وَيُكَفِّرُ عَنكُم مِّن سَيِّـَٔاتِكُمْ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{تبد}, \ar{ٱلص}, \ar{فنع}, \ar{وان}, \ar{تخف}, \ar{تؤت}, \ar{ٱلف}, \ar{فهو}, \ar{خير}, \ar{لكم}, \ar{كفر}, \ar{عنك}, \ar{سئ}, \ar{ٱله}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(20,87,7362)$; $\F{nn}=\F{M}\,(0.794,0.629,0.709)$; $G=\text{--}$; $\tau=3544$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:272}\;\ar{۞ لَّيْسَ عَلَيْكَ هُدَىٰهُمْ وَلَـٰكِنَّ ٱللَّهَ يَهْدِى مَن يَشَآءُ ۗ وَمَا تُنفِقُوا۟ مِنْ خَيْرٍ فَلِأَنفُسِكُمْ ۚ وَمَا تُنفِقُونَ إِلَّا ٱبْتِغَآءَ وَجْهِ ٱللَّهِ ۚ وَمَا تُنفِقُوا۟ مِنْ خَيْرٍ يُوَفَّ إِلَيْكُمْ وَأَنتُمْ لَا تُظْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ليس}, \ar{علك}, \ar{هدي}, \ar{لكن}, \ar{ٱله}, \ar{يهد}, \ar{يشا}, \ar{وما}, \ar{تنف}, \ar{خير}, \ar{فلن}, \ar{وما}, \ar{تنف}, \ar{الا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(28,112,8827)$; $\F{nn}=\F{K}\,(0.463,0.785,0.458)$; $G=\text{--}$; $\tau=10121$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:273}\;\ar{لِلْفُقَرَآءِ ٱلَّذِينَ أُحْصِرُوا۟ فِى سَبِيلِ ٱللَّهِ لَا يَسْتَطِيعُونَ ضَرْبًا فِى ٱلْأَرْضِ يَحْسَبُهُمُ ٱلْجَاهِلُ أَغْنِيَآءَ مِنَ ٱلتَّعَفُّفِ تَعْرِفُهُم بِسِيمَـٰهُمْ لَا يَسْـَٔلُونَ ٱلنَّاسَ إِلْحَافًا ۗ وَمَا تُنفِقُوا۟ مِنْ خَيْرٍ فَإِنَّ ٱللَّهَ بِهِۦ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لفق}, \ar{ٱلذ}, \ar{حصر}, \ar{سبل}, \ar{ٱله}, \ar{ستط}, \ar{ضرب}, \ar{ٱلر}, \ar{حسب}, \ar{ٱلج}, \ar{غنء}, \ar{ٱلت}, \ar{تعر}, \ar{بسم}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(30,132,9917)$; $\F{nn}=\F{N}\,(0.648,0.56,0.724)$; $G=\text{--}$; $\tau=10121$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:274}\;\ar{ٱلَّذِينَ يُنفِقُونَ أَمْوَٰلَهُم بِٱلَّيْلِ وَٱلنَّهَارِ سِرًّا وَعَلَانِيَةً فَلَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{نفق}, \ar{امو}, \ar{بٱل}, \ar{ٱلن}, \ar{سرا}, \ar{علن}, \ar{فله}, \ar{اجر}, \ar{عند}, \ar{ربه}, \ar{ولا}, \ar{خوف}, \ar{علي}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,77,3874)$; $\F{nn}=\F{M}\,(0.771,0.669,0.767)$; $G=\text{--}$; $\tau=10121$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:275}\;\ar{ٱلَّذِينَ يَأْكُلُونَ ٱلرِّبَوٰا۟ لَا يَقُومُونَ إِلَّا كَمَا يَقُومُ ٱلَّذِى يَتَخَبَّطُهُ ٱلشَّيْطَـٰنُ مِنَ ٱلْمَسِّ ۚ ذَٰلِكَ بِأَنَّهُمْ قَالُوٓا۟ إِنَّمَا ٱلْبَيْعُ مِثْلُ ٱلرِّبَوٰا۟ ۗ وَأَحَلَّ ٱللَّهُ ٱلْبَيْعَ وَحَرَّمَ ٱلرِّبَوٰا۟ ۚ فَمَن جَآءَهُۥ مَوْعِظَةٌ مِّن رَّبِّهِۦ فَٱنتَهَىٰ فَلَهُۥ مَا سَلَفَ وَأَمْرُهُۥٓ إِلَى ٱللَّهِ ۖ وَمَنْ عَادَ فَأُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{ياك}, \ar{ٱلر}, \ar{يقو}, \ar{الا}, \ar{كما}, \ar{يقو}, \ar{ٱلذ}, \ar{تخب}, \ar{ٱلش}, \ar{ٱلم}, \ar{ذلك}, \ar{بان}, \ar{قال}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(45,186,11008)$; $\F{nn}=\F{K}\,(0.44,0.784,0.501)$; $G=\text{--}$; $\tau=10387$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:276}\;\ar{يَمْحَقُ ٱللَّهُ ٱلرِّبَوٰا۟ وَيُرْبِى ٱلصَّدَقَـٰتِ ۗ وَٱللَّهُ لَا يُحِبُّ كُلَّ كَفَّارٍ أَثِيمٍ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{محق}, \ar{ٱله}, \ar{ٱلر}, \ar{وير}, \ar{ٱلص}, \ar{ٱله}, \ar{يحب}, \ar{كفر}, \ar{اثي} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(11,45,2342)$; $\F{nn}=\F{N}\,(0.533,0.491,0.611)$; $G=\text{--}$; $\tau=3675$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:277}\;\ar{إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَأَقَامُوا۟ ٱلصَّلَوٰةَ وَءَاتَوُا۟ ٱلزَّكَوٰةَ لَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱلذ}, \ar{ءمن}, \ar{عمل}, \ar{ٱلص}, \ar{واق}, \ar{ٱلص}, \ar{وءا}, \ar{ٱلز}, \ar{لهم}, \ar{اجر}, \ar{عند}, \ar{ربه}, \ar{ولا}, \ar{خوف}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(19,87,4240)$; $\F{nn}=\F{N}\,(0.703,0.699,0.786)$; $G=\text{--}$; $\tau=3675$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:278}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَذَرُوا۟ مَا بَقِىَ مِنَ ٱلرِّبَوٰٓا۟ إِن كُنتُم مُّؤْمِنِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{ٱتق}, \ar{ٱله}, \ar{وذر}, \ar{بقي}, \ar{ٱلر}, \ar{كنت}, \ar{مؤم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(13,55,3644)$; $\F{nn}=\F{M}\,(0.839,0.688,0.765)$; $G=\text{--}$; $\tau=9923$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:279}\;\ar{فَإِن لَّمْ تَفْعَلُوا۟ فَأْذَنُوا۟ بِحَرْبٍ مِّنَ ٱللَّهِ وَرَسُولِهِۦ ۖ وَإِن تُبْتُمْ فَلَكُمْ رُءُوسُ أَمْوَٰلِكُمْ لَا تَظْلِمُونَ وَلَا تُظْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{فان}, \ar{تفع}, \ar{فذن}, \ar{بحر}, \ar{ٱله}, \ar{رسل}, \ar{وان}, \ar{تبت}, \ar{فلك}, \ar{رءس}, \ar{امو}, \ar{تظل}, \ar{ولا}, \ar{تظل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(17,71,6694)$; $\F{nn}=\F{K}\,(0.745,0.885,0.741)$; $G=\text{--}$; $\tau=9923$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:280}\;\ar{وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ ۚ وَأَن تَصَدَّقُوا۟ خَيْرٌ لَّكُمْ ۖ إِن كُنتُمْ تَعْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وان}, \ar{كان}, \ar{عسر}, \ar{فنظ}, \ar{الي}, \ar{مسر}, \ar{وان}, \ar{تصد}, \ar{خير}, \ar{لكم}, \ar{كنت}, \ar{تعل} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(14,52,5475)$; $\F{nn}=\F{M}\,(0.704,0.512,0.508)$; $G=\text{--}$; $\tau=9923$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:281}\;\ar{وَٱتَّقُوا۟ يَوْمًا تُرْجَعُونَ فِيهِ إِلَى ٱللَّهِ ۖ ثُمَّ تُوَفَّىٰ كُلُّ نَفْسٍ مَّا كَسَبَتْ وَهُمْ لَا يُظْلَمُونَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{ٱتق}, \ar{يوم}, \ar{ترج}, \ar{فيه}, \ar{الي}, \ar{ٱله}, \ar{توف}, \ar{نفس}, \ar{كسب}, \ar{وهم}, \ar{ظلم} $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(15,54,4419)$; $\F{nn}=\F{N}\,(0.591,0.53,0.647)$; $G=\text{--}$; $\tau=9923$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:282}\;\ar{يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰٓ أَجَلٍ مُّسَمًّى فَٱكْتُبُوهُ ۚ وَلْيَكْتُب بَّيْنَكُمْ كَاتِبٌۢ بِٱلْعَدْلِ ۚ وَلَا يَأْبَ كَاتِبٌ أَن يَكْتُبَ كَمَا عَلَّمَهُ ٱللَّهُ ۚ فَلْيَكْتُبْ وَلْيُمْلِلِ ٱلَّذِى عَلَيْهِ ٱلْحَقُّ وَلْيَتَّقِ ٱللَّهَ رَبَّهُۥ وَلَا يَبْخَسْ مِنْهُ شَيْـًٔا ۚ فَإِن كَانَ ٱلَّذِى عَلَيْهِ ٱلْحَقُّ سَفِيهًا أَوْ ضَعِيفًا أَوْ لَا يَسْتَطِيعُ أَن يُمِلَّ هُوَ فَلْيُمْلِلْ وَلِيُّهُۥ بِٱلْعَدْلِ ۚ وَٱسْتَشْهِدُوا۟ شَهِيدَيْنِ مِن رِّجَالِكُمْ ۖ فَإِن لَّمْ يَكُونَا رَجُلَيْنِ فَرَجُلٌ وَٱمْرَأَتَانِ مِمَّن تَرْضَوْنَ مِنَ ٱلشُّهَدَآءِ أَن تَضِلَّ إِحْدَىٰهُمَا فَتُذَكِّرَ إِحْدَىٰهُمَا ٱلْأُخْرَىٰ ۚ وَلَا يَأْبَ ٱلشُّهَدَآءُ إِذَا مَا دُعُوا۟ ۚ وَلَا تَسْـَٔمُوٓا۟ أَن تَكْتُبُوهُ صَغِيرًا أَوْ كَبِيرًا إِلَىٰٓ أَجَلِهِۦ ۚ ذَٰلِكُمْ أَقْسَطُ عِندَ ٱللَّهِ وَأَقْوَمُ لِلشَّهَـٰدَةِ وَأَدْنَىٰٓ أَلَّا تَرْتَابُوٓا۟ ۖ إِلَّآ أَن تَكُونَ تِجَـٰرَةً حَاضِرَةً تُدِيرُونَهَا بَيْنَكُمْ فَلَيْسَ عَلَيْكُمْ جُنَاحٌ أَلَّا تَكْتُبُوهَا ۗ وَأَشْهِدُوٓا۟ إِذَا تَبَايَعْتُمْ ۚ وَلَا يُضَآرَّ كَاتِبٌ وَلَا شَهِيدٌ ۚ وَإِن تَفْعَلُوا۟ فَإِنَّهُۥ فُسُوقٌۢ بِكُمْ ۗ وَٱتَّقُوا۟ ٱللَّهَ ۖ وَيُعَلِّمُكُمُ ٱللَّهُ ۗ وَٱللَّهُ بِكُلِّ شَىْءٍ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{يٓا}, \ar{ٱلذ}, \ar{ءمن}, \ar{اذا}, \ar{تدن}, \ar{بدن}, \ar{الي}, \ar{اجل}, \ar{مسم}, \ar{فٱك}, \ar{لكت}, \ar{بين}, \ar{كتب}, \ar{بٱل}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(128,547,39232)$; $\F{nn}=\F{K}\,(0.478,0.809,0.533)$; $G=\text{--}$; $\tau=15482$,\ $\chi=2$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:283}\;\ar{۞ وَإِن كُنتُمْ عَلَىٰ سَفَرٍ وَلَمْ تَجِدُوا۟ كَاتِبًا فَرِهَـٰنٌ مَّقْبُوضَةٌ ۖ فَإِنْ أَمِنَ بَعْضُكُم بَعْضًا فَلْيُؤَدِّ ٱلَّذِى ٱؤْتُمِنَ أَمَـٰنَتَهُۥ وَلْيَتَّقِ ٱللَّهَ رَبَّهُۥ ۗ وَلَا تَكْتُمُوا۟ ٱلشَّهَـٰدَةَ ۚ وَمَن يَكْتُمْهَا فَإِنَّهُۥٓ ءَاثِمٌ قَلْبُهُۥ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ عَلِيمٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{وان}, \ar{كنت}, \ar{علي}, \ar{سفر}, \ar{ولم}, \ar{تجد}, \ar{كتب}, \ar{فره}, \ar{مقب}, \ar{فان}, \ar{امن}, \ar{بعض}, \ar{بعض}, \ar{فلؤ}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(32,136,11426)$; $\F{nn}=\F{K}\,(0.319,0.71,0.337)$; $G=\text{--}$; $\tau=3560$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:284}\;\ar{لِّلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ وَإِن تُبْدُوا۟ مَا فِىٓ أَنفُسِكُمْ أَوْ تُخْفُوهُ يُحَاسِبْكُم بِهِ ٱللَّهُ ۖ فَيَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ ۗ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{لله}, \ar{ٱلس}, \ar{وما}, \ar{ٱلر}, \ar{وان}, \ar{تبد}, \ar{فيٓ}, \ar{نفس}, \ar{تخف}, \ar{حسب}, \ar{ٱله}, \ar{فغف}, \ar{لمن}, \ar{يشا}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(28,101,7915)$; $\F{nn}=\F{N}\,(0.704,0.601,0.726)$; $G=\text{--}$; $\tau=7631$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:285}\;\ar{ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ}\par
+$\Lambda=\langle \F{Directive},\ $ $\langle$ \ar{ءمن}, \ar{ٱلر}, \ar{بما}, \ar{نزل}, \ar{الي}, \ar{ربه}, \ar{ٱلم}, \ar{ءمن}, \ar{بٱل}, \ar{ملئ}, \ar{كتب}, \ar{رسل}, \ar{نفر}, \ar{بين}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(27,119,6042)$; $\F{nn}=\F{K}\,(0.401,0.761,0.442)$; $G=\text{--}$; $\tau=8678$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\noindent\textbf{2:286}\;\ar{لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ}\par
+$\Lambda=\langle \F{Assertive},\ $ $\langle$ \ar{كلف}, \ar{ٱله}, \ar{نفس}, \ar{الا}, \ar{سعه}, \ar{لها}, \ar{كسب}, \ar{عله}, \ar{ٱكت}, \ar{ربن}, \ar{تؤخ}, \ar{نسي}, \ar{اخط}, \ar{ربن}, \dots $\rangle$ $\rangle$\,{\tiny[derived]}\par
+$S=(49,195,12863)$; $\F{nn}=\F{N}\,(0.616,0.581,0.682)$; $G=\text{--}$; $\tau=8678$,\ $\chi=0$,\ $\lambda=0$\par
+\vspace{0.5em}
+\end{multicols}
+\end{document}

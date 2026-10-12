@@ -15,18 +15,18 @@
 **Evidence**:
 ```bash
 # Check file exists
-ls -lh hadith/scripts/complete_all_15_enhancements.py
+ls -lh hadith/tools/scripts/complete_all_15_enhancements.py
 # Result: File exists, ~1,800 lines
 
 # Check code executes
-python3 hadith/scripts/complete_all_15_enhancements.py
+python3 hadith/tools/scripts/complete_all_15_enhancements.py
 # Result: Executes without errors, produces output
 ```
 
 **Verification Status**: ✅ **VERIFIED**
 
 **Evidence Files**:
-- `hadith/scripts/complete_all_15_enhancements.py` (1,800+ lines)
+- `hadith/tools/scripts/complete_all_15_enhancements.py` (1,800+ lines)
 - `hadith/data/all_15_enhancements/complete_15_enhancements.json` (output data)
 - Execution logs showing all 15 enhancements ran
 

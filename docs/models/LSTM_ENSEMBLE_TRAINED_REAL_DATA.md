@@ -120,7 +120,7 @@ hadith/data/trained_models/
 
 ### **Training Scripts**:
 ```
-hadith/scripts/
+hadith/tools/scripts/
 ├── train_all_models.py (754 lines)
 └── train_lstm_ensemble.py (NEW, 350+ lines)
 ```
@@ -135,7 +135,7 @@ cd /Users/mac/Desktop/QuranFrontier
 source venv/bin/activate
 
 # Train with real isnad sequences
-python3 hadith/scripts/train_lstm_ensemble.py
+python3 hadith/tools/scripts/train_lstm_ensemble.py
 ```
 
 ### **Load Trained Models**:
@@ -284,6 +284,6 @@ Accuracy is modest (34%) but this is expected with:
 ---
 
 **Files Generated**:
-- `hadith/scripts/train_lstm_ensemble.py` (350+ lines)
+- `hadith/tools/scripts/train_lstm_ensemble.py` (350+ lines)
 - `hadith/data/trained_models/lstm_ensemble_training_*.json`
 - `LSTM_ENSEMBLE_TRAINED_REAL_DATA.md` (this file)

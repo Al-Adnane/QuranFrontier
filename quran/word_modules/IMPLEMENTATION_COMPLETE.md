@@ -19,7 +19,7 @@ I've successfully built a **complete system** for modeling **all 77,430 words** 
 | **Multi-Agent Coordinator** | `agents/coordinator.py` | ~600 | Parallel agent orchestration |
 | **API Server** | `api/server.py` | ~350 | FastAPI REST server |
 | **Pipeline** | `pipeline.py` | ~300 | End-to-end orchestration |
-| **Corpus Builder** | `scripts/build_corpus.py` | ~200 | Build corpus from data |
+| **Corpus Builder** | `tools/scripts/build_corpus.py` | ~200 | Build corpus from data |
 | **Tests** | `tests/test_extraction.py` | ~150 | Unit tests |
 
 ### Documentation (7 comprehensive guides)
@@ -195,12 +195,12 @@ python3 -m word_modules.api.server
 ### 4. Extract Corpus Only
 
 ```bash
-python3 scripts/build_corpus.py
+python3 tools/scripts/build_corpus.py
 ```
 
 Generates:
-- `output/corpus/complete_corpus.json` - All 77,430 words
-- `output/corpus/corpus_stats.json` - Statistics
+- `tools/artifacts/output/corpus/complete_corpus.json` - All 77,430 words
+- `tools/artifacts/output/corpus/corpus_stats.json` - Statistics
 
 ---
 
@@ -231,13 +231,13 @@ quran/word_modules/
 ├── api/                        # REST API (1 file)
 │   └── server.py
 │
-├── scripts/                    # Utilities (1 file)
+├── tools/scripts/                    # Utilities (1 file)
 │   └── build_corpus.py
 │
 ├── tests/                      # Tests (1 file)
 │   └── test_extraction.py
 │
-└── output/                     # Generated (after run)
+└── tools/artifacts/output/                     # Generated (after run)
     ├── corpus/
     │   ├── complete_corpus.json
     │   ├── corpus_stats.json

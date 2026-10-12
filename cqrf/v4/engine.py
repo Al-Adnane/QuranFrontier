@@ -157,7 +157,8 @@ class TextualAgent:
                 text = rec.text_uthmani
                 state.verse_text = text
             except Exception as e:
-                text = f"[unavailable: {e}]"
+                state.verse_text = ""  # F4: fetch failure → metrics track silent, error in reading path
+                text = ""
         # Fixed table of 29 muqatta'at openings (by verse_key) — not substring guesswork
         MUQATTAAT_KEYS = {
             "2:1", "3:1", "7:1", "10:1", "11:1", "12:1", "13:1", "14:1", "15:1",

@@ -1,0 +1,115 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-38}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-38}{SHEAF NEURAL NETWORKS FOR GLOCAL CONTEXT WITH A GAP REPORT}{Local verse encoders agree on overlaps via learned restriction maps, and disagreement is measured per overlap.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries SHEAF NEURAL NETWORKS FOR GLOCAL CONTEXT WITH A GAP REPORT\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to neural architectures for long documents, and more particularly to a sheaf neural network in which local encoders cover a document with overlapping windows, learned restriction maps project each window's features onto shared overlaps, local representations are corrected toward agreement on every overlap, and the residual disagreement is measured and reported per overlap as a consistency gap.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Long documents are processed either by local windows, which cannot see beyond the window, or by full attention, whose cost grows quadratically with length. Averaging local representations across windows removes the disagreement between windows rather than resolving it, so an inconsistency where two windows read a shared passage differently leaves no trace in the output.
+\pnum Sheaf theory provides structure for patching local data with explicit agreement conditions on overlaps, but applying it to learned representations raises an unsolved problem: the restriction maps must be learned, and the degree to which corrected representations actually agree on overlaps must be measured rather than assumed, or the model has no way to report where its own local readings conflict.
+\pnum A need exists for an architecture with learned restriction maps, an explicit consistency objective, and a reported per-overlap residual disagreement so that conflicts between local readings are visible in the output rather than averaged away.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for processing a long document with a sheaf neural network, the method comprising: covering the document with overlapping windows; encoding each window into local features; projecting, by a learned restriction map, the features of each window onto each overlap it shares with another window; correcting the local features toward agreement on every overlap by minimising a consistency loss on the restriction images; and outputting the corrected features together with a consistency-gap value per overlap, the gap being the residual disagreement after correction.
+\pnum In the same method, the restriction maps are learned parameters shared across overlaps of the same size, and the consistency loss is the sum over overlaps of the squared norm of the difference between the restriction images of the two windows sharing that overlap.
+\pnum In the same method, the consistency gap per overlap is compared against a threshold and overlaps exceeding it are reported as conflict sites, identifying passages on which local readings diverge beyond correction.
+\pnum In the same method, a downstream task loss is optimised jointly with the consistency loss, with a weight balancing them, and the achieved gap at convergence is reported with the task output.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of overlapping windows and restriction maps according to some embodiments.
+\pnum FIG.~2 is a diagram of consistency loss and gap reporting according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Window.} A contiguous span of the document; windows overlap by at least one passage.
+\pnum \textbf{Restriction map $\\rho$.} A learned projection taking a window's features to the feature space of an overlap shared with another window.
+\pnum \textbf{Consistency loss.} Sum over overlaps of squared norms of differences between the restriction images of the windows sharing the overlap.
+\pnum \textbf{Consistency gap.} The residual disagreement on an overlap after correction, reported per overlap.
+
+\subsection{2. Encoding and Restriction (FIG. 1)}
+\pnum Referring to FIG. 1, windows are encoded independently and each window's features are projected onto its overlaps by restriction maps shared across overlaps of equal size. Because the maps are learned, projections are optimised for the agreement objective rather than fixed by construction.
+
+\subsection{3. Correction and Gap Reporting (FIG. 2)}
+\pnum Referring to FIG. 2, local features are corrected to minimise the consistency loss, and the residual per overlap after convergence is reported as the consistency gap. Overlaps whose gap exceeds a threshold are flagged as conflict sites, naming the passage on which local readings diverge beyond correction.
+
+\subsection{4. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt sheaf theory, restriction maps, or encoder agreement in the abstract. They recite a specific machine: a plurality of local verse encoders, a restriction map for each overlap between local domains, an agreement checker comparing the encodings of an overlap as reached from each side, a correction module reconciling a disagreement, and a gap reporter emitting the overlaps for which no restriction map exists.
+\pnum The result is an improvement over independent local encoding. Encoding each domain separately yields embeddings with no signal that two encoders disagree about the same verses, so an incompatibility is invisible until it is relied upon; the checker computes a per-overlap disagreement value and the correction module acts on it, so a conflict is a stored number. The gap reporter separately writes the overlaps no map covers, so missing coverage is reported rather than silently bridged by the correction.
+
+\subsection{5. Example Embodiment Walkthrough}
+\pnum A document of 4,000 tokens is covered by 12 windows of 512 tokens with stride 384, giving 11 overlaps. Joint training with task weight 1.0 and consistency weight 0.5 reduces mean gap from 0.42 to 0.09. One overlap retains a gap of 0.31, is reported as a conflict site, and inspection shows the passage read as a command in one window and as a description in the neighbouring window -- a divergence the averaging baseline concealed entirely.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, restriction maps are linear layers with shared weights per overlap size, followed by normalisation.
+\pnum In an embodiment, the consistency gap is also aggregated to a document-level score used to compare model revisions.
+
+\subsection{Technical Advantages}
+\pnum Cost grows with the number of windows rather than quadratically with document length.
+\pnum Learned restriction maps adapt projections to the agreement objective instead of relying on fixed construction.
+\pnum Per-overlap gaps localise conflicts to specific passages, which averaging baselines conceal.
+\pnum The document-level aggregated gap gives a comparable consistency measure across model revisions.
+
+\claimantitle{%
+\item A computer-implemented method for processing a long document with a sheaf neural network, the method comprising: covering the document with overlapping windows; encoding each window into local features; projecting, by a learned restriction map, the features of each window onto each overlap it shares with another window; correcting the local features toward agreement on every overlap by minimising a consistency loss on the restriction images; and outputting the corrected features together with a consistency-gap value per overlap, the gap being the residual disagreement after correction.
+
+\item The method of claim 1, wherein the restriction maps are learned parameters shared across overlaps of the same size.
+
+\item The method of claim 1, wherein the consistency loss is the sum over overlaps of the squared norm of the difference between the restriction images of the two windows sharing that overlap.
+
+\item The method of claim 1, further comprising comparing the consistency gap of each overlap against a threshold and reporting overlaps exceeding it as conflict sites identifying passages on which local readings diverge.
+
+\item The method of claim 1, further comprising optimising a downstream task loss jointly with the consistency loss under a balancing weight, and reporting the achieved gap at convergence with the task output.
+
+\item The method of claim 1, wherein windows overlap by at least one passage, so every adjacent pair shares an overlap on which agreement is enforced.
+
+\item The method of claim 4, further comprising attributing a conflict site to the specific tokens of the passage spanned by the failing overlap.
+
+\item A document-processing system comprising a window coverer, a local encoder, a restriction-map projector, a consistency corrector, and a gap reporter, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for sheaf neural networks processing long documents are disclosed. A document is covered by overlapping windows, each encoded to local features, and each window's features are projected onto its overlaps by learned restriction maps shared across equal-sized overlaps. Local features are corrected toward agreement by minimising a consistency loss on the restriction images, and the corrected features are output together with a consistency-gap value per overlap giving the residual disagreement after correction. Overlaps whose gap exceeds a threshold are reported as conflict sites naming the passage where local readings diverge, so inconsistencies between window readings are measured and localised rather than averaged away.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Overlapping Windows and Restriction Maps}{%
+\node[b] (w1) at (0,0) {window $W_1$};
+\node[b,right=10mm of w1] (w2) {window $W_2$};
+\node[b,right=10mm of w2] (w3) {window $W_3$};
+\node[g,below=9mm of w1] (f1) {$f_1$};
+\node[g,below=9mm of w2] (f2) {$f_2$};
+\node[g,below=9mm of w3] (f3) {$f_3$};
+\node[dm,below=9mm of f2] (ov) {overlap features via restriction maps $\rho$};
+\node[n,below=7mm of ov] {$\rho_{1}(f_1)$ must agree with $\rho_{2}(f_2)$ on $W_1\cap W_2$};
+\draw[ar] (w1)--(f1); \draw[ar] (w2)--(f2); \draw[ar] (w3)--(f3);
+\draw[ar] (f1)--(ov); \draw[ar] (f2)--(ov); \draw[ar] (f3)--(ov);
+}
+
+\figpage{FIG.~2 -- Consistency Loss and Gap Reporting}{%
+\node[b] (images) at (0,0) {restriction images on each overlap};
+\node[g,below=8mm of images] (loss) {$L_{cons}=\sum_{o}\lVert\rho^{a}_{o}-\rho^{b}_{o}\rVert^{2}$};
+\node[dm,below=8mm of loss] (corr) {correct features toward agreement};
+\node[r,below=8mm of corr] (gap) {gap$_o$ = residual disagreement per overlap};
+\node[n,below=7mm of gap] {overlaps with gap $>\theta$ reported as conflict sites};
+\draw[ar] (images)--(loss); \draw[ar] (loss)--(corr); \draw[ar] (corr)--(gap);
+}
+
+\end{document}

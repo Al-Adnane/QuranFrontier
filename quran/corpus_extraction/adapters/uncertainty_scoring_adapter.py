@@ -24,7 +24,7 @@ from typing import Dict, List, Optional, Any
 from datetime import datetime
 
 # Import from existing modules
-sys.path.insert(0, str(Path(__file__).parent.parent.parent / 'quran-core' / 'src'))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent / 'quran_core' / 'src'))
 
 
 @dataclass

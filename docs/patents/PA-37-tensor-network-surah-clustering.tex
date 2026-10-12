@@ -1,0 +1,123 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-37}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-37}{TENSOR NETWORK CLUSTERING OF QURANIC CHAPTERS BY ENTANGLEMENT SIGNATURE}{Represents each chapter as a matrix product state and clusters by entanglement spectrum rather than word counts.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries TENSOR NETWORK CLUSTERING OF QURANIC CHAPTERS BY ENTANGLEMENT SIGNATURE\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to document clustering, and more particularly to a method representing each chapter of a corpus as a matrix product state obtained by tensor-train decomposition of its verse embeddings, clustering chapters by the entanglement spectrum across bipartitions of that state, and reporting a chapter's cluster together with its entanglement profile so that structural similarity, not word overlap, drives grouping.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Clustering chapters of a religious corpus is conventionally done by bag-of-words, tf-idf, or averaged embeddings. Each reduces a chapter to a point or a histogram, discarding the sequential arrangement of verses that carries rhetorical and structural meaning. Two chapters sharing vocabulary but arranged very differently are grouped, while chapters with little vocabulary in common but parallel structure are separated.
+\pnum Tensor networks offer a compact representation of sequential correlation, but applying them to text clustering raises a specific problem: the natural similarity between two matrix product states is not a point distance but a comparison of entanglement spectra, and no existing method uses the entanglement spectrum across bipartitions as a clustering feature for text.
+\pnum A further deficiency: cluster assignments from embedding methods come with no structural explanation. There is no per-chapter profile saying where in the chapter the structural complexity concentrates, so an assignment cannot be inspected or justified.
+\pnum A need exists for a clustering method that decomposes each chapter into a matrix product state, compares chapters by entanglement spectrum across bipartitions, and outputs each assignment together with its entanglement profile.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for clustering chapters of a corpus, the method comprising: embedding the verses of each chapter as an ordered sequence of vectors; decomposing each sequence into a matrix product state by tensor-train decomposition at a fixed bond dimension; computing, for each chapter, an entanglement spectrum across a plurality of bipartitions of its matrix product state; clustering the chapters by a distance between their entanglement spectra; and outputting each chapter's cluster assignment together with its entanglement profile.
+\pnum In the same method, the distance between two chapters is the Wasserstein distance between their entanglement spectra taken over aligned bipartition positions, so that chapters are grouped by structural similarity rather than vocabulary overlap.
+\pnum In the same method, the entanglement profile localises, per bipartition position, the singular values whose decay accounts for the chapter's compression ratio, identifying where structure concentrates.
+\pnum In the same method, chapters are first segmented at structural breakpoints detected from singular-value drops, and bipartitions are aligned to segment boundaries so spectra of chapters with different lengths remain comparable.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of chapter to matrix product state according to some embodiments.
+\pnum FIG.~2 is a diagram of entanglement spectrum across bipartitions according to some embodiments.
+\pnum FIG.~3 is a diagram of clustering by spectral distance according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Matrix product state (MPS).} A representation of a sequence as a chain of tensors with auxiliary bond indices of dimension $\\chi$, capturing correlation between positions.
+\pnum \textbf{Entanglement spectrum.} The set of singular values obtained by cutting the MPS at a bipartition and taking the SVD across the cut.
+\pnum \textbf{Entanglement profile.} The ordered collection of spectra (or their entropies) over all bipartition positions of a chapter.
+\pnum \textbf{Structural breakpoint.} A position where the singular values of a cut decay sharply, marking a boundary between sections of the chapter.
+
+\subsection{2. Decomposition (FIG. 1)}
+\pnum Referring to FIG. 1, verse embeddings are ordered and decomposed into an MPS at fixed bond dimension. The bond dimension controls how much sequential correlation is retained; the residual is measured by the reconstruction error, which is recorded per chapter.
+
+\subsection{3. Entanglement Profiles (FIG. 2)}
+\pnum Referring to FIG. 2, an SVD is taken across each bipartition position, yielding a spectrum per cut; the entropies of these spectra form the chapter's profile. Positions where entropy rises sharply correspond to structural breakpoints and are recorded alongside the profile.
+
+\subsection{4. Clustering and Reporting (FIG. 3)}
+\pnum Referring to FIG. 3, profiles of two chapters are compared by Wasserstein distance over aligned bipartition positions; chapters of differing length are aligned at segment boundaries detected from breakpoint positions. A distance-based clustering algorithm groups the chapters, and each assignment is output with the chapter's profile so the structural basis of the grouping is inspectable.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt matrix product states, entanglement spectra, or clustering in the abstract. They recite a specific machine: an encoder representing each of a plurality of chapters as a matrix product state, a spectrum computer computing the entanglement spectrum of each representation, a profiler storing those spectra, a clusterer grouping chapters by distance between stored spectra, and a reporter emitting the spectrum alongside each assigned cluster.
+\pnum The result is an improvement over lexical grouping. Two chapters drawing the same vocabulary in different structures have identical word counts, so a count-based grouping cannot separate them and assigns them together; the spectrum is computed from the matrix product state's structure, so they differ in the value the clusterer reads. Emitting the spectrum with the cluster makes the grouping reproducible from the stored numbers rather than dependent on a run.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum Three chapters are decomposed at chi = 32. Chapters A and B both show a sharp entropy rise near 40 percent of their length followed by a plateau, giving a Wasserstein distance of 0.14 between their profiles, and are assigned to the same cluster. Chapter C has a flat profile throughout, distance 0.61 from both, and forms its own cluster. The assignment report shows A and B share a mid-chapter structural breakpoint despite disjoint vocabulary, which the tf-idf baseline had separated.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, profiles are compared using the entropies of the spectra rather than the raw singular values, yielding a lower-dimensional but more stable distance.
+\pnum In an embodiment, the corpus is a religious text and chapters are grouped to surface structural parallels between chapters that share rhetorical organisation despite disjoint vocabulary.
+
+\subsection{Technical Advantages}
+\pnum Captures sequential structural similarity that bag-of-words and averaged-embedding methods discard.
+\pnum Profiles localise structural complexity within a chapter, giving each assignment an inspectable structural basis.
+\pnum Alignment at segment boundaries makes spectra of chapters with different lengths directly comparable.
+\pnum The tensor-train representation is compact at modest bond dimension, so the method scales to a full corpus.
+
+\claimantitle{%
+\item A computer-implemented method for clustering chapters of a corpus, the method comprising: embedding the verses of each chapter as an ordered sequence of vectors; decomposing each sequence into a matrix product state by tensor-train decomposition at a fixed bond dimension; computing, for each chapter, an entanglement spectrum across a plurality of bipartitions of its matrix product state; clustering the chapters by a distance between their entanglement spectra; and outputting each chapter's cluster assignment together with its entanglement profile.
+
+\item The method of claim 1, wherein the distance between two chapters is the Wasserstein distance between their entanglement spectra taken over aligned bipartition positions.
+
+\item The method of claim 1, further comprising detecting structural breakpoints from positions where the singular values of a cut decay sharply, and segmenting each chapter at those breakpoints.
+
+\item The method of claim 3, wherein bipartitions of chapters of different lengths are aligned to segment boundaries before spectra are compared.
+
+\item The method of claim 1, wherein the entanglement profile localises, per bipartition position, the singular values whose decay accounts for the chapter's compression ratio.
+
+\item The method of claim 1, further comprising recording a reconstruction error of the tensor-train decomposition per chapter alongside its assignment.
+
+\item The method of claim 1, wherein the bond dimension is selected per chapter as the smallest value at which reconstruction error falls below a threshold.
+
+\item A clustering system comprising an embedding stage, a tensor-train decomposer, a spectral computer, a clustering module, and a reporter, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for tensor-network clustering of chapters are disclosed. Each chapter's verses are embedded as an ordered sequence and decomposed into a matrix product state by tensor-train decomposition at fixed bond dimension. Entanglement spectra are computed across bipartitions of the state, forming a per-chapter entanglement profile. Chapters are clustered by Wasserstein distance between profiles over aligned bipartition positions, so structural similarity rather than vocabulary overlap drives grouping. Each cluster assignment is output together with the chapter's profile, localising where structural complexity concentrates and making the basis of the grouping inspectable.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Chapter to Matrix Product State}{%
+\node[b] (verses) at (0,0) {ordered verse embeddings $v_1..v_n$};
+\node[g,below=8mm of verses] (tt) {tensor-train decomposition\\\\bond dimension $\chi$};
+\node[dm,below=8mm of tt] (mps) {MPS tensors $A_1..A_n$};
+\node[n,below=7mm of mps] {sequential correlation preserved};
+\draw[ar] (verses)--(tt); \draw[ar] (tt)--(mps);
+}
+
+\figpage{FIG.~2 -- Entanglement Spectrum Across Bipartitions}{%
+\node[b] (cut) at (0,0) {bipartition at position $k$};
+\node[g,below=8mm of cut] (svd) {SVD across cut\\\\singular values $\lambda^{(k)}$};
+\node[dm,below=8mm of svd] (spec) {spectrum $S^{(k)}=-\sum\lambda^2\log\lambda^2$};
+\node[n,below=7mm of spec] {repeat for all $k$ $\to$ entanglement profile};
+\draw[ar] (cut)--(svd); \draw[ar] (svd)--(spec);
+}
+
+\figpage{FIG.~3 -- Clustering by Spectral Distance}{%
+\node[b] (a) at (0,0) {profile of chapter $A$};
+\node[b,right=11mm of a] (b) {profile of chapter $B$};
+\node[g,below=9mm of b] (d) {Wasserstein distance over\\\\aligned bipartition positions};
+\node[dm,below=9mm of d] (cl) {cluster chapters by spectral distance};
+\node[n,below=7mm of cl] {assignment output with entanglement profile};
+\draw[ar] (a)--(d); \draw[ar] (b)--(d); \draw[ar] (d)--(cl);
+}
+
+\end{document}

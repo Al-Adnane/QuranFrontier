@@ -1,0 +1,110 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-25}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-25}{SCHOOL INCOMPATIBILITY VIA COMMUTATOR NORM OF TAFSIR POVMS}{Incompatible tafsir schools as non-commuting observables; interference terms preserve multiple meanings simultaneously}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries SCHOOL INCOMPATIBILITY VIA COMMUTATOR NORM OF TAFSIR POVMS\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to characterisation of tafsir scholarly schools, and more particularly to a method modelling each tafsir school as a Positive Operator-Valued Measure (POVM) on a density matrix of meaning, where incompatibility between schools is quantified by the normalized commutator norm of their POVM operators, and interference terms preserve multiple meanings simultaneously rather than collapsing to a single reading.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Tafsir literature contains multiple schools (Sunni, Shia, Sufi, Mutazili, Literalist, etc.) that may offer concordant or conflicting readings of the same ayah. Current systems typically either (a) select one school's reading as authoritative, or (b) average all readings into a single composite, erasing the distinct scholarly contributions.
+\pnum Both approaches have a structural weakness: averaging collapses the superposition of meanings into one, and selecting one school forecloses all others. There is no quantitative measure of how far apart two schools' readings are, nor any account that classical Islamic discourse itself recognises -- that meanings can coexist in superposition, with interference.
+\pnum A need exists for a formal model in which each school is an observable, school incompatibility is a measurable quantity, and the coexistence of multiple meanings is preserved through interference terms rather than forced into a single outcome.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for characterising tafsir school incompatibility comprises: encoding each tafsir school as a POVM (Positive Operator-Valued Measure) on a density matrix ρ representing the superposition of possible meanings of an ayah; computing the commutator [E₁, E₂] = E₁E₂ − E₂E₁ of the POVM elements of two schools; outputting the commutator norm ‖[E₁, E₂]‖ / (‖E₁‖ · ‖E₂‖) as the incompatibility score between the two schools; and outputting, alongside the score, the interference term Re(ρᵢⱼ) that quantifies how much the meanings of the two schools interfere rather than merely compete.
+\pnum In the same method, compatibility is scored as 1 / (1 + ‖[E₁, E₂]‖ / (‖E₁‖ · ‖E₂‖)), so that commuting POVMs (norm near 0) are fully compatible and non-commuting POVMs (norm near 1) are fully incompatible.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of encoding of tafsir schools as povm elements according to some embodiments.
+\pnum FIG.~2 is a diagram of commutator norm as the incompatibility score according to some embodiments.
+\pnum FIG.~3 is a diagram of interference term reported alongside the score according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{POVM.} A Positive Operator-Valued Measure: here a set of positive operators summing to the identity, each acting on the meaning space of one ayah.
+\pnum \textbf{Density matrix $\rho$.} Constructed from embedding vectors of the interpretations of the ayah, with element $\rho_{ij}$ the inner product of interpretation vectors $i$ and $j$.
+\pnum \textbf{Commutator norm.} $\lVert[E_{1},E_{2}]\rVert$ divided by the product of the individual norms, giving a scale-free quantity in the unit interval.
+\pnum \textbf{Interference term.} The real part of an off-diagonal element of $\rho$, reported alongside the score so that coexistence of readings remains visible.
+
+\subsection{2. School Encoding (FIG. 1)}
+\pnum Referring to FIG. 1, a characteriser 100 comprises a meaning embedder 110, a POVM assembler 120, a commutator computer 130, a gate 140 and a formatter 150. The embedder places the interpretations of the ayah as vectors and forms $\rho$. The assembler assigns interpretation basis states to each school and sums the projectors over those states, so each school receives a single positive operator on the same space. Encoding both schools on one space is what makes their commutator well defined; had each school been encoded on its own space the comparison would not exist.
+
+\subsection{3. Commutator Norm (FIG. 2)}
+\pnum The computer forms $E_{1}E_{2}-E_{2}E_{1}$ and normalises its norm by the product of the operand norms. Normalisation is what makes scores comparable between school pairs of different operator scale. Compatibility is reported as one over one plus the norm, so commuting schools score one and maximally non-commuting schools score toward zero.
+
+\subsection{4. Interference and the Gate (FIG. 3)}
+\pnum The formatter outputs the interference term next to the score. The gate compares the norm against a threshold and returns a determination of compatible or incompatible. When the determination is incompatible the readings are retained simultaneously rather than being merged, which is the behaviour that distinguishes this method from averaging: the interference term states how much the readings overlap, and the retained superposition prevents one reading from displacing another.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt operator commutation, the commutator, or norm computation in the abstract. They recite a specific machine: a representation assigning each of a plurality of interpretive schools an operator, a commutator computer, a norm computer, a gate suppressing a combined output where the norm exceeds a threshold, and an interference store retaining the individual readings alongside the combined one.
+\pnum The result is an improvement over merging the schools into one reading. A merger overwrites one reading with the other, so the displaced reading is not recoverable and the fact of their incompatibility is lost; the gate writes an interference term when the norm is exceeded, so both readings remain in the store and the incompatibility is a measured number rather than a silent overwrite.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum Two schools are encoded over an ayah with four interpretation vectors. School one takes the first two basis states and school two takes the second and third. The assembler forms both operators on the same four-dimensional space, the computer evaluates the commutator, and the normalised norm is reported. A pair encoding identical subspaces returns a zero commutator and a compatibility of one. A pair encoding disjoint subspaces returns a non-zero commutator and a compatibility below the threshold, the gate returns incompatible, and the formatter reports the interference term alongside both so the overlap remains visible.
+
+\claimantitle{%
+\item A computer-implemented method for characterising tafsir school incompatibility, the method comprising: encoding each tafsir school as a Positive Operator-Valued Measure (POVM) on a density matrix ρ representing the superposition of possible meanings of an ayah; computing a commutator [E₁, E₂] = E₁E₂ − E₂E₁ of the POVM elements of two schools; outputting the commutator norm ‖[E₁, E₂]‖ / (‖E₁‖ · ‖E₂‖) as the incompatibility score between the two schools; and outputting, alongside the score, the interference term Re(ρᵢⱼ) that quantifies how much the meanings of the two schools interfere rather than merely compete.
+
+\item The method of claim 1, wherein compatibility is scored as 1 / (1 + ‖[E₁, E₂]‖ / (‖E₁‖ · ‖E₂‖)), such that commuting POVMs (norm near 0) are fully compatible and non-commuting POVMs (norm near 1) are fully incompatible.
+
+\item The method of claim 1, wherein the density matrix ρ is constructed from embedding vectors of the ayah's interpretations across a semantic space, with matrix elements ρᵢⱼ = ⟨vᵢ|vⱼ⟩ for interpretation vectors vᵢ, vⱼ.
+
+\item The method of claim 1, wherein the POVM elements are constructed as projectors onto school-specific subspaces of the meaning space, with Eₖ = Σᵢ∈ₖ Pᵢ where the sum runs over interpretation basis states assigned to school k.
+
+\item The method of claim 1, further comprising applying a compatibility gate that outputs a determination of compatible or incompatible based on whether the incompatibility norm is below or above a threshold.
+
+\item A tafsir school characterisation system comprising a meaning embedder, a POVM assembler, a commutator computer, and an output formatter, configured to perform the method of any one of claims 1 through 5.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 5.
+}
+
+\abstracttitle
+Systems and methods for school incompatibility via commutator norm of tafsir POVMs are disclosed. Each tafsir school is modelled as a Positive Operator-Valued Measure (POVM) on a density matrix representing the superposition of possible meanings of an ayah. The commutator [E₁, E₂] = E₁E₂ − E₂E₁ of the POVM elements of two schools is computed, and the normalized commutator norm ‖[E₁, E₂]‖ / (‖E₁‖ · ‖E₂‖) is output as the incompatibility score between the two schools. alongside the interference term Re(ρᵢⱼ) that quantifies how much the meanings of the two schools interfere rather than merely compete. Compatibility is scored as 1 / (1 + incompatibility norm), so that commuting POVMs (norm near 0) are fully compatible and non-commuting POVMs (norm near 1) are fully incompatible.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- encoding of tafsir schools as POVM elements}{%
+\node[b] (ay) at (0,0) {ayah meaning space\\density matrix $\rho$};
+\node[g,below=9mm of ay] (s1) {school 1 subspace\\$E_{1}=\sum P_{i}$};
+\node[g,right=14mm of s1] (s2) {school 2 subspace\\$E_{2}=\sum P_{j}$};
+\node[dm,below=11mm of s1] (p) {each $E_{k}$ is a POVM\\on the same $\rho$};
+\node[n,below=7mm of p] {schools become observables, not competing answers};
+\draw[ar] (ay)--(s1); \draw[ar] (ay)--(s2); \draw[ar] (s1)--(p); \draw[ar] (s2)--(p);
+}
+
+\figpage{FIG.~2 -- commutator norm as the incompatibility score}{%
+\node[b] (e1) at (0,0) {$E_{1}$};
+\node[b,right=12mm of e1] (e2) {$E_{2}$};
+\node[dm,below=11mm of e1] (cm) {$[E_{1},E_{2}]=E_{1}E_{2}-E_{2}E_{1}$};
+\node[g,below=9mm of cm] (nm) {score $=\lVert[E_{1},E_{2}]\rVert/(\lVert E_{1}\rVert\lVert E_{2}\rVert)$};
+\node[g,right=16mm of nm] (cp) {compatibility\\$=1/(1+score)$};
+\node[n,below=7mm of nm] {zero when the schools commute};
+\draw[ar] (e1)--(cm); \draw[ar] (e2)--(cm); \draw[ar] (cm)--(nm); \draw[ar] (nm)--(cp);
+}
+
+\figpage{FIG.~3 -- interference term reported alongside the score}{%
+\node[b] (rho) at (0,0) {density matrix $\rho$\\off-diagonal elements};
+\node[g,below=9mm of rho] (im) {interference $\mathrm{Re}(\rho_{ij})$};
+\node[dm,below=9mm of im] (cmp) {report together with\\incompatibility score};
+\node[g,below=9mm of cmp] (gate) {compatibility gate\\above or below threshold};
+\node[r,right=15mm of gate] (out) {incompatible: keep readings\\in superposition};
+\draw[ar] (rho)--(im); \draw[ar] (im)--(cmp); \draw[ar] (cmp)--(gate);
+\draw[ar] (gate)--node[left,font=\scriptsize]{below} (out);
+}
+
+\end{document}

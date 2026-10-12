@@ -201,7 +201,7 @@ __all__ = [
 ]
 '''
 
-    def __init__(self, output_dir: str = "/Users/mac/Desktop/QuranFrontier/quran/word_modules/modules"):
+    def __init__(self, output_dir: str = str(Path(__file__).resolve().parents[3]) + '/quran/word_modules/modules'):
         """
         Initialize module generator.
         

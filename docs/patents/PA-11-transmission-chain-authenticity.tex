@@ -1,0 +1,162 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-11}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-11}{TRANSMISSION-CHAIN AUTHENTICITY COMPUTED OVER A TYPED GRAPH OF SPEAKERS AND LINKS}{Grades each link on directness and contemporaneity, and grades the chain on the links rather than on its endpoints.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries TRANSMISSION-CHAIN AUTHENTICITY COMPUTED OVER A TYPED GRAPH OF SPEAKERS AND LINKS\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to authentication of a reported statement by its chain of transmission, and more particularly to a method representing a chain as a typed graph whose nodes carry reliability grades and whose edges carry link attributes, and computing an authenticity determination from message passing over that graph.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum A reported statement is commonly authenticated by examining the reliability of the individuals appearing in its chain of transmission. The customary approach inspects the endpoints and the overall impression of the chain.
+\pnum That approach has a structural weakness. A chain composed exclusively of individuals of the highest reliability grade may nonetheless be implausible if it spans many generations, if consecutive links are of the weakest directness, or if successive transmitters could not have met. The endpoints do not carry this information: it is a property of the links.
+\pnum A second weakness concerns aggregation. Where a chain is assessed by combining per-speaker grades, a long chain accumulates more evidence than a short one and is thereby rewarded for its length, irrespective of the quality of any individual link. A chain of twenty weak links can outscore a chain of three direct ones under an additive rule.
+\pnum A further deficiency: the directness of a link, the contemporaneity of a link, and the reliability of its participants are three different quantities, and systems that collapse them into a single scalar lose the ability to report which of the three caused a determination to fail.
+\pnum A need exists for a method in which link quality is represented separately from speaker quality, in which the chain is assessed on its weakest link as well as its aggregate, and in which the specific attribute responsible for a determination is reportable.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for authenticating a reported statement comprises: constructing a graph whose nodes are speakers in a chain of transmission, each node carrying a reliability grade, a generation index, and a count of transmissions; constructing, for each consecutive pair of speakers, a typed edge carrying a directness value derived from a transmission-type enumeration, a contemporaneity value derived from a temporal gap between the transmitter and the recipient, and an indicator of whether the transmission was written; and computing an authenticity determination by message passing over the graph, the passing aggregating node attributes and edge attributes jointly at each hop.
+\pnum In the same method, the contemporaneity value is computed as $c=1/(1+g)$ where $g$ is the temporal gap in years, so that a link between contemporaries is preferred to a link between parties separated by a long interval regardless of their individual grades.
+\pnum In the same method, a link-strength value is computed as the product of the directness value, the contemporaneity value, and a written-transmission indicator, and a chain determination reports both a mean link strength and a minimum link strength, such that a chain containing a single implausible link is not admitted on the strength of its other links.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of chain graph construction according to some embodiments.
+\pnum FIG.~2 is a diagram of edge feature construction according to some embodiments.
+\pnum FIG.~3 is a diagram of message passing over the chain according to some embodiments.
+\pnum FIG.~4 is a diagram of weakest-link reporting according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Speaker.} A node of the transmission graph, carrying a reliability grade, a generation index, and a transmission count.
+\pnum \textbf{Typed edge.} A directed link between consecutive speakers, carrying a directness value, a contemporaneity value, and a written indicator.
+\pnum \textbf{Directness $d$.} A value in $[0,1]$ derived from a transmission-type enumeration, maximal for a directly heard transmission.
+\pnum \textbf{Contemporaneity $c$.} A value $1/(1+g)$ for a temporal gap $g$ in years.
+\pnum \textbf{Link strength $L$.} The product of the directness, contemporaneity, and a written-transmission term.
+
+\subsection{2. Graph Construction (FIG. 1)}
+\pnum Referring to FIG. 1, an authenticity engine 100 comprises a speaker registry 110, an edge builder 120, a feature encoder 130, a message passing layer 140, a chain reader 150, and a weakest-link reporter 160.
+\pnum Node attributes encode the reliability grade, the generation index normalised by the maximum generation, and a logarithmically normalised transmission count, together with connectivity measures derived from the numbers of teachers and students. Edge attributes are held separately from node attributes so that a determination can attribute a failure to a link rather than to a participant.
+
+\subsection{3. Edge Features (FIG. 2)}
+\pnum The directness $d$ is drawn from a transmission-type enumeration: a directly heard transmission and an explicit hearing formula receive the highest value, a reported transmission a lower value, and an ambiguous attribution the lowest. The contemporaneity $c=1/(1+g)$ is non-increasing in the temporal gap, so a chain spanning many generations is progressively discounted irrespective of the grades of its participants.
+\pnum The written term is a separate factor rather than an adjustment to $d$, because a written transmission and an oral one are different kinds of link, and combining them into one number forecloses reporting which kind was weak.
+
+\subsection{4. Message Passing (FIG. 3)}
+\pnum Aggregations proceed hop by hop with $h_{i}^{(t+1)}=\sigma\bigl(Wh_{i}^{(t)}+\sum_{j}a_{ij}^{(t)}\bigr)$ where $a_{ij}^{(t)}$ is formed from the edge attributes at hop $t$. Because the edge attributes enter the aggregation, a link that is implausible attenuates the representation at both its endpoints, and the attenuation propagates along the chain.
+
+\subsection{5. Weakest-Link Reporting (FIG. 4)}
+\pnum The chain reader reports both a mean link strength and a minimum link strength. The mean alone rewards chain length: under an additive rule a chain of many adequate links outscores a chain of few excellent ones. The minimum is not disclosed under that rule, so the determination rests on an aggregate that hides the failing link.
+\pnum The determination requires the minimum to exceed a threshold, and on refusal the reporter names the specific attribute of the failing link that fell below its threshold. A user is therefore told whether the chain failed on directness, on contemporaneity, or on the written indicator, rather than being told only that it failed.
+
+\subsection{6. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt graph construction, message passing, or authenticity scoring in the abstract. They recite a specific machine: a chain graph builder constructing a directed graph over a plurality of speakers and transmission links, an edge-feature constructor computing directness and contemporaneity for each link, a message-passing module propagating edge features along the chain, and a weakest-link reporter emitting the chain grade as the minimum over the propagated link grades rather than as a function of the endpoints.
+\pnum The result is an improvement in what a chain grade reports. Grading from the endpoints gives two chains of identical endpoints the same grade even though one contains a forged or delayed intermediate link, because the endpoint computation never reads that link; grading from the links separates them, and reporting the minimum makes a single weak link dispositive. The reporter writes a value that depends on every link, so an intermediate defect that endpoint analysis cannot observe changes the output.
+\pnum The claims are limited to grading the chain by the propagated link features with the minimum as the report. They do not reach graph message passing as such, nor edge feature construction generally, which remain freely available.
+
+\subsection{7. Example Embodiment Walkthrough}
+\pnum A four-speaker chain in which every speaker carries the highest reliability grade has a mean link strength of $0.91$. One link has a temporal gap of forty years, giving $c=1/41$, and a reported rather than directly heard transmission, giving $d=0.8$; that link has $L=0.019$ and is the minimum. The chain is refused. The reporter identifies the contemporaneity term as the failing attribute. A three-speaker chain with mean $0.86$ and minimum $0.72$ is admitted, demonstrating that the shorter and lower-scoring chain is the sounder one.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the written indicator is applied as an alternative factor rather than a multiplier, an oral transmission of high directness and a written transmission of lower directness being treated as comparable in kind.
+\pnum In an embodiment, message passing is performed in both directions and the determination is conditioned on agreement, so a defect in the middle of a long chain cannot be masked by well-connected endpoints.
+
+\subsection{Technical Advantages}
+\pnum Link quality is assessed separately from speaker quality.
+\pnum A chain is not rewarded for its length, since the minimum is conditioned on.
+\pnum The attribute responsible for a refusal is named rather than merely the refusal.
+\pnum Endorsement recurses through a supporting claim chain.
+
+\claimantitle{%
+\item A computer-implemented method for authenticating a reported statement by a chain of transmission, the method comprising:
+
+constructing a graph whose nodes are speakers in the chain of transmission, each node carrying a reliability grade, a generation index, and a count of transmissions attributed to that speaker;
+
+constructing, for each consecutive pair of speakers in the chain of transmission, a typed edge carrying a directness value derived from a transmission-type enumeration, a contemporaneity value derived from a temporal gap between the two speakers, and an indicator of whether the transmission was written;
+
+computing, for each typed edge, a link strength as a product of the directness value and the contemporaneity value;
+
+computing an authenticity determination by message passing over the graph, the message passing aggregating node attributes and edge attributes jointly at each hop of the chain of transmission; and
+
+outputting the authenticity determination.
+
+\item The method of claim 1, wherein the contemporaneity value is computed as one divided by one plus the temporal gap, such that a link between contemporaries is preferred to a link between parties separated by a long interval irrespective of the reliability grades of the parties.
+
+\item The method of claim 1, wherein the directness value is maximal for a directly heard transmission and minimal for an ambiguous attribution, the enumeration being held separately from the written indicator.
+
+\item The method of claim 1, further comprising computing a mean link strength over the typed edges of the chain of transmission and a minimum link strength thereover, and conditioning the authenticity determination on the minimum link strength exceeding a threshold, such that a chain of many adequate links is not admitted over a chain of few sound links on the strength of an aggregate.
+
+\item The method of claim 4, further comprising, responsive to a determination that the minimum link strength does not exceed the threshold, reporting which of the directness value, the contemporaneity value, and the written indicator of the failing edge fell below a corresponding threshold.
+
+\item The method of claim 1, further comprising computing, for each speaker, a connectivity feature from a count of teachers and a count of students of that speaker, and supplying the connectivity feature as a node attribute to the message passing.
+
+\item The method of claim 1, further comprising supplying as a node attribute a logarithmically normalised count of transmissions attributed to the speaker, such that a speaker with many transmissions is not treated as equivalent to one transmission.
+
+\item The method of claim 1, further comprising applying the determination recursively to a supporting claim chain of the reported statement, the reported statement being authentic only when every reported statement in the supporting claim chain is authentic.
+
+\item A chain-authentication system comprising a speaker registry, an edge builder, a feature encoder, a message-passing layer, a chain reader, and a weakest-link reporter, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for transmission-chain authenticity computed over a typed graph are disclosed. A chain of transmission is represented as a graph whose nodes are speakers, each carrying a reliability grade, a generation index, and a transmission count, and whose edges are typed links between consecutive speakers carrying a directness value derived from a transmission-type enumeration, a contemporaneity value computed as one divided by one plus a temporal gap, and an indicator of whether the transmission was written. A link strength is the product of the directness and contemporaneity values. An authenticity determination is computed by message passing that aggregates node and edge attributes jointly at each hop, so an implausible link attenuates the representation at both endpoints. Both a mean and a minimum link strength are computed and the determination is conditioned on the minimum, so a chain of many adequate links is not admitted over a chain of few sound links. On refusal the specific failing attribute is named.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Chain Graph Construction}{%
+\node[b] (src) at (0,0) {earliest speaker\\grade $g_{1}$, generation $k_{1}$};
+\node[b,right=10mm of src] (mid) at (3.2,0) {intermediate\\$g_{2}$, $k_{2}$};
+\node[b,right=10mm of mid] (fin) at (6.4,0) {transmitter\\$g_{3}$, $k_{3}$};
+\draw[ar] (src)--node[above,font=\scriptsize]{$e_{1}$} (mid);
+\draw[ar] (mid)--node[above,font=\scriptsize]{$e_{2}$} (fin);
+\node[n,below=8mm of mid] {node attributes: grade, generation, transmission count\\edge attributes: directness, gap, written};
+\draw[ar] (src.south)--($(src.south)+(0,-4mm)$) |- (mid.south);
+\draw[ar] (fin.south)--($(fin.south)+(0,-4mm)$) |- (mid.south);
+}
+
+\figpage{FIG.~2 -- Edge Feature Construction}{%
+\node[b] (typ) at (0,0) {transmission\\type};
+\node[g,right=8mm of typ] (dir) at (3.6,0) {directness $d$\\{\rm heard}: $d=1$\\{\rm reported}: $d=0.8$\\{\rm ambiguous}: $d=0.5$};
+\node[b,below=9mm of dir] (gap) {temporal gap $g$ in years};
+\node[g,right=8mm of dir] (con) at (8.2,0) {contemporaneity\\$c=\dfrac{1}{1+g}$};
+\node[b,below=9mm of con] (wrt) {written\\$\omega\in\{0,1\}$};
+\node[g,below=11mm of con] (ls) {link strength $L=d\cdot c\cdot\omega'$};
+\draw[ar] (typ)--(dir); \draw[ar] (dir)--(con); \draw[ar] (con)--(ls);
+\draw[ar] (dir.south)--(gap.north); \draw[ar] (con.south)--(wrt.north);
+}
+
+\figpage{FIG.~3 -- Message Passing Over the Chain}{%
+\node[b] (h0) at (0,0) {$h_{1}^{(0)}$: node features};
+\node[g,right=9mm of h0] (agg) at (3.0,0) {aggregate $h_{j}^{(t)}$ with\\edge attributes $e_{ij}^{(t)}$};
+\node[g,below=9mm of agg] (upd) {$h_{i}^{(t{+}1)}=\sigma\!\bigl(W h_{i}^{(t)}+\!\sum_{j} a_{ij}^{(t)}\bigr)$};
+\node[g,below=10mm of upd] (out) {chain authenticity\\determination};
+\draw[ar] (h0)--(agg); \draw[ar] (agg)--(upd); \draw[ar] (upd)--(out);
+\node[n,below=6mm of out] {links and speakers are aggregated jointly,\\so a weak link is visible in the result};
+}
+
+\figpage{FIG.~4 -- Weakest-Link Reporting}{%
+\node[b] (chain) at (0,0) {chain $e_{1..m}$};
+\node[g,below=9mm of chain] (mean) {mean link strength\\$\bar{L}=\frac{1}{m}\sum L_{i}$};
+\node[g,below=9mm of mean] (min) {minimum link strength\\$L_{\min}=\min L_{i}$};
+\node[dm,below=10mm of min] (dec) {$L_{\min}<\tau$ ?};
+\node[g,below=9mm of dec,xshift=-30mm] (ad) {admit; report $\bar{L}$};
+\node[r,below=9mm of dec,xshift=32mm] (re) {refuse; name the\\failing attribute};
+\draw[ar] (chain)--(mean); \draw[ar] (mean)--(min); \draw[ar] (min)--(dec);
+\draw[ar] (dec)--node[above,font=\scriptsize]{no} (ad);
+\draw[ar] (dec)--node[above,font=\scriptsize]{yes} (re);
+}
+
+\end{document}

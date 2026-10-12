@@ -1,0 +1,170 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-04}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-04}{INTER-SUBSTRATE ENTANGLEMENT PROTOCOL WITH CHSH VERIFICATION AND FIDELITY-DECAYED SWAPPING}{Couples heterogeneous computing substrates with a Bell-pair channel and verifies the coupling empirically.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries INTER-SUBSTRATE ENTANGLEMENT PROTOCOL WITH CHSH VERIFICATION AND FIDELITY-DECAYED SWAPPING\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to coupling between heterogeneous computing substrates, and more particularly to a protocol establishing a correlated channel between two substrates of differing internal representation, verifying the correlation empirically against a Bell-inequality bound, and degrading the coupling according to an explicit fidelity model.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum When two components of a computing system must coordinate, they typically exchange explicit messages over a channel whose semantics are known to both. Coordination is achieved by communication of state.
+\pnum A limitation arises where the components' internal representations do not admit a common encoding, or where coordination must persist when one component cannot be modified. In such cases the components can only be coupled by agreeing to measure a shared quantity, which is weaker than transmitting state.
+\pnum An additional deficiency: a system that couples two components typically records that the coupling was established, but does not verify that the coupling is non-classical. A coupling that has silently degraded to a classical correlation is indistinguishable from a healthy one in the record.
+\pnum A need exists for a substrate-coupling protocol that verifies its own correlation empirically, tracks its fidelity over time, and reports a degraded state rather than continuing to rely on a collapsed coupling.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for coupling a plurality of computing substrates comprises: generating a correlated pair across a first substrate and a second substrate, the pair being represented by a joint density matrix; executing, by each of the first and second substrates, a measurement on its own member of the pair under one of a plurality of measurement settings; computing a correlation parameter from the resulting outcome pairs; and verifying the correlation parameter against a Bell-inequality bound, the verification producing a certified or uncertified state.
+\pnum In the same method, each correlated pair carries a fidelity and a decoherence rate, and a current fidelity is computed as an initial fidelity multiplied by an exponential of the negative product of the decoherence rate and an age of the pair.
+\pnum In the same method, entanglement swapping is performed by measuring both members of two pairs and, from the measurement outcomes, inferring a correlated pair between two substrates that were never directly coupled.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of bell pair generation across heterogeneous substrates according to some embodiments.
+\pnum FIG.~2 is a diagram of chsh verification loop according to some embodiments.
+\pnum FIG.~3 is a diagram of fidelity decay and re-verification according to some embodiments.
+\pnum FIG.~4 is a diagram of entanglement swapping according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Correlated pair.} A joint state across two substrates represented by a density matrix, whose factorization into independent components is incomplete.
+\pnum \textbf{Correlation parameter.} A scalar computed from outcome pairs under a plurality of measurement settings and compared against a Bell-inequality bound.
+\pnum \textbf{Fidelity.} A scalar in $[0,1]$ expressing the closeness of the pair's current state to its state at creation.
+\pnum \textbf{Decoherence rate.} A per-unit-time rate at which fidelity decays.
+\pnum \textbf{Swapping.} An operation producing a correlated pair between two substrates that were not directly coupled, by joint measurement of the inner members of two pairs.
+
+\subsection{2. Pair Generation (FIG. 1)}
+\pnum Referring to FIG. 1, a substrate $S_{neu}$ of neural representation and a substrate $S_{sym}$ of symbolic representation are coupled. The coupling is represented by a joint density matrix $\rho_{AB}$ of dimension $4\times 4$, carrying an initial fidelity $F_{0}$ and a decoherence rate $\gamma$. The two substrates need not share a state representation; the protocol requires only that each can perform a measurement on its own member and report an outcome.
+\pnum Current fidelity is $F(t)=F_{0}\exp\!\left(-\gamma(t-t_{0})\right)$, where $t_{0}$ is the creation time.
+
+\subsection{3. Empirical Verification (FIG. 2)}
+\pnum Each substrate executes a measurement under one of a plurality of settings. For each of the four setting pairs, outcomes are accumulated and a correlation is computed as $E_{ab}=\bigl(N_{ab}^{same}-N_{ab}^{diff}\bigr)/N_{ab}^{tot}$. The correlation parameter is $S_{CHSH}=\lvert E_{00}+E_{01}+E_{10}-E_{11}\rvert$.
+\pnum A classical correlation cannot exceed the bound $2$. A correlation parameter exceeding that bound certifies that the coupling is not classical. A value at or below the bound produces an uncertified state and a directive to degrade or re-establish the coupling, so that a silently collapsed coupling is not relied upon.
+
+\subsection{4. Fidelity Tracking (FIG. 3)}
+\pnum The protocol evaluates current fidelity against a threshold $\theta_{F}$ at each verification round. Below the threshold, the pair is re-entangled. Otherwise the fidelity is logged. Because fidelity is logged rather than assumed, the record distinguishes a healthy coupling from one that has decayed within bounds.
+
+\subsection{5. Swapping (FIG. 4)}
+\pnum Given correlated pairs $(A,B)$ and $(C,D)$, joint measurement of $B$ and $C$ yields outcomes from which a correlated pair $(A,D)$ is inferred. The substrates $A$ and $D$ were never directly coupled and may not admit a common representation, which is precisely the condition under which explicit-message coordination is unavailable.
+
+\subsection{6. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt Bell pairs, the CHSH inequality, or entanglement swapping in the abstract. They recite a specific machine: a pair generator distributing a Bell pair across two heterogeneous computing substrates, a CHSH verification loop evaluating the correlation of measurements taken at both substrates against the CHSH bound, a fidelity tracker recording the fidelity of the pair over time, and a re-verification trigger that, responsive to the fidelity falling below a threshold, causes the verification loop to run again.
+\pnum The result is an improvement in how the coupling between substrates is established. Prior arrangements assumed a coupling and communicated over it; the apparatus measures it, by CHSH violation, before relying upon it, and continues to measure it, since a pair whose fidelity decays is detected by the tracker and re-verified rather than trusted on the strength of the initial test. A coupling that fails verification is reported as unverified instead of silently degrading the channel.
+\pnum The claims are limited to the verify-then-rely sequence over a cross-substrate pair and to the fidelity-triggered re-verification. They do not reach the generation of Bell pairs, nor the CHSH relation, which remain freely available.
+
+\subsection{7. Example Embodiment Walkthrough}
+\pnum A neural substrate and a symbolic substrate are coupled at $t_{0}$ with $F_{0}=1.0$, $\gamma=0.001$. Four measurement rounds yield $S_{CHSH}=2.74$, exceeding the bound, and the coupling is certified. At time $t=t_{0}+600$ the fidelity evaluates to $0.549$, below $\theta_{F}=0.6$, and the pair is re-entangled. A third substrate is brought into correlation with the symbolic substrate by swapping, without any direct coupling or shared encoding between them.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, coupling is established progressively, with the fidelity threshold raised as the number of successful verification rounds increases.
+\pnum In an embodiment, a substrate that fails its verification round is quarantined and its state rerouted through a surviving substrate, after which correlation is re-established by swapping.
+
+\subsection{Technical Advantages}
+\pnum Coupling is established between substrates that share no common encoding.
+\pnum The coupling is verified empirically at each round rather than assumed.
+\pnum A silently collapsed coupling is detected and reported.
+\pnum Correlation can be extended to a third substrate without direct coupling.
+
+\claimantitle{%
+\item A computer-implemented method for coupling computing substrates, the method comprising:
+
+generating a correlated pair across a first computing substrate and a second computing substrate, the first and second substrates having differing internal state representations, the correlated pair being represented by a joint density matrix;
+
+executing, by each of the first and second substrates, a measurement on its own member of the correlated pair under one of a plurality of measurement settings;
+
+computing, from outcome pairs accumulated across the plurality of measurement settings, a correlation parameter as an absolute value of a sum of four correlations with signs $+1,+1,+1,-1$;
+
+verifying the correlation parameter against a Bell-inequality bound, the verifying comprising producing a certified state when the correlation parameter exceeds the bound and an uncertified state otherwise; and
+
+responsive to the uncertified state, degrading or re-establishing the correlated pair.
+
+wherein the generating comprises storing, with the correlated pair, an initial fidelity and a decoherence rate, and further comprising computing a current fidelity as the initial fidelity multiplied by an exponential of the negative product of the decoherence rate and an age of the correlated pair.
+
+\item The method of claim 1, further comprising evaluating the current fidelity against a fidelity threshold and, responsive to the current fidelity being below the fidelity threshold, re-establishing the correlated pair.
+
+\item The method of claim 2, further comprising logging the current fidelity at each verification round, such that a coupling decayed within bounds is distinguishable in the record from a healthy coupling.
+
+\item The method of claim 1, further comprising performing entanglement swapping by jointly measuring the inner members of two correlated pairs and, from the measurement outcomes, inferring a correlated pair between two substrates that were not directly coupled.
+
+\item The method of claim 4, wherein the two substrates that were not directly coupled do not admit a common state encoding.
+
+\item The method of claim 1, wherein the Bell-inequality bound is two, and wherein the computing substrate is configured so that a classical correlation does not exceed the bound.
+
+\item The method of claim 1, further comprising degrading the correlated pair in response to a substrate health report indicating failure of either the first or the second substrate, rerouting state through a surviving substrate.
+
+\item A substrate-coupling system comprising a pair generator, a measurement scheduler, a correlation computer, a bound verifier, and a fidelity tracker, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for inter-substrate entanglement are disclosed. A correlated pair is generated across two computing substrates having differing internal state representations and is represented by a joint density matrix. Each substrate measures its own member under a plurality of settings, and a correlation parameter is computed from accumulated outcome pairs and verified against a Bell-inequality bound, producing a certified or uncertified state. The pair carries an initial fidelity and a decoherence rate, and current fidelity is computed as the initial fidelity times an exponential decay in age, with re-entanglement triggered below a fidelity threshold. Entanglement swapping infers correlation between substrates never directly coupled, including substrates sharing no common encoding.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Bell Pair Generation Across Heterogeneous Substrates}{%
+\node[b] (s1) at (-3.4,0) {Substrate $S_{neu}$\\neural};
+\node[b] (s2) at (3.4,0) {Substrate $S_{sym}$\\symbolic};
+\node[g] (pair) at (0,-2.2) {correlated pair\\$\rho_{AB}$, $4\times4$ density matrix};
+\node[b,below=9mm of pair] (f) {fidelity $F_{0}$, decay rate $\gamma$};
+\draw[ar] (s1.south)--(pair.north west);
+\draw[ar] (s2.south)--(pair.north east);
+\draw[ar] (pair)--(f);
+\node[n,below=6mm of f] {$F(t)=F_{0}\,e^{-\gamma t}$};
+}
+
+\figpage{FIG.~2 -- CHSH Verification Loop}{%
+\node[b] (r1) at (0,0) {4 setting pairs\\$(a,b)\in\{0,1\}^{2}$};
+\node[b,below=8mm of r1] (r2) {measure\\$N_{ab}$ outcomes};
+\node[g,below=8mm of r2] (r3) {$S_{CHSH}=\lvert E_{00}+E_{01}+E_{10}-E_{11}\rvert$};
+\node[dm,below=8mm of r3] (r4) {$S_{CHSH}>2$ ?};
+\node[g,below=9mm of r4,xshift=-30mm] (cert) {certified\\coupling};
+\node[r,below=9mm of r4,xshift=32mm] (unc) {uncertified\\degrade};
+\draw[ar] (r1)--(r2); \draw[ar] (r2)--(r3); \draw[ar] (r3)--(r4);
+\draw[ar] (r4)--node[above,font=\scriptsize]{yes} (cert);
+\draw[ar] (r4)--node[above,font=\scriptsize]{no} (unc);
+\node[n,below=7mm of cert] {a classical correlation\\cannot exceed the bound};
+}
+
+\figpage{FIG.~3 -- Fidelity Decay and Re-Verification}{%
+\node[b] (t0) at (0,0) {$t_{0}$: pair created\\$F=F_{0}$};
+\node[b,right=8mm of t0] (t1) at (2.6,0) {$t$: age $=t-t_{0}$};
+\node[g,right=8mm of t1] (t2) at (5.4,0) {$F=F_{0}e^{-\gamma(t-t_{0})}$};
+\node[dm,below=9mm of t2] (t3) {$F<\theta_{F}$ ?};
+\node[r,below=8mm of t3,xshift=-28mm] (re) {re-entangle};
+\node[g,below=8mm of t3,xshift=28mm] (ok) {continue;\\log $F$};
+\draw[ar] (t0)--(t1); \draw[ar] (t1)--(t2);
+\draw[ar] (t2.south)--(t3.north);
+\draw[ar] (t3)--node[above,font=\scriptsize]{yes} (re);
+\draw[ar] (t3)--node[above,font=\scriptsize]{no} (ok);
+}
+
+\figpage{FIG.~4 -- Entanglement Swapping}{%
+\node[b] (a) at (-4.2,1.4) {$A$};
+\node[b] (b) at (-1.4,1.4) {$B$};
+\node[b] (c) at (1.4,1.4) {$C$};
+\node[b] (d) at (4.2,1.4) {$D$};
+\node[g,below=10mm of b] (m1) {measure $B$ and $C$};
+\node[g,below=10mm of m1] (m2) {outcomes $(b,c)$};
+\node[g,below=10mm of m2] (m3) {infer correlated pair $(A,D)$};
+\node[n,below=8mm of m3] {$A$ and $D$ were never\\directly coupled};
+\draw[ar] (a.south) to[out=-90,in=180] (m1.west);
+\draw[ar] (b.south)--(m1.north);
+\draw[ar] (c.south)--(m1.north east);
+\draw[ar] (d.south) to[out=-90,in=0] (m1.east);
+\draw[ar] (m1)--(m2); \draw[ar] (m2)--(m3);
+}
+
+\end{document}

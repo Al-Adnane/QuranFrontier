@@ -56,7 +56,7 @@ class LookupTablePopulator:
             Dictionary mapping extractor names to their output file paths.
         """
         if output_dir is None:
-            output_dir = "/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/ontology/lookup_tables"
+            output_dir = str(Path(__file__).resolve().parents[3]) + '/quran/corpus_extraction/ontology/lookup_tables'
 
         output_path = Path(output_dir)
         output_path.mkdir(parents=True, exist_ok=True)
@@ -147,7 +147,7 @@ class LookupTablePopulator:
             Coverage report with statistics.
         """
         if output_dir is None:
-            output_dir = "/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/ontology/lookup_tables"
+            output_dir = str(Path(__file__).resolve().parents[3]) + '/quran/corpus_extraction/ontology/lookup_tables'
 
         output_path = Path(output_dir)
         expected_verses = 6236

@@ -1,1 +1,0 @@
-from .al_mulk_sovereignty_control import AlMulkSovereigntyControl

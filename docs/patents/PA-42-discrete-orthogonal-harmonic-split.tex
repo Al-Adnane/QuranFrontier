@@ -1,0 +1,131 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-42}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-42}{DISCRETE ORTHOGONAL SPLIT OF A SAMPLED VECTOR FIELD WITH A HARMONIC-FRACTION SCORE}{Mean, gradient projection and rotational residual form three orthogonal parts, scored by the share of the first.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries DISCRETE ORTHOGONAL SPLIT OF A SAMPLED VECTOR FIELD WITH A HARMONIC-FRACTION SCORE\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to decomposition of sampled vector fields, and more particularly to a method splitting a plurality of three-dimensional samples into a global component, a gradient component and a rotational component by projection onto a normalised mean direction, reporting the three norms and a fractional score together with a discrete invariant derived by thresholding the global share.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum A sampled vector field is commonly summarised by its mean, or by a single norm of the whole field. Neither representation separates the part of the field that is constant across samples from the part that varies along a preferred direction and the part that rotates, yet those three behaviours have different meanings: a field that is entirely constant behaves differently under further sampling from a field whose samples cancel.
+\pnum Continuous decomposition into gradient, rotational and residual parts requires a mesh, a boundary condition and a solve on that mesh. For a bare list of samples there is no mesh, so the continuous construction does not apply, and practitioners fall back to reporting only the mean or only a total norm, losing the split entirely.
+\pnum Prior approaches that do report several components give no score expressing how much of the field is in the global component, so two fields with very different structure can produce similar component lists. A normalised fraction over the three norms would make them comparable, and a thresholded decision on that fraction would give a discrete marker, but no prior method states either.
+\pnum A need exists for a decomposition that operates on a bare list of samples, produces three parts by projection alone, reports an orthogonality check so the split is demonstrably non-overlapping, and derives a fractional score and a discrete marker from the reported norms.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for decomposing a sampled vector field, the method comprising: receiving a plurality of three-dimensional sample vectors; computing a global component as a component-wise mean of the samples; normalising the global component to a unit direction; for each sample, computing a deviation between that sample and the global component, projecting the deviation onto the unit direction to obtain a gradient component, and taking a difference between the deviation and the gradient component to obtain a rotational component; computing an average norm of the gradient components, an average norm of the rotational components, and a norm of the global component; and computing a fractional score as the global norm divided by a sum of the three norms.
+\pnum In the same method, the method further comprises computing a discrete invariant that equals one when the global norm exceeds one tenth of the sum of the three norms and equals zero otherwise.
+\pnum In the same method, the method further comprises verifying that each pair of the three parts is orthogonal within a numerical tolerance, and reporting a failed pair when the tolerance is exceeded.
+\pnum In the same method, when the global component has a norm below a floor the unit direction defaults to a fixed axis, so that a field whose samples cancel does not cause a division by zero.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of three-part split by projection according to some embodiments.
+\pnum FIG.~2 is a diagram of score and discrete marker according to some embodiments.
+\pnum FIG.~3 is a diagram of orthogonality verification according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Global component $h$.} The component-wise mean of the received samples. It is treated as the constant, field-wide part.
+\pnum \textbf{Unit direction $\hat{u}$.} $\bar{v}/\lVert\bar{v}\rVert$, or a fixed axis when the mean norm falls below a floor.
+\pnum \textbf{Gradient component $d\alpha$.} For each sample, the projection of the deviation onto $\hat{u}$; averaged by norm over all samples.
+\pnum \textbf{Rotational component $\delta\beta$.} The residual of the deviation after that projection, again averaged by norm.
+\pnum \textbf{Fractional score.} The global norm over the sum of the three reported norms, and the \textbf{discrete marker} is the thresholded comparison of the global norm against one tenth of that sum.
+
+\subsection{2. Split Construction (FIG. 1)}
+\pnum Referring to FIG. 1, a decomposer 100 comprises a sample receiver 110, an averager 120, a projection unit 130, a residual unit 140 and a scorer 150. The averager computes the mean. The projection unit forms each deviation and projects it onto the normalised mean. The residual unit subtracts the projection from the deviation, so that deviation equals projection plus residual by arithmetic identity. Because the residual is formed by subtracting the projection, the inner product of the two is zero up to rounding, which is the orthogonality the verification later confirms.
+
+\subsection{3. Score and Marker (FIG. 2)}
+\pnum The scorer divides the global norm by the sum of the three norms. Because all three norms are non-negative and the denominator includes the numerator, the score lies in the closed unit interval, and the special case in which all three vanish is handled by returning zero. The marker thresholds the global share so that callers receive a discrete decision as well as the continuous score.
+
+\subsection{4. Orthogonality Verification (FIG. 3)}
+\pnum Three inner products are computed and each is compared against a tolerance. A pair outside tolerance is reported by name rather than folded into a single pass flag, so an implementation error in one projection is localised to that pair.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt vector decomposition, projection, or orthogonality in the abstract. They recite a specific machine: a decomposition module computing a mean component, a gradient-projection component and a rotational residual from an input vector, an orthogonality verifier computing the cross-products of the computed components, a share scorer reporting the fraction carried by the first component, and a marker recording whether the decomposition passed.
+\pnum The result is an improvement over assumed orthogonality. A decomposition procedure that is intended to produce orthogonal components will report them as such whatever it actually produced, so a residual coupling is carried forward while labelled clean; the verifier computes the cross-products and the marker records the outcome, so a component described as orthogonal is one that passed the check. The share score is computed from the same verified components it reports.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum Five samples along a single direction produce a mean equal to that direction, deviations of zero, a gradient norm of zero and a rotational norm of zero; the score is one and the marker is one, which is the correct report for a perfectly uniform field. Five samples arranged as three orthogonal axes produce a mean near the origin, a low global norm, non-zero gradient and rotational averages, a score well below one tenth and a marker of zero. The two cases are separated on both the score and the marker, and every orthogonality pair passes in each case.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the samples are spatial measurements and the fractional score is recorded per sampling interval, producing a sequence of scores that can be compared across intervals without re-running the decomposition.
+\pnum In an embodiment, the unit direction is recomputed from a trimmed mean that excludes samples beyond a robust deviation bound, so that a single outlier cannot rotate the projected direction.
+\pnum In an embodiment, the three norms and the score are written to an audit record together with the orthogonality results, so a later reviewer can confirm that the reported split satisfied its own definition.
+
+\subsection{Technical Advantages}
+\pnum The split operates on a bare list of samples and needs no mesh, boundary condition or linear solve.
+\pnum The residual construction makes orthogonality hold by identity, and the verification confirms it rather than assuming it.
+\pnum The fractional score and thresholded marker give both a continuous and a discrete description of the same decomposition.
+
+\claimantitle{%
+\item A computer-implemented method for decomposing a sampled vector field, the method comprising: receiving a plurality of three-dimensional sample vectors; computing a global component as a component-wise mean of the samples; normalising the global component to a unit direction; for each sample, computing a deviation between that sample and the global component, projecting the deviation onto the unit direction to obtain a gradient component, and taking a difference between the deviation and the gradient component to obtain a rotational component; computing an average norm of the gradient components, an average norm of the rotational components, and a norm of the global component; and computing a fractional score as the global norm divided by a sum of the three norms.
+
+\item The method of claim 1, further comprising computing a discrete invariant that equals one when the global norm exceeds one tenth of the sum of the three norms and equals zero otherwise.
+
+\item The method of claim 1, further comprising verifying that each pair of the three parts is orthogonal within a numerical tolerance and reporting a failed pair when the tolerance is exceeded.
+
+\item The method of claim 1, wherein when the global component has a norm below a floor the unit direction defaults to a fixed axis, so that samples whose mean cancels do not cause a division by zero.
+
+\item The method of claim 1, wherein the rotational component is formed by subtracting the gradient component from the deviation, whereby the two parts are orthogonal by arithmetic identity rather than by an iterative solve.
+
+\item The method of claim 1, wherein the fractional score is returned with the three individual norms, so a caller can recompute the score or apply a different normalisation.
+
+\item The method of claim 1, wherein the received samples are sampled spatial measurements and the fractional score is compared across measurement sets without re-running the decomposition.
+
+\item A vector field decomposition system comprising a sample receiver, an averager, a projection unit, a residual unit and a scorer, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for decomposing a sampled vector field are disclosed. A component-wise mean forms a global component, each sample deviation is projected onto the normalised mean to form a gradient component, the residual forms a rotational component, and the three norms yield a fractional score bounded in the unit interval together with a thresholded discrete marker and an orthogonality verification over the three parts.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Three-Part Split by Projection}{%
+\node[b] (v) at (0,0) {samples $v_{1}\ldots v_{n}$};
+\node[g,below=9mm of v] (m) {mean $\bar{v}$ = global part $h$};
+\node[g,below=9mm of m] (u) {unit direction $\hat{u}=\bar{v}/\lVert\bar{v}\rVert$};
+\node[dm,below=9mm of u] (p) {project deviation $(v_{i}-\bar{v})\cdot\hat{u}$};
+\node[g,below=9mm of p] (ex) {gradient part $d\alpha$};
+\node[r,right=13mm of ex] (co) {rotational part $\delta\beta$\\residual of the deviation};
+\draw[ar] (v)--(m); \draw[ar] (m)--(u); \draw[ar] (u)--(p);
+\draw[ar] (p)--(ex); \draw[ar] (p)--(co);
+}
+
+\figpage{FIG.~2 -- Score and Discrete Marker}{%
+\node[b] (n1) at (0,0) {$\lVert h\rVert$ global};
+\node[b,right=12mm of n1] (n2) {$\overline{\lVert d\alpha\rVert}$ gradient};
+\node[b,right=12mm of n2] (n3) {$\overline{\lVert\delta\beta\rVert}$ rotational};
+\node[dm,below=11mm of n2] (sc) {$score=\lVert h\rVert/(\lVert h\rVert+\lVert d\alpha\rVert+\lVert\delta\beta\rVert)$};
+\node[g,below=9mm of sc] (mk) {marker = 1 if $\lVert h\rVert > 0.1\cdot sum$, else 0};
+\draw[ar] (n1)--(sc); \draw[ar] (n2)--(sc); \draw[ar] (n3)--(sc);
+\draw[ar] (sc)--(mk);
+}
+
+\figpage{FIG.~3 -- Orthogonality Verification}{%
+\node[b] (pairs) at (0,0) {three pairs of parts};
+\node[dm,below=9mm of pairs] (d1) {inner product of $h$ and $d\alpha$};
+\node[dm,below=9mm of d1] (d2) {inner product of $h$ and $\delta\beta$};
+\node[dm,below=9mm of d2] (d3) {inner product of $d\alpha$ and $\delta\beta$};
+\node[g,below=9mm of d3] (ok) {all within tolerance: split released};
+\node[r,right=15mm of d3] (no) {report failed pair};
+\draw[ar] (pairs)--(d1); \draw[ar] (d1)--(d2); \draw[ar] (d2)--(d3);
+\draw[ar] (d3)--(ok); \draw[ar] (d3)--node[above,font=\scriptsize]{fail} (no);
+}
+
+\end{document}

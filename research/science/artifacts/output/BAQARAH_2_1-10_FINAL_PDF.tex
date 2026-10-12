@@ -1,0 +1,139 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\newfontfamily\arabicfont[Script=Arabic,Path=/System/Library/Fonts/Supplemental/]{Damascus.ttc}
+\usepackage{amsmath,amssymb}\usepackage{booktabs}
+\usepackage[margin=17mm]{geometry}\usepackage{hyperref}
+\hypersetup{pdftitle={Computational Indexing System for Quranic Studies},pdfauthor={QuranFrontier}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.25em}\sloppy
+\newcommand{\ar}[1]{{\arabicfont #1}}\newcommand{\F}[1]{\mathrm{#1}}
+\begin{document}
+{\large\bfseries Computational Indexing System for Qur'anic Studies}\par\vspace{0.15em}
+{\small al-Baqarah 2:1--2:10 --- a research tool, tool, not tafs\=ir}\par
+\vspace{0.3em}
+\noindent\rule{\textwidth}{0.8pt}\par\vspace{0.25em}
+\noindent\textbf{Disclaimer.} This is a computational research tool. It is NOT tafsir, NOT a religious authority, and it does NOT formalize Quranic meaning.
+\par\vspace{0.25em}\noindent\rule{\textwidth}{0.8pt}\par\vspace{0.5em}
+\section*{0\quad Epistemological hierarchy}
+\textbf{Primary sources:} Qur'an, Sahih Hadith.\quad \textbf{Secondary:} Classical tafsir, Usul al-fiqh.\quad \textbf{Tertiary tools:} computational analysis, vector embeddings.
+\noindent\emph{Tools assist research; they do not generate religious knowledge. Certainty in Islam derives from the source, not from measurability -- computational outputs are not epistemologically superior to scholarly consensus.}
+\section*{1\quad The mathematical model}
+{\small
+\textbf{Alphabet \& Abjad functional.} $\Sigma_{28}=\{c_0,\dots,c_{27}\}$; value vector $A=(v(c_j))_{j=0}^{27}=(1,2,400,\dots,10)$ (al-Ḥisāb).\\
+\textbf{Sign \& Parikh.} $\nu(a_i)\in\Sigma_{28}^{*}$; $\pi(w)=\sum_k e_{w_k}\in\mathbb{N}^{28}$; $\mathbf{v}_i=\pi(\nu(a_i))$.\\
+\textbf{Structural functional.} $w_i=|\tau(a_i)|$, $\ell_i=\mathbf{1}\!\cdot\!\mathbf{v}_i$, $\alpha_i=A\!\cdot\!\mathbf{v}_i$; so $S(a_i)=(w_i,\ell_i,\alpha_i)$.\\
+\textbf{Measure.} $\mu=\sum_{i=1}^{286} w_i\,\delta_{a_i}$, $W=\mu(\mathcal{A})=\sum_i w_i$ (block 2:1--2:10: $W=92$).\\
+\textbf{Embedding operator.} $\varphi:\Sigma_{28}^{*}\to\mathbb{R}^{384}$, $\hat\varphi(x)=\varphi(x)/\lVert\varphi(x)\rVert_2$; group centroid $c_g=\tfrac{1}{|g|}\sum_{a\in g}\hat\varphi(a)$; similarity $\cos(\hat\varphi(a),c_g)$ (surface and root-level).\\
+\textbf{Ontology partition.} $H=\mathcal{M}\sqcup\mathcal{K}\sqcup\mathcal{N}$, with $\mu^{\min}_{\mathcal{M}}=\min(\mu_{\text{Ghayb}},\mu_{\text{Revelation}},\mu_{\text{Ākhirah}})$ \emph{(aṣl)} and $\mu^{\text{complete}}_{\mathcal{M}}=\min(\mu^{\min}_{\mathcal{M}},\mu_{\text{Ṣalāh}},\mu_{\text{Rizq}})$ \emph{(kamāl)}.\\
+\textbf{Residual.} $\Omega(a_i)=\langle\,\Omega_{\text{tafwīḍ}},\Omega_{\text{i\d{j}\=az}},\Omega_{\text{ta'th\=ir}},\Omega_{\text{barakah}}\,\rangle$ \emph{(categorical levels; the ghayb is not quantifiable)}.
+}
+\noindent\textbf{Executable logic (SMT-LIB2):}\par
+{\footnotesize\ttfamily\begin{tabbing}
+\hspace{1em}\=(set-logic AUFLIA)\kill
+\hspace{1em}\>(declare-sort V 0)\\
+\hspace{1em}\>(declare-fun M (V) Bool)\\
+\hspace{1em}\>(declare-fun K (V) Bool)\\
+\hspace{1em}\>(declare-fun N (V) Bool)\\
+\hspace{1em}\>2:6  (assert (forall ((x V)) (=\textgreater{} (K x) (=\textgreater{} (or (Warned x) (not (Warned x))) (not (Believes x))))))\\
+\end{tabbing}}
+\section*{2\quad Per-verse index}
+\noindent\textbf{2/1}\quad\ar{ الٓمٓ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=0$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=19253$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 0 differ$\,[all agree (Hafs)]$; naskh: muhkam (not abrogated); category: \emph{Muqatta'at}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``¡ Alif. Lām. Mīm.''}
+ --- Of the 114 sūrahs of the Quran, 29 begin with individual letters of the Arabic alphabet. In this translation these letters are transliterated as recited (e.g., alif is the name of the first letter of \par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(1,3,71)$; roots $r=1$, fields $=0$; $E$ surface $\cos=(0.488,0.381,0.388)\to\F{M}$, root $\cos=(0.498,0.473,0.444)\to\F{M}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Expressive, Muqatta'at\_Divine\_Seal$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: ---, --- (bay\=an --\,|\,bad\=i' --) \emph{(indicative, co-occurring)}; $\Omega$: Omega\textasciicircum{}tafwid + Omega\textasciicircum{}i'jaz (maximal); tafwid dominant (Ibn Kathir, al-Tabari) [tafw\=i\d{d}=maximal, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\noindent\textbf{2/2}\quad\ar{ذَٰلِكَ ٱلْكِتَـٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=27$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=7003$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 0 differ$\,[all agree (Hafs)]$; naskh: muhkam (not abrogated); category: \emph{M\_min}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``This is the Book in which there is no doubt, a guidance for the reverent,''}
+ --- This verse could also be read, “This is the Book, without doubt containing a guidance for the reverent.” One can pause after Book or doubt, but not both. Though usually understood as This, the initial\par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(7,26,2220)$; roots $r=6$, fields $=4$; $E$ surface $\cos=(0.556,0.362,0.356)\to\F{M}$, root $\cos=(0.603,0.479,0.446)\to\F{M}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Assertive, Declaration\_of\_Authority$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: khabar, ibtidai (plain) (bay\=an ism\_al\_isharah\_lil\_ba'id (dhalika -\textgreater{} transcendence)\,|\,bad\=i' taqdim) \emph{(indicative, co-occurring)}; $\Omega$: captures proposition; misses ta'thir/barakah [tafw\=i\d{d}=low, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\noindent\textbf{2/3}\quad\ar{ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=0$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=9695$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 0 differ$\,[all agree (Hafs)]$; naskh: muhkam (not abrogated); category: \emph{M\_complete}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``who believe in the Unseen and perform the prayer and spend from that which We have provided them,''}
+ --- Unseen (ghayb, lit. “absent”) refers to realities absent from the perception of the ordinary senses, such realities as God, Paradise, Hell, and the Day of Judgment. These include realities that are in\par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(8,46,3167)$; roots $r=8$, fields $=0$; $E$ surface $\cos=(0.602,0.482,0.543)\to\F{M}$, root $\cos=(0.777,0.686,0.476)\to\F{M}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Assertive, Descriptive\_Characterization$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: khabar, ibtidai (plain) (bay\=an --\,|\,bad\=i' --) \emph{(indicative, co-occurring)}; $\Omega$: fuzzy set captures gradation; misses ahwal (inner states) [tafw\=i\d{d}=low, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\noindent\textbf{2/4}\quad\ar{وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَبِٱلْـَٔاخِرَةِ هُمْ يُوقِنُونَ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=27$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=5429$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 0 differ$\,[all agree (Hafs)]$; naskh: muhkam (not abrogated); category: \emph{M\_complete}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``and who believe in what was sent down unto thee, and what was sent down before thee, and who are certain of the Hereafter.''}
+ --- In this verse it is the Prophet who is addressed in the second-person singular, always rendered thou or thee in this translation. A question arises: does the and at the start of the verse continue the\par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(12,52,2640)$; roots $r=9$, fields $=3$; $E$ surface $\cos=(0.635,0.571,0.604)\to\F{M}$, root $\cos=(0.7,0.593,0.529)\to\F{M}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Assertive, Descriptive\_Characterization$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: khabar, ibtidai (plain) (bay\=an --\,|\,bad\=i' --) \emph{(indicative, co-occurring)}; $\Omega$: scope (Ahl al-Kitab vs general) [tafw\=i\d{d}=low, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\noindent\textbf{2/5}\quad\ar{أُو۟لَـٰٓئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=0$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=1003$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 0 differ$\,[all agree (Hafs)]$; naskh: muhkam (not abrogated); category: \emph{M\_outcome}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``It is they who act upon guidance from their Lord, and it is they who shall prosper.''}
+ --- The term rendered they who shall prosper (mufliḥūn) is related to falāḥ, meaning prosperity, thriving, or success, and is etymologically linked to “cultivation.” Though sometimes rendered “salvation,”\par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(8,33,896)$; roots $r=5$, fields $=4$; $E$ surface $\cos=(0.669,0.734,0.591)\to\F{K}$, root $\cos=(0.753,0.713,0.432)\to\F{M}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Assertive, Declarative\_Verdict$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: khabar, ibtidai (plain) (bay\=an isti'arah\_taba'iyyah ('ala hudan = riding guidance)\,|\,bad\=i' damir\_al\_fasl (hum); qasr\_wa\_hasr (exclusive success)) \emph{(indicative, co-occurring)}; $\Omega$: scope of ultimate success (Falah) [tafw\=i\d{d}=low, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\noindent\textbf{2/6}\quad\ar{إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=26$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=2404$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 0 differ$\,[all agree (Hafs)]$; naskh: muhkam (not abrogated); category: \emph{K}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``Truly it is the same for the disbelievers whether thou warnest them or warnest them not; they do not believe.''}
+ --- Grammatically they do not believe could also be read “they will not believe.” The reference to prophets as warners (nadhīr) is an important motif in the Quran. For similar verses where warnings and gu\par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(11,47,4468)$; roots $r=7$, fields $=12$; $E$ surface $\cos=(0.536,0.807,0.514)\to\F{K}$, root $\cos=(0.697,0.739,0.439)\to\F{K}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Assertive, Declarative\_Judgment$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: khabar, ibtidai (plain) (bay\=an --\,|\,bad\=i' --) \emph{(indicative, co-occurring)}; $\Omega$: obstinate leaders vs general disbelief [tafw\=i\d{d}=low, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\noindent\textbf{2/7}\quad\ar{خَتَمَ ٱللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰٓ أَبْصَـٰرِهِمْ غِشَـٰوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=0$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=5692$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 0 differ$\,[all agree (Hafs)]$; naskh: muhkam (not abrogated); category: \emph{K}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``God has sealed their hearts and their hearing. Upon their eyes is a covering, and theirs is a great punishment.''}
+ --- In the Quran the heart (qalb) is the organ associated not only with sentiment, but also with consciousness, knowledge, and faith (48:4). For example, the heart is the locus of the Divine Revelation to\par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(12,51,5369)$; roots $r=11$, fields $=1$; $E$ surface $\cos=(0.521,0.807,0.654)\to\F{K}$, root $\cos=(0.538,0.739,0.591)\to\F{K}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Assertive, Causal\_Judgment$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: khabar, ibtidai (plain) (bay\=an isti'arah (khatama Allah: sealing as metaphor)\,|\,bad\=i' tibaq (sight/veil)) \emph{(indicative, co-occurring)}; $\Omega$: sealing is consequent to persistent disbelief (al-Hasan al-Basri, al-Zamakhshari) [tafw\=i\d{d}=low, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\noindent\textbf{2/8}\quad\ar{وَمِنَ ٱلنَّاسِ مَن يَقُولُ ءَامَنَّا بِٱللَّهِ وَبِٱلْيَوْمِ ٱلْـَٔاخِرِ وَمَا هُم بِمُؤْمِنِينَ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=26$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=7189$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 0 differ$\,[all agree (Hafs)]$; naskh: muhkam (not abrogated); category: \emph{N}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``Among mankind are those who say, “We believe in God and in the Last Day,” though they do not believe.''}
+ --- Those in this verse are the hypocrites (munāfiqūn), referring originally to a group of people in and around Madinah who pretended to be Muslims, but at times collaborated with the disbelievers, or who\par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(11,48,1852)$; roots $r=8$, fields $=4$; $E$ surface $\cos=(0.641,0.588,0.693)\to\F{N}$, root $\cos=(0.432,0.404,0.519)\to\F{N}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Assertive, Expositive\_Exposure$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: khabar, ibtidai (plain) (bay\=an --\,|\,bad\=i' --) \emph{(indicative, co-occurring)}; $\Omega$: manifestation of Medinan hypocrisy (Ibn Kathir) [tafw\=i\d{d}=low, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\noindent\textbf{2/9}\quad\ar{يُخَـٰدِعُونَ ٱللَّهَ وَٱلَّذِينَ ءَامَنُوا۟ وَمَا يَخْدَعُونَ إِلَّآ أَنفُسَهُمْ وَمَا يَشْعُرُونَ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=0$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=7189$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 3 differ$\,[warsh, qalun, ibn\_kathir]$; naskh: muhkam (not abrogated); category: \emph{N}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``They would deceive God and the believers; yet they deceive none but themselves, though they are unaware.''}
+ --- For a similar attempt to deceive God, see 4:142: Verily the hypocrites seek to deceive God, but it is God Who deceives them. The idea of God’s “plotting” or “scheming” overcoming the plotting and sche\par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(10,49,3440)$; roots $r=8$, fields $=2$; $E$ surface $\cos=(0.365,0.482,0.72)\to\F{N}$, root $\cos=(0.536,0.553,0.619)\to\F{N}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Assertive, Ironic\_Exposure$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: khabar, ibtidai (plain) (bay\=an tahakkum (irony: deceive Allah)\,|\,bad\=i' muqabalah) \emph{(indicative, co-occurring)}; $\Omega$: deception rebounds on the self (al-Qurtubi) [tafw\=i\d{d}=low, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\noindent\textbf{2/10}\quad\ar{فِى قُلُوبِهِم مَّرَضٌ فَزَادَهُمُ ٱللَّهُ مَرَضًا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌۢ بِمَا كَانُوا۟ يَكْذِبُونَ}\par
+{\footnotesize
+\textbf{Primary} hadith refs $=27$.\par
+\textbf{Classical} tafs\=ir (Ibn Kath\=ir) $\tau=4936$; asb\=ab specific$=False$; qir\=a'\=at: 10 readings, 0 differ$\,[all agree (Hafs)]$; naskh: muhkam (not abrogated); category: \emph{N}.\par
+\textbf{Study Quran} \emph{(modern compilation; Nasr et al.\ 2015 --- Perennialist/Traditionalist)}: \emph{``In their hearts is a disease, and God has increased them in disease. Theirs is a painful punishment for having lied.''}
+ --- The disease is usually understood to refer to doubt, hence a spiritual sickness (see 2:7; 24:50). Although some read having lied (yakdhibūn) as “having denied” (yukadhdhibūn), 63:1, which rebukes the \par
+\textbf{Model}$_{\text{tool}}$ $S=(w,\ell,\alpha)=(12,51,4401)$; roots $r=10$, fields $=2$; $E$ surface $\cos=(0.554,0.688,0.793)\to\F{N}$, root $\cos=(0.445,0.587,0.642)\to\F{N}$ \emph{(index/retrieval aid, not interpretation)}.\par
+\textbf{Interpretive} $\Lambda=\langle$Assertive, Progressive\_Causal$\rangle$ \emph{(a verse may act several ways)}; bal\=agha: khabar, ibtidai (plain) (bay\=an --\,|\,bad\=i' jinās (marad/maradan)) \emph{(indicative, co-occurring)}; $\Omega$: marad = doubt/hypocrisy, increased by lying (al-Tabari) [tafw\=i\d{d}=low, i\d{j}\=az=present, ta'th\=ir=unmeasured, barakah=unmeasured] \emph{(categorical, not scalar)}.\par
+}\par\vspace{0.45em}
+\section*{3\quad Scholarly review (Ansari, ansari.chat)}
+\begin{itemize}\footnotesize
+\item \textbf{ontology:} partition textually accurate for 2:2-20; but the sets are NOT rigidly exclusive -- temporal movement (tawbah/riddah), gradation within (nifaq akbar/asghar), and only Allah knows the hearts
+\item \textbf{abjad:} no prophetic precedent; Ibn Taymiyyah called it bid'ah; mainstream scholarship rejects Abjad-based tafsir -- treated here as a descriptive index only
+\item \textbf{embeddings:} decontextualisation (siyaq), collapse of polysemy (wujuh wa nadha'ir), flattening of theological hierarchy; legitimate only as a research aid
+\item \textbf{residual\_omega:} the unformalizable residual aligns with classical epistemology (17:85; al-Ghazali; mutashabih/muhkam)
+\end{itemize}
+\noindent Tools agree with the classical category on \textbf{8/9} (surface) / \textbf{9/9} (root-level) --- a property of the tool, not evidence about the text.
+\section*{4\quad Appropriate use}
+\noindent\textbf{Fit for:} concordance, thematic cross-referencing, translation alignment, statistical word-usage study.\quad\textbf{Not fit for:} deriving rulings or theology, resolving scholarly disagreement, quantifying divine attributes.
+\end{document}

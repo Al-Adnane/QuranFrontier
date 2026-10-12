@@ -1,0 +1,176 @@
+{
+  "$schema_version": "1.0",
+  "description": "Qiraat Consequence Graph — canonical reading variants linked to their grammatical mechanism and downstream semantic / juristic / theological consequence. Each entry is a variant PAIR at one locus. Attributions follow the ten mutawatir readings; where an attribution is not independently reverified it is flagged needs_verification.",
+  "consequence_types": {
+    "juristic": "the variant changes a ruling of fiqh",
+    "semantic": "the variant changes lexical meaning",
+    "theological": "the variant changes a doctrinal / creedal framing",
+    "aspectual": "the variant changes temporal/verbal aspect",
+    "pragmatic": "the variant changes speech-act structure or agency"
+  },
+  "loci": [
+    {
+      "id": "Q5.6-arjul",
+      "surah": 5, "ayah": 6, "surah_name": "al-Maida",
+      "context": "the wudu (ablution) verse",
+      "mechanism": "case_governance",
+      "mechanism_detail": "the case ending on 'arjul' (feet) selects its syntactic governor",
+      "consequence_type": "juristic",
+      "readings": [
+        {
+          "arabic": "وَأَرْجُلَكُمْ", "translit": "wa-arjulakum", "case": "nasb (accusative)",
+          "governor": "ighsilu (wash)", "consequence": "ghusl — wash the feet",
+          "readers": ["Nafi", "Ibn Amir", "Hafs an Asim", "al-Kisai", "Yaqub"],
+          "needs_verification": false
+        },
+        {
+          "arabic": "وَأَرْجُلِكُمْ", "translit": "wa-arjulikum", "case": "jarr (genitive)",
+          "governor": "imsahu (wipe)", "consequence": "mash — wipe the feet",
+          "readers": ["Ibn Kathir", "Hamza", "Abu Amr", "Shuba an Asim"],
+          "needs_verification": false
+        }
+      ],
+      "reconciliation": "Sunni jurists harmonise both: wash the bare feet, wipe over the khuff (leather socks). Twelver fiqh takes the jarr reading as wiping. The variant is a live source of a real madhhab difference.",
+      "note": "Both readings are mutawatir and canonical; the fiqh divergence is genuine, not an error of transmission."
+    },
+    {
+      "id": "Q1.4-malik",
+      "surah": 1, "ayah": 4, "surah_name": "al-Fatiha",
+      "context": "'... of the Day of Judgment'",
+      "mechanism": "vowel_length",
+      "mechanism_detail": "presence/absence of the long alif changes the noun pattern (faail vs fail)",
+      "consequence_type": "semantic",
+      "readings": [
+        {
+          "arabic": "مَالِكِ", "translit": "Maalik", "pattern": "faail (active participle)",
+          "consequence": "Owner / Master — denotes possession and dominion over the Day",
+          "readers": ["Hafs an Asim", "al-Kisai", "Yaqub", "Khalaf"],
+          "needs_verification": false
+        },
+        {
+          "arabic": "مَلِكِ", "translit": "Malik", "pattern": "fail (agent noun)",
+          "consequence": "King / Sovereign — denotes rule and authority on the Day",
+          "readers": ["Nafi", "Ibn Kathir", "Abu Amr", "Ibn Amir", "Hamza"],
+          "needs_verification": false
+        }
+      ],
+      "correction": "The source module qiraat_malik_maalik_fatiha REVERSED this: it labelled Hafs as 'Malik/King'. Hafs in fact reads Maalik (مالك) with the long alif = Owner. Corrected here.",
+      "note": "Both meanings are affirmed by scholars as complementary, not contradictory: Allah is both Owner and King of that Day."
+    },
+    {
+      "id": "Q19.19-lahaba",
+      "surah": 19, "ayah": 19, "surah_name": "Maryam",
+      "context": "the angel speaks to Maryam about the gift of a son",
+      "mechanism": "grammatical_person",
+      "mechanism_detail": "first- vs third-person verb prefix relocates the agent of bestowal",
+      "consequence_type": "pragmatic",
+      "readings": [
+        {
+          "arabic": "لِأَهَبَ", "translit": "li-ahaba", "person": "1st person",
+          "consequence": "'that I may bestow' — Jibril speaks as direct agent",
+          "readers": ["Hafs an Asim", "majority"],
+          "needs_verification": true
+        },
+        {
+          "arabic": "لِيَهَبَ", "translit": "li-yahaba", "person": "3rd person",
+          "consequence": "'that He may bestow' — Allah is agent, Jibril the intermediary",
+          "readers": ["Warsh an Nafi", "Abu Amr", "Yaqub"],
+          "needs_verification": true
+        }
+      ],
+      "note": "Changes the speech-act structure: direct divine-agent-through-messenger vs. messenger-as-conduit."
+    },
+    {
+      "id": "Q17.106-nazzala",
+      "surah": 17, "ayah": 106, "surah_name": "al-Isra",
+      "context": "the manner in which the Quran was sent down",
+      "mechanism": "verb_form_II_vs_IV",
+      "mechanism_detail": "Form II (taf'il, with shadda) = distributed/gradual; Form IV (if'al) = single complete act",
+      "consequence_type": "aspectual",
+      "readings": [
+        {
+          "arabic": "نَزَّلْنَاهُ", "translit": "nazzalnahu", "form": "Form II (intensive)",
+          "consequence": "gradual revelation over 23 years (piecemeal descent)",
+          "readers": ["majority"],
+          "needs_verification": true
+        },
+        {
+          "arabic": "أَنْزَلْنَاهُ", "translit": "anzalnahu", "form": "Form IV (simple causative)",
+          "consequence": "single complete descent (to the lowest heaven on Laylat al-Qadr)",
+          "readers": ["variant"],
+          "needs_verification": true
+        }
+      ],
+      "note": "The two aspects are reconciled in classical tafsir as two distinct descents (jumli then munajjam), each captured by one reading."
+    },
+    {
+      "id": "Q49.6-tabayyanu",
+      "surah": 49, "ayah": 6, "surah_name": "al-Hujurat",
+      "context": "when a sinful person (fasiq) brings you news",
+      "mechanism": "lexical_root_choice",
+      "mechanism_detail": "b-y-n (make clear) vs th-b-t (be firm/verify) select different epistemic procedures",
+      "consequence_type": "juristic",
+      "readings": [
+        {
+          "arabic": "فَتَبَيَّنُوا", "translit": "fa-tabayyanu", "root": "b-y-n",
+          "consequence": "clarify / seek out the truth — an active investigation duty",
+          "readers": ["Hafs an Asim", "Nafi", "Ibn Kathir", "Abu Amr", "Ibn Amir"],
+          "needs_verification": true
+        },
+        {
+          "arabic": "فَتَثَبَّتُوا", "translit": "fa-tathabbatu", "root": "th-b-t",
+          "consequence": "verify / be certain — a duty of confirmation before acting",
+          "readers": ["Hamza", "al-Kisai"],
+          "needs_verification": true
+        }
+      ],
+      "note": "Both ground the same usul al-fiqh principle: reports from an unreliable source require checking before legal action. The variant nuances whether the duty is open inquiry or confirmation."
+    },
+    {
+      "id": "Q2.10-yakdhibun",
+      "surah": 2, "ayah": 10, "surah_name": "al-Baqara",
+      "context": "'... a painful punishment for what they used to ___'",
+      "mechanism": "verb_form_I_vs_II",
+      "mechanism_detail": "Form I (yakdhibun) intransitive lying vs Form II (yukadhdhibun) transitive/causative denial",
+      "consequence_type": "semantic",
+      "readings": [
+        {
+          "arabic": "يَكْذِبُونَ", "translit": "yakdhibun", "form": "Form I",
+          "consequence": "they lie (self-deception; the lie is their own falsehood)",
+          "readers": ["Nafi", "Ibn Kathir", "Abu Amr", "Ibn Amir", "Hafs an Asim"],
+          "needs_verification": true
+        },
+        {
+          "arabic": "يُكَذِّبُونَ", "translit": "yukadhdhibun", "form": "Form II",
+          "consequence": "they deny / reject (directed outward at the Prophet and revelation)",
+          "readers": ["Hamza", "al-Kisai", "Shuba an Asim"],
+          "needs_verification": true
+        }
+      ],
+      "note": "Shifts the object of blame: internal falsehood vs. active rejection of the message."
+    },
+    {
+      "id": "Q14.4-yudillu",
+      "surah": 14, "ayah": 4, "surah_name": "Ibrahim",
+      "context": "'... so Allah ___ whom He wills and guides whom He wills'",
+      "mechanism": "causative_vs_intransitive",
+      "mechanism_detail": "voweling selects causative (Allah as explicit agent) vs. intransitive (event without named agent)",
+      "consequence_type": "theological",
+      "readings": [
+        {
+          "arabic": "يُضِلُّ", "translit": "yudillu", "voice": "causative (Form IV)",
+          "consequence": "Allah is the direct agent of misguidance for whom He wills",
+          "readers": ["majority"],
+          "needs_verification": true
+        },
+        {
+          "arabic": "يَضِلُّ", "translit": "yadillu", "voice": "intransitive (Form I)",
+          "consequence": "misguidance occurs as an event, no explicit agent named",
+          "readers": ["variant"],
+          "needs_verification": true
+        }
+      ],
+      "note": "Touches the qadar debate: the reading modulates how directly divine agency in misguidance is framed grammatically."
+    }
+  ]
+}

@@ -108,7 +108,7 @@ metrics = evaluator.evaluate(y_true, y_pred, "model_name")
 
 ### **New Script**:
 ```
-hadith/scripts/improve_models.py (677 lines)
+hadith/tools/scripts/improve_models.py (677 lines)
 ```
 
 **Contains**:
@@ -216,7 +216,7 @@ cd /Users/mac/Desktop/QuranFrontier
 source venv/bin/activate
 
 # Run model improvements
-python3 hadith/scripts/improve_models.py
+python3 hadith/tools/scripts/improve_models.py
 ```
 
 ### **Use Improved LSTM**:
@@ -362,6 +362,6 @@ predictions = ensemble.predict(X_test)
 ---
 
 **Files Generated**:
-- `hadith/scripts/improve_models.py` (677 lines)
+- `hadith/tools/scripts/improve_models.py` (677 lines)
 - `hadith/data/improved_models/improved_models_*.json`
 - `MODEL_IMPROVEMENTS_COMPLETE.md` (this file)

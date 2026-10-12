@@ -93,7 +93,7 @@ hadith/data/trained_models/
 
 ### **Training Script**:
 ```
-hadith/scripts/train_all_models.py (754 lines)
+hadith/tools/scripts/train_all_models.py (754 lines)
 ```
 
 ---
@@ -106,7 +106,7 @@ cd /Users/mac/Desktop/QuranFrontier
 source venv/bin/activate
 
 # Train all models
-python3 hadith/scripts/train_all_models.py
+python3 hadith/tools/scripts/train_all_models.py
 ```
 
 ### **Load Trained Models**:
@@ -254,6 +254,6 @@ The training pipeline successfully:
 ---
 
 **Files Generated**:
-- `hadith/scripts/train_all_models.py` (754 lines)
+- `hadith/tools/scripts/train_all_models.py` (754 lines)
 - `hadith/data/trained_models/training_results_*.json`
 - `ALL_MODELS_TRAINED_COMPLETE.md` (this file)

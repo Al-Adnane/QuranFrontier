@@ -137,7 +137,7 @@ cd /Users/mac/Desktop/QuranFrontier
 source venv/bin/activate
 
 # Run extraction on 18 books
-python3 hadith/scripts/comprehensive_math_extraction.py
+python3 hadith/tools/scripts/comprehensive_math_extraction.py
 
 # Check results
 cat hadith/data/extracted_knowledge/ocr_extraction_summary.json
@@ -151,7 +151,7 @@ cat hadith/data/extracted_knowledge/ocr_extraction_summary.json
 
 ```bash
 # Run advanced integration
-python3 hadith/scripts/complete_advanced_integration.py
+python3 hadith/tools/scripts/complete_advanced_integration.py
 
 # Verify outputs
 ls -lh hadith/data/complete_advanced_models/
@@ -166,7 +166,7 @@ cat hadith/data/complete_advanced_models/complete_advanced_integration.json
 
 ```bash
 # Run verification
-python3 hadith/scripts/verify_mathematical_models.py
+python3 hadith/tools/scripts/verify_mathematical_models.py
 
 # Check score
 cat hadith/data/verification_reports/verification_summary.json

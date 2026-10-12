@@ -17,6 +17,8 @@ from .constitution import (
     tier_of,
     FORBIDDEN_KEYS,
 )
+from cqrf.core.guardrails import (canonical_key, FORBIDDEN_EQUALITY_CLAIMS,
+                                    COMPACT_FORBIDDEN)
 from .ontology import ClassicalOntology
 
 
@@ -214,7 +216,9 @@ def scan_forbidden(payload: Dict[str, Any]) -> None:
     def walk(o: Any) -> None:
         if isinstance(o, dict):
             for k, v in o.items():
-                if str(k).lower() in FORBIDDEN_KEYS:
+                ck = canonical_key(k)
+                if (ck in FORBIDDEN_KEYS or ck in FORBIDDEN_EQUALITY_CLAIMS
+                        or ck.replace("_", "") in COMPACT_FORBIDDEN):
                     raise ValueError(f"Forbidden key: {k}")
                 walk(v)
         elif isinstance(o, list):

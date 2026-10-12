@@ -1,0 +1,268 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\newfontfamily\arabicfont[Script=Arabic,Path=/System/Library/Fonts/Supplemental/]{Damascus.ttc}
+\usepackage{amsmath,amssymb}\usepackage{booktabs}\usepackage{longtable}
+\usepackage[margin=15mm]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.22em}\sloppy
+\newcommand{\ar}[1]{{\arabicfont #1}}
+\newcommand{\F}[1]{\mathrm{#1}}
+\newcommand{\code}[1]{{\footnotesize\ttfamily #1}}
+\begin{document}
+{\large\bfseries Computational Qur'anic Research Framework (CQRF)}\par\vspace{0.1em}
+{\small al-Baqarah 2:1--2:10 --- a computational research index}\par\vspace{0.2em}
+{\footnotesize generated from \code{surah\_002\_1\_286\_cqrf.json}, dataset \code{d4515ad7966d6b7d7c4838c6} (records are hash-pinned)}\par
+\vspace{0.25em}\noindent\rule{\textwidth}{0.8pt}\par\vspace{0.2em}
+\noindent\textbf{Disclaimer.} Auxiliary research index. NOT tafs\=ir, NOT a religious authority, and it does NOT formalize Qur'anic meaning or divine intent.\par
+\vspace{0.2em}\noindent\textbf{Scope.} NOT exhaustive, and cannot be: the Quran's meanings are inexhaustible (18:109, 31:27). This is comprehensive only within a defined scope — the respects listed in disciplineCoverage — with everything outside that scope declared absent.\par
+\vspace{0.2em}\noindent\rule{\textwidth}{0.8pt}\par\vspace{0.4em}
+\section*{0\quad The model}
+{\small
+\textbf{Maps.} $\nu:\text{Text}\to\Sigma_{28}^{*}$;\quad $\pi(w)=\sum_k e_{w_k}\in\mathbb{N}^{28}$ (Parikh, a monoid homomorphism);\quad $\mathbf{v}=\pi(\nu(a))$;\\
+$\ell=\mathbf{1}\!\cdot\!\mathbf{v}$;\quad $\alpha=A\!\cdot\!\mathbf{v}$;\quad $S_{\text{letter}}=(\ell,\alpha)=L\mathbf{v}$, $L=[\mathbf{1};A]:\mathbb{Q}^{28}\to\mathbb{Q}^{2}$.\\
+\textbf{Two monoids, kept apart.} $W_{\text{word}}=|\tau(a)|$ counts \emph{words}; it is \emph{not} a functional of $\mathbf{v}$ and is reported separately, never inside $S_{\text{letter}}$.\\
+\textbf{Identity.} A verse's identity is its verse key. S\_letter is a structural summary, never an identifier or fingerprint of meaning.}
+{\small\textbf{Structure.} $\operatorname{rank}L=2$, $\dim\ker L=26$ (witness $A(ا)=1$, $A(غ)=1000$). So $S_{\text{letter}}$ fixes at most a 2-dimensional slice of the 28-dimensional letter distribution --- it is \emph{not} injective and \emph{not} a fingerprint. $\alpha$ moves by up to $\pm1000$ per letter while $\ell$ moves by $\pm1$.}\par\vspace{0.2em}
+{\small\textbf{Ledger.} every shipped quantity is tagged: \code{letterFunctionals.ell}=derived, \code{letterFunctionals.alpha}=derived, \code{parikh}=derived, \code{ngramProfile}=derived, \code{letterCount\_sigma28}=derived, \code{abjadValue}=derived, \code{charCount\_uthmani}=derived, \code{wordCount}=derived, \code{morphologicalRoots}=source, \code{embedding}=derived, \code{nullBaselines}=derived, \code{reception}=derived, \code{ontologyFusion}=authored, \code{residualOmega}=categorical.\par}
+\vspace{0.2em}{\small\textbf{Claims} (each has a passing test):}\par
+{\footnotesize\begin{longtable}{@{}p{0.5cm}p{14.6cm}@{}}\toprule
+\textbf{ID} & \textbf{statement} \\ \midrule
+\code{P1} & π is a monoid homomorphism: π(u·w) = π(u) + π(w), π(ε) = 0. \\
+\code{P2} & π(a) = π(b) ⟺ a \textasciitilde{} b (anagram); π is the isomorphism Σ₂₈*/\textasciitilde{} ≅ ℕ²⁸. \\
+\code{P3} & rank([𝟙;A]) = 2, dim ker = 26; S\_letter is a rank-2 quotient. \\
+\code{P4} & S\_letter is not injective; equal S\_letter does not imply anagram. \\
+\code{P5} & α moves by up to ±1000 per letter while ℓ moves by ±1. \\
+\code{P6} & W\_word is not a function of v (word monoid ≠ letter monoid). \\
+\code{P7} & α = Abjad total and ℓ = letter count, on every shipped record. \\
+\code{P8} & On al-Baqarah the non-trivial S\_letter-classes are exactly the verbatim repetitions; the layer cannot separate a verse from its repeat. \\
+\code{P9} & The n-gram lift Φ\_n is a homomorphism into the sliding-window monoid W\_n = Σ\textasciicircum{}(n-1) × ℕ\textasciicircum{}(Σⁿ) × Σ\textasciicircum{}(n-1), not into ℕ\textasciicircum{}(Σⁿ) — n-grams straddle the join. Φ\_1 reduces to π. \\
+\code{P10} & With distinct end sentinels, Φ\_n is injective for n ≥ 2: the order-sensitive profile has no kernel beyond verbatim repetition, unlike π. \\
+\bottomrule\end{longtable}}
+\vspace{0.3em}
+\section*{1\quad Level-2 sources (verbatim, located)}
+{\small Retrieved commentary is stored and cited; CQRF never generates or paraphrases tafs\=ir. Each span carries a locator, a citation URL and a content SHA-256. \emph{Grouped-commentary works return one passage for a run of verses}, so the distinct-span count is the honest measure of retrieved commentary.}\par\vspace{0.2em}
+{\footnotesize\begin{longtable}{@{}p{3.6cm}p{4.0cm}p{2.6cm}rrr@{}}\toprule
+\textbf{work} & \textbf{author} & \textbf{discipline} & \textbf{verses} & \textbf{distinct} & \textbf{shared} \\ \midrule
+Tafsīr Gharīb al-Qurʾān & Ibn Qutaybah & \code{gharib} & 179 & 179 & 0 \\
+Tafsīr al-Jalālayn & al-Maḥallī \& al-Suyūṭī & \code{tafsir\_ray} & 286 & 286 & 0 \\
+al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl & al-Zamakhsharī & \code{balagha} & 286 & 162 & 124 \\
+Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar & al-Biqāʿī & \code{munasabat} & 286 & 278 & 8 \\
+al-Jāmiʿ li-Aḥkām al-Qurʾān & al-Qurṭubī & \code{ahkam} & 286 & 285 & 1 \\
+Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān & al-Ṭabarī & \code{tafsir\_mathur} & 286 & 286 & 0 \\
+Asbāb al-Nuzūl & al-Wāḥidī & \code{asbab} & 89 & -- & 0 \\
+Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.) & Ibn Kathīr & \code{tafsir\_mathur} & 286 & 174 & 112 \\
+\midrule\multicolumn{3}{@{}l}{\emph{total}} & 286 & 1650 & 245 \\
+\bottomrule\end{longtable}}
+\vspace{0.3em}
+\section*{2\quad ʿUlūm al-Qurʾān coverage (measured)}
+{\small Twenty disciplines, three tiers. A discipline is \emph{covered} only where a citation is tagged with it; \emph{partial} means a proxy exists but the discipline does not; \emph{absent} is declared. This is not an exhaustive treatment and cannot be (18:109, 31:27).}\par\vspace{0.2em}
+{\footnotesize\begin{longtable}{@{}p{4.4cm}p{1.8cm}p{1.3cm}rp{6.9cm}@{}}\toprule
+\textbf{discipline} & \textbf{tier} & \textbf{status} & \textbf{v.} & \textbf{how} \\ \midrule
+Tafsīr bi-l-maʾthūr & essential & \code{covered} & 286 & cited: al-Ṭabarī, Ibn Kathīr \\
+Asbāb al-nuzūl & essential & \code{covered} & 89 & cited: al-Wāḥidī, Asbāb al-Nuzūl \\
+al-Nāsikh wa-l-mansūkh & essential & \code{absent} & 0 & field present; NOT assessed (naskhStatus defaults to Unassessed) \\
+al-Muḥkam wa-l-mutashābih & essential & \code{absent} & 0 & not assessed; dalalahClaims is empty by design \\
+ʿUlūm al-qirāʾāt & essential & \code{absent} & 0 & NOT AVAILABLE: neither quran.com nor ansari.chat exposes qirāʾāt \\
+Gharīb al-Qurʾān wa-l-lugha & essential & \code{covered} & 179 & cited: Ibn Qutaybah, Gharīb al-Qurʾān \\
+al-Iʿrāb (naḥw/ṣarf) & essential & \code{partial} & 285 & partial: morphology gives root/lemma/stem/POS, not full iʿrāb \\
+al-Balāgha (maʿānī/bayān/badīʿ) & essential & \code{covered} & 286 & cited: al-Kashshāf \\
+al-Munāsabāt & essential & \code{covered} & 286 & cited: al-Biqāʿī, Naẓm al-Durar \\
+Aḥkām al-Qurʾān & essential & \code{covered} & 286 & cited: al-Qurṭubī \\
+Tafsīr bi-l-raʾy & important & \code{covered} & 286 & cited: al-Jalālayn and further editions \\
+al-Wujūh wa-l-naẓāʾir & important & \code{absent} & 0 & not modelled \\
+Iʿjāz al-Qurʾān & important & \code{absent} & 0 & not modelled (and no miracle scoring permitted) \\
+ʿUlūm al-ḥadīth (isnād) & important & \code{absent} & 0 & not modelled; hadith are not an integer \\
+al-Tajwīd & important & \code{absent} & 0 & not modelled \\
+Faḍāʾil al-suwar & important & \code{absent} & 0 & not modelled \\
+al-Tafsīr al-mawḍūʿī & supplementary & \code{absent} & 0 & not modelled \\
+al-Qiṣaṣ wa-l-akhbār & supplementary & \code{absent} & 0 & not modelled \\
+al-Amthāl & supplementary & \code{absent} & 0 & not modelled \\
+al-Aqsām & supplementary & \code{absent} & 0 & not modelled \\
+\bottomrule\end{longtable}}
+\vspace{0.3em}
+\section*{3\quad Contrast: null baselines and reception}
+{\small A structural number means nothing without a baseline, and a baseline that returns a constant is a tautology. Both below are reported with the check that they discriminate.}\par\vspace{0.2em}
+{\footnotesize\begin{longtable}{@{}p{4.6cm}p{10.2cm}@{}}\toprule
+\textbf{baseline} & \textbf{result} \\ \midrule
+frequency null (letter mix, for $\ell,\alpha$) & percentile median 0.51, p25 0.245, p75 0.765; below p05 0.0629; calibrated \code{True} \\
+permutation null (order, for bigram entropy) & percentile \emph{saturated} (natural text is more ordered than its shuffle); z-score median -2.989 varies — use z \\
+reception: status & \\code{VERSE\_SPECIFIC} for all 286 verses — \\emph{constant}, reported as such \\
+reception: per-discipline & discriminates: True — asbab=89, gharib=179 \\
+\bottomrule\end{longtable}}
+{\footnotesize\emph{Reception records which works are present and which disciplines are silent. It does not adjudicate scholarly disagreement (ikhtil\=af), which is a judgement over meaning, not a string comparison.}}\par
+\vspace{0.3em}
+\section*{4\quad Per-verse index}
+\vspace{0.2em}
+\noindent\textbf{2/1}\quad \ar{الٓمٓ}\par
+{\footnotesize\itshape Alif, Lām, Meem. 1}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=0, \code{agrees}=0, \code{unverified}=20 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (7, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:1}, 21747 chars, sha \code{411258da56}, naskh Unassessed\\
+\hspace*{1em}\code{ar-ghareeb-ibn-qutaybah} Ibn Qutaybah --- Tafsīr Gharīb al-Qurʾān, loc \code{2:1}, 112 chars, sha \code{d674b8c338}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:1}, 45 chars, sha \code{81f22696ad}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:1}, 22648 chars, sha \code{78e3dfe987}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:1}, 8107 chars, sha \code{f0c49ad693}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:1}, 29001 chars, sha \code{b52700893f}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:1}, 18752 chars, sha \code{71f5d9713c}, naskh Unassessed\\
+\hspace*{1em}\code{asb\=ab} Asbāb al-Nuzūl — al-Wāḥidī, loc 2:1, 421 chars \emph{(verbatim)}\\
+\textbf{reception} VERSE\_SPECIFIC; works 7; asb\=ab covered; ghar\=ib covered\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: \code{tafwid},\code{tawil},\code{attention\_marker}, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(3,71)$; parikh digest \code{be7de74799a2}; letters 3, words 1; roots --- (\emph{undefined: non\_lexical\_opening}); nulls: $\alpha$ pct 0.32 (z -0.529), bigram z None\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\noindent\textbf{2/2}\quad \ar{ذَٰلِكَ ٱلْكِتَـٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ}\par
+{\footnotesize\itshape This is the Book about which there is no doubt, a guidance for those conscious of Allāh 1 -}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=0, \code{agrees}=0, \code{unverified}=20 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (7, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:2}, 2300 chars, sha \code{7b05690818}, naskh Unassessed\\
+\hspace*{1em}\code{ar-ghareeb-ibn-qutaybah} Ibn Qutaybah --- Tafsīr Gharīb al-Qurʾān, loc \code{2:2}, 78 chars, sha \code{7f51ed8a56}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:2}, 363 chars, sha \code{37fde5ee98}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:2}, 15256 chars, sha \code{1a5e8e6b86}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:2}, 8124 chars, sha \code{11e3d3a5f6}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:2}, 12830 chars, sha \code{0ced710047}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:2}, 6676 chars, sha \code{20b04ff87c}, naskh Unassessed\\
+\hspace*{1em}\code{asb\=ab} Asbāb al-Nuzūl — al-Wāḥidī, loc 2:2, 421 chars \emph{(verbatim)}\\
+\textbf{reception} VERSE\_SPECIFIC; works 7; asb\=ab covered; ghar\=ib covered\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: ---, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(26,2220)$; parikh digest \code{db1a2525a2a5}; letters 26, words 7; roots \ar{كتب}, \ar{ريب}, \ar{هدي}, \ar{وقي}; embedding $\to$ M (cos $M$=0.727, $K$=0.503, $N$=0.392); nulls: $\alpha$ pct 0.715 (z 0.505), bigram z 0.103\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\noindent\textbf{2/3}\quad \ar{ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ}\par
+{\footnotesize\itshape Who believe in the unseen, establish prayer, 1 and spend out of what We 2 have provided for them,}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=0, \code{agrees}=0, \code{unverified}=20 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (7, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:3}, 4593 chars, sha \code{b62ab798aa}, naskh Unassessed\\
+\hspace*{1em}\code{ar-ghareeb-ibn-qutaybah} Ibn Qutaybah --- Tafsīr Gharīb al-Qurʾān, loc \code{2:3}, 181 chars, sha \code{2084bed9f9}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:3}, 243 chars, sha \code{29081ebae2}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:3}, 15528 chars, sha \code{6e48664187}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:3}, 27276 chars, sha \code{03120bc1ff}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:3}, 8230 chars, sha \code{bbcf135f9c}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:3}, 9393 chars, sha \code{3ca30b9e14}, naskh Unassessed\\
+\textbf{reception} VERSE\_SPECIFIC; works 7; asb\=ab silent; ghar\=ib covered\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: ---, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(46,3167)$; parikh digest \code{35f446562e93}; letters 46, words 8; roots \ar{امن}, \ar{غيب}, \ar{قوم}, \ar{صلو}, \ar{رزق}, \ar{نفق}; embedding $\to$ M (cos $M$=0.809, $K$=0.536, $N$=0.74); nulls: $\alpha$ pct 0.49 (z -0.087), bigram z -0.359\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\noindent\textbf{2/4}\quad \ar{وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَبِٱلْـَٔاخِرَةِ هُمْ يُوقِنُونَ}\par
+{\footnotesize\itshape And who believe in what has been revealed to you, [O Muḥammad], and what was revealed before you, and of the Hereafter they are certain [in faith].}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=0, \code{agrees}=0, \code{unverified}=20 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (6, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:4}, 2022 chars, sha \code{6812366e71}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:4}, 178 chars, sha \code{eea9d6a223}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:4}, 3947 chars, sha \code{451d0344a1}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:4}, 2232 chars, sha \code{29ec3aef28}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:4}, 5637 chars, sha \code{9e1bc66b35}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:4}, 5285 chars, sha \code{bbaf788ff8}, naskh Unassessed\\
+\textbf{reception} VERSE\_SPECIFIC; works 6; asb\=ab silent; ghar\=ib silent\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: ---, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(52,2640)$; parikh digest \code{7eb8250467b2}; letters 52, words 12; roots \ar{امن}, \ar{نزل}, \ar{قبل}, \ar{اخر}, \ar{يقن}; embedding $\to$ M (cos $M$=0.873, $K$=0.685, $N$=0.74); nulls: $\alpha$ pct 0.17 (z -1.041), bigram z -2.453\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\noindent\textbf{2/5}\quad \ar{أُو۟لَـٰٓئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ}\par
+{\footnotesize\itshape Those are upon [right] guidance from their Lord, and it is those who are the successful.}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=0, \code{agrees}=0, \code{unverified}=20 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (7, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:5}, 1317 chars, sha \code{dce6a3da0d}, naskh Unassessed\\
+\hspace*{1em}\code{ar-ghareeb-ibn-qutaybah} Ibn Qutaybah --- Tafsīr Gharīb al-Qurʾān, loc \code{2:5}, 575 chars, sha \code{8699876544}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:5}, 164 chars, sha \code{584a143767}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:5}, 5681 chars, sha \code{e2b75b6042}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:5}, 2449 chars, sha \code{ec4f00e7d7}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:5}, 6549 chars, sha \code{185f841651}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:5}, 874 chars, sha \code{16dd504e7c}, naskh Unassessed\\
+\textbf{reception} VERSE\_SPECIFIC; works 7; asb\=ab silent; ghar\=ib covered\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: ---, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(33,896)$; parikh digest \code{3a3addd0eee3}; letters 33, words 8; roots \ar{هدي}, \ar{ربب}, \ar{فلح}; embedding $\to$ M (cos $M$=0.855, $K$=0.802, $N$=0.807); nulls: $\alpha$ pct 0.025 (z -1.709), bigram z -3.525\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\noindent\textbf{2/6}\quad \ar{إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ}\par
+{\footnotesize\itshape Indeed, those who disbelieve 1 - it is all the same for them whether you warn them or do not warn them - they will not believe.}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=0, \code{agrees}=0, \code{unverified}=20 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (6, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:6}, 3313 chars, sha \code{d326f0a2cd}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:6}, 374 chars, sha \code{a9f7866e8a}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:6}, 11088 chars, sha \code{053a88f87d}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:6}, 3682 chars, sha \code{7314a7d575}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:6}, 4120 chars, sha \code{6d3fe9eeac}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:6}, 2322 chars, sha \code{4ab4dbbfb9}, naskh Unassessed\\
+\hspace*{1em}\code{asb\=ab} Asbāb al-Nuzūl — al-Wāḥidī, loc 2:6, 169 chars \emph{(verbatim)}\\
+\textbf{reception} VERSE\_SPECIFIC; works 6; asb\=ab covered; ghar\=ib silent\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: ---, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(47,4468)$; parikh digest \code{98172771f7dd}; letters 47, words 11; roots \ar{كفر}, \ar{سوي}, \ar{نذر}, \ar{امن}; embedding $\to$ K (cos $M$=0.801, $K$=0.827, $N$=0.753); nulls: $\alpha$ pct 0.875 (z 1.128), bigram z -1.318\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\noindent\textbf{2/7}\quad \ar{خَتَمَ ٱللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰٓ أَبْصَـٰرِهِمْ غِشَـٰوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ}\par
+{\footnotesize\itshape Allāh has set a seal upon their hearts and upon their hearing, and over their vision is a veil. 1 And for them is a great punishment.}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=0, \code{agrees}=0, \code{unverified}=20 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (7, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:7}, 3074 chars, sha \code{6b8a8bcaf0}, naskh Unassessed\\
+\hspace*{1em}\code{ar-ghareeb-ibn-qutaybah} Ibn Qutaybah --- Tafsīr Gharīb al-Qurʾān, loc \code{2:7}, 846 chars, sha \code{c115965919}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:7}, 290 chars, sha \code{130228dd1a}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:7}, 18370 chars, sha \code{00f50028ef}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:7}, 10305 chars, sha \code{15f3744db6}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:7}, 12686 chars, sha \code{8f15986002}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:7}, 5524 chars, sha \code{670db28a98}, naskh Unassessed\\
+\textbf{reception} VERSE\_SPECIFIC; works 7; asb\=ab silent; ghar\=ib covered\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: ---, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(51,5369)$; parikh digest \code{1a09041af980}; letters 51, words 12; roots \ar{ختم}, \ar{اله}, \ar{قلب}, \ar{سمع}, \ar{بصر}, \ar{غشو}, \ar{عذب}, \ar{عظم}; embedding $\to$ K (cos $M$=0.48, $K$=0.827, $N$=0.521); nulls: $\alpha$ pct 0.955 (z 1.798), bigram z -3.967\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\noindent\textbf{2/8}\quad \ar{وَمِنَ ٱلنَّاسِ مَن يَقُولُ ءَامَنَّا بِٱللَّهِ وَبِٱلْيَوْمِ ٱلْـَٔاخِرِ وَمَا هُم بِمُؤْمِنِينَ}\par
+{\footnotesize\itshape And of the people are some who say, "We believe in Allāh and the Last Day," but they are not believers.}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=0, \code{agrees}=0, \code{unverified}=20 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (6, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:8}, 6967 chars, sha \code{1f2fc1009b}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:8}, 226 chars, sha \code{98b17ed450}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:8}, 7170 chars, sha \code{7e5e185eeb}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:8}, 5244 chars, sha \code{89b6b7027a}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:8}, 17773 chars, sha \code{23705b474c}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:8}, 7021 chars, sha \code{339967aec7}, naskh Unassessed\\
+\textbf{reception} VERSE\_SPECIFIC; works 6; asb\=ab silent; ghar\=ib silent\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: ---, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(48,1852)$; parikh digest \code{d89eae2dacb6}; letters 48, words 11; roots \ar{نوس}, \ar{قول}, \ar{امن}, \ar{اله}, \ar{يوم}, \ar{اخر}; embedding $\to$ K (cos $M$=0.807, $K$=0.834, $N$=0.8); nulls: $\alpha$ pct 0.055 (z -1.467), bigram z -3.418\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\noindent\textbf{2/9}\quad \ar{يُخَـٰدِعُونَ ٱللَّهَ وَٱلَّذِينَ ءَامَنُوا۟ وَمَا يَخْدَعُونَ إِلَّآ أَنفُسَهُمْ وَمَا يَشْعُرُونَ}\par
+{\footnotesize\itshape They [think to] deceive Allāh and those who believe, but they deceive not except themselves and perceive [it] not.}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=3, \code{agrees}=0, \code{unverified}=17 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (7, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:9}, 2477 chars, sha \code{5594beb968}, naskh Unassessed\\
+\hspace*{1em}\code{ar-ghareeb-ibn-qutaybah} Ibn Qutaybah --- Tafsīr Gharīb al-Qurʾān, loc \code{2:9}, 464 chars, sha \code{de0922941c}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:9}, 520 chars, sha \code{2971e9f301}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:9}, 10068 chars, sha \code{0f67230b7a}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:9}, 2294 chars, sha \code{7d3520c03d}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:8} \emph{(grouped passage; source attributes it to 2:8)}, 17773 chars, sha \code{23705b474c}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:8} \emph{(grouped passage; source attributes it to 2:8)}, 7021 chars, sha \code{339967aec7}, naskh Unassessed\\
+\textbf{reception} VERSE\_SPECIFIC; works 5; asb\=ab silent; ghar\=ib covered\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: ---, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(49,3440)$; parikh digest \code{91a998f30b07}; letters 49, words 10; roots \ar{خدع}, \ar{اله}, \ar{امن}, \ar{نفس}, \ar{شعر}; embedding $\to$ N (cos $M$=0.711, $K$=0.592, $N$=0.916); nulls: $\alpha$ pct 0.55 (z -0.038), bigram z -3.93\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\noindent\textbf{2/10}\quad \ar{فِى قُلُوبِهِم مَّرَضٌ فَزَادَهُمُ ٱللَّهُ مَرَضًا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌۢ بِمَا كَانُوا۟ يَكْذِبُونَ}\par
+{\footnotesize\itshape In their hearts is disease, so Allāh has increased their disease; 1 and for them is a painful punishment because they [habitually] used to lie.}\par
+{\footnotesize
+\textbf{L1} qir\=a'ah: Hafs 'an 'Asim (baseline); revelation: Medinan; qirāʾāt (20 riwāyāt): \code{differs}=0, \code{agrees}=0, \code{unverified}=20 \emph{(unverified $\ne$ agrees)}.\\
+\textbf{L2} citations (7, all located):\\
+\hspace*{1em}\code{ar-nathm-aldurar} al-Biqāʿī --- Naẓm al-Durar fī Tanāsub al-Āyāt wa-l-Suwar, loc \code{2:10}, 1582 chars, sha \code{66f9f94651}, naskh Unassessed\\
+\hspace*{1em}\code{ar-ghareeb-ibn-qutaybah} Ibn Qutaybah --- Tafsīr Gharīb al-Qurʾān, loc \code{2:10}, 353 chars, sha \code{baeba6d4f4}, naskh Unassessed\\
+\hspace*{1em}\code{ar-jalalayn} al-Maḥallī \& al-Suyūṭī --- Tafsīr al-Jalālayn, loc \code{2:10}, 302 chars, sha \code{cf54b6f3ac}, naskh Unassessed\\
+\hspace*{1em}\code{ar-tabari} al-Ṭabarī --- Jāmiʿ al-Bayān ʿan Taʾwīl Āy al-Qurʾān, loc \code{2:10}, 13469 chars, sha \code{6fe46a0234}, naskh Unassessed\\
+\hspace*{1em}\code{ar-qurtubi} al-Qurṭubī --- al-Jāmiʿ li-Aḥkām al-Qurʾān, loc \code{2:10}, 5340 chars, sha \code{56238b9318}, naskh Unassessed\\
+\hspace*{1em}\code{ar-kashaf} al-Zamakhsharī --- al-Kashshāf ʿan Ḥaqāʾiq Ghawāmiḍ al-Tanzīl, loc \code{2:8} \emph{(grouped passage; source attributes it to 2:8)}, 17773 chars, sha \code{23705b474c}, naskh Unassessed\\
+\hspace*{1em}\code{en-ibn-kathir} Ibn Kathīr --- Tafsīr al-Qurʾān al-ʿAẓīm (abridged, Eng.), loc \code{2:10}, 4757 chars, sha \code{153925b06d}, naskh Unassessed\\
+\textbf{reception} VERSE\_SPECIFIC; works 6; asb\=ab silent; ghar\=ib covered\\
+\textbf{L3} rhetoric: cited from al-Zamakhsharī (\code{ar-kashaf}); $\Omega$ positions: ---, normative stance \code{none}; dalālah claims: 0 (empty by design)\\
+\textbf{L4} $S_{\text{letter}}=(\ell,\alpha)=(51,4401)$; parikh digest \code{98ba2699e139}; letters 51, words 12; roots \ar{قلب}, \ar{مرض}, \ar{زيد}, \ar{اله}, \ar{عذب}, \ar{الم}, \ar{كون}, \ar{كذب}; embedding $\to$ N (cos $M$=0.623, $K$=0.583, $N$=0.892); nulls: $\alpha$ pct 0.765 (z 0.757), bigram z -2.054\\
+}
+\vspace{0.25em}\noindent\rule{\textwidth}{0.3pt}\par\vspace{0.2em}
+\vspace{0.4em}\noindent\rule{\textwidth}{0.6pt}\par\vspace{0.2em}
+{\footnotesize CQRF \code{1.1.0} $\cdot$ auxiliary indexing only $\cdot$ Abjad is historical scribal notation, no theological authority $\cdot$ $S$ never includes meaning, \emph{ḥukm}, or spiritual scores $\cdot$ every interpretive field is a citation requiring classical verification.}\par
+{\footnotesize Qur'an 18:109 --- \emph{If the ocean were ink for the Words of my Lord, it would run out before the Words of my Lord were finished.}}\par
+\end{document}

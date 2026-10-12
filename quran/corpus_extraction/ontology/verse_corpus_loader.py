@@ -26,7 +26,7 @@ class VerseCorpusLoader:
                         Defaults to standard location.
         """
         if corpus_path is None:
-            corpus_path = "/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/ontology/verse_to_concepts.json"
+            corpus_path = str(Path(__file__).resolve().parents[3]) + '/quran/corpus_extraction/ontology/verse_to_concepts.json'
         self.corpus_path = Path(corpus_path)
 
     def load(self) -> List[Dict[str, Any]]:

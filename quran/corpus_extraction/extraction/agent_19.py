@@ -5,6 +5,7 @@ Phase 3 Extraction Agent 19 - Verses 3511-3705.
 Extracts verses 3511-3705 and saves to corpus_19.json.
 Uses checkpointing for recovery in case of interruption.
 """
+from pathlib import Path
 
 import json
 import os
@@ -65,8 +66,8 @@ class Agent19Processor:
         )
 
         self.output_file = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/output/corpus_19.json'
+            str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
+            '/quran/corpus_extraction/tools/artifacts/output/corpus_19.json'
         )
 
         logger.info(f"Agent 19 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

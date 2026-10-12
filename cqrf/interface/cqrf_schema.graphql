@@ -1,0 +1,91 @@
+# CQRF GraphQL interface (SDL) — level-selectable access.
+#
+# A client can request ONLY the level it needs, so Level 4 auxiliary metrics are
+# never mixed into a scholarly payload by accident. The tool-not-truth boundary is
+# carried on every response (the `disclaimer` field is non-nullable).
+
+scalar JSON
+
+"The categorical residual of the model — never a number."
+type TheologicalResidual {
+  tafwid: String!
+  ijaz: String!
+  tathir: String!
+  barakah: String!
+}
+
+"A canonical variant reading (qira'at) for a verse."
+type CanonicalVariant {
+  reader: String!          # e.g. warsh, qalun, ibn_kathir
+  type: String!            # e.g. vowel_length
+  note: String
+}
+
+"Level 1 — the primary revealed text (source)."
+type Level1Source {
+  verseKey: String!
+  textUthmani: String!
+  baselineReader: String!
+  canonicalVariants: [CanonicalVariant!]!
+}
+
+"Level 2 — transmitted classical scholarship (source, its own authority)."
+type Level2Classical {
+  tafsir: JSON            # e.g. { source: "Ibn Kathir", chars: 1003 }
+  asbabAlNuzul: JSON
+  naskhStatus: String
+  ontologicalCategory: String
+  studyQuran: JSON        # { work, editorialFramework, translation, commentary }
+}
+
+"Level 3 — authored interpretive reading (provisional)."
+type Level3Interpretive {
+  speechAct: JSON
+  balagha: JSON
+  logicSmt2: String
+}
+
+"Level 4 — auxiliary computational metrics. Assistive ONLY; no religious authority."
+type Level4Auxiliary {
+  disclaimer: String!
+  structuralMatrix: JSON  # { word_count, letter_count, abjad_sum }
+  vectorEmbedding: JSON   # surface + root-level cosines
+  morphology: JSON
+}
+
+"A single verse record across the four epistemological levels."
+type VerseRecord {
+  id: ID!
+  verseKey: String!
+  disclaimer: String!     # non-nullable: every response states the boundary
+  level1: Level1Source
+  level2: Level2Classical
+  level3: Level3Interpretive
+  level4: Level4Auxiliary
+  theologicalResidual: TheologicalResidual
+}
+
+type ConcordanceHit {
+  verseKey: String!
+  surface: String!
+  disclaimer: String!
+}
+
+type Query {
+  "One verse; request only the levels you need."
+  verse(verseKey: String!): VerseRecord
+  "All verse records of a surah; `level` restricts the payload."
+  surahVerses(
+    surahNumber: Int!
+    level: Level
+  ): [VerseRecord!]!
+  "Level 4 assistive index: occurrences of a root."
+  concordance(root: String!): [ConcordanceHit!]!
+}
+
+enum Level {
+  level1
+  level2
+  level3
+  level4
+}

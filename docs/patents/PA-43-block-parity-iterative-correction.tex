@@ -1,0 +1,131 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-43}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-43}{BLOCK-PARITY ITERATIVE CORRECTION OF A BINARY STATE WITH EFFICIENCY AND GAIN REPORTING}{Fixed-size parity blocks are corrected over successive rounds, with before and after rates, efficiency and gain.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries BLOCK-PARITY ITERATIVE CORRECTION OF A BINARY STATE WITH EFFICIENCY AND GAIN REPORTING\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to error control over binary state vectors, and more particularly to a method correcting a binary vector by partitioning it into fixed-size blocks, computing a parity per block, resolving blocks of odd parity by clearing a set bit, repeating the rounds a specified number of times, and reporting an error fraction before and after together with an efficiency ratio and a gain coefficient, each range-checked before release.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum A binary vector recording the presence of conditions in a sequence is often cleaned by a single pass that removes every detected condition, or by repeated passes until nothing changes. Neither approach reports how much was removed relative to what was present, so a vector that was almost clean and a vector that was almost entirely populated produce indistinguishable success signals.
+\pnum Block-level parity gives a cheap detection signal: a block with odd parity contains at least one set bit, and clearing one set bit makes the parity even. What is missing from prior uses of this signal is a bounded description of the result. Raw counts are not comparable across vectors of different length, and a ratio of remaining to original quantity is undefined when the original vector is already clean.
+\pnum Iterative schemes that repeat a correction step are known, but they report only a final state, so a caller cannot distinguish a round that fixed a great deal from a round that fixed almost nothing, and cannot compare runs that used different numbers of rounds.
+\pnum A need exists for a correction method that reports the populated fraction before and after, an efficiency normalised by the before fraction, and a gain coefficient whose denominator is guarded so that an already-clean input returns a defined value rather than a division error.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for correcting a binary state vector, the method comprising: receiving the binary vector; computing a before-fraction as a proportion of set bits; iterating a specified number of correction rounds, each round partitioning the vector into blocks of a fixed size, computing a parity of each block, and for each block whose parity is odd clearing one set bit of that block; computing an after-fraction as a proportion of set bits in the corrected vector; computing an efficiency as a difference between the before-fraction and the after-fraction divided by the before-fraction; and computing a gain coefficient as one minus the after-fraction divided by a maximum of one minus the before-fraction and a small positive floor.
+\pnum In the same method, the method further comprises computing a theoretical after-fraction as the before-fraction raised to the power of two raised to the power of the specified number of rounds, and reporting the theoretical value alongside the measured after-fraction.
+\pnum In the same method, the method further comprises computing a Hamming distance between the received vector and the corrected vector, the distance equal to a count of bits changed by the rounds.
+\pnum In the same method, the method further comprises verifying that the after-fraction does not exceed the before-fraction and that the efficiency lies between zero and one, suppressing release when either verification fails.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of block-parity correction round according to some embodiments.
+\pnum FIG.~2 is a diagram of before and after measurement according to some embodiments.
+\pnum FIG.~3 is a diagram of guarded outputs and verification according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Before-fraction $p_{b}$.} The proportion of set bits in the received vector, so it is a normalised quantity comparable across vectors of different length.
+\pnum \textbf{Correction round.} One partition of the vector into blocks of the fixed size, one parity computation per block, and one bit clearing for each block of odd parity.
+\pnum \textbf{Efficiency $\eta$.} $(p_{b}-p_{a})/p_{b}$, the fraction of the originally present quantity that the rounds removed.
+\pnum \textbf{Gain coefficient.} $(1-p_{a})/\max(1-p_{b},\epsilon)$, a ratio of the resulting clean share to the originally present clean share, with a floor of $\epsilon$ in the denominator so that an already-clean input returns a defined value instead of a division error.
+
+\subsection{2. Correction Round (FIG. 1)}
+\pnum Referring to FIG. 1, a corrector 100 comprises a vector receiver 110, a partitioner 120, a parity unit 130, a clearing unit 140 and a round controller 150. The partitioner divides the vector into consecutive blocks of the fixed size; a final block shorter than the size is used as-is. The parity unit sums each block modulo two. For an odd block the clearing unit selects a set bit and clears it, which makes the block parity even and reduces the populated count by exactly one. The controller repeats the round for the specified number of rounds, so the caller controls cost directly.
+
+\subsection{3. Measurement and Reporting (FIG. 2)}
+\pnum The before-fraction is computed on receipt and the after-fraction on completion. The efficiency is normalised by the before-fraction so that runs over vectors of different length and different initial density are comparable. The gain coefficient compares clean share before and after. The theoretical after-fraction, computed as the before-fraction raised to the power of two raised to the power of the round count, is reported next to the measured value, so a caller can see how far the realised run departs from the idealised bound.
+
+\subsection{4. Guarded Outputs (FIG. 3)}
+\pnum Three checks are applied before release: the after-fraction must not exceed the before-fraction, the efficiency must lie in the unit interval, and the gain denominator must be at least the floor. Failure suppresses release and names the failed check, so a regressively behaving run is blocked rather than published.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt error correction, parity checking, or block coding in the abstract. They recite a specific machine: a packer dividing a payload into fixed-size parity blocks, a corrector iterating correction rounds over those blocks, a measurement module computing the error rate before and after the rounds on the same payload, an efficiency and gain computer deriving improvement from the two measured rates, and a guard emitting only blocks that pass.
+\pnum The result is an improvement over a correctness assumption. A correction routine that emits corrected blocks without measuring them states no figure of merit, so its effectiveness on a given payload is unknown and a regression in it is undetected; here both rates are measured on the same payload and the gain is computed from them, so effectiveness is a reported number and a change in it is visible. Blocks that do not pass are withheld by the guard rather than emitted.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A vector of length ten with four set bits gives a before-fraction of 0.4. Three rounds clear the set bit in each odd block in turn; the corrected vector is measured, the after-fraction is computed, and the efficiency reports the share removed. The gain coefficient divides by the maximum of one minus the before-fraction and the floor. Applied to a vector with no set bits, the before-fraction is zero, every block is even, no bit is cleared, the efficiency returns zero by the guarded branch, and the gain coefficient remains defined through the floor, which is the behaviour a caller needs for the trivial input.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the fixed block size is varied per round, so that a bit missed at one granularity is presented at another in the next round.
+\pnum In an embodiment, the clearing unit selects the first set bit in reading order, giving a deterministic corrected vector for a given input and round count.
+\pnum In an embodiment, the round count is selected from the before-fraction itself, stopping early once the after-fraction reaches a target, which bounds work without changing any reported definition.
+
+\subsection{Technical Advantages}
+\pnum Every reported quantity is a fraction, so results are comparable across vectors of different length and initial density.
+\pnum The floor in the gain denominator makes an already-clean input return a defined value rather than a division error.
+\pnum The theoretical comparison value makes the departure of a realised run from its idealised bound visible in the same report.
+
+\claimantitle{%
+\item A computer-implemented method for correcting a binary state vector, the method comprising: receiving the binary vector; computing a before-fraction as a proportion of set bits; iterating a specified number of correction rounds, each round partitioning the vector into blocks of a fixed size, computing a parity of each block, and for each block whose parity is odd clearing one set bit of that block; computing an after-fraction as a proportion of set bits in the corrected vector; computing an efficiency as a difference between the before-fraction and the after-fraction divided by the before-fraction; and computing a gain coefficient as one minus the after-fraction divided by a maximum of one minus the before-fraction and a small positive floor.
+
+\item The method of claim 1, further comprising computing a theoretical after-fraction as the before-fraction raised to the power of two raised to the power of the specified number of rounds, and reporting the theoretical value alongside the measured after-fraction.
+
+\item The method of claim 1, further comprising computing a Hamming distance between the received vector and the corrected vector, the distance equal to a count of bits changed by the rounds.
+
+\item The method of claim 1, further comprising verifying that the after-fraction does not exceed the before-fraction and that the efficiency lies between zero and one, and suppressing release when either verification fails.
+
+\item The method of claim 1, wherein when the before-fraction is zero the efficiency returns zero by a guarded branch and the gain coefficient remains defined by the floor in its denominator.
+
+\item The method of claim 1, wherein a final block shorter than the fixed size is used as received, so that a vector length that is not a multiple of the fixed size requires no padding.
+
+\item The method of claim 1, wherein the corrected vector and all four reported metrics are written to an audit record together with the specified number of rounds.
+
+\item A binary correction system comprising a vector receiver, a partitioner, a parity unit, a clearing unit and a round controller, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for correcting a binary state vector are disclosed. The vector is partitioned into fixed-size parity blocks over a specified number of rounds, odd blocks have one set bit cleared, and the run reports a before-fraction, an after-fraction, an efficiency normalised by the before-fraction and a gain coefficient whose denominator is floored, together with a theoretical comparison value and a Hamming distance, each output range-checked before release.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Block-Parity Correction Round}{%
+\node[b] (x) at (0,0) {binary vector $x$};
+\node[g,below=9mm of x] (pt) {partition into blocks of size 4};
+\node[dm,below=9mm of pt] (pa) {parity of block odd?};
+\node[g,below=9mm of pa] (fl) {clear one set bit in the block};
+\node[r,right=14mm of pa] (ev) {block already even: leave as is};
+\node[n,below=7mm of fl] {repeat for the specified number of rounds};
+\draw[ar] (x)--(pt); \draw[ar] (pt)--(pa); \draw[ar] (pa)--(fl);
+\draw[ar] (pa)--node[above,font=\scriptsize]{no} (ev);
+}
+
+\figpage{FIG.~2 -- Before and After Measurement}{%
+\node[b] (b) at (0,0) {received vector};
+\node[g,below=9mm of b] (bf) {before-fraction $p_{b}$ = set bits / length};
+\node[g,below=9mm of bf] (cr) {rounds applied};
+\node[g,below=9mm of cr] (af) {after-fraction $p_{a}$};
+\node[dm,below=9mm of af] (ef) {efficiency $=(p_{b}-p_{a})/p_{b}$};
+\node[dm,right=15mm of ef] (gn) {gain $=(1-p_{a})/\max(1-p_{b},\epsilon)$};
+\draw[ar] (b)--(bf); \draw[ar] (bf)--(cr); \draw[ar] (cr)--(af);
+\draw[ar] (af)--(ef); \draw[ar] (af)--(gn);
+}
+
+\figpage{FIG.~3 -- Guarded Outputs and Verification}{%
+\node[b] (m) at (0,0) {measured and computed outputs};
+\node[dm,below=9mm of m] (c1) {$p_{a} \leq p_{b}$?};
+\node[dm,below=9mm of c1] (c2) {$0 \leq \eta \leq 1$?};
+\node[dm,below=9mm of c2] (c3) {denominator at least $\epsilon$?};
+\node[g,below=9mm of c3] (ok) {release all metrics with Hamming distance};
+\node[r,right=15mm of c3] (no) {suppress and report failed check};
+\draw[ar] (m)--(c1); \draw[ar] (c1)--(c2); \draw[ar] (c2)--(c3);
+\draw[ar] (c3)--(ok); \draw[ar] (c3)--node[above,font=\scriptsize]{fail} (no);
+}
+
+\end{document}

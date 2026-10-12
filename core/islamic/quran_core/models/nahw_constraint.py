@@ -1,0 +1,1 @@
+../../traditions/analysis/models/linguistic/nahw_constraint.py

@@ -1,0 +1,140 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-15}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-15}{COMPUTERISED HEIR-SHARE DETERMINATION BY MAXIMUM OF THREE GRANDFATHER OPTIONS WITH ZONE EXCLUSION}{The grandfather takes the best of three computed shares; sisters in the prescribed zone do not dilute the brother-share option.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries COMPUTERISED HEIR-SHARE DETERMINATION BY MAXIMUM OF THREE GRANDFATHER OPTIONS WITH ZONE EXCLUSION\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to computerised determination of inheritance shares, and more particularly to a method resolving the grandfather-siblings case by computing three candidate shares and selecting the maximum under a zone exclusion.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Inheritance calculators ordinarily apply prescribed shares in a fixed order and distribute any remainder mechanically. The grandfather-siblings case defeats fixed ordering because the grandfather may take as a prescribed sharer, as a taker of a fraction of a remainder, or as a male sibling.
+\pnum A calculator that fixes one role underpays the grandfather in estates where another role yields more, and contradicts the rule that the grandfather receives the most favourable of the three.
+\pnum A second deficiency concerns sisters holding prescribed shares. Counting them among the siblings when the grandfather takes as a brother dilutes the brother-share with parties already satisfied, understating the grandfather.
+\pnum A need exists for a method computing all three options, excluding zone-satisfied sisters from the brother-share option, and selecting the maximum with a stated fallback.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for determining a grandfather share comprises: computing option A as one-sixth of the entire estate; computing option B as one-third of a remainder after prescribed non-sibling shares; computing option C as a brother-share among the grandfather and the non-excluded siblings at a 2:1 male-female ratio, sisters holding prescribed shares in the two-thirds zone being excluded from the option-C sibling count; and assigning the grandfather the maximum of the three options.
+\pnum In the same method, where the estate total with the maximum exceeds unity, the shares are proportionally reduced and the grandfather receives at least one-sixth. A system and a non-transitory computer-readable medium are provided. The method is a practical application of the max rule to a calculator: it determines definite fractional outputs, not the rule in the abstract.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of three-option computation according to some embodiments.
+\pnum FIG.~2 is a diagram of zone exclusion for option c according to some embodiments.
+\pnum FIG.~3 is a diagram of awl fallback according to some embodiments.
+\pnum FIG.~4 is a diagram of calculator pipeline according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Option A.} One-sixth of the entire estate.
+\pnum \textbf{Option B.} One-third of the remainder after prescribed non-sibling shares.
+\pnum \textbf{Option C.} The share the grandfather would take as a brother among the non-excluded siblings at 2:1.
+\pnum \textbf{Two-thirds zone.} Sisters holding prescribed shares totalling two-thirds, excluded from the option-C count.
+
+\subsection{2. Max-of-Three (FIG. 1)}
+\pnum Referring to FIG. 1, a calculator 100 comprises a prescribed-share module 110, a three-option evaluator 120, a zone filter 130, and a fallback reducer 140. All three options are computed before any assignment, and the maximum is selected.
+
+\subsection{3. Zone Exclusion (FIG. 2)}
+\pnum Sisters already satisfied in the two-thirds zone are excluded from the option-C sibling count. Counting them would dilute the brother-share with parties having no claim on the remainder.
+
+\subsection{4. Fallback (FIG. 3)}
+\pnum Where the maximum pushes the total above unity, proportional reduction applies with the grandfather floored at one-sixth.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt the computation of fractional shares, or proportional reduction, in the abstract: a calculator deriving shares by any other rule remains available. The claims are limited to computing three candidate shares, applying a zone-exclusion filter that removes zone- satisfied parties before the reduction, and flooring the grandfather at one-sixth after reduction, so the general practice of dividing an estate proportionally is not reached.
+\pnum The claims recite a concrete calculator producing definite fractional shares with a zone-exclusion filter and a floored fallback, not the abstract max rule. The improvement is to calculator correctness: the grandfather is never underpaid by role fixation nor diluted by zone-satisfied parties.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum Estate 1. Options: A $=0.1667$, B $=0.25$, C $=0.2857$. Maximum is C. Total with C is $1.0357>1$, so proportional reduction applies with the grandfather floored at $0.1667$; final grandfather share $0.2759$.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the three options and the selection are emitted as an auditable record.
+\pnum In an embodiment, the zone filter reads zone membership from a prescribed sister-share table.
+
+\subsection{Technical Advantages}
+\pnum No role fixation underpays the grandfather.
+\pnum Zone-satisfied sisters do not dilute option C.
+\pnum Fallback guarantees the one-sixth floor.
+\pnum Deterministic fractional outputs.
+
+\claimantitle{%
+\item A computer-implemented method for determining a grandfather share in an estate, the method comprising:
+
+computing option A as one-sixth of the entire estate;
+
+computing option B as one-third of a remainder after prescribed non-sibling shares;
+
+computing option C as a brother-share among the grandfather and non-excluded siblings at a two-to-one male-female ratio, sisters holding prescribed shares in a two-thirds zone being excluded from the sibling count;
+
+and assigning the grandfather the maximum of options A, B and C.
+
+\item The method of claim 1, further comprising, where an estate total with the maximum exceeds unity, reducing shares proportionally with the grandfather floored at one-sixth.
+
+\item The method of claim 1, wherein the two-thirds zone exclusion is evaluated before option C is computed.
+
+\item The method of claim 1, further comprising checking an Umariyyah override before computing the three options.
+
+\item The method of claim 1, further comprising emitting all three options with the selection as an auditable record.
+
+\item The method of claim 1, wherein option B is zero where no remainder exists.
+
+\item A share-determination system comprising a prescribed-share module, a three-option evaluator, a zone filter, and a fallback reducer, configured to perform the method of any one of claims 1 through 6.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 6.
+}
+
+\abstracttitle
+Systems and methods for grandfather-siblings share determination are disclosed. Three candidate shares are computed: one-sixth of the estate, one-third of the remainder, and a brother-share at 2:1 with zone-satisfied sisters excluded. The grandfather is assigned the maximum, with proportional reduction floored at one-sixth where the total exceeds unity.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Three-Option Computation}{%
+\node[b] (est) at (0,0) {estate $=1$};
+\node[g,below=9mm of est] (a) {A $=1/6$};
+\node[g,right=9mm of a] (b) at (3.4,0) {B $=\tfrac13$ remainder};
+\node[g,right=9mm of b] (c) at (6.8,0) {C $=$ brother share};
+\node[dm,below=10mm of b] (mx) {$\max(A,B,C)$};
+\draw[ar] (est)--(a); \draw[ar] (est)--(b); \draw[ar] (est)--(c);
+\draw[ar] (a)--(mx); \draw[ar] (b)--(mx); \draw[ar] (c)--(mx);
+}
+
+\figpage{FIG.~2 -- Zone Exclusion for Option C}{%
+\node[b] (sib) at (0,0) {siblings};
+\node[dm,below=9mm of sib] (z) {holds prescribed\\share in 2/3 zone?};
+\node[r,below=9mm of z,xshift=-28mm] (ex) {exclude\\from C count};
+\node[g,below=9mm of z,xshift=28mm] (in) {count in C};
+\draw[ar] (sib)--(z);
+\draw[ar] (z)--node[above,font=\scriptsize]{yes} (ex);
+\draw[ar] (z)--node[above,font=\scriptsize]{no} (in);
+}
+
+\figpage{FIG.~3 -- Awl Fallback}{%
+\node[b] (tot) at (0,0) {total with $\max$};
+\node[dm,below=9mm of tot] (ov) {total $>1$ ?};
+\node[g,below=9mm of ov,xshift=-28mm] (ok) {assign shares};
+\node[g,below=9mm of ov,xshift=28mm] (rd) {reduce proportionally;\\grandfather $\ge 1/6$};
+\draw[ar] (tot)--(ov);
+\draw[ar] (ov)--node[above,font=\scriptsize]{no} (ok);
+\draw[ar] (ov)--node[above,font=\scriptsize]{yes} (rd);
+}
+
+\figpage{FIG.~4 -- Calculator Pipeline}{%
+\node[b] (f) at (0,0) {prescribed shares};
+\node[g,below=9mm of f] (gs) {grandfather-siblings\\best-of-three};
+\node[g,below=9mm of gs] (sp) {special cases};
+\node[g,below=9mm of sp] (out) {fractional shares};
+\draw[ar] (f)--(gs); \draw[ar] (gs)--(sp); \draw[ar] (sp)--(out);
+}
+
+\end{document}

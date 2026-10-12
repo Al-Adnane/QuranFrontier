@@ -55,7 +55,7 @@ QuranFrontier/
     │   ├── 📄 isnad_analysis.py (423 lines) - Graph analysis
     │   └── 📄 api.py (487 lines) - REST API
     │
-    ├── 📂 scripts/
+    ├── 📂 tools/scripts/
     │   ├── 📄 download_hadith.py (312 lines) - Original downloader
     │   ├── 📄 download_hadith_enhanced.py (566 lines) - Multi-source
     │   └── 📄 download_dorar.py (650+ lines) - Dorar.net API
@@ -217,7 +217,7 @@ Constraint: Σwᵢ = 1
 
 ```bash
 # Download from all sources
-python scripts/download_hadith_enhanced.py --source all
+python tools/scripts/download_hadith_enhanced.py --source all
 
 # Transform to mathematical format
 python run_hadith_transformation.py --transform
@@ -226,7 +226,7 @@ python run_hadith_transformation.py --transform
 python run_hadith_transformation.py --serve --port 8000
 
 # Custom Dorar.net search
-python scripts/download_dorar.py --search "صلاة" "زكاة"
+python tools/scripts/download_dorar.py --search "صلاة" "زكاة"
 ```
 
 ### Python API
@@ -333,7 +333,7 @@ curl http://localhost:8000/api/v1/quran/2/183/hadith
 
 ```bash
 # Download
-python scripts/download_hadith_enhanced.py --source all
+python tools/scripts/download_hadith_enhanced.py --source all
 
 # Transform
 python run_hadith_transformation.py --transform
@@ -367,7 +367,7 @@ pip install -r requirements.txt
 **Problem**: Download fails
 ```bash
 # Solution: Use sample data
-python scripts/download_hadith_enhanced.py --source sample
+python tools/scripts/download_hadith_enhanced.py --source sample
 ```
 
 **Problem**: API won't start
@@ -465,7 +465,7 @@ cd hadith
 pip install -r requirements.txt
 
 # 3. Download data from all sources
-python scripts/download_hadith_enhanced.py --source all
+python tools/scripts/download_hadith_enhanced.py --source all
 
 # 4. Transform to mathematical format
 python run_hadith_transformation.py --transform

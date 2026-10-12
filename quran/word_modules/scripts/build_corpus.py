@@ -227,11 +227,11 @@ class QuranCorpusBuilder:
 def main():
     """Build corpus."""
     builder = QuranCorpusBuilder(
-        "/Users/mac/Desktop/QuranFrontier/consolidated_data/verse_consolidated.json"
+        str(Path(__file__).resolve().parents[3]) + '/infra/consolidated_data/verse_consolidated.json'
     )
     
     stats = builder.build_corpus(
-        "/Users/mac/Desktop/QuranFrontier/quran/word_modules/output/corpus"
+        str(Path(__file__).resolve().parents[3]) + '/quran/word_modules/tools/artifacts/output/corpus'
     )
     
     print("\n" + "="*70)

@@ -6,7 +6,7 @@ Replaces synthetic sequential DOIs (10.1038/s00XXX) with real papers discovered
 via Semantic Scholar and CrossRef APIs.
 
 Usage:
-    python quran/corpus_extraction/scripts/discover_real_sources.py
+    python quran/corpus_extraction/tools/scripts/discover_real_sources.py
 
 Output:
     quran/corpus_extraction/sources/concept_sources_real.json

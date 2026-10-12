@@ -1,0 +1,112 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-30}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-30}{HADITH THEME CLASSIFICATION HIERARCHY VIA TOKEN-TO-THEME MAPPING}{Hierarchical classification of hadith themes into Islamic knowledge categories via token mapping}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries HADITH THEME CLASSIFICATION HIERARCHY VIA TOKEN-TO-THEME MAPPING\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to hadith thematic classification, and more particularly to a hierarchical token-to-theme mapping method that classifies hadith content into structured Islamic knowledge categories: Aqidah, Fiqh, Tazkiyah, Muamalat, Munakahat, Jinayat, Adab, Dua, Seerah, Maghazi, Tafsir, and Hadith Sciences.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Hadith corpus spans diverse thematic content ranging from creed ('aqidah) to jurisprudence (fiqh) to prophetic biography (seerah). Manual thematic classification by scholars is possible but subjective, inconsistent, and does not scale to digital corpora containing thousands of hadith.
+\pnum Existing text classification approaches either produce flat category labels without hierarchy, or require extensive labeled training data that may not align with Islamic scholarly categorization schemes.
+\pnum A further deficiency: flat classification loses the hierarchical relationship between themes (e.g., 'prayer' is both a fiqh topic and has 'ibadah/worship' components in 'aqidah'). A hierarchical approach better captures the thematic structure.
+\pnum A need exists for a hierarchical thematic classification method that maps hadith tokens to predefined Islamic knowledge categories and preserves the thematic hierarchy.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for classifying hadith content into a hierarchical theme structure comprises: tokenizing the hadith text into individual words and terms; mapping each token to one or more thematic categories from a predefined hierarchical scheme; computing a theme probability distribution across the hierarchical categories; weighting theme probabilities by hierarchical depth (deeper categories receive adjusted weights); and outputting the theme probability distribution together with the contributing top-tokens per category.
+\pnum In the same method, the predefined hierarchical scheme includes top-level categories: Islamic Knowledge, Ibadah, Muamalat, and Jinayat, with sub-categories as specified (Aqidah, Fiqh, Tazkiyah, Muamalat, Munakahat, Jinayat, Adab, Dua, Seerah, Maghazi, Tafsir, Hadith Sciences).
+\pnum In the same method, theme probability is computed as the proportion of tokens mapped to each category, with hierarchical depth adjustment applied as: adjusted prob = raw prob * (1 / (1 + depth level)), where depth level is the category's distance from the root.
+\pnum In the same method, the top contributing tokens per category are identified and output alongside the theme distribution, enabling scholar verification and thematic exploration.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of hierarchical theme scheme with depth weighting according to some embodiments.
+\pnum FIG.~2 is a diagram of token-to-theme mapping and probability according to some embodiments.
+\pnum FIG.~3 is a diagram of thematic exploration report according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Hierarchical scheme.} A predefined tree of themes with top-level categories, mid-level sub-themes and detail-level entries, used unchanged across all classifications.
+\pnum \textbf{Depth weight.} A weight that decreases with hierarchical depth, so a broad category contributes less to the reported score than the detail entry that instantiates it.
+\pnum \textbf{Theme probability.} The proportion of tokens in the matn mapped to a given category, which keeps probabilities on a common scale across categories of different size.
+\pnum \textbf{Top contributing tokens.} The tokens whose mappings raised a category's count the most, reported so the score remains traceable to the text.
+
+\subsection{2. Depth-Weighted Scheme (FIG. 1)}
+\pnum Referring to FIG. 1, a classifier 100 comprises a scheme store 110, a tokenizer 120, a mapper 130, a probability computer 140 and a report formatter 150. The scheme store holds the tree and the decreasing depth weight. Using a fixed scheme means a token mapped at one depth always sits at that depth, so probabilities computed on different matns refer to the same categories rather than to categories that shifted between runs.
+
+\subsection{3. Mapping and Probability (FIG. 2)}
+\pnum The tokenizer splits the matn, the mapper looks each token up in the token-to-theme table, and the computer counts matches per category and divides by the token total. Dividing by the total rather than reporting raw counts is what makes a long matn and a short matn comparable.
+
+\subsection{4. Exploration Report (FIG. 3)}
+\pnum The formatter renders the hierarchy with probability values and the top contributing tokens per category. Reporting the contributing tokens is what allows a reviewer to confirm that a high probability rests on relevant vocabulary rather than on a coincidental token collision.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt classification, token mapping, or probability assignment in the abstract. They recite a specific machine: a category hierarchy store, a token mapper assigning input tokens to hierarchy nodes, a probability computer computing a distribution over the nodes to which tokens mapped, and an exploration reporter emitting the categories that received no token at all.
+\pnum The result is an improvement over a flat label. A flat assignment commits to one category and reports no uncertainty, and it does not notice a category that received nothing; the distribution is written with the assignment, so an uncertain input reports the spread instead of a forced choice, and the reporter names the empty categories, so an uncovered branch of the hierarchy is an explicit output rather than an absence no one observes.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A matn whose tokens map mostly to a level two sub-theme of creed receives a probability for that sub-theme computed as its match proportion, with the depth weight applied when the result is rolled up to the level one theme. A second matn with fewer tokens but the same proportion receives the same probability, which the length normalisation makes possible. The report shows both matns against the same fixed tree with the tokens that drove each score.
+
+\claimantitle{%
+\item A computer-implemented method for classifying hadith content into a hierarchical theme structure, the method comprising: tokenizing the hadith text into individual words and terms; mapping each token to one or more thematic categories from a predefined hierarchical scheme; computing a theme probability distribution across the hierarchical categories; weighting theme probabilities by hierarchical depth; and outputting the theme probability distribution together with the contributing top-tokens per category.
+
+\item The method of claim 1, wherein the predefined hierarchical scheme includes top-level categories Islamic Knowledge, Ibadah, Muamalat, and Jinayat with specified sub-categories.
+
+\item The method of claim 1, wherein theme probability is computed as the proportion of tokens mapped to each category, with hierarchical depth adjustment applied as adjusted prob = raw prob * (1 / (1 + depth level)).
+
+\item The method of claim 1, further comprising identifying and outputting the top contributing tokens per category for scholar verification.
+
+\item The method of claim 1, wherein the method further includes generating a thematic exploration report visualizing the category hierarchy with probability values.
+
+\item A thematic classification system comprising a tokenizer, a token-to-theme mapper, a depth weighter, and a distribution outputter, configured to perform the method of any one of claims 1 through 5.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 5.
+}
+
+\abstracttitle
+Systems and methods for hierarchical thematic classification of hadith content are disclosed. Hadith tokens are mapped to predefined Islamic knowledge categories, theme probabilities are computed and depth-adjusted, and a thematic distribution is output with contributing tokens.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- hierarchical theme scheme with depth weighting}{%
+\node[b] (r) at (0,0) {root: Islamic sciences};
+\node[g,below=9mm of r] (t1) {level 1 themes\\aqida, fiqh, tafsir};
+\node[g,below=9mm of t1] (t2) {level 2 sub-themes};
+\node[g,below=9mm of t2] (t3) {level 3 detail};
+\node[dm,right=15mm of t2] (dw) {depth weight decreasing\\with hierarchical depth};
+\draw[ar] (r)--(t1); \draw[ar] (t1)--(t2); \draw[ar] (t2)--(t3);
+\draw[ar] (t2)--(dw);
+}
+
+\figpage{FIG.~2 -- token-to-theme mapping and probability}{%
+\node[b] (tok) at (0,0) {tokenized matn};
+\node[g,below=9mm of tok] (mp) {map token to theme\\\\using token-theme table};
+\node[dm,below=9mm of mp] (cnt) {count matches per category};
+\node[g,below=9mm of cnt] (pr) {probability = matches / total};
+\node[r,below=9mm of pr] (out) {theme distribution with top tokens};
+\draw[ar] (tok)--(mp); \draw[ar] (mp)--(cnt); \draw[ar] (cnt)--(pr);
+\draw[ar] (pr)--(out);
+}
+
+\figpage{FIG.~3 -- thematic exploration report}{%
+\node[b] (h) at (0,0) {theme hierarchy};
+\node[g,right=13mm of h] (p) {probability values};
+\node[dm,below=11mm of h] (rep) {exploration report};
+\node[n,below=7mm of rep] {visualises hierarchy with probabilities and\\top contributing tokens per category};
+\draw[ar] (h)--(rep); \draw[ar] (p)--(rep);
+}
+
+\end{document}

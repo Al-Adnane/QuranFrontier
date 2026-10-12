@@ -1,0 +1,168 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-12}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-12}{TYPED NORMATIVE CATEGORY WITH COMPOSITION VERIFICATION AND NATURAL-TRANSFORMATION CHECKING}{Obligations compose only between compatible obligation types, and composition is verified before it is asserted.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries TYPED NORMATIVE CATEGORY WITH COMPOSITION VERIFICATION AND NATURAL-TRANSFORMATION CHECKING\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to formalisation of a normative corpus into a composable structure, and more particularly to a category whose objects carry a deontic type and whose morphisms may compose only where the deontic types are compatible, the composition being verified rather than assumed.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum A normative corpus may be formalised as a graph in which obligations are nodes and entailment relations are edges. Formalisation into a category, in which relations compose and composition is associative and has an identity, permits consequences of consequences to be derived mechanically.
+\pnum Category structure alone does not suffice for a normative corpus, because entailment between obligations is not uniform. An obligation of one kind may entail an obligation of another kind without entailing it in full, and may not compose with an obligation of a third kind at all. A formalisation that admits every composition asserts consequences the corpus does not support.
+\pnum The conventional remedy is to check the composition after forming it, discarding it when it fails. That arrangement loses information: the failure is not recorded, and the same failed composition is recomputed on every subsequent query.
+\pnum A second deficiency: a natural transformation between two functors is asserted by construction in most formalisations. Nothing verifies that the component morphisms of the transformation are themselves type-compatible, so a transformation may be recorded between two structures that do not actually admit it.
+\pnum A need exists for a formalisation in which composition is admitted only where deontic types are compatible, in which the compatibility check is performed before the composition is asserted rather than after it is formed, and in which a claimed natural transformation is verified component-wise.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for formalising a normative corpus comprises: constructing a category whose objects are normative statements, each object carrying a deontic type drawn from a plurality of deontic types; storing, for each ordered pair of objects, zero or more morphisms, each morphism carrying a source deontic type and a target deontic type; and, in response to a request to compose a first morphism with a second morphism, computing a compatibility predicate requiring that the target type of the first morphism equal the source type of the second morphism and that the resulting type be permitted by a composition table of the deontic types.
+\pnum In the same method, where the compatibility predicate holds, a composite morphism is stored and the composition recorded, and where it does not hold, the composition is refused and the failure recorded with both morphisms and both types, so that a repeated query is answered from the record rather than recomputed.
+\pnum In the same method, a natural transformation between a first functor and a second functor is admitted only where, for every object of the first functor, a component morphism exists whose source is that object, whose target is the image of that object under the second functor, and whose type compatibility holds.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of typed object and morphism store according to some embodiments.
+\pnum FIG.~2 is a diagram of composition compatibility gate according to some embodiments.
+\pnum FIG.~3 is a diagram of identity and associativity according to some embodiments.
+\pnum FIG.~4 is a diagram of natural transformation verification according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Deontic type.} A label on an object or morphism expressing the kind of normativity it carries and the conditions under which it entails.
+\pnum \textbf{Composition table.} A relation on pairs of deontic types stating which pairs may compose and to which type the composite is assigned.
+\pnum \textbf{Compatibility predicate.} The conjunction of target-source type equality and membership of the type pair in the composition table.
+\pnum \textbf{Composite morphism.} The morphism stored when the compatibility predicate holds.
+\pnum \textbf{Natural transformation.} A family of component morphisms indexed by objects, admissible only where every component is type-compatible.
+
+\subsection{2. Structure (FIG. 1)}
+\pnum Referring to FIG. 1, a formaliser 100 comprises an object store 110, a type registry 115, a morphism store 120, a composition gate 130, a failure log 140, and a transformation checker 150.
+\pnum Each object carries a deontic type drawn from a plurality of types. Each morphism carries a source type and a target type. An identity morphism is stored for every object, so that the categorical structure is available without the corpus asserting self-entailment explicitly.
+
+\subsection{3. The Composition Gate (FIG. 2)}
+\pnum The gate evaluates the compatibility predicate before any composite is formed. The predicate has two conjuncts: the target type of the first morphism must equal the source type of the second, and the resulting type pair must be admitted by the composition table.
+\pnum Evaluating before forming is materially different from evaluating afterwards. A check performed after formation must construct the composite, discover it is inadmissible, and discard it; the construction may have side effects on downstream stores, and the failure is observable only as an absence. A check performed before formation produces a definite answer, and the answer is recorded.
+\pnum A refused composition is logged with both morphisms and both type labels. A subsequent query for the same composite is answered from the log. The corpus therefore accumulates, over time, an inventory of the entailments it does *not* support, which is information a composition-table rejection alone discards.
+
+\subsection{4. Identity and Associativity (FIG. 3)}
+\pnum Associativity is verified over triples of morphisms rather than assumed, and the verification is cached. Because composition is gated, a naive associativity check would fail for reasons attributable to the gate rather than to associativity; the check therefore evaluates associativity only over triples for which both parenthesisations are admissible.
+
+\subsection{5. Natural Transformations (FIG. 4)}
+\pnum A claimed natural transformation is admitted only where a component morphism exists for every object, each component is type-compatible, and the component commutes with every morphism in the source functor. Verification is component-wise and reports the specific object at which it failed.
+\pnum The distinction is that a formalisation which asserts transformations by construction will record a transformation between two structures that do not admit one. The record is then relied upon downstream as though it had been established.
+
+\subsection{6. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt composition, associativity, or natural transformations in the abstract. They recite a specific machine: an object store and a type registry holding objects carrying deontic types, a morphism store holding morphisms carrying source and target types, a composition gate that evaluates a compatibility predicate before any composite morphism is formed, a failure log recording each refused composition with both morphisms and both type labels, and a transformation checker admitting a claimed transformation only where a component morphism exists for every object.
+\pnum Evaluating before formation is an improvement in the functioning of that apparatus. A check performed after formation must construct the composite, then discover it inadmissible and discard it, the construction already having side effects on downstream stores and the failure being observable only as an absence; the gate instead produces a definite answer and writes it. A query for a previously refused composite is then answered from the log rather than recomputed, so the store accumulates an inventory of the entailments it does not support, which a composition-table rejection alone discards. Verification of a claimed transformation proceeds component-wise and reports the specific object at which it failed, rather than recording a transformation between two structures that do not admit one.
+\pnum The claims are limited to the gated evaluation sequence and to the records it produces. The composition table itself, and category-theoretic results generally, are not claimed and remain freely available.
+
+\subsection{7. Example Embodiment Walkthrough}
+\pnum Objects $A$ and $B$ carry deontic types $\alpha$ and $\beta$, and $f:A\to B$ carries source $\alpha$ and target $\beta$. A morphism $g:B\to D$ carries source $\gamma$. The first conjunct of the predicate fails, since $\beta\ne\gamma$, and the composition is refused and logged. A different $g':B\to C$ carries source $\beta$, the pair $(\beta,\delta)$ is admitted by the composition table, and the composite is stored and recorded. A natural transformation between two functors is claimed; verification fails at the third object, where no type-compatible component exists, and the transformation is refused with the failing object named.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the composition table is itself derived from a declaration of entailment strengths between deontic types, permitting the gating rule to be stated once and reused across corpora.
+\pnum In an embodiment, a morphism is permitted to compose where types differ by a designated weakening relation, the composite then being assigned the weaker of the two types.
+
+\subsection{Technical Advantages}
+\pnum No composition is asserted that the deontic types do not support.
+\pnum The compatibility check precedes formation, so an inadmissible composite is never constructed.
+\pnum Refused compositions are retained as an inventory of unsupported entailments.
+\pnum A claimed natural transformation is verified rather than recorded on assertion.
+
+\claimantitle{%
+\item A computer-implemented method for formalising a normative corpus into a composable structure, the method comprising:
+
+constructing a category whose objects are normative statements, each object of the category carrying a deontic type drawn from a plurality of deontic types;
+
+storing, for each ordered pair of objects, zero or more morphisms, each morphism carrying a source deontic type and a target deontic type;
+
+maintaining a composition table comprising a relation on pairs of deontic types;
+
+receiving a request to compose a first morphism with a second morphism and evaluating, before forming a composite, a compatibility predicate comprising a conjunction of a requirement that a target deontic type of the first morphism equal a source deontic type of the second morphism and a requirement that the pair of deontic types be a member of the composition table; and
+
+responsive to the compatibility predicate holding, storing a composite morphism and recording the composition.
+
+\item The method of claim 1, further comprising, responsive to the compatibility predicate not holding, refusing the composition and recording the refusal together with both morphisms and both deontic types, such that a subsequent request for the same composition is answered from the record.
+
+\item The method of claim 2, further comprising maintaining a set of unsupported compositions and reporting the set as an inventory of entailments the corpus does not support.
+
+\item The method of claim 1, further comprising storing an identity morphism for each object of the category.
+
+\item The method of claim 1, further comprising verifying associativity of composition over a plurality of triples of morphisms, and evaluating associativity only over triples for which both parenthesisations are admissible by the compatibility predicate.
+
+\item The method of claim 5, further comprising caching a verified associativity result so that the verification is performed once per triple.
+
+\item A computer-implemented method for admitting a natural transformation between a first functor and a second functor on a category, the method comprising:
+
+receiving a claimed family of component morphisms indexed by objects of the first functor;
+
+for each object of the first functor, determining whether a component morphism exists whose source is that object, whose target is an image of that object under the second functor, and whose source and target deontic types satisfy the compatibility predicate of claim 1; and
+
+admitting the natural transformation only where a type-compatible component exists for every object of the first functor, and otherwise refusing the natural transformation and reporting the object at which verification failed.
+
+\item The method of claim 7, further comprising verifying, for each morphism of the first functor, that the corresponding components commute.
+
+\item A corpus-formalisation system comprising an object store, a type registry, a morphism store, a composition gate, a failure log, and a transformation checker, configured to perform the method of any one of claims 1 through 8.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 8.
+}
+
+\abstracttitle
+Systems and methods for typed normative category formalisation are disclosed. A corpus is represented as a category whose objects are normative statements, each carrying a deontic type, and whose morphisms each carry a source and a target deontic type, together with a composition table of admissible type pairs. On a request to compose two morphisms, a compatibility predicate is evaluated before any composite is formed, requiring that the target type of the first equal the source type of the second and that the resulting type pair be a member of the composition table. On success a composite is stored and the composition recorded; on failure the composition is refused and the refusal logged with both morphisms and both types, so that repeated queries are answered from the record and the corpus accumulates an inventory of entailments it does not support. Associativity is verified over admissible triples rather than asserted, and cached. A claimed natural transformation is admitted only where a type-compatible component exists for every object, and is otherwise refused with the failing object identified.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Typed Object and Morphism Store}{%
+\node[b] (obj) at (0,0) {object $A${\rm deontic type} $\tau_{A}$};
+\node[b,right=12mm of obj] (mor) at (3.4,0) {morphism $f:A\to B${\rm source} $\tau_{A}$, {\rm target} $\tau_{B}$};
+\node[b,right=12mm of mor] (obj2) at (7.0,0) {object $B${\rm deontic type} $\tau_{B}$};
+\draw[ar] (obj)--node[above,font=\scriptsize]{$f$} (mor);
+\draw[ar] (mor)--node[above,font=\scriptsize]{identity} (obj2);
+\node[n,below=8mm of mor] {identity morphism exists for every object\\so every $f$ has a right inverse only when $B$ reaches $A$};
+}
+
+\figpage{FIG.~2 -- Composition Compatibility Gate}{%
+\node[b] (f) at (0,0) {$f:A\to B$};
+\node[b,right=9mm of f] (g) at (2.8,0) {$g:B\to C$};
+\node[dm,below=9mm of g] (t1) {$\tau_{B}^{(f)}=\tau_{B}^{(g)}$ ?};
+\node[dm,below=9mm of t1] (t2) {$\bigl(\tau_{B}^{(f)},\tau_{C}^{(g)}\bigr)\in\mathrm{Comp}$ ?};
+\node[g,below=10mm of t2,xshift=-32mm] (ok) {store composite\\record composition};
+\node[r,below=10mm of t2,xshift=32mm] (no) {refuse; record\\both morphisms and types};
+\draw[ar] (f)--(g); \draw[ar] (g)--(t1); \draw[ar] (t1)--(t2);
+\draw[ar] (t2)--node[above,font=\scriptsize]{yes} (ok);
+\draw[ar] (t2)--node[above,font=\scriptsize]{no} (no);
+}
+
+\figpage{FIG.~3 -- Identity and Associativity}{%
+\node[b] (id) at (0,0) {identity $\mathrm{id}_{A}:A\to A$};
+\node[g,below=9mm of id] (assoc) {associativity checked\\over triples};
+\node[n,below=7mm of assoc] {$(g\circ f)\circ h = g\circ(f\circ h)$};
+\node[g,below=9mm of assoc] (assoc2) {verified once, cached thereafter};
+\node[n,below=7mm of assoc2] {structure is established, not asserted};
+}
+
+\figpage{FIG.~4 -- Natural Transformation Verification}{%
+\node[b] (F) at (0,0) {functor $F$};
+\node[b,right=12mm of F] (G) at (3.8,0) {functor $G$};
+\node[g,below=9mm of F] (comp) {component $\alpha_{A}:F(A)\to G(A)$\\for every $A$};
+\node[dm,below=9mm of comp] (ck) {type compatible?\\commutes with every morphism?};
+\node[g,below=10mm of ck,xshift=-30mm] (y) {admit $\alpha$};
+\node[r,below=10mm of ck,xshift=32mm] (n) {refuse $\alpha$; report\\the failing object};
+\draw[ar] (F)--(G); \draw[ar] (F)--(comp); \draw[ar] (G)--(comp);
+\draw[ar] (comp)--(ck);
+\draw[ar] (ck)--node[above,font=\scriptsize]{yes} (y);
+\draw[ar] (ck)--node[above,font=\scriptsize]{no} (n);
+}
+
+\end{document}

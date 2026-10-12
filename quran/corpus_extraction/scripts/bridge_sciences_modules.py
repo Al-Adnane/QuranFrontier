@@ -25,14 +25,14 @@ OUTPUT = CORPUS_ONTOLOGY / "verse_to_concepts_real.json"
 KG_MAPPINGS = WORKTREE / "quran" / "knowledge-graph" / "verse_concept_mappings_enhanced.json"
 if not KG_MAPPINGS.exists():
     KG_MAPPINGS = Path(
-        "/Users/mac/Desktop/QuranFrontier/quran/knowledge-graph/verse_concept_mappings_enhanced.json"
+        str(Path(__file__).resolve().parents[3]) + '/quran/knowledge-graph/verse_concept_mappings_enhanced.json'
     )
 
 # Sciences principles directory
 PRINCIPLES_DIR = WORKTREE / "quran" / "sciences" / "principles"
 if not PRINCIPLES_DIR.exists():
     PRINCIPLES_DIR = Path(
-        "/Users/mac/Desktop/QuranFrontier/quran/sciences/principles"
+        str(Path(__file__).resolve().parents[3]) + '/quran/sciences/principles'
     )
 
 # Regex to detect synthetic placeholder concept names/ids

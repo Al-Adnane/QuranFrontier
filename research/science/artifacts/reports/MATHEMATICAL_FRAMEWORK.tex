@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{procedure}{Procedure}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{remark}{Remark}[section]
+\title{The Mathematical Framework of QuranFrontier\\{\large A Formal Treatment of Every Subsystem as Implemented}}
+\author{}
+\date{2026-10-06}
+\begin{document}
+\maketitle
+\begin{abstract}
+This document formalizes, in implementation-neutral mathematics, every subsystem of the QuranFrontier repository as implemented. Every definition, equation, and theorem is tied to code in the folder. File citations are in monospace. Nothing is executed; everything is read. Constructed by static reading of the repository.
+\end{abstract}
+\tableofcontents
+\newpage
+\section{Notation, Universe, and Method}
+\begin{definition}[Universe]
+Let $F$ be the set of files under the repository root. For each $f\in F$ let $b(f)$ be byte size, $l(f)$ line count, $h(f)$ SHA-256 hash. Let $P\subset F$ be Python files, $J\subset F$ JSON files, $T\subset F$ text files. Let $M\subset P$ be mathematical files. Let $C_V$ be 6,236 Quran verses, $C_H$ 15,152 hadith narrations, $C_T$ 50,000 tafsir entries (\texttt{corpus\_conversation/corpus.py}).
+\end{definition}
+\begin{definition}[Reading rule]
+``The code computes $X$ by formula $\phi$'' means the AST or literal source contains $\phi$ as operative expression. ``The documentation declares equation $e$'' means the docstring contains $e$.
+\end{definition}
+\begin{definition}[Operators and calls]
+$O$ is the realized AST operator alphabet (22 members: mul, eq, sub, div, add, gt, lte, lt, pow, $\dots$). $K$ is the realized math-call alphabet (40 members, top: sum 1784, abs 1501, mean 764, sqrt 437, exp 390, log 385, $\dots$).
+\end{definition}
+
+\section{Layer 1 --- Base Measure Spaces}
+\subsection{Repository measure space (\texttt{unified\_model/core.py})}
+\begin{definition}[File measure]
+$\mu(S)=\sum_{f\in S}b(f)$ for $S\subseteq F$. $(F,2^F,\mu)$ is a measure space with total mass $B=\mu(F)$. Measured: $|F|=4696$, $B=4{,}705{,}545{,}068$ bytes.
+\end{definition}
+\begin{definition}[Normalized measure]
+$P(f)=b(f)/B$. Then $\sum_f P(f)=1$ when $B>0$.
+\end{definition}
+\begin{definition}[Layer partition]
+\texttt{RepositoryModel} partitions $F$ into seven layers by top-level directory prefix. Layer measures sum to $B$.
+\end{definition}
+\begin{lemma}[Partition]
+Layer measures sum to $B$: $|\sum_{\text{layers}}-B|<10^{-9}$.
+\end{lemma}
+\begin{definition}[Pushforward expectation]
+For $g:F\to\mathbb{R}$, $E[g]=\sum_f P(f)g(f)$.
+\end{definition}
+\begin{theorem}[Cardinality]
+$|F|=4696$: 4170 code (4150 Python), 340 data (339 JSON + 1 SQLite), 85 text, 101 listed-but-gone. Python density $\rho=4150/4696\approx 0.8837$.
+\end{theorem}
+\subsection{Corpus measure spaces}
+\begin{definition}[Corpus sets]
+$V$ = verses, $H$ = hadith, $Tf$ = tafsir. $|V|=6236$, $|H|=15152$, $|Tf|=50000$.
+\end{definition}
+\begin{definition}[Normalization map]
+$\mathrm{normalize}=\mathrm{lowercase}\circ\mathrm{fold}_{\mathrm{alif}}\circ\mathrm{strip}_{\mathrm{diac}}\circ\mathrm{NFKC}$, tokenizer $\mathrm{WORD\_RE}=[\backslash w\u0600\text{--}\u06FF]+$. Stopword set $SW$ (66 forms) removed before scoring.
+\end{definition}
+\begin{definition}[Arabic stem]
+$\mathrm{arabic\_stem}(t)$ strips one longest-matching prefix then one suffix, only if $\geq 3$ chars remain. Idempotent retraction, not a root extractor.
+\end{definition}
+
+\section{Fiqh Mathematics (RULE tier)}
+\subsection{Faraid (\texttt{qf\_core/fiqh/faraid.py})}
+\begin{definition}[Fixed shares, Quran 4:11--12, 4:176]
+All in exact $\mathbb{Q}$: husband $1/4$ if children else $1/2$; wives share $1/8|1/4$ divided per wife; mother $1/6$ if children or siblings $\geq 2$ else $1/3$; father $1/6$; daughters-only $1/2$ or $2/3$; sisters-only $1/2|2/3$.
+\end{definition}
+\begin{definition}[Awl, Asaba, Radd]
+Awl: $s=\sum s_i$. If $s>1$, $s_i\mapsto s_i/s$. Asaba 2:1: if $s\leq 1$, $r=1-s$, units $=2\cdot\mathrm{sons}+\mathrm{daughters}$, son gets $2r/\mathrm{units}$. Radd: $s_i\mapsto s_i+r(s_i/\mathrm{pool})$.
+\end{definition}
+\begin{theorem}[Conservation]
+Every output has total fraction $1$. Proof by cases awl/asaba/radd.
+\end{theorem}
+\subsection{Zakat, Gharar, Kaffara, Rahn}
+\begin{definition}[Zakat obligation]
+$\mathrm{NISAB}=85\times p_{\mathrm{gold}}$, $\mathrm{due}(w)=0.025w\cdot\mathbf{1}[w>\mathrm{nisab}]$.
+\end{definition}
+\begin{definition}[Gini]
+For $x\in\mathbb{R}^n_+$, $\mu=\bar x$:
+\begin{equation}
+G(x)=\frac{\sum_{i,j}|x_i-x_j|}{2n^2\mu},\quad G=0\text{ if }n=0\text{ or }\mu=0.
+\end{equation}
+$G\in[0,1]$; $G=0$ iff all equal. Purification: $\mathrm{after}_i=w_i-0.025w_i\mathbf{1}[w_i>\mathrm{nisab}]$.
+\end{definition}
+\begin{theorem}[Zakat never worsens inequality]
+$G_{\mathrm{after}}\leq G_{\mathrm{before}}$, since the levy compresses only the upper tail.
+\end{theorem}
+\begin{definition}[Gharar score]
+$u=\mathrm{unspecified}/\mathrm{total}$, $d=\min(1,\sigma/\mathrm{mean})$:
+\begin{equation}
+\mathrm{score}=w\,u+(1-w)d.
+\end{equation}
+Grades: $\leq 0.15$ yasir; $\leq 0.40$ mutawassit; else fahish.
+\end{definition}
+\begin{definition}[Kaffara chains]
+Oath (5:89), zihar (58:3--4), homicide (4:92). Affordable $t$ iff resources $\geq$ required. Prescribe first affordable primary, else fallback.
+\end{definition}
+\begin{definition}[Rahn predicate, 2:283]
+$\mathrm{ltv}=\mathrm{debt}/\mathrm{collateral}$; valid iff $\mathrm{ltv}\leq 1\wedge\mathrm{qabd}\wedge\neg\mathrm{riba}$.
+\end{definition}
+
+\section{Practice Geodesy and Worship Computation}
+\begin{definition}[Qibla bearing]
+With $\phi_1,\lambda_1$ user, $\phi_2,\lambda_2$ Kaaba (21.4225, 39.8262), $\Delta\lambda=\lambda_2-\lambda_1$:
+\begin{equation}
+y=\sin\Delta\lambda\cos\phi_2,\quad x=\cos\phi_1\sin\phi_2-\sin\phi_1\cos\phi_2\cos\Delta\lambda,
+\end{equation}
+$\mathrm{bearing}=(\deg(\mathrm{atan2}(y,x))+360)\bmod 360$.
+\begin{equation}
+a=\sin^2\frac{\Delta\phi}{2}+\cos\phi_1\cos\phi_2\sin^2\frac{\Delta\lambda}{2},\quad d=2R\asin\sqrt{a},\ R=6371.
+\end{equation}
+\end{definition}
+
+\section{Audit Engines (ENGINE tier)}
+\begin{definition}[Claim provenance]
+$\mathrm{path\_conf}_i=\min(a_ir_ic_iv_i,1.0)$, $v_i=1.05$ if verified. Verdict by mean: HIGH $\geq 0.80$, MEDIUM $\geq 0.55$, LOW $\geq 0.30$, else UNSUPPORTED.
+\end{definition}
+\begin{definition}[Reasoning audit]
+Chain $\prod_j \mathrm{conf}_j$. TRUSTWORTHY $\geq 0.70$, REVIEW $\geq 0.40$, else REJECT.
+\end{definition}
+\begin{definition}[Interpretation scanner]
+Penalty $c_j:=\max(0,c_j-0.05k)$ for $k$ contradictors; unsupported $c_j:=0.6c_j$. Consensus: STRONG if $\max>0.90$; MODERATE if $\max>0.70\wedge\mathrm{dis}<0.20$; WEAK if $\mathrm{dis}<0.30$; else CONTESTED. Focus $=1-H/H_{\max}$.
+\end{definition}
+\begin{definition}[Structural analogy]
+\begin{equation}
+\mathrm{sim}=0.4\frac{|\mathrm{map}|}{\max(|V_s|,|V_t|)}+0.4\frac{|\mathrm{ematch}|}{|E_s|}+0.2\frac{\mathrm{exact}}{|\mathrm{ematch}|}.
+\end{equation}
+\end{definition}
+
+\section{Retrieval and Language Mathematics}
+\begin{definition}[TF-IDF]
+$\mathrm{idf}(t)=\log(N_{\mathrm{docs}}/(1+\mathrm{df}(t)))+1$, L2-normalized. $\mathrm{sim}(q,d)=\langle q,d\rangle$ plus $+10.0$ exact phrase, $+0.9$ Latin hit, $+1.2$ Arabic hit.
+\end{definition}
+\begin{definition}[Embeddings]
+AraBERT 768-dim. Cosine $\cos(u,v)=\langle u,v\rangle/(\|u\|\|v\|)$. Threshold $0.7$, top-$k=10$.
+\end{definition}
+\begin{definition}[Morphology Jaccard]
+$\mathrm{sim}=|\mathrm{tri}(s_1)\cap\mathrm{tri}(s_2)|/|\mathrm{tri}(s_1)\cup\mathrm{tri}(s_2)|$.
+\end{definition}
+
+\section{Verification Mathematics}
+\begin{definition}[Qiraat BFT]
+$n=\mathrm{traditions}\times\mathrm{transmitters}$ (10$\times$2=20). $f=\lfloor(n-1)/3\rfloor$. Certified iff $n-\mathrm{agreeing}\leq f$.
+\end{definition}
+\begin{definition}[Hash integrity]
+SHA-256 per entry; master hash recomputation; PASSED/FAILED + TAMPERING verdict.
+\end{definition}
+
+\section{Comparative Logic Networks}
+\begin{definition}[Catuskoti 4-valued]
+Values $\{T,F,B,N\}$. Contradictory iff $t>0.5\wedge f>0.5$. NOT fixes $B,N$. No ex falso.
+\end{definition}
+\begin{definition}[Jain 7-valued]
+Saptabhangi simplex; indeterminacy $=-\sum p\log p$. Non-absolutist iff absolutism $<0.5$.
+\end{definition}
+\begin{definition}[I Ching 64-hexagram]
+Index $\sum b_j2^j\in 0..63$. Markov walk on hypercube $Q_6$ (64 vertices, 192 edges).
+\end{definition}
+
+\section{Solvers}
+\begin{definition}[SMT deontic]
+Ruling strength in $[0,1]$. Conflict threshold $0.3$; Kahn propagation; interval tightening. Deontic scale $1.0$ wajib $\dots$ $0.0$ haram.
+\end{definition}
+\begin{definition}[Maqasid Pareto]
+Weights din $1.0$, nafs $0.9$, aql $0.85$, mal $0.75$, ird $0.7$. Population 30, generations 50, mutation $0.1$. Non-dominated filter on 5 objectives.
+\end{definition}
+\begin{definition}[Bayesian naskh]
+$\mathrm{naskh\_prob}=\min(1,H/\log k)$, occurred iff $>0.5$. Chain recursion success w.p.\ $0.95$.
+\end{definition}
+
+\section{Strategic Fusion}
+\begin{definition}[Six-discipline fusion]
+\begin{equation}
+\mathrm{overall}=0.20L+0.20\mathrm{Light}+0.15\mathrm{Shi}+0.15\mathrm{Lel}+0.15\mathrm{Tan}+0.15\mathrm{Fri}.
+\end{equation}
+STRONG $\geq 0.85$, MODERATE $\geq 0.70$, WEAK $\geq 0.50$, else INDEFENSIBLE.
+\end{definition}
+
+\section{Science Models (MODEL tier)}
+\begin{definition}[QSM functor]
+$\mathrm{compute\_with\_corpus}=\mathrm{compute}\circ\mathrm{enrich}$. Reader-functor: enrich extends environment, compute is pure fiber map.
+\end{definition}
+\begin{definition}[Realized primitives]
+$H(p)=-\sum p_i\log p_i$; $\chi=\sum(-1)^n|C_n|$, balance $=e^{-|\chi|}$; Kuramoto $r=|\mathrm{mean}\,e^{i\theta}|$; plus cosine, Gini, confidence product.
+\end{definition}
+
+\section{Neuro-Symbolic Systems}
+\begin{definition}[UCCL]
+Loss $=1.0\,\mathrm{MSE}+0.5\,\mathrm{unity}+0.2\,\mathrm{ijaz}$. Dims embed 512, goal 64, behavior 256.
+\end{definition}
+\begin{definition}[RQL + hypergraph]
+scan/filter/traverse/project; conjunctive graph queries with transitive closure.
+\end{definition}
+
+\section{Evaluation}
+\begin{definition}[QFBench]
+8 tracks; shuffle seed 99; accuracy, calibration, grounding rate in $[0,1]$.
+\end{definition}
+
+\section{Unified Fusion: Four-Layer Operator Algebra}
+\begin{definition}[Fusion]
+Scalar $=$ geometric mean of quality signals, clipped $[0,1]$. Fuse $=\exp(\sum w\log s/\sum w)$; if any $s\leq 10^{-12}$ return 0. Coverage $=|\mathrm{results}|/|\mathrm{active}|$.
+\end{definition}
+\begin{theorem}[Boundedness, weakest-link]
+Fused $\in[0,1]$; any applicable $0$ forces fused $0$.
+\end{theorem}
+
+\section{Meta-Mathematics: Ledger, Content Map, Compendium, Complexity}
+\begin{definition}[Ledger]
+Enumeration $O(|F|)$; parse $O(L)$; data $O(D)$; total $O(|F|+L+D)$. Measured 4696 files, 0 errors, 16265 math functions, 58792 expressions.
+\end{definition}
+\begin{definition}[Content map]
+3656 models, 790 frameworks, 58772 equations. Entropy bound $H(P)\leq\log|F|=8.4545$ nats, measured $7.3150$.
+\end{definition}
+
+\section{Epistemic Tiers and What Is NOT Proven}
+RULE, VERIFY, ENGINE, MODEL, LOGIC, PRACTICE. This framework does NOT establish correctness of any model, exhaustiveness of discipline assignment, correspondence to religious content, inventory completeness, optimality, or any religious claim.
+
+\section{Symbol Table}
+\begin{center}
+\begin{tabular}{ll}
+\toprule Symbol & Meaning \\ \midrule
+$F,P,J,T,M$ & files; python; json; text; math files \\
+$B,P(f)$ & total mass; normalized measure \\
+$H$ & Shannon entropy \\
+$G$ & Gini \\
+$f$ & BFT bound $\lfloor(n-1)/3\rfloor$ \\
+$r$ & Kuramoto order \\
+$\chi,\beta_k$ & Euler; Betti \\
+$U$ & unified fusion map \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\appendix
+\section{File-to-Section Index}
+Secs 1--14 map to \texttt{unified\_model/}, \texttt{qf\_core/}, \texttt{products/}, \texttt{science/}, \texttt{traditions/}, \texttt{nomos/}, \texttt{bulma\_engine/}, \texttt{benchmark/}, \texttt{math\_ledger/}, \texttt{math\_content/} as listed in the source markdown.
+
+\begin{thebibliography}{9}
+\bibitem{} Quran 2:144, 2:283, 4:11--12, 4:92, 4:176, 5:89, 9:103, 58:3--4.
+\end{thebibliography}
+\end{document}

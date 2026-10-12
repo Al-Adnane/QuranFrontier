@@ -1,1 +1,0 @@
-from .taqwa_constrained_optimization import TaqwaConstrainedOptimization

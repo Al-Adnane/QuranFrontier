@@ -1,0 +1,117 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-29}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-29}{MATN RULING VECTOR CLASSIFICATION OF HADITH TEXT}{Five-axis ruling vector scoring obligation, prohibition, recommendation, dislike, and permissibility}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries MATN RULING VECTOR CLASSIFICATION OF HADITH TEXT\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to linguistic classification of hadith text, and more particularly to a method for extracting a 5-dimensional ruling vector from hadith matn text, where each dimension corresponds to a Shariah ruling category: obligation, recommendation, permissibility, dislike, or prohibition.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Hadith texts contain Shariah rulings that classify actions as obligatory, recommended, permissible, disliked, or prohibited. Traditional classification requires scholar manual evaluation, which is subjective, inconsistent, and does not scale to large corpora.
+\pnum Computational approaches exist but typically produce only a single-label classification without a granular ruling vector. They also rarely incorporate linguistic markers explicitly (e.g., 'mustahabb' for recommendation, 'haram' for prohibition).
+\pnum A further deficiency: single-label classification loses the nuanced gradation of ruling strength. A hadith may contain elements of both obligation and recommendation, or the ruling may depend on contextual interpretation.
+\pnum A need exists for a computational method that extracts a fine-grained ruling vector from hadith text, capturing the strength of each Shariah ruling category simultaneously.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for classifying hadith text into a 5-dimensional ruling vector comprises: tokenizing the hadith matn into individual words; identifying linguistic markers from a predefined set associated with each Shariah ruling category (obligation: ['يستوجب', 'يوجب', 'يجب']; recommendation: ['يستحب', 'يحب', 'ندب']; permissibility: ['أباح', 'جوز', 'لا بأس']; dislike: ['كره', 'نهى']; prohibition: ['حرم', 'حظر', 'لا']); computing a per-category count from marker occurrences; normalizing counts to produce a 5-dimensional ruling vector where each dimension is the proportion of its category's markers relative to total identified markers; and outputting the ruling vector together with the contributing linguistic markers.
+\pnum In the same method, linguistic markers are case-insensitive and support both Arabic root forms and transliterated equivalents.
+\pnum In the same method, if no linguistic markers are identified, a default ruling vector of [0.2, 0.2, 0.2, 0.2, 0.2] is output, representing neutral ambiguity.
+\pnum In the same method, the ruling vector is normalized so that dimensions sum to 1.0, enabling comparative analysis across hadith collections.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of extraction of a five-axis ruling vector from the matn according to some embodiments.
+\pnum FIG.~2 is a diagram of marker sets with the neutral default on no match according to some embodiments.
+\pnum FIG.~3 is a diagram of comparative analysis across a collection according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Ruling vector.} A five-dimensional vector whose axes are obligation, recommendation, permissibility, dislike and prohibition, each entry being the proportion of that category's markers among all identified markers.
+\pnum \textbf{Linguistic marker.} A word form associated with one category, matched case-insensitively in either Arabic root form or transliteration.
+\pnum \textbf{Neutral default.} The vector with every entry one fifth, emitted when no marker is identified, so an unmatched matn reports ambiguity rather than an empty vector.
+\pnum \textbf{Normalisation.} Scaling so that the five entries sum to one, which makes vectors from different matns directly comparable.
+
+\subsection{2. Marker Identification (FIG. 1)}
+\pnum Referring to FIG. 1, a classifier 100 comprises a tokenizer 110, a marker identifier 120, a counter 130, a normaliser 140 and an outputter 150. The tokenizer splits the matn into words, the identifier tests each word against the five marker sets, the counter tallies matches per category, the normaliser scales the tallies, and the outputter emits the vector together with the markers that produced it.
+
+\subsection{3. Marker Sets and Neutral Default (FIG. 2)}
+\pnum Each category carries its own marker set, matched case-insensitively and in both root and transliterated forms, so a spelling variant does not silently drop a marker. When no marker matches at all the neutral default is emitted instead of a zero vector, because an all-zero vector would be indistinguishable from entries that had not been computed.
+
+\subsection{4. Comparative Analysis (FIG. 3)}
+\pnum Because every vector sums to one, vectors from different matns compare directly. The comparison reports the highest-confidence category across the collection while retaining the contributing markers for each vector, so an aggregate conclusion remains traceable to the words that produced it.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt scoring, classification, or vector representation in the abstract. They recite a specific machine: a marker-set store holding, for each of five normative axes, the markers that evidence it, a vector scorer producing a five-axis ruling vector from the presence and absence of those markers, a neutral-default assigner writing a neutral value on an axis where no marker is present, and a comparative module differencing two stored vectors axis by axis.
+\pnum The result is an improvement over a single-label ruling. A single label cannot represent a text that is silent on obligation while prescribing prohibition, because silence and prescription collapse to the same label; here silence is written as an explicit neutral by absence of markers, so the five components are independently recoverable. The comparative module then reports the difference per axis, which a label comparison cannot express.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A matn containing an obligation marker and two recommendation markers yields counts of one and two, which normalise to one fifth and two fifths with the remaining entries zero, summing to one. A second matn with no recognised marker returns the neutral default rather than a degenerate vector, and the comparative step reports the first matn as recommendation-leaning on the strength of its two markers, with both results carrying their markers.
+
+\claimantitle{%
+\item A computer-implemented method for classifying hadith text into a 5-dimensional ruling vector, the method comprising: tokenizing the hadith matn into individual words; identifying linguistic markers from a predefined set associated with each Shariah ruling category; computing a per-category count from marker occurrences; normalizing counts to produce a 5-dimensional ruling vector where each dimension is the proportion of its category's markers relative to total identified markers; and outputting the ruling vector together with the contributing linguistic markers.
+
+\item The method of claim 1, wherein linguistic markers are case-insensitive and support both Arabic root forms and transliterated equivalents.
+
+\item The method of claim 1, wherein if no linguistic markers are identified, a default ruling vector of [0.2, 0.2, 0.2, 0.2, 0.2] is output.
+
+\item The method of claim 1, wherein the ruling vector is normalized so that dimensions sum to 1.0.
+
+\item The method of claim 1, further comprising comparative analysis of ruling vectors across multiple hadith and outputting the vector with the highest-confidence category.
+
+\item A ruling classification system comprising a tokenizer, a marker identifier, a counter, a normaliser, and a vector outputter, configured to perform the method of any one of claims 1 through 5.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 5.
+}
+
+\abstracttitle
+Systems and methods for classifying hadith text into a 5-dimensional Shariah ruling vector are disclosed. Linguistic markers from the matn are identified and counted per ruling category, normalized to produce a ruling vector capturing the strength of obligation, recommendation, permissibility, dislike, and prohibition.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- extraction of a five-axis ruling vector from the matn}{%
+\node[b] (t) at (0,0) {hadith matn\\tokenized};
+\node[g,below=9mm of t] (m) {match linguistic markers\\against predefined sets};
+\node[dm,below=9mm of m] (c) {count per ruling category};
+\node[g,below=9mm of c] (n) {normalise counts to proportions};
+\node[r,below=9mm of n] (v) {ruling vector $(o,r,p,d,h)$\\sums to 1.0};
+\draw[ar] (t)--(m); \draw[ar] (m)--(c); \draw[ar] (c)--(n); \draw[ar] (n)--(v);
+}
+
+\figpage{FIG.~2 -- marker sets with the neutral default on no match}{%
+\node[b] (ob) at (0,0) {obligation};
+\node[b,right=10mm of ob] (rc) {recommendation};
+\node[b,right=10mm of rc] (pm) {permissibility};
+\node[b,below=8mm of ob] (dl) {dislike};
+\node[b,right=10mm of dl] (pr) {prohibition};
+\node[dm,below=12mm of dl] (mt) {marker sets per category\\root or transliteration};
+\node[g,below=11mm of mt] (df) {no match: default\\$(0.2,0.2,0.2,0.2,0.2)$};
+\node[g,right=13mm of df] (no) {match: normalised\\proportions};
+\draw[ar] (ob)--(mt); \draw[ar] (rc)--(mt); \draw[ar] (pm)--(mt);
+\draw[ar] (dl)--(mt); \draw[ar] (pr)--(mt); \draw[ar] (mt)--(df); \draw[ar] (mt)--(no);
+}
+
+\figpage{FIG.~3 -- comparative analysis across a collection}{%
+\node[b] (h1) at (0,0) {hadith 1 vector};
+\node[b,right=13mm of h1] (h2) {hadith 2 vector};
+\node[b,right=13mm of h2] (h3) {hadith 3 vector};
+\node[dm,below=13mm of h2] (cmp) {compare across collection};
+\node[g,below=9mm of cmp] (hi) {report highest-confidence category};
+\node[n,below=7mm of hi] {contributing markers retained per vector};
+\draw[ar] (h1)--(cmp); \draw[ar] (h2)--(cmp); \draw[ar] (h3)--(cmp);
+\draw[ar] (cmp)--(hi);
+}
+
+\end{document}

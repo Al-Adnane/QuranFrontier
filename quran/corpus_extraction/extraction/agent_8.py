@@ -5,6 +5,7 @@ Phase 3 Extraction Agent 8 - Verses 1366-1560.
 Extracts verses 1366-1560 and saves to corpus_8.json.
 Uses checkpointing for recovery in case of interruption.
 """
+from pathlib import Path
 
 import json
 import os
@@ -65,8 +66,8 @@ class Agent8Processor:
         )
 
         self.output_file = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/output/corpus_8.json'
+            str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
+            '/quran/corpus_extraction/tools/artifacts/output/corpus_8.json'
         )
 
         logger.info(f"Agent 8 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

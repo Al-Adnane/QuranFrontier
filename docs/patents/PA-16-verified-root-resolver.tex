@@ -1,0 +1,143 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-16}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-16}{TWO-LAYER ARABIC ROOT RESOLUTION WITH VERIFIED-STEMMER ACCEPTANCE AND FEWEST-STRIPS SELECTION}{Never invents a root: irregulars first, verified stems only, fewest strips wins, unresolved otherwise.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries TWO-LAYER ARABIC ROOT RESOLUTION WITH VERIFIED-STEMMER ACCEPTANCE AND FEWEST-STRIPS SELECTION\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to Arabic morphological analysis, and more particularly to a resolver that returns a root only from a verified irregulars table or a verified stem, selecting the candidate with the fewest affix strips and returning unresolved rather than guessing.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Arabic root extractors commonly strip affixes greedily and accept whatever remains. The residual is frequently not a root at all, yet it is returned with the same confidence as a genuine one.
+\pnum High-frequency irregulars defeat stripping entirely: their surface forms do not contain their roots by affixation, so no strip count reaches them.
+\pnum Geminated roots defeat naive stripping twice: the surface doublet hides a triplet, and the stripper accepts the doublet as a root.
+\pnum A need exists for a resolver with a correctness guarantee: every returned root is either hand-verified or a verified stem, the minimal-strip candidate is preferred, and anything else is returned as unresolved.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for resolving an Arabic word to a root comprises: looking the word up in a hand-verified irregulars table mapping high-frequency forms, including particles mapped to no-root, to roots; where absent, generating candidates by iterative prefix/suffix stripping over bounded layer counts; accepting only candidates present in a verified root corpus, with geminate aliases expanded before acceptance; selecting the accepted candidate with the fewest strips; and returning unresolved where no candidate is accepted.
+\pnum In the same method every output carries a method tag and a confidence, and gloss corrections override upstream data bugs before resolution. A system and a non-transitory computer-readable medium are provided. The improvement is to analyser correctness: precision is guaranteed by construction because unverified residuals are never returned.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of two-layer resolution according to some embodiments.
+\pnum FIG.~2 is a diagram of verified-stemmer acceptance according to some embodiments.
+\pnum FIG.~3 is a diagram of fewest-strips selection according to some embodiments.
+\pnum FIG.~4 is a diagram of gloss correction prepass according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Irregulars table.} A hand-verified map from high-frequency forms to roots, with particles mapped to no-root.
+\pnum \textbf{Verified corpus.} A root list against which stemmer residuals are accepted.
+\pnum \textbf{Fewest strips.} Selection of the accepted candidate produced by the minimum number of affix removals.
+
+\subsection{2. Two Layers (FIG. 1)}
+\pnum Referring to FIG. 1, a resolver 100 comprises an irregulars lookup 110, a stripper 120, a verifier 130, a selector 140, and a gloss corrector 150. Irregulars are consulted first so stripping never mangles them.
+
+\subsection{3. Acceptance and Selection (FIGS. 2, 3)}
+\pnum Geminate aliases expand doublets to triplets before corpus lookup. Only corpus members are accepted. The fewest-strip accepted candidate wins, minimising false positives; an empty accepted set yields unresolved.
+
+\subsection{4. Gloss Prepass (FIG. 4)}
+\pnum Hand-verified gloss corrections override upstream bugs before resolution, so a correct root is never paired with a wrong gloss.
+
+\subsection{5. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt root extraction, stemming, or lexicon lookup in the abstract; a stemmer deriving a root by any other procedure remains available. The claims are limited to an ordered resolution that consults the irregular list first, then verified stems only, and admits a candidate solely where it is present in the stored verification set, so a root outside that set is reported unresolved rather than synthesised.
+\pnum The claims recite a specific analyser with a correctness guarantee, not the abstract idea of stemming. The technical improvement is precision by construction: unverified residuals are structurally unreturnable.
+
+\subsection{6. Example Embodiment Walkthrough}
+\pnum A particle form hits the irregulars table and returns no-root with high confidence. A regular form misses the table; stripping yields three candidates, two rejected as unverified, one accepted with one strip; it is returned with medium confidence. A foreign loanword yields no accepted candidate and returns unresolved rather than a false root.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the verified corpus is versioned and acceptance records the corpus version.
+\pnum In an embodiment, unresolved words are queued for hand verification and promoted into the irregulars table.
+
+\subsection{Technical Advantages}
+\pnum Never invents a root.
+\pnum Irregulars immune to stripping damage.
+\pnum Geminates handled by alias expansion.
+\pnum Every output is tagged and confidence-graded.
+
+\claimantitle{%
+\item A computer-implemented method for resolving an Arabic word to a root, the method comprising:
+
+looking the word up in a hand-verified irregulars table mapping forms to roots with particles mapped to no-root;
+
+where absent, generating candidates by bounded iterative prefix/suffix stripping;
+
+accepting only candidates present in a verified root corpus after geminate-alias expansion;
+
+selecting the accepted candidate with the fewest strips; and
+
+returning unresolved where no candidate is accepted.
+
+\item The method of claim 1, further comprising tagging every output with a method and a confidence.
+
+\item The method of claim 1, further comprising overriding an upstream gloss from a hand-verified correction table before resolution.
+
+\item The method of claim 1, wherein particles return no-root with high confidence rather than being stripped.
+
+\item The method of claim 1, wherein geminate doublets are expanded to triplets before corpus lookup.
+
+\item The method of claim 1, wherein stripping is bounded to at most two prefix layers and one suffix layer.
+
+\item A root-resolution system comprising an irregulars lookup, a stripper, a verifier, a selector, and a gloss corrector, configured to perform the method of any one of claims 1 through 6.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 6.
+}
+
+\abstracttitle
+Systems and methods for verified Arabic root resolution are disclosed. An irregulars table is consulted first, mapping particles to no-root. Otherwise bounded stripping generates candidates accepted only from a verified corpus after geminate expansion. The fewest-strip candidate wins; empty acceptance returns unresolved. Outputs carry method and confidence tags.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Two-Layer Resolution}{%
+\node[b] (w) at (0,0) {word};
+\node[dm,below=9mm of w] (ir) {in irregulars\\table?};
+\node[g,below=9mm of ir,xshift=-30mm] (rt) {return table root\\or no-root};
+\node[g,below=9mm of ir,xshift=30mm] (st) {stemmer\\candidates};
+\draw[ar] (w)--(ir);
+\draw[ar] (ir)--node[above,font=\scriptsize]{yes} (rt);
+\draw[ar] (ir)--node[above,font=\scriptsize]{no} (st);
+}
+
+\figpage{FIG.~2 -- Verified-Stemmer Acceptance}{%
+\node[b] (cd) at (0,0) {strip candidates};
+\node[g,below=9mm of cd] (gx) {expand geminate\\aliases};
+\node[dm,below=10mm of gx] (vf) {in verified\\corpus?};
+\node[r,below=9mm of vf,xshift=-28mm] (rj) {reject};
+\node[g,below=9mm of vf,xshift=28mm] (ac) {accept};
+\draw[ar] (cd)--(gx); \draw[ar] (gx)--(vf);
+\draw[ar] (vf)--node[above,font=\scriptsize]{no} (rj);
+\draw[ar] (vf)--node[above,font=\scriptsize]{yes} (ac);
+}
+
+\figpage{FIG.~3 -- Fewest-Strips Selection}{%
+\node[b] (ac) at (0,0) {accepted set};
+\node[dm,below=9mm of ac] (mn) {$\arg\min$ strip count};
+\node[g,below=9mm of mn] (rt) {return root +\\method + confidence};
+\node[r,right=10mm of rt] (un) at (4.2,0) {empty set:\\return unresolved};
+\draw[ar] (ac)--(mn); \draw[ar] (mn)--(rt);
+\draw[ar] (mn)--(un);
+}
+
+\figpage{FIG.~4 -- Gloss Correction Prepass}{%
+\node[b] (up) at (0,0) {upstream gloss};
+\node[dm,below=9mm of up] (bg) {in correction\\table?};
+\node[g,below=9mm of bg] (fx) {override gloss};
+\node[g,right=10mm of fx] (kp) at (3.6,0) {keep gloss};
+\draw[ar] (up)--(bg);
+\draw[ar] (bg)--node[above,font=\scriptsize]{yes} (fx);
+\draw[ar] (bg)--node[above,font=\scriptsize]{no} (kp);
+}
+
+\end{document}

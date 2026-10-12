@@ -1,1 +1,0 @@
-from .al_rad_thunder_wave import AlRadThunderWave

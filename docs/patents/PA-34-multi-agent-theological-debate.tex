@@ -1,0 +1,112 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-34}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-34}{STRUCTURED MULTI-AGENT DEBATE WITH VERIFIER GATE FOR RELIGIOUS DETERMINATIONS}{Advocate, critic, and verifier agents reach a determination only when evidence gates and a consensus threshold are met.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries STRUCTURED MULTI-AGENT DEBATE WITH VERIFIER GATE FOR RELIGIOUS DETERMINATIONS\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to multi-agent deliberation systems, and more particularly to a debate framework in which an advocate agent and a critic agent exchange position statements under an evidence gate requiring each positive claim to cite stored sources, and a verifier agent admits a determination only when a consensus threshold and the evidence gate are both satisfied, the full deliberation record being retained.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Multi-agent language-model systems produce reasoned outputs, but typically allow a determination to be emitted after a fixed number of exchange rounds irrespective of whether the agents agree or whether the claims were substantiated.
+\pnum Two deficiencies follow. First, an unsubstantiated claim can steer the outcome: nothing prevents an agent from asserting a position without citation, and a fluent assertion is not distinguished from an evidenced one. Second, disagreement is resolved silently: when agents diverge, the framework still emits one answer, discarding the record of what was contested and on what grounds.
+\pnum A need exists for a debate framework in which positive claims must pass an evidence gate, in which a determination is withheld unless a consensus threshold is met, and in which the deliberation record, including unresolved dissent, is retained and reported.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for multi-agent deliberation over a question, the method comprising: providing an advocate agent and a critic agent with access to a store of citable sources; iterating exchanges in which the advocate advances a position statement and the critic advances an objection; validating each positive claim against the evidence gate by requiring a citation resolvable to a stored source and rejecting uncited claims from counting toward agreement; computing an agreement measure across the agents' position statements; and admitting a determination only when the agreement measure meets a consensus threshold and every claim counted toward it passed the evidence gate, otherwise outputting an unresolved status together with the contested points.
+\pnum In the same method, a verifier agent, distinct from advocate and critic, performs the admission decision and recomputes the agreement measure from the retained deliberation record rather than from the agents' self-reports.
+\pnum In the same method, the deliberation record is retained in full, including rejected claims, the objections sustained against them, and any dissent remaining at termination, and is reported with the determination or unresolved status.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of advocate-critic exchange under evidence gate according to some embodiments.
+\pnum FIG.~2 is a diagram of verifier admission decision according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Evidence gate.} A validation rule requiring each positive claim to carry a citation resolvable to a stored source; claims failing the gate are rejected and do not count toward agreement.
+\pnum \textbf{Agreement measure $A$.} The fraction of position statements on which the agents converge, computed over claims that passed the gate.
+\pnum \textbf{Consensus threshold $\tau$.} The minimum agreement required for admission of a determination.
+\pnum \textbf{Deliberation record.} The retained exchange: positions, objections, rejected claims with grounds, and residual dissent.
+
+\subsection{2. Gated Exchange (FIG. 1)}
+\pnum Referring to FIG. 1, the advocate advances a position statement whose positive claims are checked against the store; each claim must resolve to a source or be rejected. The critic sees only gate-passing claims as substantive and may object on grounds that are themselves recorded. Rejected claims are retained in the record with the reason for rejection, never silently dropped.
+
+\subsection{3. Admission Decision (FIG. 2)}
+\pnum Referring to FIG. 2, the verifier recomputes agreement from the record rather than trusting agent self-reports, then applies the conjunction: the consensus threshold must be met and every counted claim must have passed the gate. If either condition fails, an unresolved status is output together with the contested points and the dissenting positions, rather than a forced answer.
+
+\subsection{4. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt multi-agent deliberation, voting, or consensus in the abstract. They recite a specific machine: an advocate agent proposing a determination, a critic agent challenging it, a verifier agent evaluating evidence offered for it, an evidence gate that withholds the proposal where the evidence does not satisfy a stored condition, a consensus-threshold computer, and an admission module writing a determination only where the gate holds and the threshold is met.
+\pnum The result is an improvement over emission on proposal. An arrangement that records whatever an agent proposes writes determinations unsupported by evidence into the store, where they are read as established; here the gate suppresses them, so an unsupported proposal results in no determination being written at all, which is observable, rather than a wrong one being written, which is not. Both the gate outcome and the consensus count are stored.
+
+\subsection{5. Example Embodiment Walkthrough}
+\pnum On a question of ritual specification, the advocate advances three claims; two resolve to stored sources, one does not and is rejected. The critic sustains an objection against one of the surviving claims. Agreement over gate-passing claims is 0.67 against threshold 0.75, so the verifier withholds determination and outputs unresolved status with the two contested points and the rejected claim recorded. A second round cites an additional source for the contested claim, agreement reaches 1.00, and the determination is admitted with the full record attached.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the consensus threshold is a fixed fraction of gate-passing position statements, set per domain by an operator.
+\pnum In an embodiment, the store of citable sources is a hypergraph knowledge base, and each citation resolves to a hyperedge carrying provenance.
+
+\subsection{Technical Advantages}
+\pnum The evidence gate prevents uncited assertions from steering the outcome, distinguishing substantiated claims from fluent ones.
+\pnum Admission requires both consensus and gate passage, so disagreement is surfaced as an explicit unresolved status instead of a forced answer.
+\pnum Independent recomputation by a verifier removes reliance on agent self-reports of agreement.
+\pnum The retained deliberation record makes every determination auditable, including what was contested, rejected, and why.
+
+\claimantitle{%
+\item A computer-implemented method for multi-agent deliberation over a question, the method comprising: providing an advocate agent and a critic agent with access to a store of citable sources; iterating exchanges in which the advocate advances a position statement and the critic advances an objection; validating each positive claim against an evidence gate by requiring a citation resolvable to a stored source and rejecting uncited claims from counting toward agreement; computing an agreement measure across the agents' position statements; and admitting a determination only when the agreement measure meets a consensus threshold and every claim counted toward it passed the evidence gate, otherwise outputting an unresolved status together with the contested points.
+
+\item The method of claim 1, wherein a verifier agent distinct from the advocate and critic agents performs the admission decision and recomputes the agreement measure from a retained deliberation record rather than from the agents' self-reports.
+
+\item The method of claim 1, further comprising retaining in the deliberation record every rejected claim together with the reason for its rejection and every objection sustained against a surviving claim.
+
+\item The method of claim 1, further comprising outputting the deliberation record together with the determination or the unresolved status, the record including any dissent remaining at termination.
+
+\item The method of claim 1, wherein the consensus threshold is not met, the method further comprising iterating a further exchange and withholding determination until either the threshold is met or a maximum round count is reached.
+
+\item The method of claim 4, wherein the unresolved status identifies each contested point and the positions held on it, such that no forced answer is produced from an unresolved disagreement.
+
+\item The method of claim 1, wherein a claim counts toward agreement only when it passed the evidence gate, so that uncited assertions cannot steer the determination.
+
+\item A deliberation system comprising an advocate agent, a critic agent, an evidence gate, and a verifier agent, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for structured multi-agent debate with an evidence gate and verifier admission are disclosed. An advocate agent and a critic agent exchange position statements over a store of citable sources; each positive claim must resolve to a stored source or be rejected and excluded from agreement. A verifier agent distinct from the disputants recomputes the agreement measure from the retained deliberation record and admits a determination only when the consensus threshold is met and every counted claim passed the gate; otherwise an unresolved status is output with the contested points. The full record, including rejected claims with grounds, sustained objections, and residual dissent, is retained and reported alongside the result.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Advocate-Critic Exchange Under Evidence Gate}{%
+\node[b] (adv) at (0,0) {advocate\\position statement};
+\node[g,right=10mm of adv] (gate) {evidence gate\\citation resolves?};
+\node[g,right=10mm of gate] (crit) {critic\\objection};
+\node[r,below=9mm of gate] (rej) {uncited claim rejected\\recorded, not counted};
+\draw[ar] (adv)--(gate); \draw[ar] (gate)--(crit);
+\draw[ar] (gate.south)--(rej.north);
+}
+
+\figpage{FIG.~2 -- Verifier Admission Decision}{%
+\node[b] (rec) at (0,0) {deliberation record\\recomputed by verifier};
+\node[g,below=8mm of rec] (agr) {agreement measure $A$};
+\node[dm,below=8mm of agr] (gate2) {$A\geq\tau$ AND all counted\\claims passed gate ?};
+\node[g,below=8mm of gate2,xshift=-26mm] (det) {admit determination\\+ record};
+\node[r,below=8mm of gate2,xshift=26mm] (unr) {unresolved status\\+ contested points};
+\draw[ar] (rec)--(agr); \draw[ar] (agr)--(gate2);
+\draw[ar] (gate2)--node[above,font=\scriptsize]{yes} (det);
+\draw[ar] (gate2)--node[above,font=\scriptsize]{no} (unr);
+}
+
+\end{document}

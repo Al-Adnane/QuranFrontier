@@ -28,7 +28,7 @@ from typing import Dict, List, Optional, Any
 from datetime import datetime
 
 # Import from existing tafsir_integration.py
-sys.path.insert(0, str(Path(__file__).parent.parent.parent / 'quran-core' / 'src'))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent / 'quran_core' / 'src'))
 from data.tafsir_integration import (
     TafsirQuotation,
     MadhabPosition,

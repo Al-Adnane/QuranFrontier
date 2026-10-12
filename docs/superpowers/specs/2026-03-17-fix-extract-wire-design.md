@@ -31,7 +31,7 @@ Transform QuranFrontier from a collection of partially-implemented modules into 
 | `quran/algorithms/jurisprudential_analyzer.py` | Main analyzer is `pass` | Rule-based fiqh category classifier (ibadah, muamalat, hudud, etc.) |
 | `quran/quran-core/src/q_sdk/mirah_core.py` | `get_madhab_ruling()` raises `NotImplementedError` | Madhab lookup table: Hanafi, Maliki, Shafi'i, Hanbali rulings per topic |
 | `nomos/applications/` (16 skeleton files, 13-17 lines) | Each has only 1 trivial method | Each gets minimum 3 working methods with real logic beyond `nn.Linear` pass-through. See section 1.3. |
-| `quran/corpus_extraction/output/neo4j_ingester.py` | 6 bare `pass` in except blocks | Log warnings via `logging.warning()` instead of silently swallowing errors |
+| `quran/corpus_extraction/tools/artifacts/output/neo4j_ingester.py` | 6 bare `pass` in except blocks | Log warnings via `logging.warning()` instead of silently swallowing errors |
 
 **Note:** `quran/quran-core/src/api/graph/neo4j_service.py` is already fully implemented with Cypher queries and graceful fallback — no changes needed.
 

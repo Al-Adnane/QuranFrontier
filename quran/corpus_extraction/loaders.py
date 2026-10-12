@@ -28,7 +28,7 @@ def load_quran_corpus() -> List[Dict[str, Any]]:
         ValueError: If corpus does not contain exactly 6,236 verses
     """
     # Try to load from complete_corpus.json first (already processed)
-    corpus_path = Path("/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/output/complete_corpus.json")
+    corpus_path = Path(__file__).resolve().parents[2] / "quran" / "corpus_extraction" / "output" / "complete_corpus.json"
 
     if corpus_path.exists():
         with open(corpus_path, 'r', encoding='utf-8') as f:
@@ -60,7 +60,7 @@ def load_quran_corpus() -> List[Dict[str, Any]]:
         return normalized
 
     # Fallback: check if corpus.json exists in data directory
-    data_corpus_path = Path("/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/data/corpus.json")
+    data_corpus_path = Path(__file__).resolve().parents[2] / "quran" / "corpus_extraction" / "data" / "corpus.json"
     if data_corpus_path.exists():
         with open(data_corpus_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
@@ -79,8 +79,7 @@ def load_quran_corpus() -> List[Dict[str, Any]]:
 
     raise FileNotFoundError(
         "Quranic corpus not found. Expected locations: "
-        "/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/output/complete_corpus.json or "
-        "/Users/mac/Desktop/QuranFrontier/quran/corpus_extraction/data/corpus.json"
+        f"{corpus_path} or {data_corpus_path}"
     )
 
 

@@ -1,0 +1,112 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-33}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-33}{COMPLEXITY-ADAPTIVE LIQUID NEURAL NETWORKS WITH A REPORTED REASONING BUDGET}{Time constants grow with input complexity so hard sequences receive more recurrence, and the budget consumed is reported.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries COMPLEXITY-ADAPTIVE LIQUID NEURAL NETWORKS WITH A REPORTED REASONING BUDGET\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to recurrent neural architectures, and more particularly to a liquid neural network whose cell time constants are set by a measurable complexity signal of the input sequence, yielding an effective reasoning depth that varies per input together with a reported reasoning-budget value per sequence.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Recurrent networks apply the same number of update steps to every input. Sequences that are short or locally simple receive the same computation as sequences whose resolution requires many steps, and no record distinguishes how much computation each input actually consumed.
+\pnum Liquid time-constant cells adapt their dynamics, but prior implementations adapt from learned gates without an externally measurable complexity signal, so the effective depth of computation for a given input is neither predictable before execution nor reportable after it.
+\pnum A further deficiency: without a reported budget there is no basis for cost attribution or regression testing. A change in effective depth after retraining is invisible: the same input costs a different amount to process and nothing in the output records the difference.
+\pnum A need exists for an architecture in which time constants are set by a measurable input-complexity signal, effective reasoning depth varies with that signal, and the budget consumed is reported per sequence so that depth changes are observable and attributable.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for sequence processing with a liquid neural network, the method comprising: computing a complexity signal for an input sequence from a measurable property of that sequence; setting, for each liquid cell, a time constant as a function of the complexity signal; evolving the cell state for a number of steps determined by the time constant; and outputting a reasoning result together with a reasoning-budget value computed from the time constants of the cells for that sequence.
+\pnum In the same method, the complexity signal is computed from the sequence's length-normalised entropy, its proportion of rare tokens under a corpus reference distribution, or a combination of both, so the signal is measurable before the network runs.
+\pnum In the same method, the reasoning-budget value is compared against a stored baseline for the same input, and a deviation exceeding a threshold is reported as a depth regression, making effective-compute changes observable across retraining.
+\pnum A system and a non-transitory computer-readable medium are provided.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of complexity signal setting time constants according to some embodiments.
+\pnum FIG.~2 is a diagram of budget reporting and regression gate according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Complexity signal $c$.} A scalar measurable from the input sequence before network execution, such as length-normalised entropy or rare-token rate.
+\pnum \textbf{Time constant $\tau$.} Parameter of a liquid cell controlling state persistence and thus the number of update steps applied.
+\pnum \textbf{Reasoning budget $B$.} The sum of time constants over the cells for a given sequence, reported with the result.
+\pnum \textbf{Depth regression.} A deviation of the current budget from a stored baseline for the same input beyond a threshold.
+
+\subsection{2. Complexity-Driven Time Constants (FIG. 1)}
+\pnum Referring to FIG. 1, a controller computes the complexity signal from entropy and rare-token rate, then maps it through a logistic function to a time constant bounded between $\tau_{min}$ and $\tau_{max}$. Because the signal is measured before execution, effective depth is predictable per input rather than emerging only after training.
+
+\subsection{3. Budget Reporting and Regression (FIG. 2)}
+\pnum Referring to FIG. 2, the budget consumed by a sequence is summed from the cell time constants and reported alongside the result. A stored baseline per input permits regression detection: if the current budget deviates from the baseline beyond a threshold after retraining, a depth regression is reported, making effective-compute changes observable rather than silent.
+
+\subsection{4. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt recurrence, time constants, or budget management in the abstract. They recite a specific machine: a complexity estimator computing a complexity value for an input sequence, a time-constant controller setting a recurrence time constant as an increasing function of that value, a recurrence evaluator executing the sequence under the set constant, a budget reporter computing the compute budget consumed, and a regression checker comparing the consumed budget against a stored reference.
+\pnum The result is an improvement over a fixed timescale, and it is measured. A fixed-timescale cell spends the same budget on a hard sequence as on a trivial one and emits no figure describing what it spent, so no input can be said to have received more computation than another; here the controller differentiates them and the reporter writes the budget consumed, making the allocation an output value and a regression in that value detectable.
+
+\subsection{5. Example Embodiment Walkthrough}
+\pnum A simple liturgical formula yields entropy 0.31 and rare-token rate 0.02, mapping to $\tau$ near $\tau_{min}$ and a budget of 8.4. A dense legal passage yields entropy 0.74 and rare-token rate 0.19, mapping to tau near $\tau_{max}$ and a budget of 41.2. After retraining, the same legal passage consumes 52.7, deviating 28 percent from baseline 41.2, and a depth regression is reported with the input identified.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, the complexity signal combines entropy and rare-token rate as a weighted sum, with weights fitted on a calibration set.
+\pnum In an embodiment, budgets are aggregated per batch to produce a cost attribution report for billing or capacity planning.
+
+\subsection{Technical Advantages}
+\pnum Effective computation per input is set by a measurable pre-execution signal, making depth predictable rather than emergent.
+\pnum The reported budget supplies a per-input measurement that enables cost attribution and capacity planning.
+\pnum Baseline comparison turns silent effective-compute changes after retraining into explicit, attributable regression reports.
+\pnum Complex sequences receive more recurrence while simple ones are processed cheaply, without separate models per difficulty band.
+
+\claimantitle{%
+\item A computer-implemented method for sequence processing with a liquid neural network, the method comprising: computing a complexity signal for an input sequence from a measurable property of that sequence; setting, for each liquid cell, a time constant as a function of the complexity signal; evolving the cell state for a number of steps determined by the time constant; and outputting a reasoning result together with a reasoning-budget value computed from the time constants of the cells for that sequence.
+
+\item The method of claim 1, wherein the complexity signal is computed from length-normalised entropy of the sequence, a proportion of rare tokens under a corpus reference distribution, or a combination of both.
+
+\item The method of claim 1, wherein the time constant is set as $\tau = \tau_{min} + (\tau_{max} - \tau_{min})\,\sigma(w c + b)$ with learned parameters $w$ and $b$.
+
+\item The method of claim 1, further comprising comparing the reasoning-budget value against a stored baseline for the same input and reporting a depth regression when the deviation exceeds a threshold.
+
+\item The method of claim 4, further comprising identifying the input associated with the depth regression, such that effective-compute changes after retraining are attributable to specific inputs.
+
+\item The method of claim 1, further comprising attributing a resource cost to each processed sequence in proportion to its reasoning-budget value.
+
+\item The method of claim 1, wherein the reasoning result is a classification, a generated commentary, or a structured extraction over the sequence.
+
+\item A sequence-processing system comprising a complexity-signal computer, a time-constant setter, liquid cells, and a budget reporter, configured to perform the method of any one of claims 1 through 7.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 7.
+}
+
+\abstracttitle
+Systems and methods for complexity-adaptive liquid neural networks with reported reasoning budgets are disclosed. A complexity signal is computed from measurable properties of the input sequence before execution, and each liquid cell's time constant is set as a function of that signal, so complex sequences receive more recurrence steps than simple ones. The reasoning result is output together with a reasoning-budget value summed from the cell time constants. Comparing the budget against a stored baseline for the same input detects depth regressions after retraining, making effective-compute changes observable and attributable to specific inputs rather than silent.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Complexity Signal Setting Time Constants}{%
+\node[b] (seq) at (0,0) {input sequence};
+\node[g,below=8mm of seq] (cs) {complexity signal $c$\\entropy + rare-token rate};
+\node[dm,below=8mm of cs] (tc) {time constant\\$\tau=\tau_{min}+(\tau_{max}-\tau_{min})\sigma(wc+b)$};
+\node[n,below=7mm of tc] {more steps for complex input};
+\draw[ar] (seq)--(cs); \draw[ar] (cs)--(tc);
+}
+
+\figpage{FIG.~2 -- Budget Reporting and Regression Gate}{%
+\node[b] (cells) at (0,0) {liquid cells\\$\tau_1..\tau_m$};
+\node[g,below=8mm of cells] (budget) {budget $B=\sum_{i}\tau_{i}$};
+\node[dm,below=8mm of budget] (base) {compare to stored baseline $B_0$};
+\node[r,below=8mm of base,xshift=-26mm] (reg) {deviation $> \theta$\\report depth regression};
+\node[g,below=8mm of base,xshift=26mm] (ok) {within band;\\report $B$};
+\draw[ar] (cells)--(budget); \draw[ar] (budget)--(base);
+\draw[ar] (base)--node[above,font=\scriptsize]{yes} (reg);
+\draw[ar] (base)--node[above,font=\scriptsize]{no} (ok);
+}
+
+\end{document}

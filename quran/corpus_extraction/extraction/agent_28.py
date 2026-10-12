@@ -5,6 +5,7 @@ Phase 3 Extraction Agent 28 - Verses 5266-5460.
 Extracts verses 5266-5460 and saves to corpus_28.json.
 Uses checkpointing for recovery in case of interruption.
 """
+from pathlib import Path
 
 import json
 import os
@@ -65,8 +66,8 @@ class Agent28Processor:
         )
 
         self.output_file = (
-            '/Users/mac/Desktop/QuranFrontier/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/output/corpus_28.json'
+            str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
+            '/quran/corpus_extraction/tools/artifacts/output/corpus_28.json'
         )
 
         logger.info(f"Agent 28 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

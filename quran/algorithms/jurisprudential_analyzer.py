@@ -4,7 +4,7 @@ Formalizes Islamic jurisprudential reasoning using multi-valued logic,
 school of thought (madhab) positions, qiyas (analogical reasoning),
 and istislah (public interest) scoring.
 
-Wires to quran-core/src/logic/deontic.py for DeonticStatus when available.
+Wires to quran_core/src/logic/deontic.py for DeonticStatus when available.
 """
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
@@ -14,17 +14,17 @@ import sys
 import os
 
 # ---------------------------------------------------------------------------
-# Optional integration with quran-core deontic logic
+# Optional integration with quran_core deontic logic
 # ---------------------------------------------------------------------------
 _DEONTIC_AVAILABLE = False
 _DeonticStatus = None
 
 def _try_import_deontic():
-    """Attempt to import DeonticStatus from quran-core."""
+    """Attempt to import DeonticStatus from quran_core."""
     global _DEONTIC_AVAILABLE, _DeonticStatus
-    # Resolve path relative to this file: ../../quran-core/src
+    # Resolve path relative to this file: ../../quran_core/src
     _here = os.path.dirname(os.path.abspath(__file__))
-    _root = os.path.abspath(os.path.join(_here, "..", "..", "quran-core", "src"))
+    _root = os.path.abspath(os.path.join(_here, "..", "..", "quran_core", "src"))
     if _root not in sys.path:
         sys.path.insert(0, _root)
     try:

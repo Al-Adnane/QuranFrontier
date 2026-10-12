@@ -1,0 +1,122 @@
+\documentclass[12pt]{article}
+\newcommand{\PATNO}{PA-23}
+\input{_shared_preamble.tex}
+
+\begin{document}
+
+\cover{PA-23}{QUERY-TYPE-CONDITIONED DEFENSIBILITY SCORING OF LANGUAGE-MODEL OUTPUT WITH LIABILITY-COVERAGE MAPPING}{Reasoning answers need stronger proof; coverage follows the score.}
+
+\clearpage
+\begin{center}\bfseries TITLE OF THE INVENTION\end{center}
+{\normalsize\bfseries QUERY-TYPE-CONDITIONED DEFENSIBILITY SCORING OF LANGUAGE-MODEL OUTPUT WITH LIABILITY-COVERAGE MAPPING\par}
+
+\clearpage
+\begin{center}\bfseries TECHNICAL FIELD\end{center}
+\pnum This disclosure relates to risk management of language-model output, and more particularly to a defensibility score conditioned on query type and mapped to liability coverage tiers.
+
+\begin{center}\bfseries BACKGROUND\end{center}
+\pnum Language-model deployments ordinarily log output without scoring whether the output is defensible. When harm is claimed there is no contemporaneous measure of defensibility and no stated coverage rule.
+\pnum Uniform scoring over-penalises factual lookup and under-penalises open reasoning, yet reasoning queries carry the greater liability.
+\pnum A need exists for a query-type-conditioned score with explicit bonuses and penalties, mapped to coverage tiers with a stated liability threshold.
+
+\begin{center}\bfseries BRIEF SUMMARY OF THE INVENTION\end{center}
+\pnum A method for managing language-model risk comprises: classifying a query into a type including reasoning; computing a defensibility score from base scores (high 0.95, medium 0.75, low 0.50, hallucination 0.10) with +0.05 for explicit sourcing and $-0.15$ for reasoning type; mapping the score to tiers (low-risk $\ge0.85$, standard $\ge0.70$, high-risk $\ge0.50$, uninsurable below); and covering liability at $\ge0.70$ with reasoning queries at half coverage. A system and a non-transitory computer-readable medium are provided. The improvement is contemporaneous, auditable risk allocation rather than post-hoc dispute.
+
+\begin{center}\bfseries BRIEF DESCRIPTION OF THE DRAWINGS\end{center}
+\pnum FIG.~1 is a diagram of query classification according to some embodiments.
+\pnum FIG.~2 is a diagram of score computation according to some embodiments.
+\pnum FIG.~3 is a diagram of coverage tiers according to some embodiments.
+\pnum FIG.~4 is a diagram of liability gate according to some embodiments.
+
+\clearpage
+\begin{center}\bfseries DETAILED DESCRIPTION\end{center}
+\pnum The following description is illustrative and not limiting. Terms used in the singular include the plural and vice versa. ``Module'' denotes both a software component and, where the context permits, a hardware or firmware component configured to perform the stated function.
+
+\subsection{1. Terminology}
+\pnum \textbf{Defensibility score.} A query-type-conditioned numeric grade of an output.
+\pnum \textbf{Coverage tier.} A liability band mapped from the score.
+
+\subsection{2. Scoring (FIGS. 1, 2)}
+\pnum Referring to FIGS. 1--2, a risk manager 100 comprises a query classifier 110, a score computer 120, a tier mapper 130, and an audit logger 140. Reasoning queries are penalised because they extrapolate beyond sources.
+
+\subsection{3. Tiers and Gate (FIGS. 3, 4)}
+\pnum Tiers at 0.85/0.70/0.50 separate low, standard, high and uninsurable risk. Liability is covered at 0.70 with reasoning at half coverage, reflecting residual extrapolation risk.
+
+\subsection{4. Patent-Eligible Application (Alice/Mayo Step 2)}
+\pnum The claims do not preempt risk scoring, insurance, or coverage determination in the abstract; a coverage decision made by any other rule remains available. The claims are limited to requiring a higher evidentiary grade for a reasoning-derived answer than for a directly sourced one, and to emitting the coverage decision together with an audit log of the applied adjustments, so the general practice of assessing risk, and the arithmetic of the score, are not reached.
+\pnum The claims recite a concrete risk machine with fixed scores, fixed adjustments and fixed tiers producing coverage decisions and audit logs — a practical risk-allocation improvement, not risk in the abstract.
+
+\subsection{5. Example Embodiment Walkthrough}
+\pnum A reasoning answer with medium grade and explicit sourcing: $0.75+0.05-0.15=0.65$, high-risk tier, below the 0.70 liability gate: not covered. The log records type, adjustments and tier.
+
+\subsection{Additional Embodiments}
+\pnum In an embodiment, tier thresholds are fitted per deployment from claims history.
+
+\subsection{Technical Advantages}
+\pnum Reasoning risk priced explicitly.
+\pnum Coverage rule stated ex ante.
+\pnum Hallucination cannot bonus its way to coverage.
+\pnum Every decision auditable.
+
+\claimantitle{%
+\item A computer-implemented method for managing language-model risk, the method comprising:
+
+classifying a query into a type including reasoning;
+
+computing a defensibility score from base scores of high 0.95, medium 0.75, low 0.50, hallucination 0.10, with +0.05 for explicit sourcing and $-0.15$ for reasoning type;
+
+mapping the score to tiers of low-risk at $\ge0.85$, standard at $\ge0.70$, high-risk at $\ge0.50$, uninsurable below; and
+
+covering liability at $\ge0.70$ with reasoning queries at half coverage.
+
+\item The method of claim 1, further comprising logging type, adjustments, score and tier contemporaneously.
+
+\item The method of claim 1, wherein hallucination base 0.10 renders coverage unreachable by bonus alone.
+
+\item The method of claim 1, further comprising triggering human review below 0.50.
+
+\item A risk-management system comprising a query classifier, a score computer, a tier mapper, and an audit logger, configured to perform the method of any one of claims 1 through 4.
+
+\item A non-transitory computer-readable medium storing instructions that, when executed by one or more processors, cause the one or more processors to perform the method of any one of claims 1 through 4.
+}
+
+\abstracttitle
+Systems and methods for query-type-conditioned defensibility scoring with liability mapping are disclosed. Base scores adjust +0.05 for sourcing and $-0.15$ for reasoning, map to four tiers, and gate liability at 0.70 with reasoning at half coverage. Contemporaneous logs make risk auditable.
+
+\vspace{1.2em}
+\noindent\textit{[End of Provisional Specification]}
+
+\appendix
+\figpage{FIG.~1 -- Query Classification}{%
+\node[b] (q) at (0,0) {query};
+\node[dm,below=9mm of q] (t) {type?};
+\node[g,below=9mm of t,xshift=-30mm] (r) {REASONING};
+\node[g,below=9mm of t,xshift=30mm] (o) {RULE/PRACTICE/\\VERIFY};
+\draw[ar] (q)--(t);
+\draw[ar] (t)--(r); \draw[ar] (t)--(o);
+}
+
+\figpage{FIG.~2 -- Score Computation}{%
+\node[b] (b) at (0,0) {base by grade};
+\node[g,below=9mm of b] (p) {$+0.05$ sourced;\\$-0.15$ reasoning};
+\node[g,below=10mm of p] (s) {defensibility score};
+\draw[ar] (b)--(p); \draw[ar] (p)--(s);
+}
+
+\figpage{FIG.~3 -- Coverage Tiers}{%
+\node[dm] (s) at (0,0) {score};
+\node[g,below=9mm of s,xshift=-32mm] (l) {$\ge0.85$ low-risk};
+\node[g,below=9mm of s] (m) {$\ge0.70$ standard};
+\node[r,below=9mm of s,xshift=32mm] (h) {$\ge0.50$ high; else\\uninsurable};
+\draw[ar] (s)--(l); \draw[ar] (s)--(m); \draw[ar] (s)--(h);
+}
+
+\figpage{FIG.~4 -- Liability Gate}{%
+\node[b] (s) at (0,0) {score $\ge0.70$?};
+\node[g,below=9mm of s,xshift=-28mm] (y) {covered; reasoning\\at half coverage};
+\node[r,below=9mm of s,xshift=28mm] (n) {not covered};
+\draw[ar] (s)--node[above,font=\scriptsize]{yes} (y);
+\draw[ar] (s)--node[above,font=\scriptsize]{no} (n);
+}
+
+\end{document}
