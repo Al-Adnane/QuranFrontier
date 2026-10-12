@@ -1,18 +1,18 @@
 # P6 COMPLETE: Pytest Configuration for 100+ Tests
 
 [tool.pytest.ini_options]
-# Test discovery — all paths verified to exist 2026-10-12
+# Test discovery — pillar paths (legacy symlinks still resolve, but canonical is data/core/research)
 testpaths = [
-    "quran/corpus_extraction",
+    "data/quran/corpus_extraction",
     "research/science/tests",
-    "nomos/tests",
-    "hadith/tests",
+    "core/nomos/tests",
+    "core/hadith/tests",
     # Epistemological guardrail suites — these enforce the L1>>L4-20 isolation
     # rule and must not be silently skipped by a bare `pytest` run.
     "research/math_framework/quran/tests",
     "research/math_framework/corpus/tests",
     "research/math_framework/hadith/tests",
-    "cqrf/tests",
+    "research/cqrf/tests",
 ]
 
 python_files = ["test_*.py", "*_test.py"]
@@ -60,16 +60,16 @@ addopts = """
     -ra
     --color=yes
     --durations=10
-    --ignore=nomos/tests/test_all_frontier_models.py
-    --ignore=nomos/tests/test_complianceos.py
-    --ignore=nomos/tests/test_consciousness_metrics.py
-    --ignore=nomos/tests/test_text_profiler.py
-    --ignore=nomos/tests/test_v3_integration.py
-    --ignore=nomos/tests/test_system_integration.py
-    --ignore=nomos/tests/test_pipeline_integration.py
-    --ignore=nomos/tests/test_integration.py
-    --ignore=nomos/tests/test_advanced_solvers.py
-    --ignore=nomos/tests/test_frontier_models.py
+    --ignore=core/nomos/tests/test_all_frontier_models.py
+    --ignore=core/nomos/tests/test_complianceos.py
+    --ignore=core/nomos/tests/test_consciousness_metrics.py
+    --ignore=core/nomos/tests/test_text_profiler.py
+    --ignore=core/nomos/tests/test_v3_integration.py
+    --ignore=core/nomos/tests/test_system_integration.py
+    --ignore=core/nomos/tests/test_pipeline_integration.py
+    --ignore=core/nomos/tests/test_integration.py
+    --ignore=core/nomos/tests/test_advanced_solvers.py
+    --ignore=core/nomos/tests/test_frontier_models.py
 """
 
 # Timeout settings (prevent hanging tests)

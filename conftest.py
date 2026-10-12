@@ -49,7 +49,10 @@ def pytest_collection_modifyitems(items):
 
 # Add quran_core/src to sys.path to support "frontierqu" imports
 # The src directory contains all modules, and we alias them as "frontierqu"
-quran_core_src = root_dir / "islamic" / "quran_core" / "src"
+# Canonical: core/islamic/quran_core/src (legacy islamic/ symlink still resolves)
+quran_core_src = root_dir / "core" / "islamic" / "quran_core" / "src"
+if not quran_core_src.exists():
+    quran_core_src = root_dir / "islamic" / "quran_core" / "src"  # legacy symlink fallback
 if quran_core_src.exists():
     sys.path.insert(0, str(quran_core_src))
 
