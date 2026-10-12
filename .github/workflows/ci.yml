@@ -40,7 +40,23 @@ jobs:
 
       - name: Verify archive is tarballs-only
         run: |
-          test -z "$(find _archive -mindepth 1 -maxdepth 1 -not -name '*.tar.gz' -not -name 'README.md' | head -n 1)" || { echo 'unpacked content in _archive/'; exit 1; }
+          test -z "$(find data/_archive -mindepth 1 -maxdepth 1 -not -name '*.tar.gz' -not -name 'README.md' | head -n 1)" || { echo 'unpacked content in data/_archive/'; exit 1; }
+
+      - name: Pillar hygiene (11/10 gates)
+        run: |
+          # docs/ must stay md-only (scripts live in research/scripts/)
+          test -z "$(find docs -name '*.py' -not -path '*__pycache__*' | head -n 1)" || { echo 'py files in docs/ — move to research/scripts/'; exit 1; }
+          # no new top-level code or docs outside the 5 pillars + scaffold
+          new_top=$(find . -maxdepth 1 -type f \( -name '*.py' -o -name '*.md' \) -not -name 'README.md' -not -name 'STRUCTURE.md' -not -name 'CONTRIBUTING.md' -not -name 'SYMLINKS_DEPRECATED.md' | head -n 5) || true
+          # root .md scaffold is fixed: README STRUCTURE CONTRIBUTING SYMLINKS_DEPRECATED only
+          extra_md=$(ls *.md 2>/dev/null | grep -v -E '^(README|STRUCTURE|CONTRIBUTING|SYMLINKS_DEPRECATED)\.md$' | head -n 5) || true
+          test -z "$extra_md" || { echo "stray root md files: $extra_md"; exit 1; }
+          # research cache must stay untracked (regenerable via fetch_tafsir.py)
+          test -z "$(git ls-files research/cqrf/data/cache | head -n 1)" || { echo 'tracked cache files — untrack research/cqrf/data/cache/'; exit 1; }
+          # legacy symlinks must all resolve (90-day deprecation, see SYMLINKS_DEPRECATED.md)
+          for link in quran hadith cqrf corpus islamic nomos products infra _archive; do
+            test -e "$link" || { echo "broken legacy symlink: $link"; exit 1; }
+          done
 
       - name: Lint with Ruff
         run: ruff check frontier_models frontier_neuro_symbolic --ignore E501,F401
