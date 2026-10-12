@@ -32,6 +32,16 @@ jobs:
       - name: Install package
         run: pip install -e . --no-deps
 
+      - name: Purge Python caches (keep tree clean — A+ hygiene gate)
+        run: |
+          find . -type d \( -name __pycache__ -o -name .pytest_cache \) -not -path './.git/*' -prune -exec rm -rf {} +
+          find . -name '*.pyc' -not -path './.git/*' -delete
+          test -z "$(find . -type d -name __pycache__ -not -path './.git/*' | head -n 1)" || { echo 'pycache remains'; exit 1; }
+
+      - name: Verify archive is tarballs-only
+        run: |
+          test -z "$(find _archive -mindepth 1 -maxdepth 1 -not -name '*.tar.gz' -not -name 'README.md' | head -n 1)" || { echo 'unpacked content in _archive/'; exit 1; }
+
       - name: Lint with Ruff
         run: ruff check frontier_models frontier_neuro_symbolic --ignore E501,F401
         continue-on-error: true

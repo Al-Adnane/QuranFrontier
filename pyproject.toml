@@ -1,14 +1,20 @@
 # P6 COMPLETE: Pytest Configuration for 100+ Tests
 
 [tool.pytest.ini_options]
-# Test discovery
+# Test discovery — all paths verified to exist 2026-10-12
 testpaths = [
     "quran/corpus_extraction",
-    "tests/corpus-extraction",
-    "science",
+    "research/science/tests",
     "nomos/tests",
     "hadith/tests",
+    # Epistemological guardrail suites — these enforce the L1>>L4-20 isolation
+    # rule and must not be silently skipped by a bare `pytest` run.
+    "research/math_framework/quran/tests",
+    "research/math_framework/corpus/tests",
+    "research/math_framework/hadith/tests",
+    "cqrf/tests",
 ]
+
 python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*", "*Test"]
 python_functions = ["test_*"]
