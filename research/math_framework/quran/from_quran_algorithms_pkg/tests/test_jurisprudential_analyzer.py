@@ -17,7 +17,7 @@ import sys
 import os
 
 # Ensure the algorithms package is importable from the repository root
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+sys.path.insert(0, '/Users/mac/Desktop/QuranFrontier')
 
 import pytest
 from quran.algorithms.jurisprudential_analyzer import (

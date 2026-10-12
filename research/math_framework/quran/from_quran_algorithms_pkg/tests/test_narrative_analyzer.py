@@ -13,10 +13,7 @@ import tempfile
 import pytest
 
 # Ensure the algorithms package is importable when running from repo root
-sys.path.insert(
-    0,
-    os.path.join(os.path.dirname(__file__), "..", "..", ".."),
-)
+sys.path.insert(0, '/Users/mac/Desktop/QuranFrontier')
 
 from quran.algorithms.narrative_analyzer import (
     ConflictType,
