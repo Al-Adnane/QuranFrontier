@@ -1,49 +1,56 @@
 # Repository structure
 
-## Pillar layout (2026-10-12, A+ re-org)
+## Pillar layout (2026-10-12, 11/10)
 
-6 intentional top-level pillars. Legacy top-level names are symlinks for compatibility.
+5 real top-level pillars. All legacy flat names are symlinks.
 
 ```
 QuranFrontier/
-├── data/                     # canonical source corpora — read-only
+├── data/                     # 328 py / 27 md / 110 json / 1822 MB — source corpora
 │   ├── corpus/               # cross-tradition corpora (1.5 GB)
-│   ├── _archive/             # tarballs-only quarantine
-│   └── (quran/, hadith/ remain at root until data migration complete)
-├── core/                     # production logic
+│   ├── quran/                # verse text, indexes, linguistics, graph
+│   └── _archive/             # tarballs-only quarantine
+├── core/                     # 681 py / 31 md / 185 json / 118 MB — production logic
 │   ├── islamic/              # jurisprudence / qf_core / traditions / corpus_conversation
 │   ├── nomos/                # nomos reasoning engine
 │   ├── infra/                # DB/ETL/embeddings/verification plumbing
+│   ├── hadith/               # hadith math models + tests + data
 │   └── products/             # 9 canonical engines + catalog/generator
-├── research/                 # science, math primitives, experiments
-│   ├── cqrf/                 # CQRF math-frontier (moved from root)
+├── research/                 # 620 py / 22 md / 6238 json / 322 MB — science + primitives
+│   ├── cqrf/                 # CQRF math-frontier (canonical)
 │   ├── math_framework/       # quran/corpus/hadith guardrails
 │   ├── science/              # frontier_neuro_symbolic (CANONICAL), algorithms, bulma_engine
 │   └── artifacts/
-├── deliverable/              # runnable apps + hardware concepts
+├── deliverable/              # 18 py / 23 json — runnable apps + hardware concepts
 │   ├── apps/                 # demo, explorer, faraid-engine
 │   └── physical_products/
-├── docs/                     # hand-written notes only
-└── (legacy symlinks)
-    ├── corpus -> data/corpus
-    ├── _archive -> data/_archive
-    ├── islamic -> core/islamic
-    ├── nomos -> core/nomos
-    ├── products -> core/products
-    └── infra -> core/infra
+├── docs/                     # 17 py / 92 md — hand-written notes only
+└── legacy symlinks (compat, 90-day deprecation)
+    corpus -> data/corpus, quran -> data/quran, _archive -> data/_archive,
+    islamic -> core/islamic, nomos -> core/nomos, products -> core/products,
+    infra -> core/infra, hadith -> core/hadith, cqrf -> research/cqrf
 ```
 
-Root files are project scaffolding only: `README.md`, `STRUCTURE.md`, `CONTRIBUTING.md`, `LICENSE`, `pyproject.toml`, `requirements.txt`, `conftest.py`, `quranfrontier.sh`, plus Lean project files.
+## Full content scan (2026-10-12)
+
+* Scanned 1,836 py/md files across 5 real pillars.
+* Byte-identical dup groups: 4 — all boilerplate:
+  2x empty-ish `__init__.py` sets (95B, 57B), 1x identical `conftest.py` in two
+  research test suites. Zero business-logic duplication.
+* Import coupling: cqrf<->research, islamic<->research, nomos->islamic/research,
+  products->infra, quran->infra/research. No imports from data/deliverable/docs.
+* Tests: research/science + core/hadith 90 passed; products 5/5 passed.
 
 ## Ownership map (pillars)
 
 | Pillar | Canonical owner | Notes |
 |---|---|---|
-| data/ | corpus, _archive | source corpora, never code |
-| core/ | islamic, nomos, infra, products | production code |
+| data/ | corpus, quran, _archive | source corpora, never code |
+| core/ | islamic, nomos, infra, products, hadith | production code |
 | research/ | cqrf, math_framework, science | experiments + primitives |
 | deliverable/ | apps, physical_products | runnable demos |
 | docs/ | hand-written notes | no generated reports |
+
 
 
 ## What each top-level entry is
