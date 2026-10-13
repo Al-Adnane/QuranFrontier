@@ -91,7 +91,7 @@ def collect(include_sources: bool = True) -> List[Tuple[Path, str]]:
     """(absolute path, path inside the zip) for everything in the package."""
     items: List[Tuple[Path, str]] = []
 
-    # 1. the package itself (includes cqrf/lean/DeckKernel.lean)
+    # 1. the package itself (includes research/math/formal/DeckKernel.lean)
     items += _walk(_ROOT / "cqrf", _PREFIX + "cqrf/")
     # 2. the model specification and the front door
     for name, dest in (("MODEL.md", "MODEL.md"), ("PACKAGE_README.md", "README.md"),

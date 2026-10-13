@@ -1,7 +1,7 @@
 import json
 import pathlib
-from research.science.mathsuite.frontier import *  # noqa
-from research.science.mathsuite.frontier import (strip_membership, fiber_counts_exact, checksum_stars_and_bars,
+from research.math.suites.frontier import *  # noqa
+from research.math.suites.frontier import (strip_membership, fiber_counts_exact, checksum_stars_and_bars,
                             ehrhart_scaling_check, corpus_spectral, vr_persistence,
                             verify_r3_table, behrend_set)
 
@@ -75,12 +75,12 @@ def test_guardrail_v5_canon_merge():
 
 def test_collatz_spec_honest():
     import json
-    d = json.loads(pathlib.Path("research/science/mathsuite/mathlab/collatz_attack.json").read_text())
+    d = json.loads(pathlib.Path("research/math/suites/mathlab/collatz_attack.json").read_text())
     assert d["verdict_universal"] == "OPEN_NOT_SOLVED"
 
 
 def test_r3_table_matches():
-    p = pathlib.Path("research/science/mathsuite/mathlab/r3_small.json")
+    p = pathlib.Path("research/math/suites/mathlab/r3_small.json")
     t = json.loads(p.read_text())
     table = dict(t if isinstance(t, list) else t.get("table", t))
     assert verify_r3_table({int(k): v for k, v in table.items()})["verified"]

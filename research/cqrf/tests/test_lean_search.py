@@ -5,7 +5,7 @@ import sys
 
 
 def test_oracle_matches_python_sums():
-    from research.science.mathsuite.prover.lean_search import oracle
+    from research.math.suites.prover.lean_search import oracle
     assert oracle(1999) is False
     assert oracle(2000) is True
     assert oracle(1900) is True
@@ -13,20 +13,20 @@ def test_oracle_matches_python_sums():
 
 
 def test_mcts_finds_true_gap():
-    from research.science.mathsuite.prover.lean_search import search_gaps, oracle
+    from research.math.suites.prover.lean_search import search_gaps, oracle
     out = search_gaps(start_alpha=1950, iterations=10)
     assert out["best_reward"] == 1.0
     assert oracle(out["certified_alpha"]) is False
 
 
 def test_lean_certifies_gap():
-    from research.science.mathsuite.prover.lean_search import certify_gap
+    from research.math.suites.prover.lean_search import certify_gap
     r = certify_gap(1949, timeout=240)
     assert r.ok, r.stderr[:500]
 
 
 def test_top_boundary_compiles():
-    r = subprocess.run(["lean", "research/science/mathsuite/lean/TopBoundary.lean"],
+    r = subprocess.run(["lean", "research/math/formal/TopBoundary.lean"],
                        capture_output=True, text=True, timeout=300,
                        env={"PATH": f"{pathlib.Path.home()}/.elan/bin:{__import__('os').environ['PATH']}"})
     assert "error" not in (r.stdout + r.stderr).lower(), (r.stdout + r.stderr)[:800]
@@ -34,7 +34,7 @@ def test_top_boundary_compiles():
 
 def test_r3small_compiles():
     import os
-    r = subprocess.run(["lean", "research/science/mathsuite/lean/R3Small.lean"],
+    r = subprocess.run(["lean", "research/math/formal/R3Small.lean"],
                        capture_output=True, text=True, timeout=300,
                        env={"PATH": f"{pathlib.Path.home()}/.elan/bin:{os.environ['PATH']}"})
     assert "error" not in (r.stdout + r.stderr).lower(), (r.stdout + r.stderr)[:800]
@@ -49,7 +49,7 @@ def test_lake_build():
 
 
 def test_apfree_search_optimal_and_certified():
-    from research.science.mathsuite.prover.lean_search import search_apfree, apfree_oracle
+    from research.math.suites.prover.lean_search import search_apfree, apfree_oracle
     out = search_apfree(n=8, iterations=80)
     assert out["best_size"] == 4, out
     assert apfree_oracle(frozenset(out["best_subset"]), 8)
@@ -80,12 +80,12 @@ def test_lean_tables_match_abjad_py_index_for_index():
     from research.cqrf.core.normalizer import ARABIC_ALPHABET_28
     from research.cqrf.core.abjad import ABJAD_MASHRIQI
     expected = [ABJAD_MASHRIQI[c] for c in ARABIC_ALPHABET_28]
-    for f in ("research/science/mathsuite/lean/Sigma28Letter.lean", "research/science/mathsuite/lean/TopBoundary.lean"):
+    for f in ("research/math/formal/Sigma28Letter.lean", "research/math/formal/TopBoundary.lean"):
         assert _parse_lean_table(f) == expected, f
 
 
 def test_lean_search_template_table_matches():
-    from research.science.mathsuite.prover.lean_search import _lean_table
+    from research.math.suites.prover.lean_search import _lean_table
     from research.cqrf.core.normalizer import ARABIC_ALPHABET_28
     from research.cqrf.core.abjad import ABJAD_MASHRIQI
     import re
@@ -95,7 +95,7 @@ def test_lean_search_template_table_matches():
 
 def test_epistemic_lean_compiles():
     import os
-    r = subprocess.run(["lean", "research/science/mathsuite/lean/Epistemic.lean"],
+    r = subprocess.run(["lean", "research/math/formal/Epistemic.lean"],
                        capture_output=True, text=True, timeout=300,
                        env={"PATH": f"{pathlib.Path.home()}/.elan/bin:{os.environ['PATH']}"})
     assert "error" not in (r.stdout + r.stderr).lower(), (r.stdout + r.stderr)[:800]
@@ -103,7 +103,7 @@ def test_epistemic_lean_compiles():
 
 def test_gap_law_lean_compiles():
     import os
-    r = subprocess.run(["lean", "research/science/mathsuite/lean/GapLaw.lean"],
+    r = subprocess.run(["lean", "research/math/formal/GapLaw.lean"],
                        capture_output=True, text=True, timeout=600,
                        env={"PATH": f"{pathlib.Path.home()}/.elan/bin:{os.environ['PATH']}"})
     assert "error" not in (r.stdout + r.stderr).lower(), (r.stdout + r.stderr)[:800]
@@ -112,7 +112,7 @@ def test_gap_law_lean_compiles():
 def test_gap_law_table_generated():
     from research.cqrf.core.normalizer import ARABIC_ALPHABET_28
     from research.cqrf.core.abjad import ABJAD_MASHRIQI
-    text = pathlib.Path("research/science/mathsuite/lean/GapLaw.lean").read_text()
+    text = pathlib.Path("research/math/formal/GapLaw.lean").read_text()
     import re
     vals = [int(v) for _, v in re.findall(r"\|\s*(\d+)\s*=>\s*(\d+)", text)][:28]
     assert vals == [ABJAD_MASHRIQI[c] for c in ARABIC_ALPHABET_28]
@@ -127,7 +127,7 @@ def test_ledger_t9_machine_complete():
 
 
 def test_z3_witness_verifier():
-    from research.science.mathsuite.frontier.z3witness import verify_witness_z3, witness_exists_z3
+    from research.math.suites.frontier.z3witness import verify_witness_z3, witness_exists_z3
     v = [0] * 28
     v[0] = 5
     v[1] = 5
@@ -139,14 +139,14 @@ def test_z3_witness_verifier():
 
 
 def test_bridge_never_validates():
-    from research.science.mathsuite.frontier.bridge import describe_verse_geometry
+    from research.math.suites.frontier.bridge import describe_verse_geometry
     out = describe_verse_geometry(["abc", "abd", "xyz"])
     assert out["status"] == "DESCRIPTIVE"
     assert "NOT findings" in out["warning"]
 
 
 def test_ontology_maxsat():
-    from research.science.mathsuite.frontier.ontology import select_consistent_labels
+    from research.math.suites.frontier.ontology import select_consistent_labels
     out = select_consistent_labels(
         [("RING_COMPOSITION", 0.9), ("LINEAR_PROGRESSION", 0.8),
          ("CHIASMUS_CANDIDATE", 0.7)],
@@ -175,7 +175,7 @@ def test_frontier_models_offline_fallback():
     import os
     os.environ.pop("ANTHROPIC_API_KEY", None)
     os.environ.pop("OPENAI_API_KEY", None)
-    from research.science.mathsuite.prover.frontier_models import (
+    from research.math.suites.prover.frontier_models import (
         auto_generator, llm_expand_gap, llm_expand_subset, StubGenerator)
     assert auto_generator()[1] == "offline"
     assert len(llm_expand_gap()("alpha:1950")) == 4
@@ -184,9 +184,9 @@ def test_frontier_models_offline_fallback():
 
 
 def test_mcts_with_stub_generator_finds_certified_gap():
-    from research.science.mathsuite.prover.mcts import MCTSProofSearch
-    from research.science.mathsuite.prover.lean_search import eval_gap_claim, certify_gap
-    from research.science.mathsuite.prover.frontier_models import StubGenerator
+    from research.math.suites.prover.mcts import MCTSProofSearch
+    from research.math.suites.prover.lean_search import eval_gap_claim, certify_gap
+    from research.math.suites.prover.frontier_models import StubGenerator
     stub = StubGenerator([("alpha:1999", 0.9), ("alpha:2000", 0.4)])
     search = MCTSProofSearch(expand_fn=lambda s: stub.propose(s),
                              eval_fn=eval_gap_claim, iterations=10)

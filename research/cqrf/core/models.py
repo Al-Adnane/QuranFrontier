@@ -280,7 +280,7 @@ class CQRFVerseRecord:
                     "dataKind": _model.AUTHORED,
                     "label": self.ontological_category,
                     "basis": ("verse-range editorial assignment (2:2–2:5 → M, 2:6–2:7 → K, "
-                              "2:8–2:20 → N) declared in research/math_framework/quran/verse_matrix.py; "
+                              "2:8–2:20 → N) declared in research/math/quran/verse_matrix.py; "
                               "a classical reading requiring citation, not a computation"),
                     "circularity": ("the embedding centroids are built from the SAME verse "
                                     "ranges, so the cosine can neither corroborate nor "

@@ -72,12 +72,12 @@ limitations.
 
 ## Exhaustive math ledger (every file)
 
-`research/science/math_ledger/` walks **every file** in the repository and emits a mathematical
+`research/math/ledger/` walks **every file** in the repository and emits a mathematical
 record for each — no sampling. Run:
 
 ```bash
 python3 -m research.math_ledger.pipeline            # ~1 min, writes both outputs
-python3 -m pytest research/science/math_ledger/tests -q     # 17 unit tests
+python3 -m pytest research/math/ledger/tests -q     # 17 unit tests
 ```
 
 Outputs `Math_Ledger.json` (machine, one record per file) and `Math_Ledger.md`

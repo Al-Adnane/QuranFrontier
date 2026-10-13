@@ -44,7 +44,7 @@ for t in tafsir:
         tafsir_counts[s][a]+=1
 
 # Abjad
-from math_framework.quran.alphabet import ABJAD_VALUES, normalize_to_alphabet
+from research.math.quran.alphabet import ABJAD_VALUES, normalize_to_alphabet
 def abjad_sum(text):
     s=0
     for ch in normalize_to_alphabet(text):

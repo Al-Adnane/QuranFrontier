@@ -1,6 +1,6 @@
 """The image of the rank-2 map S = (l, alpha): strip bounds and the exact gap law.
 
-T1(i)/(ii) are Lean-checked (cqrf/lean/Sigma28Image.lean). The closed-form law for the
+T1(i)/(ii) are Lean-checked (research/math/formal/Sigma28Image.lean). The closed-form law for the
 first unreachable value is verified here by exact bitset DP and labelled MEASURED — it is
 not proved in general, and the ledger says so.
 """

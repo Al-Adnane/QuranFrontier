@@ -6,9 +6,9 @@ layer is a fixed rule applied to stored data, checked by structural invariants.
 
 | Tree | Package | Frameworks produced | Output |
 |---|---|---|---|
-| `quran/` (122 MB) | `research/math_framework/quran` *(pre-existing)* | 114 — one per surah | `research/science/artifacts/output/` |
-| `hadith/` (88 MB) | `research/math_framework/hadith` **(new)** | 155 — one per (collection, book) | `research/math_framework/hadith/research/science/artifacts/output/` |
-| `corpus/` (1.5 GB) | `research/math_framework/corpus` **(new)** | 114 — one per surah, annotation layers | `research/math_framework/corpus/research/science/artifacts/output/` |
+| `quran/` (122 MB) | `research/math/quran` *(pre-existing)* | 114 — one per surah | `research/science/artifacts/output/` |
+| `hadith/` (88 MB) | `research/math/hadith` **(new)** | 155 — one per (collection, book) | `research/math/hadith/research/science/artifacts/output/` |
+| `corpus/` (1.5 GB) | `research/math/corpus` **(new)** | 114 — one per surah, annotation layers | `research/math/corpus/research/science/artifacts/output/` |
 
 Reproduce any of them with one command each:
 
@@ -16,8 +16,8 @@ Reproduce any of them with one command each:
 python3 -m math_framework.quran.generate     # 114 surahs, text-based
 python3 -m math_framework.hadith.generate    # 155 books, text + isnad
 python3 -m math_framework.corpus.generate    # 114 surahs, annotation-based
-python3 -m pytest research/math_framework/quran/tests research/math_framework/hadith/tests \
-                 research/math_framework/corpus/tests -q
+python3 -m pytest research/math/quran/tests research/math/hadith/tests \
+                 research/math/corpus/tests -q
 ```
 
 ---
@@ -29,7 +29,7 @@ python3 -m pytest research/math_framework/quran/tests research/math_framework/ha
 Works from the annotation layers that live under `corpus/`: the 77,647-word
 morphological list, the root inventory, the 20 semantic-field tags, the 20 verse
 clusters, and the documented qiraat variants — i.e. the layers that
-`research/math_framework/quran` (which works from raw ayah text) does not touch. They are
+`research/math/quran` (which works from raw ayah text) does not touch. They are
 complementary, not duplicates.
 
 | Layer | Object |
@@ -94,7 +94,7 @@ frequent semantic fields are الإيمان (6,493), الأسرة (3,464), ال�
 
 - **Single source of truth for the math.** Entropy, Zipf least-squares fit,
   periodogram, co-occurrence adjacency, power-iteration spectral radius and graph
-  statistics are imported from `research/math_framework/quran/framework.py`. The hadith and
+  statistics are imported from `research/math/quran/framework.py`. The hadith and
   corpus packages add no second implementation.
 - **Every layer is computed, never templated.** No hard-coded per-unit numbers; no
   stub modules. (This is deliberately *not* the `research/science/` pattern — see §5.)
@@ -151,7 +151,7 @@ read that, and they produce very different artefacts:
 2. **Build computed, invariant-checked frameworks over the real data** — what was
    done here: fewer, larger objects whose every number is derived from the stored
    corpus and verified. This is the meaningful reading of "convert to a math
-   framework," and it is what `research/math_framework/quran` already established.
+   framework," and it is what `research/math/quran` already established.
 
 If approach 1 is specifically wanted, say so and I will generate it — but the
 honest expectation is that it reproduces the `research/science/` situation: thousands of

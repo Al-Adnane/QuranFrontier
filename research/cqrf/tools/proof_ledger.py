@@ -66,30 +66,30 @@ THEOREM_CLAIMS: List[Dict[str, str]] = [
      "upgraded_from": "cited"},
     {"id": "T6", "claim": "P10 as originally shipped is FALSE",
      "grade": "machine_complete",
-     "evidence": "LEAN 4.34.1, cqrf/lean/DeckKernel.lean: `phi_three_not_injective` and "
+     "evidence": "LEAN 4.34.1, research/math/formal/DeckKernel.lean: `phi_three_not_injective` and "
                  "`same_deck` discharged by `decide` in the KERNEL — no sorry, no axioms, "
                  "no Mathlib. Three distinct words over {0,1} share one trigram deck and "
                  "are pairwise unequal. Independently corroborated in Python: 2,358 "
                  "collisions at n=3 over |w| <= 11, 2,106 of them non-reversal.",
-     "checker": "cqrf/lean/DeckKernel.lean :: phi_three_not_injective (by decide)",
+     "checker": "research/math/formal/DeckKernel.lean :: phi_three_not_injective (by decide)",
      "upgraded_from": "machine_bounded"},
     {"id": "T8", "claim": "T1 image strip: ell <= alpha <= 1000*ell, and the lower strip "
                           "[ell, 2*ell] is FULLY realised",
      "grade": "machine_complete",
-     "evidence": "LEAN 4.34.1, cqrf/lean/Sigma28Image.lean: `strip_bounds` and "
+     "evidence": "LEAN 4.34.1, research/math/formal/Sigma28Image.lean: `strip_bounds` and "
                  "`lower_strip_realized` — no sorry, no Mathlib, no axioms. The Abjad table "
                  "in that file is GENERATED from cqrf/core/abjad.py, not hand-written.",
-     "checker": "cqrf/lean/Sigma28Image.lean :: strip_bounds, lower_strip_realized"},
+     "checker": "research/math/formal/Sigma28Image.lean :: strip_bounds, lower_strip_realized"},
     {"id": "T9", "claim": "the dense prefix law: for every ell >= 2, every alpha in "
                           "[ell, 1000*ell - 1890] is realised (first gap at 1000*ell - 1889)",
      "grade": "machine_complete",
-     "evidence": "LEAN 4.34.1, research/science/mathsuite/lean/GapLaw.lean: `dense_prefix_all` — "
+     "evidence": "LEAN 4.34.1, research/math/formal/GapLaw.lean: `dense_prefix_all` — "
                  "excess reformulation, nextE interval lemma by decide, base ell=2 by "
                  "decide over letter pairs, induction via peel-one-letter step. "
                  "No sorry, no Mathlib, no axioms. Abjad table GENERATED from "
                  "cqrf/core/abjad.py. DP cross-check (ell in [2,60]) retained in "
                  "cqrf/tests/test_image_law.py.",
-     "checker": "research/science/mathsuite/lean/GapLaw.lean :: dense_prefix_all",
+     "checker": "research/math/formal/GapLaw.lean :: dense_prefix_all",
      "domain": "all ell >= 2"},
     {"id": "T7", "claim": "reversal is always in the kernel, sentinels included",
      "grade": "hand_proof",

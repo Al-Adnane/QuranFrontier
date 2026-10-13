@@ -7,7 +7,7 @@
 > Every number in Sections 2 and 3 was computed at generation time from
 > `corpus/normalized_quran_searchable.json` (reached through the
 > `quran/normalized_quran.json` symlink) by
-> `research/math_framework/quran/framework.py`. None of it is hard-coded. The only
+> `research/math/quran/framework.py`. None of it is hard-coded. The only
 > constants the computation uses are the 28-letter alphabet of Definition 0.1,
 > the Abjad table of Definition 0.6, and the canonical ayah counts asserted at
 > import time in `islamic/quran_core/src/data/quran_metadata.py`.
@@ -24,7 +24,7 @@
 **Definition 0.1 (Alphabet).** Let
 `SIGMA28 = {ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي}`
 be the 28-letter Arabic alphabet, `|SIGMA28| = 28`. The normalizer `n(.)` of
-`research/math_framework/quran/alphabet.py` maps a raw corpus string onto `SIGMA28*` by
+`research/math/quran/alphabet.py` maps a raw corpus string onto `SIGMA28*` by
 (i) dropping `U+0640` TATWEEL, (ii) dropping every combining mark of Unicode
 category `Mn`, (iii) folding `ا آ أ إ ٱ -> ا`, `ء -> ا`, `ؤ -> و`,
 `ئ ى -> ي`, `ة -> ه`, and (iv) discarding anything outside `SIGMA28`. The one
@@ -75,7 +75,7 @@ identities that hold across the whole corpus. Section 3 substitutes the
 computed numbers, one subsection per surah. Section 4 is the symbol table and
 Section 5 states the boundary. Reproduce with
 `python3 -m math_framework.quran.generate`; verify with
-`pytest research/math_framework/quran/tests`.
+`pytest research/math/quran/tests`.
 
 ---
 

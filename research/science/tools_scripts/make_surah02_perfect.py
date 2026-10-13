@@ -42,7 +42,7 @@ for t in tafsir:
     if s and a:
         tafsir_counts[s][a]+=1
 
-from math_framework.quran.alphabet import ABJAD_VALUES, normalize_to_alphabet
+from research.math.quran.alphabet import ABJAD_VALUES, normalize_to_alphabet
 def abjad_sum(text):
     return sum(ABJAD_VALUES.get(ch,0) for ch in normalize_to_alphabet(text))
 

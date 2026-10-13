@@ -14,8 +14,10 @@ import pytest
 
 from research.cqrf.core.model import SIGMA28
 
-LEAN = Path(__file__).resolve().parents[1] / "lean" / "DeckKernel.lean"
-LEAN_IMAGE = Path(__file__).resolve().parents[1] / "lean" / "Sigma28Image.lean"
+# All Lean proofs were consolidated into research/math/formal/ (parents[2] = research/).
+_FORMAL = Path(__file__).resolve().parents[2] / "math" / "formal"
+LEAN = _FORMAL / "DeckKernel.lean"
+LEAN_IMAGE = _FORMAL / "Sigma28Image.lean"
 
 
 def _code(src: str) -> str:

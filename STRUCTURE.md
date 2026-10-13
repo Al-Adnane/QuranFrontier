@@ -79,7 +79,7 @@ What each top-level entry is, and whether it is real value or quarantined noise.
 | `infra/embeddings/`, `infra/etl/`, `infra/integrity/`, `infra/verification/`, `research/science/uccl/` | code | Embedding, pipeline, integrity, verification, and the UCCL neuro-symbolic model. |
 | `deliverable/physical_products/` | design | Hardware/product concepts (dhikr ring, e-ink mushaf, …). |
 | `docs/` | docs | The repo's top-level `.md` reports only (`MATHEMATICAL_FRAMEWORK.md`, `AUDIT_REPORT.md`, `IDEA_SCAN.md`, `MATH_FRAMEWORK_CORPUS.md`, `scan_novel_frameworks.md`). |
-| `research/science/artifacts/reports/` | generated | Generated deliverables: math ledgers (`Math_Ledger.*`, `Math_Content_Map.json`, `Semantic_Ledger.json`, `Exhaustive_Inventory.json`) and every rendered `.md`/`.pdf`/`.html`/`.tex`. Regenerate with `research/science/math_ledger/`, `research/science/math_content/`, `research/science/unified_model/`. |
+| `research/science/artifacts/reports/` | generated | Generated deliverables: math ledgers (`Math_Ledger.*`, `Math_Content_Map.json`, `Semantic_Ledger.json`, `Exhaustive_Inventory.json`) and every rendered `.md`/`.pdf`/`.html`/`.tex`. Regenerate with `research/math/ledger/`, `research/math/content/`, `research/science/unified_model/`. |
 | `tools/scripts/` | code | One-off generators with no importers: `make_*`, `generate_*`, `verify_qsm_completion.sh`, plus `pipeline/` (the 23 corpus/QA/validation pipeline scripts formerly misfiled under `docs/`). |
 | `tests/` | code | Top-level integration tests. |
 | `infra/deploy/huggingface_space/`, `deliverable/apps/demo/`, `infra/deploy/kubernetes/` | deploy | Packaging / deployment support. |
@@ -90,7 +90,7 @@ What each top-level entry is, and whether it is real value or quarantined noise.
 |---|---|
 | `README.md`, `STRUCTURE.md`, `CONTRIBUTING.md`, `LICENSE` | rendered only from the repo root |
 | `pyproject.toml`, `conftest.py` | pytest loads both from the root (`conftest.py` also injects `sys.path` and the `frontierqu` alias) |
-| `lakefile.lean`, `lake-manifest.json`, `lean-toolchain` | Lean/Lake require these at the project root (`srcDir` points at `research/science/mathsuite/lean`) |
+| `lakefile.lean`, `lake-manifest.json`, `lean-toolchain` | Lean/Lake require these at the project root (`srcDir` points at `research/math/formal`) |
 | `quranfrontier.sh` | the documented launcher, run as `./quranfrontier.sh serve` |
 | `requirements.txt` | conventional location (11 of its 14 entries are imported by live code; `weaviate`/`pdfplumber`/`ply` are unused) |
 

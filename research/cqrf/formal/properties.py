@@ -163,7 +163,7 @@ def _prop_policy_pinned() -> PropertyResult:
 
 
 def _prop_finite_certs() -> PropertyResult:
-    from research.science.mathsuite.prover.certificates import certificate_collatz_range, certificate_r3_table
+    from research.math.suites.prover.certificates import certificate_collatz_range, certificate_r3_table
     c = certificate_collatz_range(1000)
     r = certificate_r3_table(8)
     ok = c.get("all_reach_one") and r.get("matches_gold")
