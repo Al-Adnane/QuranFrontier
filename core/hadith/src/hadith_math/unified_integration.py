@@ -135,9 +135,10 @@ class UnifiedModelIntegrator:
     
     def _default_config(self) -> Dict[str, Any]:
         """Default configuration"""
+        _base = Path(__file__).resolve().parents[3]   # core/hadith
         return {
-            'data_dir': 'hadith/data',
-            'output_dir': 'hadith/data/integrated',
+            'data_dir': str(_base / 'data'),
+            'output_dir': str(_base / 'data' / 'integrated'),
             'enable_core_models': True,
             'enable_advanced_models': True,
             'enable_blockchain': True,
@@ -488,7 +489,8 @@ class UnifiedModelIntegrator:
     def save_integrated_results(self, results: Dict[str, Any], 
                                output_file: Optional[str] = None):
         """Save integrated results"""
-        output_dir = Path(self.config.get('output_dir', 'hadith/data/integrated'))
+        output_dir = Path(self.config.get('output_dir',
+                                          str(Path(__file__).resolve().parents[3] / 'data' / 'integrated')))
         output_dir.mkdir(parents=True, exist_ok=True)
         
         if output_file is None:
