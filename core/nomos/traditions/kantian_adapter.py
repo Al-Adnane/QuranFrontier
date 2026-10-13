@@ -12,7 +12,7 @@ A pass on all three → 1.0. Each failure reduces the score.
 
 from typing import Any, Dict, List, Set
 
-from nomos.interfaces.protocols import TraditionAdapter
+from core.nomos.interfaces.protocols import TraditionAdapter
 
 
 # ── Known maxim classifications ────────────────────────────────────────────

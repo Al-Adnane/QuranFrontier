@@ -14,10 +14,10 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
-from islamic.corpus_conversation.corpus import (  # noqa: E402
+from core.islamic.corpus_conversation.corpus import (  # noqa: E402
     Corpus, Passage, normalize, tokenize, content_tokens, arabic_stem,
 )
-from islamic.corpus_conversation.engine import ConversationEngine  # noqa: E402
+from core.islamic.corpus_conversation.engine import ConversationEngine  # noqa: E402
 
 
 # ── normalisation / tokenisation ──────────────────────────────────────────

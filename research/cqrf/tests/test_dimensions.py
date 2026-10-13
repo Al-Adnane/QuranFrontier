@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core import dimensions as dm
+from research.cqrf.core import dimensions as dm
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 

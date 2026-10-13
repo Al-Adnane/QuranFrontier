@@ -11,7 +11,7 @@ This package provides:
 - REST API
 
 Usage:
-    from quran.word_modules import get_word, search_words
+    from data.quran.word_modules import get_word, search_words
     
     # Get word module
     word = get_word("الله")

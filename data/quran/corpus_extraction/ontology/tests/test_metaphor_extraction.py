@@ -1,5 +1,5 @@
 import pytest
-from quran.corpus_extraction.ontology.metaphor_extraction import (
+from data.quran.corpus_extraction.ontology.metaphor_extraction import (
     MetaphorExtractor, FIGURATIVE_MARKERS, METAPHOR_ROOT_PATTERNS
 )
 

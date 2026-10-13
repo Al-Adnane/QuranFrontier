@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core import concordance_roots as cr
-from cqrf.core import crossrefs as xr
+from research.cqrf.core import concordance_roots as cr
+from research.cqrf.core import crossrefs as xr
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 

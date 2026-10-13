@@ -14,8 +14,8 @@ import sys
 from pathlib import Path
 from datetime import datetime
 
-from islamic.quran_core.src.data.neo4j_builder import Neo4jGraphBuilder
-from islamic.quran_core.src.data.graph_queries import TheologicalGraphQueries
+from core.islamic.quran_core.src.data.neo4j_builder import Neo4jGraphBuilder
+from core.islamic.quran_core.src.data.graph_queries import TheologicalGraphQueries
 
 
 def setup_arguments() -> argparse.ArgumentParser:

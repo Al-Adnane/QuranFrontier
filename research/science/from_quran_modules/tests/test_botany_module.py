@@ -6,7 +6,7 @@ Islamic framework ONLY - no modern Linnaean taxonomy.
 """
 
 import pytest
-from quran.science_modules.botany_module import BotanyModule
+from data.quran.science_modules.botany_module import BotanyModule
 
 
 class TestBotanyModuleBasics:

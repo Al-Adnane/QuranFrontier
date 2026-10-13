@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from cqrf.core import quantum_info as qi
+from research.cqrf.core import quantum_info as qi
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 V = "ذَٰلِكَ ٱلْكِتَـٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ"

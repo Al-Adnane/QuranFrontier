@@ -3,7 +3,7 @@ TextProfiler — FastAPI Router
 ===============================
 Mount this router in any FastAPI app:
 
-    from nomos.applications.text_profiler.api import router
+    from core.nomos.applications.text_profiler.api import router
     app.include_router(router, prefix="/text")
 
 Endpoints:

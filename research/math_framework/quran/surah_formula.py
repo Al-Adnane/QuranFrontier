@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Render an entire surah as a single formal mathematical object.
 
-Produces ``tools/artifacts/output/SURAH_<n>_AS_MATH.tex``: the surah written as one
+Produces ``research/science/artifacts/output/SURAH_<n>_AS_MATH.tex``: the surah written as one
 mathematical structure
 
     S = < A, w, l, a, mu, T, Gamma, A_abjad, R, Phi, K, X, B, M >
@@ -29,7 +29,7 @@ if str(_ROOT) not in sys.path:
 
 from research.math_framework.quran.ayah_breakdown import build_surah_ayahs  # noqa: E402
 
-_OUT = _ROOT / "output"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
 
 _PUNCT = {"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
           "\u2013": "-", "\u2014": "-", "\u2026": "..."}
@@ -219,7 +219,7 @@ def render(surah: int, name_en: str) -> str:
 
 def main(surah: int = 2) -> None:
     chapters = {c["number"]: c for c in json.loads(
-        (_ROOT / "corpus" / "chapters.json").read_text(encoding="utf-8"))}
+        (_ROOT / "data" / "corpus" / "chapters.json").read_text(encoding="utf-8"))}
     tex = render(surah, chapters[surah].get("name_en", ""))
     path = _OUT / f"SURAH_{surah:03d}_AS_MATH.tex"
     path.write_text(tex, encoding="utf-8")

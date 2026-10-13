@@ -9,8 +9,8 @@ Modules:
 - qa_report.py: Report generation with pass/fail statistics and gate determination
 """
 
-from quran.qa.qa_sampler import QASampler
-from quran.qa.qa_validator import QAValidator
-from quran.qa.qa_report import QAReport
+from data.quran.qa.qa_sampler import QASampler
+from data.quran.qa.qa_validator import QAValidator
+from data.quran.qa.qa_report import QAReport
 
 __all__ = ['QASampler', 'QAValidator', 'QAReport']

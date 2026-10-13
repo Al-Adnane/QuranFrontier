@@ -28,7 +28,7 @@ if _ROOT not in sys.path:
 
 # Optional ComplianceOS import — graceful fallback
 try:
-    from nomos.applications.complianceos import ComplianceOS
+    from core.nomos.applications.complianceos import ComplianceOS
     _COMPLIANCE_AVAILABLE = True
 except ImportError:
     ComplianceOS = None  # type: ignore
@@ -36,7 +36,7 @@ except ImportError:
 
 # Optional EthicsCore import — graceful fallback
 try:
-    from nomos.applications.ethics_core import EthicsCore
+    from core.nomos.applications.ethics_core import EthicsCore
     _ETHICS_AVAILABLE = True
 except ImportError:
     EthicsCore = None  # type: ignore

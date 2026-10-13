@@ -60,7 +60,7 @@ class HadithEmbeddingModel:
                                    window_size: int = 5, 
                                    min_count: int = 2) -> Dict[str, np.ndarray]:
         """
-        Create Word2Vec-style embeddings from hadith corpus
+        Create Word2Vec-style embeddings from core.hadith corpus
         
         Args:
             hadith_texts: List of hadith texts

@@ -2,7 +2,7 @@
 """
 HYPOTHESIS TESTING PIPELINE
 
-Tests all novel scientific hypotheses generated from hadith analysis.
+Tests all novel scientific hypotheses generated from core.hadith analysis.
 
 Hypotheses to Test:
 1. Embryology stages match modern science
@@ -279,7 +279,7 @@ class PropheticMedicineTester:
 
 class AIEthicsHypothesisTester:
     """
-    Test: Islamic ethics from hadith provides AI alignment framework
+    Test: Islamic ethics from core.hadith provides AI alignment framework
     """
     
     def __init__(self, data_dir: str = 'hadith/data/comprehensive_science'):

@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core.abjad import calculate_abjad
-from cqrf.core.guardrails import validate_record, scan_for_violations
-from cqrf.core.normalizer import count_chars_uthmani, count_letters_sigma28
-from cqrf.tools.build_corpus import build
+from research.cqrf.core.abjad import calculate_abjad
+from research.cqrf.core.guardrails import validate_record, scan_for_violations
+from research.cqrf.core.normalizer import count_chars_uthmani, count_letters_sigma28
+from research.cqrf.tools.build_corpus import build
 
 _ROOT = Path(__file__).resolve().parents[2]
 _DATASET = _ROOT / "cqrf" / "data" / "surah_002_1_286_cqrf.json"

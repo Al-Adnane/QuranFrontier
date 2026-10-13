@@ -172,7 +172,7 @@ def load_benchmark_info() -> Dict:
             "samples": 142,
             "classes": ["Sahih", "Hasan", "Da'if", "Mawdu"],
             "mizan_dims": ["ilm", "amanah"],
-            "scoring": "Multi-class classification. Gold labels from hadith grading in source books. "
+            "scoring": "Multi-class classification. Gold labels from core.hadith grading in source books. "
                        "Accuracy + per-class F1. Amanah penalized for fabrication misses.",
         },
         "fiqh": {

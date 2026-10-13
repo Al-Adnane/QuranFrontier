@@ -28,7 +28,7 @@ from typing import Any, Dict, List
 _ROOT = Path(__file__).resolve().parents[2]
 DATA = _ROOT / "cqrf" / "data"
 
-from cqrf.core import model as M   # noqa: E402
+from research.cqrf.core import model as M   # noqa: E402
 
 SCHEMA_VERSION = "1.4"
 KEYWORDS = ["lean4", "mathlib", "cqrf", "quran", "theorem-proving"]

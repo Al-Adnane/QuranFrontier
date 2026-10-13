@@ -47,7 +47,7 @@ def load_all_lookup_tables_to_neo4j(neo4j_client: "Neo4jClient") -> Dict[str, An
     Returns:
         Dictionary with ingestion statistics
     """
-    from quran.graph.neo4j_client import Neo4jClient
+    from data.quran.graph.neo4j_client import Neo4jClient
 
     if not isinstance(neo4j_client, Neo4jClient):
         raise TypeError("neo4j_client must be an instance of Neo4jClient")
@@ -168,7 +168,7 @@ def load_verse_to_concepts_json(neo4j_client: "Neo4jClient", json_path: str) -> 
     Returns:
         Dictionary with ingestion statistics
     """
-    from quran.graph.neo4j_client import Neo4jClient
+    from data.quran.graph.neo4j_client import Neo4jClient
 
     if not isinstance(neo4j_client, Neo4jClient):
         raise TypeError("neo4j_client must be an instance of Neo4jClient")

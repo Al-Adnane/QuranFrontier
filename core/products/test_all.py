@@ -7,7 +7,7 @@ import traceback
 
 
 def test_claim_provenance():
-    from products.claim_provenance.engine import ClaimProvenanceEngine, Source
+    from core.products.claim_provenance.engine import ClaimProvenanceEngine, Source
     engine = ClaimProvenanceEngine()
     sources = [
         Source(id="src1", text="Studies show aspirin reduces fever.", authority=0.92,
@@ -23,7 +23,7 @@ def test_claim_provenance():
 
 
 def test_reasoning_audit():
-    from products.reasoning_audit.engine import ReasoningAuditEngine
+    from core.products.reasoning_audit.engine import ReasoningAuditEngine
     engine = ReasoningAuditEngine()
     steps = [
         {"description": "Find source", "result": "FDA guideline 21 CFR 314",
@@ -43,7 +43,7 @@ def test_reasoning_audit():
 
 
 def test_interpretation_scanner():
-    from products.interpretation_scanner.engine import InterpretationScannerEngine
+    from core.products.interpretation_scanner.engine import InterpretationScannerEngine
     engine = InterpretationScannerEngine()
     interpretations = [
         {"reading": "Clause applies to all digital assets", "confidence": 0.82,
@@ -69,7 +69,7 @@ def test_interpretation_scanner():
 
 
 def test_arabic_nlp():
-    from products.arabic_nlp.engine import ArabicMorphologicalEngine
+    from core.products.arabic_nlp.engine import ArabicMorphologicalEngine
     engine = ArabicMorphologicalEngine()
     words = [
         {"word": "دين",   "meaning": "religion / obligation"},
@@ -88,7 +88,7 @@ def test_arabic_nlp():
 
 
 def test_analogy_engine():
-    from products.analogy_engine.engine import (
+    from core.products.analogy_engine.engine import (
         StructuralAnalogyEngine, DomainGraph, GraphNode, GraphEdge
     )
     engine = StructuralAnalogyEngine()

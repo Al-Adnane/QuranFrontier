@@ -7,7 +7,7 @@ import os
 sys.path.insert(0, '/Users/mac/Desktop/QuranFrontier')
 
 import pytest
-from quran.algorithms.morphological_analyzer import (
+from data.quran.algorithms.morphological_analyzer import (
     ArabicMorphologicalAnalyzer,
     MorphologicalType,
     WordAnalysis,

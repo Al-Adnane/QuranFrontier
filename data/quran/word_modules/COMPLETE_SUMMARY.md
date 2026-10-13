@@ -103,7 +103,7 @@ quran/word_modules/
 ├── tests/                      # Test suite
 │   └── test_extraction.py
 │
-└── tools/artifacts/output/                     # Generated (after run)
+└── research/science/artifacts/output/                     # Generated (after run)
     ├── corpus/
     │   ├── complete_corpus.json    # All 77,430 words
     │   ├── corpus_stats.json       # Statistics
@@ -318,7 +318,7 @@ def get_verses(): ...
 def get_similar_words(threshold=0.8): ...
 ```
 
-### Corpus Data (`tools/artifacts/output/corpus/complete_corpus.json`)
+### Corpus Data (`research/science/artifacts/output/corpus/complete_corpus.json`)
 
 ```json
 [

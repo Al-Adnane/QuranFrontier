@@ -28,25 +28,25 @@ if _PROJECT_ROOT not in sys.path:
 _adapters_available: Dict[str, Any] = {}
 
 try:
-    from nomos.traditions.islamic_adapter import IslamicTraditionAdapter
+    from core.nomos.traditions.islamic_adapter import IslamicTraditionAdapter
     _adapters_available["islamic"] = IslamicTraditionAdapter
 except ImportError:
     pass
 
 try:
-    from nomos.traditions.kantian_adapter import KantianAdapter
+    from core.nomos.traditions.kantian_adapter import KantianAdapter
     _adapters_available["kantian"] = KantianAdapter
 except ImportError:
     pass
 
 try:
-    from nomos.traditions.utilitarian_adapter import UtilitarianAdapter
+    from core.nomos.traditions.utilitarian_adapter import UtilitarianAdapter
     _adapters_available["utilitarian"] = UtilitarianAdapter
 except ImportError:
     pass
 
 try:
-    from nomos.traditions.virtue_ethics_adapter import VirtueEthicsAdapter
+    from core.nomos.traditions.virtue_ethics_adapter import VirtueEthicsAdapter
     _adapters_available["virtue_ethics"] = VirtueEthicsAdapter
 except ImportError:
     pass

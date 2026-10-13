@@ -2,7 +2,7 @@
 """
 PUBMED API INTEGRATION - Medicine Claim Validation
 
-Validates medicine claims from hadith against PubMed scientific literature.
+Validates medicine claims from core.hadith against PubMed scientific literature.
 
 API: NCBI E-utilities (https://www.ncbi.nlm.nih.gov/books/NBK25501/)
 No API key required for basic usage (rate limited to 3 requests/second)

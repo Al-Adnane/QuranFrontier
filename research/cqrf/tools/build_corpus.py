@@ -18,34 +18,34 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
-_ROOT = Path(__file__).resolve().parents[2]
+_ROOT = Path(__file__).resolve().parents[3]
 
-from cqrf.core.abjad import calculate_abjad
-from cqrf.core.guardrails import assert_epistemologically_safe
-from cqrf.core.indexer import CQRFVerseIndexer
-from cqrf.core.model import discipline_coverage, is_nonlexical_opening, model_report
-from cqrf.core.models import ClassicalTafsirReference, QiraatVariant
-from cqrf.core.normalizer import normalize_sigma28
-from cqrf.core.qurancom import attributed_verse
-from cqrf.core import nulls as _nulls
-from cqrf.core import word_combinatorics as _wc
-from cqrf.core import quantum_info as _qi
-from cqrf.core import morph_parikh as _mp
-from cqrf.core.reception import reception as _reception, summary as _reception_summary
+from research.cqrf.core.abjad import calculate_abjad
+from research.cqrf.core.guardrails import assert_epistemologically_safe
+from research.cqrf.core.indexer import CQRFVerseIndexer
+from research.cqrf.core.model import discipline_coverage, is_nonlexical_opening, model_report
+from research.cqrf.core.models import ClassicalTafsirReference, QiraatVariant
+from research.cqrf.core.normalizer import normalize_sigma28
+from research.cqrf.core.qurancom import attributed_verse
+from research.cqrf.core import nulls as _nulls
+from research.cqrf.core import word_combinatorics as _wc
+from research.cqrf.core import quantum_info as _qi
+from research.cqrf.core import morph_parikh as _mp
+from research.cqrf.core.reception import reception as _reception, summary as _reception_summary
 
 SOURCES = {
-    "verses": _ROOT / "corpus" / "verses_raw.json",
-    "searchable": _ROOT / "corpus" / "normalized_quran_searchable.json",
-    "tafsir": _ROOT / "output" / "qurancom_surah_{surah:03d}.json",
-    "verse_matrix": _ROOT / "output" / "verse_matrix_{surah:03d}.json",
-    "qiraat": _ROOT / "corpus" / "qiraat_variants_selected.json",
-    "asbab": _ROOT / "corpus" / "asbab_corpus.json",
-    "words": _ROOT / "corpus" / "word_corpus.json",
+    "verses": _ROOT / "data" / "corpus" / "verses_raw.json",
+    "searchable": _ROOT / "data" / "corpus" / "normalized_quran_searchable.json",
+    "tafsir": _ROOT / "research" / "science" / "artifacts" / "output" / "qurancom_surah_{surah:03d}.json",
+    "verse_matrix": _ROOT / "research" / "science" / "artifacts" / "output" / "verse_matrix_{surah:03d}.json",
+    "qiraat": _ROOT / "data" / "corpus" / "qiraat_variants_selected.json",
+    "asbab": _ROOT / "data" / "corpus" / "asbab_corpus.json",
+    "words": _ROOT / "data" / "corpus" / "word_corpus.json",
     # Preferred root source when present: real word morphology from the quran.ai
     # MCP (fetch_word_morphology). Absent -> fall back to corpus/word_corpus.json.
-    "morphology": _ROOT / "output" / "qurancom_morphology_{surah:03d}.json",
+    "morphology": _ROOT / "research" / "science" / "artifacts" / "output" / "qurancom_morphology_{surah:03d}.json",
     # Level 2 store: verbatim classical tafsīr spans with locators and content hashes.
-    "tafsir_spans": _ROOT / "output" / "tafsir_spans_{surah:03d}.json",
+    "tafsir_spans": _ROOT / "research" / "science" / "artifacts" / "output" / "tafsir_spans_{surah:03d}.json",
 }
 
 # how a span's edition id maps onto a citable work and an ʿulūm al-Qurʾān discipline
@@ -72,11 +72,23 @@ _EDITIONS = {
     "ar-razi": ("Fakhr al-Dīn al-Rāzī", "Mafātīḥ al-Ghayb", "bi-l-Raʾy (theological)",
                 "tafsir_ray"),
 }
-_OUT = _ROOT / "cqrf" / "data"
+_OUT = _ROOT / "research" / "cqrf" / "data"
 
 
 def _read(p: Path):
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    """Read a JSON source, transparently handling .gz.
+
+    The reorganisation compressed the largest corpus sources (verses_raw,
+    word_corpus, merged_corpus) to .gz. Callers still pass the plain .json
+    path, so fall through to the .gz sibling when the plain file is absent.
+    """
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    gz = p.with_suffix(p.suffix + ".gz")
+    if gz.exists():
+        import gzip
+        return json.loads(gzip.open(gz, "rt", encoding="utf-8").read())
+    return None
 
 
 def _sha(text: str) -> str:
@@ -234,7 +246,7 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
     # Revelation place is READ from pinned chapter metadata, never asserted. A surah
     # build with no pinned place fails rather than defaulting (al-Fatiha is Makkan,
     # al-Baqarah Medinan; a single hardcoded value would mislabel one of them).
-    chapters = (_read(_ROOT / "cqrf" / "data" / "chapters.json") or {}).get("chapters") or {}
+    chapters = (_read(_OUT / "chapters.json") or {}).get("chapters") or {}
     revelation = (chapters.get(str(surah)) or {}).get("revelationPlace")
     if revelation not in ("Makkan", "Medinan"):
         raise SystemExit(
@@ -269,7 +281,7 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
 
     def roots_for(key: str) -> tuple:
         if key in morph_roots:
-            return morph_roots[key], "tools/artifacts/output/qurancom_morphology_%03d.json" % surah
+            return morph_roots[key], "research/science/artifacts/output/qurancom_morphology_%03d.json" % surah
         # NO fallback to corpus/word_corpus.json: that table holds letter-split pseudo
         # roots (verified) and would fabricate morphology for surahs not yet fetched.
         # An unfetched layer is reported as unfetched, never filled from a bad source.
@@ -287,7 +299,7 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
                 "al_susi": "al-Sūsī", "ibn_kathir": "al-Bazzī", "ibn_amir": "Hishām",
                 "khalaf": "Khalaf", "al_kisai": "al-Dūrī", "abu_jafar": "Ibn Wardān"}
 
-    _alphabet = tuple(__import__('cqrf.core.model', fromlist=['SIGMA28']).SIGMA28)
+    _alphabet = tuple(__import__('research.cqrf.core.model', fromlist=['SIGMA28']).SIGMA28)
     _freq = _nulls.letter_frequencies(
         arabic.get(f"{surah}:{k}", "") for k in range(a, b + 1))
 
@@ -387,12 +399,12 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
         node = rec.to_dict()
         node["level1_textualFoundation"]["translation"] = " ".join(eng.get(key, "").split())
         node["provenance"] = {"text": "corpus/verses_raw.json",
-                              "tafsir": "tools/artifacts/output/qurancom_surah_%03d.json" % surah,
+                              "tafsir": "research/science/artifacts/output/qurancom_surah_%03d.json" % surah,
                               "qiraat": "corpus/qiraat_variants_selected.json",
                               "roots": rts_src,
                               "embedding": ("undefined (non-lexical opening)"
                                             if nonlexical else
-                                            "tools/artifacts/output/verse_matrix_%03d.json" % surah)}
+                                            "research/science/artifacts/output/verse_matrix_%03d.json" % surah)}
         records.append(node)
 
     # hash the CONTENT, excluding volatile fields (per-record build timestamps)
@@ -469,7 +481,7 @@ def build_all() -> Dict:
 
     Layers not yet fetched are reported absent per surah, never filled.
     """
-    ch = (_read(_ROOT / "cqrf" / "data" / "chapters.json") or {}).get("chapters") or {}
+    ch = (_read(_OUT / "chapters.json") or {}).get("chapters") or {}
     index: Dict[str, Any] = {"surahs": {}, "built": [], "failed": {}}
     totals = collections.Counter()
     for su in range(1, 115):
@@ -495,7 +507,7 @@ def build_all() -> Dict:
               f"L2_cit={cov['L2_citations']:5d} roots={cov['L4_roots']:4d}", flush=True)
     # corpus-level word contrast: computed ONCE here, because per-surah it would cost
     # 114 x sample x nulls and the statistic is a corpus property anyway.
-    from cqrf.core import word_combinatorics as _wc3
+    from research.cqrf.core import word_combinatorics as _wc3
     all_texts = []
     for su in index["built"]:
         f = _OUT / f"surah_{su:03d}_1_{int(ch[str(su)]['versesCount'])}_cqrf.json"
@@ -509,7 +521,7 @@ def build_all() -> Dict:
         all_texts, sample=300, n_samples=15)
     index["totals"] = dict(totals)
     index["surahCount"] = len(index["built"])
-    (DATA_OUT := (_ROOT / "cqrf" / "data")).mkdir(parents=True, exist_ok=True)
+    (DATA_OUT := (_OUT)).mkdir(parents=True, exist_ok=True)
     (DATA_OUT / "quran_index.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     return index

@@ -6,7 +6,7 @@ Validates that all science modules are properly registered and discoverable.
 import pytest
 import os
 from pathlib import Path
-from nomos.registry.module_registry import (
+from core.nomos.registry.module_registry import (
     ModuleRegistry, SCIENCE_MODULES, TEST_MODULES,
     get_registry, list_all_modules, get_domain_modules
 )

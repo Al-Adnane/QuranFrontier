@@ -21,7 +21,7 @@ from datetime import datetime
 # Add parent to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
-from quran.qa.qa_report import QAReport
+from data.quran.qa.qa_report import QAReport
 
 
 def main():

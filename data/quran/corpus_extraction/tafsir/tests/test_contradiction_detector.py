@@ -15,7 +15,7 @@ import pytest
 # Allow imports from project root
 sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
 
-from quran.corpus_extraction.tafsir.contradiction_detector import (
+from data.quran.corpus_extraction.tafsir.contradiction_detector import (
     ContradictionDetector,
     Contradiction,
     ContradictionReport,

@@ -9,7 +9,7 @@ citation and a tier.
 
 Quick start:
 
-    from islamic.corpus_conversation import ConversationEngine
+    from core.islamic.corpus_conversation import ConversationEngine
     engine = ConversationEngine()
     print(engine.ask("What does the Quran say about patience in hardship?").render())
 
@@ -23,13 +23,13 @@ corpus does not support an answer it says so rather than guessing.
 
 from __future__ import annotations
 
-from islamic.corpus_conversation.corpus import (
+from core.islamic.corpus_conversation.corpus import (
     Corpus,
     Passage,
     normalize,
     tokenize,
 )
-from islamic.corpus_conversation.engine import (
+from core.islamic.corpus_conversation.engine import (
     Answer,
     Citation,
     ConversationEngine,
@@ -53,7 +53,7 @@ if __name__ == "__main__":
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from islamic.corpus_conversation.engine import ConversationEngine
+    from core.islamic.corpus_conversation.engine import ConversationEngine
 
     query = " ".join(sys.argv[1:]) or \
         "What does the Quran say about patience in hardship?"

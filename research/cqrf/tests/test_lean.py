@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core.model import SIGMA28
+from research.cqrf.core.model import SIGMA28
 
 LEAN = Path(__file__).resolve().parents[1] / "lean" / "DeckKernel.lean"
 LEAN_IMAGE = Path(__file__).resolve().parents[1] / "lean" / "Sigma28Image.lean"
@@ -60,7 +60,7 @@ def test_sigma28_image_abjad_table_matches_our_source_of_truth():
     A circulating proposal hardcoded the right SET but the wrong INDEXING (ascending
     al-Hisab order instead of Abjad alphabet order) — index 2 was 3 where our ت is 400.
     """
-    from cqrf.core.abjad import ABJAD_MASHRIQI
+    from research.cqrf.core.abjad import ABJAD_MASHRIQI
     ours = [ABJAD_MASHRIQI[c] for c in SIGMA28]
     src = LEAN_IMAGE.read_text(encoding="utf-8")
     for i, v in enumerate(ours):

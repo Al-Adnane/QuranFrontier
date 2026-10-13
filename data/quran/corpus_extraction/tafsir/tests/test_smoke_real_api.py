@@ -13,7 +13,7 @@ import sys
 # ensure import works
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
-from quran.corpus_extraction.tafsir.tafsir_text_fetcher import TafsirTextFetcher
+from data.quran.corpus_extraction.tafsir.tafsir_text_fetcher import TafsirTextFetcher
 
 pytestmark = pytest.mark.network  # only runs with: pytest -m network
 

@@ -199,8 +199,8 @@ python3 tools/scripts/build_corpus.py
 ```
 
 Generates:
-- `tools/artifacts/output/corpus/complete_corpus.json` - All 77,430 words
-- `tools/artifacts/output/corpus/corpus_stats.json` - Statistics
+- `research/science/artifacts/output/corpus/complete_corpus.json` - All 77,430 words
+- `research/science/artifacts/output/corpus/corpus_stats.json` - Statistics
 
 ---
 
@@ -237,7 +237,7 @@ quran/word_modules/
 ├── tests/                      # Tests (1 file)
 │   └── test_extraction.py
 │
-└── tools/artifacts/output/                     # Generated (after run)
+└── research/science/artifacts/output/                     # Generated (after run)
     ├── corpus/
     │   ├── complete_corpus.json
     │   ├── corpus_stats.json

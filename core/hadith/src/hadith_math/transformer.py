@@ -160,7 +160,7 @@ class HadithMathematicalTransformer:
     
     def build_narrator_graph(self, hadiths: List[Dict]) -> nx.DiGraph:
         """
-        Build narrator graph from hadith isnads
+        Build narrator graph from core.hadith isnads
         
         Args:
             hadiths: List of hadith dictionaries with isnad data

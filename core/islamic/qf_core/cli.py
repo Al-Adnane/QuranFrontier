@@ -17,11 +17,11 @@ Examples:
 import json
 import sys
 
-import islamic.qf_core
-from islamic.qf_core.fiqh.faraid import Estate
-from islamic.qf_core.verify.qiraat_graph import QiraatGraph
-from islamic.qf_core.verify.qiraat_complete import QiraatComplete
-from islamic.qf_core.verify.quran_hadith_linker import QuranHadithLinker
+import core.islamic.qf_core
+from core.islamic.qf_core.fiqh.faraid import Estate
+from core.islamic.qf_core.verify.qiraat_graph import QiraatGraph
+from core.islamic.qf_core.verify.qiraat_complete import QiraatComplete
+from core.islamic.qf_core.verify.quran_hadith_linker import QuranHadithLinker
 
 
 def _run(module: str, args: dict):

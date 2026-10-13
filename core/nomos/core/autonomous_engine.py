@@ -1,9 +1,9 @@
 from typing import Dict, List, Any, Optional
 from datetime import datetime
-from nomos.core.module_index import ModuleIndex
-from nomos.core.query_router import QueryRouter
-from nomos.core.pipeline_scheduler import PipelineScheduler
-from nomos.core.traditions_adapter import TraditionsAdapter
+from core.nomos.core.module_index import ModuleIndex
+from core.nomos.core.query_router import QueryRouter
+from core.nomos.core.pipeline_scheduler import PipelineScheduler
+from core.nomos.core.traditions_adapter import TraditionsAdapter
 
 
 class AutonomousEngine:

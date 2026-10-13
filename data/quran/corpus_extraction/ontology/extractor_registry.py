@@ -1,33 +1,33 @@
 import re
 from typing import Dict, List, Any
 
-from quran.corpus_extraction.ontology.naskh_mapper import NaskhMapper
-from quran.corpus_extraction.ontology.balagha_analyzer import BalaghAnalyzer
-from quran.corpus_extraction.ontology.qiraat_analyzer import QiraatAnalyzer
-from quran.corpus_extraction.ontology.internal_cross_referencer import InternalCrossReferencer
-from quran.corpus_extraction.ontology.asmaul_husna_contexter import AsmaulHusnaContexter
-from quran.corpus_extraction.ontology.maqasid_mapper import MaqasidMapper
-from quran.corpus_extraction.ontology.addressee_classifier import AddresseeClassifier
-from quran.corpus_extraction.ontology.emotional_valence_extractor import EmotionalValenceExtractor
-from quran.corpus_extraction.ontology.geographic_tagger import GeographicTagger
-from quran.corpus_extraction.ontology.qawaid_mapper import QawaidMapper
-from quran.corpus_extraction.ontology.botany_extractor import BotanyExtractor
-from quran.corpus_extraction.ontology.ring_composition_detector import RingCompositionDetector
-from quran.corpus_extraction.ontology.ecological_ethics_extractor import EcologicalEthicsExtractor
-from quran.corpus_extraction.ontology.character_network_builder import CharacterNetworkBuilder
-from quran.corpus_extraction.ontology.pedagogical_grader import PedagogicalGrader
-from quran.corpus_extraction.ontology.biblical_intertextuality_mapper import BiblicalIntertextualityMapper
-from quran.corpus_extraction.ontology.translation_variance_mapper import TranslationVarianceMapper
-from quran.corpus_extraction.ontology.embryology_extractor import EmbryologyExtractor
-from quran.corpus_extraction.ontology.phonosemantics_analyzer import PhonosemanticsAnalyzer
-from quran.corpus_extraction.framework.asbab_mapper import AsbabAlNuzulMapper
+from data.quran.corpus_extraction.ontology.naskh_mapper import NaskhMapper
+from data.quran.corpus_extraction.ontology.balagha_analyzer import BalaghAnalyzer
+from data.quran.corpus_extraction.ontology.qiraat_analyzer import QiraatAnalyzer
+from data.quran.corpus_extraction.ontology.internal_cross_referencer import InternalCrossReferencer
+from data.quran.corpus_extraction.ontology.asmaul_husna_contexter import AsmaulHusnaContexter
+from data.quran.corpus_extraction.ontology.maqasid_mapper import MaqasidMapper
+from data.quran.corpus_extraction.ontology.addressee_classifier import AddresseeClassifier
+from data.quran.corpus_extraction.ontology.emotional_valence_extractor import EmotionalValenceExtractor
+from data.quran.corpus_extraction.ontology.geographic_tagger import GeographicTagger
+from data.quran.corpus_extraction.ontology.qawaid_mapper import QawaidMapper
+from data.quran.corpus_extraction.ontology.botany_extractor import BotanyExtractor
+from data.quran.corpus_extraction.ontology.ring_composition_detector import RingCompositionDetector
+from data.quran.corpus_extraction.ontology.ecological_ethics_extractor import EcologicalEthicsExtractor
+from data.quran.corpus_extraction.ontology.character_network_builder import CharacterNetworkBuilder
+from data.quran.corpus_extraction.ontology.pedagogical_grader import PedagogicalGrader
+from data.quran.corpus_extraction.ontology.biblical_intertextuality_mapper import BiblicalIntertextualityMapper
+from data.quran.corpus_extraction.ontology.translation_variance_mapper import TranslationVarianceMapper
+from data.quran.corpus_extraction.ontology.embryology_extractor import EmbryologyExtractor
+from data.quran.corpus_extraction.ontology.phonosemantics_analyzer import PhonosemanticsAnalyzer
+from data.quran.corpus_extraction.framework.asbab_mapper import AsbabAlNuzulMapper
 
 # Phase 5: Islamic Science Modules
-from quran.corpus_extraction.ontology.science_modules.embryology_module import EmbryologyModule
-from quran.corpus_extraction.ontology.science_modules.botany_module import BotanyModule
-from quran.corpus_extraction.ontology.science_modules.medicine_module import MedicineModule
-from quran.corpus_extraction.ontology.science_modules.astronomy_module import AstronomyModule
-from quran.corpus_extraction.ontology.science_modules.ecology_module import EcologyModule
+from data.quran.corpus_extraction.ontology.science_modules.embryology_module import EmbryologyModule
+from data.quran.corpus_extraction.ontology.science_modules.botany_module import BotanyModule
+from data.quran.corpus_extraction.ontology.science_modules.medicine_module import MedicineModule
+from data.quran.corpus_extraction.ontology.science_modules.astronomy_module import AstronomyModule
+from data.quran.corpus_extraction.ontology.science_modules.ecology_module import EcologyModule
 
 
 class _AsbabWrapper:

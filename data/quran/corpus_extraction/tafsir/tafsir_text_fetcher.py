@@ -1,6 +1,6 @@
 """
 Tafsir Text Fetcher Pipeline
-Fetches classical tafsir text from quran.com API v4 for scientifically significant verses.
+Fetches classical tafsir text from data.quran.com API v4 for scientifically significant verses.
 """
 
 import re
@@ -95,7 +95,7 @@ class TafsirTextFetcher:
         self._interrupted = True
 
     def fetch_tafsir(self, verse_id: str, scholar: str) -> Optional[TafsirExcerpt]:
-        """Fetch tafsir for a specific verse from quran.com API."""
+        """Fetch tafsir for a specific verse from data.quran.com API."""
         tafsir_id = self.SCHOLAR_IDS.get(scholar)
         if not tafsir_id:
             logger.warning("Unknown scholar: %s", scholar)
@@ -238,7 +238,7 @@ def main():
         format='%(asctime)s %(levelname)s %(message)s',
     )
 
-    parser = argparse.ArgumentParser(description="Fetch tafsir text from quran.com")
+    parser = argparse.ArgumentParser(description="Fetch tafsir text from data.quran.com")
     parser.add_argument(
         '--output',
         default='quran/corpus_extraction/tafsir/tafsir_text_db.json',

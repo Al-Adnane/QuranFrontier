@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core import open_problems as op
-from cqrf.core import word_combinatorics as wc
+from research.cqrf.core import open_problems as op
+from research.cqrf.core import word_combinatorics as wc
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
@@ -105,7 +105,7 @@ def test_scan_entries_are_classified_and_honest():
     for e in op.SCAN_ENTRIES:
         if e["probe"]:
             mod, _, fn = e["probe"].partition(".")
-            assert hasattr(__import__(f"cqrf.core.{mod}", fromlist=[fn]), fn), e["probe"]
+            assert hasattr(__import__(f"research.cqrf.core.{mod}", fromlist=[fn]), fn), e["probe"]
 
 
 def test_shipped_report_carries_the_scan():

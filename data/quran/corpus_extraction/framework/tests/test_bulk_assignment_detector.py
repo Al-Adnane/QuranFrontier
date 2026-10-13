@@ -15,7 +15,7 @@ _ROOT = Path(__file__).resolve().parents[5]  # project root
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from quran.corpus_extraction.framework.bulk_assignment_detector import (
+from data.quran.corpus_extraction.framework.bulk_assignment_detector import (
     BulkAssignmentDetector,
 )
 

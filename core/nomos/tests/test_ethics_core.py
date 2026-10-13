@@ -15,7 +15,7 @@ if _ROOT not in sys.path:
 
 import pytest
 
-from nomos.applications.ethics_core import EthicsCore, EthicsReport, TraditionAnalysis
+from core.nomos.applications.ethics_core import EthicsCore, EthicsReport, TraditionAnalysis
 
 
 # ── Fixtures ────────────────────────────────────────────────────────────────

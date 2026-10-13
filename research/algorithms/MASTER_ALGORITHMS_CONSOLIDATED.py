@@ -215,7 +215,7 @@ class Zakat:
     Source: Quran 9:103, Hadith & Scholarly Consensus
     """
     kind = "RULE"
-    source = "Quran 9:103; nisab/rate from hadith consensus"
+    source = "Quran 9:103; nisab/rate from core.hadith consensus"
 
     @staticmethod
     def _gini(values: List[float]) -> float:

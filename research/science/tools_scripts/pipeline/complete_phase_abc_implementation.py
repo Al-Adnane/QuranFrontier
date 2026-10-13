@@ -79,8 +79,8 @@ class PhaseAQuickWins:
                 
                 # Fix relative imports
                 content = content.replace(
-                    'from quran.corpus_extraction',
-                    'from quran.corpus_extraction'
+                    'from data.quran.corpus_extraction',
+                    'from data.quran.corpus_extraction'
                 )
                 
                 # Add sys.path configuration if needed

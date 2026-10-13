@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.qiraat_analyzer import QiraatAnalyzer
+from data.quran.corpus_extraction.ontology.qiraat_analyzer import QiraatAnalyzer
 
 
 class TestQiraatAnalyzer:

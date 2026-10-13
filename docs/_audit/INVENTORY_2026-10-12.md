@@ -73,7 +73,7 @@ text only.
 
 ### 4. Duplicates removed
 
-- `outputs/` — unreferenced; a 36 MB byte-identical copy of `tools/artifacts/reports/` plus four
+- `outputs/` — unreferenced; a 36 MB byte-identical copy of `research/science/artifacts/reports/` plus four
   empty dirs. Archived.
 - `products/physical` — byte-identical to `physical_products`. Archived.
 - 147 `_archive/` dirs byte-identical to a live dir → deleted (1.6 GB, mostly a
@@ -116,5 +116,5 @@ References updated in `nomos/deployment/validate-phase3-setup.sh`,
   decision.
 - `_archive/` (79 MB) keeps the templated `QSM` skeletons and the unique parts of
   the abandoned reorg snapshot.
-- `STRUCTURE.md`, `docs/AUDIT_REPORT.md` and the generated `tools/artifacts/reports/*.md` may
-  cite pre-move paths; `tools/artifacts/reports/` regenerates.
+- `STRUCTURE.md`, `docs/AUDIT_REPORT.md` and the generated `research/science/artifacts/reports/*.md` may
+  cite pre-move paths; `research/science/artifacts/reports/` regenerates.

@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-from quran.corpus_extraction.lookup_generator import (
+from data.quran.corpus_extraction.lookup_generator import (
     generate_lookup_tables,
     verify_lookups,
     get_extractor_tier

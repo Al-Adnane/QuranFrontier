@@ -19,9 +19,9 @@ its letter composition. On top of that every layer is computed:
 
 and a composed understanding operator U_i = mean z-score over the layer features.
 
-Data: real text/tafsir from ``tools/artifacts/output/qurancom_surah_<n>.json`` (Quran.com);
+Data: real text/tafsir from ``research/science/artifacts/output/qurancom_surah_<n>.json`` (Quran.com);
 morphology, fields, clusters, qiraat, asbab and hadith links from the repository.
-Emits ``tools/artifacts/output/SURAH_<n>_MODEL.tex``.
+Emits ``research/science/artifacts/output/SURAH_<n>_MODEL.tex``.
 """
 
 from __future__ import annotations
@@ -44,8 +44,8 @@ from research.math_framework.quran.alphabet import (  # noqa: E402
     normalize_to_alphabet,
 )
 
-_OUT = _ROOT / "output"
-_CORPUS = _ROOT / "corpus"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_CORPUS = _ROOT / "data" / "corpus"
 
 # Abjad value vector A, ordered by SIGMA28 -- the numeric identity of each letter.
 A_VEC = [ABJAD_VALUES[c] for c in SIGMA28]
@@ -97,7 +97,7 @@ def gather(surah: int):
     qiraat = {k: len(v.get("variants") or {}) for k, v in
               (_load(_CORPUS / "qiraat_variants_selected.json").get("variants") or {}).items()}
     asbab = _load(_CORPUS / "asbab_corpus.json").get("entries") or {}
-    v2h = _load(_ROOT / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
+    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
     links = {k: (len(v) if isinstance(v, list) else 0) for k, v in v2h.items()}
     themes = sorted({(asbab.get(vk) or {}).get("theme", "") for vk in verses})
     tid = {t: i for i, t in enumerate(themes)}

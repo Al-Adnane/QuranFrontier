@@ -3,7 +3,7 @@
 Enhanced Mathematical Extraction from OCR Results
 Integrated with QuranFrontier Tier 1-3 Models
 
-Extracts and formalizes mathematical formulations from hadith sciences:
+Extracts and formalizes mathematical formulations from core.hadith sciences:
 - Isnad analysis (graph structures)
 - Probability/certainty grading
 - Logical operations (naskh, tarjeeh)
@@ -34,9 +34,9 @@ except ImportError:
 
 # Import from our new reasoning modules
 try:
-    from islamic.quran_core.reasoning.isnad_gnn import Narrator, NarratorReliability, IsnadChain, NarratorEdge
-    from islamic.quran_core.reasoning.deontic_verification import DeonticMode, DeonticClaim
-    from islamic.quran_core.reasoning.temporal_graph import RevelationEvent
+    from core.islamic.quran_core.reasoning.isnad_gnn import Narrator, NarratorReliability, IsnadChain, NarratorEdge
+    from core.islamic.quran_core.reasoning.deontic_verification import DeonticMode, DeonticClaim
+    from core.islamic.quran_core.reasoning.temporal_graph import RevelationEvent
     HAS_REASONING = True
 except ImportError:
     HAS_REASONING = False

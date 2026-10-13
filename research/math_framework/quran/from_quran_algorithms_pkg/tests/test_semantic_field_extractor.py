@@ -13,7 +13,7 @@ import pytest
 # Ensure the algorithms package is importable when running from repo root
 sys.path.insert(0, '/Users/mac/Desktop/QuranFrontier')
 
-from quran.algorithms.semantic_field_extractor import (
+from data.quran.algorithms.semantic_field_extractor import (
     SemanticField,
     SemanticFieldExtractor,
 )

@@ -5,8 +5,8 @@ Uses mocked Neo4j operations.
 """
 
 import pytest
-from quran.graph.neo4j_client import Neo4jClient
-from quran.graph.data_loader import load_all_lookup_tables_to_neo4j
+from data.quran.graph.neo4j_client import Neo4jClient
+from data.quran.graph.data_loader import load_all_lookup_tables_to_neo4j
 
 
 class TestDataLoader:

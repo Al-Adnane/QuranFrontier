@@ -4,7 +4,7 @@ Wraps NOMOS product consultations with multi-tradition perspective,
 enriching outputs with comparative views from world traditions.
 
 Usage:
-    from nomos.applications.tradition_aware_wrapper import TraditionAwareWrapper
+    from core.nomos.applications.tradition_aware_wrapper import TraditionAwareWrapper
 
     wrapper = TraditionAwareWrapper()
 
@@ -261,7 +261,7 @@ class TraditionAwareWrapper:
         """Lazily load the traditions registry."""
         if not self._registry_loaded:
             try:
-                from islamic.traditions.traditions_registry import TraditionsRegistry
+                from core.islamic.traditions.traditions_registry import TraditionsRegistry
                 self._registry = TraditionsRegistry()
             except Exception:
                 self._registry = None

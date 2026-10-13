@@ -1,11 +1,11 @@
 """Unit tests for fiqh modules."""
 import pytest
 from fractions import Fraction
-from islamic.qf_core.fiqh.faraid import Faraid, Estate
-from islamic.qf_core.fiqh.kaffara import Kaffara
-from islamic.qf_core.fiqh.gharar import Gharar
-from islamic.qf_core.fiqh.zakat import Zakat
-from islamic.qf_core.fiqh.rahn import Rahn
+from core.islamic.qf_core.fiqh.faraid import Faraid, Estate
+from core.islamic.qf_core.fiqh.kaffara import Kaffara
+from core.islamic.qf_core.fiqh.gharar import Gharar
+from core.islamic.qf_core.fiqh.zakat import Zakat
+from core.islamic.qf_core.fiqh.rahn import Rahn
 
 
 class TestFaraid:

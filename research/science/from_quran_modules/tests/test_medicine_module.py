@@ -9,7 +9,7 @@ Islamic framework ONLY - no modern pathophysiology.
 """
 
 import pytest
-from quran.science_modules.medicine_module import MedicineModule
+from data.quran.science_modules.medicine_module import MedicineModule
 
 
 class TestMedicineModuleBasics:

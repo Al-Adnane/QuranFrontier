@@ -15,7 +15,7 @@ import sys
 import os
 from typing import Any, Dict, List, Optional, Tuple
 
-from nomos.interfaces.protocols import TraditionAdapter
+from core.nomos.interfaces.protocols import TraditionAdapter
 
 # Wire to quran_core (sibling directory)
 _QURAN_CORE = os.path.join(

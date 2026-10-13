@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.botany_extractor import BotanyExtractor
+from data.quran.corpus_extraction.ontology.botany_extractor import BotanyExtractor
 
 
 class TestBotanyExtractor:

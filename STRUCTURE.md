@@ -79,7 +79,7 @@ What each top-level entry is, and whether it is real value or quarantined noise.
 | `infra/embeddings/`, `infra/etl/`, `infra/integrity/`, `infra/verification/`, `research/science/uccl/` | code | Embedding, pipeline, integrity, verification, and the UCCL neuro-symbolic model. |
 | `deliverable/physical_products/` | design | Hardware/product concepts (dhikr ring, e-ink mushaf, …). |
 | `docs/` | docs | The repo's top-level `.md` reports only (`MATHEMATICAL_FRAMEWORK.md`, `AUDIT_REPORT.md`, `IDEA_SCAN.md`, `MATH_FRAMEWORK_CORPUS.md`, `scan_novel_frameworks.md`). |
-| `tools/artifacts/reports/` | generated | Generated deliverables: math ledgers (`Math_Ledger.*`, `Math_Content_Map.json`, `Semantic_Ledger.json`, `Exhaustive_Inventory.json`) and every rendered `.md`/`.pdf`/`.html`/`.tex`. Regenerate with `research/science/math_ledger/`, `research/science/math_content/`, `research/science/unified_model/`. |
+| `research/science/artifacts/reports/` | generated | Generated deliverables: math ledgers (`Math_Ledger.*`, `Math_Content_Map.json`, `Semantic_Ledger.json`, `Exhaustive_Inventory.json`) and every rendered `.md`/`.pdf`/`.html`/`.tex`. Regenerate with `research/science/math_ledger/`, `research/science/math_content/`, `research/science/unified_model/`. |
 | `tools/scripts/` | code | One-off generators with no importers: `make_*`, `generate_*`, `verify_qsm_completion.sh`, plus `pipeline/` (the 23 corpus/QA/validation pipeline scripts formerly misfiled under `docs/`). |
 | `tests/` | code | Top-level integration tests. |
 | `infra/deploy/huggingface_space/`, `deliverable/apps/demo/`, `infra/deploy/kubernetes/` | deploy | Packaging / deployment support. |

@@ -3,8 +3,8 @@
 Exports main API application and models for use in other modules.
 """
 
-from quran.api.extractors_main import app
-from quran.api.models import (
+from data.quran.api.extractors_main import app
+from data.quran.api.models import (
     ExtractionRequest,
     ExtractionResult,
     ExtractionResponse,

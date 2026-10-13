@@ -1,5 +1,5 @@
 import pytest
-from nomos.core.traditions_adapter import TraditionsAdapter
+from core.nomos.core.traditions_adapter import TraditionsAdapter
 
 
 class TestTraditionsAdapter:

@@ -8,7 +8,7 @@ Task 5.2: Verify that all 5 science modules are:
 """
 
 import pytest
-from quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
+from data.quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
 
 
 class TestScienceModulesRegistration:

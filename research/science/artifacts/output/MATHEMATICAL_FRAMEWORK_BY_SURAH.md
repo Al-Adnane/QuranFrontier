@@ -192,7 +192,7 @@ Each statement below is an additive identity or a range that the generated frame
 
 **Remark 2.9 (Declared vs. computed totals).** `islamic/quran_core/src/data/quran_metadata.py` declares `TOTAL_WORDS = 77,430` and `TOTAL_LETTERS = 323,671`. Under Definitions 0.2-0.3 this run measures `W = 77,647` words and `L = 325,386` letters. The gap is a *convention* gap (tokenization and alef/hamza normalization), not a data gap: the same 6,236 ayahs are used by both. Every share in L7 uses the measured `W` and `L` so that Theorem 2.4 holds exactly; both figures are recorded here so the discrepancy is visible rather than hidden.
 
-**Remark 2.10 (Reproducibility).** Re-running `python3 -m math_framework.quran.generate` on the same corpus reproduces Sections 2 and 3 byte for byte; the only variable input is the generation timestamp written into `tools/artifacts/output/index.json`.
+**Remark 2.10 (Reproducibility).** Re-running `python3 -m math_framework.quran.generate` on the same corpus reproduces Sections 2 and 3 byte for byte; the only variable input is the generation timestamp written into `research/science/artifacts/output/index.json`.
 
 
 

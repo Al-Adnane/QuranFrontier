@@ -17,7 +17,7 @@ from .constitution import (
     tier_of,
     FORBIDDEN_KEYS,
 )
-from cqrf.core.guardrails import (canonical_key, FORBIDDEN_EQUALITY_CLAIMS,
+from research.cqrf.core.guardrails import (canonical_key, FORBIDDEN_EQUALITY_CLAIMS,
                                     COMPACT_FORBIDDEN)
 from .ontology import ClassicalOntology
 

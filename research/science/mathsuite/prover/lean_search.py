@@ -10,14 +10,14 @@ from typing import Dict, List
 from .mcts import MCTSProofSearch
 from .lean_bridge import check_lean_snippet, LEAN_AVAILABLE
 from research.science.mathsuite.frontier.additive import r3_bruteforce  # noqa (keeps additive instrument in scope)
-from cqrf.core.abjad import ABJAD_MASHRIQI
+from research.cqrf.core.abjad import ABJAD_MASHRIQI
 
 VALS = sorted(ABJAD_MASHRIQI.values())
 SUMS = {a + b for a in VALS for b in VALS}
 
 
 def _lean_table() -> str:
-    from cqrf.core.normalizer import ARABIC_ALPHABET_28
+    from research.cqrf.core.normalizer import ARABIC_ALPHABET_28
     vals = [ABJAD_MASHRIQI[c] for c in ARABIC_ALPHABET_28]
     rows = []
     for i in range(0, 28, 7):

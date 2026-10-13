@@ -31,7 +31,7 @@ def test_ehrhart_scaling():
 
 
 def test_spectral_uniform_pairs():
-    from cqrf.core.normalizer import ARABIC_ALPHABET_28 as SIGMA28
+    from research.cqrf.core.normalizer import ARABIC_ALPHABET_28 as SIGMA28
     seq = [a + b for a in SIGMA28 for b in SIGMA28]
     r = corpus_spectral(["".join(seq)])
     assert abs(r["entropy_rate_bits"] - r["log2_28"]) < 1e-3   # uniform => max entropy
@@ -54,7 +54,7 @@ def test_ph_clusters():
 
 
 def test_guardrail_camelcase_blocked():
-    from cqrf.core.guardrails import assert_epistemologically_safe, EpistemologicalViolationError
+    from research.cqrf.core.guardrails import assert_epistemologically_safe, EpistemologicalViolationError
     import pytest
     with pytest.raises(EpistemologicalViolationError):
         assert_epistemologically_safe({"divineIntent": 1, "ok_field": 2})
@@ -63,7 +63,7 @@ def test_guardrail_camelcase_blocked():
 
 def test_guardrail_v5_canon_merge():
     """Downloads-scan merge: compact evasions + equality-claim category blocked."""
-    from cqrf.core.guardrails import assert_epistemologically_safe, EpistemologicalViolationError
+    from research.cqrf.core.guardrails import assert_epistemologically_safe, EpistemologicalViolationError
     import pytest
     for k in ("miracleProbability", "faithScore", "karamaScore", "hukmDerived",
               "theologicalRank", "s_equals_meaning", "abjadMeans",

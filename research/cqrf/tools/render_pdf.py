@@ -7,7 +7,7 @@ model ledger — instead of a second, drifting copy of the model living in a JSO
 
     python3 -m cqrf.tools.render_pdf 2 1 10
 
-Writes ``tools/artifacts/output/CQRF_BAQARAH_2_1-10.pdf`` (LaTeX intermediate kept alongside).
+Writes ``research/science/artifacts/output/CQRF_BAQARAH_2_1-10.pdf`` (LaTeX intermediate kept alongside).
 """
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ _ROOT = Path(__file__).resolve().parents[2]
 _OUT = _ROOT / "output"
 DATA = _ROOT / "cqrf" / "data"
 
-from cqrf.core.model import DISCIPLINES, SCOPE_NOTICE   # noqa: E402
-from cqrf.tools.build_corpus import _EDITIONS           # noqa: E402
+from research.cqrf.core.model import DISCIPLINES, SCOPE_NOTICE   # noqa: E402
+from research.cqrf.tools.build_corpus import _EDITIONS           # noqa: E402
 
 _ESC = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
         "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}",

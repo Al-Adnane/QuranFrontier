@@ -1,10 +1,10 @@
 """Unit tests for practice modules."""
 import pytest
-from islamic.qf_core.practice.qibla import Qibla
-from islamic.qf_core.practice.tajweed import TajweedNoonSakin
-from islamic.qf_core.practice.crowd import HajjCrowd
-from islamic.qf_core.practice.adhan import AdhanCoverage
-from islamic.qf_core.practice.fasting import FastingMetabolism
+from core.islamic.qf_core.practice.qibla import Qibla
+from core.islamic.qf_core.practice.tajweed import TajweedNoonSakin
+from core.islamic.qf_core.practice.crowd import HajjCrowd
+from core.islamic.qf_core.practice.adhan import AdhanCoverage
+from core.islamic.qf_core.practice.fasting import FastingMetabolism
 
 
 class TestQibla:

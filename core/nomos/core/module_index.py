@@ -7,7 +7,7 @@ from quran, hadith, science, and traditions.
 from typing import Dict, List, Optional
 import importlib.util
 import os
-from nomos.registry.module_registry import ModuleRegistry
+from core.nomos.registry.module_registry import ModuleRegistry
 
 
 class ModuleIndex:

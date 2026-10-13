@@ -17,12 +17,12 @@ from datetime import datetime
 # Add parent directory to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
-from quran.corpus_extraction.infrastructure.redis_manager import CheckpointManager
-from quran.corpus_extraction.extraction.verse_extractor import VerseExtractor
-from quran.corpus_extraction.extraction.verse_mapping import VerseMapper
-from quran.corpus_extraction.framework.verse_coordinator import VerseExtractorCoordinator
-from quran.corpus_extraction.infrastructure.api_integration import ApiIntegrationLayer
-from quran.corpus_extraction.infrastructure.cache_layer import CacheLayer
+from data.quran.corpus_extraction.infrastructure.redis_manager import CheckpointManager
+from data.quran.corpus_extraction.extraction.verse_extractor import VerseExtractor
+from data.quran.corpus_extraction.extraction.verse_mapping import VerseMapper
+from data.quran.corpus_extraction.framework.verse_coordinator import VerseExtractorCoordinator
+from data.quran.corpus_extraction.infrastructure.api_integration import ApiIntegrationLayer
+from data.quran.corpus_extraction.infrastructure.cache_layer import CacheLayer
 
 # Configure logging
 logging.basicConfig(
@@ -67,7 +67,7 @@ class Agent31Processor:
 
         self.output_file = (
             str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/tools/artifacts/output/corpus_31.json'
+            '/quran/corpus_extraction/research/science/artifacts/output/corpus_31.json'
         )
 
         logger.info(f"Agent 31 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

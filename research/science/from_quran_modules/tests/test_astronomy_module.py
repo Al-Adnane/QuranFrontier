@@ -6,7 +6,7 @@ Islamic framework ONLY - no modern astronomy claims.
 """
 
 import pytest
-from quran.science_modules.astronomy_module import AstronomyModule
+from data.quran.science_modules.astronomy_module import AstronomyModule
 
 
 class TestAstronomyModuleBasics:

@@ -9,7 +9,7 @@ Tests verify that:
 
 import pytest
 from unittest.mock import Mock, patch, MagicMock
-from quran.corpus_extraction.ansari_validator import (
+from data.quran.corpus_extraction.ansari_validator import (
     AnsariValidator,
     validate_extraction_with_ansari
 )

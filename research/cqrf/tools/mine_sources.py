@@ -17,8 +17,8 @@ _ROOT = Path(__file__).resolve().parents[2]
 _DATA = _ROOT / "cqrf" / "data"
 _OUT = _ROOT / "output"
 
-from cqrf.core import concordance_roots as cr   # noqa: E402
-from cqrf.core import crossrefs as xr            # noqa: E402
+from research.cqrf.core import concordance_roots as cr   # noqa: E402
+from research.cqrf.core import crossrefs as xr            # noqa: E402
 
 
 def _degrees(graph: dict) -> dict:

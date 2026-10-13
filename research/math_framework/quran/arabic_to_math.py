@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Translate a surah from Arabic into mathematics, layer by layer, in one document.
 
-Produces ``tools/artifacts/output/SURAH_<n>_ARABIC_TO_MATH.tex``:
+Produces ``research/science/artifacts/output/SURAH_<n>_ARABIC_TO_MATH.tex``:
 
   Part I   the translation grammar -- every layer as a map, with its formula
   Part II  the per-ayah translation -- the Arabic script of each ayah next to
@@ -27,8 +27,8 @@ if str(_ROOT) not in sys.path:
 
 from research.math_framework.quran.ayah_breakdown import build_surah_ayahs  # noqa: E402
 
-_OUT = _ROOT / "output"
-_CORPUS = _ROOT / "corpus"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_CORPUS = _ROOT / "data" / "corpus"
 _FONT_DIR = "/System/Library/Fonts/Supplemental"
 _FONT = "Damascus.ttc"
 

@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.emotional_valence_extractor import EmotionalValenceExtractor
+from data.quran.corpus_extraction.ontology.emotional_valence_extractor import EmotionalValenceExtractor
 
 
 class TestEmotionalValenceExtractor:

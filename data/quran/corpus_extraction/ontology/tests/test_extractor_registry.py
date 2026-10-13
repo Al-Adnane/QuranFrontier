@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
+from data.quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
 
 
 class TestExtractorRegistry:

@@ -18,11 +18,11 @@ Ensures:
 """
 
 import pytest
-from quran.science_modules.embryology_module import EmbryologyModule
-from quran.science_modules.botany_module import BotanyModule
-from quran.science_modules.astronomy_module import AstronomyModule
-from quran.science_modules.medicine_module import MedicineModule
-from quran.science_modules.ecology_module import EcologyModule
+from data.quran.science_modules.embryology_module import EmbryologyModule
+from data.quran.science_modules.botany_module import BotanyModule
+from data.quran.science_modules.astronomy_module import AstronomyModule
+from data.quran.science_modules.medicine_module import MedicineModule
+from data.quran.science_modules.ecology_module import EcologyModule
 
 
 class TestAllModulesPresent:

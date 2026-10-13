@@ -15,11 +15,11 @@ MANDATORY TESTS:
 """
 
 import pytest
-from quran.corpus_extraction.ontology.science_modules.embryology_module import EmbryologyModule
-from quran.corpus_extraction.ontology.science_modules.botany_module import BotanyModule
-from quran.corpus_extraction.ontology.science_modules.medicine_module import MedicineModule
-from quran.corpus_extraction.ontology.science_modules.astronomy_module import AstronomyModule
-from quran.corpus_extraction.ontology.science_modules.ecology_module import EcologyModule
+from data.quran.corpus_extraction.ontology.science_modules.embryology_module import EmbryologyModule
+from data.quran.corpus_extraction.ontology.science_modules.botany_module import BotanyModule
+from data.quran.corpus_extraction.ontology.science_modules.medicine_module import MedicineModule
+from data.quran.corpus_extraction.ontology.science_modules.astronomy_module import AstronomyModule
+from data.quran.corpus_extraction.ontology.science_modules.ecology_module import EcologyModule
 
 
 class TestEmbryologyModule:

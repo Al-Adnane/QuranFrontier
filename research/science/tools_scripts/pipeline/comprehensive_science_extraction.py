@@ -2,7 +2,7 @@
 """
 COMPREHENSIVE MULTI-DOMAIN SCIENCE EXTRACTION
 
-Extracts ALL scientific fields from hadith corpus:
+Extracts ALL scientific fields from core.hadith corpus:
 
 PHYSICAL SCIENCES:
 1. Physics (motion, forces, cosmology, celestial mechanics)
@@ -380,7 +380,7 @@ class DomainScienceExtractor:
         self.extractions = []
     
     def extract_from_text(self, text: str, hadith_id: str) -> List[ScientificExtraction]:
-        """Extract scientific knowledge from hadith text"""
+        """Extract scientific knowledge from core.hadith text"""
         extractions = []
         
         # Check for keyword matches
@@ -450,7 +450,7 @@ class DomainScienceExtractor:
 
 class ComprehensiveScienceExtractor:
     """
-    Extract ALL scientific domains from hadith corpus
+    Extract ALL scientific domains from core.hadith corpus
     """
     
     def __init__(self, data_dir: str = 'hadith/data'):

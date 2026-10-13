@@ -57,7 +57,7 @@ def test_apfree_search_optimal_and_certified():
 
 
 def test_report_exists_and_honest():
-    p = pathlib.Path("tools/artifacts/reports/frontier_report_surah002.json")
+    p = pathlib.Path("research/science/artifacts/reports/frontier_report_surah002.json")
     assert p.exists()
     rep = json.loads(p.read_text())["frontier_report"]
     by_name = {x["name"]: x["status"] for x in rep}
@@ -77,8 +77,8 @@ def _parse_lean_table(path):
 def test_lean_tables_match_abjad_py_index_for_index():
     """The defect the suite used to miss: Lean abjadTable must equal ABJAD_MASHRIQI
     in Sigma-28 index order, not just as a set."""
-    from cqrf.core.normalizer import ARABIC_ALPHABET_28
-    from cqrf.core.abjad import ABJAD_MASHRIQI
+    from research.cqrf.core.normalizer import ARABIC_ALPHABET_28
+    from research.cqrf.core.abjad import ABJAD_MASHRIQI
     expected = [ABJAD_MASHRIQI[c] for c in ARABIC_ALPHABET_28]
     for f in ("research/science/mathsuite/lean/Sigma28Letter.lean", "research/science/mathsuite/lean/TopBoundary.lean"):
         assert _parse_lean_table(f) == expected, f
@@ -86,8 +86,8 @@ def test_lean_tables_match_abjad_py_index_for_index():
 
 def test_lean_search_template_table_matches():
     from research.science.mathsuite.prover.lean_search import _lean_table
-    from cqrf.core.normalizer import ARABIC_ALPHABET_28
-    from cqrf.core.abjad import ABJAD_MASHRIQI
+    from research.cqrf.core.normalizer import ARABIC_ALPHABET_28
+    from research.cqrf.core.abjad import ABJAD_MASHRIQI
     import re
     vals = [int(v) for _, v in re.findall(r"\|\s*(\d+)\s*=>\s*(\d+)", _lean_table())][:28]
     assert vals == [ABJAD_MASHRIQI[c] for c in ARABIC_ALPHABET_28]
@@ -110,8 +110,8 @@ def test_gap_law_lean_compiles():
 
 
 def test_gap_law_table_generated():
-    from cqrf.core.normalizer import ARABIC_ALPHABET_28
-    from cqrf.core.abjad import ABJAD_MASHRIQI
+    from research.cqrf.core.normalizer import ARABIC_ALPHABET_28
+    from research.cqrf.core.abjad import ABJAD_MASHRIQI
     text = pathlib.Path("research/science/mathsuite/lean/GapLaw.lean").read_text()
     import re
     vals = [int(v) for _, v in re.findall(r"\|\s*(\d+)\s*=>\s*(\d+)", text)][:28]
@@ -159,13 +159,13 @@ def test_ontology_maxsat():
 def test_report_anchors():
     import hashlib
     import json
-    from cqrf.core.normalizer import normalize_sigma28
+    from research.cqrf.core.normalizer import normalize_sigma28
     rep = {x["name"]: x for x in
-           json.loads(pathlib.Path("tools/artifacts/reports/frontier_report_surah002.json").read_text())["frontier_report"]}
+           json.loads(pathlib.Path("research/science/artifacts/reports/frontier_report_surah002.json").read_text())["frontier_report"]}
     assert rep["anchor_sha256_sur286"]["n"] == 286
     assert rep["anchor_sha256_sur286"]["distinct"] == 284
     assert ["2:47", "2:122"] in rep["anchor_sha256_sur286"]["duplicate_pairs"]
-    d = json.loads(pathlib.Path("cqrf/data/surah_002_1_286_cqrf.json").read_text())
+    d = json.loads(pathlib.Path("research/cqrf/data/surah_002_1_286_cqrf.json").read_text())
     t0 = d["records"][0]["level1_textualFoundation"]["textUthmani"]
     assert rep["anchor_sha256_sur286"]["head"] == hashlib.sha256(
         normalize_sigma28(t0).encode("utf-8")).hexdigest()

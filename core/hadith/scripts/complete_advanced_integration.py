@@ -149,7 +149,7 @@ class TopologicalHadithAnalysis:
         self.betti_numbers = {}
     
     def build_point_cloud(self, hadith_features: List[np.ndarray]):
-        """Build point cloud from hadith feature vectors"""
+        """Build point cloud from core.hadith feature vectors"""
         self.point_cloud = np.array(hadith_features)
         logger.info(f"Point cloud built: {self.point_cloud.shape}")
     
@@ -610,7 +610,7 @@ class CompleteAdvancedIntegration:
         """Run neural network analysis"""
         logger.info("Running neural network analysis...")
         
-        # Extract features from hadith data
+        # Extract features from core.hadith data
         features = []
         labels = []
         
@@ -653,7 +653,7 @@ class CompleteAdvancedIntegration:
         """Run topological data analysis"""
         logger.info("Running topological analysis...")
         
-        # Build point cloud from hadith features
+        # Build point cloud from core.hadith features
         features = []
         for hadith in hadith_data[:100]:
             feature_vector = np.random.randn(10)  # In production, extract real features

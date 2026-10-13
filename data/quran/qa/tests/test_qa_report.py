@@ -17,7 +17,7 @@ from datetime import datetime
 # Add parent directories to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 
-from quran.qa.qa_report import QAReport
+from data.quran.qa.qa_report import QAReport
 
 
 class TestQAReportInitialization:

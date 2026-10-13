@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Dict
 
 _ROOT = Path(__file__).resolve().parents[3]
-TXT = _ROOT / "quran" / "The Study Quran.txt"
+TXT = _ROOT / "data" / "quran" / "The Study Quran.txt"
 
 # The ebook renders Arabic verse-end marks as stray glyphs; these are the
 # separators observed between verses (isolated single characters).

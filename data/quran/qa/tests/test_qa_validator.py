@@ -16,7 +16,7 @@ from typing import Dict, List, Any
 # Add parent directories to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 
-from quran.qa.qa_validator import QAValidator
+from data.quran.qa.qa_validator import QAValidator
 
 
 class TestQAValidatorInitialization:

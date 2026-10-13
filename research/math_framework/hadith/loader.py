@@ -21,7 +21,7 @@ from typing import Dict, List, Optional
 
 # research/math_framework/hadith/loader.py -> parents[3] == repo root, data lives in <root>/hadith
 _ROOT = Path(__file__).resolve().parents[3]
-_HADITH_DIR = _ROOT / "hadith"
+_HADITH_DIR = _ROOT / "core" / "hadith"
 _CORPUS_PATH = _HADITH_DIR / "corpus" / "normalized_hadith.json"
 
 

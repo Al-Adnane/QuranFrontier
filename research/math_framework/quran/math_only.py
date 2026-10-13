@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """A purely mathematical rendering of a surah -- no English, no Arabic.
 
-Emits ``tools/artifacts/output/SURAH_<n>_MATH_ONLY.tex``: the surah as a symbolic object whose
+Emits ``research/science/artifacts/output/SURAH_<n>_MATH_ONLY.tex``: the surah as a symbolic object whose
 layers of understanding are declared as maps and realised, per ayah, in numbers
 and index sets only.
 
@@ -33,8 +33,8 @@ if str(_ROOT) not in sys.path:
 
 from research.math_framework.quran.ayah_breakdown import build_surah_ayahs  # noqa: E402
 
-_OUT = _ROOT / "output"
-_CORPUS = _ROOT / "corpus"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_CORPUS = _ROOT / "data" / "corpus"
 
 
 def _load(p: Path):
@@ -67,7 +67,7 @@ def gather(surah: int):
                     seen_f[vk].add(g)
                     fields[vk].append(g)
 
-    v2h = _load(_ROOT / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
+    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
     links = {k: (len(v) if isinstance(v, list) else 0)
              for k, v in v2h.items() if k.startswith(f"{surah}:")}
 

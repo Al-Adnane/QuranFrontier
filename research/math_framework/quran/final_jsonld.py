@@ -12,7 +12,7 @@ Measured fields are recomputed here; embedding values come from the real model
 (E_{2,1} is a measured weak outlier). The 2:6 modal formula is corrected
 (Warned OR not-Warned -> not-Believes, not the unsatisfiable equiv).
 
-Writes tools/artifacts/output/BAQARAH_2_1-10.jsonld
+Writes research/science/artifacts/output/BAQARAH_2_1-10.jsonld
 """
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ _ROOT = Path(__file__).resolve().parents[3]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-_OUT = _ROOT / "output"
-_CORPUS = _ROOT / "corpus"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_CORPUS = _ROOT / "data" / "corpus"
 
 # ---- authored readings (tier: authored) ----
 AUTHORED = {

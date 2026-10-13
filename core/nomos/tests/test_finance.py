@@ -9,7 +9,7 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 import pytest
-from nomos.applications.finance import FinanceScreener, FinanceReport
+from core.nomos.applications.finance import FinanceScreener, FinanceReport
 
 
 class TestFinanceScreener:

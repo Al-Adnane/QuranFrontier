@@ -3,7 +3,7 @@
 """Render the per-ayah breakdown of a surah to a LaTeX document (then PDF).
 
 Reads the per-ayah records from :mod:`math_framework.quran.ayah_breakdown`
-and writes ``tools/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.tex``: a landscape long table of
+and writes ``research/science/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.tex``: a landscape long table of
 every numeric layer per ayah, plus a portrait table of the asbab period/theme,
 plus the meanings.
 
@@ -28,7 +28,7 @@ from research.math_framework.quran.ayah_breakdown import (  # noqa: E402
     summarise,
 )
 
-_OUT = _ROOT / "output"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
 
 _PUNCT = {
     "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
@@ -149,7 +149,7 @@ def main(surah: int = 2) -> None:
     # surah name from chapter metadata
     import json
     chapters = {c["number"]: c for c in json.loads(
-        (_ROOT / "corpus" / "chapters.json").read_text(encoding="utf-8"))}
+        (_ROOT / "data" / "corpus" / "chapters.json").read_text(encoding="utf-8"))}
     name_en = chapters[surah].get("name_en", "")
     tex = render(records, surah, name_en)
     path = _OUT / f"SURAH_{surah:03d}_AYAH_BREAKDOWN.tex"

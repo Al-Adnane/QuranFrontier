@@ -15,10 +15,10 @@ from typing import Optional, Dict, Any
 import logging
 import json
 
-from quran.corpus_extraction.framework.verse_coordinator import VerseExtractorCoordinator
-from quran.corpus_extraction.infrastructure.api_integration import ApiIntegrationLayer
-from quran.corpus_extraction.infrastructure.cache_layer import CacheLayer
-from quran.corpus_extraction.schema.data_models import VerseExtraction
+from data.quran.corpus_extraction.framework.verse_coordinator import VerseExtractorCoordinator
+from data.quran.corpus_extraction.infrastructure.api_integration import ApiIntegrationLayer
+from data.quran.corpus_extraction.infrastructure.cache_layer import CacheLayer
+from data.quran.corpus_extraction.schema.data_models import VerseExtraction
 
 logger = logging.getLogger(__name__)
 

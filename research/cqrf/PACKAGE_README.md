@@ -27,11 +27,11 @@ here:
 | `data/formalization.json` + `data/smt/*.smt2` | **formal verification**: 4 SMT-LIB2 queries, re-dischargeable with any solver |
 | `data/source_mining.json` | **the tradition's cross-reference graph** (2,750 edges mined from the commentary) + a **root concordance** (1,642 roots) |
 | `data/dimension_matrix.json` | **every dimension** (18 declared: 12 with data, 6 named absent) as a verse × dimension multiplex |
-| `tools/artifacts/output/tafsir_spans_*.json` | **verbatim** classical commentary with locators and SHA-256 |
-| `tools/artifacts/output/qurancom_morphology_*.json` | word-level morphology (root, lemma, POS) |
-| `tools/artifacts/output/quranai_grounding_rules.md` | the source API's own grounding rules, stored verbatim |
-| `tools/artifacts/output/CQRF_v5_BAQARAH_002_1-10.pdf` | the rendered index for al-Baqarah 2:1–10 |
-| `corpus/`, `tools/artifacts/output/*.json` | the **build inputs**, at the paths the builder expects — so an extracted package can REBUILD, not merely be read |
+| `research/science/artifacts/output/tafsir_spans_*.json` | **verbatim** classical commentary with locators and SHA-256 |
+| `research/science/artifacts/output/qurancom_morphology_*.json` | word-level morphology (root, lemma, POS) |
+| `research/science/artifacts/output/quranai_grounding_rules.md` | the source API's own grounding rules, stored verbatim |
+| `research/science/artifacts/output/CQRF_v5_BAQARAH_002_1-10.pdf` | the rendered index for al-Baqarah 2:1–10 |
+| `corpus/`, `research/science/artifacts/output/*.json` | the **build inputs**, at the paths the builder expects — so an extracted package can REBUILD, not merely be read |
 | `MANIFEST.json` | every file with size and SHA-256 |
 
 ## The layers actually implemented

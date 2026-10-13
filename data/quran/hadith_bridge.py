@@ -8,7 +8,7 @@ Strategy:
 3. Authentication grading: source-based grade assignment (Bukhari/Muslim = Sahih, etc.)
 
 Usage:
-    from quran.hadith_bridge import HadithBridge
+    from data.quran.hadith_bridge import HadithBridge
 
     bridge = HadithBridge()
     hadiths = bridge.get_hadiths_for_verse("2:183")
@@ -157,7 +157,7 @@ def _verse_ref_to_key(verse_ref: str) -> Optional[str]:
 
 
 def _extract_topics(hadith_text: str) -> List[str]:
-    """Extract Quranic topic keywords from hadith text (Arabic or English)."""
+    """Extract Quranic topic keywords from core.hadith text (Arabic or English)."""
     text_lower = hadith_text.lower()
     matched_topics = []
     for topic in _TOPIC_VERSE_MAP:

@@ -8,7 +8,7 @@ Islamic framework ONLY - no modern environmental science.
 """
 
 import pytest
-from quran.science_modules.ecology_module import EcologyModule
+from data.quran.science_modules.ecology_module import EcologyModule
 
 
 class TestEcologyModuleBasics:

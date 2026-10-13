@@ -24,7 +24,7 @@ try:
 except ImportError:
     NEO4J_AVAILABLE = False
 
-from quran.neo4j.graph_schema import (
+from data.quran.neo4j.graph_schema import (
     NodeType,
     RelationshipType,
     VerseNodeProperties,

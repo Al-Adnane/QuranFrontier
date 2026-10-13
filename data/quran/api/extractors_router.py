@@ -8,13 +8,13 @@ from typing import List, Optional
 
 from fastapi import APIRouter, HTTPException, Query
 
-from quran.api.models import (
+from data.quran.api.models import (
     ExtractionResponse,
     ExtractionResult,
     ExtractorInfo,
     ExtractorListResponse,
 )
-from quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
+from data.quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
 
 # Global registry instance
 registry = ExtractorRegistry()

@@ -14,12 +14,12 @@ pipeline for a single verse. This is the final Phase 2 task that coordinates:
 from typing import Dict, Optional
 import logging
 
-from quran.corpus_extraction.framework.domain_analyzer import DomainAnalyzer
-from quran.corpus_extraction.framework.tafsir_consolidator import TafsirConsolidator
-from quran.corpus_extraction.framework.asbab_mapper import AsbabAlNuzulMapper
-from quran.corpus_extraction.framework.semantic_analyzer import SemanticFieldAnalyzer
-from quran.corpus_extraction.infrastructure.verification_pipeline import VerificationPipeline
-from quran.corpus_extraction.schema.data_models import VerseExtraction
+from data.quran.corpus_extraction.framework.domain_analyzer import DomainAnalyzer
+from data.quran.corpus_extraction.framework.tafsir_consolidator import TafsirConsolidator
+from data.quran.corpus_extraction.framework.asbab_mapper import AsbabAlNuzulMapper
+from data.quran.corpus_extraction.framework.semantic_analyzer import SemanticFieldAnalyzer
+from data.quran.corpus_extraction.infrastructure.verification_pipeline import VerificationPipeline
+from data.quran.corpus_extraction.schema.data_models import VerseExtraction
 
 logger = logging.getLogger(__name__)
 

@@ -15,7 +15,7 @@ class ApiIntegrationLayer:
         self.request_count = 0
 
     def get_verse_from_quran(self, surah: int, ayah: int) -> Optional[Dict[str, Any]]:
-        """Retrieve verse from quran.com API"""
+        """Retrieve verse from data.quran.com API"""
         self._check_rate_limit()
         try:
             endpoint = f"{self.quran_base}/verses/by_key/{surah}:{ayah}"

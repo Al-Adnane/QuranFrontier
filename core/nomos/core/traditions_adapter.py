@@ -1,6 +1,6 @@
 from typing import Dict, List, Any, Optional
-from nomos.core.module_index import ModuleIndex
-from nomos.core.query_router import QueryRouter
+from core.nomos.core.module_index import ModuleIndex
+from core.nomos.core.query_router import QueryRouter
 
 
 class TraditionsAdapter:

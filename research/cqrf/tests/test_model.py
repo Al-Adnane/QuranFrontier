@@ -10,10 +10,10 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core import model as M
-from cqrf.core.abjad import calculate_abjad
-from cqrf.core.guardrails import EpistemologicalViolationError
-from cqrf.core.normalizer import count_letters_sigma28
+from research.cqrf.core import model as M
+from research.cqrf.core.abjad import calculate_abjad
+from research.cqrf.core.guardrails import EpistemologicalViolationError
+from research.cqrf.core.normalizer import count_letters_sigma28
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "surah_002_1_286_cqrf.json"
 
@@ -242,7 +242,7 @@ def test_P10_refuted_unconditional_injectivity_is_false():
 def test_P10_corrected_characterisation_holds():
     """deck determines w  <=>  the n-gram multigraph has a UNIQUE Eulerian path."""
     import itertools
-    from cqrf.core.model import eulerian_path_count as ec
+    from research.cqrf.core.model import eulerian_path_count as ec
 
     def deck(w, n):
         import collections
@@ -267,7 +267,7 @@ def test_P10_corrected_characterisation_holds():
 
 
 def test_P10_corrected_sufficient_condition_and_reversal():
-    from cqrf.core.model import eulerian_path_count as ec, deck_determines_word as dd
+    from research.cqrf.core.model import eulerian_path_count as ec, deck_determines_word as dd
     # all n-grams distinct  =>  determined
     assert dd("abcd", 2) is True
     assert dd("abcabcabc", 3) is True

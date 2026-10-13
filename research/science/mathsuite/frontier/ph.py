@@ -45,7 +45,7 @@ def vr_persistence(dist: Callable[[int, int], float], n: int) -> Dict[str, Any]:
 
 
 def bigram_jaccard_dist(u: str, v: str) -> float:
-    from cqrf.core.normalizer import normalize_sigma28
+    from research.cqrf.core.normalizer import normalize_sigma28
     from collections import Counter
     nu, nv = normalize_sigma28(u), normalize_sigma28(v)
     bu = Counter(nu[i:i + 2] for i in range(max(0, len(nu) - 1)))

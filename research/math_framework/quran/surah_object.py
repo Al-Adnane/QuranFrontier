@@ -18,7 +18,7 @@ with its real mathematical content (no statistics table):
   exegesis  tau = real Ibn Kathir length (Quran.com)
   intertext lambda
 
-Emits ``tools/artifacts/output/SURAH_<n>_OBJECT.tex``. Real data throughout.
+Emits ``research/science/artifacts/output/SURAH_<n>_OBJECT.tex``. Real data throughout.
 """
 
 from __future__ import annotations
@@ -39,8 +39,8 @@ from research.math_framework.quran.alphabet import (  # noqa: E402
     ABJAD_VALUES, SIGMA28, normalize_to_alphabet,
 )
 
-_OUT = _ROOT / "output"
-_CORPUS = _ROOT / "corpus"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_CORPUS = _ROOT / "data" / "corpus"
 A = [ABJAD_VALUES[c] for c in SIGMA28]
 _IDX = {c: j for j, c in enumerate(SIGMA28)}
 POSMAP = {"noun": 0, "verb": 1, "particle": 2}
@@ -74,7 +74,7 @@ def gather(surah: int):
     l = [sum(x) for x in v]
     alpha = [sum(A[j] * x[j] for j in range(28)) for x in v]
     tau = [(tafsir.get(k) or {}).get("chars", 0) for k in keys]
-    v2h = _load(_ROOT / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
+    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
     lam = [(len(v2h[k]) if k in v2h and isinstance(v2h[k], list) else 0) for k in keys]
     qir = _load(_CORPUS / "qiraat_variants_selected.json").get("variants") or {}
     chi = [len((qir.get(k) or {}).get("variants") or {}) for k in keys]

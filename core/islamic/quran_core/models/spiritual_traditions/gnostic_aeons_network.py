@@ -1,1 +1,0 @@
-../../../traditions/analysis/gnostic_aeons_network.py

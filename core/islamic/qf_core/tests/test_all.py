@@ -5,12 +5,12 @@ run them plus a few cross-cutting invariants.
 """
 import pytest
 
-import islamic.qf_core
-from islamic import qf_core
-from islamic.qf_core.fiqh.faraid import Faraid, Estate
-from islamic.qf_core.fiqh.zakat import Zakat
-from islamic.qf_core.practice.qibla import Qibla
-from islamic.qf_core.verify.qiraat_graph import QiraatGraph
+import core.islamic.qf_core
+from core.islamic import qf_core
+from core.islamic.qf_core.fiqh.faraid import Faraid, Estate
+from core.islamic.qf_core.fiqh.zakat import Zakat
+from core.islamic.qf_core.practice.qibla import Qibla
+from core.islamic.qf_core.verify.qiraat_graph import QiraatGraph
 
 
 @pytest.mark.parametrize("name,cls", list(qf_core.REGISTRY.items()))
@@ -56,7 +56,7 @@ def test_qiraat_graph_records_correction():
 
 
 def test_quran_hadith_linker():
-    from islamic.qf_core.verify.quran_hadith_linker import QuranHadithLinker
+    from core.islamic.qf_core.verify.quran_hadith_linker import QuranHadithLinker
     linker = QuranHadithLinker()
     assert linker.verify()
 
@@ -79,7 +79,7 @@ def test_quran_hadith_linker():
 
 
 def test_qiraat_complete():
-    from islamic.qf_core.verify.qiraat_complete import QiraatComplete
+    from core.islamic.qf_core.verify.qiraat_complete import QiraatComplete
     q = QiraatComplete()
     assert q.verify()
 

@@ -9,7 +9,7 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 import pytest
-from nomos.applications.legal import LegalConsultant, LegalReport
+from core.nomos.applications.legal import LegalConsultant, LegalReport
 
 
 class TestLegalConsultant:

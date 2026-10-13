@@ -12,7 +12,7 @@ Every layer is written as a closed-form mathematical expression:
     formulas with the surah's constants substituted;
   * the understanding operator U as a closed form.
 
-Emits ``tools/artifacts/output/SURAH_<n>_FORMULAS.tex``. Values are real (Quran.com text +
+Emits ``research/science/artifacts/output/SURAH_<n>_FORMULAS.tex``. Values are real (Quran.com text +
 tafsir; repository morphology/qiraat/asbab/clusters/links).
 """
 
@@ -34,8 +34,8 @@ from research.math_framework.quran.alphabet import (  # noqa: E402
     ABJAD_VALUES, SIGMA28, normalize_to_alphabet,
 )
 
-_OUT = _ROOT / "output"
-_CORPUS = _ROOT / "corpus"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_CORPUS = _ROOT / "data" / "corpus"
 A_VEC = [ABJAD_VALUES[c] for c in SIGMA28]
 _IDX = {c: j for j, c in enumerate(SIGMA28)}
 
@@ -65,7 +65,7 @@ def data(surah: int):
         a.append(sum(A_VEC[j] * v[j] for j in range(28)))
         tau.append((tafsir.get(vk) or {}).get("chars", 0))
 
-    v2h = _load(_ROOT / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
+    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
     lam = [(len(v2h[k]) if k in v2h and isinstance(v2h[k], list) else 0) for k in keys]
     qiraat = (_load(_CORPUS / "qiraat_variants_selected.json").get("variants") or {})
     chi = [len((qiraat.get(k) or {}).get("variants") or {}) for k in keys]

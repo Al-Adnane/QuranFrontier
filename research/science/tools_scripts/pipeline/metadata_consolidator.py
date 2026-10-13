@@ -544,8 +544,8 @@ class MetadataConsolidator:
 def load_canonical_quran_data() -> List[Tuple[int, int, str]]:
     """Load canonical Quran data from quran-core."""
     try:
-        from islamic.quran_core.src.data.quran_metadata import VERSE_COUNTS
-        from islamic.quran_core.src.data.quran_text import load_quran_corpus
+        from core.islamic.quran_core.src.data.quran_metadata import VERSE_COUNTS
+        from core.islamic.quran_core.src.data.quran_text import load_quran_corpus
 
         corpus = load_quran_corpus()
         verses = []
@@ -578,7 +578,7 @@ def main():
     canonical_verses = load_canonical_quran_data()
     for surah, verse, text_ar in canonical_verses:
         consolidator.add_verse(surah, verse, text_ar, "quran.com")
-    print(f"  Loaded {len(canonical_verses)} verses from quran.com")
+    print(f"  Loaded {len(canonical_verses)} verses from data.quran.com")
 
     # Add sample data from other sources for demonstration
     print("\nAdding verification data from tanzil.net...")

@@ -15,7 +15,7 @@ _NOMOS = os.path.abspath(os.path.join(_HERE, ".."))
 if _NOMOS not in sys.path:
     sys.path.insert(0, _NOMOS)
 
-from nomos.applications.text_profiler import (
+from core.nomos.applications.text_profiler import (
     TextProfiler,
     ProfileReport,
     QURANIC_CATEGORIES,

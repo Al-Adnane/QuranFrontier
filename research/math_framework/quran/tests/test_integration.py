@@ -27,7 +27,7 @@ OUTPUT = ROOT / "output"
 # cqrf guardrail must accept everything math_framework publishes
 # ---------------------------------------------------------------------------
 def test_artifacts_pass_cqrf_guardrail():
-    from cqrf.core.guardrails import scan_for_violations
+    from research.cqrf.core.guardrails import scan_for_violations
 
     files = sorted(OUTPUT.glob("surah_*.json"))
     if not files:
@@ -41,7 +41,7 @@ def test_artifacts_pass_cqrf_guardrail():
 
 
 def test_claims_payload_passes_cqrf_guardrail():
-    from cqrf.core.guardrails import assert_epistemologically_safe
+    from research.cqrf.core.guardrails import assert_epistemologically_safe
     from research.math_framework.quran.claims import seal_frameworks
     from research.math_framework.quran.framework import build_all_frameworks
 
@@ -54,7 +54,7 @@ def test_claims_payload_passes_cqrf_guardrail():
 
 
 def test_no_forbidden_keys_emitted_by_framework():
-    from cqrf.core.guardrails import FORBIDDEN_KEYS
+    from research.cqrf.core.guardrails import FORBIDDEN_KEYS
     from research.math_framework.quran.framework import build_all_frameworks
 
     fw = build_all_frameworks()[2]

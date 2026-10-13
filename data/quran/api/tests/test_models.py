@@ -4,7 +4,7 @@ Tests for quran/api/models.py.
 
 import pytest
 
-from quran.api.models import (
+from data.quran.api.models import (
     ExtractionRequest,
     ExtractionResult,
     ExtractionResponse,

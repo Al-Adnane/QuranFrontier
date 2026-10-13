@@ -611,7 +611,7 @@ def fetch_static_hadith_texts(static_refs: dict, delay: float = 0.5) -> dict:
     total = sum(len(v) for v in static_refs.values())
     fetched = 0
 
-    print(f"\n[api] Fetching {total} hadiths from hadith.gading.dev ...")
+    print(f"\n[api] Fetching {total} hadiths from core.hadith.gading.dev ...")
 
     for verse_key, ref_tuples in static_refs.items():
         ref_list = []

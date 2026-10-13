@@ -38,7 +38,7 @@ logger = logging.getLogger(__name__)
 # ============================================================================
 
 class TrainingDataPreparator:
-    """Prepare training data from hadith corpus"""
+    """Prepare training data from core.hadith corpus"""
     
     def __init__(self, data_dir: str = 'hadith/data'):
         self.data_dir = Path(data_dir)

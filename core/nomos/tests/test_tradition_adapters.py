@@ -18,9 +18,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "quran-core"))
 
-from nomos.traditions.islamic_adapter import IslamicTraditionAdapter
-from nomos.traditions.utilitarian_adapter import UtilitarianAdapter
-from nomos.traditions.kantian_adapter import KantianAdapter
+from core.nomos.traditions.islamic_adapter import IslamicTraditionAdapter
+from core.nomos.traditions.utilitarian_adapter import UtilitarianAdapter
+from core.nomos.traditions.kantian_adapter import KantianAdapter
 
 
 # ── Shared test actions ────────────────────────────────────────────────────

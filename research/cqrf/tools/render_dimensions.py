@@ -12,7 +12,7 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[2]
 _DATA = _ROOT / "cqrf" / "data"
 
-from cqrf.core import dimensions as dm   # noqa: E402
+from research.cqrf.core import dimensions as dm   # noqa: E402
 
 
 def main() -> None:

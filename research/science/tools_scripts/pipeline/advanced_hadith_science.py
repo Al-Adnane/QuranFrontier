@@ -2,7 +2,7 @@
 """
 ADVANCED HADITH SCIENCE EXTRACTION
 
-Extracts deep scientific knowledge from hadith corpus:
+Extracts deep scientific knowledge from core.hadith corpus:
 1. Mathematical patterns (fractals, sequences, ratios)
 2. Logical structures (implications, conditionals, inferences)
 3. Causal relationships (cause-effect chains)
@@ -100,7 +100,7 @@ class NarratorNetwork:
 
 class MathematicalPatternExtractor:
     """
-    Extract mathematical patterns from hadith text
+    Extract mathematical patterns from core.hadith text
     """
     
     def __init__(self):
@@ -288,7 +288,7 @@ class MathematicalPatternExtractor:
 
 class LogicalStructureExtractor:
     """
-    Extract logical structures from hadith reasoning
+    Extract logical structures from core.hadith reasoning
     """
     
     def __init__(self):

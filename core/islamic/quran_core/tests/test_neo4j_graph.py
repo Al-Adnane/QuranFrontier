@@ -7,7 +7,7 @@ import pytest
 from unittest.mock import Mock, MagicMock, patch
 from datetime import datetime
 
-from islamic.quran_core.src.data.neo4j_schema import (
+from core.islamic.quran_core.src.data.neo4j_schema import (
     NodeType, RelationshipType, VerseNodeProperties, TafsirNodeProperties,
     HadithNodeProperties, NarratorNodeProperties, MadhhabNodeProperties,
     LinguisticConceptNodeProperties
@@ -135,7 +135,7 @@ class TestNeo4jGraphBuilder:
     @pytest.fixture
     def builder(self, mock_driver):
         """Create builder with mock driver."""
-        from islamic.quran_core.src.data.neo4j_builder import Neo4jGraphBuilder
+        from core.islamic.quran_core.src.data.neo4j_builder import Neo4jGraphBuilder
 
         with patch('quran_core.src.data.neo4j_builder.GraphDatabase') as mock_gdb:
             mock_gdb.driver.return_value = mock_driver
@@ -151,8 +151,8 @@ class TestNeo4jGraphBuilder:
 
     def test_verse_node_creation_structure(self):
         """Test verse node creation structure."""
-        from islamic.quran_core.src.data.neo4j_builder import Neo4jGraphBuilder
-        from islamic.quran_core.src.data.quran_metadata import VERSE_COUNTS, SURAH_METADATA
+        from core.islamic.quran_core.src.data.neo4j_builder import Neo4jGraphBuilder
+        from core.islamic.quran_core.src.data.quran_metadata import VERSE_COUNTS, SURAH_METADATA
 
         # Test properties are correctly formed
         props = VerseNodeProperties(
@@ -171,7 +171,7 @@ class TestNeo4jGraphBuilder:
 
     def test_graph_statistics_calculation(self):
         """Test graph statistics calculation."""
-        from islamic.quran_core.src.data.neo4j_builder import Neo4jGraphBuilder
+        from core.islamic.quran_core.src.data.neo4j_builder import Neo4jGraphBuilder
 
         # Mock stats dictionary
         stats = {
@@ -194,7 +194,7 @@ class TestTheologicalGraphQueries:
     @pytest.fixture
     def queries(self, mock_session):
         """Create query object with mock session."""
-        from islamic.quran_core.src.data.graph_queries import TheologicalGraphQueries
+        from core.islamic.quran_core.src.data.graph_queries import TheologicalGraphQueries
 
         return TheologicalGraphQueries(mock_session)
 
@@ -254,7 +254,7 @@ class TestGraphReport:
     @pytest.fixture
     def reporter(self, mock_session):
         """Create reporter with mock session."""
-        from islamic.quran_core.src.data.graph_report import GraphReporter
+        from core.islamic.quran_core.src.data.graph_report import GraphReporter
 
         return GraphReporter(mock_session)
 
@@ -295,7 +295,7 @@ class TestQuranMetadata:
 
     def test_verse_counts(self):
         """Test verse counts."""
-        from islamic.quran_core.src.data.quran_metadata import VERSE_COUNTS
+        from core.islamic.quran_core.src.data.quran_metadata import VERSE_COUNTS
 
         # Check total
         total = sum(VERSE_COUNTS.values())
@@ -308,7 +308,7 @@ class TestQuranMetadata:
 
     def test_surah_metadata(self):
         """Test surah metadata."""
-        from islamic.quran_core.src.data.quran_metadata import SURAH_METADATA
+        from core.islamic.quran_core.src.data.quran_metadata import SURAH_METADATA
 
         # Check Al-Baqarah
         surah_2 = SURAH_METADATA[2]
@@ -328,7 +328,7 @@ class TestIntegration:
 
     def test_relationship_property_completeness(self):
         """Test relationship properties are complete."""
-        from islamic.quran_core.src.data.neo4j_schema import (
+        from core.islamic.quran_core.src.data.neo4j_schema import (
             TafsirRelationshipProperties,
             HadithRelationshipProperties,
             MadhhabRulingProperties,

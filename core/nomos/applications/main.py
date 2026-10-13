@@ -36,42 +36,42 @@ except ImportError as e:
 _products_available: List[str] = []
 
 try:
-    from nomos.applications.ethics_core import EthicsCore
+    from core.nomos.applications.ethics_core import EthicsCore
     _ethics_core = EthicsCore()
     _products_available.append("ethics")
 except Exception:
     _ethics_core = None
 
 try:
-    from nomos.applications.normative_engine import NormativeEngine
+    from core.nomos.applications.normative_engine import NormativeEngine
     _normative_engine = NormativeEngine()
     _products_available.append("normative")
 except Exception:
     _normative_engine = None
 
 try:
-    from nomos.applications.healthcare import HealthcareConsultant
+    from core.nomos.applications.healthcare import HealthcareConsultant
     _healthcare = HealthcareConsultant()
     _products_available.append("healthcare")
 except Exception:
     _healthcare = None
 
 try:
-    from nomos.applications.legal import LegalConsultant
+    from core.nomos.applications.legal import LegalConsultant
     _legal = LegalConsultant()
     _products_available.append("legal")
 except Exception:
     _legal = None
 
 try:
-    from nomos.applications.finance import FinanceScreener
+    from core.nomos.applications.finance import FinanceScreener
     _finance = FinanceScreener()
     _products_available.append("finance")
 except Exception:
     _finance = None
 
 try:
-    from nomos.applications.text_profiler import TextProfiler
+    from core.nomos.applications.text_profiler import TextProfiler
     _text_profiler = TextProfiler()
     _products_available.append("text_profiler")
 except Exception:

@@ -19,8 +19,8 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "quran-core"))
 
 import pytest
-from nomos.traditions.virtue_ethics_adapter import VirtueEthicsAdapter
-from nomos.core.consensus_engine import ConsensusEngine
+from core.nomos.traditions.virtue_ethics_adapter import VirtueEthicsAdapter
+from core.nomos.core.consensus_engine import ConsensusEngine
 
 # ── Shared test data ────────────────────────────────────────────────────────
 
@@ -83,7 +83,7 @@ class TestAdapterIdentity:
 
     def test_adapter_implements_protocol(self):
         """VirtueEthicsAdapter must satisfy TraditionAdapter protocol."""
-        from nomos.interfaces.protocols import TraditionAdapter
+        from core.nomos.interfaces.protocols import TraditionAdapter
         assert isinstance(ADAPTER, TraditionAdapter)
 
 
@@ -251,9 +251,9 @@ class TestFourTraditionEngine:
     @pytest.fixture
     def four_engine(self):
         """ConsensusEngine with all 4 traditions at equal weight."""
-        from nomos.traditions.islamic_adapter import IslamicTraditionAdapter
-        from nomos.traditions.utilitarian_adapter import UtilitarianAdapter
-        from nomos.traditions.kantian_adapter import KantianAdapter
+        from core.nomos.traditions.islamic_adapter import IslamicTraditionAdapter
+        from core.nomos.traditions.utilitarian_adapter import UtilitarianAdapter
+        from core.nomos.traditions.kantian_adapter import KantianAdapter
 
         engine = ConsensusEngine()
         engine.register("islamic",       IslamicTraditionAdapter(), weight=1.0)

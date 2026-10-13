@@ -136,7 +136,7 @@ class TextualAgent:
         if not text:
             # Prefer offline corpus store
             try:
-                from cqrf.infra.store import CorpusStore
+                from research.cqrf.infra.store import CorpusStore
                 store = CorpusStore()
                 row = store.get_verse(state.verse_key)
                 store.close()
@@ -147,7 +147,7 @@ class TextualAgent:
                 pass
         if not text:
             try:
-                from cqrf.core.mcp_bridge import QuranMCPLoader
+                from research.cqrf.core.mcp_bridge import QuranMCPLoader
                 loader = QuranMCPLoader(use_mcp=False)
                 rec = loader.load_verse(
                     state.verse_key,
@@ -197,7 +197,7 @@ class ExegeticalAgent:
         out: List[Evidence] = []
         bodies: List[Tuple[str, str, str]] = []
         try:
-            from cqrf.infra.store import CorpusStore
+            from research.cqrf.infra.store import CorpusStore
             store = CorpusStore()
             rows = store.get_tafsir(state.verse_key)
             store.close()
@@ -260,7 +260,7 @@ class MetricsAgent:
     tier = Tier.AUXILIARY
 
     async def run(self, state: AgenticState) -> List[Evidence]:
-        from cqrf.core.arabic_to_math import translate_arabic_to_math
+        from research.cqrf.core.arabic_to_math import translate_arabic_to_math
         text = state.verse_text
         if not text:
             return []

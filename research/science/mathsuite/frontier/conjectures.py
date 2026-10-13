@@ -15,7 +15,7 @@ class FrontierReport:
         assert status in LATTICE, f"unknown status {status}"
         self.results.append({"name": name, "status": status, **data})
     def to_dict(self):
-        from cqrf.core.guardrails import assert_epistemologically_safe
+        from research.cqrf.core.guardrails import assert_epistemologically_safe
         d = {"frontier_report": self.results,
              "note": "Structural mathematics of the Parikh map. No meaning, no miracle claims."}
         assert_epistemologically_safe(d)

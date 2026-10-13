@@ -395,12 +395,12 @@ PA29 = spec(
     slug="matn-ruling-vector-classification",
     title="MATN RULING VECTOR CLASSIFICATION OF HADITH TEXT",
     tagline="Five-axis ruling vector scoring obligation, prohibition, recommendation, dislike, and permissibility",
-    field=("This disclosure relates to linguistic classification of hadith text, and more particularly to a method for extracting a 5-dimensional ruling vector from hadith matn text, where each dimension corresponds to a Shariah ruling category: obligation, recommendation, permissibility, dislike, or prohibition."),
+    field=("This disclosure relates to linguistic classification of hadith text, and more particularly to a method for extracting a 5-dimensional ruling vector from core.hadith matn text, where each dimension corresponds to a Shariah ruling category: obligation, recommendation, permissibility, dislike, or prohibition."),
     background=[
         "Hadith texts contain Shariah rulings that classify actions as obligatory, recommended, permissible, disliked, or prohibited. Traditional classification requires scholar manual evaluation, which is subjective, inconsistent, and does not scale to large corpora.",
         "Computational approaches exist but typically produce only a single-label classification without a granular ruling vector. They also rarely incorporate linguistic markers explicitly (e.g., 'mustahabb' for recommendation, 'haram' for prohibition).",
         "A further deficiency: single-label classification loses the nuanced gradation of ruling strength. A hadith may contain elements of both obligation and recommendation, or the ruling may depend on contextual interpretation.",
-        "A need exists for a computational method that extracts a fine-grained ruling vector from hadith text, capturing the strength of each Shariah ruling category simultaneously.",
+        "A need exists for a computational method that extracts a fine-grained ruling vector from core.hadith text, capturing the strength of each Shariah ruling category simultaneously.",
     ],
     summary=[
         "A method for classifying hadith text into a 5-dimensional ruling vector comprises: tokenizing the hadith matn into individual words; identifying linguistic markers from a predefined set associated with each Shariah ruling category (obligation: ['يستوجب', 'يوجب', 'يجب']; recommendation: ['يستحب', 'يحب', 'ندب']; permissibility: ['أباح', 'جوز', 'لا بأس']; dislike: ['كره', 'نهى']; prohibition: ['حرم', 'حظر', 'لا']); computing a per-category count from marker occurrences; normalizing counts to produce a 5-dimensional ruling vector where each dimension is the proportion of its category's markers relative to total identified markers; and outputting the ruling vector together with the contributing linguistic markers.",

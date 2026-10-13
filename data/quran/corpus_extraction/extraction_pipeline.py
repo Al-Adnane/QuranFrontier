@@ -11,8 +11,8 @@ import time
 from typing import List, Dict, Any
 from pathlib import Path
 
-from quran.corpus_extraction.loaders import load_quran_corpus
-from quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
+from data.quran.corpus_extraction.loaders import load_quran_corpus
+from data.quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
 
 # Hadith bridge — lazy import to avoid circular dependencies
 _hadith_bridge = None
@@ -22,7 +22,7 @@ def _get_hadith_bridge():
     global _hadith_bridge
     if _hadith_bridge is None:
         try:
-            from quran.hadith_bridge import HadithBridge
+            from data.quran.hadith_bridge import HadithBridge
             _hadith_bridge = HadithBridge()
             _hadith_bridge._ensure_loaded()
         except Exception:

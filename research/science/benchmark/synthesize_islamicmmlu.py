@@ -186,7 +186,7 @@ def _build_hadith_index():
 
 
 def _strip_isnad(text: str) -> str:
-    """Remove the isnad (chain of narrators) from hadith text, keep matn."""
+    """Remove the isnad (chain of narrators) from core.hadith text, keep matn."""
     patterns = [
         r'.*?(?:قَالَ|قال)\s*:\s*"?\s*(?=\S)',
         r'.*?(?:يَقُولُ|يقول)\s*:\s*"?\s*(?=\S)',

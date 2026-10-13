@@ -1,4 +1,4 @@
-"""Fetch Qur'anic text and Ibn Kathīr tafsīr from quran.com into a pinned source file.
+"""Fetch Qur'anic text and Ibn Kathīr tafsīr from data.quran.com into a pinned source file.
 
 This is the *only* networked tool in CQRF. Everything downstream (build_corpus,
 the dataset hash) reads the file this writes, so a build stays offline and
@@ -8,7 +8,7 @@ reproducible once the source file exists.
     python3 -m cqrf.tools.fetch_qurancom 2 1 20           # a slice
     python3 -m cqrf.tools.fetch_qurancom 2 --no-tafsir    # text only
 
-Writes  tools/artifacts/output/qurancom_surah_{NNN}.json
+Writes  research/science/artifacts/output/qurancom_surah_{NNN}.json
         { "verses": {"2:1": "<uthmani text>"},
           "tafsir": {"2:1": {"chars": N, "present": true}},
           "source": { ...endpoints + retrieval date... } }
@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Dict
 
 _ROOT = Path(__file__).resolve().parents[2]
-from cqrf.core.qurancom import API, QuranComClient   # noqa: E402
+from research.cqrf.core.qurancom import API, QuranComClient   # noqa: E402
 
 _TAG = re.compile(r"<[^>]+>")
 

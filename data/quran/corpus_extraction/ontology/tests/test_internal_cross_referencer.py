@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.internal_cross_referencer import InternalCrossReferencer
+from data.quran.corpus_extraction.ontology.internal_cross_referencer import InternalCrossReferencer
 
 
 class TestInternalCrossReferencer:

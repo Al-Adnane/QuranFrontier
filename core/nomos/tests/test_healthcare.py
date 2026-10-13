@@ -9,7 +9,7 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 import pytest
-from nomos.applications.healthcare import HealthcareConsultant, HealthcareReport
+from core.nomos.applications.healthcare import HealthcareConsultant, HealthcareReport
 
 
 class TestHealthcareConsultant:

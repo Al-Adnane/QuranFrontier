@@ -7,8 +7,8 @@ import pathlib
 import sys
 
 sys.path.insert(0, ".")
-from cqrf.core.normalizer import ARABIC_ALPHABET_28
-from cqrf.core.abjad import ABJAD_MASHRIQI
+from research.cqrf.core.normalizer import ARABIC_ALPHABET_28
+from research.cqrf.core.abjad import ABJAD_MASHRIQI
 
 LEAN_FILES = [
     "research/science/mathsuite/lean/Sigma28Letter.lean",

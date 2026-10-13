@@ -11,7 +11,7 @@ from dataclasses import asdict
 # These imports will fail until we implement graph_schema.py
 # That's the TDD approach - write failing tests first
 try:
-    from quran.neo4j.graph_schema import (
+    from data.quran.neo4j.graph_schema import (
         NodeType,
         RelationshipType,
         VerseNodeProperties,

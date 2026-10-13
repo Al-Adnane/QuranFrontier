@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.addressee_classifier import AddresseeClassifier
+from data.quran.corpus_extraction.ontology.addressee_classifier import AddresseeClassifier
 
 
 class TestAddresseeClassifier:

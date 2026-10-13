@@ -3,7 +3,7 @@ ConsciousnessMetrics — FastAPI Router
 ======================================
 Mount this router in any FastAPI app:
 
-    from nomos.applications.consciousness_metrics.api import router
+    from core.nomos.applications.consciousness_metrics.api import router
     app.include_router(router, prefix="/consciousness")
 
 Endpoints:

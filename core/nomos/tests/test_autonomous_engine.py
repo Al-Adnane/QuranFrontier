@@ -1,5 +1,5 @@
 import pytest
-from nomos.core.autonomous_engine import AutonomousEngine
+from core.nomos.core.autonomous_engine import AutonomousEngine
 
 
 class TestAutonomousEngine:

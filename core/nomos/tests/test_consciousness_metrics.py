@@ -15,7 +15,7 @@ for _p in [_REPO, _CONSCIOUSNESS_PKG]:
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from nomos.applications.consciousness_metrics import (
+from core.nomos.applications.consciousness_metrics import (
     ConsciousnessMetrics,
     ConsciousnessReport,
     _safety_grade,

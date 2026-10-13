@@ -23,7 +23,7 @@ _DIM = 768
 
 def _make_mock_engine() -> MagicMock:
     """Return a MagicMock that behaves like VerseSimilarityEngine."""
-    from quran.search.verse_similarity_engine import SearchResult as EngineSearchResult
+    from data.quran.search.verse_similarity_engine import SearchResult as EngineSearchResult
 
     engine = MagicMock()
     engine.verse_count = len(_SAMPLE_VERSE_IDS)
@@ -85,7 +85,7 @@ def client():
     embeddings paths so the lifespan body itself does not attempt any file I/O.
     """
     from contextlib import asynccontextmanager
-    from quran.api import search_api
+    from data.quran.api import search_api
 
     mock_engine = _make_mock_engine()
 
@@ -106,7 +106,7 @@ def client():
 def client_no_engine():
     """TestClient with engine set to None to simulate missing embeddings."""
     from contextlib import asynccontextmanager
-    from quran.api import search_api
+    from data.quran.api import search_api
 
     @asynccontextmanager
     async def _mock_lifespan_no_engine(application):

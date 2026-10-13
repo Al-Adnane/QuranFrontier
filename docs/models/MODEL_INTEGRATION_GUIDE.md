@@ -21,7 +21,7 @@ All 71 main folder files have been reorganized into relevant folders and integra
 - **Verification & Validation** (5 files) → `docs/verification/`
 - **User Guides** (2 files) → `docs/guides/`
 - **Architecture & System** (3 files) → `docs/architecture/`
-- **Reports & Status** (7 files) → `docs/tools/artifacts/reports/`
+- **Reports & Status** (7 files) → `docs/research/science/artifacts/reports/`
 - **Deployment** (5 files) → `docs/deployment/`
 - **Principle Extraction** (5 files) → `docs/formalization/mathematical/`
 - **Data Processing** (5 files) → `docs/`
@@ -209,7 +209,7 @@ docs/
 │   ├── MISQUOTING_MUHAMMAD_INSIGHTS.md
 │   └── VERIFIED_CLAIMS_EVIDENCE_BASED.md
 │
-├── tools/artifacts/reports/
+├── research/science/artifacts/reports/
 │   ├── A+B+C_TASKS_FINAL_COMPLETION.md
 │   ├── IMPLEMENTATION_SUMMARY.md
 │   ├── BUILD_COMPLETE_SYSTEM_IMPLEMENTATION.md

@@ -7,7 +7,7 @@ import pytest
 import json
 from pathlib import Path
 from unittest.mock import Mock, patch, MagicMock
-from quran.corpus_extraction.ontology.lookup_table_populator import LookupTablePopulator
+from data.quran.corpus_extraction.ontology.lookup_table_populator import LookupTablePopulator
 
 
 @pytest.fixture

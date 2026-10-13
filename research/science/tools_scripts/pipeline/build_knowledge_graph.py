@@ -3,7 +3,7 @@
 UNIFIED KNOWLEDGE GRAPH CONSTRUCTION
 
 Builds a comprehensive knowledge graph connecting all 19 scientific domains
-from hadith literature.
+from core.hadith literature.
 
 Features:
 - Multi-layer graph (domains, concepts, hadiths, subdomains)

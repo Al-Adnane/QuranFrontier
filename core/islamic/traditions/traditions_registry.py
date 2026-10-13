@@ -7,7 +7,7 @@ Each tradition module must implement:
   - get_all_domains() -> List[str]
 
 Usage:
-    from islamic.traditions.traditions_registry import TraditionsRegistry
+    from core.islamic.traditions.traditions_registry import TraditionsRegistry
 
     registry = TraditionsRegistry()
     print(registry.list_traditions())      # ['buddhist', 'christian', 'confucian', ...]

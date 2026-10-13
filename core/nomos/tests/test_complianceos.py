@@ -15,8 +15,8 @@ if _ROOT not in sys.path:
 
 import pytest
 
-from nomos.applications.complianceos import ComplianceOS, ComplianceReport
-from nomos.applications.complianceos.multi_tradition import (
+from core.nomos.applications.complianceos import ComplianceOS, ComplianceReport
+from core.nomos.applications.complianceos.multi_tradition import (
     MultiTraditionCompliance,
     MultiReport,
     TraditionResult,

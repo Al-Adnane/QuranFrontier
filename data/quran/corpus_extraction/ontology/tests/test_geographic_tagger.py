@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.geographic_tagger import GeographicTagger
+from data.quran.corpus_extraction.ontology.geographic_tagger import GeographicTagger
 
 
 class TestGeographicTagger:

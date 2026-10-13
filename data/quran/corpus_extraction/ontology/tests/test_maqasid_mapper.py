@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.maqasid_mapper import MaqasidMapper
+from data.quran.corpus_extraction.ontology.maqasid_mapper import MaqasidMapper
 
 
 class TestMaqasidMapper:

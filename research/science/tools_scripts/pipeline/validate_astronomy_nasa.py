@@ -2,7 +2,7 @@
 """
 NASA ADS API INTEGRATION - Astronomy Claim Validation
 
-Validates astronomy claims from hadith against NASA scientific literature.
+Validates astronomy claims from core.hadith against NASA scientific literature.
 
 API: NASA ADS (https://ui.adsabs.harvard.edu/help/api/api-docs.html)
 Free API key available at: https://ui.adsabs.harvard.edu/key/

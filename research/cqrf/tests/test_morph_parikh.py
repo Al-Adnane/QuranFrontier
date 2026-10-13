@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core import morph_parikh as mp
+from research.cqrf.core import morph_parikh as mp
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 MORPH_002 = Path(__file__).resolve().parents[2] / "output" / "qurancom_morphology_002.json"

@@ -1,5 +1,5 @@
-from quran.corpus_extraction.ontology.embryology_extractor import EmbryologyExtractor
-from quran.corpus_extraction.ontology.phonosemantics_analyzer import PhonosemanticsAnalyzer
+from data.quran.corpus_extraction.ontology.embryology_extractor import EmbryologyExtractor
+from data.quran.corpus_extraction.ontology.phonosemantics_analyzer import PhonosemanticsAnalyzer
 
 
 class TestEmbryologyExtractor:

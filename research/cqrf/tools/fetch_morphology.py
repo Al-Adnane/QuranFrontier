@@ -6,7 +6,7 @@ The REST v4 API exposes neither root nor lemma; the MCP server does, via
     python3 -m cqrf.tools.fetch_morphology 2 1 10
     python3 -m cqrf.tools.fetch_morphology 2            # al-Baqarah, full
 
-Writes  tools/artifacts/output/qurancom_morphology_{NNN}.json
+Writes  research/science/artifacts/output/qurancom_morphology_{NNN}.json
         { "verses": {"2:2": {"roots": ["كتب", "ريب", "هدي", "وقي"],
                              "words": [ {"position":1,"root":null,"lemma":"ذَٰلِك",
                                          "pos":"noun","stem":"ذَٰلِكَ"}, ... ]}},
@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Dict
 
 _ROOT = Path(__file__).resolve().parents[2]
-from cqrf.core.qurancom import MCP_URL, MCPQuranClient   # noqa: E402
+from research.cqrf.core.qurancom import MCP_URL, MCPQuranClient   # noqa: E402
 
 
 def fetch(surah: int, a: int, b: int, *, delay: float = 0.1,

@@ -1,7 +1,7 @@
 """CQRF test suite — invariants, the pinned convention, and the guardrails."""
 import pytest
 
-from cqrf import (
+from research.cqrf import (
     ARABIC_ALPHABET_28, ABJAD_MASHRIQI, CQRFCorpus, CQRFVerseIndexer, ConcordanceEngine,
     ClassicalTafsirReference, ClassicalRetrievalAgent, EpistemologicalViolationError,
     QiraatVariant, assert_epistemologically_safe, calculate_abjad, count_chars_uthmani,
@@ -76,7 +76,7 @@ def test_record_rejects_numeric_omega():
 
 def test_twenty_riwayat_with_differs_flags():
     # ten READERS x two TRANSMISSIONS = twenty riwayat; a reader is not a transmission
-    from cqrf.core.classical_sources import QIRAAT_READERS, all_riwayat
+    from research.cqrf.core.classical_sources import QIRAAT_READERS, all_riwayat
     assert len(QIRAAT_READERS) == 10
     assert len(all_riwayat()) == 20
     assert QIRAAT_READERS["ʿĀṣim"] == ["Ḥafṣ", "Shuʿbah"]
@@ -128,12 +128,12 @@ def test_corpus_and_concordance():
 
 
 def test_qurashi_lexicon_is_real_radicals():
-    from cqrf.core import lexicon
+    from research.cqrf.core import lexicon
     if not lexicon.available():
         pytest.skip("quran_frontier.db not present")
     lex = lexicon.load()
     assert len(lex) >= 50                                  # 86 curated roots
-    from cqrf.core.normalizer import normalize_sigma28 as n28
+    from research.cqrf.core.normalizer import normalize_sigma28 as n28
     rahm = lex.get(n28("ر ح م"))
     assert rahm is not None
     assert "mercy" in str(rahm["primary_meaning_classical"]).lower()
@@ -141,7 +141,7 @@ def test_qurashi_lexicon_is_real_radicals():
 
 
 def test_lexicon_citations_in_retrieval_bundle():
-    from cqrf.core import lexicon
+    from research.cqrf.core import lexicon
     if not lexicon.available():
         pytest.skip("quran_frontier.db not present")
     c = CQRFCorpus()

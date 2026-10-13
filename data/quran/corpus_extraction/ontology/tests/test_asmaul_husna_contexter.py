@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.asmaul_husna_contexter import AsmaulHusnaContexter
+from data.quran.corpus_extraction.ontology.asmaul_husna_contexter import AsmaulHusnaContexter
 
 
 class TestAsmaulHusnaContexter:

@@ -18,9 +18,9 @@ Full population run details:
 import json
 import sys
 from pathlib import Path
-from quran.corpus_extraction.ontology.verse_corpus_loader import VerseCorpusLoader
-from quran.corpus_extraction.ontology.ansari_validator import AnsariValidator
-from quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
+from data.quran.corpus_extraction.ontology.verse_corpus_loader import VerseCorpusLoader
+from data.quran.corpus_extraction.ontology.ansari_validator import AnsariValidator
+from data.quran.corpus_extraction.ontology.extractor_registry import ExtractorRegistry
 
 
 def populate_sample(sample_size: int = 100):

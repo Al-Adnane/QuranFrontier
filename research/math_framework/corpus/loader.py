@@ -28,7 +28,7 @@ from typing import Dict, List, Optional
 
 # research/math_framework/corpus/loader.py -> parents[3] == repo root, data lives in <root>/corpus
 _ROOT = Path(__file__).resolve().parents[3]
-_CORPUS_DIR = _ROOT / "corpus"
+_CORPUS_DIR = _ROOT / "data" / "corpus"
 
 _WORDS_PATH = _CORPUS_DIR / "word_corpus.json"
 _VERSES_PATH = _CORPUS_DIR / "verses_raw.json"

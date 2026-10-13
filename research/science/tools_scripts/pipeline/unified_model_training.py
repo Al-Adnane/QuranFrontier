@@ -389,7 +389,7 @@ class UnifiedTrainingPipeline:
     def initialize_model(self, model_name: str) -> nn.Module:
         """Initialize model by name"""
         if model_name == 'isnad_gnn':
-            from nomos.reasoning.isnad_gnn import IsnadGNN
+            from core.nomos.reasoning.isnad_gnn import IsnadGNN
             return IsnadGNN(
                 narrator_dim=512,
                 hidden_dim=1024,
@@ -398,11 +398,11 @@ class UnifiedTrainingPipeline:
             )
         
         elif model_name == 'quantum_deontic':
-            from nomos.reasoning.quantum_deontic import QuantumDeonticReasoner
+            from core.nomos.reasoning.quantum_deontic import QuantumDeonticReasoner
             return QuantumDeonticReasoner(hilbert_dim=32)
         
         elif model_name == 'neurosymbolic_fiqh':
-            from nomos.reasoning.neurosymbolic_fiqh import NeuroSymbolicFiqhEngine
+            from core.nomos.reasoning.neurosymbolic_fiqh import NeuroSymbolicFiqhEngine
             return NeuroSymbolicFiqhEngine()
         
         else:

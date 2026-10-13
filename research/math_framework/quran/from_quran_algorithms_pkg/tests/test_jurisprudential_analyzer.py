@@ -20,7 +20,7 @@ import os
 sys.path.insert(0, '/Users/mac/Desktop/QuranFrontier')
 
 import pytest
-from quran.algorithms.jurisprudential_analyzer import (
+from data.quran.algorithms.jurisprudential_analyzer import (
     IslamicJurisprudenceAnalyzer,
     EvidenceType,
     Evidence,

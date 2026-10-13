@@ -28,7 +28,7 @@ if _ROOT not in sys.path:
 
 # Optional NormativeEngine import — graceful fallback
 try:
-    from nomos.applications.normative_engine import NormativeEngine, NormativeResult
+    from core.nomos.applications.normative_engine import NormativeEngine, NormativeResult
     _NORMATIVE_AVAILABLE = True
 except ImportError:
     NormativeEngine = None  # type: ignore
@@ -37,7 +37,7 @@ except ImportError:
 
 # Optional ComplianceOS import — graceful fallback
 try:
-    from nomos.applications.complianceos import ComplianceOS
+    from core.nomos.applications.complianceos import ComplianceOS
     _COMPLIANCE_AVAILABLE = True
 except ImportError:
     ComplianceOS = None  # type: ignore

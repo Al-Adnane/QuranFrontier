@@ -96,7 +96,7 @@ def check_product(p: dict) -> tuple:
     slug = p["slug"]
     engine = p["engine"]
     try:
-        mod = importlib.import_module(f"products.{slug}.product_engine")
+        mod = importlib.import_module(f"core.products.{slug}.product_engine")
         payload = ENGINE_PAYLOADS[engine]
         result = mod.run(**payload)
         for key in REQUIRED_KEYS[engine]:

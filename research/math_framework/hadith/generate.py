@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Generate the hadith mathematical-framework artifacts.
 
-Outputs (under ``research/math_framework/hadith/tools/artifacts/output/``)
+Outputs (under ``research/math_framework/hadith/research/science/artifacts/output/``)
 -------------------------------------------------
   <book_key>.json          one framework per (collection, book)
   index.json               corpus aggregate + metadata

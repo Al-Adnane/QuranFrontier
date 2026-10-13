@@ -9,7 +9,7 @@ classical works, per verse, and stores each span with:
   * a SHA-256 of the retrieved text, so the citation is verifiable
   * the full text, verbatim
 
-Output: ``tools/artifacts/output/tafsir_spans_{surah:03d}.json``
+Output: ``research/science/artifacts/output/tafsir_spans_{surah:03d}.json``
     { "editions": {id: {name, author, lang}},
       "spans": {"ar-tabari": {"2:1": {text, chars, sha256, locator, citationUrl}}, ...},
       "grounding": {...} }
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 _ROOT = Path(__file__).resolve().parents[2]
-from cqrf.core.qurancom import MCPQuranClient   # noqa: E402
+from research.cqrf.core.qurancom import MCPQuranClient   # noqa: E402
 
 DEFAULT_EDITIONS = ["ar-tabari", "ar-qurtubi", "ar-kashaf", "ar-wahidi-asbab", "en-ibn-kathir"]
 
@@ -135,7 +135,7 @@ def _write(out: Path, surah: int, spans: Dict, meta: Dict, failed: List[str]) ->
         "failed": merged_failed,
         "grounding": {
             "source": "mcp.quran.ai fetch_tafsir",
-            "groundingRules": "tools/artifacts/output/quranai_grounding_rules.md",
+            "groundingRules": "research/science/artifacts/output/quranai_grounding_rules.md",
             "note": ("Verbatim retrieved commentary. CQRF stores and cites the text; it "
                      "never generates or paraphrases tafsīr. Each span carries a sha256 "
                      "and a locator so the citation is verifiable."),

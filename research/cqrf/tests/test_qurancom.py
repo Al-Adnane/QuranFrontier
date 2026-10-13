@@ -12,8 +12,8 @@ import socket
 
 import pytest
 
-from cqrf.core import qurancom
-from cqrf.core.qurancom import (
+from research.cqrf.core import qurancom
+from research.cqrf.core.qurancom import (
     MCPQuranClient, QuranComClient, UnsafeURLError, validate_url,
 )
 

@@ -238,7 +238,7 @@ class CQRFVerseRecord:
                 "studyQuran": self.study_quran,
                 "note": ("Level 2 is citation material only. Each entry carries a locator, a "
                          "citation URL and a content SHA-256; the verbatim text lives in "
-                         "tools/artifacts/output/tafsir_spans_*.json. No entry paraphrases or generates "
+                         "research/science/artifacts/output/tafsir_spans_*.json. No entry paraphrases or generates "
                          "exegesis."),
             },
             "level3_methodology": {

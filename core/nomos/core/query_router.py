@@ -5,7 +5,7 @@ based on query content and domain specification.
 """
 
 from typing import Dict, List, Optional, Any
-from nomos.core.module_index import ModuleIndex
+from core.nomos.core.module_index import ModuleIndex
 
 
 class QueryRouter:

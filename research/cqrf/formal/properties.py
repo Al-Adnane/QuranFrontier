@@ -41,7 +41,7 @@ class PropertyReport:
 
 
 def _prop_sigma28_stable() -> PropertyResult:
-    from cqrf.core.arabic_to_math import translate_arabic_to_math
+    from research.cqrf.core.arabic_to_math import translate_arabic_to_math
     samples = [
         "ذَٰلِكَ ٱلْكِتَـٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ",
         "الٓمٓ",
@@ -62,7 +62,7 @@ def _prop_sigma28_stable() -> PropertyResult:
 
 
 def _prop_metrics_nonnegative() -> PropertyResult:
-    from cqrf.infra.store import CorpusStore
+    from research.cqrf.infra.store import CorpusStore
     store = CorpusStore()
     rows = store._conn.execute(
         "SELECT verse_key, abjad, letter_count FROM metrics LIMIT 500"
@@ -82,9 +82,9 @@ def _prop_metrics_nonnegative() -> PropertyResult:
 
 
 def _prop_ikhtilaf_cardinality() -> PropertyResult:
-    from cqrf.infra.store import CorpusStore
-    from cqrf.reception.integrity import spans_from_store
-    from cqrf.reception.ikhtilaf import detect_ikhtilaf
+    from research.cqrf.infra.store import CorpusStore
+    from research.cqrf.reception.integrity import spans_from_store
+    from research.cqrf.reception.ikhtilaf import detect_ikhtilaf
 
     store = CorpusStore()
     keys = [r[0] for r in store._conn.execute(
@@ -111,7 +111,7 @@ def _prop_ikhtilaf_cardinality() -> PropertyResult:
 
 
 def _prop_forbidden_keys() -> PropertyResult:
-    from cqrf.core.guardrails import FORBIDDEN_KEYS, assert_epistemologically_safe
+    from research.cqrf.core.guardrails import FORBIDDEN_KEYS, assert_epistemologically_safe
     assert_epistemologically_safe({"ell": 26, "alpha": 2220})
     try:
         assert_epistemologically_safe({"barakah_score": 1.0})
@@ -125,8 +125,8 @@ def _prop_forbidden_keys() -> PropertyResult:
 
 
 def _prop_sha_spans() -> PropertyResult:
-    from cqrf.infra.store import CorpusStore
-    from cqrf.reception.integrity import verify_store_integrity
+    from research.cqrf.infra.store import CorpusStore
+    from research.cqrf.reception.integrity import verify_store_integrity
     store = CorpusStore()
     rep = verify_store_integrity(store)
     store.close()
@@ -139,7 +139,7 @@ def _prop_sha_spans() -> PropertyResult:
 
 
 def _prop_gold_2_2() -> PropertyResult:
-    from cqrf.infra.store import CorpusStore
+    from research.cqrf.infra.store import CorpusStore
     store = CorpusStore()
     m = store.get_metrics("2:2")
     store.close()
@@ -154,7 +154,7 @@ def _prop_gold_2_2() -> PropertyResult:
 
 
 def _prop_policy_pinned() -> PropertyResult:
-    from cqrf.core.sigma28_policy import POLICY_ID, POLICY_RULES
+    from research.cqrf.core.sigma28_policy import POLICY_ID, POLICY_RULES
     return PropertyResult(
         "P7_sigma28_policy_pinned",
         "PROVED" if POLICY_ID and len(POLICY_RULES) >= 5 else "FAILED",

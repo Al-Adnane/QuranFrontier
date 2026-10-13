@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Sequence
 import numpy as np
 from scipy.linalg import eig
-from cqrf.core.normalizer import ARABIC_ALPHABET_28 as SIGMA28, normalize_sigma28
+from research.cqrf.core.normalizer import ARABIC_ALPHABET_28 as SIGMA28, normalize_sigma28
 
 IDX = {c: i for i, c in enumerate(SIGMA28)}
 N = 28

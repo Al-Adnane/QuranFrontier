@@ -16,8 +16,8 @@ import json
 import os
 from datetime import datetime
 
-from quran.qa.qa_sampler import QASampler
-from quran.qa.qa_validator import QAValidator
+from data.quran.qa.qa_sampler import QASampler
+from data.quran.qa.qa_validator import QAValidator
 
 
 # ============================================================================

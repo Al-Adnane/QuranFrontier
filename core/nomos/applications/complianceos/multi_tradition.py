@@ -20,10 +20,10 @@ _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
 if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
 
-from nomos.traditions.islamic_adapter import IslamicTraditionAdapter
-from nomos.traditions.utilitarian_adapter import UtilitarianAdapter
-from nomos.traditions.kantian_adapter import KantianAdapter
-from nomos.applications.complianceos import ComplianceOS, ComplianceReport
+from core.nomos.traditions.islamic_adapter import IslamicTraditionAdapter
+from core.nomos.traditions.utilitarian_adapter import UtilitarianAdapter
+from core.nomos.traditions.kantian_adapter import KantianAdapter
+from core.nomos.applications.complianceos import ComplianceOS, ComplianceReport
 
 
 # ── Per-tradition result ───────────────────────────────────────────────────

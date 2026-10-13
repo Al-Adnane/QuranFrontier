@@ -1,5 +1,5 @@
 import pytest
-from quran.corpus_extraction.ontology.morphological_analyzer import MorphologicalAnalyzer
+from data.quran.corpus_extraction.ontology.morphological_analyzer import MorphologicalAnalyzer
 
 
 class TestMorphologicalAnalyzer:

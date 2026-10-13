@@ -25,7 +25,7 @@ pytestmark = pytest.mark.skipif(
 @pytest.fixture(scope="module")
 def client():
     """Create a TestClient for the NOMOS FastAPI app."""
-    from nomos.applications.main import app
+    from core.nomos.applications.main import app
     return TestClient(app)
 
 

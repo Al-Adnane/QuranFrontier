@@ -69,7 +69,7 @@ class ExhaustiveExtractor:
         self.patterns = self._load_all_patterns()
     
     def _load_all_patterns(self) -> Dict[str, Dict[str, List[str]]]:
-        """Load ALL known patterns from hadith sciences"""
+        """Load ALL known patterns from core.hadith sciences"""
         return {
             "grading": {
                 "sahih": [

@@ -6,7 +6,7 @@ Tests source chain validation with timeout handling.
 import pytest
 from unittest.mock import Mock, patch, MagicMock
 import asyncio
-from quran.corpus_extraction.ontology.ansari_validator import AnsariValidator
+from data.quran.corpus_extraction.ontology.ansari_validator import AnsariValidator
 
 
 @pytest.fixture

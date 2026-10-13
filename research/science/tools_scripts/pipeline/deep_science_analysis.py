@@ -238,7 +238,7 @@ class CrossDomainCorrelationAnalyzer:
 
 class HypothesisGenerator:
     """
-    Generate novel scientific hypotheses from hadith data
+    Generate novel scientific hypotheses from core.hadith data
     """
     
     def __init__(self):
@@ -380,7 +380,7 @@ class HypothesisGenerator:
                 insight_type="opportunity",
                 domains_involved=["ethics", "artificial_intelligence"],
                 description=(
-                    "Islamic ethical framework from hadith (justice, truthfulness, trustworthiness, compassion) "
+                    "Islamic ethical framework from core.hadith (justice, truthfulness, trustworthiness, compassion) "
                     "provides ready-made AI alignment principles: "
                     "1. عدل (justice) → Fair AI decision-making "
                     "2. صدق (truthfulness) → Honest AI outputs "

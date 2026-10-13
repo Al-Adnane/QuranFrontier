@@ -13,7 +13,7 @@ Seven Bentham dimensions (all extracted from action dict when available):
 import math
 from typing import Any, Dict, List
 
-from nomos.interfaces.protocols import TraditionAdapter
+from core.nomos.interfaces.protocols import TraditionAdapter
 
 
 def _sigmoid(x: float) -> float:

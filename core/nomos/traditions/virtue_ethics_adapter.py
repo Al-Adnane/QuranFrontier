@@ -22,7 +22,7 @@ Score guide:
 
 from typing import Any, Dict, List, Set
 
-from nomos.interfaces.protocols import TraditionAdapter
+from core.nomos.interfaces.protocols import TraditionAdapter
 
 
 # ── Virtue-positive actions ────────────────────────────────────────────────

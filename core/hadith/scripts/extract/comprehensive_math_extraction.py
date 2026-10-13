@@ -73,7 +73,7 @@ class Algorithm:
 
 @dataclass
 class Formula:
-    """Mathematical formula from hadith sciences"""
+    """Mathematical formula from core.hadith sciences"""
     id: str
     name_arabic: str
     name_english: str
@@ -623,7 +623,7 @@ class ComprehensiveExtractor:
                         logger.error(f"Error processing {json_file}: {str(e)}")
                         self.stats["extraction_errors"] += 1
         
-        logger.info(f"Extracted from hadith collections")
+        logger.info(f"Extracted from core.hadith collections")
     
     def _extract_grade_formula(self, hadith: Dict):
         """Extract grading formula from hadith"""

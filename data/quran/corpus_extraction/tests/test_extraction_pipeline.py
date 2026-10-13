@@ -8,7 +8,7 @@ Tests verify that:
 """
 
 import pytest
-from quran.corpus_extraction.extraction_pipeline import (
+from data.quran.corpus_extraction.extraction_pipeline import (
     run_extraction_pipeline,
     count_extraction_errors,
     count_extraction_nulls,

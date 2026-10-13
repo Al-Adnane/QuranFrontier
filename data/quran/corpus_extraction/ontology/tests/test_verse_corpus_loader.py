@@ -6,7 +6,7 @@ Tests loading 6,236 Quranic verses with proper structure.
 import pytest
 import json
 from pathlib import Path
-from quran.corpus_extraction.ontology.verse_corpus_loader import VerseCorpusLoader
+from data.quran.corpus_extraction.ontology.verse_corpus_loader import VerseCorpusLoader
 
 
 @pytest.fixture

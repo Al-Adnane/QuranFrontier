@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core import open_problems as op
+from research.cqrf.core import open_problems as op
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 

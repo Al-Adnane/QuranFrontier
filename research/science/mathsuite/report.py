@@ -13,7 +13,7 @@ from research.science.mathsuite.frontier import (strip_membership, fiber_counts_
                             behrend_set, FrontierReport)
 
 DATA = pathlib.Path("cqrf/data/surah_002_1_286_cqrf.json")
-OUT = pathlib.Path("tools/artifacts/reports/frontier_report_surah002.json")
+OUT = pathlib.Path("research/science/artifacts/reports/frontier_report_surah002.json")
 
 
 def main() -> None:
@@ -31,7 +31,7 @@ def main() -> None:
     # Data-integrity anchors: SHA-256 per verse over normalized Sigma-28 text.
     # Breaks circularity: the report verifies against fixed digests, not itself.
     import hashlib
-    from cqrf.core.normalizer import normalize_sigma28
+    from research.cqrf.core.normalizer import normalize_sigma28
     anchors = [hashlib.sha256(normalize_sigma28(t).encode("utf-8")).hexdigest()
                for t in texts]
     from collections import Counter

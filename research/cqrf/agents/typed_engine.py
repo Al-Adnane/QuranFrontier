@@ -87,7 +87,7 @@ class TextAgentV2:
     level = EpistemicLevel.L1_TEXTUAL
 
     async def execute(self, state: AgenticState) -> TypedEvidenceNode:
-        from cqrf.core.mcp_bridge import QuranMCPLoader
+        from research.cqrf.core.mcp_bridge import QuranMCPLoader
         loader = QuranMCPLoader(use_mcp=False)
         payload = {}
         preds = []
@@ -166,8 +166,8 @@ class MetricsAgentV2:
     level = EpistemicLevel.L4_METRICS
 
     async def execute(self, state: AgenticState) -> TypedEvidenceNode:
-        from cqrf.core.mcp_bridge import QuranMCPLoader
-        from cqrf.core.arabic_to_math import translate_arabic_to_math
+        from research.cqrf.core.mcp_bridge import QuranMCPLoader
+        from research.cqrf.core.arabic_to_math import translate_arabic_to_math
         loader = QuranMCPLoader(use_mcp=False)
         payload = {}
         for key in (state.verse_keys or [])[:5]:

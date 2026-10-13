@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.qawaid_mapper import QawaidMapper
+from data.quran.corpus_extraction.ontology.qawaid_mapper import QawaidMapper
 
 
 class TestQawaidMapper:

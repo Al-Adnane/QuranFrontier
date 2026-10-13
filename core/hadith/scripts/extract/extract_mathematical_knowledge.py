@@ -83,7 +83,7 @@ class IslamicMathExtractor:
         self.pattern_templates = self._load_pattern_templates()
     
     def _load_pattern_templates(self) -> Dict[str, Any]:
-        """Load known mathematical pattern templates from hadith sciences"""
+        """Load known mathematical pattern templates from core.hadith sciences"""
         return {
             "authentication": {
                 "narrator_reliability": {
@@ -395,7 +395,7 @@ class IslamicMathExtractor:
         
         rules = []
         
-        # Classical authentication rules from hadith sciences
+        # Classical authentication rules from core.hadith sciences
         classical_rules = [
             {
                 "id": "rule_001",

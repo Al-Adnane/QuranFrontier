@@ -15,8 +15,8 @@ surah, this module resolves every layer **per ayah**, so each verse carries:
   * L8  asbab: period + theme from the authenticated asbab corpus
   * meaning: the English translation
 
-Writes ``tools/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.json`` (machine) and
-``tools/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.csv`` (tabular).
+Writes ``research/science/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.json`` (machine) and
+``research/science/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.csv`` (tabular).
 
 Data honesty: the tafsir layer is reported with a ``tafsir_source`` field.
 The repository's ``corpus/normalized_tafsir.json`` holds 50,000 entries, of
@@ -45,8 +45,8 @@ from research.math_framework.quran.alphabet import (  # noqa: E402
     normalize_to_alphabet,
 )
 
-_CORPUS = _ROOT / "corpus"
-_OUT = _ROOT / "output"
+_CORPUS = _ROOT / "data" / "corpus"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
 
 _TAG = re.compile(r"<[^>]+>")
 

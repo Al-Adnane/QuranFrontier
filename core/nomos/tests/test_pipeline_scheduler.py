@@ -1,5 +1,5 @@
 import pytest
-from nomos.core.pipeline_scheduler import PipelineScheduler
+from core.nomos.core.pipeline_scheduler import PipelineScheduler
 
 
 class TestPipelineScheduler:

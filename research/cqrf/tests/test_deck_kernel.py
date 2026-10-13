@@ -11,8 +11,8 @@ import math
 
 import pytest
 
-from cqrf.core import deck_kernel as dk
-from cqrf.core.model import eulerian_path_count as brute
+from research.cqrf.core import deck_kernel as dk
+from research.cqrf.core.model import eulerian_path_count as brute
 
 
 def test_polynomial_formula_matches_brute_force_exhaustively():

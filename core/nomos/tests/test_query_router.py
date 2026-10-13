@@ -4,7 +4,7 @@ Tests routing functionality, domain handling, and module discovery.
 """
 
 import pytest
-from nomos.core.query_router import QueryRouter
+from core.nomos.core.query_router import QueryRouter
 
 
 class TestQueryRouter:

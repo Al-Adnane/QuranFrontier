@@ -15,7 +15,7 @@ if _ROOT not in sys.path:
 
 import pytest
 
-from nomos.applications.normative_engine import NormativeEngine, NormativeResult, NormEntry
+from core.nomos.applications.normative_engine import NormativeEngine, NormativeResult, NormEntry
 
 
 # ── Fixtures ────────────────────────────────────────────────────────────────

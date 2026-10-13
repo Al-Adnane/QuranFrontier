@@ -231,7 +231,7 @@ def main():
     )
     
     stats = builder.build_corpus(
-        str(Path(__file__).resolve().parents[3]) + '/quran/word_modules/tools/artifacts/output/corpus'
+        str(Path(__file__).resolve().parents[3]) + '/quran/word_modules/research/science/artifacts/output/corpus'
     )
     
     print("\n" + "="*70)

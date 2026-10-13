@@ -27,7 +27,7 @@ import json
 from dataclasses import dataclass, field, asdict
 from typing import Any, Dict, List, Optional, Sequence
 
-from islamic.corpus_conversation.corpus import (
+from core.islamic.corpus_conversation.corpus import (
     Corpus, Passage, content_tokens, tokenize)
 
 # Epistemic tiers mirroring the repository's vocabulary.
@@ -104,7 +104,7 @@ class ConversationEngine:
     def provenance(self):
         """Lazily import the repository's claim-provenance engine."""
         if self._provenance is None:
-            from products.claim_provenance.engine import (
+            from core.products.claim_provenance.engine import (
                 ClaimProvenanceEngine, Source)
             self._provenance = (ClaimProvenanceEngine(), Source)
         return self._provenance

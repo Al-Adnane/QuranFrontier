@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core import prover
-from cqrf.core.model import A, DIM, SIGMA28, CLAIMS
+from research.cqrf.core import prover
+from research.cqrf.core.model import A, DIM, SIGMA28, CLAIMS
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 

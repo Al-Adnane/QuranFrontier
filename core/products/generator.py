@@ -28,7 +28,7 @@ def make_engine(p: dict) -> str:
 
     if engine == "claim_provenance":
         return (
-            "from products.claim_provenance.engine import ClaimProvenanceEngine, Source\n"
+            "from core.products.claim_provenance.engine import ClaimProvenanceEngine, Source\n"
             "from typing import List, Dict\n\n"
             + meta +
             "\nengine = ClaimProvenanceEngine()\n\n"
@@ -50,7 +50,7 @@ def make_engine(p: dict) -> str:
 
     if engine == "reasoning_audit":
         return (
-            "from products.reasoning_audit.engine import ReasoningAuditEngine\n"
+            "from core.products.reasoning_audit.engine import ReasoningAuditEngine\n"
             "from typing import List, Dict\n\n"
             + meta +
             "\nengine = ReasoningAuditEngine()\n\n"
@@ -60,7 +60,7 @@ def make_engine(p: dict) -> str:
 
     if engine == "interpretation_scanner":
         return (
-            "from products.interpretation_scanner.engine import InterpretationScannerEngine\n"
+            "from core.products.interpretation_scanner.engine import InterpretationScannerEngine\n"
             "from typing import List, Dict, Optional\n\n"
             + meta +
             "\nengine = InterpretationScannerEngine()\n\n"
@@ -76,7 +76,7 @@ def make_engine(p: dict) -> str:
 
     if engine == "arabic_nlp":
         return (
-            "from products.arabic_nlp.engine import ArabicMorphologicalEngine\n"
+            "from core.products.arabic_nlp.engine import ArabicMorphologicalEngine\n"
             "from typing import List, Dict\n\n"
             + meta +
             "\ndef run(words: List[Dict], cross_root_threshold: float = 0.60) -> Dict:\n"
@@ -86,7 +86,7 @@ def make_engine(p: dict) -> str:
 
     if engine == "analogy_engine":
         return (
-            "from products.analogy_engine.engine import (\n"
+            "from core.products.analogy_engine.engine import (\n"
             "    StructuralAnalogyEngine, DomainGraph, GraphNode, GraphEdge,\n"
             ")\n"
             "from typing import Dict\n\n"

@@ -8,8 +8,8 @@ Status: INSTRUMENT (solver-checked, not proved). Refusals are PROVED (unsat).
 from __future__ import annotations
 from typing import Any, Dict, List
 
-from cqrf.core.normalizer import ARABIC_ALPHABET_28
-from cqrf.core.abjad import ABJAD_MASHRIQI
+from research.cqrf.core.normalizer import ARABIC_ALPHABET_28
+from research.cqrf.core.abjad import ABJAD_MASHRIQI
 
 AVALS = [ABJAD_MASHRIQI[c] for c in ARABIC_ALPHABET_28]
 

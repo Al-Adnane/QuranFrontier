@@ -29,7 +29,7 @@ if _ROOT not in sys.path:
 
 # Optional EthicsCore import — graceful fallback if unavailable
 try:
-    from nomos.applications.ethics_core import EthicsCore, EthicsReport
+    from core.nomos.applications.ethics_core import EthicsCore, EthicsReport
     _ETHICS_AVAILABLE = True
 except ImportError:
     EthicsReport = None  # type: ignore

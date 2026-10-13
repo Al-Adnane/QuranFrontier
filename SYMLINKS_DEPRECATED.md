@@ -1,20 +1,33 @@
-# Legacy symlinks — 90-day deprecation (expires 2026-01-10)
+# Legacy symlinks — RESOLVED 2026-10-12
 
 The 5-pillar layout (`data/ core/ research/ deliverable/ docs/`) is canonical.
-These 9 root symlinks exist only for backward compatibility and will be removed:
+The 9 root symlinks this file used to list (`quran`, `corpus`, `hadith`,
+`islamic`, `nomos`, `products`, `infra`, `cqrf`, `_archive`) **have been
+removed** — the codemod below was executed, not deferred to the 90-day
+deadline.
 
-| Legacy path | Canonical target | Codemod |
-|---|---|---|
-| `quran` | `data/quran` | `s/\bquran\//data\/quran\//g` |
-| `corpus` | `data/corpus` | `s/\bcorpus\//data\/corpus\//g` |
-| `_archive` | `data/_archive` | `s/_archive\//data\/_archive\//g` |
-| `hadith` | `core/hadith` | `s/\bhadith\//core\/hadith\//g` |
-| `islamic` | `core/islamic` | `s/from islamic\./from core.islamic./; s/import islamic\./import core.islamic./` |
-| `nomos` | `core/nomos` | same pattern as islamic |
-| `products` | `core/products` | same pattern as islamic |
-| `infra` | `core/infra` | same pattern as islamic |
-| `cqrf` | `research/cqrf` | `s/from cqrf\./from research.cqrf./; s/import cqrf\./import research.cqrf./` |
+## What was done
 
-CI enforces: (a) all 9 links resolve, (b) no new code imports legacy paths
-(`grep -rE '^(from|import) (quran|hadith|cqrf|islamic|nomos|products|infra)\.' --include='*.py' data core research deliverable`
-must return nothing for files created after 2026-10-12 — grandfathered imports stay green until the codemod lands).
+1. **Imports rewritten** — 249 files converted from legacy to canonical paths
+   (`from cqrf.x` → `from research.cqrf.x`, `from quran.x` → `from data.quran.x`,
+   `from islamic.x` → `from core.islamic.x`, …). Zero legacy imports remain.
+2. **Package markers added** — `core/`, `research/`, `data/`, `deliverable/`,
+   `core/islamic/`, `core/infra/` gained the `__init__.py` files the
+   restructure had missed (14 test modules failed to import without them).
+3. **Symlinks removed** — all 9 root links deleted.
+4. **Inner symlinks repaired** — 18 broken links (pointing at pre-move targets)
+   were repointed; 3 whose targets had moved were corrected.
+5. **Root `__init__.py` markers** kept for `conftest.py`'s `sys.path` setup.
+
+The CI checks this file described now pass by construction: no file imports a
+legacy path, and there are no legacy links to resolve.
+
+## Canonical layout
+
+```
+data/         corpora (quran/, corpus/, corpus_compressed/, _archive/)
+core/         code packages (nomos/, islamic/, hadith/, products/, infra/)
+research/     math + science (cqrf/, science/, math_framework/, algorithms/, bulma_engine/)
+deliverable/  apps + physical_products
+docs/         documentation (incl. patents/)
+```

@@ -10,7 +10,7 @@ from typing import Dict, List, Any
 
 # These imports will fail until we implement ingestion_pipeline.py
 try:
-    from quran.neo4j.ingestion_pipeline import (
+    from data.quran.neo4j.ingestion_pipeline import (
         IngestionPipeline,
         Neo4jConnection,
         VerseLoader,

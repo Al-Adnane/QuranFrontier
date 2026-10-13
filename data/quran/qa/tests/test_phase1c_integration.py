@@ -13,7 +13,7 @@ from pathlib import Path
 # Component 1: Decorators & Policy
 def test_decorator_validated():
     """Test @validated decorator allows all access."""
-    from infra.integrity.decorators import validated
+    from core.infra.integrity.decorators import validated
     @validated
     def sample_func():
         return "success"
@@ -23,7 +23,7 @@ def test_decorator_validated():
 
 def test_decorator_research_only_blocks_production():
     """Test @research_only blocks production."""
-    from infra.integrity.decorators import research_only, PolicyViolationError
+    from core.infra.integrity.decorators import research_only, PolicyViolationError
     @research_only("experimental feature")
     def sample_func():
         return "success"
@@ -35,13 +35,13 @@ def test_decorator_research_only_blocks_production():
 
 def test_policy_gate_creation():
     """Test PolicyGate initializes correctly."""
-    from infra.integrity.policy_gate import PolicyGate, EnvironmentMode
+    from core.infra.integrity.policy_gate import PolicyGate, EnvironmentMode
     gate = PolicyGate(environment=EnvironmentMode.DEVELOPMENT)
     assert gate.environment == EnvironmentMode.DEVELOPMENT
 
 def test_policy_gate_validated_always_allowed():
     """Test validated modules always pass policy gate."""
-    from infra.integrity.policy_gate import PolicyGate, EnvironmentMode, PolicyDecision
+    from core.infra.integrity.policy_gate import PolicyGate, EnvironmentMode, PolicyDecision
     for env in [EnvironmentMode.DEVELOPMENT, EnvironmentMode.STAGING, EnvironmentMode.PRODUCTION]:
         gate = PolicyGate(environment=env)
         decision, _ = gate.check_access("test_module", "validated")
@@ -49,27 +49,27 @@ def test_policy_gate_validated_always_allowed():
 
 def test_policy_gate_research_only_blocks_prod():
     """Test research_only modules block in production."""
-    from infra.integrity.policy_gate import PolicyGate, EnvironmentMode, PolicyDecision
+    from core.infra.integrity.policy_gate import PolicyGate, EnvironmentMode, PolicyDecision
     gate = PolicyGate(environment=EnvironmentMode.PRODUCTION)
     decision, _ = gate.check_access("test_module", "research_only")
     assert decision == PolicyDecision.BLOCK
 
 def test_module_registry_creation():
     """Test ModuleRegistry initializes with 49+ modules."""
-    from infra.integrity.module_registry import ModuleRegistry
+    from core.infra.integrity.module_registry import ModuleRegistry
     registry = ModuleRegistry()
     assert len(registry.get_all_modules()) >= 4  # At least 4 test modules
 
 def test_module_registry_get_by_tier():
     """Test can filter modules by tier."""
-    from infra.integrity.module_registry import ModuleRegistry
+    from core.infra.integrity.module_registry import ModuleRegistry
     registry = ModuleRegistry()
     tier1 = registry.get_modules_by_tier("Tier 1")
     assert isinstance(tier1, dict)
 
 def test_module_registry_mark_ansari_approved():
     """Test marking modules as Ansari approved."""
-    from infra.integrity.module_registry import ModuleRegistry
+    from core.infra.integrity.module_registry import ModuleRegistry
     registry = ModuleRegistry()
     # Get first module
     first_module = list(registry.get_all_modules().keys())[0]
@@ -80,13 +80,13 @@ def test_module_registry_mark_ansari_approved():
 # Component 2: Consensus Classification
 def test_consensus_level_enum_exists():
     """Test ConsensusLevel enum has 6 levels."""
-    from infra.integrity.consensus.schema import ConsensusLevel
+    from core.infra.integrity.consensus.schema import ConsensusLevel
     levels = list(ConsensusLevel)
     assert len(levels) == 6
 
 def test_consensus_record_validation():
     """Test ConsensusRecord validates against 6 rules."""
-    from infra.integrity.consensus.schema import ConsensusRecord, ConsensusLevel
+    from core.infra.integrity.consensus.schema import ConsensusRecord, ConsensusLevel
     record = ConsensusRecord(
         claim_id="test_1",
         concept="test",
@@ -102,7 +102,7 @@ def test_consensus_record_validation():
 
 def test_consensus_migrator_initialization():
     """Test ConsensusMigrator can be initialized."""
-    from infra.integrity.consensus.migrator import ConsensusMigrator
+    from core.infra.integrity.consensus.migrator import ConsensusMigrator
     migrator = ConsensusMigrator("input.json", "output.json")
     assert migrator.input_file.name == "input.json"
 
@@ -128,7 +128,7 @@ def test_db_schema_exists():
 
 def test_audit_entry_immutability():
     """Test AuditEntry is immutable after creation."""
-    from infra.integrity.policy_gate import AuditEntry
+    from core.infra.integrity.policy_gate import AuditEntry
     entry = AuditEntry(
         timestamp=datetime.now().isoformat(),
         module_name="test",
@@ -143,13 +143,13 @@ def test_audit_entry_immutability():
 # Component 4: Audit Scanner
 def test_compliance_scanner_creation():
     """Test ComplianceScanner initializes."""
-    from infra.integrity.audit.scanner import ComplianceScanner
+    from core.infra.integrity.audit.scanner import ComplianceScanner
     scanner = ComplianceScanner()
     assert isinstance(scanner.violations, list)
 
 def test_compliance_scanner_detects_false_ijma():
     """Test scanner detects false ijma claims."""
-    from infra.integrity.audit.scanner import ComplianceScanner
+    from core.infra.integrity.audit.scanner import ComplianceScanner
     scanner = ComplianceScanner()
     
     false_ijma = {
@@ -169,7 +169,7 @@ def test_compliance_scanner_detects_false_ijma():
 
 def test_compliance_report_generation():
     """Test compliance report can be generated."""
-    from infra.integrity.audit.scanner import ComplianceScanner
+    from core.infra.integrity.audit.scanner import ComplianceScanner
     scanner = ComplianceScanner()
     report = scanner.generate_compliance_report()
     assert 'summary' in report

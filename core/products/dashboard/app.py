@@ -36,7 +36,7 @@ sys.path.insert(0, str(REPO_ROOT))
 _DB_CONNECTOR_AVAILABLE = False
 DatabaseConnector = None  # type: ignore
 try:
-    from infra.database.db_connector import DatabaseConnector as _DC
+    from core.infra.database.db_connector import DatabaseConnector as _DC
     DatabaseConnector = _DC
     _DB_CONNECTOR_AVAILABLE = True
 except Exception as _db_err:

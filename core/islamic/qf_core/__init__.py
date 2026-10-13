@@ -9,19 +9,19 @@ Every module here passes one of two tests:
 Nothing here is a metaphor. No verse-labelled physics. No retrofits.
 """
 
-from islamic.qf_core.fiqh.faraid import Faraid
-from islamic.qf_core.fiqh.kaffara import Kaffara
-from islamic.qf_core.fiqh.gharar import Gharar
-from islamic.qf_core.fiqh.zakat import Zakat
-from islamic.qf_core.fiqh.rahn import Rahn
-from islamic.qf_core.practice.qibla import Qibla
-from islamic.qf_core.practice.tajweed import TajweedNoonSakin
-from islamic.qf_core.practice.crowd import HajjCrowd
-from islamic.qf_core.practice.adhan import AdhanCoverage
-from islamic.qf_core.practice.fasting import FastingMetabolism
-from islamic.qf_core.verify.qiraat_bft import QiraatTransmission
-from islamic.qf_core.verify.halocline import HaloclineBarrier
-from islamic.qf_core.verify.honey import HoneyAntimicrobial
+from core.islamic.qf_core.fiqh.faraid import Faraid
+from core.islamic.qf_core.fiqh.kaffara import Kaffara
+from core.islamic.qf_core.fiqh.gharar import Gharar
+from core.islamic.qf_core.fiqh.zakat import Zakat
+from core.islamic.qf_core.fiqh.rahn import Rahn
+from core.islamic.qf_core.practice.qibla import Qibla
+from core.islamic.qf_core.practice.tajweed import TajweedNoonSakin
+from core.islamic.qf_core.practice.crowd import HajjCrowd
+from core.islamic.qf_core.practice.adhan import AdhanCoverage
+from core.islamic.qf_core.practice.fasting import FastingMetabolism
+from core.islamic.qf_core.verify.qiraat_bft import QiraatTransmission
+from core.islamic.qf_core.verify.halocline import HaloclineBarrier
+from core.islamic.qf_core.verify.honey import HoneyAntimicrobial
 
 REGISTRY = {
     "faraid": Faraid,

@@ -12,7 +12,7 @@ Levels per verse:
   Lambda          : speech-act force, heuristic from surface markers
   Omega           : muqatta'at residual flag
 
-Writes tools/artifacts/output/verse_matrix_<n>.json and tools/artifacts/output/BAQARAH_<n>_ALL_VERSES_MATRIX.tex.
+Writes research/science/artifacts/output/verse_matrix_<n>.json and research/science/artifacts/output/BAQARAH_<n>_ALL_VERSES_MATRIX.tex.
 """
 from __future__ import annotations
 
@@ -28,8 +28,8 @@ if str(_ROOT) not in sys.path:
 
 from research.math_framework.quran.alphabet import abjad_value, normalize_to_alphabet
 
-_CORPUS = _ROOT / "corpus"
-_OUT = _ROOT / "output"
+_CORPUS = _ROOT / "data" / "corpus"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
 _MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 MUQATTA = {f"2:{j}" for j in [1]}  # muqatta'at opener(s) in this surah
 
@@ -84,7 +84,7 @@ def main(surah: int = 2) -> None:
     cl = _load(_CORPUS / "integrations" / "verse_clusters.json").get("verse_cluster_assignments") or {}
     qir = _load(_CORPUS / "qiraat_variants_selected.json").get("variants") or {}
     asb = _load(_CORPUS / "asbab_corpus.json").get("entries") or {}
-    v2h = _load(_ROOT / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
+    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
     themes = sorted({(asb.get(k) or {}).get("theme", "") for k in keys})
     tid = {t: i for i, t in enumerate(themes)}
 

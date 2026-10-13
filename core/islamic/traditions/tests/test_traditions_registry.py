@@ -15,7 +15,7 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 import pytest
-from islamic.traditions.traditions_registry import TraditionsRegistry
+from core.islamic.traditions.traditions_registry import TraditionsRegistry
 
 
 class TestTraditionsRegistry:

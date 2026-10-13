@@ -14,14 +14,14 @@ import uuid
 from neo4j import GraphDatabase, Session
 from tqdm import tqdm
 
-from islamic.quran_core.src.data.neo4j_schema import (
+from core.islamic.quran_core.src.data.neo4j_schema import (
     NodeType, RelationshipType,
     VerseNodeProperties, TafsirNodeProperties, HadithNodeProperties,
     NarratorNodeProperties, MadhhabNodeProperties, LinguisticConceptNodeProperties,
     ThemeNodeProperties, TafsirRelationshipProperties, HadithRelationshipProperties,
     MadhhabRulingProperties, AbrogationProperties, CYPHER_SCHEMA, QUERY_TEMPLATES
 )
-from islamic.quran_core.src.data.quran_metadata import VERSE_COUNTS, SURAH_METADATA
+from core.islamic.quran_core.src.data.quran_metadata import VERSE_COUNTS, SURAH_METADATA
 
 
 class Neo4jGraphBuilder:

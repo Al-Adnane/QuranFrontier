@@ -16,7 +16,7 @@ from pathlib import Path
 # Add parent directories to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 
-from quran.qa.qa_sampler import QASampler
+from data.quran.qa.qa_sampler import QASampler
 
 
 class TestQASamplerInitialization:

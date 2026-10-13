@@ -8,7 +8,7 @@ Tests verify that:
 """
 
 import pytest
-from quran.corpus_extraction.loaders import (
+from data.quran.corpus_extraction.loaders import (
     load_quran_corpus,
     validate_corpus_structure,
     get_verse_by_key,

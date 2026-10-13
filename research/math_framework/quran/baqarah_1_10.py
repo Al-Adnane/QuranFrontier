@@ -10,7 +10,7 @@ Renders the first ten verses through the five-operator framework:
   E   embedding tensor       V -> R^d               (semantic clusters)
   Ω   theological residual   meaning = layers + Ω
 
-Output: tools/artifacts/output/BAQARAH_2_1-10_TRANSLATION.tex (Arabic source + the math).
+Output: research/science/artifacts/output/BAQARAH_2_1-10_TRANSLATION.tex (Arabic source + the math).
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ _ROOT = Path(__file__).resolve().parents[3]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-_OUT = _ROOT / "output"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
 
 # --- structural matrix S, as specified (verse, W, L, A) ---
 S = {

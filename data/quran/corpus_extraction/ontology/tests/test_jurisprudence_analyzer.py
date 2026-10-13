@@ -1,5 +1,5 @@
 import pytest
-from quran.corpus_extraction.ontology.jurisprudence_analyzer import JurisprudenceAnalyzer
+from data.quran.corpus_extraction.ontology.jurisprudence_analyzer import JurisprudenceAnalyzer
 
 
 class TestJurisprudenceAnalyzer:

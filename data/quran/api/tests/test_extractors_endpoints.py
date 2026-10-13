@@ -68,7 +68,7 @@ class TestExtractorsEndpoint:
         )
 
         # Import and patch
-        from quran.api import extractors_router
+        from data.quran.api import extractors_router
         from fastapi import FastAPI
 
         app = FastAPI()
@@ -244,7 +244,7 @@ class TestExtractorsTiers:
         mock_registry.list_extractors.return_value = sorted(list(mock_extractors.keys()))
         mock_registry.get_extractor.side_effect = lambda name: mock_extractors.get(name)
 
-        from quran.api import extractors_router
+        from data.quran.api import extractors_router
         from fastapi import FastAPI
 
         app = FastAPI()
@@ -284,7 +284,7 @@ class TestExtractorsErrorHandling:
         mock_registry.list_extractors.return_value = sorted(list(mock_extractors.keys()))
         mock_registry.get_extractor.side_effect = lambda name: mock_extractors.get(name)
 
-        from quran.api import extractors_router
+        from data.quran.api import extractors_router
         from fastapi import FastAPI
 
         app = FastAPI()
@@ -325,7 +325,7 @@ class TestExtractorsListEndpoint:
         mock_registry.list_extractors.return_value = sorted(list(mock_extractors.keys()))
         mock_registry.get_extractor.side_effect = lambda name: mock_extractors.get(name)
 
-        from quran.api import extractors_router
+        from data.quran.api import extractors_router
         from fastapi import FastAPI
 
         app = FastAPI()

@@ -15,8 +15,8 @@ from pathlib import Path
 from datetime import datetime
 from typing import List, Dict, Any
 
-from quran.corpus_extraction.extraction_pipeline import run_extraction_pipeline, get_extraction_summary
-from quran.corpus_extraction.ansari_validator import AnsariValidator
+from data.quran.corpus_extraction.extraction_pipeline import run_extraction_pipeline, get_extraction_summary
+from data.quran.corpus_extraction.ansari_validator import AnsariValidator
 
 
 def generate_lookup_tables(output_dir: str = None, validate: bool = True) -> Dict[str, str]:

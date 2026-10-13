@@ -28,7 +28,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from quran.search.verse_similarity_engine import VerseSimilarityEngine
+from data.quran.search.verse_similarity_engine import VerseSimilarityEngine
 
 # ---------------------------------------------------------------------------
 # Paths

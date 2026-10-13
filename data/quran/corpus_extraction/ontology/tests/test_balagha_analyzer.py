@@ -1,4 +1,4 @@
-from quran.corpus_extraction.ontology.balagha_analyzer import BalaghAnalyzer
+from data.quran.corpus_extraction.ontology.balagha_analyzer import BalaghAnalyzer
 
 
 class TestBalaghAnalyzer:

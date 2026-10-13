@@ -13,7 +13,7 @@ Provides:
   - Per-verse Qurashi analysis reports
 
 Usage:
-    from quran.corpus_extraction.qurashi_enricher import QurashiEnricher
+    from data.quran.corpus_extraction.qurashi_enricher import QurashiEnricher
 
     enricher = QurashiEnricher()
     meaning = enricher.get_qurashi_meaning("ف ل ك")

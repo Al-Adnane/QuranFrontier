@@ -15,7 +15,7 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[2]
 _DATA = _ROOT / "cqrf" / "data"
 
-from cqrf.core import open_problems as op   # noqa: E402
+from research.cqrf.core import open_problems as op   # noqa: E402
 
 
 def _all_records():
@@ -30,12 +30,12 @@ def main() -> None:
     records = [r for d in docs for r in d["records"]]
     print(f"probes over {len(records)} verses from {len(docs)} surahs")
 
-    from cqrf.core.model import SIGMA28, pi
+    from research.cqrf.core.model import SIGMA28, pi
     texts = [r["level1_textualFoundation"]["textUthmani"] for r in records]
     supports = [frozenset(c for c, i in zip(SIGMA28, pi(t)) if i) for t in texts]
     vectors = [pi(t) for t in texts]
 
-    from cqrf.core import word_combinatorics as wc
+    from research.cqrf.core import word_combinatorics as wc
     wcres = wc.measure(texts, [r["verseKey"] for r in records], sample=400)
     out = {
         "problems": op.PROBLEMS,

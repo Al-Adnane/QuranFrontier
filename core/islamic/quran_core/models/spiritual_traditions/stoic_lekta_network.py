@@ -1,1 +1,0 @@
-../../../traditions/analysis/stoic_lekta_network.py

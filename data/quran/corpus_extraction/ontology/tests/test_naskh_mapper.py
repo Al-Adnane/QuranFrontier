@@ -1,5 +1,5 @@
 import pytest
-from quran.corpus_extraction.ontology.naskh_mapper import NaskhMapper
+from data.quran.corpus_extraction.ontology.naskh_mapper import NaskhMapper
 
 
 class TestNaskhMapper:

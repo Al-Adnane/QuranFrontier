@@ -6,7 +6,7 @@ Islamic framework ONLY - no modern embryology claims.
 """
 
 import pytest
-from quran.science_modules.embryology_module import EmbryologyModule
+from data.quran.science_modules.embryology_module import EmbryologyModule
 
 
 class TestEmbryologyModuleBasics:

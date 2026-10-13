@@ -8,7 +8,7 @@ Run with: uvicorn quran.api.extractors_main:app --reload
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from quran.api import extractors_router
+from data.quran.api import extractors_router
 
 # Create FastAPI app
 app = FastAPI(

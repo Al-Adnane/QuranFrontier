@@ -1,7 +1,7 @@
 """Zakat — nisab threshold, 2.5% rate, and redistribution effect.
 
 RULE. Sources: Quran 9:103 ("take from their wealth a charity to purify
-them"); the 2.5% rate on wealth above nisab (85g gold) is from hadith
+them"); the 2.5% rate on wealth above nisab (85g gold) is from core.hadith
 and consensus. The Gini computation measures the redistribution the
 rule actually produces — a consequence, not a decoration.
 """
@@ -13,7 +13,7 @@ RATE = 0.025
 
 class Zakat:
     kind = "RULE"
-    source = "Quran 9:103; nisab/rate from hadith consensus"
+    source = "Quran 9:103; nisab/rate from core.hadith consensus"
 
     @staticmethod
     def _gini(values: List[float]) -> float:

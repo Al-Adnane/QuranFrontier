@@ -5,8 +5,8 @@ Status lattice: PROVED (T1) / DESCRIPTIVE (T2 numerical) / CONJECTURE (C1).
 """
 from __future__ import annotations
 from typing import Any, Dict, List
-from cqrf.core.normalizer import ARABIC_ALPHABET_28 as SIGMA28
-from cqrf.core.abjad import ABJAD_MASHRIQI as ABJAD_MAPPING
+from research.cqrf.core.normalizer import ARABIC_ALPHABET_28 as SIGMA28
+from research.cqrf.core.abjad import ABJAD_MASHRIQI as ABJAD_MAPPING
 
 ABJAD_VALUES: List[int] = [ABJAD_MAPPING[c] for c in SIGMA28]
 A_MIN, A_MAX = min(ABJAD_VALUES), max(ABJAD_VALUES)  # 1, 1000

@@ -2,7 +2,7 @@
 """
 SCIENTIFIC CLAIM FACT-CHECKING PIPELINE
 
-Validates scientific claims extracted from hadith against:
+Validates scientific claims extracted from core.hadith against:
 1. Peer-reviewed literature (PubMed, NASA, etc.)
 2. Authoritative scientific databases
 3. Modern scientific consensus
@@ -310,7 +310,7 @@ class ScientificKnowledgeBase:
 
 class ScientificClaimValidator:
     """
-    Validate all scientific claims from hadith extractions
+    Validate all scientific claims from core.hadith extractions
     """
     
     def __init__(self, data_dir: str = 'hadith/data'):

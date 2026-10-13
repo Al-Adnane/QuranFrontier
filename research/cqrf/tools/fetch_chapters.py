@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[2]
-from cqrf.core.qurancom import API, QuranComClient   # noqa: E402
+from research.cqrf.core.qurancom import API, QuranComClient   # noqa: E402
 
 _PLACE = {"makkah": "Makkan", "madinah": "Medinan"}
 

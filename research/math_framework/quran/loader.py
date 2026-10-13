@@ -30,13 +30,13 @@ from types import ModuleType
 from typing import Dict, List
 
 # research/math_framework/quran/loader.py -> parents[3] == repo root, data lives in <root>/quran
-_QURAN_DIR = Path(__file__).resolve().parents[3] / "quran"
-_ROOT = _QURAN_DIR.parent
+_QURAN_DIR = Path(__file__).resolve().parents[3] / "data" / "quran"
+_ROOT = Path(__file__).resolve().parents[3]
 
 # Symlink inside the quran folder; resolves to corpus/normalized_quran_searchable.json
-_VERSES_PATH = _QURAN_DIR / "normalized_quran.json"
-_CHAPTERS_PATH = _ROOT / "corpus" / "chapters.json"
-_METADATA_PATH = _ROOT / "islamic" / "quran_core" / "src" / "data" / "quran_metadata.py"
+_VERSES_PATH = Path(__file__).resolve().parents[3] / "data" / "corpus" / "merged_corpus.json"
+_CHAPTERS_PATH = Path(__file__).resolve().parents[3] / "data" / "corpus" / "chapters.json"
+_METADATA_PATH = _ROOT / "core" / "islamic" / "quran_core" / "src" / "data" / "quran_metadata.py"
 
 
 @dataclass(frozen=True)
@@ -142,12 +142,19 @@ def load_corpus() -> Corpus:
         FileNotFoundError: if any of the three sources is missing.
         ValueError: if surah coverage is not exactly 114.
     """
-    if not _VERSES_PATH.exists():
+    _plain = _VERSES_PATH
+    _gz = Path(str(_VERSES_PATH) + ".gz")
+    if _plain.exists():
+        payload = json.loads(_plain.read_text(encoding="utf-8"))
+    elif _gz.exists():
+        import gzip
+        with gzip.open(str(_gz), "rt", encoding="utf-8") as _f:
+            payload = json.load(_f)
+    else:
         raise FileNotFoundError(
-            f"verse corpus not found at {_VERSES_PATH} (expected a symlink to "
-            f"corpus/normalized_quran_searchable.json)"
+            f"verse corpus not found at {_plain} or {_gz} "
+            f"(expected data/corpus/merged_corpus.json{'.gz' if True else ''})"
         )
-    payload = json.loads(_VERSES_PATH.read_text(encoding="utf-8"))
     raw_verses = payload.get("verses")
     if not isinstance(raw_verses, list):
         raise ValueError(f"{_VERSES_PATH}: missing 'verses' list")
@@ -156,7 +163,7 @@ def load_corpus() -> Corpus:
         Ayah(
             surah=int(v["surah_number"]),
             ayah=int(v["ayah_number"]),
-            text=v.get("text_ar_searchable") or "",
+            text=v.get("text_ar_searchable") or v.get("text_ar") or "",
         )
         for v in raw_verses
     ]

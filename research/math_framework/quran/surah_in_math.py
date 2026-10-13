@@ -7,7 +7,7 @@ The 28-letter alphabet is mapped one-to-one onto 28 mathematical symbols
 over that symbol set -- the surah rewritten in a mathematical script -- laid out
 verse by verse like the mushaf. Each ayah also carries its layer signature.
 
-Emits ``tools/artifacts/output/SURAH_<n>_IN_MATH.tex``.
+Emits ``research/science/artifacts/output/SURAH_<n>_IN_MATH.tex``.
 """
 
 from __future__ import annotations
@@ -26,8 +26,8 @@ from research.math_framework.quran.alphabet import (  # noqa: E402
     ABJAD_VALUES, SIGMA28, normalize_to_alphabet,
 )
 
-_OUT = _ROOT / "output"
-_CORPUS = _ROOT / "corpus"
+_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_CORPUS = _ROOT / "data" / "corpus"
 
 # 28 mathematical glyphs, in Abjad order (letter -> symbol).
 SYM = ["\\alpha", "\\beta", "\\gamma", "\\delta", "\\epsilon", "\\zeta",
@@ -50,7 +50,7 @@ def word_symbol(word: str) -> str:
 def gather(surah: int):
     qc = _load(_OUT / f"qurancom_surah_{surah:03d}.json")
     verses = qc["verses"]; tafsir = qc["tafsir"]
-    v2h = _load(_ROOT / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
+    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
     qir = _load(_CORPUS / "qiraat_variants_selected.json").get("variants") or {}
     cl = _load(_CORPUS / "integrations" / "verse_clusters.json").get("verse_cluster_assignments") or {}
     asb = _load(_CORPUS / "asbab_corpus.json").get("entries") or {}

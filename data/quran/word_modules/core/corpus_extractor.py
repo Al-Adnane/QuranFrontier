@@ -511,7 +511,7 @@ def main():
     extractor = CompleteCorpusExtractor()
     
     stats = extractor.extract_complete_corpus(
-        output_dir=str(Path(__file__).resolve().parents[3]) + '/quran/word_modules/tools/artifacts/output/corpus'
+        output_dir=str(Path(__file__).resolve().parents[3]) + '/quran/word_modules/research/science/artifacts/output/corpus'
     )
     
     print("\n" + "="*70)

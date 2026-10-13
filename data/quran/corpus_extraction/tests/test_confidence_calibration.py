@@ -6,30 +6,30 @@ Tests for P3 (confidence recalibration) and P4 (overclaim removal).
 # --- P3: Confidence Recalibration ---
 
 def test_tier1_ceiling_is_085():
-    from quran.corpus_extraction.ontology.tiered_classification import TieredClassifier
+    from data.quran.corpus_extraction.ontology.tiered_classification import TieredClassifier
     c = TieredClassifier()
     assert c.CONFIDENCE_CEILINGS[1] == 0.85
 
 
 def test_tier2_ceiling_is_075():
-    from quran.corpus_extraction.ontology.tiered_classification import TieredClassifier
+    from data.quran.corpus_extraction.ontology.tiered_classification import TieredClassifier
     c = TieredClassifier()
     assert c.CONFIDENCE_CEILINGS[2] == 0.75
 
 
 def test_tier3_ceiling_is_060():
-    from quran.corpus_extraction.ontology.tiered_classification import TieredClassifier
+    from data.quran.corpus_extraction.ontology.tiered_classification import TieredClassifier
     c = TieredClassifier()
     assert c.CONFIDENCE_CEILINGS[3] == 0.60
 
 
 def test_knowledge_at_revelation_field_exists():
-    from quran.corpus_extraction.schema.data_models import VerseExtraction
+    from data.quran.corpus_extraction.schema.data_models import VerseExtraction
     assert 'knowledge_at_revelation' in VerseExtraction.__dataclass_fields__
 
 
 def test_classification_reason_field_exists():
-    from quran.corpus_extraction.schema.data_models import VerseExtraction
+    from data.quran.corpus_extraction.schema.data_models import VerseExtraction
     assert 'classification_reason' in VerseExtraction.__dataclass_fields__
 
 
@@ -52,7 +52,7 @@ def test_q105_not_in_agriculture():
 def test_overclaimed_verses_demoted():
     """Q86:1-3 and Q79:30 should be Tier 3 (metaphorical), not Tier 1"""
     # Check tiered_classification handles these as Tier 3
-    from quran.corpus_extraction.ontology.tiered_classification import TieredClassifier
+    from data.quran.corpus_extraction.ontology.tiered_classification import TieredClassifier
     c = TieredClassifier()
     # Q86:1-3 'piercing star' claim — should not exceed Tier 3 ceiling (0.60)
     # Q79:30 'dahaha/egg-shape' claim — should not exceed Tier 3 ceiling (0.60)

@@ -62,7 +62,7 @@ class OCRExtractor:
         self.patterns = self._load_patterns()
     
     def _load_patterns(self) -> Dict[str, Dict[str, List[str]]]:
-        """Load ALL Arabic mathematical patterns from hadith sciences"""
+        """Load ALL Arabic mathematical patterns from core.hadith sciences"""
         return {
             "grading": {
                 "sahih": ["صحيح", "أصح", "صحة", "صح", "السند الصحيح", "إسناد صحيح"],

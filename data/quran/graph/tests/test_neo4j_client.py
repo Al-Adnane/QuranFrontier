@@ -5,7 +5,7 @@ No real database required.
 """
 
 import pytest
-from quran.graph.neo4j_client import Neo4jClient
+from data.quran.graph.neo4j_client import Neo4jClient
 
 
 class TestNeo4jClient:

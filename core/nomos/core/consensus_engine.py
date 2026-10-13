@@ -25,7 +25,7 @@ import statistics
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
-from nomos.interfaces.protocols import TraditionAdapter
+from core.nomos.interfaces.protocols import TraditionAdapter
 
 
 @dataclass
@@ -90,9 +90,9 @@ class ConsensusEngine:
     @classmethod
     def default(cls) -> "ConsensusEngine":
         """Create engine with all three wired traditions (equal weights)."""
-        from nomos.traditions.islamic_adapter import IslamicTraditionAdapter
-        from nomos.traditions.utilitarian_adapter import UtilitarianAdapter
-        from nomos.traditions.kantian_adapter import KantianAdapter
+        from core.nomos.traditions.islamic_adapter import IslamicTraditionAdapter
+        from core.nomos.traditions.utilitarian_adapter import UtilitarianAdapter
+        from core.nomos.traditions.kantian_adapter import KantianAdapter
 
         engine = cls()
         engine.register("islamic",     IslamicTraditionAdapter(), weight=1.0)

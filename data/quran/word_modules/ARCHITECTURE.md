@@ -194,7 +194,7 @@ def get_similar_words(): ...
 
 ```
 word_modules/
-├── tools/artifacts/output/
+├── research/science/artifacts/output/
 │   ├── data/
 │   │   ├── extracted_words.json      # Raw extraction
 │   │   └── agent_results.json        # Agent outputs

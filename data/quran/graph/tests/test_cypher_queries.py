@@ -5,8 +5,8 @@ Uses mocked Neo4j operations.
 """
 
 import pytest
-from quran.graph.neo4j_client import Neo4jClient
-from quran.graph.queries import (
+from data.quran.graph.neo4j_client import Neo4jClient
+from data.quran.graph.queries import (
     find_verses_with_divine_names,
     find_verses_by_addressee,
     find_concept_mentions,

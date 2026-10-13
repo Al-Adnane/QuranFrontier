@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core import model as M
-from cqrf.tools.export_math_problems import COLUMNS, SCHEMA_VERSION, build
+from research.cqrf.core import model as M
+from research.cqrf.tools.export_math_problems import COLUMNS, SCHEMA_VERSION, build
 
 JSONL = Path(__file__).resolve().parents[1] / "data" / "math_problems.jsonl"
 NAME_RE = re.compile(r"^[a-z0-9-]+/[a-z0-9-]+$")

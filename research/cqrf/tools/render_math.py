@@ -1,6 +1,6 @@
 """al-Baqarah 2:1-10 rendered AS mathematics — every dimension, no prose.
 
-    python3 -m cqrf.tools.render_math      # -> tools/artifacts/output/CQRF_BAQARAH_002_1-10_MATH.pdf
+    python3 -m cqrf.tools.render_math      # -> research/science/artifacts/output/CQRF_BAQARAH_002_1-10_MATH.pdf
 
 The object of study is the tuple
 
@@ -22,7 +22,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 _OUT = _ROOT / "output"
 _DATA = _ROOT / "cqrf" / "data"
 
-from cqrf.core.model import A, SIGMA28, nu   # noqa: E402
+from research.cqrf.core.model import A, SIGMA28, nu   # noqa: E402
 
 
 def _load(p: Path) -> Any:

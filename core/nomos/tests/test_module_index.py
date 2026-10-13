@@ -5,7 +5,7 @@ across domains (quran, hadith, science, traditions).
 """
 
 import pytest
-from nomos.core.module_index import ModuleIndex
+from core.nomos.core.module_index import ModuleIndex
 
 
 class TestModuleIndex:

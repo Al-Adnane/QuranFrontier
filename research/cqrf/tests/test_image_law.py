@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from cqrf.core.model import A, SIGMA28
+from research.cqrf.core.model import A, SIGMA28
 
 VALUES = sorted(set(A))
 

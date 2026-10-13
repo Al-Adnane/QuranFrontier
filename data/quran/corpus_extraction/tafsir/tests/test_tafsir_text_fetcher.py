@@ -13,7 +13,7 @@ import pytest
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
 
-from quran.corpus_extraction.tafsir.tafsir_text_fetcher import (
+from data.quran.corpus_extraction.tafsir.tafsir_text_fetcher import (
     TafsirTextFetcher,
     TafsirExcerpt,
     strip_html,

@@ -15,9 +15,9 @@ from pathlib import Path
 
 import pytest
 
-from cqrf.core import nulls
-from cqrf.core.model import SIGMA28
-from cqrf.core.reception import PASSAGE_ONLY, SILENT, VERSE_SPECIFIC, reception, summary
+from research.cqrf.core import nulls
+from research.cqrf.core.model import SIGMA28
+from research.cqrf.core.reception import PASSAGE_ONLY, SILENT, VERSE_SPECIFIC, reception, summary
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "surah_002_1_286_cqrf.json"
 ALPHABET = tuple(SIGMA28)
@@ -58,8 +58,8 @@ def test_frequency_null_is_calibrated(doc, freq):
 def test_uniform_letter_null_would_be_degenerate(doc):
     """Reproduces the v4.7 failure as a regression guard: sampling letters UNIFORMLY
     pins ~all verses below the 5th percentile, so the statistic carries no contrast."""
-    from cqrf.core.abjad import calculate_abjad
-    from cqrf.core.normalizer import normalize_sigma28
+    from research.cqrf.core.abjad import calculate_abjad
+    from research.cqrf.core.normalizer import normalize_sigma28
 
     ps = []
     for t in _texts(doc, 25):

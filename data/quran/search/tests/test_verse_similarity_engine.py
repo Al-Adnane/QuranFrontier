@@ -15,7 +15,7 @@ from typing import List
 import numpy as np
 import pytest
 
-from quran.search.verse_similarity_engine import SearchResult, VerseSimilarityEngine
+from data.quran.search.verse_similarity_engine import SearchResult, VerseSimilarityEngine
 
 
 # ---------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 import pytest
-from quran.corpus_extraction.ontology.madhab_lookup import MadhahRulingLookup
+from data.quran.corpus_extraction.ontology.madhab_lookup import MadhahRulingLookup
 
 
 class TestMadhahRulingLookup:
