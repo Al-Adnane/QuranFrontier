@@ -9,6 +9,20 @@ from typing import List, Dict, Any
 from pathlib import Path
 
 
+
+
+def _read_json(path: Path):
+    """Read JSON, falling back to the .gz sibling (corpora are compressed)."""
+    if path.exists():
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    gz = Path(str(path) + ".gz")
+    if gz.exists():
+        import gzip
+        with gzip.open(str(gz), "rt", encoding="utf-8") as f:
+            return json.load(f)
+    return None
+
 def load_quran_corpus() -> List[Dict[str, Any]]:
     """Load the complete Quranic corpus (6,236 verses) from stored data.
 
@@ -28,11 +42,10 @@ def load_quran_corpus() -> List[Dict[str, Any]]:
         ValueError: If corpus does not contain exactly 6,236 verses
     """
     # Try to load from complete_corpus.json first (already processed)
-    corpus_path = Path(__file__).resolve().parents[2] / "quran" / "corpus_extraction" / "output" / "complete_corpus.json"
+    corpus_path = Path(__file__).resolve().parents[3] / "data" / "quran" / "corpus_extraction" / "output" / "complete_corpus.json"
 
-    if corpus_path.exists():
-        with open(corpus_path, 'r', encoding='utf-8') as f:
-            data = json.load(f)
+    data = _read_json(corpus_path)
+    if data is not None:
 
         # Handle nested structure
         if isinstance(data, dict) and 'verses' in data:
@@ -60,10 +73,9 @@ def load_quran_corpus() -> List[Dict[str, Any]]:
         return normalized
 
     # Fallback: check if corpus.json exists in data directory
-    data_corpus_path = Path(__file__).resolve().parents[2] / "quran" / "corpus_extraction" / "data" / "corpus.json"
-    if data_corpus_path.exists():
-        with open(data_corpus_path, 'r', encoding='utf-8') as f:
-            data = json.load(f)
+    data_corpus_path = Path(__file__).resolve().parents[3] / "data" / "quran" / "corpus_extraction" / "data" / "corpus.json"
+    data = _read_json(data_corpus_path)
+    if data is not None:
 
         if isinstance(data, dict) and 'verses' in data:
             verses = data['verses']

@@ -18,7 +18,7 @@ import sys
 import unicodedata
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WORD_CORPUS = os.path.join(BASE, "quran/corpus_extraction/data/comprehensive/complete_word_corpus.json")
+WORD_CORPUS = os.path.join(BASE, "data/quran/corpus_extraction/data/comprehensive/complete_word_corpus.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 PACKETS = os.path.join(HERE, "seed_packets.json")
 

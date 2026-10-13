@@ -513,7 +513,7 @@ class ValidationGate:
 # ============================================================================
 
 def run_qa_gate(
-    corpus_file: str = "quran/corpus_extraction/output/complete_corpus.json",
+    corpus_file: str = "data/quran/corpus_extraction/output/complete_corpus.json",
     total_population: int = 155900,  # 6,236 verses × 25 extractors
     sample_size: float = 0.03,  # 3%
     random_seed: int = 42

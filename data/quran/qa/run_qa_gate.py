@@ -50,7 +50,7 @@ def main():
     parser.add_argument(
         '--corpus',
         type=str,
-        default='quran/corpus_extraction/output/complete_corpus.json',
+        default='data/quran/corpus_extraction/output/complete_corpus.json',
         help='Corpus file path (default: quran/corpus_extraction/output/complete_corpus.json)'
     )
 

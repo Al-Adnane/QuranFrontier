@@ -17,7 +17,7 @@ import os
 # Add project root to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 # Add consciousness dir directly to avoid yaml dependency in main.py
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'frontier_qu_v5', 'consciousness'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'core', 'nomos', 'consciousness', 'consciousness'))
 
 
 def assert_no_nan_inf(tensor, name="tensor"):

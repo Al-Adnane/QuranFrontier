@@ -352,8 +352,8 @@ if __name__ == "__main__":
     PROJECT_ROOT = BASE.parent.parent
 
     ARABERT_EMB = Path(str(Path(__file__).resolve().parents[2]) + '/quran/embeddings/arabert_embeddings.json')
-    VERSE_TO_CONCEPTS = PROJECT_ROOT / "quran/corpus_extraction/ontology/verse_to_concepts_real.json"
-    ONTOLOGY = PROJECT_ROOT / "quran/corpus_extraction/ontology/master_ontology.json"
+    VERSE_TO_CONCEPTS = PROJECT_ROOT / "data/quran/corpus_extraction/ontology/verse_to_concepts_real.json"
+    ONTOLOGY = PROJECT_ROOT / "data/quran/corpus_extraction/ontology/master_ontology.json"
     EXISTING_CONCEPTS = Path(str(Path(__file__).resolve().parents[2]) + '/quran/embeddings/concept_embeddings.json')
 
     OUTPUT_EMB = BASE / "concept_embeddings_extended.json"

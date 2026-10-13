@@ -25,7 +25,7 @@ class TestQAReportInitialization:
 
     def test_report_initialization(self):
         """Verify report generator initialized properly"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         assert report.corpus_file == corpus_file
@@ -38,7 +38,7 @@ class TestReportGeneration:
 
     def test_generate_report_with_3_percent_sample(self):
         """Test generating QA report with 3% sample"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -52,7 +52,7 @@ class TestReportGeneration:
 
     def test_report_contains_metadata(self):
         """Test report metadata"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -70,7 +70,7 @@ class TestReportGeneration:
 
     def test_report_contains_samples(self):
         """Test report includes sampled extractions"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -91,7 +91,7 @@ class TestValidationResults:
 
     def test_report_validation_results(self):
         """Test report includes validation results"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -112,7 +112,7 @@ class TestValidationResults:
 
     def test_validation_result_structure(self):
         """Test individual validation result structure"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -133,7 +133,7 @@ class TestReportSummary:
 
     def test_report_summary_contains_statistics(self):
         """Test report summary has required statistics"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -147,7 +147,7 @@ class TestReportSummary:
 
     def test_report_summary_statistics_correct(self):
         """Test report statistics are calculated correctly"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -162,7 +162,7 @@ class TestReportSummary:
 
     def test_report_summary_failure_categories(self):
         """Test failure categorization"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -181,7 +181,7 @@ class TestReportSummary:
 
     def test_report_pass_rate_percentage(self):
         """Test pass rate is percentage between 0-100"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -198,7 +198,7 @@ class TestGateStatus:
 
     def test_gate_status_in_report(self):
         """Test report includes gate status"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -210,7 +210,7 @@ class TestGateStatus:
 
     def test_gate_status_values(self):
         """Test gate status has valid values"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -222,7 +222,7 @@ class TestGateStatus:
 
     def test_gate_passed_when_100_percent(self):
         """Test gate is PASSED when all samples pass"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -235,7 +235,7 @@ class TestGateStatus:
 
     def test_gate_failed_when_below_100_percent(self):
         """Test gate is FAILED when not all samples pass"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -250,7 +250,7 @@ class TestGateStatus:
 
     def test_gate_escalations_for_failures(self):
         """Test escalations are listed for failed samples"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -272,7 +272,7 @@ class TestReportSerialization:
 
     def test_report_serializable_to_json(self):
         """Test report can be serialized to JSON"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -286,7 +286,7 @@ class TestReportSerialization:
 
     def test_report_save_to_file(self, tmp_path):
         """Test saving report to file"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -310,7 +310,7 @@ class TestReportContent:
 
     def test_report_has_all_required_sections(self):
         """Test report has all required sections"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -328,7 +328,7 @@ class TestReportContent:
 
     def test_report_validation_results_match_samples(self):
         """Test validation results match sample count"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         qa_report = report.generate_report(sample_rate=0.03, random_seed=42)
@@ -344,7 +344,7 @@ class TestIntegration:
 
     def test_complete_qa_gate_workflow(self):
         """Test complete QA gate workflow"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report = QAReport(corpus_file)
 
         # Generate report
@@ -369,7 +369,7 @@ class TestIntegration:
 
     def test_qa_gate_report_reproducible_with_seed(self):
         """Test QA gate report is reproducible with same seed"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         report1 = QAReport(corpus_file)
         report2 = QAReport(corpus_file)
 

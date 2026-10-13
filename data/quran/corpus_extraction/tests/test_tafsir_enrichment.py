@@ -14,10 +14,19 @@ from pathlib import Path
 CORPUS_PATH = Path(__file__).parent.parent / "output" / "complete_corpus.json"
 
 
+def _read_corpus(path):
+    """Read the corpus, falling back to the compressed .gz sibling."""
+    if path.exists():
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    import gzip
+    with gzip.open(str(path) + ".gz", "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
 @pytest.fixture(scope="module")
 def corpus():
-    with open(CORPUS_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+    return _read_corpus(CORPUS_PATH)
 
 
 @pytest.fixture(scope="module")

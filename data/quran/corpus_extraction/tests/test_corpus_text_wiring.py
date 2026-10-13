@@ -19,9 +19,16 @@ EXPECTED_VERSE_COUNT = 6236
 @pytest.fixture(scope="session")
 def corpus_data():
     """Load complete_corpus.json once per session."""
-    assert CORPUS_PATH.exists(), f"Corpus file not found: {CORPUS_PATH}"
-    with open(CORPUS_PATH, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    # The corpus is stored compressed (.gz) after the reorganisation.
+    if CORPUS_PATH.exists():
+        with open(CORPUS_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    else:
+        import gzip
+        gz = Path(str(CORPUS_PATH) + ".gz")
+        assert gz.exists(), f"Corpus file not found: {CORPUS_PATH} or {gz}"
+        with gzip.open(str(gz), "rt", encoding="utf-8") as f:
+            data = json.load(f)
     if isinstance(data, dict):
         return data.get("verses", [])
     return data

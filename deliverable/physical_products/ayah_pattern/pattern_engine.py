@@ -27,7 +27,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(BASE, "physical_products"))
 from common.root_resolver import resolve, gloss_for  # noqa: E402
 
-WORD_CORPUS = os.path.join(BASE, "quran/corpus_extraction/data/comprehensive/complete_word_corpus.json")
+WORD_CORPUS = os.path.join(BASE, "data/quran/corpus_extraction/data/comprehensive/complete_word_corpus.json")
 
 # Traditional fold counts used in classical Islamic geometric art.
 VALID_FOLDS = [6, 8, 10, 12, 16]

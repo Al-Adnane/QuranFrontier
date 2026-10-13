@@ -24,11 +24,11 @@ from collections import deque
 
 _project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, _project_root)
-sys.path.insert(0, os.path.join(_project_root, "frontier_qu_v5"))
+sys.path.insert(0, os.path.join(_project_root, "core", "nomos", "consciousness"))
 
 try:
-    from frontier_qu_v5.main import SubstrateState
-    from frontier_qu_v5.consciousness.temporal_binding import (
+    from core.nomos.consciousness.main import SubstrateState
+    from core.nomos.consciousness.consciousness.temporal_binding import (
         TemporalBinder,
         TemporalEvent,
         BoundMoment,

@@ -33,10 +33,12 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
 
-# Project root: the directory containing this science/ package.
+# Repository root. This file lives at research/science/corpus_bridge.py, so the
+# root is two levels up; the corpora live under data/, not next to this file.
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
-_CORPUS_DIR = _PROJECT_ROOT / "corpus"
-_SEMANTIC_DIR = _PROJECT_ROOT / "quran" / "corpus_extraction" / "data" / "comprehensive"
+_CORPUS_DIR = _PROJECT_ROOT / "data" / "corpus"
+_SEMANTIC_DIR = (_PROJECT_ROOT / "data" / "quran" / "corpus_extraction"
+                 / "data" / "comprehensive")
 
 # File paths (all relative to project root).
 _FILES = {
@@ -87,10 +89,15 @@ class CorpusBridge:
         else:
             # Fall back to corpus_root for unknown keys.
             path = self._corpus_root / f"{key}.json"
-        if not path.exists():
-            raise FileNotFoundError(f"Corpus file not found: {path}")
-        with open(path, encoding="utf-8") as fh:
-            return json.load(fh)
+        if path.exists():
+            with open(path, encoding="utf-8") as fh:
+                return json.load(fh)
+        gz = Path(str(path) + ".gz")
+        if gz.exists():
+            import gzip
+            with gzip.open(str(gz), "rt", encoding="utf-8") as fh:
+                return json.load(fh)
+        raise FileNotFoundError(f"Corpus file not found: {path}")
 
     # ── lazy property accessors ───────────────────────────────────────────
 

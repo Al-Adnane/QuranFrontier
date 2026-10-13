@@ -22,7 +22,8 @@ from typing import Dict, List, Optional
 # research/math_framework/hadith/loader.py -> parents[3] == repo root, data lives in <root>/hadith
 _ROOT = Path(__file__).resolve().parents[3]
 _HADITH_DIR = _ROOT / "core" / "hadith"
-_CORPUS_PATH = _HADITH_DIR / "corpus" / "normalized_hadith.json"
+# The hadith corpus was consolidated into data/corpus/ (see data/MANIFEST.md)
+_CORPUS_PATH = _ROOT / "core" / "hadith" / "corpus" / "normalized_hadith.json"
 
 
 @dataclass(frozen=True)
@@ -99,9 +100,14 @@ def load_corpus() -> HadithCorpus:
         FileNotFoundError: if the corpus file is missing.
         ValueError: if the payload is malformed.
     """
-    if not _CORPUS_PATH.exists():
+    if _CORPUS_PATH.exists():
+        payload = json.loads(_CORPUS_PATH.read_text(encoding="utf-8"))
+    elif Path(str(_CORPUS_PATH) + ".gz").exists():
+        import gzip
+        with gzip.open(str(_CORPUS_PATH) + ".gz", "rt", encoding="utf-8") as _f:
+            payload = json.load(_f)
+    else:
         raise FileNotFoundError(f"hadith corpus not found: {_CORPUS_PATH}")
-    payload = json.loads(_CORPUS_PATH.read_text(encoding="utf-8"))
     raw = payload.get("hadiths")
     if not isinstance(raw, list):
         raise ValueError(f"{_CORPUS_PATH}: missing 'hadiths' list")

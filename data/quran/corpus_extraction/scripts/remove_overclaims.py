@@ -17,9 +17,9 @@ import json
 from pathlib import Path
 
 WORKTREE = Path(__file__).parent.parent.parent.parent
-VTC_PATH = WORKTREE / "quran/corpus_extraction/ontology/verse_to_concepts.json"
-VTC_REAL_PATH = WORKTREE / "quran/corpus_extraction/ontology/verse_to_concepts_real.json"
-NEG_PATH = WORKTREE / "quran/corpus_extraction/data/negative_examples.json"
+VTC_PATH = WORKTREE / "data/quran/corpus_extraction/ontology/verse_to_concepts.json"
+VTC_REAL_PATH = WORKTREE / "data/quran/corpus_extraction/ontology/verse_to_concepts_real.json"
+NEG_PATH = WORKTREE / "data/quran/corpus_extraction/data/negative_examples.json"
 
 REMOVE_VERSES = ['105:1', '105:2', '105:3', '105:4', '105:5', '9:14', '2:10']
 DEMOTE_VERSES = ['86:1', '86:2', '86:3', '79:30']

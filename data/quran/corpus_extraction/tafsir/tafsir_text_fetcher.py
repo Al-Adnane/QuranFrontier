@@ -241,7 +241,7 @@ def main():
     parser = argparse.ArgumentParser(description="Fetch tafsir text from data.quran.com")
     parser.add_argument(
         '--output',
-        default='quran/corpus_extraction/tafsir/tafsir_text_db.json',
+        default='data/quran/corpus_extraction/tafsir/tafsir_text_db.json',
         help='Path to output JSON file',
     )
     parser.add_argument(

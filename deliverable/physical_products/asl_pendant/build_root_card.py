@@ -42,7 +42,7 @@ def load_word_corpus():
     """Load the complete word corpus (cached after first load)."""
     if not hasattr(load_word_corpus, "_corpus"):
         corpus_file = os.path.join(
-            BASE, "quran/corpus_extraction/data/comprehensive/complete_word_corpus.json"
+            BASE, "data/quran/corpus_extraction/data/comprehensive/complete_word_corpus.json"
         )
         with open(corpus_file, encoding="utf-8") as f:
             corpus = json.load(f)
@@ -54,7 +54,7 @@ def load_root_database():
     """Load the complete root database with glosses and frequency data."""
     if not hasattr(load_root_database, "_db"):
         root_db_file = os.path.join(
-            BASE, "quran/corpus_extraction/data/comprehensive/complete_root_database.json"
+            BASE, "data/quran/corpus_extraction/data/comprehensive/complete_root_database.json"
         )
         with open(root_db_file, encoding="utf-8") as f:
             load_root_database._db = json.load(f)

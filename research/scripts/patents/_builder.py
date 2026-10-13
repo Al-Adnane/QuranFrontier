@@ -1659,7 +1659,7 @@ GROUNDING = {
               "Four-feature to Ry-angle law with CNOT ladder and bitstring-to-category readout."),
     "PA-23": ("research/bulma_engine/core/defensible_llm.py:314-350",
               "Query-type-conditioned defensibility with coverage tiers and a liability gate."),
-    "PA-24": ("quran/corpus_extraction/tafsir/contradiction_detector.py",
+    "PA-24": ("data/quran/corpus_extraction/tafsir/contradiction_detector.py",
               "Contradiction candidates suppressed when an abrogation record resolves them."),
     "PA-25": ("research/science/frontier_neuro_symbolic/quantum_tafsir/quantum_tafsir.py",
               "Commutator norm of two school POVMs as an incompatibility measure."),

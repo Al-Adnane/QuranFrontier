@@ -34,7 +34,7 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 for _p in [BASE_DIR,
            os.path.join(BASE_DIR, "src"),
            os.path.join(BASE_DIR, "frontier_models"),
-           os.path.join(BASE_DIR, "frontier_qu_v5")]:
+           os.path.join(BASE_DIR, "core", "nomos", "consciousness")]:
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -177,7 +177,7 @@ class ConsciousnessOrchestrator:
     def _load_modules(self) -> None:
         # GlobalWorkspace
         try:
-            from frontier_qu_v5.consciousness.global_workspace import GlobalWorkspace
+            from core.nomos.consciousness.consciousness.global_workspace import GlobalWorkspace
             self._gwt = GlobalWorkspace(workspace_dim=64, ignition_threshold=0.45, decay_rate=0.9)
             logger.info("Consciousness: GlobalWorkspace loaded")
         except Exception as e:
@@ -185,7 +185,7 @@ class ConsciousnessOrchestrator:
 
         # DreamingEngine
         try:
-            from frontier_qu_v5.consciousness.dreaming import DreamingEngine
+            from core.nomos.consciousness.consciousness.dreaming import DreamingEngine
             self._dreamer = DreamingEngine(noise_amplification=3.0, novelty_threshold=0.4)
             logger.info("Consciousness: DreamingEngine loaded")
         except Exception as e:
@@ -193,7 +193,7 @@ class ConsciousnessOrchestrator:
 
         # MetacognitiveSystem
         try:
-            from frontier_qu_v5.consciousness.metacognitive import MetacognitiveSystem
+            from core.nomos.consciousness.consciousness.metacognitive import MetacognitiveSystem
             self._meta = MetacognitiveSystem()
             logger.info("Consciousness: MetacognitiveSystem loaded")
         except Exception as e:
@@ -201,7 +201,7 @@ class ConsciousnessOrchestrator:
 
         # TemporalBinder
         try:
-            from frontier_qu_v5.consciousness.temporal_binding import TemporalBinder
+            from core.nomos.consciousness.consciousness.temporal_binding import TemporalBinder
             self._binder = TemporalBinder()
             logger.info("Consciousness: TemporalBinder loaded")
         except Exception as e:
@@ -209,7 +209,7 @@ class ConsciousnessOrchestrator:
 
         # EmotionalValence
         try:
-            from frontier_qu_v5.consciousness.emotional_valence import EmotionalValence
+            from core.nomos.consciousness.consciousness.emotional_valence import EmotionalValence
             self._valence = EmotionalValence()
             logger.info("Consciousness: EmotionalValence loaded")
         except Exception as e:
@@ -300,7 +300,7 @@ class ConsciousnessOrchestrator:
             return {"active": False}
 
         try:
-            from frontier_qu_v5.consciousness.global_workspace import WorkspaceEntry
+            from core.nomos.consciousness.consciousness.global_workspace import WorkspaceEntry
             import time as _t
 
             ignitions = 0
@@ -339,7 +339,7 @@ class ConsciousnessOrchestrator:
 
         try:
             # Register waking baseline
-            from frontier_qu_v5.main import SubstrateState, BaseSubstrate
+            from core.nomos.consciousness.main import SubstrateState, BaseSubstrate
             import time as _t
 
             self._dreamer.waking_baselines["neural"] = state.copy()
@@ -389,7 +389,7 @@ class ConsciousnessOrchestrator:
             return {"active": False}
 
         try:
-            from frontier_qu_v5.main import SubstrateState
+            from core.nomos.consciousness.main import SubstrateState
             import time as _t
 
             substrate_states = {

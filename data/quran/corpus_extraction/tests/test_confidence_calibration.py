@@ -38,7 +38,7 @@ def test_classification_reason_field_exists():
 def test_q105_not_in_agriculture():
     """Q105 (Abrahah's army) must not be mapped to pest population dynamics"""
     import json
-    data = json.load(open('quran/corpus_extraction/ontology/verse_to_concepts.json'))
+    data = json.load(open('data/quran/corpus_extraction/ontology/verse_to_concepts.json'))
     mappings = data if isinstance(data, list) else data.get('mappings', data)
     # Check that no Q105 entry maps to agriculture/pest concepts
     q105_concepts = []

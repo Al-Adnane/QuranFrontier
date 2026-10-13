@@ -16,7 +16,8 @@ from typing import Any, Dict, List, Optional
 
 # Resolve corpus directory relative to this file
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
-_CORPUS_DIR = os.path.join(os.path.dirname(os.path.dirname(_THIS_DIR)), "corpus")
+# repo root is two levels up from research/science/, corpora live under data/
+_CORPUS_DIR = os.path.join(os.path.dirname(os.path.dirname(_THIS_DIR)), "data", "corpus")
 
 
 class CorpusConnector:
@@ -50,7 +51,15 @@ class CorpusConnector:
         try:
             with open(path, "r", encoding="utf-8") as fh:
                 return json.load(fh)
-        except (FileNotFoundError, json.JSONDecodeError, OSError):
+        except FileNotFoundError:
+            gz = path + ".gz"
+            try:
+                import gzip
+                with gzip.open(gz, "rt", encoding="utf-8") as fh:
+                    return json.load(fh)
+            except (FileNotFoundError, json.JSONDecodeError, OSError):
+                return None
+        except (json.JSONDecodeError, OSError):
             return None
 
     def _ensure_verses(self) -> None:

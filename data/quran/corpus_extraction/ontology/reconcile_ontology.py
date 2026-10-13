@@ -32,15 +32,15 @@ class OntologyReconciler:
         # Primary paths (in worktree)
         self.path_domain_mappings = (
             self.root
-            / "quran/corpus_extraction/ontology/domain_mappings.json"
+            / "data/quran/corpus_extraction/ontology/domain_mappings.json"
         )
         self.path_scientific_concepts = (
             self.root
-            / "quran/corpus_extraction/ontology/scientific_concepts.json"
+            / "data/quran/corpus_extraction/ontology/scientific_concepts.json"
         )
         self.path_verse_to_concepts = (
             self.root
-            / "quran/corpus_extraction/ontology/verse_to_concepts.json"
+            / "data/quran/corpus_extraction/ontology/verse_to_concepts.json"
         )
 
         # Embeddings/KG live in main repo (not copied to worktree)
@@ -54,7 +54,7 @@ class OntologyReconciler:
 
         self.output_path = (
             self.root
-            / "quran/corpus_extraction/ontology/master_ontology.json"
+            / "data/quran/corpus_extraction/ontology/master_ontology.json"
         )
 
         self._sources: Dict[str, Any] = {}

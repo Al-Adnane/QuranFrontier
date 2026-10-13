@@ -24,7 +24,7 @@ class TestQASamplerInitialization:
 
     def test_sampler_initialization_with_corpus(self):
         """Verify sampler initializes with corpus file"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         assert sampler.corpus_file == corpus_file
@@ -43,7 +43,7 @@ class TestSampleGeneration:
 
     def test_sample_with_default_rate(self):
         """Test sampling with default 3% rate"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         samples = sampler.sample(sample_rate=0.03)
@@ -58,7 +58,7 @@ class TestSampleGeneration:
 
     def test_sample_with_custom_rate(self):
         """Test sampling with custom rate"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         # 1% sample
@@ -68,7 +68,7 @@ class TestSampleGeneration:
 
     def test_sample_reproducibility_with_seed(self):
         """Test that same seed produces same samples"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler1 = QASampler(corpus_file)
         sampler2 = QASampler(corpus_file)
 
@@ -83,7 +83,7 @@ class TestSampleGeneration:
 
     def test_sample_randomness_without_seed(self):
         """Test that different calls produce different samples"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler1 = QASampler(corpus_file)
         sampler2 = QASampler(corpus_file)
 
@@ -103,7 +103,7 @@ class TestSampleStructure:
 
     def test_sample_has_required_fields(self):
         """Verify each sample has required fields"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         samples = sampler.sample(sample_rate=0.03, random_seed=42)
@@ -117,7 +117,7 @@ class TestSampleStructure:
 
     def test_sample_extraction_content_present(self):
         """Verify samples contain extraction content from all domains"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         samples = sampler.sample(sample_rate=0.03, random_seed=42)
@@ -132,7 +132,7 @@ class TestSampleStructure:
 
     def test_sample_tafsir_data_present(self):
         """Verify samples contain tafsir data"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         samples = sampler.sample(sample_rate=0.03, random_seed=42)
@@ -143,7 +143,7 @@ class TestSampleStructure:
 
     def test_sample_verses_are_unique(self):
         """Verify no duplicate verses in sample"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         samples = sampler.sample(sample_rate=0.03, random_seed=42)
@@ -157,7 +157,7 @@ class TestSampleCoverage:
 
     def test_sample_covers_multiple_surahs(self):
         """Verify sample includes verses from different surahs"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         samples = sampler.sample(sample_rate=0.03, random_seed=42)
@@ -169,7 +169,7 @@ class TestSampleCoverage:
 
     def test_sample_covers_early_middle_late_surahs(self):
         """Verify sample includes verses from early, middle, and late surahs"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         samples = sampler.sample(sample_rate=0.05, random_seed=42)
@@ -190,7 +190,7 @@ class TestSampleStatistics:
 
     def test_sampler_provides_statistics(self):
         """Verify sampler provides sampling statistics"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         samples = sampler.sample(sample_rate=0.03, random_seed=42)
@@ -201,7 +201,7 @@ class TestSampleStatistics:
 
     def test_sampler_with_high_sample_rate(self):
         """Test sampler with higher percentage for faster testing"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         # Use 10% for faster testing
@@ -217,7 +217,7 @@ class TestIntegration:
 
     def test_complete_sampling_workflow(self):
         """Test complete sampling workflow"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         # Get 3% sample with reproducible seed
@@ -240,7 +240,7 @@ class TestIntegration:
 
     def test_sampler_handles_large_corpus(self):
         """Test sampler handles 6236 verses efficiently"""
-        corpus_file = 'quran/corpus_extraction/output/complete_corpus.json'
+        corpus_file = 'data/quran/corpus_extraction/output/complete_corpus.json'
         sampler = QASampler(corpus_file)
 
         # Should complete sampling of 6236 verses efficiently

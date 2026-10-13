@@ -34,7 +34,7 @@ _QURAN_DIR = Path(__file__).resolve().parents[3] / "data" / "quran"
 _ROOT = Path(__file__).resolve().parents[3]
 
 # Symlink inside the quran folder; resolves to corpus/normalized_quran_searchable.json
-_VERSES_PATH = Path(__file__).resolve().parents[3] / "data" / "corpus" / "merged_corpus.json"
+_VERSES_PATH = Path(__file__).resolve().parents[3] / "data" / "corpus" / "normalized_quran_searchable.json"
 _CHAPTERS_PATH = Path(__file__).resolve().parents[3] / "data" / "corpus" / "chapters.json"
 _METADATA_PATH = _ROOT / "core" / "islamic" / "quran_core" / "src" / "data" / "quran_metadata.py"
 

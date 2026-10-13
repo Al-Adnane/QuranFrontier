@@ -19,7 +19,7 @@ import torch
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "src"))
-sys.path.insert(0, os.path.join(ROOT, "frontier_qu_v5", "consciousness"))
+sys.path.insert(0, os.path.join(ROOT, "core", "nomos", "consciousness", "consciousness"))
 
 VERSE = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
 

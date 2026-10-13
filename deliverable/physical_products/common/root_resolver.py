@@ -24,8 +24,8 @@ import json
 import os
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WORD_CORPUS = os.path.join(BASE, "quran/corpus_extraction/data/comprehensive/complete_word_corpus.json")
-ROOT_DB = os.path.join(BASE, "quran/corpus_extraction/data/comprehensive/complete_root_database.json")
+WORD_CORPUS = os.path.join(BASE, "data/quran/corpus_extraction/data/comprehensive/complete_word_corpus.json")
+ROOT_DB = os.path.join(BASE, "data/quran/corpus_extraction/data/comprehensive/complete_root_database.json")
 FLAT_ROOTS = os.path.join(BASE, "corpus/morphological_database.json")
 
 # ── Layer 1: particles with no root, and irregular high-frequency nouns ──────

@@ -4,7 +4,7 @@ import json, sys
 from pathlib import Path
 
 WORKTREE = Path(__file__).parent.parent.parent.parent
-VTC_REAL = WORKTREE / "quran/corpus_extraction/ontology/verse_to_concepts_real.json"
+VTC_REAL = WORKTREE / "data/quran/corpus_extraction/ontology/verse_to_concepts_real.json"
 
 # Tier ceilings from tiered_classification.py
 CEILINGS = {1: 0.85, 2: 0.75, 3: 0.60}

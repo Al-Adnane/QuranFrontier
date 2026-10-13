@@ -33,7 +33,7 @@ for _p in [BASE_DIR,
            os.path.join(BASE_DIR, "src"),
            os.path.join(BASE_DIR, "frontier_models"),
            os.path.join(BASE_DIR, "frontier_neuro_symbolic"),
-           os.path.join(BASE_DIR, "frontier_qu_v5")]:
+           os.path.join(BASE_DIR, "core", "nomos", "consciousness")]:
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -427,7 +427,7 @@ class ConsciousnessLayerProcessor:
 
         # GlobalWorkspace
         try:
-            from frontier_qu_v5.consciousness.global_workspace import GlobalWorkspace, WorkspaceEntry
+            from core.nomos.consciousness.consciousness.global_workspace import GlobalWorkspace, WorkspaceEntry
             gw = GlobalWorkspace(workspace_dim=64, ignition_threshold=0.4)
 
             # Submit entries from each prior layer
@@ -462,11 +462,11 @@ class ConsciousnessLayerProcessor:
 
         # MetacognitiveSystem
         try:
-            from frontier_qu_v5.consciousness.metacognitive import MetacognitiveSystem
+            from core.nomos.consciousness.consciousness.metacognitive import MetacognitiveSystem
             import time as _time2
             meta = MetacognitiveSystem()
             # Simulate substrate outputs
-            from frontier_qu_v5.main import SubstrateState
+            from core.nomos.consciousness.main import SubstrateState
             states = {
                 "neural": SubstrateState(
                     tensor_data=embeddings[:32],
