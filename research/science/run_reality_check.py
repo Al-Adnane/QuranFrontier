@@ -18,10 +18,11 @@ import traceback
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-# Add science parent directory to path
+# Put science/ on sys.path so model files can resolve sibling imports
+# (e.g. corpus_connector). The repo-root research/ dir is deliberately kept
+# OFF sys.path: research/math/ would otherwise shadow the stdlib "math"
+# module and break every model that does `import math`.
 SCIENCE_DIR = Path(__file__).parent
-PROJECT_ROOT = SCIENCE_DIR.parent
-sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(SCIENCE_DIR))
 
 # Minimal sample inputs to try for compute()
@@ -47,12 +48,15 @@ def find_module_files() -> List[Path]:
         "physics", "psychology", "quranic_studies",
         "scientific", "systems", "commercial_integrations", "fusion_opportunities",
         "mathematical_unifications", "sector_integrations", "study_quran_integration",
-        "frontier_neuro_symbolic", "applied",
+        "frontier_neuro_symbolic",
         "__pycache__",
     }
 
-    # Field grouping (Islamic-model module dirs live one level down under field dirs)
-    tier_dirs = {"quran", "hadith", "fiqh", "aqidah", "akhlaq", "mind"}
+    # Field grouping (Islamic-model module dirs live one level down under field
+    # dirs). `applied` recurses too so its domain aggregators stay scan-able
+    # exactly as they were under the old unclassified/ tree (individual domain
+    # names still get skipped via skip_dirs above).
+    tier_dirs = {"quran", "hadith", "fiqh", "aqidah", "akhlaq", "mind", "applied"}
 
     def _scan_dir(scan_dir, _top=True):
         for entry in sorted(scan_dir.iterdir()):
