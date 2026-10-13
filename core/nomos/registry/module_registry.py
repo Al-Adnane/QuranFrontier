@@ -15,16 +15,16 @@ from pathlib import Path
 SCIENCE_MODULES = {
     'algebraic_topology': {
         'modules': [
-            'research/science/tier1/algebraic_topology_salah/__init__.py',
-            'research/science/tier1/algebraic_topology_salah/algebraic_topology_salah.py',
+            'research/science/fiqh/algebraic_topology_salah/__init__.py',
+            'research/science/fiqh/algebraic_topology_salah/algebraic_topology_salah.py',
         ],
         'tests': [],
         'description': 'Algebraic topology applied to Quranic structure'
     },
     'bayesian_networks': {
         'modules': [
-            'research/science/tier1/bayesian_fiqh_network/__init__.py',
-            'research/science/tier1/bayesian_fiqh_network/bayesian_fiqh_network.py',
+            'research/science/fiqh/bayesian_fiqh_network/__init__.py',
+            'research/science/fiqh/bayesian_fiqh_network/bayesian_fiqh_network.py',
         ],
         'tests': [],
         'description': 'Bayesian networks for jurisprudence inference'
@@ -40,18 +40,18 @@ SCIENCE_MODULES = {
     },
     'causal_inference': {
         'modules': [
-            'research/science/tier1/causal_abrogation_mechanics/__init__.py',
-            'research/science/tier1/causal_abrogation_mechanics/causal_abrogation_mechanics.py',
-            'research/science/tier1/causal_inference_sunnah/__init__.py',
-            'research/science/tier1/causal_inference_sunnah/causal_inference_sunnah.py',
+            'research/science/quran/causal_abrogation_mechanics/__init__.py',
+            'research/science/quran/causal_abrogation_mechanics/causal_abrogation_mechanics.py',
+            'research/science/hadith/causal_inference_sunnah/__init__.py',
+            'research/science/hadith/causal_inference_sunnah/causal_inference_sunnah.py',
         ],
         'tests': [],
         'description': 'Causal inference methods for Islamic tradition'
     },
     'cellular_automata': {
         'modules': [
-            'research/science/tier1/cellular_automata_tafsir/__init__.py',
-            'research/science/tier1/cellular_automata_tafsir/cellular_automata_tafsir.py',
+            'research/science/quran/cellular_automata_tafsir/__init__.py',
+            'research/science/quran/cellular_automata_tafsir/cellular_automata_tafsir.py',
         ],
         'tests': [],
         'description': 'Cellular automata models of Quranic interpretation'
@@ -74,72 +74,72 @@ SCIENCE_MODULES = {
     },
     'cohomological_hermeneutics': {
         'modules': [
-            'research/science/tier2/cohomological_hermeneutics/__init__.py',
-            'research/science/tier2/cohomological_hermeneutics/cohomological_hermeneutics.py',
+            'research/science/quran/cohomological_hermeneutics/__init__.py',
+            'research/science/quran/cohomological_hermeneutics/cohomological_hermeneutics.py',
         ],
         'tests': [],
         'description': 'Cohomological methods in Quranic hermeneutics'
     },
     'conformal_field_theory': {
         'modules': [
-            'research/science/tier2/conformal_quran_theory/__init__.py',
-            'research/science/tier2/conformal_quran_theory/conformal_quran_theory.py',
+            'research/science/quran/conformal_quran_theory/__init__.py',
+            'research/science/quran/conformal_quran_theory/conformal_quran_theory.py',
         ],
         'tests': [],
         'description': 'Conformal field theory applied to Quranic text'
     },
     'crystallography': {
         'modules': [
-            'research/science/tier2/crystallographic_hadith/__init__.py',
-            'research/science/tier2/crystallographic_hadith/crystallographic_hadith.py',
+            'research/science/hadith/crystallographic_hadith/__init__.py',
+            'research/science/hadith/crystallographic_hadith/crystallographic_hadith.py',
         ],
         'tests': [],
         'description': 'Crystallographic structure of Hadith chains'
     },
     'cymatic_mechanics': {
         'modules': [
-            'research/science/tier2/cymatic_tajwid_mechanics/__init__.py',
-            'research/science/tier2/cymatic_tajwid_mechanics/cymatic_tajwid_mechanics.py',
+            'research/science/quran/cymatic_tajwid_mechanics/__init__.py',
+            'research/science/quran/cymatic_tajwid_mechanics/cymatic_tajwid_mechanics.py',
         ],
         'tests': [],
         'description': 'Cymatics applied to Quranic recitation'
     },
     'entropy_theory': {
         'modules': [
-            'research/science/tier1/entropy_tafsir_compression/__init__.py',
-            'research/science/tier1/entropy_tafsir_compression/entropy_tafsir_compression.py',
+            'research/science/quran/entropy_tafsir_compression/__init__.py',
+            'research/science/quran/entropy_tafsir_compression/entropy_tafsir_compression.py',
         ],
         'tests': [],
         'description': 'Information entropy in Quranic interpretation'
     },
     'ergodic_theory': {
         'modules': [
-            'research/science/tier1/ergodic_recitation/__init__.py',
-            'research/science/tier1/ergodic_recitation/ergodic_recitation.py',
+            'research/science/quran/ergodic_recitation/__init__.py',
+            'research/science/quran/ergodic_recitation/ergodic_recitation.py',
         ],
         'tests': [],
         'description': 'Ergodic theory of Quranic recitation'
     },
     'floer_homology': {
         'modules': [
-            'research/science/tier2/floer_ibadah/__init__.py',
-            'research/science/tier2/floer_ibadah/floer_ibadah.py',
+            'research/science/fiqh/floer_ibadah/__init__.py',
+            'research/science/fiqh/floer_ibadah/floer_ibadah.py',
         ],
         'tests': [],
         'description': 'Floer homology in Islamic worship'
     },
     'fractal_geometry': {
         'modules': [
-            'research/science/tier1/fractal_arabesque_dimension/__init__.py',
-            'research/science/tier1/fractal_arabesque_dimension/fractal_arabesque_dimension.py',
+            'research/science/quran/fractal_arabesque_dimension/__init__.py',
+            'research/science/quran/fractal_arabesque_dimension/fractal_arabesque_dimension.py',
         ],
         'tests': [],
         'description': 'Fractal dimensions in Islamic art patterns'
     },
     'free_energy_principle': {
         'modules': [
-            'research/science/tier2/free_energy_revelation/__init__.py',
-            'research/science/tier2/free_energy_revelation/free_energy_revelation.py',
+            'research/science/quran/free_energy_revelation/__init__.py',
+            'research/science/quran/free_energy_revelation/free_energy_revelation.py',
         ],
         'tests': [],
         'description': 'Free energy principle applied to revelation'
@@ -153,56 +153,56 @@ SCIENCE_MODULES = {
     },
     'game_theory': {
         'modules': [
-            'research/science/tier1/game_theory_shura/__init__.py',
-            'research/science/tier1/game_theory_shura/game_theory_shura.py',
+            'research/science/akhlaq/game_theory_shura/__init__.py',
+            'research/science/akhlaq/game_theory_shura/game_theory_shura.py',
         ],
         'tests': [],
         'description': 'Game theory in Islamic consultation'
     },
     'geometric_langlands': {
         'modules': [
-            'research/science/tier2/geometric_langlands_fiqh/__init__.py',
-            'research/science/tier2/geometric_langlands_fiqh/geometric_langlands_fiqh.py',
+            'research/science/fiqh/geometric_langlands_fiqh/__init__.py',
+            'research/science/fiqh/geometric_langlands_fiqh/geometric_langlands_fiqh.py',
         ],
         'tests': [],
         'description': 'Geometric Langlands program in Islamic jurisprudence'
     },
     'geometric_waqf': {
         'modules': [
-            'research/science/tier1/geometric_waqf/__init__.py',
-            'research/science/tier1/geometric_waqf/geometric_waqf.py',
+            'research/science/quran/geometric_waqf/__init__.py',
+            'research/science/quran/geometric_waqf/geometric_waqf.py',
         ],
         'tests': [],
         'description': 'Geometric methods in Islamic endowments'
     },
     'ijma_renormalization': {
         'modules': [
-            'research/science/tier2/ijma_renormalization_group/__init__.py',
-            'research/science/tier2/ijma_renormalization_group/ijma_renormalization_group.py',
+            'research/science/fiqh/ijma_renormalization_group/__init__.py',
+            'research/science/fiqh/ijma_renormalization_group/ijma_renormalization_group.py',
         ],
         'tests': [],
         'description': 'Renormalization group theory in Islamic consensus'
     },
     'information_geometry': {
         'modules': [
-            'research/science/tier1/information_geometry_iman/__init__.py',
-            'research/science/tier1/information_geometry_iman/information_geometry_iman.py',
+            'research/science/aqidah/information_geometry_iman/__init__.py',
+            'research/science/aqidah/information_geometry_iman/information_geometry_iman.py',
         ],
         'tests': [],
         'description': 'Information geometry of Islamic faith'
     },
     'knot_theory': {
         'modules': [
-            'research/science/tier2/knot_theory_isnad/__init__.py',
-            'research/science/tier2/knot_theory_isnad/knot_theory_isnad.py',
+            'research/science/hadith/knot_theory_isnad/__init__.py',
+            'research/science/hadith/knot_theory_isnad/knot_theory_isnad.py',
         ],
         'tests': [],
         'description': 'Knot theory applied to Hadith chains'
     },
     'maqasid_optimal_transport': {
         'modules': [
-            'research/science/tier2/maqasid_optimal_transport/__init__.py',
-            'research/science/tier2/maqasid_optimal_transport/maqasid_optimal_transport.py',
+            'research/science/fiqh/maqasid_optimal_transport/__init__.py',
+            'research/science/fiqh/maqasid_optimal_transport/maqasid_optimal_transport.py',
         ],
         'tests': [],
         'description': 'Optimal transport in Islamic objectives'
@@ -217,16 +217,16 @@ SCIENCE_MODULES = {
     },
     'mirror_symmetry': {
         'modules': [
-            'research/science/tier3/mirror_symmetry_shariah/__init__.py',
-            'research/science/tier3/mirror_symmetry_shariah/mirror_symmetry_shariah.py',
+            'research/science/fiqh/mirror_symmetry_shariah/__init__.py',
+            'research/science/fiqh/mirror_symmetry_shariah/mirror_symmetry_shariah.py',
         ],
         'tests': [],
         'description': 'Mirror symmetry in Islamic law'
     },
     'morphogenetic': {
         'modules': [
-            'research/science/tier2/morphogenetic_grammar/__init__.py',
-            'research/science/tier2/morphogenetic_grammar/morphogenetic_grammar.py',
+            'research/science/quran/morphogenetic_grammar/__init__.py',
+            'research/science/quran/morphogenetic_grammar/morphogenetic_grammar.py',
         ],
         'tests': [],
         'description': 'Morphogenetic grammar of Islamic texts'
@@ -243,48 +243,48 @@ SCIENCE_MODULES = {
     },
     'nonequilibrium_dynamics': {
         'modules': [
-            'research/science/tier1/nonequilibrium_dawah/__init__.py',
-            'research/science/tier1/nonequilibrium_dawah/nonequilibrium_dawah.py',
+            'research/science/akhlaq/nonequilibrium_dawah/__init__.py',
+            'research/science/akhlaq/nonequilibrium_dawah/nonequilibrium_dawah.py',
         ],
         'tests': [],
         'description': 'Nonequilibrium dynamics in Islamic preaching'
     },
     'normative_topology': {
         'modules': [
-            'research/science/tier2/normative_topology/__init__.py',
-            'research/science/tier2/normative_topology/normative_topology.py',
+            'research/science/akhlaq/normative_topology/__init__.py',
+            'research/science/akhlaq/normative_topology/normative_topology.py',
         ],
         'tests': [],
         'description': 'Topological methods for normative analysis'
     },
     'operadic_fiqh': {
         'modules': [
-            'research/science/tier2/operadic_fiqh/__init__.py',
-            'research/science/tier2/operadic_fiqh/operadic_fiqh.py',
+            'research/science/fiqh/operadic_fiqh/__init__.py',
+            'research/science/fiqh/operadic_fiqh/operadic_fiqh.py',
         ],
         'tests': [],
         'description': 'Operadic algebra in Islamic jurisprudence'
     },
     'padic_analysis': {
         'modules': [
-            'research/science/tier2/padic_quran/__init__.py',
-            'research/science/tier2/padic_quran/padic_quran.py',
+            'research/science/quran/padic_quran/__init__.py',
+            'research/science/quran/padic_quran/padic_quran.py',
         ],
         'tests': [],
         'description': 'P-adic analysis of Quranic structure'
     },
     'persistent_homology': {
         'modules': [
-            'research/science/tier3/persistent_homology_mystical/__init__.py',
-            'research/science/tier3/persistent_homology_mystical/persistent_homology_mystical.py',
+            'research/science/mind/persistent_homology_mystical/__init__.py',
+            'research/science/mind/persistent_homology_mystical/persistent_homology_mystical.py',
         ],
         'tests': [],
         'description': 'Persistent homology in Islamic mysticism'
     },
     'phylosemantic': {
         'modules': [
-            'research/science/tier2/phylosemantic_linguistics/__init__.py',
-            'research/science/tier2/phylosemantic_linguistics/phylosemantic_linguistics.py',
+            'research/science/quran/phylosemantic_linguistics/__init__.py',
+            'research/science/quran/phylosemantic_linguistics/phylosemantic_linguistics.py',
         ],
         'tests': [],
         'description': 'Phylogenetic semantics of Islamic texts'
@@ -300,88 +300,88 @@ SCIENCE_MODULES = {
     },
     'quantum_isnad': {
         'modules': [
-            'research/science/tier3/quantum_isnad_verification/__init__.py',
-            'research/science/tier3/quantum_isnad_verification/quantum_isnad_verification.py',
+            'research/science/hadith/quantum_isnad_verification/__init__.py',
+            'research/science/hadith/quantum_isnad_verification/quantum_isnad_verification.py',
         ],
         'tests': [],
         'description': 'Quantum methods for Hadith verification'
     },
     'quantum_field_theory': {
         'modules': [
-            'research/science/tier2/quantum_maqasid_field_theory/__init__.py',
-            'research/science/tier2/quantum_maqasid_field_theory/quantum_maqasid_field_theory.py',
+            'research/science/fiqh/quantum_maqasid_field_theory/__init__.py',
+            'research/science/fiqh/quantum_maqasid_field_theory/quantum_maqasid_field_theory.py',
         ],
         'tests': [],
         'description': 'Quantum field theory in Islamic objectives'
     },
     'quantum_walk': {
         'modules': [
-            'research/science/tier1/quantum_walk_tafsir/__init__.py',
-            'research/science/tier1/quantum_walk_tafsir/quantum_walk_tafsir.py',
+            'research/science/quran/quantum_walk_tafsir/__init__.py',
+            'research/science/quran/quantum_walk_tafsir/quantum_walk_tafsir.py',
         ],
         'tests': [],
         'description': 'Quantum walks in Quranic interpretation'
     },
     'random_matrix_theory': {
         'modules': [
-            'research/science/tier1/random_matrix_hadith/__init__.py',
-            'research/science/tier1/random_matrix_hadith/random_matrix_hadith.py',
+            'research/science/hadith/random_matrix_hadith/__init__.py',
+            'research/science/hadith/random_matrix_hadith/random_matrix_hadith.py',
         ],
         'tests': [],
         'description': 'Random matrix theory for Hadith analysis'
     },
     'rhetorical_thermodynamics': {
         'modules': [
-            'research/science/tier2/rhetorical_thermodynamics/__init__.py',
-            'research/science/tier2/rhetorical_thermodynamics/rhetorical_thermodynamics.py',
+            'research/science/quran/rhetorical_thermodynamics/__init__.py',
+            'research/science/quran/rhetorical_thermodynamics/rhetorical_thermodynamics.py',
         ],
         'tests': [],
         'description': 'Thermodynamic principles in Islamic rhetoric'
     },
     'sacred_information': {
         'modules': [
-            'research/science/tier2/sacred_information_geometry/__init__.py',
-            'research/science/tier2/sacred_information_geometry/sacred_information_geometry.py',
+            'research/science/aqidah/sacred_information_geometry/__init__.py',
+            'research/science/aqidah/sacred_information_geometry/sacred_information_geometry.py',
         ],
         'tests': [],
         'description': 'Information geometry of sacred texts'
     },
     'scriptural_phase_transition': {
         'modules': [
-            'research/science/tier2/scriptural_phase_transition/__init__.py',
-            'research/science/tier2/scriptural_phase_transition/scriptural_phase_transition.py',
+            'research/science/quran/scriptural_phase_transition/__init__.py',
+            'research/science/quran/scriptural_phase_transition/scriptural_phase_transition.py',
         ],
         'tests': [],
         'description': 'Phase transitions in scriptural analysis'
     },
     'spectral_graph': {
         'modules': [
-            'research/science/tier1/spectral_graph_quran/__init__.py',
-            'research/science/tier1/spectral_graph_quran/spectral_graph_quran.py',
+            'research/science/quran/spectral_graph_quran/__init__.py',
+            'research/science/quran/spectral_graph_quran/spectral_graph_quran.py',
         ],
         'tests': [],
         'description': 'Spectral graph theory on Quranic networks'
     },
     'spectral_tradition': {
         'modules': [
-            'research/science/tier2/spectral_tradition_theory/__init__.py',
-            'research/science/tier2/spectral_tradition_theory/spectral_tradition_theory.py',
+            'research/science/hadith/spectral_tradition_theory/__init__.py',
+            'research/science/hadith/spectral_tradition_theory/spectral_tradition_theory.py',
         ],
         'tests': [],
         'description': 'Spectral methods for Islamic tradition'
     },
     'stochastic_jurisprudence': {
         'modules': [
-            'research/science/tier2/stochastic_jurisprudence/__init__.py',
-            'research/science/tier2/stochastic_jurisprudence/stochastic_jurisprudence.py',
+            'research/science/fiqh/stochastic_jurisprudence/__init__.py',
+            'research/science/fiqh/stochastic_jurisprudence/stochastic_jurisprudence.py',
         ],
         'tests': [],
         'description': 'Stochastic processes in Islamic law'
     },
     'stochastic_tawbah': {
         'modules': [
-            'research/science/tier1/stochastic_tawbah/__init__.py',
-            'research/science/tier1/stochastic_tawbah/stochastic_tawbah.py',
+            'research/science/akhlaq/stochastic_tawbah/__init__.py',
+            'research/science/akhlaq/stochastic_tawbah/stochastic_tawbah.py',
         ],
         'tests': [],
         'description': 'Stochastic models of repentance'
@@ -397,64 +397,64 @@ SCIENCE_MODULES = {
     },
     'sufic_renormalization': {
         'modules': [
-            'research/science/tier2/sufic_renormalization_group/__init__.py',
-            'research/science/tier2/sufic_renormalization_group/sufic_renormalization_group.py',
+            'research/science/mind/sufic_renormalization_group/__init__.py',
+            'research/science/mind/sufic_renormalization_group/sufic_renormalization_group.py',
         ],
         'tests': [],
         'description': 'Renormalization in Sufi spiritual states'
     },
     'symplectic_geometry': {
         'modules': [
-            'research/science/tier2/symplectic_jurisprudence/__init__.py',
-            'research/science/tier2/symplectic_jurisprudence/symplectic_jurisprudence.py',
+            'research/science/fiqh/symplectic_jurisprudence/__init__.py',
+            'research/science/fiqh/symplectic_jurisprudence/symplectic_jurisprudence.py',
         ],
         'tests': [],
         'description': 'Symplectic geometry in Islamic jurisprudence'
     },
     'tajweed_wavelet': {
         'modules': [
-            'research/science/tier2/tajweed_wavelet_tomography/__init__.py',
-            'research/science/tier2/tajweed_wavelet_tomography/tajweed_wavelet_tomography.py',
+            'research/science/quran/tajweed_wavelet_tomography/__init__.py',
+            'research/science/quran/tajweed_wavelet_tomography/tajweed_wavelet_tomography.py',
         ],
         'tests': [],
         'description': 'Wavelet analysis of Quranic recitation'
     },
     'topological_consciousness': {
         'modules': [
-            'research/science/tier3/topological_consciousness/__init__.py',
-            'research/science/tier3/topological_consciousness/topological_consciousness.py',
+            'research/science/mind/topological_consciousness/__init__.py',
+            'research/science/mind/topological_consciousness/topological_consciousness.py',
         ],
         'tests': [],
         'description': 'Topological approaches to Islamic consciousness'
     },
     'toposophic_ontology': {
         'modules': [
-            'research/science/tier3/toposophic_ontology/__init__.py',
-            'research/science/tier3/toposophic_ontology/toposophic_ontology.py',
+            'research/science/aqidah/toposophic_ontology/__init__.py',
+            'research/science/aqidah/toposophic_ontology/toposophic_ontology.py',
         ],
         'tests': [],
         'description': 'Transcendent ontology and topology'
     },
     'tropical_geometry': {
         'modules': [
-            'research/science/tier2/tropical_jurisprudence/__init__.py',
-            'research/science/tier2/tropical_jurisprudence/tropical_jurisprudence.py',
+            'research/science/fiqh/tropical_jurisprudence/__init__.py',
+            'research/science/fiqh/tropical_jurisprudence/tropical_jurisprudence.py',
         ],
         'tests': [],
         'description': 'Tropical geometry in Islamic jurisprudence'
     },
     'turing_computation': {
         'modules': [
-            'research/science/tier2/turing_arabesque/__init__.py',
-            'research/science/tier2/turing_arabesque/turing_arabesque.py',
+            'research/science/quran/turing_arabesque/__init__.py',
+            'research/science/quran/turing_arabesque/turing_arabesque.py',
         ],
         'tests': [],
         'description': 'Turing computation in Islamic patterns'
     },
     'zakat_hydrodynamics': {
         'modules': [
-            'research/science/tier2/zakat_hydrodynamics/__init__.py',
-            'research/science/tier2/zakat_hydrodynamics/zakat_hydrodynamics.py',
+            'research/science/fiqh/zakat_hydrodynamics/__init__.py',
+            'research/science/fiqh/zakat_hydrodynamics/zakat_hydrodynamics.py',
         ],
         'tests': [],
         'description': 'Hydrodynamic flow of Islamic wealth distribution'
@@ -464,8 +464,8 @@ SCIENCE_MODULES = {
 # Test modules registry
 TEST_MODULES = {
     'root_tests': [
-        'research/science/tier2/rizq_stochastic_distribution/test_rizq_stochastic_distribution.py',
-        'research/science/unclassified/tawakkul_trust_stochastic/test_tawakkul_trust_stochastic.py',
+        'research/science/fiqh/rizq_stochastic_distribution/test_rizq_stochastic_distribution.py',
+        'research/science/akhlaq/tawakkul_trust_stochastic/test_tawakkul_trust_stochastic.py',
     ]
 }
 

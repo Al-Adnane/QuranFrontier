@@ -44,15 +44,15 @@ def find_module_files() -> List[Path]:
         "education", "engineering", "finance", "genetics", "geology",
         "government", "healthcare", "legal", "mathematics", "medicine",
         "meteorology", "neuroscience", "nutrition_science", "oceanography",
-        "physics", "psychology", "quantum_physics", "quranic_studies",
+        "physics", "psychology", "quranic_studies",
         "scientific", "systems", "commercial_integrations", "fusion_opportunities",
         "mathematical_unifications", "sector_integrations", "study_quran_integration",
-        "frontier_neuro_symbolic",
+        "frontier_neuro_symbolic", "applied",
         "__pycache__",
     }
 
-    # Tier grouping (module dirs live one level down under tier dirs)
-    tier_dirs = {"tier1", "tier2", "tier3", "unclassified"}
+    # Field grouping (Islamic-model module dirs live one level down under field dirs)
+    tier_dirs = {"quran", "hadith", "fiqh", "aqidah", "akhlaq", "mind"}
 
     def _scan_dir(scan_dir, _top=True):
         for entry in sorted(scan_dir.iterdir()):

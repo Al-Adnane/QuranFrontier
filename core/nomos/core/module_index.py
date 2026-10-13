@@ -45,7 +45,7 @@ class ModuleIndex:
         """
         # Example: science/mathematics/linear_algebra.py → mathematics
         #          research/science/physics/quantum.py → physics
-        #          research/science/tier2/floer_ibadah/... → tier2
+        #          research/science/fiqh/floer_ibadah/... → fiqh (Islamic field)
         parts = module_path.split('/')
         if len(parts) > 2 and parts[0] == 'research' and parts[1] == 'science':
             return parts[2]

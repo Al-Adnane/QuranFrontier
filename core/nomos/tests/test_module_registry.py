@@ -107,8 +107,8 @@ class TestModuleRegistry:
         """Test retrieving all test modules."""
         tests = registry.get_all_test_modules()
         assert len(tests) == 2
-        assert 'research/science/tier2/rizq_stochastic_distribution/test_rizq_stochastic_distribution.py' in tests
-        assert 'research/science/unclassified/tawakkul_trust_stochastic/test_tawakkul_trust_stochastic.py' in tests
+        assert 'research/science/fiqh/rizq_stochastic_distribution/test_rizq_stochastic_distribution.py' in tests
+        assert 'research/science/akhlaq/tawakkul_trust_stochastic/test_tawakkul_trust_stochastic.py' in tests
 
     def test_get_domain_info(self, registry):
         """Test retrieving detailed domain information."""
