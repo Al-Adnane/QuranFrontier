@@ -75,11 +75,11 @@ What each top-level entry is, and whether it is real value or quarantined noise.
 | `nomos/` | code (~30k LOC) | `reasoning/`, `consciousness/`, `core/`, `research/` are real; empty shells were removed. |
 | `research/bulma_engine/` | code | Strategic / defensibility engine. |
 | `tools/entrypoints/` | code | Servers, CLIs and entry points (`quranfrontier_agent.py`, `api_server.py`, `quran_mcp_server.py`, `inference_server.py`, `mythos_engine.py`, `faraid_api.py`, `quran_hadith_api.py`, `bulma_auditor_*`, `run_all_tests.py`, `quranfrontier.sh`). |
-| `research/science/benchmark/` | code + data | IslamicMMLU synthesis + QFBench + eval harness. |
-| `infra/embeddings/`, `infra/etl/`, `infra/integrity/`, `infra/verification/`, `research/science/uccl/` | code | Embedding, pipeline, integrity, verification, and the UCCL neuro-symbolic model. |
+| `research/science/ops/benchmark/` | code + data | IslamicMMLU synthesis + QFBench + eval harness. |
+| `infra/embeddings/`, `infra/etl/`, `infra/integrity/`, `infra/verification/`, `research/science/ai/uccl/` | code | Embedding, pipeline, integrity, verification, and the UCCL neuro-symbolic model. |
 | `deliverable/physical_products/` | design | Hardware/product concepts (dhikr ring, e-ink mushaf, …). |
 | `docs/` | docs | The repo's top-level `.md` reports only (`MATHEMATICAL_FRAMEWORK.md`, `AUDIT_REPORT.md`, `IDEA_SCAN.md`, `MATH_FRAMEWORK_CORPUS.md`, `scan_novel_frameworks.md`). |
-| `research/science/artifacts/reports/` | generated | Generated deliverables: math ledgers (`Math_Ledger.*`, `Math_Content_Map.json`, `Semantic_Ledger.json`, `Exhaustive_Inventory.json`) and every rendered `.md`/`.pdf`/`.html`/`.tex`. Regenerate with `research/math/ledger/`, `research/math/content/`, `research/science/unified_model/`. |
+| `research/science/artifacts/reports/` | generated | Generated deliverables: math ledgers (`Math_Ledger.*`, `Math_Content_Map.json`, `Semantic_Ledger.json`, `Exhaustive_Inventory.json`) and every rendered `.md`/`.pdf`/`.html`/`.tex`. Regenerate with `research/math/ledger/`, `research/math/content/`, `research/science/ai/unified_model/`. |
 | `tools/scripts/` | code | One-off generators with no importers: `make_*`, `generate_*`, `verify_qsm_completion.sh`, plus `pipeline/` (the 23 corpus/QA/validation pipeline scripts formerly misfiled under `docs/`). |
 | `tests/` | code | Top-level integration tests. |
 | `infra/deploy/huggingface_space/`, `deliverable/apps/demo/`, `infra/deploy/kubernetes/` | deploy | Packaging / deployment support. |

@@ -146,7 +146,7 @@ SCIENCE_MODULES = {
     },
     'frontier_neuro_symbolic': {
         'modules': [
-            'research/science/frontier_neuro_symbolic/__init__.py',
+            'research/science/ai/frontier_neuro_symbolic/__init__.py',
         ],
         'tests': [],
         'description': 'Neuro-symbolic integration for Quran'
@@ -388,9 +388,9 @@ SCIENCE_MODULES = {
     },
     'study_quran_integration': {
         'modules': [
-            'research/science/study_quran_integration/__init__.py',
-            'research/science/study_quran_integration/integrator.py',
-            'research/science/study_quran_integration/parser.py',
+            'research/science/quran/study_quran_integration/__init__.py',
+            'research/science/quran/study_quran_integration/integrator.py',
+            'research/science/quran/study_quran_integration/parser.py',
         ],
         'tests': [],
         'description': 'Integration with Study Quran resources'

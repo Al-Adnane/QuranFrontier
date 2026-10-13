@@ -85,7 +85,7 @@ def layer3_smt(layer2_out: dict) -> dict:
     """SMT-based deontic consistency verification."""
     print("\n[Layer 3] SMT Deontic Check")
     try:
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import SMTDeonticSolver, DeonticStatus
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import SMTDeonticSolver, DeonticStatus
         solver = SMTDeonticSolver()
         solver.add_deontic_status(
             ruling=("1:1", "bismillah"),

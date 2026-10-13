@@ -5,11 +5,11 @@ formal debate engine with LangGraph coordination and Dung semantics.
 """
 
 import pytest
-from research.science.frontier_neuro_symbolic.multi_agent.proposer_agent import ProposerAgent
-from research.science.frontier_neuro_symbolic.multi_agent.critic_agent import CriticAgent
-from research.science.frontier_neuro_symbolic.multi_agent.verifier_agent import VerifierAgent
-from research.science.frontier_neuro_symbolic.multi_agent.debate_engine import DebateEngine
-from research.science.frontier_neuro_symbolic.multi_agent.scholar_memory import ScholarMemory
+from research.science.ai.frontier_neuro_symbolic.multi_agent.proposer_agent import ProposerAgent
+from research.science.ai.frontier_neuro_symbolic.multi_agent.critic_agent import CriticAgent
+from research.science.ai.frontier_neuro_symbolic.multi_agent.verifier_agent import VerifierAgent
+from research.science.ai.frontier_neuro_symbolic.multi_agent.debate_engine import DebateEngine
+from research.science.ai.frontier_neuro_symbolic.multi_agent.scholar_memory import ScholarMemory
 
 
 class TestProposerAgent:

@@ -147,17 +147,17 @@ class TestZ3DeonticSolver:
 
     def test_z3_is_available(self):
         """Z3 must be installed."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import HAS_Z3
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import HAS_Z3
         assert HAS_Z3, "Z3 not installed — run: python3 -m pip install z3-solver"
 
     def test_z3_basic_satisfiable(self):
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import SMTDeonticSolver
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import SMTDeonticSolver
         solver = SMTDeonticSolver()
         solver.add_verse_ruling(("2:255", "Ayat al-Kursi"), "wajib", 0.9)
         assert solver.check_satisfiability() is True
 
     def test_z3_get_model(self):
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import SMTDeonticSolver
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import SMTDeonticSolver
         solver = SMTDeonticSolver()
         solver.add_verse_ruling(("1:1", "Basmala"), "recommended", 0.75)
         solver.check_satisfiability()
@@ -167,7 +167,7 @@ class TestZ3DeonticSolver:
         assert len(model) > 0 if hasattr(model, '__len__') else len(list(model)) >= 0
 
     def test_z3_multiple_rulings(self):
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import SMTDeonticSolver
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import SMTDeonticSolver
         solver = SMTDeonticSolver()
         for i in range(5):
             solver.add_verse_ruling((f"v:{i}", f"verse {i}"), "wajib", 0.5 + i*0.08)
@@ -180,19 +180,19 @@ class TestZ3DeonticSolver:
 class TestLeanInterface:
 
     def test_lean_prover_instantiates(self):
-        from research.science.frontier_neuro_symbolic.system_integration.lean_interface import LeanProver
+        from research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface import LeanProver
         prover = LeanProver(cache_enabled=True, timeout_seconds=10)
         assert prover is not None
 
     def test_lean_executable_check(self):
         """LeanProver must handle Lean absence gracefully (no exception)."""
-        from research.science.frontier_neuro_symbolic.system_integration.lean_interface import LeanProver
+        from research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface import LeanProver
         prover = LeanProver()
         # lean_executable is either a path or None — both are valid
         assert prover.lean_executable is None or isinstance(prover.lean_executable, str)
 
     def test_lean_proof_result_structure(self):
-        from research.science.frontier_neuro_symbolic.system_integration.lean_interface import LeanProver, ProofResult
+        from research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface import LeanProver, ProofResult
         prover = LeanProver()
         if prover.lean_executable:
             lean_dir = os.path.join(BASE_DIR, "frontier_formal", "FrontierQu")

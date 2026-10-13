@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 from unittest.mock import Mock, patch, MagicMock
 
-from research.science.frontier_neuro_symbolic.system_integration.lean_interface import (
+from research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface import (
     LeanProver,
     LeanProverError,
     ProofResult,
@@ -74,7 +74,7 @@ class TestLeanProverBasics:
 class TestTajweedVerification:
     """Test Tajweed rule verification."""
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_verify_tajweed_rule_success(self, mock_run, lean_prover, mock_lean_output):
         """Test successful tajweed rule verification."""
         mock_process = MagicMock()
@@ -85,7 +85,7 @@ class TestTajweedVerification:
         result = lean_prover.verify_tajweed_rule("test_rule")
         assert isinstance(result, ProofResult)
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.LeanProver._run_lean_command")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.LeanProver._run_lean_command")
     def test_verify_tajweed_rule_failure(self, mock_run_cmd, lean_prover):
         """Test tajweed verification handles proof failure."""
         mock_run_cmd.return_value = {
@@ -97,7 +97,7 @@ class TestTajweedVerification:
         with pytest.raises(LeanProverError):
             lean_prover.verify_tajweed_rule("invalid_rule")
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_verify_tajweed_rule_caching(self, mock_run, lean_prover, mock_lean_output):
         """Test tajweed verification results are cached."""
         mock_process = MagicMock()
@@ -120,7 +120,7 @@ class TestTajweedVerification:
 class TestNaskhVerification:
     """Test Naskh ordering and abrogation proofs."""
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_verify_naskh_order(self, mock_run, lean_prover, mock_lean_output):
         """Test verification of naskh temporal order."""
         mock_process = MagicMock()
@@ -131,7 +131,7 @@ class TestNaskhVerification:
         result = lean_prover.verify_naskh_order("ayah_1", "ayah_2")
         assert isinstance(result, ProofResult)
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_verify_naskh_transitivity(self, mock_run, lean_prover, mock_lean_output):
         """Test transitivity proof for naskh relation."""
         mock_process = MagicMock()
@@ -142,7 +142,7 @@ class TestNaskhVerification:
         result = lean_prover.verify_naskh_transitivity("a1", "a2", "a3")
         assert isinstance(result, ProofResult)
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_verify_naskh_no_cycles(self, mock_run, lean_prover, mock_lean_output):
         """Test acyclicity proof for naskh DAG."""
         mock_process = MagicMock()
@@ -157,7 +157,7 @@ class TestNaskhVerification:
 class TestDeonticLogic:
     """Test deontic logic consistency proofs."""
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_deontic_consistency(self, mock_run, lean_prover, mock_lean_output):
         """Test proof of deontic logic consistency."""
         mock_process = MagicMock()
@@ -168,7 +168,7 @@ class TestDeonticLogic:
         result = lean_prover.prove_deontic_consistency("obligation")
         assert isinstance(result, ProofResult)
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_madhab_compatibility(self, mock_run, lean_prover, mock_lean_output):
         """Test compatibility of deontic rules with Madhab constraints."""
         mock_process = MagicMock()
@@ -183,7 +183,7 @@ class TestDeonticLogic:
 class TestTafsirVerification:
     """Test tafsir rule verification and proofs."""
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_verify_tafsir_rule(self, mock_run, lean_prover, mock_lean_output):
         """Test verification of tafsir rule with proof."""
         mock_process = MagicMock()
@@ -199,7 +199,7 @@ class TestTafsirVerification:
         result = lean_prover.verify_tafsir_rule(tafsir_rule)
         assert isinstance(result, ProofResult)
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_verify_tafsir_consistency(self, mock_run, lean_prover, mock_lean_output):
         """Test proof of tafsir consistency across madhabs."""
         mock_process = MagicMock()
@@ -248,14 +248,14 @@ class TestErrorHandling:
         with pytest.raises(LeanProverError):
             raise LeanProverError("Test error")
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.LeanProver._run_lean_command")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.LeanProver._run_lean_command")
     def test_lean_execution_timeout(self, mock_run_cmd, lean_prover):
         """Test timeout handling in Lean execution."""
         mock_run_cmd.side_effect = TimeoutError("Lean execution timeout")
         with pytest.raises(TimeoutError):
             lean_prover.verify_tajweed_rule("timeout_rule")
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.LeanProver._run_lean_command")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.LeanProver._run_lean_command")
     def test_invalid_json_output(self, mock_run_cmd, lean_prover):
         """Test handling of invalid JSON from Lean."""
         mock_run_cmd.return_value = {
@@ -270,7 +270,7 @@ class TestErrorHandling:
 class TestLeanSyntaxValidation:
     """Test Lean syntax checking."""
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.subprocess.run")
     def test_validate_lean_syntax_success(self, mock_run, lean_prover):
         """Test successful syntax validation."""
         mock_process = MagicMock()
@@ -281,7 +281,7 @@ class TestLeanSyntaxValidation:
         valid = lean_prover.validate_lean_syntax("theorem test : True := trivial")
         assert valid is True
 
-    @patch("research.science.frontier_neuro_symbolic.system_integration.lean_interface.LeanProver._run_lean_command")
+    @patch("research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface.LeanProver._run_lean_command")
     def test_validate_lean_syntax_failure(self, mock_run_cmd, lean_prover):
         """Test syntax validation failure."""
         mock_run_cmd.return_value = {"valid": False, "error": "Parse error"}

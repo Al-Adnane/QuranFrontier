@@ -292,10 +292,10 @@ class NeuroSymbolicLayerProcessor:
         # Try ThreeWorldArchitecture
         try:
             import torch
-            from research.science.frontier_neuro_symbolic.three_world.neural_layer import NeuralLayer
-            from research.science.frontier_neuro_symbolic.three_world.symbolic_layer import SymbolicLayer
-            from research.science.frontier_neuro_symbolic.three_world.categorical_layer import CategoricalLayer
-            from research.science.frontier_neuro_symbolic.three_world.fusion import ThreeWorldArchitecture
+            from research.science.ai.frontier_neuro_symbolic.three_world.neural_layer import NeuralLayer
+            from research.science.ai.frontier_neuro_symbolic.three_world.symbolic_layer import SymbolicLayer
+            from research.science.ai.frontier_neuro_symbolic.three_world.categorical_layer import CategoricalLayer
+            from research.science.ai.frontier_neuro_symbolic.three_world.fusion import ThreeWorldArchitecture
 
             arch = ThreeWorldArchitecture(vocab_size=256, embedding_dim=64)
             arch.eval()
@@ -326,7 +326,7 @@ class NeuroSymbolicLayerProcessor:
 
         # QiraatHolographicBinding — count variant readings
         try:
-            from research.science.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import QiraatHolographicBinding
+            from research.science.ai.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import QiraatHolographicBinding
             binding = QiraatHolographicBinding(embed_dim=64)
             # The 7 canonical Qiraat
             variants = 7
@@ -351,7 +351,7 @@ class ConstraintLayerProcessor:
 
         # SMT Deontic Solver
         try:
-            from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
+            from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
                 SMTDeonticSolver, DeonticStatus, VerseRuling, NaskhConstraint
             )
             solver = SMTDeonticSolver()
@@ -383,7 +383,7 @@ class ConstraintLayerProcessor:
 
         # MaqasidOptimizer
         try:
-            from research.science.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
+            from research.science.ai.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
                 MaqasidOptimizer, FiqhConstraint, MaqasidObjective
             )
             optimizer = MaqasidOptimizer()
@@ -511,7 +511,7 @@ class FormalLayerProcessor:
         t0 = time.time()
 
         try:
-            from research.science.frontier_neuro_symbolic.system_integration.lean_interface import LeanProver
+            from research.science.ai.frontier_neuro_symbolic.system_integration.lean_interface import LeanProver
             prover = LeanProver(cache_enabled=True, timeout_seconds=15)
             lean_available = prover.lean_executable is not None
 

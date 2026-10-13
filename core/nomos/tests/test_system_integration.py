@@ -146,18 +146,18 @@ class TestModuleActors:
 
     def test_dag_naskh_module_import(self):
         """DAG Naskh module can be imported."""
-        from research.science.frontier_neuro_symbolic.dag_naskh import NaskhSolver
+        from research.science.ai.frontier_neuro_symbolic.dag_naskh import NaskhSolver
         assert NaskhSolver is not None
 
     def test_quantum_qiraat_module_import(self):
         """Quantum Qiraat module can be imported."""
-        from research.science.frontier_neuro_symbolic.quantum_qiraat import QuantumSimulator
+        from research.science.ai.frontier_neuro_symbolic.quantum_qiraat import QuantumSimulator
         assert QuantumSimulator is not None
 
     def test_tajweed_module_import(self):
         """Embodied Tajweed module can be imported."""
         try:
-            from research.science.frontier_neuro_symbolic.embodied_tajweed import ActiveInference
+            from research.science.ai.frontier_neuro_symbolic.embodied_tajweed import ActiveInference
             assert ActiveInference is not None
         except ImportError:
             # Module may not be fully set up, that's ok for this test
@@ -165,13 +165,13 @@ class TestModuleActors:
 
     def test_three_world_module_import(self):
         """Three-World Architecture module can be imported."""
-        from research.science.frontier_neuro_symbolic.three_world import ThreeWorldArchitecture
+        from research.science.ai.frontier_neuro_symbolic.three_world import ThreeWorldArchitecture
         assert ThreeWorldArchitecture is not None
 
     def test_solvers_module_import(self):
         """Advanced Solvers module can be imported."""
         try:
-            from research.science.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import ConstraintProgrammer
+            from research.science.ai.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import ConstraintProgrammer
             assert ConstraintProgrammer is not None
         except ImportError:
             # May use different import path, that's ok
@@ -180,7 +180,7 @@ class TestModuleActors:
     def test_sheaf_module_import(self):
         """Sheaf Neural Networks module can be imported."""
         try:
-            from research.science.frontier_neuro_symbolic.sheaf_nn.sheaf_layer import SheafLayer
+            from research.science.ai.frontier_neuro_symbolic.sheaf_nn.sheaf_layer import SheafLayer
             assert SheafLayer is not None
         except ImportError:
             # Module structure may vary, that's ok
@@ -188,13 +188,13 @@ class TestModuleActors:
 
     def test_multi_agent_module_import(self):
         """Multi-Agent Scholars module can be imported."""
-        from research.science.frontier_neuro_symbolic.multi_agent import DebateEngine
+        from research.science.ai.frontier_neuro_symbolic.multi_agent import DebateEngine
         assert DebateEngine is not None
 
     def test_rql_module_import(self):
         """RQL Query Language module can be imported."""
         try:
-            from research.science.frontier_neuro_symbolic.rql.compiler import QueryCompiler
+            from research.science.ai.frontier_neuro_symbolic.rql.compiler import QueryCompiler
             assert QueryCompiler is not None
         except ImportError:
             # May use different class name, that's ok
@@ -203,7 +203,7 @@ class TestModuleActors:
     def test_hypergraph_kb_module_import(self):
         """Hypergraph Knowledge Base module can be imported."""
         try:
-            from research.science.frontier_neuro_symbolic.hypergraph_kb.hypergraph import HypergraphKB
+            from research.science.ai.frontier_neuro_symbolic.hypergraph_kb.hypergraph import HypergraphKB
             assert HypergraphKB is not None
         except ImportError:
             # Module may have different structure, that's ok
@@ -212,7 +212,7 @@ class TestModuleActors:
     def test_lean_proofs_module_import(self):
         """Lean 4 Proofs module can be imported."""
         try:
-            from research.science.frontier_neuro_symbolic.system_integration import lean_interface
+            from research.science.ai.frontier_neuro_symbolic.system_integration import lean_interface
             assert lean_interface is not None
         except ImportError:
             # May not be fully set up, that's ok
@@ -220,7 +220,7 @@ class TestModuleActors:
 
     def test_module_actor_instantiation(self):
         """ModuleActor can be instantiated with module reference."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import ModuleActor
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import ModuleActor
 
         # Create a simple test module
         test_module = {"name": "test", "module": None}
@@ -236,7 +236,7 @@ class TestModuleActors:
 
     def test_module_actor_process_method(self):
         """ModuleActor.process() executes and returns results."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import ModuleActor
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import ModuleActor
 
         test_module = {"name": "test", "module": None}
 
@@ -265,7 +265,7 @@ class TestOrchestration:
 
     def test_system_orchestrator_initialization(self):
         """SystemOrchestrator initializes with cluster manager."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -278,7 +278,7 @@ class TestOrchestration:
 
     def test_orchestrator_process_input(self):
         """Orchestrator accepts and validates input data."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -300,7 +300,7 @@ class TestOrchestration:
 
     def test_orchestrator_routes_to_modules(self):
         """Orchestrator routes preprocessed data to all modules."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -319,7 +319,7 @@ class TestOrchestration:
 
     def test_orchestrator_aggregates_results(self):
         """Orchestrator aggregates results from all modules."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -340,7 +340,7 @@ class TestOrchestration:
 
     def test_parallel_module_execution(self):
         """All modules execute in parallel via Ray."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -360,7 +360,7 @@ class TestOrchestration:
 
     def test_orchestrator_result_contains_confidence(self):
         """Aggregated results include confidence scores."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -377,7 +377,7 @@ class TestOrchestration:
 
     def test_orchestrator_result_contains_module_traces(self):
         """Results include execution traces from individual modules."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -390,7 +390,7 @@ class TestOrchestration:
 
     def test_orchestrator_handles_module_failures_gracefully(self):
         """Orchestrator handles individual module failures without crashing."""
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -420,7 +420,7 @@ class TestFeedbackLoops:
 
     def test_feedback_loop_initialization(self):
         """FeedbackLoop can be initialized."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
 
         feedback = FeedbackLoop(
             neural_module=None,
@@ -433,7 +433,7 @@ class TestFeedbackLoops:
 
     def test_feedback_loop_iterates(self):
         """Feedback loop runs specified number of iterations."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
 
         feedback = FeedbackLoop(
             neural_module=None,
@@ -451,7 +451,7 @@ class TestFeedbackLoops:
 
     def test_three_world_neural_to_symbolic(self):
         """Neural output feeds into symbolic layer."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
 
         feedback = FeedbackLoop(
             neural_module=None,
@@ -470,7 +470,7 @@ class TestFeedbackLoops:
 
     def test_three_world_symbolic_to_categorical(self):
         """Symbolic output feeds into categorical layer."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
 
         feedback = FeedbackLoop(
             neural_module=None,
@@ -486,7 +486,7 @@ class TestFeedbackLoops:
 
     def test_three_world_categorical_refinement(self):
         """Categorical verification refines neural layer."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
 
         feedback = FeedbackLoop(
             neural_module=None,
@@ -501,7 +501,7 @@ class TestFeedbackLoops:
 
     def test_feedback_loop_produces_consensus(self):
         """Feedback loop produces final consensus output."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
 
         feedback = FeedbackLoop(
             neural_module=None,
@@ -519,7 +519,7 @@ class TestFeedbackLoops:
 
     def test_feedback_loop_tracks_iterations(self):
         """Feedback loop tracks iteration count and results."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
 
         feedback = FeedbackLoop(
             neural_module=None,
@@ -533,7 +533,7 @@ class TestFeedbackLoops:
 
     def test_feedback_loop_convergence(self):
         """Feedback loop demonstrates convergence over iterations."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
 
         feedback = FeedbackLoop(
             neural_module=None,
@@ -550,7 +550,7 @@ class TestFeedbackLoops:
 
     def test_feedback_loop_handles_divergence(self):
         """Feedback loop handles non-convergent iterations gracefully."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FeedbackLoop
 
         feedback = FeedbackLoop(
             neural_module=None,
@@ -577,8 +577,8 @@ class TestEndToEndPipeline:
 
     def test_pipeline_initialization(self):
         """FrontierPipeline initializes with orchestrator."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -592,10 +592,10 @@ class TestEndToEndPipeline:
 
     def test_pipeline_preprocesses_input(self):
         """Pipeline preprocesses Quranic text input."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import (
             FrontierPipeline, DataPreprocessor
         )
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -613,8 +613,8 @@ class TestEndToEndPipeline:
 
     def test_pipeline_executes_parallel(self):
         """Pipeline executes modules in parallel."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -634,10 +634,10 @@ class TestEndToEndPipeline:
 
     def test_pipeline_aggregates_outputs(self):
         """Pipeline aggregates outputs from all modules."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import (
             FrontierPipeline, ResultAggregator
         )
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -654,8 +654,8 @@ class TestEndToEndPipeline:
 
     def test_pipeline_runs_feedback_loop(self):
         """Pipeline applies feedback loop to refined results."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -669,10 +669,10 @@ class TestEndToEndPipeline:
 
     def test_pipeline_returns_structured_output(self):
         """Pipeline returns structured FrontierOutput."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import (
             FrontierPipeline, FrontierOutput
         )
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -692,8 +692,8 @@ class TestEndToEndPipeline:
 
     def test_pipeline_includes_confidence_scores(self):
         """Pipeline output includes confidence scores from all modules."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"
@@ -712,8 +712,8 @@ class TestEndToEndPipeline:
 
     def test_pipeline_explanation_chains(self):
         """Pipeline provides explanation chains from each module."""
-        from research.science.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
-        from research.science.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
+        from research.science.ai.frontier_neuro_symbolic.system_integration.pipeline import FrontierPipeline
+        from research.science.ai.frontier_neuro_symbolic.system_integration.ray_orchestrator import (
             RayClusterManager, SystemOrchestrator
         )
         config_path = Path(__file__).parent.parent / "ray_config.yaml"

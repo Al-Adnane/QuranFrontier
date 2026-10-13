@@ -5,7 +5,7 @@ from core.nomos.core.traditions_adapter import TraditionsAdapter
 class TestTraditionsAdapter:
     def setup_method(self):
         self.adapter = TraditionsAdapter()
-        self.adapter.register_tradition('Quran', ['research/science/quranic_studies/'])
+        self.adapter.register_tradition('Quran', ['research/science/quran/quranic_studies/'])
         self.adapter.register_tradition('Science', ['research/science/physics/', 'research/science/biology/'])
 
     def test_adapter_initialization(self):

@@ -37,7 +37,7 @@ Kabbalistic sefirot, and others — behind one registry
 | Applications | `products/{frontier,dashboard,interfaith,education,ijaz_audit,tahrif_api,…}/` | Hand-written apps built on the engines |
 | Reasoning infrastructure | `nomos/reasoning/`, `nomos/consciousness/`, `nomos/core/` | Solvers (Z3 deontic, constraint, probabilistic), multi-agent debate, consciousness architecture |
 | Strategic reasoning | `research/bulma_engine/` | Defensibility and multi-archetype strategy engine |
-| Evaluation | `research/science/benchmark/` | IslamicMMLU-compatible synthesis + QFBench (capabilities mainstream benchmarks omit) |
+| Evaluation | `research/science/ops/benchmark/` | IslamicMMLU-compatible synthesis + QFBench (capabilities mainstream benchmarks omit) |
 | Explorer | `deliverable/apps/explorer/`, `infra/database/` | Root/word/verse exploration over the corpus DB |
 
 ## Quick start
@@ -92,7 +92,7 @@ co-occurrence-graph measures via `pdftotext`), and 17 TS + 3 JS.
 
 ## Exhaustive mathematical compendium
 
-`research/science/unified_model/compendium.py` generates a theorem/proof document in the style
+`research/science/ai/unified_model/compendium.py` generates a theorem/proof document in the style
 of the reference compendium — Abstract, Contents, numbered sections with
 formal Definitions/Theorems/Proofs, a "What Is NOT Proven" section, and a
 Symbol Table:
@@ -111,12 +111,12 @@ subsystem, 42,414 recovered equation lines, corpus Zipf exponents
 
 ## Unified mathematical model
 
-`research/science/unified_model/` formalizes the whole repository as one layered operator
+`research/science/ai/unified_model/` formalizes the whole repository as one layered operator
 algebra over a weighted measure space: a base file measure (layer 1), nine
 recurring mathematical primitives each with a proof (layer 2), every subsystem
 as a typed domain operator (layer 3), and a `UnifiedMathModel` that fuses them
 into one bounded, audited scalar (layer 4). See
-`research/science/unified_model/UNIFIED_MATH_MODEL.md`. Run `python3 -m research.unified_model.demo`.
+`research/science/ai/unified_model/UNIFIED_MATH_MODEL.md`. Run `python3 -m research.unified_model.demo`.
 
 ## A note on the corpus and on epistemic status
 

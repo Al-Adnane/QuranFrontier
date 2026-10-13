@@ -6,10 +6,10 @@ Tests for the neural layer, symbolic layer, categorical layer, and fusion mechan
 import pytest
 import torch
 import numpy as np
-from research.science.frontier_neuro_symbolic.three_world.neural_layer import NeuralLayer
-from research.science.frontier_neuro_symbolic.three_world.symbolic_layer import SymbolicLayer
-from research.science.frontier_neuro_symbolic.three_world.categorical_layer import CategoricalLayer
-from research.science.frontier_neuro_symbolic.three_world.fusion import ThreeWorldArchitecture
+from research.science.ai.frontier_neuro_symbolic.three_world.neural_layer import NeuralLayer
+from research.science.ai.frontier_neuro_symbolic.three_world.symbolic_layer import SymbolicLayer
+from research.science.ai.frontier_neuro_symbolic.three_world.categorical_layer import CategoricalLayer
+from research.science.ai.frontier_neuro_symbolic.three_world.fusion import ThreeWorldArchitecture
 
 
 class TestNeuralLayer:

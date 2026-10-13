@@ -58,11 +58,11 @@ _has_z3 = _can_import('z3')
 _has_yaml = _can_import('yaml')
 
 # Integration module availability (some depend on z3/yaml transitively)
-_has_dream_tajweed = _can_import('research.science.frontier_neuro_symbolic.integrations.dream_tajweed_generator')
-_has_hott_naskh = _can_import('research.science.frontier_neuro_symbolic.integrations.hott_naskh_evolution')
-_has_hrr_qiraat = _can_import('research.science.frontier_neuro_symbolic.integrations.hrr_qiraat_binding')
-_has_moe_three_world = _can_import('research.science.frontier_neuro_symbolic.integrations.moe_three_world')
-_has_temporal_sync = _can_import('research.science.frontier_neuro_symbolic.integrations.temporal_substrate_sync')
+_has_dream_tajweed = _can_import('research.science.ai.frontier_neuro_symbolic.integrations.dream_tajweed_generator')
+_has_hott_naskh = _can_import('research.science.ai.frontier_neuro_symbolic.integrations.hott_naskh_evolution')
+_has_hrr_qiraat = _can_import('research.science.ai.frontier_neuro_symbolic.integrations.hrr_qiraat_binding')
+_has_moe_three_world = _can_import('research.science.ai.frontier_neuro_symbolic.integrations.moe_three_world')
+_has_temporal_sync = _can_import('research.science.ai.frontier_neuro_symbolic.integrations.temporal_substrate_sync')
 
 
 # ---------------------------------------------------------------------------
@@ -74,7 +74,7 @@ class TestDreamTajweedGenerator:
     """Test TajweedDreamGenerator — novel tajweed pattern discovery."""
 
     def test_import(self):
-        from research.science.frontier_neuro_symbolic.integrations.dream_tajweed_generator import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.dream_tajweed_generator import (
             TajweedDreamGenerator,
             DreamPattern,
             DreamSession,
@@ -84,7 +84,7 @@ class TestDreamTajweedGenerator:
         assert DreamSession is not None
 
     def test_instantiation(self):
-        from research.science.frontier_neuro_symbolic.integrations.dream_tajweed_generator import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.dream_tajweed_generator import (
             TajweedDreamGenerator,
         )
         gen = TajweedDreamGenerator(
@@ -100,7 +100,7 @@ class TestDreamTajweedGenerator:
 
     def test_dream(self):
         """Run a dream session and verify structure."""
-        from research.science.frontier_neuro_symbolic.integrations.dream_tajweed_generator import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.dream_tajweed_generator import (
             TajweedDreamGenerator,
         )
         gen = TajweedDreamGenerator(
@@ -117,7 +117,7 @@ class TestDreamTajweedGenerator:
 
     def test_dream_all_rules(self):
         """Run dreams across all tajweed rules."""
-        from research.science.frontier_neuro_symbolic.integrations.dream_tajweed_generator import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.dream_tajweed_generator import (
             TajweedDreamGenerator,
         )
         gen = TajweedDreamGenerator(
@@ -143,7 +143,7 @@ class TestNaskhTypeEvolution:
     """Test NaskhTypeEvolution — abrogation as HoTT type evolution."""
 
     def test_import(self):
-        from research.science.frontier_neuro_symbolic.integrations.hott_naskh_evolution import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.hott_naskh_evolution import (
             NaskhTypeEvolution,
             NaskhEvolutionEvent,
             TypeEvolutionChain,
@@ -152,7 +152,7 @@ class TestNaskhTypeEvolution:
         assert NaskhEvolutionEvent is not None
 
     def test_instantiation(self):
-        from research.science.frontier_neuro_symbolic.integrations.hott_naskh_evolution import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.hott_naskh_evolution import (
             NaskhTypeEvolution,
         )
         nte = NaskhTypeEvolution(
@@ -166,7 +166,7 @@ class TestNaskhTypeEvolution:
 
     def test_register_verse(self):
         """Register a verse and verify it exists in the registry."""
-        from research.science.frontier_neuro_symbolic.integrations.hott_naskh_evolution import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.hott_naskh_evolution import (
             NaskhTypeEvolution,
         )
         nte = NaskhTypeEvolution(
@@ -182,7 +182,7 @@ class TestNaskhTypeEvolution:
 
     def test_detect_naskh(self):
         """Register two verses and detect abrogation."""
-        from research.science.frontier_neuro_symbolic.integrations.hott_naskh_evolution import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.hott_naskh_evolution import (
             NaskhTypeEvolution,
         )
         nte = NaskhTypeEvolution(
@@ -209,7 +209,7 @@ class TestQiraatHolographicBinding:
     """Test QiraatHolographicBinding — holographic memory for 7 readings."""
 
     def test_import(self):
-        from research.science.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import (
             QiraatHolographicBinding,
             ReadingVariant,
             BoundReadingSet,
@@ -218,7 +218,7 @@ class TestQiraatHolographicBinding:
         assert QiraatHolographicBinding is not None
 
     def test_instantiation(self):
-        from research.science.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import (
             QiraatHolographicBinding,
         )
         binding = QiraatHolographicBinding(
@@ -232,7 +232,7 @@ class TestQiraatHolographicBinding:
 
     def test_role_vectors_are_unit(self):
         """Role vectors should be unit-length."""
-        from research.science.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import (
             QiraatHolographicBinding,
         )
         binding = QiraatHolographicBinding(holographic_dim=128, semantic_dim=64)
@@ -243,7 +243,7 @@ class TestQiraatHolographicBinding:
 
     def test_bind_readings(self):
         """Bind 7 readings and verify superposition vector."""
-        from research.science.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.hrr_qiraat_binding import (
             QiraatHolographicBinding,
             ReadingVariant,
         )
@@ -284,14 +284,14 @@ class TestMoEThreeWorldRouter:
     """Test MoEThreeWorldRouter — sparse gating for 3 worlds."""
 
     def test_import(self):
-        from research.science.frontier_neuro_symbolic.integrations.moe_three_world import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.moe_three_world import (
             MoEThreeWorldRouter,
             WorldRoutingResult,
         )
         assert MoEThreeWorldRouter is not None
 
     def test_instantiation(self):
-        from research.science.frontier_neuro_symbolic.integrations.moe_three_world import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.moe_three_world import (
             MoEThreeWorldRouter,
         )
         router = MoEThreeWorldRouter(
@@ -309,7 +309,7 @@ class TestMoEThreeWorldRouter:
 
     def test_forward_pass(self):
         """Route a query through the 3-world system."""
-        from research.science.frontier_neuro_symbolic.integrations.moe_three_world import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.moe_three_world import (
             MoEThreeWorldRouter,
         )
         router = MoEThreeWorldRouter(
@@ -334,7 +334,7 @@ class TestMoEThreeWorldRouter:
 
     def test_gating_weights(self):
         """Verify gating produces valid sparse weights over 3 worlds."""
-        from research.science.frontier_neuro_symbolic.integrations.moe_three_world import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.moe_three_world import (
             MoEThreeWorldRouter,
         )
         router = MoEThreeWorldRouter(
@@ -361,7 +361,7 @@ class TestGammaSynchronizedOrchestrator:
     """Test GammaSynchronizedOrchestrator — temporal substrate synchronization."""
 
     def test_import(self):
-        from research.science.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
             GammaSynchronizedOrchestrator,
             SubstrateHealth,
             SynchronizedMoment,
@@ -369,7 +369,7 @@ class TestGammaSynchronizedOrchestrator:
         assert GammaSynchronizedOrchestrator is not None
 
     def test_instantiation(self):
-        from research.science.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
             GammaSynchronizedOrchestrator,
         )
         orch = GammaSynchronizedOrchestrator(
@@ -383,7 +383,7 @@ class TestGammaSynchronizedOrchestrator:
 
     def test_register_substrate(self):
         """Register substrates and verify they are tracked."""
-        from research.science.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
             GammaSynchronizedOrchestrator,
         )
         orch = GammaSynchronizedOrchestrator()
@@ -396,7 +396,7 @@ class TestGammaSynchronizedOrchestrator:
 
     def test_record_and_bind(self):
         """Record events from substrates and create a bound moment."""
-        from research.science.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
             GammaSynchronizedOrchestrator,
         )
         # Use a local SubstrateState to avoid yaml dependency
@@ -437,7 +437,7 @@ class TestGammaSynchronizedOrchestrator:
 
     def test_health_tracking(self):
         """Verify substrate health tracking."""
-        from research.science.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
+        from research.science.ai.frontier_neuro_symbolic.integrations.temporal_substrate_sync import (
             GammaSynchronizedOrchestrator,
         )
         orch = GammaSynchronizedOrchestrator()

@@ -4,14 +4,14 @@ Tests RQL parsing, compilation, execution, and Neo4j persistence.
 """
 
 import pytest
-from research.science.frontier_neuro_symbolic.rql.parser import RQLParser, QueryAST
-from research.science.frontier_neuro_symbolic.rql.compiler import RQLCompiler, ExecutionPlan
-from research.science.frontier_neuro_symbolic.rql.executor import RQLExecutor
-from research.science.frontier_neuro_symbolic.rql.grammar import RQLGrammar
-from research.science.frontier_neuro_symbolic.hypergraph_kb.hypergraph import HypergraphKB, Node, Hyperedge
-from research.science.frontier_neuro_symbolic.hypergraph_kb.indexing import HypergraphIndex
-from research.science.frontier_neuro_symbolic.hypergraph_kb.persistence import NeoPersistence
-from research.science.frontier_neuro_symbolic.hypergraph_kb.operations import (
+from research.science.ai.frontier_neuro_symbolic.rql.parser import RQLParser, QueryAST
+from research.science.ai.frontier_neuro_symbolic.rql.compiler import RQLCompiler, ExecutionPlan
+from research.science.ai.frontier_neuro_symbolic.rql.executor import RQLExecutor
+from research.science.ai.frontier_neuro_symbolic.rql.grammar import RQLGrammar
+from research.science.ai.frontier_neuro_symbolic.hypergraph_kb.hypergraph import HypergraphKB, Node, Hyperedge
+from research.science.ai.frontier_neuro_symbolic.hypergraph_kb.indexing import HypergraphIndex
+from research.science.ai.frontier_neuro_symbolic.hypergraph_kb.persistence import NeoPersistence
+from research.science.ai.frontier_neuro_symbolic.hypergraph_kb.operations import (
     HypergraphOps,
     FilterOps,
     MergeOps,

@@ -139,13 +139,13 @@ triage queue, not as 852 independent inventions.
 |---:|---|---|
 | 84.7 | `ALGORITHMS_PATENT_READY.py` | novelty-lang, framework, tests=1, math=13, classes=10 |
 | 61.5 | `research/science/entropy_tafsir_compression/entropy_tafsir_compression.py` | novelty-lang, framework, math=12, classes=3 |
-| 60.5 | `research/science/study_quran_integration/parser.py` | novelty-lang, framework, math=9, classes=3 |
+| 60.5 | `research/science/quran/study_quran_integration/parser.py` | novelty-lang, framework, math=9, classes=3 |
 | 58.8 | `nomos/consciousness/main.py` | framework, tests=16, math=24, classes=12 |
 | 58.5 | `nomos/consciousness/applications.py` | framework, tests=4, math=30, classes=19 |
 | 58.0 | `islamic/qf_core/verify/qiraat_graph.py` | novelty-lang, framework, math=5, classes=1 |
 | 54.7 | `products/tahrif_api/main.py` | framework, tests=16, math=9, classes=3 |
 | 54.5 | `products/papers/topological/sheaf_nn.py` | framework, tests=2, math=14, classes=5 |
-| 54.2 | `research/science/corpus_connector.py` | framework, tests=139, math=2, classes=1 |
+| 54.2 | `research/science/corpus/corpus_connector.py` | framework, tests=139, math=2, classes=1 |
 | 54.1 | `islamic/traditions/analysis/models/__init__.py` | novelty-lang, framework, math=1 |
 | 53.4 | `products/papers/topological/benchmark.py` | framework, tests=3, math=10, classes=4 |
 | 51.7 | `islamic/traditions/texts/qwen_cli/main.py` | framework, tests=16, math=6 |
@@ -163,7 +163,7 @@ triage queue, not as 852 independent inventions.
 | 47.1 | `quran/sciences/medicine/medicine_pharmacology_model.py` | novelty-lang, math=5, classes=6 |
 | 47.1 | `research/science/free_energy_revelation/free_energy_revelation.py` | novelty-lang, math=13, classes=3 |
 | 47.1 | `research/science/mirror_symmetry_shariah/mirror_symmetry_shariah.py` | novelty-lang, math=12, classes=5 |
-| 47.1 | `research/science/study_quran_integration/integrator.py` | novelty-lang, math=10, classes=6 |
+| 47.1 | `research/science/quran/study_quran_integration/integrator.py` | novelty-lang, math=10, classes=6 |
 | 47.0 | `research/science/fractal_arabesque_dimension/fractal_arabesque_dimension.py` | novelty-lang, math=9, classes=3 |
 | 47.0 | `research/science/ijma_renormalization_group/ijma_renormalization_group.py` | novelty-lang, math=11, classes=4 |
 | 47.0 | `research/science/quantum_walk_tafsir/quantum_walk_tafsir.py` | novelty-lang, math=12, classes=4 |

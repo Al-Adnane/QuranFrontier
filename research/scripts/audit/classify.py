@@ -51,9 +51,9 @@ def bucket(path: str) -> str:
     if p.startswith(("quran/", "islamic/quran_core/", "quran-organized/", "corpus_extraction/")):
         return "source+data:quran"
     if p.startswith(("products/", "islamic/traditions/", "nomos/", "islamic/qf_core/", "research/bulma_engine/",
-                      "research/science/frontier_neuro_symbolic/", "research/science/unified_model/", "research/science/benchmark/",
+                      "research/science/ai/frontier_neuro_symbolic/", "research/science/ai/unified_model/", "research/science/ops/benchmark/",
                       "research/math/ledger/", "research/math/content/", "infra/integrity/", "infra/etl/",
-                      "infra/embeddings/", "infra/verification/", "deliverable/apps/explorer/", "research/science/uccl/",
+                      "infra/embeddings/", "infra/verification/", "deliverable/apps/explorer/", "research/science/ai/uccl/",
                       "islamic/corpus_conversation/", "corpus_extraction/", "docs/",
                       "tests/", "deliverable/apps/demo/", "infra/deploy/huggingface_space/", "infra/deploy/kubernetes/",
                       "deliverable/physical_products/", "archive/")):

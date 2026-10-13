@@ -19,11 +19,11 @@ packages, so existing `cqrf.*` imports keep working.
 
 ## Registered in place (too large / load-bearing to move — see REGISTRY.md)
 
-`research/science/` (500+ STEM micro-models) · `research/science/frontier_neuro_symbolic/` (GNN/sheaf-NN) ·
+`research/science/` (500+ STEM micro-models) · `research/science/ai/frontier_neuro_symbolic/` (GNN/sheaf-NN) ·
 `nomos/` (orchestration + solvers) · `research/math/quran/` + `core/quran_math/`
 mirror · `core/hadith_math/` · `research/math/ledger/` + `research/math/content/` (claim pipeline) ·
 `deliverable/apps/faraid-engine/` (TS inheritance calc) · `cqrf/core` (abjad, Parikh, prover kernel,
-quantum_info, dimensions) · `cqrf/v4` (constitution runtime) · `research/science/benchmark/`.
+quantum_info, dimensions) · `cqrf/v4` (constitution runtime) · `research/science/ops/benchmark/`.
 
 ## Quickstart
 

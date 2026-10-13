@@ -9,7 +9,7 @@ class TestQuantumAnnealingIsnad:
 
     def test_qubo_generation_simple_chain(self):
         """Test QUBO matrix generation for simple transmitter chain."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
             QuantumAnnealingIsnad,
         )
 
@@ -32,7 +32,7 @@ class TestQuantumAnnealingIsnad:
 
     def test_isnad_dag_linear(self):
         """Test isnad DAG for linear transmission chain."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
             QuantumAnnealingIsnad,
         )
 
@@ -57,7 +57,7 @@ class TestQuantumAnnealingIsnad:
 
     def test_classical_fallback_solver(self):
         """Test classical solver fallback when D-Wave unavailable."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
             QuantumAnnealingIsnad,
         )
 
@@ -74,7 +74,7 @@ class TestQuantumAnnealingIsnad:
 
     def test_maximal_consistent_subgraph(self):
         """Test finding maximal consistent isnad subgraph."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
             QuantumAnnealingIsnad,
         )
 
@@ -103,7 +103,7 @@ class TestSMTDeonticSolver:
 
     def test_smt_formula_creation(self):
         """Test creation of deontic formulas in Z3."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
             SMTDeonticSolver,
         )
 
@@ -123,7 +123,7 @@ class TestSMTDeonticSolver:
 
     def test_deontic_status_satisfiability(self):
         """Test satisfiability checking for deontic status assignments."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
             SMTDeonticSolver,
             DeonticStatus,
         )
@@ -144,7 +144,7 @@ class TestSMTDeonticSolver:
 
     def test_temporal_constraint_satisfaction(self):
         """Test temporal constraints on revelation order."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
             SMTDeonticSolver,
         )
 
@@ -161,7 +161,7 @@ class TestSMTDeonticSolver:
 
     def test_verse_ruling_pair_satisfiability(self):
         """Test satisfiability for verse-ruling pairs."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
             SMTDeonticSolver,
         )
 
@@ -179,7 +179,7 @@ class TestSMTDeonticSolver:
 
     def test_conflicting_rulings_unsatisfiable(self):
         """Test detection of conflicting deontic assignments."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
             SMTDeonticSolver,
             DeonticStatus,
         )
@@ -210,7 +210,7 @@ class TestMaqasidOptimizer:
 
     def test_pareto_frontier_computation(self):
         """Test computation of Pareto-optimal fiqh positions."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
             MaqasidOptimizer,
             ParetoSolution,
         )
@@ -235,7 +235,7 @@ class TestMaqasidOptimizer:
 
     def test_quranic_imperative_constraints(self):
         """Test constraint setup from Quranic imperatives."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
             MaqasidOptimizer,
         )
 
@@ -254,7 +254,7 @@ class TestMaqasidOptimizer:
 
     def test_multi_objective_optimization(self):
         """Test multi-objective optimization for legal rulings."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
             MaqasidOptimizer,
         )
 
@@ -281,7 +281,7 @@ class TestMaqasidOptimizer:
 
     def test_evolutionary_algorithm_convergence(self):
         """Test evolutionary algorithm converges to Pareto frontier."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
             MaqasidOptimizer,
         )
 
@@ -319,7 +319,7 @@ class TestProbabilisticPrograms:
 
     def test_naskh_posterior_inference(self):
         """Test Bayesian inference of naskh posterior given evidence."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
             NaskhProbabilisticModel,
         )
 
@@ -341,7 +341,7 @@ class TestProbabilisticPrograms:
 
     def test_chronology_constraint_modeling(self):
         """Test probabilistic modeling of chronology constraints."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
             ChronologyPPL,
         )
 
@@ -355,7 +355,7 @@ class TestProbabilisticPrograms:
 
     def test_qiraat_likelihood_model(self):
         """Test qira'at variants as noisy evidence."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
             QiraatLikelihoodModel,
         )
 
@@ -374,7 +374,7 @@ class TestProbabilisticPrograms:
 
     def test_variational_inference_convergence(self):
         """Test variational inference with normalizing flows."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
             VariationalNaskhInference,
         )
 
@@ -393,7 +393,7 @@ class TestProbabilisticPrograms:
 
     def test_turing_complete_ppl(self):
         """Test Turing-completeness of PPL (loops, recursion)."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
             RecursivePPL,
         )
 
@@ -412,10 +412,10 @@ class TestIntegration:
 
     def test_quantum_smt_integration(self):
         """Test quantum and SMT solvers working together."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.quantum_annealing import (
             QuantumAnnealingIsnad,
         )
-        from research.science.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.smt_solver import (
             SMTDeonticSolver,
         )
 
@@ -440,10 +440,10 @@ class TestIntegration:
 
     def test_constraint_to_probabilistic_pipeline(self):
         """Test constraint solution fed to probabilistic inference."""
-        from research.science.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.constraint_programmer import (
             MaqasidOptimizer,
         )
-        from research.science.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
+        from research.science.ai.frontier_neuro_symbolic.advanced_solvers.probabilistic_programs import (
             NaskhProbabilisticModel,
         )
 

@@ -12,19 +12,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from research.science.frontier_neuro_symbolic.embodied_tajweed.vocal_tract import (
+from research.science.ai.frontier_neuro_symbolic.embodied_tajweed.vocal_tract import (
     MorphogeneticField,
     VocalTractManifold,
 )
-from research.science.frontier_neuro_symbolic.embodied_tajweed.active_inference import (
+from research.science.ai.frontier_neuro_symbolic.embodied_tajweed.active_inference import (
     ActiveInference,
     VariationalFreeEnergy,
 )
-from research.science.frontier_neuro_symbolic.embodied_tajweed.articulatory_features import (
+from research.science.ai.frontier_neuro_symbolic.embodied_tajweed.articulatory_features import (
     TajweedPhonetics,
     AcousticFeatureExtractor,
 )
-from research.science.frontier_neuro_symbolic.embodied_tajweed.embodied_loss import (
+from research.science.ai.frontier_neuro_symbolic.embodied_tajweed.embodied_loss import (
     EmbodiedLoss,
     SemanticLoss,
     TajweedLoss,

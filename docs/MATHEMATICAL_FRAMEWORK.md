@@ -558,7 +558,7 @@ IntegratedAlgorithmicPlatform wires all five with test harness in __main__.
 tradition_comparator, qiyam_kawniyyah_registry, run_reality_check).
 691 templated skeletons quarantined to _archive/science_generated (STRUCTURE).
 
-### 10.1 Base functor (`research/science/qsm_base.py`, `corpus_bridge.py`)
+### 10.1 Base functor (`research/science/corpus/qsm_base.py`, `corpus_bridge.py`)
 
 D10.1 QSMBaseModel: pure compute(inputs)->outputs (overridden) +
 compute_with_corpus = compute . enrich, where enrich attaches verse/words/

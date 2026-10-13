@@ -13,22 +13,22 @@ import pytest
 import numpy as np
 import torch
 
-from research.science.frontier_neuro_symbolic.sura_clustering_tool.hilbert_space import (
+from research.science.ai.frontier_neuro_symbolic.sura_clustering_tool.hilbert_space import (
     QiraatHilbertSpace,
     SuperpositionState,
     BasisVector,
 )
-from research.science.frontier_neuro_symbolic.sura_clustering_tool.tensor_network import (
+from research.science.ai.frontier_neuro_symbolic.sura_clustering_tool.tensor_network import (
     MatrixProductState,
     MPS,
 )
-from research.science.frontier_neuro_symbolic.sura_clustering_tool.entanglement import (
+from research.science.ai.frontier_neuro_symbolic.sura_clustering_tool.entanglement import (
     EntanglementMeasure,
     VonNeumannEntropy,
     BellDetector,
     GHZDetector,
 )
-from research.science.frontier_neuro_symbolic.sura_clustering_tool.mps_clustering import (
+from research.science.ai.frontier_neuro_symbolic.sura_clustering_tool.mps_clustering import (
     QuantumSimulator,
 )
 

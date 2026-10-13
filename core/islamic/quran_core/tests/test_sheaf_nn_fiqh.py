@@ -30,7 +30,7 @@ import torch.nn as nn
 import math
 from typing import Dict, List, Tuple
 
-from research.science.frontier_neuro_symbolic.sheaf_nn.sheaf_layer import SheafGluingValidator
+from research.science.ai.frontier_neuro_symbolic.sheaf_nn.sheaf_layer import SheafGluingValidator
 
 
 # ---------------------------------------------------------------------------

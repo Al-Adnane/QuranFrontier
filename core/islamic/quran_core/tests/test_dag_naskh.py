@@ -7,9 +7,9 @@ and naskh (abrogation) detection in the framework of derived algebraic geometry.
 import pytest
 import torch
 import numpy as np
-from research.science.frontier_neuro_symbolic.dag_naskh.stacks import DerivedStack, DerivedPoint
-from research.science.frontier_neuro_symbolic.dag_naskh.cohomology import CohomologyComputer, BettiAnalyzer
-from research.science.frontier_neuro_symbolic.dag_naskh.naskh_solver import NaskhSolver
+from research.science.ai.frontier_neuro_symbolic.dag_naskh.stacks import DerivedStack, DerivedPoint
+from research.science.ai.frontier_neuro_symbolic.dag_naskh.cohomology import CohomologyComputer, BettiAnalyzer
+from research.science.ai.frontier_neuro_symbolic.dag_naskh.naskh_solver import NaskhSolver
 
 
 class TestDerivedStack:

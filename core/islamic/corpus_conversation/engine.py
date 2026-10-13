@@ -113,7 +113,7 @@ class ConversationEngine:
     def unified(self):
         """Lazily import the unified math model."""
         if self._unified is None:
-            from research.science.unified_model import UnifiedMathModel
+            from research.science.ai.unified_model import UnifiedMathModel
             self._unified = UnifiedMathModel()
         return self._unified
 

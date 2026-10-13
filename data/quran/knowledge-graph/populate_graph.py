@@ -179,7 +179,7 @@ def load_hadiths(sample: Optional[int] = None) -> List[Dict]:
 def load_science_links() -> Dict[str, List[str]]:
     """Load science module → verse links."""
     try:
-        from research.science.quran_linker import QURAN_LINKS
+        from research.science.corpus.quran_linker import QURAN_LINKS
         return QURAN_LINKS
     except ImportError:
         return {}
@@ -188,7 +188,7 @@ def load_science_links() -> Dict[str, List[str]]:
 def load_hadith_links() -> Dict[str, List[Dict]]:
     """Load science module → hadith links."""
     try:
-        from research.science.hadith_linker import HADITH_LINKS
+        from research.science.corpus.hadith_linker import HADITH_LINKS
         return HADITH_LINKS
     except ImportError:
         return {}

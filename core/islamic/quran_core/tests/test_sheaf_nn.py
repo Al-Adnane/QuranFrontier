@@ -8,10 +8,10 @@ import pytest
 import torch
 import numpy as np
 import networkx as nx
-from research.science.frontier_neuro_symbolic.sheaf_nn.sheaf_layer import SheafConvLayer
-from research.science.frontier_neuro_symbolic.sheaf_nn.message_passing import SheafMessagePassing
-from research.science.frontier_neuro_symbolic.sheaf_nn.equivariance import MorphologicalEquivariance
-from research.science.frontier_neuro_symbolic.sheaf_nn.training import SheafNNTrainer
+from research.science.ai.frontier_neuro_symbolic.sheaf_nn.sheaf_layer import SheafConvLayer
+from research.science.ai.frontier_neuro_symbolic.sheaf_nn.message_passing import SheafMessagePassing
+from research.science.ai.frontier_neuro_symbolic.sheaf_nn.equivariance import MorphologicalEquivariance
+from research.science.ai.frontier_neuro_symbolic.sheaf_nn.training import SheafNNTrainer
 
 
 class TestSheafConvLayer:

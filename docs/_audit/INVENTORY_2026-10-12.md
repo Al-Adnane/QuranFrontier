@@ -38,7 +38,7 @@ missed **dynamic loaders and registries**. Restored:
   `nomos/registry/module_registry.py`, which loads modules **by file path**
   (`research/science/<x>/__init__.py` via `spec_from_file_location`), and
   `infra/integrity/module_registry.py` (58 modules) and
-  `research/science/study_quran_integration/integrator.py`.
+  `research/science/quran/study_quran_integration/integrator.py`.
 - 4 patent-source modules (`qalb_field_theory`, `tajalli_hodge_decomposition`,
   `istighfar_error_correction`, `sukun_dynamical_equilibrium`) cited by
   `docs/patents/_builder.py` for PA-41…PA-45.
