@@ -18,7 +18,7 @@ Method
 4. Scoring       -- uncovered files get a transparent additive score from
                     novelty signals (see SCORE_WEIGHTS).
 
-Output: research/science/artifacts/reports/Patent_Coverage_Audit.md plus a console summary.
+Output: research/science/ops/artifacts/reports/Patent_Coverage_Audit.md plus a console summary.
 
 Not legal advice. This reports *coverage*, never patentability.
 """
@@ -39,7 +39,7 @@ OUT_MD = REPO / "reports" / "Patent_Coverage_Audit.md"
 # Trees that hold no claimable algorithmic source of its own.
 EXCLUDE_PREFIXES = (
     ".git/", ".claude/", ".mimosa/", ".claire/", ".worktrees/", ".pytest_cache/",
-    "_archive/", "docs/_audit/", "docs/patents/", "research/science/artifacts/reports/", "docs/", "research/science/artifacts/output/",
+    "_archive/", "docs/_audit/", "docs/patents/", "research/science/ops/artifacts/reports/", "docs/", "research/science/ops/artifacts/output/",
     "corpus/", "infra/embeddings/", "infra/consolidated_data/", "research/science/ops/benchmark/data/",
     "research/science/ops/benchmark/results/", "quran/reference/", "node_modules/", "tests/",
 )

@@ -7,7 +7,7 @@ model ledger — instead of a second, drifting copy of the model living in a JSO
 
     python3 -m cqrf.tools.render_pdf 2 1 10
 
-Writes ``research/science/artifacts/output/CQRF_BAQARAH_2_1-10.pdf`` (LaTeX intermediate kept alongside).
+Writes ``research/science/ops/artifacts/output/CQRF_BAQARAH_2_1-10.pdf`` (LaTeX intermediate kept alongside).
 """
 from __future__ import annotations
 

@@ -57,7 +57,7 @@ def test_apfree_search_optimal_and_certified():
 
 
 def test_report_exists_and_honest():
-    p = pathlib.Path("research/science/artifacts/reports/frontier_report_surah002.json")
+    p = pathlib.Path("research/science/ops/artifacts/reports/frontier_report_surah002.json")
     assert p.exists()
     rep = json.loads(p.read_text())["frontier_report"]
     by_name = {x["name"]: x["status"] for x in rep}
@@ -161,7 +161,7 @@ def test_report_anchors():
     import json
     from research.cqrf.core.normalizer import normalize_sigma28
     rep = {x["name"]: x for x in
-           json.loads(pathlib.Path("research/science/artifacts/reports/frontier_report_surah002.json").read_text())["frontier_report"]}
+           json.loads(pathlib.Path("research/science/ops/artifacts/reports/frontier_report_surah002.json").read_text())["frontier_report"]}
     assert rep["anchor_sha256_sur286"]["n"] == 286
     assert rep["anchor_sha256_sur286"]["distinct"] == 284
     assert ["2:47", "2:122"] in rep["anchor_sha256_sur286"]["duplicate_pairs"]

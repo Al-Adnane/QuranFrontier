@@ -536,7 +536,7 @@ def _atomic_write(path: Path, text: str) -> None:
 def _load_repo_verses(surah: int, a: int, b: int) -> List[Dict[str, Any]]:
     if not (1 <= surah <= 114) or not (1 <= a <= b <= 300):
         raise FormalizerError(f"invalid range surah={surah} {a}..{b}")
-    out = _ROOT / "research" / "science" / "artifacts" / "output"
+    out = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
     qc_path = out / f"qurancom_surah_{surah:03d}.json"
     if not qc_path.exists():
         raise FileNotFoundError(f"{qc_path} not found; run fetch_qurancom first")
@@ -630,19 +630,19 @@ if __name__ == "__main__":
         print(f"fallback to built-in sample: {e}", file=sys.stderr)
         verses = [{"surah": 2, "ayah": 1, "text_arabic": "الٓمٓ", "text_english": "Alif, Lam, Meem."}]
     doc = QuranFormalizerPipeline().convert_corpus(verses)
-    out = _ROOT / "research" / "science" / "artifacts" / "output" / f"BAQARAH_{surah:03d}_{a}_{b}_FORMALIZED.jsonld"
+    out = _ROOT / "research" / "science" / "ops" / "artifacts" / "output" / f"BAQARAH_{surah:03d}_{a}_{b}_FORMALIZED.jsonld"
     _atomic_write(out, json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=False))
     # publish the centroid arrays so offline verification is complete
     pipe = QuranFormalizerPipeline.__new__(QuranFormalizerPipeline)
     m = MeasuredDataEngine()
     if m.centroids:
         cents = {g: [round(float(x), 6) for x in v] for g, v in m.centroids.items()}
-        _atomic_write(_ROOT / "research" / "science" / "artifacts" / "output" / f"CENTROIDS_{surah:03d}.json",
+        _atomic_write(_ROOT / "research" / "science" / "ops" / "artifacts" / "output" / f"CENTROIDS_{surah:03d}.json",
                       json.dumps({"model": EMBEDDING_MODEL_NAME, "dim": 384,
                                   "preprocessing": "normalize28", "centroids": cents}))
     # export executable SMT-LIB2 for the authored logic
     smt = [SMT2_HEAD] + [n["interpretive_readings"]["logic_smt2"]["assertion"] for n in doc["@graph"]
                          if n["interpretive_readings"]["logic_smt2"]["assertion"].startswith("(assert")] + ["(check-sat)"]
-    _atomic_write(_ROOT / "research" / "science" / "artifacts" / "output" / f"BAQARAH_{surah:03d}_{a}_{b}.smt2", "\n".join(smt) + "\n")
+    _atomic_write(_ROOT / "research" / "science" / "ops" / "artifacts" / "output" / f"BAQARAH_{surah:03d}_{a}_{b}.smt2", "\n".join(smt) + "\n")
     print(f"verses={len(doc['@graph'])} totals={doc['totals']}")
     print(out)

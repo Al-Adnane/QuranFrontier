@@ -321,7 +321,7 @@ def _section2(
         "**Remark 2.10 (Reproducibility).** Re-running "
         "`python3 -m math_framework.quran.generate` on the same corpus "
         "reproduces Sections 2 and 3 byte for byte; the only variable input "
-        "is the generation timestamp written into `research/science/artifacts/output/index.json`.",
+        "is the generation timestamp written into `research/science/ops/artifacts/output/index.json`.",
         "",
     ]
     return "\n".join(lines) + "\n"

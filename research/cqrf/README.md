@@ -49,7 +49,7 @@ root/lemma/POS that REST v4 does not carry, and `fetch_tafsir` reaches **20 clas
 works** — al-Ṭabarī, al-Qurṭubī, al-Kashshāf, Ibn ʿĀshūr, al-Biqāʿī, al-Wāḥidī's *Asbāb
 al-Nuzūl*, and more. Level 2 is built from it: every verse carries four located
 citations with a URL and a content SHA-256, and the verbatim text (≈8.9 M characters) is
-stored in `research/science/artifacts/output/tafsir_spans_*.json`. **No tafsīr is generated or paraphrased.**
+stored in `research/science/ops/artifacts/output/tafsir_spans_*.json`. **No tafsīr is generated or paraphrased.**
 
 quran.com does **not** expose qirāʾāt, so the twenty-riwāya model carries `unverified`
 where no source exists rather than assuming agreement.

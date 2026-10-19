@@ -73,7 +73,7 @@ quran/word_modules/
 │   └── server.py            # FastAPI server
 ├── tests/                   # Test suite
 │   └── test_extraction.py
-└── research/science/artifacts/output/                  # Generated (after run)
+└── research/science/ops/artifacts/output/                  # Generated (after run)
     ├── data/
     ├── modules/             # ~15K Python files
     └── graphs/
@@ -126,7 +126,7 @@ python3 -m word_modules.api.server
 After running the pipeline:
 
 ```
-research/science/artifacts/output/
+research/science/ops/artifacts/output/
 ├── data/
 │   ├── extracted_words.json      # ~15K words with occurrences
 │   └── agent_results.json        # Analysis results

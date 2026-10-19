@@ -3,7 +3,7 @@
 """Render the per-ayah breakdown of a surah to a LaTeX document (then PDF).
 
 Reads the per-ayah records from :mod:`math_framework.quran.ayah_breakdown`
-and writes ``research/science/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.tex``: a landscape long table of
+and writes ``research/science/ops/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.tex``: a landscape long table of
 every numeric layer per ayah, plus a portrait table of the asbab period/theme,
 plus the meanings.
 
@@ -28,7 +28,7 @@ from research.math.quran.ayah_breakdown import (  # noqa: E402
     summarise,
 )
 
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 
 _PUNCT = {
     "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',

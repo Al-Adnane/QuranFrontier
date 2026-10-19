@@ -6,9 +6,9 @@ layer is a fixed rule applied to stored data, checked by structural invariants.
 
 | Tree | Package | Frameworks produced | Output |
 |---|---|---|---|
-| `quran/` (122 MB) | `research/math/quran` *(pre-existing)* | 114 — one per surah | `research/science/artifacts/output/` |
-| `hadith/` (88 MB) | `research/math/hadith` **(new)** | 155 — one per (collection, book) | `research/math/hadith/research/science/artifacts/output/` |
-| `corpus/` (1.5 GB) | `research/math/corpus` **(new)** | 114 — one per surah, annotation layers | `research/math/corpus/research/science/artifacts/output/` |
+| `quran/` (122 MB) | `research/math/quran` *(pre-existing)* | 114 — one per surah | `research/science/ops/artifacts/output/` |
+| `hadith/` (88 MB) | `research/math/hadith` **(new)** | 155 — one per (collection, book) | `research/math/hadith/research/science/ops/artifacts/output/` |
+| `corpus/` (1.5 GB) | `research/math/corpus` **(new)** | 114 — one per surah, annotation layers | `research/math/corpus/research/science/ops/artifacts/output/` |
 
 Reproduce any of them with one command each:
 

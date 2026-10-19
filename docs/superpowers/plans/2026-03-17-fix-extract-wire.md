@@ -402,11 +402,11 @@ git commit -m "feat(quran): implement madhab ruling lookup table (Hanafi/Maliki/
 ### Task 6: Fix Silent Error Swallowing in neo4j_ingester
 
 **Files:**
-- Modify: `quran/corpus_extraction/research/science/artifacts/output/neo4j_ingester.py`
+- Modify: `quran/corpus_extraction/research/science/ops/artifacts/output/neo4j_ingester.py`
 
 - [ ] **Step 1: Find all bare `pass` in except blocks**
 ```bash
-grep -n "except\|pass" quran/corpus_extraction/research/science/artifacts/output/neo4j_ingester.py | head -30
+grep -n "except\|pass" quran/corpus_extraction/research/science/ops/artifacts/output/neo4j_ingester.py | head -30
 ```
 
 - [ ] **Step 2: Replace each bare `pass` with a logging call**
@@ -424,7 +424,7 @@ python3 -m pytest --tb=no -q
 
 - [ ] **Step 4: Commit**
 ```bash
-git add quran/corpus_extraction/research/science/artifacts/output/neo4j_ingester.py
+git add quran/corpus_extraction/research/science/ops/artifacts/output/neo4j_ingester.py
 git commit -m "fix(quran): log warnings instead of silently swallowing neo4j errors"
 ```
 

@@ -43,7 +43,7 @@ def test_network_layers_declare_partial_coverage(idx):
         if v["L4_roots"] == 0:
             assert st == "unfetched", (su, st)
         else:
-            assert st == "unfetched" or st.startswith("research/science/artifacts/output/qurancom_morphology_"), (su, st)
+            assert st == "unfetched" or st.startswith("research/science/ops/artifacts/output/qurancom_morphology_"), (su, st)
     # the bad source must never appear
     assert all("word_corpus" not in str(v["L4_rootsStatus"]) for v in idx["surahs"].values())
 

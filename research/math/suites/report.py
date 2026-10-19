@@ -13,7 +13,7 @@ from research.math.suites.frontier import (strip_membership, fiber_counts_exact,
                             behrend_set, FrontierReport)
 
 DATA = pathlib.Path("cqrf/data/surah_002_1_286_cqrf.json")
-OUT = pathlib.Path("research/science/artifacts/reports/frontier_report_surah002.json")
+OUT = pathlib.Path("research/science/ops/artifacts/reports/frontier_report_surah002.json")
 
 
 def main() -> None:

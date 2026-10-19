@@ -141,7 +141,7 @@ print(allah.OCCURRENCE_COUNT)  # After modules generated
 ## 📁 Output Structure (After Running)
 
 ```
-research/science/artifacts/output/
+research/science/ops/artifacts/output/
 ├── corpus/
 │   ├── complete_corpus.json    # 77,430 words with metadata
 │   ├── corpus_stats.json       # Statistics

@@ -177,7 +177,7 @@ QuranFrontier/
 │   ├── verification/          # Validation systems
 │   ├── guides/                # User documentation
 │   ├── academic/              # Research resources
-│   ├── research/science/artifacts/reports/               # Completion reports
+│   ├── research/science/ops/artifacts/reports/               # Completion reports
 │   └── deployment/            # Infrastructure docs
 │
 ├── 🔐 quran-core/            # Legacy Quranic AI (unchanged)

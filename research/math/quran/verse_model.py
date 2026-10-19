@@ -12,7 +12,7 @@ Each verse block:
 psi_derived = the verse's root predicates in order (a conceptual skeleton,
 labelled DERIVED -- not an interpretation).
 
-Emits research/science/artifacts/output/BAQARAH_FULL_FORMALIZATION.tex.
+Emits research/science/ops/artifacts/output/BAQARAH_FULL_FORMALIZATION.tex.
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ _ROOT = Path(__file__).resolve().parents[3]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _CORPUS = _ROOT / "data" / "corpus"
 
 AUTHORED = {

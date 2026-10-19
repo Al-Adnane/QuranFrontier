@@ -1,6 +1,6 @@
 """Render al-Baqarah 2:1-10 across EVERY dimension, in one document.
 
-    python3 -m cqrf.tools.render_full        # -> research/science/artifacts/output/CQRF_BAQARAH_002_1-10_ALL_DIMENSIONS.pdf
+    python3 -m cqrf.tools.render_full        # -> research/science/ops/artifacts/output/CQRF_BAQARAH_002_1-10_ALL_DIMENSIONS.pdf
 
 One block per verse, one row per dimension, with a value or an explicit ABSENT. The
 document shows what is there and names what is not.

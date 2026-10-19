@@ -12,7 +12,7 @@ Every layer is written as a closed-form mathematical expression:
     formulas with the surah's constants substituted;
   * the understanding operator U as a closed form.
 
-Emits ``research/science/artifacts/output/SURAH_<n>_FORMULAS.tex``. Values are real (Quran.com text +
+Emits ``research/science/ops/artifacts/output/SURAH_<n>_FORMULAS.tex``. Values are real (Quran.com text +
 tafsir; repository morphology/qiraat/asbab/clusters/links).
 """
 
@@ -34,7 +34,7 @@ from research.math.quran.alphabet import (  # noqa: E402
     ABJAD_VALUES, SIGMA28, normalize_to_alphabet,
 )
 
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _CORPUS = _ROOT / "data" / "corpus"
 A_VEC = [ABJAD_VALUES[c] for c in SIGMA28]
 _IDX = {c: j for j, c in enumerate(SIGMA28)}

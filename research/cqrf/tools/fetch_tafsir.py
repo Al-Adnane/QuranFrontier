@@ -9,7 +9,7 @@ classical works, per verse, and stores each span with:
   * a SHA-256 of the retrieved text, so the citation is verifiable
   * the full text, verbatim
 
-Output: ``research/science/artifacts/output/tafsir_spans_{surah:03d}.json``
+Output: ``research/science/ops/artifacts/output/tafsir_spans_{surah:03d}.json``
     { "editions": {id: {name, author, lang}},
       "spans": {"ar-tabari": {"2:1": {text, chars, sha256, locator, citationUrl}}, ...},
       "grounding": {...} }
@@ -135,7 +135,7 @@ def _write(out: Path, surah: int, spans: Dict, meta: Dict, failed: List[str]) ->
         "failed": merged_failed,
         "grounding": {
             "source": "mcp.quran.ai fetch_tafsir",
-            "groundingRules": "research/science/artifacts/output/quranai_grounding_rules.md",
+            "groundingRules": "research/science/ops/artifacts/output/quranai_grounding_rules.md",
             "note": ("Verbatim retrieved commentary. CQRF stores and cites the text; it "
                      "never generates or paraphrases tafsīr. Each span carries a sha256 "
                      "and a locator so the citation is verifiable."),

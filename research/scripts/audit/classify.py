@@ -40,7 +40,7 @@ def bucket(path: str) -> str:
         if Path(p).name in ("server.py", "product_engine.py") and p in dup_member:
             return "generated:product-wrappers"
         return "source:products"
-    if p.startswith("research/science/artifacts/output/"):
+    if p.startswith("research/science/ops/artifacts/output/"):
         return "generated:output-artifacts"
     if p.startswith("docs/patents/"):
         return "deliverable:patents"

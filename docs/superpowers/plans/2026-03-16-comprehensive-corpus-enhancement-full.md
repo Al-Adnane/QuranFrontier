@@ -62,7 +62,7 @@ quran/corpus_extraction/
 │   ├── false_positive_detector.py (NEW)
 │   └── quality_scorer.py (NEW)
 │
-└── research/science/artifacts/output/
+└── research/science/ops/artifacts/output/
     ├── corpus_v2_generator.py (NEW)
     ├── knowledge_graph_exporter.py (NEW)
     └── provenance_tracker.py (NEW)

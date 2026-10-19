@@ -18,7 +18,7 @@ with its real mathematical content (no statistics table):
   exegesis  tau = real Ibn Kathir length (Quran.com)
   intertext lambda
 
-Emits ``research/science/artifacts/output/SURAH_<n>_OBJECT.tex``. Real data throughout.
+Emits ``research/science/ops/artifacts/output/SURAH_<n>_OBJECT.tex``. Real data throughout.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ from research.math.quran.alphabet import (  # noqa: E402
     ABJAD_VALUES, SIGMA28, normalize_to_alphabet,
 )
 
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _CORPUS = _ROOT / "data" / "corpus"
 A = [ABJAD_VALUES[c] for c in SIGMA28]
 _IDX = {c: j for j, c in enumerate(SIGMA28)}

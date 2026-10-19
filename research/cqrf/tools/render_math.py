@@ -1,6 +1,6 @@
 """al-Baqarah 2:1-10 rendered AS mathematics — every dimension, no prose.
 
-    python3 -m cqrf.tools.render_math      # -> research/science/artifacts/output/CQRF_BAQARAH_002_1-10_MATH.pdf
+    python3 -m cqrf.tools.render_math      # -> research/science/ops/artifacts/output/CQRF_BAQARAH_002_1-10_MATH.pdf
 
 The object of study is the tuple
 

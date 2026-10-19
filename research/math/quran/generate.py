@@ -4,7 +4,7 @@
 
 Outputs
 -------
-research/science/artifacts/output/
+research/science/ops/artifacts/output/
   surah_001.json ... surah_114.json   per-surah framework JSON (model_dump)
   index.json                          corpus aggregate + metadata
   MATHEMATICAL_FRAMEWORK_BY_SURAH.md  formal whitepaper (rendered Markdown)

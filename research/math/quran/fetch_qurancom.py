@@ -6,7 +6,7 @@ Sources (Quran.com API v4):
   * ``/quran/verses/uthmani?chapter_number=N``  -> the Uthmani text per verse
   * ``/tafsirs/169/by_chapter/N``               -> Ibn Kathir (Abridged) tafsir
 
-Writes ``research/science/artifacts/output/qurancom_surah_<n>.json``:
+Writes ``research/science/ops/artifacts/output/qurancom_surah_<n>.json``:
 
     {"verses": {"2:1": "<uthmani text>", ...},
      "tafsir": {"2:1": {"chars": <int>, "present": true}, ...},

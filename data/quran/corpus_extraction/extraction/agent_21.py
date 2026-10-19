@@ -67,7 +67,7 @@ class Agent21Processor:
 
         self.output_file = (
             str(Path(__file__).resolve().parents[3]) + '/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/research/science/artifacts/output/corpus_21.json'
+            '/quran/corpus_extraction/research/science/ops/artifacts/output/corpus_21.json'
         )
 
         logger.info(f"Agent 21 initialized: verses {self.VERSE_START}-{self.VERSE_END}")

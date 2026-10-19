@@ -28,7 +28,7 @@ L7      Position of the surah inside the whole-corpus measure.
 ======  ==========================================================
 
 Every layer is *computed*, never hard-coded.  The generated artifacts live in
-``research/math/quran/research/science/artifacts/output/``:
+``research/math/quran/research/science/ops/artifacts/output/``:
 
 * ``surah_001.json`` .. ``surah_114.json`` -- one framework per surah
 * ``index.json``                            -- all 114 side by side

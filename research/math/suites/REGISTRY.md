@@ -20,6 +20,6 @@
 | products | `products/frontier/app.py`, `products/quantum_tafsir/` | — | IN_PLACE (apps, not libs) | Frontier demo app, circuit builder |
 | benchmark | `research/science/ops/benchmark/` | ~21 files | CONSOLIDATED here (was `research/benchmark/`) | QF-bench, IslamicMMLU synth |
 | APIs | `tools/entrypoints/api_server.py`, `tools/entrypoints/faraid_api.py`, `tools/entrypoints/quran_mcp_server.py` | — | IN_PLACE (entry points) | Math endpoints (faraid_*, frontier tools) |
-| reports | `research/science/artifacts/reports/` (incl. `frontier_report_surah002.json`) | 27 files | IN_PLACE (artifacts) | Generated math outputs |
+| reports | `research/science/ops/artifacts/reports/` (incl. `frontier_report_surah002.json`) | 27 files | IN_PLACE (artifacts) | Generated math outputs |
 
 Rule: new math goes in `research/science/`. Anything imported by >5 outside modules stays put.

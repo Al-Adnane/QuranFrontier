@@ -365,8 +365,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--root", default=str(_ROOT))
-    ap.add_argument("--json-out", default="research/science/artifacts/reports/Math_Ledger.json")
-    ap.add_argument("--md-out", default="research/science/artifacts/reports/Math_Ledger.md")
+    ap.add_argument("--json-out", default="research/science/ops/artifacts/reports/Math_Ledger.json")
+    ap.add_argument("--md-out", default="research/science/ops/artifacts/reports/Math_Ledger.md")
     ap.add_argument("--no-per-file", action="store_true")
     args = ap.parse_args(argv)
 

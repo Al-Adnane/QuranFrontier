@@ -8,7 +8,7 @@ reproducible once the source file exists.
     python3 -m cqrf.tools.fetch_qurancom 2 1 20           # a slice
     python3 -m cqrf.tools.fetch_qurancom 2 --no-tafsir    # text only
 
-Writes  research/science/artifacts/output/qurancom_surah_{NNN}.json
+Writes  research/science/ops/artifacts/output/qurancom_surah_{NNN}.json
         { "verses": {"2:1": "<uthmani text>"},
           "tafsir": {"2:1": {"chars": N, "present": true}},
           "source": { ...endpoints + retrieval date... } }

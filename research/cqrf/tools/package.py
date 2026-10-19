@@ -70,20 +70,20 @@ def _walk(root: Path, prefix: str) -> List[Tuple[Path, str]]:
 
 
 # Build inputs, kept at the paths the builder expects (`_ROOT/corpus/...`,
-# `_ROOT/research/science/artifacts/output/...`) so an extracted package can REBUILD, not merely be read. Shipping
+# `_ROOT/research/science/ops/artifacts/output/...`) so an extracted package can REBUILD, not merely be read. Shipping
 # the dataset without its inputs would repeat the very fault this project has been
 # removing: an artifact you cannot check.
 _BUILD_INPUTS = [
     ("corpus/verses_raw.json", "corpus/verses_raw.json"),
     ("corpus/qiraat_variants_selected.json", "corpus/qiraat_variants_selected.json"),
     ("corpus/asbab_corpus.json", "corpus/asbab_corpus.json"),
-    ("research/science/artifacts/output/verse_matrix_002.json", "research/science/artifacts/output/verse_matrix_002.json"),
-    ("research/science/artifacts/output/qurancom_surah_002.json", "research/science/artifacts/output/qurancom_surah_002.json"),
+    ("research/science/ops/artifacts/output/verse_matrix_002.json", "research/science/ops/artifacts/output/verse_matrix_002.json"),
+    ("research/science/ops/artifacts/output/qurancom_surah_002.json", "research/science/ops/artifacts/output/qurancom_surah_002.json"),
 ]
 _SOURCE_GLOBS = [
-    ("research/science/artifacts/output/tafsir_spans_*.json", "research/science/artifacts/output/"),
-    ("research/science/artifacts/output/qurancom_morphology_*.json", "research/science/artifacts/output/"),
-    ("research/science/artifacts/output/quranai_grounding_rules.md", "research/science/artifacts/output/"),
+    ("research/science/ops/artifacts/output/tafsir_spans_*.json", "research/science/ops/artifacts/output/"),
+    ("research/science/ops/artifacts/output/qurancom_morphology_*.json", "research/science/ops/artifacts/output/"),
+    ("research/science/ops/artifacts/output/quranai_grounding_rules.md", "research/science/ops/artifacts/output/"),
 ]
 
 
@@ -115,7 +115,7 @@ def collect(include_sources: bool = True) -> List[Tuple[Path, str]]:
             for p in sorted((_ROOT / pat.split("/")[0]).glob(pat.split("/")[1])):
                 items.append((p, _PREFIX + sub + p.name))
     for p in sorted((_ROOT / "output").glob("CQRF_v5_*.pdf")):
-        items.append((p, _PREFIX + "research/science/artifacts/output/" + p.name))
+        items.append((p, _PREFIX + "research/science/ops/artifacts/output/" + p.name))
 
     # de-duplicate
     seen, uniq = set(), []

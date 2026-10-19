@@ -36,16 +36,16 @@ from research.cqrf.core.reception import reception as _reception, summary as _re
 SOURCES = {
     "verses": _ROOT / "data" / "corpus" / "verses_raw.json",
     "searchable": _ROOT / "data" / "corpus" / "normalized_quran_searchable.json",
-    "tafsir": _ROOT / "research" / "science" / "artifacts" / "output" / "qurancom_surah_{surah:03d}.json",
-    "verse_matrix": _ROOT / "research" / "science" / "artifacts" / "output" / "verse_matrix_{surah:03d}.json",
+    "tafsir": _ROOT / "research" / "science" / "ops" / "artifacts" / "output" / "qurancom_surah_{surah:03d}.json",
+    "verse_matrix": _ROOT / "research" / "science" / "ops" / "artifacts" / "output" / "verse_matrix_{surah:03d}.json",
     "qiraat": _ROOT / "data" / "corpus" / "qiraat_variants_selected.json",
     "asbab": _ROOT / "data" / "corpus" / "asbab_corpus.json",
     "words": _ROOT / "data" / "corpus" / "word_corpus.json",
     # Preferred root source when present: real word morphology from the quran.ai
     # MCP (fetch_word_morphology). Absent -> fall back to corpus/word_corpus.json.
-    "morphology": _ROOT / "research" / "science" / "artifacts" / "output" / "qurancom_morphology_{surah:03d}.json",
+    "morphology": _ROOT / "research" / "science" / "ops" / "artifacts" / "output" / "qurancom_morphology_{surah:03d}.json",
     # Level 2 store: verbatim classical tafsīr spans with locators and content hashes.
-    "tafsir_spans": _ROOT / "research" / "science" / "artifacts" / "output" / "tafsir_spans_{surah:03d}.json",
+    "tafsir_spans": _ROOT / "research" / "science" / "ops" / "artifacts" / "output" / "tafsir_spans_{surah:03d}.json",
 }
 
 # how a span's edition id maps onto a citable work and an ʿulūm al-Qurʾān discipline
@@ -281,7 +281,7 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
 
     def roots_for(key: str) -> tuple:
         if key in morph_roots:
-            return morph_roots[key], "research/science/artifacts/output/qurancom_morphology_%03d.json" % surah
+            return morph_roots[key], "research/science/ops/artifacts/output/qurancom_morphology_%03d.json" % surah
         # NO fallback to corpus/word_corpus.json: that table holds letter-split pseudo
         # roots (verified) and would fabricate morphology for surahs not yet fetched.
         # An unfetched layer is reported as unfetched, never filled from a bad source.
@@ -399,12 +399,12 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
         node = rec.to_dict()
         node["level1_textualFoundation"]["translation"] = " ".join(eng.get(key, "").split())
         node["provenance"] = {"text": "corpus/verses_raw.json",
-                              "tafsir": "research/science/artifacts/output/qurancom_surah_%03d.json" % surah,
+                              "tafsir": "research/science/ops/artifacts/output/qurancom_surah_%03d.json" % surah,
                               "qiraat": "corpus/qiraat_variants_selected.json",
                               "roots": rts_src,
                               "embedding": ("undefined (non-lexical opening)"
                                             if nonlexical else
-                                            "research/science/artifacts/output/verse_matrix_%03d.json" % surah)}
+                                            "research/science/ops/artifacts/output/verse_matrix_%03d.json" % surah)}
         records.append(node)
 
     # hash the CONTENT, excluding volatile fields (per-record build timestamps)

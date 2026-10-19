@@ -1,6 +1,6 @@
 # Patentability Screen — strict *Alice/Mayo* §101 / §102 / §103
 
-> Follows `research/science/artifacts/reports/Patent_Coverage_Audit.md`, which answered *"what is unclaimed?"*.
+> Follows `research/science/ops/artifacts/reports/Patent_Coverage_Audit.md`, which answered *"what is unclaimed?"*.
 > This answers *"would any of it survive examination?"*
 >
 > **Not legal advice.** Drafting artefact from a research codebase; not reviewed by a

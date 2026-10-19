@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Generate the corpus annotation-framework artifacts.
 
-Outputs (under ``research/math/corpus/research/science/artifacts/output/``)
+Outputs (under ``research/math/corpus/research/science/ops/artifacts/output/``)
 -------------------------------------------------
   surah_001.json .. surah_114.json   per-surah framework JSON
   index.json                          corpus aggregate + metadata

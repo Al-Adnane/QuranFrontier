@@ -12,7 +12,7 @@ Levels per verse:
   Lambda          : speech-act force, heuristic from surface markers
   Omega           : muqatta'at residual flag
 
-Writes research/science/artifacts/output/verse_matrix_<n>.json and research/science/artifacts/output/BAQARAH_<n>_ALL_VERSES_MATRIX.tex.
+Writes research/science/ops/artifacts/output/verse_matrix_<n>.json and research/science/ops/artifacts/output/BAQARAH_<n>_ALL_VERSES_MATRIX.tex.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ if str(_ROOT) not in sys.path:
 from research.math.quran.alphabet import abjad_value, normalize_to_alphabet
 
 _CORPUS = _ROOT / "data" / "corpus"
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 MUQATTA = {f"2:{j}" for j in [1]}  # muqatta'at opener(s) in this surah
 

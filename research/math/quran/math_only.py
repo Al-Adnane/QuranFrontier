@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """A purely mathematical rendering of a surah -- no English, no Arabic.
 
-Emits ``research/science/artifacts/output/SURAH_<n>_MATH_ONLY.tex``: the surah as a symbolic object whose
+Emits ``research/science/ops/artifacts/output/SURAH_<n>_MATH_ONLY.tex``: the surah as a symbolic object whose
 layers of understanding are declared as maps and realised, per ayah, in numbers
 and index sets only.
 
@@ -33,7 +33,7 @@ if str(_ROOT) not in sys.path:
 
 from research.math.quran.ayah_breakdown import build_surah_ayahs  # noqa: E402
 
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _CORPUS = _ROOT / "data" / "corpus"
 
 

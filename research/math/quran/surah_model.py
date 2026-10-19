@@ -19,9 +19,9 @@ its letter composition. On top of that every layer is computed:
 
 and a composed understanding operator U_i = mean z-score over the layer features.
 
-Data: real text/tafsir from ``research/science/artifacts/output/qurancom_surah_<n>.json`` (Quran.com);
+Data: real text/tafsir from ``research/science/ops/artifacts/output/qurancom_surah_<n>.json`` (Quran.com);
 morphology, fields, clusters, qiraat, asbab and hadith links from the repository.
-Emits ``research/science/artifacts/output/SURAH_<n>_MODEL.tex``.
+Emits ``research/science/ops/artifacts/output/SURAH_<n>_MODEL.tex``.
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ from research.math.quran.alphabet import (  # noqa: E402
     normalize_to_alphabet,
 )
 
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _CORPUS = _ROOT / "data" / "corpus"
 
 # Abjad value vector A, ordered by SIGMA28 -- the numeric identity of each letter.

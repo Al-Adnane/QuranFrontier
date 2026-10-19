@@ -81,7 +81,7 @@ python3 -m pytest research/math/ledger/tests -q     # 17 unit tests
 ```
 
 Outputs `Math_Ledger.json` (machine, one record per file) and `Math_Ledger.md`
-(merged document) into `research/science/artifacts/reports/`. Nothing is executed — extraction is AST
+(merged document) into `research/science/ops/artifacts/reports/`. Nothing is executed — extraction is AST
 and statistical only.
 
 Current state of the last full run: **4,696 files, 0 errors**, comprising
@@ -98,7 +98,7 @@ formal Definitions/Theorems/Proofs, a "What Is NOT Proven" section, and a
 Symbol Table:
 
 ```bash
-python3 -m research.unified_model.compendium     # -> PDF + Markdown, both in research/science/artifacts/reports/
+python3 -m research.unified_model.compendium     # -> PDF + Markdown, both in research/science/ops/artifacts/reports/
 ```
 
 Every figure is computed from `Math_Ledger.json`, so the document is

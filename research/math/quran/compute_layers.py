@@ -11,7 +11,7 @@ E: real sentence embeddings of the verses with the model the repository declares
    then the cluster centroids for M (2:2-2:5), K (2:6-2:7), N (2:8-2:10) and
    their distances.
 
-Writes `research/science/artifacts/output/computed_layers_002.json`.
+Writes `research/science/ops/artifacts/output/computed_layers_002.json`.
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ if str(_ROOT) not in sys.path:
 from research.math.quran.alphabet import abjad_value, normalize_to_alphabet
 
 _CORPUS = _ROOT / "data" / "corpus"
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 

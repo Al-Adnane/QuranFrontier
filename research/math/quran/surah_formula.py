@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Render an entire surah as a single formal mathematical object.
 
-Produces ``research/science/artifacts/output/SURAH_<n>_AS_MATH.tex``: the surah written as one
+Produces ``research/science/ops/artifacts/output/SURAH_<n>_AS_MATH.tex``: the surah written as one
 mathematical structure
 
     S = < A, w, l, a, mu, T, Gamma, A_abjad, R, Phi, K, X, B, M >
@@ -29,7 +29,7 @@ if str(_ROOT) not in sys.path:
 
 from research.math.quran.ayah_breakdown import build_surah_ayahs  # noqa: E402
 
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 
 _PUNCT = {"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
           "\u2013": "-", "\u2014": "-", "\u2026": "..."}

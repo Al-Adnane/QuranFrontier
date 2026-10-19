@@ -7,7 +7,7 @@ The 28-letter alphabet is mapped one-to-one onto 28 mathematical symbols
 over that symbol set -- the surah rewritten in a mathematical script -- laid out
 verse by verse like the mushaf. Each ayah also carries its layer signature.
 
-Emits ``research/science/artifacts/output/SURAH_<n>_IN_MATH.tex``.
+Emits ``research/science/ops/artifacts/output/SURAH_<n>_IN_MATH.tex``.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from research.math.quran.alphabet import (  # noqa: E402
     ABJAD_VALUES, SIGMA28, normalize_to_alphabet,
 )
 
-_OUT = _ROOT / "research" / "science" / "artifacts" / "output"
+_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _CORPUS = _ROOT / "data" / "corpus"
 
 # 28 mathematical glyphs, in Abjad order (letter -> symbol).
