@@ -19,8 +19,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
-# research/math/hadith/loader.py -> parents[3] == repo root, data lives in <root>/hadith
-_ROOT = Path(__file__).resolve().parents[3]
+# research/math/hadith/loader.py -> repo root via _paths
+from .._paths import ROOT as _ROOT
 _HADITH_DIR = _ROOT / "core" / "hadith"
 # The hadith corpus was consolidated into data/corpus/ (see data/MANIFEST.md)
 _CORPUS_PATH = _ROOT / "core" / "hadith" / "corpus" / "normalized_hadith.json"

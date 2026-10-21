@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict
 
+from ._paths import ROOT, ARTIFACTS_OUT
 from .alphabet import HAMZA_AS_ALEF
 from .claims import seal_frameworks
 from .framework import CorpusTotals, build_all_frameworks, aggregate_report
@@ -30,10 +31,7 @@ from .render import render_markdown
 # --------------------------------------------------------------------------
 # Paths
 # --------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parents[3]
-OUTPUT_DIR = ROOT / "output"
-CORPUS_JSON = ROOT / "corpus" / "normalized_quran_searchable.json"
-CHAPTERS_JSON = ROOT / "corpus" / "chapters.json"
+OUTPUT_DIR = ARTIFACTS_OUT
 
 
 def _ensure_output() -> None:
@@ -43,7 +41,7 @@ def _ensure_output() -> None:
 def _load_declared_totals() -> Dict[str, int]:
     """Read the canonical totals from quran_core metadata for comparison."""
     import importlib.util
-    path = ROOT / "islamic" / "quran_core" / "src" / "data" / "quran_metadata.py"
+    path = ROOT / "core" / "islamic" / "quran_core" / "src" / "data" / "quran_metadata.py"
     spec = importlib.util.spec_from_file_location("quran_metadata", str(path))
     assert spec and spec.loader, "cannot load quran_metadata"
     mod = importlib.util.module_from_spec(spec)

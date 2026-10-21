@@ -14,13 +14,14 @@ Writes ``research/science/ops/artifacts/output/qurancom_surah_<n>.json``:
 """
 
 from __future__ import annotations
+from ._paths import ROOT
 
 import json
 import sys
 import urllib.request
 from pathlib import Path
 
-_OUT = Path(__file__).resolve().parents[3] / "output"
+_OUT = ROOT / "output"
 _BASE = "https://api.quran.com/api/v4"
 
 

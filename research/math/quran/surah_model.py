@@ -34,18 +34,16 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, List
 
-_ROOT = Path(__file__).resolve().parents[3]
-if str(_ROOT) not in sys.path:
-    sys.path.insert(0, str(_ROOT))
-
-from research.math.quran.alphabet import (  # noqa: E402
+from ._paths import ROOT, ARTIFACTS_OUT, DATA_CORPUS, COMPREHENSIVE
+from .alphabet import (  # noqa: E402
     ABJAD_VALUES,
     SIGMA28,
     normalize_to_alphabet,
 )
 
-_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
-_CORPUS = _ROOT / "data" / "corpus"
+_OUT = ARTIFACTS_OUT
+_CORPUS_WORD = COMPREHENSIVE      # word_corpus.json lives under comprehensive/
+_CORPUS_META = DATA_CORPUS       # qiraat, asbab, clusters under data/corpus/
 
 # Abjad value vector A, ordered by SIGMA28 -- the numeric identity of each letter.
 A_VEC = [ABJAD_VALUES[c] for c in SIGMA28]
@@ -75,7 +73,7 @@ def gather(surah: int):
     classes = defaultdict(Counter)
     fields = defaultdict(list)
     seenf = defaultdict(set)
-    for w in _load(_CORPUS / "word_corpus.json"):
+    for w in _load(_CORPUS_WORD / "word_corpus.json"):
         if int(w.get("surah_number", 0) or 0) != surah:
             continue
         vk = str(w.get("verse_key", ""))
@@ -92,12 +90,16 @@ def gather(surah: int):
                     seenf[vk].add(g); fields[vk].append(g)
 
     clusters = {str(k): int(v) for k, v in
-                _load(_CORPUS / "integrations" / "verse_clusters.json")
+                _load(_CORPUS_META / "integrations" / "verse_clusters.json")
                 .get("verse_cluster_assignments", {}).items()}
     qiraat = {k: len(v.get("variants") or {}) for k, v in
-              (_load(_CORPUS / "qiraat_variants_selected.json").get("variants") or {}).items()}
-    asbab = _load(_CORPUS / "asbab_corpus.json").get("entries") or {}
-    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
+              (_load(_CORPUS_META / "qiraat_variants_selected.json").get("variants") or {}).items()}
+    asbab = _load(_CORPUS_META / "asbab_corpus.json").get("entries") or {}
+    _hadith_path = ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json"
+    if _hadith_path.exists():
+        v2h = _load(_hadith_path)["verse_to_hadith"]
+    else:
+        v2h = {}
     links = {k: (len(v) if isinstance(v, list) else 0) for k, v in v2h.items()}
     themes = sorted({(asbab.get(vk) or {}).get("theme", "") for vk in verses})
     tid = {t: i for i, t in enumerate(themes)}
@@ -157,7 +159,6 @@ def build(surah: int) -> str:
     W = sum(r["w"] for r in rows)
     L = sum(r["l"] for r in rows)
     Amax = sum(r["alpha"] for r in rows)
-    Nr = len({x for r in rows for x in range(0)})  # placeholder, not used
     ranked = sorted(rows, key=lambda r: -r["U"])
 
     o: List[str] = []

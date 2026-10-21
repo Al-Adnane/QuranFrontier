@@ -43,7 +43,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
-_ROOT = Path(__file__).resolve().parents[3]
+from .._paths import ROOT as _ROOT
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 

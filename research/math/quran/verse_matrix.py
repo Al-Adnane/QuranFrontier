@@ -22,9 +22,7 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
-_ROOT = Path(__file__).resolve().parents[3]
-if str(_ROOT) not in sys.path:
-    sys.path.insert(0, str(_ROOT))
+from ._paths import ROOT as _ROOT
 
 from research.math.quran.alphabet import abjad_value, normalize_to_alphabet
 

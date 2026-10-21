@@ -24,9 +24,9 @@ Authored tier was reviewed against Ansari (ansari.chat) over MCP:
     -- confirmed.
 
 Usage:
-    python3 -m math_framework.quran.quran_formalizer            # surah 2, ayah 1..10
-    python3 -m math_framework.quran.quran_formalizer 2 1 20     # surah 2, ayah 1..20
-    python3 -m math_framework.quran.quran_formalizer --selftest # run invariant checks
+    python3 -m research.math.quran.quran_formalizer            # surah 2, ayah 1..10
+    python3 -m research.math.quran.quran_formalizer 2 1 20     # surah 2, ayah 1..20
+    python3 -m research.math.quran.quran_formalizer --selftest # run invariant checks
 """
 from __future__ import annotations
 
@@ -524,7 +524,7 @@ def selftest() -> None:
 # --------------------------------------------------------------------------
 # I/O
 # --------------------------------------------------------------------------
-_ROOT = Path(__file__).resolve().parents[3]
+from ._paths import ROOT as _ROOT
 
 
 def _atomic_write(path: Path, text: str) -> None:

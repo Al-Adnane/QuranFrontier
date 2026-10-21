@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Turn surah frameworks into isnād-typed claims and seal them with the arbiter.
 
-Every number a framework publishes becomes a :class:`~math_framework.quran.isnad.Claim`
+Every number a framework publishes becomes a :class:`~research.math.quran.isnad.Claim`
 whose tier decides what provenance it must carry:
 
 * L6 Abjad is declared **AUXILIARY** — a fixed lookup table, not revelation.
@@ -22,15 +22,15 @@ import json
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+from ._paths import ROOT
 from .framework import SurahFramework
 from .isnad import Claim, Link, Tier, computed_claim, corpus_hash_of, transmitted_claim
 from .muhakam import Muhakam
 
-ROOT = Path(__file__).resolve().parents[3]
-CORPUS_JSON = ROOT / "corpus" / "normalized_quran_searchable.json"
+CORPUS_JSON = ROOT / "data" / "corpus" / "normalized_quran_searchable.json"
 
 CODE_HASH = "sha256:" + hashlib.sha256(
-    (Path(__file__).read_bytes() + (ROOT / "research" / "math_framework" / "quran" / "framework.py").read_bytes())
+    (Path(__file__).read_bytes() + (ROOT / "research" / "math" / "quran" / "framework.py").read_bytes())
 ).hexdigest()
 
 

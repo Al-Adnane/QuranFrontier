@@ -4,8 +4,7 @@
 
 This package *converts each of the 114 surahs into a formal mathematical
 framework*: a seven-layer structured object computed from the real ayah text
-held in ``corpus/normalized_quran_searchable.json`` (surfaced inside the
-``quran`` folder as the ``normalized_quran.json`` symlink).
+held in ``data/corpus/normalized_quran_searchable.json``.
 
 The seven layers, in the order they are constructed:
 
@@ -28,7 +27,7 @@ L7      Position of the surah inside the whole-corpus measure.
 ======  ==========================================================
 
 Every layer is *computed*, never hard-coded.  The generated artifacts live in
-``research/math/quran/research/science/ops/artifacts/output/``:
+``research/science/ops/artifacts/output/``:
 
 * ``surah_001.json`` .. ``surah_114.json`` -- one framework per surah
 * ``index.json``                            -- all 114 side by side
@@ -36,7 +35,7 @@ Every layer is *computed*, never hard-coded.  The generated artifacts live in
 
 Reproduce with::
 
-    python3 -m math_framework.quran.generate
+    python3 -m research.math.quran.generate
 
 Tiering follows the repository vocabulary in ``research/science/domains.py``:
 ``ENGINE`` for statistics computed by a fixed rule from the text, and

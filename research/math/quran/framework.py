@@ -24,7 +24,7 @@ L7    Position of ``s`` inside the whole-corpus measure.
 
 Everything is computed from the corpus text; no per-surah number in any layer
 is hard-coded.  The only constants are the alphabet, the Abjad table and the
-fold table (in :mod:`math_framework.quran.alphabet`), plus the canonical ayah
+fold table (in :mod:`research.math.quran.alphabet`), plus the canonical ayah
 counts read from ``islamic/quran_core/src/data/quran_metadata.py``.
 
 A companion :class:`Invariants` record stores the checks that make the object

@@ -18,7 +18,7 @@ import re
 from pathlib import Path
 from typing import Dict
 
-_ROOT = Path(__file__).resolve().parents[3]
+from ._paths import ROOT as _ROOT
 TXT = _ROOT / "data" / "quran" / "The Study Quran.txt"
 
 # The ebook renders Arabic verse-end marks as stray glyphs; these are the

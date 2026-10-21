@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-_ROOT = Path(__file__).resolve().parents[3]
+from ._paths import ROOT as _ROOT
 _OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 SRC = _OUT / "BAQARAH_002_1_10_FORMALIZED.jsonld"
 TEX = _OUT / "BAQARAH_2_1-10_FINAL_PDF.tex"

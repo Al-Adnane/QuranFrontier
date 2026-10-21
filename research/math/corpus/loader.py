@@ -26,8 +26,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
-# research/math/corpus/loader.py -> parents[3] == repo root, data lives in <root>/corpus
-_ROOT = Path(__file__).resolve().parents[3]
+# research/math/corpus/loader.py -> repo root via _paths
+from .._paths import ROOT as _ROOT
 _CORPUS_DIR = _ROOT / "data" / "corpus"
 
 _WORDS_PATH = _CORPUS_DIR / "word_corpus.json"

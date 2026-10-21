@@ -23,7 +23,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 # Make the repository root importable so the shared primitives resolve no
 # matter where this package is invoked from.
-_ROOT = Path(__file__).resolve().parents[3]
+from .._paths import ROOT as _ROOT
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 

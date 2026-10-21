@@ -31,7 +31,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 class Level(IntEnum):
     """Epistemic hierarchy. Lower number = higher authority.
 
-    Mirrors :class:`math_framework.quran.isnad.Tier` for the primary kernel and
+    Mirrors :class:`research.math.quran.isnad.Tier` for the primary kernel and
     extends to the full 20-level CQRF architecture.
     """
 

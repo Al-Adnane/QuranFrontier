@@ -2,7 +2,7 @@
 
 The repo carries two independent epistemic guards:
 
-* :mod:`math_framework.quran.muhakam` — uṣūl-style provenance/precedence rules.
+* :mod:`research.math.quran.muhakam` — uṣūl-style provenance/precedence rules.
 * :mod:`cqrf.core.guardrails` — hard-blocks quantification of the
   non-quantifiable (barakah scores, fatwa, verse fingerprints, ...).
 
@@ -19,8 +19,9 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[4]
-OUTPUT = ROOT / "output"
+from .._paths import ROOT, ARTIFACTS_OUT
+
+OUTPUT = ARTIFACTS_OUT
 
 
 # ---------------------------------------------------------------------------

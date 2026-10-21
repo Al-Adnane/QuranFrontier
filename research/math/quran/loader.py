@@ -29,14 +29,14 @@ from pathlib import Path
 from types import ModuleType
 from typing import Dict, List
 
-# research/math/quran/loader.py -> parents[3] == repo root, data lives in <root>/quran
-_QURAN_DIR = Path(__file__).resolve().parents[3] / "data" / "quran"
-_ROOT = Path(__file__).resolve().parents[3]
+from ._paths import ROOT, DATA_QURAN
 
-# Symlink inside the quran folder; resolves to corpus/normalized_quran_searchable.json
-_VERSES_PATH = Path(__file__).resolve().parents[3] / "data" / "corpus" / "normalized_quran_searchable.json"
-_CHAPTERS_PATH = Path(__file__).resolve().parents[3] / "data" / "corpus" / "chapters.json"
-_METADATA_PATH = _ROOT / "core" / "islamic" / "quran_core" / "src" / "data" / "quran_metadata.py"
+_QURAN_DIR = DATA_QURAN
+
+# Verses and chapters live under data/corpus/ (see _paths.ROOT)
+_VERSES_PATH = ROOT / "data" / "corpus" / "normalized_quran_searchable.json"
+_CHAPTERS_PATH = ROOT / "data" / "corpus" / "chapters.json"
+_METADATA_PATH = ROOT / "core" / "islamic" / "quran_core" / "src" / "data" / "quran_metadata.py"
 
 
 @dataclass(frozen=True)

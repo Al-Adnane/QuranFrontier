@@ -23,9 +23,7 @@ import unicodedata
 from pathlib import Path
 from typing import List
 
-_ROOT = Path(__file__).resolve().parents[3]
-if str(_ROOT) not in sys.path:
-    sys.path.insert(0, str(_ROOT))
+from ._paths import ROOT as _ROOT
 
 from research.math.quran.ayah_breakdown import build_surah_ayahs  # noqa: E402
 

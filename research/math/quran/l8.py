@@ -3,9 +3,9 @@
 """Populate the L8 multi-dimensional layer from repo corpora.
 
 L8 is computed from the qirāʾāt, asbāb and tafsīr corpora, so it cannot be
-derived inside :func:`math_framework.quran.framework.build_all_frameworks`.
+derived inside :func:`research.math.quran.framework.build_all_frameworks`.
 It used to live in a root-level ``postprocess_l8.py`` that had to be run by
-hand *after* :func:`math_framework.quran.generate.main` — which meant a plain
+hand *after* :func:`research.math.quran.generate.main` — which meant a plain
 regenerate silently reset every surah's L8 fields to ``None``.
 
 Folding the population into the build makes the artifact self-consistent:
@@ -20,18 +20,16 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+from ._paths import ROOT
 from .framework import SurahFramework
 
-ROOT = Path(__file__).resolve().parents[3]
-
+# Curated exegetical corpora live under data/corpus/ (see _paths.ROOT)
 QIRAAT_FILES: Tuple[Path, ...] = (
-    ROOT / "corpus" / "qiraat_variants_1_28.json",
-    ROOT / "corpus" / "qiraat_variants_29_57.json",
-    ROOT / "corpus" / "qiraat_variants_58_114.json",
+    ROOT / "data" / "corpus" / "qiraat_variants_selected.json",
 )
-ASBAB_JSON = ROOT / "corpus" / "asbab_corpus.json"
-TAFSIR_JSON = ROOT / "corpus" / "normalized_tafsir.json"
-EMBEDDING_JSON = ROOT / "corpus" / "integrations" / "verse_embedding_index.json"
+ASBAB_JSON = ROOT / "data" / "corpus" / "asbab_corpus.json"
+TAFSIR_JSON = ROOT / "data" / "corpus" / "normalized_tafsir.json"
+EMBEDDING_JSON = ROOT / "data" / "corpus" / "integrations" / "verse_embedding_index.json"
 
 QIRAAT_TRADITIONS = 10
 

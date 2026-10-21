@@ -27,14 +27,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, List
 
-_ROOT = Path(__file__).resolve().parents[3]
-if str(_ROOT) not in sys.path:
-    sys.path.insert(0, str(_ROOT))
+from ._paths import ROOT, ARTIFACTS_OUT, COMPREHENSIVE
+from .ayah_breakdown import build_surah_ayahs  # noqa: E402
 
-from research.math.quran.ayah_breakdown import build_surah_ayahs  # noqa: E402
-
-_OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
-_CORPUS = _ROOT / "data" / "corpus"
+_OUT = ARTIFACTS_OUT
+_CORPUS = COMPREHENSIVE
 
 
 def _load(p: Path):
@@ -67,7 +64,11 @@ def gather(surah: int):
                     seen_f[vk].add(g)
                     fields[vk].append(g)
 
-    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
+    _hadith_path = ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json"
+    if _hadith_path.exists():
+        v2h = _load(_hadith_path)["verse_to_hadith"]
+    else:
+        v2h = {}
     links = {k: (len(v) if isinstance(v, list) else 0)
              for k, v in v2h.items() if k.startswith(f"{surah}:")}
 

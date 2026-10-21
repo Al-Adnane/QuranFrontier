@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Render the per-ayah breakdown of a surah to a LaTeX document (then PDF).
 
-Reads the per-ayah records from :mod:`math_framework.quran.ayah_breakdown`
+Reads the per-ayah records from :mod:`research.math.quran.ayah_breakdown`
 and writes ``research/science/ops/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.tex``: a landscape long table of
 every numeric layer per ayah, plus a portrait table of the asbab period/theme,
 plus the meanings.
@@ -18,7 +18,7 @@ import unicodedata
 from pathlib import Path
 from typing import List
 
-_ROOT = Path(__file__).resolve().parents[3]
+from ._paths import ROOT as _ROOT
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 

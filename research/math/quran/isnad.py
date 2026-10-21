@@ -20,7 +20,7 @@ Four epistemic tiers mirror the classical order of ʿulūm al-Qurʾān::
 Authority runs SOURCE ≻ TRANSMITTED ≻ DERIVED ≫ AUXILIARY (rank 0 > 1 > 2 > 3).
 
 Nothing here judges theology.  It records *where a value came from* and lets
-:class:`math_framework.quran.muhakam.Muhakam` enforce the isolation rule.
+:class:`research.math.quran.muhakam.Muhakam` enforce the isolation rule.
 """
 
 from __future__ import annotations

@@ -20,9 +20,7 @@ import sys
 from pathlib import Path
 from typing import List
 
-_ROOT = Path(__file__).resolve().parents[3]
-if str(_ROOT) not in sys.path:
-    sys.path.insert(0, str(_ROOT))
+from ._paths import ROOT as _ROOT
 
 _OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 
