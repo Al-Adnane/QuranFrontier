@@ -92,15 +92,39 @@ def test_known_values_in_dataset(doc):
     assert m22["letterCount_sigma28"] == 28 and m22["abjadValue"]["total"] == 2222
     m21 = by["2:1"]["level4_auxiliaryMetrics"]
     assert m21["abjadValue"]["total"] == 71
-    # 2:9 carries documented variants; 2:2 carries none consulted, so every
-    # riwayah is UNVERIFIED there — never asserted to agree.
+    # 2:9 carries documented variants. 2:2 is now settled by the per-word qirāʾāt store
+    # (core/record_layers): Ibn Kathīr's ṣila of the hāʾ in فِيهِ differs from Ḥafṣ, and
+    # every 'agrees' names the store that establishes it — never agreement by default.
     n29 = sum(1 for x in by["2:9"]["level1_textualFoundation"]["canonicalReadings"]
               if x["status"] == "differs")
-    reads22 = by["2:2"]["level1_textualFoundation"]["canonicalReadings"]
-    n22 = sum(1 for x in reads22 if x["status"] == "agrees")
-    assert n29 >= 1 and n22 == 0
-    assert all(x["status"] == "unverified" for x in reads22)
-    assert by["2:2"]["level1_textualFoundation"]["qiraatSummary"]["unverified"] == 20
+    reads22 = {(x["reader"], x["transmission"]): x
+               for x in by["2:2"]["level1_textualFoundation"]["canonicalReadings"]}
+    assert n29 >= 1
+    assert reads22[("Ibn Kathīr", "al-Bazzī")]["status"] == "differs"
+    assert reads22[("ʿĀṣim", "Ḥafṣ")]["status"] == "agrees"
+    assert all(x["source"] for x in reads22.values() if x["status"] == "agrees")
+    assert by["2:2"]["level1_textualFoundation"]["qiraatSummary"]["unverified"] == 0
+
+
+def test_records_agree_with_the_measured_state(doc):
+    """The shipped records once said qirāʾāt/iʿrāb/tajwīd were silent everywhere while
+    measured_state counted them at 6,236. Each record must now carry that evidence."""
+    for r in doc["records"]:
+        per = r["level2_classicalScholarship"]["reception"]["perDiscipline"]
+        for d in ("qiraat", "irab", "tajwid"):
+            assert per[d] == "covered", (r["verseKey"], d)
+        assert "layers" in r
+
+
+def test_naskh_is_recorded_as_discussion_never_as_abrogation(doc):
+    """Guidance from ansari.chat (2026-10-23): a verse discussed in naskh works is
+    'discussed', not 'mansūkh'; 2:106 is the verse that speaks about naskh."""
+    for r in doc["records"]:
+        nl = r["layers"]["naskhLiterature"]
+        assert nl["determination"] is None
+        assert nl["status"] in ("discussed_in_naskh_literature", "not_discussed_in_sources_held")
+    by = {r["verseKey"]: r for r in doc["records"]}
+    assert by["2:180"]["layers"]["naskhLiterature"]["status"] == "discussed_in_naskh_literature"
 
 
 def test_revelation_type_is_sourced_not_asserted(doc):

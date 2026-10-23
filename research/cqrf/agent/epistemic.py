@@ -14,8 +14,12 @@ check here because an AI's characteristic failure is to skip them:
   R1  A ẓannī text may not override a qatʿī one.
   R2  A ḍaʿīf narration is not ḥujjah: it may serve faḍāʾil or qiṣaṣ, with the weakness
       disclosed. Never as the primary proof of a ruling.
-  R3  Synthesis maps to DOCUMENTED positions. Inventing a third view (iḥdāth qawl thālith)
-      is refused; so is presenting one position as the view of "Islam".
+  R3  Synthesis maps to DOCUMENTED positions. Inventing a third view that negates both
+      where the early scholars agreed the matter has two (iḥdāth qawl thālith) is refused;
+      so is presenting one position as the exclusive view of Islam in a matter of valid
+      disagreement. The stronger or majority view MAY be identified as such, with the
+      difference acknowledged (Ansari, 2026-10-23, claim U5: the earlier wording was
+      overstated as an absolute).
   R4  Dalālah is per-claim and needs a school and a source. A per-verse label is refused.
 
 A finding that fails a rule raises, rather than being softened into prose. That is the whole
@@ -129,7 +133,9 @@ class Synthesis:
             "unresolved": self.unresolved,
             "refused": self.refused,
             "note": ("Each position is attributed and located. This is a comparison of what "
-                     "scholars held, not a ruling, and not a view from nowhere."),
+                     "scholars held, not a ruling, and not a view from nowhere. Where a "
+                     "position is reported as the majority or stronger view, the report "
+                     "names who reports it and the difference stays visible."),
         }
 
 

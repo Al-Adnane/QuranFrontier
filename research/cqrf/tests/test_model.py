@@ -136,7 +136,7 @@ def test_nonlexical_openings_are_flagged():
 def test_authored_quantity_is_refused_in_level4():
     assert M.assert_ledger_respected({"wordCount": 3, "letterFunctionals": {}}) is True
     with pytest.raises(EpistemologicalViolationError):
-        M.assert_ledger_respected({"ontologyFusion": {"rule": "min"}})
+        M.assert_ledger_respected({"ontologyAssignment": {"label": "M"}})
     with pytest.raises(EpistemologicalViolationError):
         M.assert_ledger_respected({"residualOmega": {}})
 
@@ -151,7 +151,8 @@ def test_every_claim_has_a_test():
 def test_model_report_is_json_serialisable():
     rep = M.model_report()
     json.dumps(rep)
-    assert rep["ledger"]["ontologyFusion"] == "authored"
+    assert rep["ledger"]["ontologyAssignment"] == "authored"
+    assert "ontologyFusion" not in rep["ledger"], "numeric theological degrees were removed"
     assert "never an identifier" in rep["identityNotice"]
     assert "NOT exhaustive" in rep["scopeNotice"]
 

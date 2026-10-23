@@ -157,10 +157,16 @@ def certify_apfree_witness(subset: frozenset, n: int, timeout: int = 120):
     return check_lean_snippet(code, timeout=timeout)
 
 
-def search_apfree(n: int = 10, iterations: int = 60) -> Dict:
-    """MCTS for large 3-AP-free subsets + Lean certification of the winner."""
+def search_apfree(n: int = 10, iterations: int = 60, seed: int = 0) -> Dict:
+    """MCTS for large 3-AP-free subsets + Lean certification of the winner.
+
+    Seeded by default: expansion picks uniformly among children, so an unseeded run
+    returns a different subset each time and a test comparing sizes is asserting
+    nothing stable. Pass `seed=None` for a genuinely random search.
+    """
     search = MCTSProofSearch(expand_fn=expand_subsets(n),
-                             eval_fn=eval_apfree(n), iterations=iterations)
+                             eval_fn=eval_apfree(n), iterations=iterations,
+                             seed=seed)
     out = search.search("subset:")
     best = _parse_subset(out["best_action"])
     cert = certify_apfree_witness(best, n)

@@ -21,7 +21,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from research.cqrf.core import fawasil, mutashabih, tawjih, usul_signals, waqf
+from research.cqrf.core import fawasil, mutashabih, tawjih, usul_signals, waqf, waqf_marks
 from research.cqrf.core import surface as S
 from research.cqrf.core import tafsir_app as TA
 from research.cqrf.core import tafsir_direct as TD
@@ -137,6 +137,8 @@ def disciplines(surah: int, ayah: int, roots: List[str], include_text: bool = Tr
                     "disputedHere": [d for d in fs["disputed"] if d["ayah"] == ayah],
                     "source": fawasil.SOURCE["work"]},
         "waqf": waqf.pauses(surah, ayah),
+        "waqfMarks": {"system": waqf_marks.SYSTEM, "marks": waqf_marks.marks(surah, ayah),
+                      "sources": waqf_marks.SOURCES},
         "mutashabihLafzi": mutashabih.for_verse(surah, ayah),
         "usulFormSignals": usul_signals.for_verse(surah, ayah),
         "lexicons": lexicon_entries(roots, include_text=include_text),

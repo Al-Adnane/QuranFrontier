@@ -32,10 +32,16 @@ class MCTSProofSearch:
     Lean bridge + critic for real grounding."""
 
     def __init__(self, expand_fn: Callable[[str], List[tuple]],
-                 eval_fn: Callable[[str], tuple], iterations: int = 100):
+                 eval_fn: Callable[[str], tuple], iterations: int = 100,
+                 seed: int | None = None):
         self.expand_fn = expand_fn
         self.eval_fn = eval_fn
         self.iterations = iterations
+        # Expansion picks uniformly among children, so the same tree gives different
+        # answers run to run. A caller that needs a reproducible result passes a seed;
+        # the tests do, because an assertion that fails when the RNG happens to pick
+        # differently is not asserting anything about the search.
+        self._rng = random.Random(seed)
         self.root = MCTSNode()
 
     def search(self, initial_state: str) -> Dict[str, Any]:
@@ -55,7 +61,7 @@ class MCTSProofSearch:
                 for act, prior in self.expand_fn(state):
                     node.children.append(MCTSNode(action=act, prior=prior))
                 if node.children:
-                    node = random.choice(node.children)
+                    node = self._rng.choice(node.children)
                     path.append(node)
             # simulation / evaluation
             reward, terminal = self.eval_fn(node.action)

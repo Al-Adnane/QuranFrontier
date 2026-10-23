@@ -34,6 +34,7 @@ from research.cqrf.core import morph_parikh as _mp
 from research.cqrf.core.reception import reception as _reception, summary as _reception_summary
 from research.cqrf.core.discipline_map import build_coverage as _discipline_coverage
 from research.cqrf.core import tafsircenter as _tc
+from research.cqrf.core import record_layers as _rl
 
 SOURCES = {
     "verses": _ROOT / "data" / "corpus" / "verses_raw.json",
@@ -347,6 +348,24 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
                                                status="differs", type=d.get("type", ""),
                                                note=d.get("note", ""),
                                                source="corpus/qiraat_variants_selected.json"))
+        # The per-word qirāʾāt store settles all twenty riwāyāt where it parses
+        # (core/record_layers). A typed variant from the selected corpus above keeps
+        # precedence for its reader; the store fills the rest, and what neither source
+        # establishes stays unverified.
+        agreed = []
+        if _tc.available():
+            have = {(v.reader, v.transmission) for v in differing}
+            for (rd, tr), st in _rl.riwayat(surah, j).items():
+                if (rd, tr) in have or st["status"] == "unverified":
+                    continue
+                if st["status"] == "differs":
+                    differing.append(QiraatVariant(
+                        reader=rd, transmission=tr, status="differs",
+                        type="khulf" if st.get("khulf") else "", note=st["note"],
+                        source=_rl.QIRAAT_SOURCE))
+                else:
+                    agreed.append(QiraatVariant(reader=rd, transmission=tr, status="agrees",
+                                                source=_rl.QIRAAT_SOURCE))
 
         # Level 2: one citation per retrieved classical work, with locator + hash.
         refs, asbab_cites = [], []
@@ -401,14 +420,22 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
                                   "similarity to the group centroids is undefined")}
         elif m.get("nn"):
             ontology = m.get("group") if m.get("group") not in (None, "-") else None
+            # No nearest-group label. Ansari (2026-10-23, claim O2, 3/3) allows a verse to
+            # be classified by audience computationally only if the result is accurate,
+            # transparent and verifiable. These centroids are fitted to the same verse
+            # ranges they would label, so the label can neither confirm nor refute
+            # anything: it fails "verifiable". The raw cosines stay, marked circular.
             embedding = {"defined": True, "surface": {
                 "cosine_to_M": m.get("cM"), "cosine_to_K": m.get("cK"),
-                "cosine_to_N": m.get("cN"), "nearest_group": m.get("nn")}}
+                "cosine_to_N": m.get("cN")},
+                "circular": True,
+                "note": ("cosines to centroids fitted on 2:2–2:20; not a classification "
+                         "of the verse's audience, which is reported from the mufassirūn")}
 
         rec = CQRFVerseIndexer(
             key, text, revelation, refs,
             asbab_citations=asbab_cites,
-            canonical_readings=CQRFVerseIndexer.full_canonical_readings(differing),
+            canonical_readings=CQRFVerseIndexer.full_canonical_readings(differing, agreed),
             morphological_roots=rts,
             residual_omega=omega,
             ontological_category=ontology,
@@ -436,6 +463,11 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
                                             if nonlexical else
                                             "research/science/ops/artifacts/output/verse_matrix_%03d.json" % surah)}
         if _tc.available():
+            # disciplines with verse-level evidence in the stores, and the 2026-10-23 layers
+            _rl.extend_reception(node["level2_classicalScholarship"]["reception"],
+                                 _rl.evidence(surah, j))
+            node["layers"] = _rl.layers_block(surah, j)
+            node["provenance"]["layers"] = "core/record_layers.py (stores + computed layers)"
             try:
                 node["wordSciences"] = _tc.word_sciences(surah, j)
                 node["ayahSciences"] = _tc.ayah_sciences(surah, j)
@@ -452,7 +484,7 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
     undefined = [r["verseKey"] for r in records
                  if not (r["level4_auxiliaryMetrics"].get("vectorEmbedding") or {}).get("defined")]
     manifest = {
-        "cqrfVersion": "1.1.0",
+        "cqrfVersion": "1.2.0",
         "surah": surah, "range": [a, b], "recordCount": len(records),
         "builtAt": datetime.now(timezone.utc).isoformat(),
         "offline": True,

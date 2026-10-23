@@ -73,8 +73,10 @@ folio marks, and the parallel text cites it as "البيان للداني".
 | the other 5 (73, 80, 81, 91, 98) | al-Dānī reports a split *inside* a school ("بخلاف عنه") |
 | grand totals | Kūfī **6,236** · Baṣrī **6,204** · Madanī II 6,214 · Madanī I 6,215 · Makkī 6,217 · Shāmī 6,225 |
 
-The Kūfī and Baṣrī figures are the standard ones. The three that differ from the commonly cited
-Madanī I 6,217, Makkī 6,220 and Shāmī 6,226 are left as al-Dānī's text gives them. There are
+The Kūfī and Baṣrī figures are the standard ones; ansari.chat (2026-10-23) confirms both, and
+that Ḥafṣ follows the Kūfī count. It gives Madanī I 6,217, Madanī II 6,214, Makkī 6,219 and
+Shāmī 6,226, and notes that sources vary by one or two verses. Madanī II matches exactly.
+Madanī I (−2), Makkī (−2) and Shāmī (−1) are left as this parse of al-Dānī's text gives them. There are
 241 disputed verse-ends and 230 places that "resemble a fāṣila" but are not counted. The
 per-verse fāṣila word and letter are computed from the text and labelled as computed.
 
@@ -136,12 +138,19 @@ spelling. It confirms **6 of 491**. The quotations themselves are destroyed in t
 (`#قد الله لم رز [۱۱]` for *qad aḥsana Allāhu lahu rizqā*), so no matcher closes this. A
 cleaner edition is needed.
 
-## 7. Waqf — still partial, by honesty
+## 7. Waqf — the printed muṣḥaf's marks held; al-Dānī's tiers still not
 
-`research.cqrf.core.waqf.coverage()`: 1,032 pause positions, 24 naming a tier, 97.7%
-with none, `tierDerivable: false`. The tafsir.app catalogue was re-read today (≈70 works):
-it has no waqf monograph (al-Naḥḥās, al-Dānī's *Muktafā*, al-Ushmūnī). **This is the one
-layer that remains underivable.**
+`core/waqf_marks.py`: the six pause marks of the printed muṣḥaf are in the Uthmānic text
+itself, **4,359 marks at 2,637 verses**: jāʾiz 1,972 · waṣl awlā 1,682 · waqf awlā 603 ·
+mamnūʿ 68 · lāzim 22 · muʿānaqa 12. Their meanings come from printed works (al-Jarmī,
+*Muʿjam ʿUlūm al-Qurʾān* 1/194, and two others), and the examples those works give come
+out of the text: 6:36 and 36:76 are lāzim, 16:32 is mamnūʿ, 2:2 is a muʿānaqa pair.
+ansari.chat glossed م as "continuation preferable" twice. That contradicts the printed
+sources, and the sources are followed.
+
+This is a **different taxonomy** from al-Dānī's tāmm/kāfī/ḥasan/qabīḥ, and it is labelled
+as such. Those four tiers are still unheld (`core/waqf.py`, `tierDerivable: false`), since
+no waqf monograph is on disk.
 
 ## 8. Knowledge layers: 16 of 16 with evidence
 
@@ -196,7 +205,7 @@ alif counted.
 | Agent modules | 6 |
 | Tools | 26 (+ `fetch_tafsir_app_json`, `cqrf_cli`) |
 | Test files | 28 in `research/cqrf/tests` + the classical suite |
-| Tests | **439 passed, 3 skipped** (was 420; +19 for the new layers, audit and interface) |
+| Tests | **461 passed, 3 skipped**, 3 min, fully offline (was 420 this morning) |
 | Lean | 8 files, 53 declarations |
 
 ```
@@ -214,8 +223,60 @@ python3 -m pytest research/cqrf/tests data/quran/corpus_extraction/classical/tes
    of sūrahs *without* naskh.
 4. **The packaging layer was a spec with no server.** It is now a server, a CLI and JSON-LD,
    each covered by tests.
+5. **The shipped records contradicted the measured state.** All 114 sūrah files said
+   qirāʾāt, iʿrāb and tajwīd were `silent`, and listed every riwāya as `unverified`. Rebuilt
+   as cqrfVersion 1.2.0 from `core/record_layers`: 124,006 of 124,720 riwāya cells are now
+   settled from the per-word qirāʾāt store (714 remain unverified), and each covered
+   discipline names its source. Naskh is recorded as *discussed in the naskh literature*
+   (201 verses), never as mansūkh, following guidance from ansari.chat. Each record carries
+   a `layers` block. The reproducibility hash test passes on the rebuild.
+6. **`pyproject.toml` installed nothing.** It now maps `research.cqrf` and ships the `cqrf`
+   command. The wheel builds; the editable install reads the stores.
 
-## 13. Readiness, stated plainly
+## 13. Scholarly review, the classical maps, Arabic first (2026-10-23, night)
+
+**Every scholarly claim the code relies on was put to ansari.chat**, three times each in
+independent calls: 38 claims, Arabic first (`ANSARI_REVIEW.md`, `data/ansari_review.json`).
+Results: 29 correct, 5 partly, 4 incorrect, all stable across the three samples. Every
+non-correct verdict ends in an adopted correction or an adjudication against named
+evidence, and a test enforces that.
+
+- **Adopted:**
+  - U1: the pipeline is an order of *analysis*; `AUTHORITY_ORDER` now begins with the
+    Qurʾān by the Qurʾān.
+  - U5: R3 allows naming the majority view, with the difference shown.
+  - W1: the waqf rationale.
+  - O1: `ontologyFusion` removed.
+  - O2: the embedding's `nearest_group` label removed as unverifiable.
+  - O3: the M/K/N division cited to Mujāhid.
+  - N3: the Ibn Ḥazm attribution marked disputed.
+  - Q1: al-Dūrī clarified as one person.
+- **Overruled by primary evidence:**
+  - A1: Ansari gave Baṣrī as 6,219. Al-Dānī's text sums to 6,204, and Ansari itself says
+    6,204 when asked neutrally.
+  - Q4: Ansari denied that al-Kirmānī's *Mafātīḥ al-Aghānī* exists. Its text is on disk,
+    661 verses.
+- **A finding about the reviewer:** Ansari is contrarian under yes/no confirmation. It
+  answered "no" to "is Baṣrī 6,204?" *and* to "is Baṣrī 6,219?"
+  (`data/ansari_framing_probe.json`). So a model reviewer's verdict is evidence to be
+  weighed, not a ruling. Neutral questions and the primary text decide.
+
+**The tradition's own maps, read from the editions** (`FRAMEWORKS.md`,
+`core/frameworks.py`): all **80 anwāʿ of al-Suyūṭī's *al-Itqān*** and all **47 of
+al-Zarkashī's *al-Burhān***, each with volume and page, from turath.io. Ansari declined
+these lists, saying it had no access to the texts. Against al-Itqān this index holds 15
+anwāʿ, computes 4 without verdicts, carries 23 inside the tafsīr works it cites, holds 11
+in part, lacks 22, and treats 5 as practices no index can hold.
+
+**Arabic first:** Arabic names for every discipline, status, school and signal
+(`core/arabic.py`); `cqrf verse 2:183 --ar` and `--html` give an Arabic summary and a
+right-to-left page, also served at `/verses/{s}:{a}.html`.
+
+**Reproducibility:** `data/STORES.json` records the SHA-256 of all 1,382 store files and how
+to obtain each store. `--verify` checks a local copy. The tafsircenter database's credited
+origin did not resolve and is recorded as such. The live-network test now runs offline.
+
+## 14. Readiness, stated plainly
 
 **Ready:** verse-by-verse tafsīr across 17 works; three aḥkām works; iʿrāb, ṣarf, gharīb,
 qirāʾāt, tajwīd and four lexicons; al-Dānī's ʿadd with self-checks; tawjīh where a source
@@ -226,8 +287,16 @@ JSON-LD.
 **Thin:** wujūh and amthāl (OCR-destroyed quotations, 16 amthāl records); naskh beyond the
 26 confirmed Ibn Ḥazm rows and Makkī's 189 verses; tawjīh for 4,107 variant verses; the Qāmūs.
 
-**Absent:** waqf tiers (no monograph available), a structured source for *why* mutashābih
-verses differ, and graded ḥadīth (pending the Kalimat request in `ACCESS_REQUESTS.md`).
+**Absent:** al-Dānī's four waqf tiers (the printed muṣḥaf's six marks are held), a structured
+source for *why* mutashābih verses differ, graded ḥadīth (pending the Kalimat request in
+`ACCESS_REQUESTS.md`), and the 22 anwāʿ of al-Itqān listed as absent in `FRAMEWORKS.md`. Of
+those, the ones a source would close are Ibn al-Qayyim's *al-Tibyān fī Aqsām al-Qurʾān*,
+the mubhamāt and mushkil works, and the ṭabaqāt of the qurrāʾ and mufassirūn.
+
+**Open discrepancy:** al-Dānī's parsed grand totals match Kūfī, Baṣrī and Madanī II exactly.
+They fall short of the commonly cited Madanī I (−2), Makkī (−2) and Shāmī (−1). Five
+sūrahs carry al-Dānī's own intra-school khilāf, and the second counting text in the store
+splits Shāmī into Dimashqī and Ḥimṣī. Both are recorded, neither forced.
 
 **Not claimed:** completeness. The Qur'ān is not exhaustible by enumeration (18:109), and no
 index holds ijmāʿ, application, or spiritual reading.

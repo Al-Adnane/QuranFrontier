@@ -190,8 +190,11 @@ def test_mcts_with_stub_generator_finds_certified_gap():
     from research.math.suites.prover.lean_search import eval_gap_claim, certify_gap
     from research.math.suites.prover.frontier_models import StubGenerator
     stub = StubGenerator([("alpha:1999", 0.9), ("alpha:2000", 0.4)])
+    # 30 iterations, not 10: measured across 20 seeds, 10 iterations gets the wrong
+    # action for 1 seed in 20, so the old assertion failed about 5% of runs. Seeding
+    # alone would have hidden that, so both are fixed.
     search = MCTSProofSearch(expand_fn=lambda s: stub.propose(s),
-                             eval_fn=eval_gap_claim, iterations=10)
+                             eval_fn=eval_gap_claim, iterations=30, seed=0)
     out = search.search("alpha:1950")
     assert out["best_action"] == "alpha:1999" and out["best_reward"] == 1.0
 

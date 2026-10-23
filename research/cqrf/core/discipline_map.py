@@ -301,7 +301,7 @@ def measured_state() -> Dict[str, Any]:
     # Layers computed from the corpus itself (fawāṣil, mutashābih, uṣūlī form signals) or
     # read from a store column (tawjīh). Each module counts what it holds.
     from research.cqrf.core import fawasil as _faw, mutashabih as _mut
-    from research.cqrf.core import tawjih as _taw, usul_signals as _usul
+    from research.cqrf.core import tawjih as _taw, usul_signals as _usul, waqf_marks as _wm
     faw = _faw.coverage() if db.is_file() else {}
     taw = _taw.coverage() if db.is_file() else {}
     mut = _mut.coverage() if db.is_file() else {}
@@ -326,7 +326,11 @@ def measured_state() -> Dict[str, Any]:
         "tawjih al-qira'at": taw.get("versesWithAnyTawjih", 0),
         "tajwid": counts.get("tajweed", 0),
         "munasabat (al-Biqa'i)": 6236 if appSpans else 0,
-        "ahkam (al-Qurtubi, al-Jassas, Ibn al-Arabi)": max(ahkam),
+        # max() is the deepest coverage of any ONE work, not a combined figure. Naming
+        # three works beside a single number read as a total, which it is not: al-Qurtubi
+        # comments on all 6,232, while al-Jassas and Ibn al-Arabi comment only on the
+        # legal verses (972 and 787). The label now says which figure it is.
+        "ahkam (deepest single work; Qurtubi/Jassas/IbnAlArabi = 6232/972/787)": max(ahkam),
         "mutashabih taxonomy": mut.get("pairs", 0) + mut.get("repetitionGroups", 0),
         "usuli categories (derived)": usul.get("versesWithAnySignal", 0),
     }
@@ -345,6 +349,8 @@ def measured_state() -> Dict[str, Any]:
         "usul": {"versesPerSignal": usul.get("versesPerSignal"),
                  "verdictsDerived": usul.get("verdictsDerived")},
         "lexiconRootsFound": lexicons,
+        "waqfMarks": ({k: v for k, v in _wm.coverage().items() if k != "sources"}
+                      if _wm.VERSES.is_file() else None),
     }
     absent = [k for k, v in layer.items() if not v]
     return {

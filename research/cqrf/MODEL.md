@@ -54,12 +54,19 @@ Every shipped quantity is tagged in `model.LEDGER`:
 |---|---|---|
 | `derived` | a value of a stated map | `letterFunctionals`, `parikh`, `wordCount`, `abjadValue`, `embedding` |
 | `source` | retrieved transmitted data | `morphologicalRoots` |
-| `authored` | a modelling choice | `ontologyFusion` (`μ_min_M = min(…)`) |
+| `authored` | a modelling choice | `ontologyAssignment` (M/K/N verse ranges over 2:2–2:20; the division itself cited to Mujāhid) |
 | `categorical` | a level, never a number | `residualOmega` |
 
 `assert_ledger_respected` refuses to serialise an `authored` or `categorical` quantity
-inside the derived Level-4 block. `ontologyFusion` and `residualOmega` therefore live in
-Level 3, where authored content belongs.
+inside the derived Level-4 block. `ontologyAssignment` and `residualOmega` therefore live
+in Level 3, where authored content belongs.
+
+`ontologyFusion` (μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah)) was **removed
+2026-10-23**. It was a rule with no values and no use. ansari.chat (claim O1, 3/3) holds
+numeric degrees on such categories acceptable only as a transparent method whose criteria
+are sourced from the classical works, and this index has no such criteria. The embedding's
+`nearest_group` label was removed for the same reason (claim O2). Its centroids are fitted
+to the verses they would label, so the label cannot be verified. See `ANSARI_REVIEW.md`.
 
 ---
 
@@ -322,30 +329,50 @@ algebra and probability. `quantumProfile.noPhysicalClaim` says so in every recor
 
 ## 11. Formal verification, and what is NOT formally verified
 
-Modelled on `openai/math`, which publishes **719 manuscripts of which ~42% carry Lean
-formalizations** and states plainly that *"some of the unformalized results could have
-issues."* That disclosure is the standard adopted here. Lean is not installed in this
-environment, so the checker used is **Z3**; every query is emitted as SMT-LIB2 and
-re-dischargeable with any solver:
+Modelled on `openai/math`, which publishes 719 manuscripts of which ~42% carry Lean
+formalizations and states plainly that *"some of the unformalized results could have
+issues."* That disclosure is the standard adopted here.
+
+**Two checkers, both installed.**
+
+* **Lean 4** (elan toolchain, core Lean, no Mathlib): 8 files in `research/math/formal/`,
+  **53 theorem declarations**, checked by `research/cqrf/tests/test_lean.py`, which also
+  fails on any `sorry`. Every proof is by `decide` or by structural reasoning checked in the
+  kernel, **except one**: `r3_small_length` in `BehrendLemma.lean` uses `native_decide`,
+  which trusts compiled code rather than the kernel. It is the weakest proof in the set and
+  is named here for that reason.
+* **Z3** for four SMT-LIB2 queries in `research/cqrf/data/smt/`, re-dischargeable with any
+  solver:
 
 ```bash
-z3 cqrf/data/smt/chsh_classical_bound.smt2        # unsat  -> proved
-z3 cqrf/data/smt/one_and_abjad_independent.smt2   # unsat  -> proved
+z3 research/cqrf/data/smt/chsh_classical_bound.smt2        # unsat -> proved
+z3 research/cqrf/data/smt/one_and_abjad_independent.smt2   # unsat -> proved
 ```
+
+(An earlier version of this section said "Lean is not installed in this environment, so the
+checker used is Z3". That was true when it was written and has been false since the Lean
+files were added. Corrected 2026-10-23.)
 
 | claim | grade | how |
 |---|---|---|
-| **P3** rank L = 2 | **smt_proved** | 𝟙 and A are linearly independent (`unsat` of the negation) |
-| **P4** S_letter not injective | **smt_proved** | a satisfying model **is** the witness |
-| **P5** α moves by ≤1000, ℓ by 1 | **smt_proved** | Abjad extremes |
-| **CHSH** classical bound | **smt_proved** | for *any* joint distribution over four ±1 observables, S ≤ 2 |
+| **P1** π is a monoid homomorphism | **lean_proved** | `parikh_append` (Sigma28Letter) |
+| **P3** rank L = 2 | **smt_proved** | 𝟙 and A linearly independent (`unsat` of the negation) |
+| **P4** S_letter not injective | **lean_proved** + smt witness | `S_letter_non_injective`, `S_not_injective`, `S_has_nontrivial_kernel` |
+| **P5** α moves by ≤1000, ℓ by 1 | **lean_proved** + smt | `abjadVal_bounds_all` (Sigma28Image) |
+| **P10, corrected** — Φₙ does not determine the word | **lean_proved** | `phi_three_not_injective`, `same_deck`, `kernel_size_w1` (DeckKernel); the positive cases `distinct_bigrams_determine`, `distinct_trigrams_determine` |
+| **CHSH** classical bound | **smt_proved** | for any joint distribution over four ±1 observables, S ≤ 2 |
 | **P7** shipped = definitions | computation_verified | asserted at serialisation |
 | **P8** S-classes on al-Baqarah | computation_verified | exhaustive over 286 verses |
-| **P1, P2, P6, P9, P10** | **unformalized** | word-level; need a prover that reasons about sequences (Lean) |
+| **P2, P6, P9** | **unformalized** | statements about sequences that need list/permutation lemmas not yet written |
 
-**Formalized: 54.5%** (4 SMT-proved + 2 computation-verified of 11). The five unformalized
-claims have passing tests and **no machine-checked proof** — they could have issues, and
-saying so is the point.
+Beyond the propositions, Lean also proves the T1 strip (`strip_bounds`,
+`lower_strip_realized`), the ℓ = 2 top-boundary gap (`top_boundary_gap`), the gap law for
+every ℓ ≥ 2 (`Q_all`, `dense_prefix_all`), r₃(8) = 4, and the epistemic order
+(`no_aux_to_divine`: no term infers from Level 4 to the text).
+
+**Formalized: 8 of 11** (6 machine-proved, 2 computation-verified). P2, P6 and P9 have
+passing tests and **no machine-checked proof**; they could have issues, and saying so is the
+point.
 
 **The P4 witness, machine-found and then re-verified by hand.** Z3 produced two distinct
 letter multisets with identical (ℓ, α):
@@ -357,9 +384,9 @@ w = {ا:1736, ث:1, ج:1, ح:1, … }                     Σ = 1755,  A·w = 561
 
 A test recomputes both sums independently rather than trusting the solver's model.
 
-**One query was initially refuted — and it was my encoding that was wrong.** I asserted a
-single non-negative vector v with Σv = 0 and v ≠ 0, which is contradictory; Z3 returned
-`unsat` and it *looked like a refutation of our own P4*. The kernel is signed; the honest
+**One query was initially refuted, and it was my encoding that was wrong.** I asserted a
+single non-negative vector v with Σv = 0 and v ≠ 0, which is contradictory. Z3 returned
+`unsat`, and it *looked like a refutation of our own P4*. The kernel is signed; the honest
 formulation is two multisets, which discharges with the witness above.
 
 ---
@@ -471,23 +498,40 @@ mere text**. That was wrong. Each of those is a *relation on verses*, and every 
 has a matrix representation — the corpus is a **multiplex**, one incidence structure per
 dimension, and the mathematics of a multiplex is the mathematics of its matrices.
 
-| dimension | kind | covered | share |
-|---|---|---|---|
-| letters (π(ν(a))) | measure | 6,236 | 100% |
-| roots (π_R) | measure | 6,236 | 100% |
-| revelation place | categorical | 6,236 | 100% |
-| revelation order | ordinal | 6,236 | 100% |
-| theme | categorical | 6,082 | 97.5% |
-| tafsīr works present | measure | 2,594 | 41.6% |
-| balāgha work present | boolean | 2,448 | 39.3% |
-| citations received (in) | measure | 1,456 | 23.4% |
-| citations made (out) | measure | 986 | 15.8% |
-| qirāʾāt divergence | measure | 247 | 4.0% |
-| qirāʾāt divergence types | set | 247 | 4.0% |
-| a specific sabab | boolean | 154 | 2.5% |
-| **naskh · ḥadīth · tajwīd · wujūh · iʿjāz · qiṣaṣ/amthāl/aqsām** | **absent** | — | named |
+**Updated 2026-10-23 against the rebuilt dataset (cqrfVersion 1.2.0).** The first version
+of this table was measured on the v1.1 build, which read none of the per-verse stores; its
+qirāʾāt, tafsīr and absent rows were superseded the moment the stores were read
+(`core/record_layers.py`, called by `tools/build_corpus.py`).
 
-**18 dimensions declared: 12 with data, 6 named absent.** An absent dimension is *named
+| dimension | kind | covered | share | source |
+|---|---|---|---|---|
+| letters (π(ν(a))) | measure | 6,236 | 100% | computed |
+| roots (π_R) | measure | 6,236 | 100% | morphology |
+| revelation place | categorical | 6,236 | 100% | chapters.json |
+| revelation order | ordinal | 6,236 | 100% | chapters.json |
+| theme | categorical | 6,082 | 97.5% | verse matrix |
+| tafsīr works present | measure | 6,236 | 100% | 17 works, 81,050 spans |
+| qirāʾāt, all twenty riwāyāt settled | set | 6,152 | 98.7% | qeraat_info (124,004 of 124,720 riwāya-verse cells; 716 unverified) |
+| tawjīh of a variant | text | 1,426 | 22.9% | qeraat_info notes + al-Kirmānī |
+| iʿrāb · tajwīd | text | 6,236 | 100% | tafsircenter store |
+| fawāṣil (counting) | categorical | 6,236 | 100% | al-Dānī per sūrah; fāṣila computed per verse |
+| mutashābih lafẓī | relation | 545 + 276 | — | computed pairs + verbatim repeats |
+| uṣūlī form signals | set | 2,709 | 43.4% | word iʿrāb; never a verdict |
+| aḥkām | text | 6,232 | 99.9% | al-Qurṭubī; + al-Jaṣṣāṣ 972, Ibn al-ʿArabī 787 |
+| discussed in naskh literature | boolean | 201 | 3.2% | Makkī + quotation-confirmed Ibn Ḥazm; **never "mansūkh"** |
+| citations received (in) | measure | 1,456 | 23.4% | cross-reference graph |
+| citations made (out) | measure | 986 | 15.8% | cross-reference graph |
+| a specific sabab | boolean | 201 | 3.2% | ayah_content_nozool |
+| wujūh · amthāl (confirmed) | boolean | 2 · 1 | — | OCR-damaged editions; number-only rows not counted |
+| **waqf tier · ḥadīth (graded) · iʿjāz · aqsām** | **absent** | — | — | named |
+
+**The naskh row follows guidance obtained from ansari.chat (2026-10-23).** A verse that a
+naskh work discusses is recorded as *discussed*, not as *mansūkh*, because those works also
+discuss verses in order to reject a claim of abrogation. Q 2:106 is the verse that speaks
+about naskh, not an abrogated verse.
+
+**In the v1.1 build: 18 dimensions declared, 12 with data, 6 named absent.** Now: four
+named absent. An absent dimension is *named
 with its reason*, never zero-filled — a zero would read as "measured, and nothing there",
 which is a different and unsupported claim.
 
@@ -500,7 +544,8 @@ which is a different and unsupported claim.
    *inspection sample* instead of the full edge list. Corrected to full per-verse degrees:
    15.8% / 23.4%, not 0.5% / 0.8%.
 
-**The multiplex as mathematics.** Dimensional richness (how many dimensions carry a value
+**The multiplex as mathematics** (measured on the v1.1 build and not recomputed since the
+stores were added; it will rise). Dimensional richness (how many dimensions carry a value
 per verse) is `min 4 · median 6 · max 11`, with **11 distinct values** — so it
 discriminates rather than collapsing to a constant. Richest verses are the long Medinan
 legal āyāt (2:125, 2:177, 2:219, 2:259, 2:282). It is reported as a *coverage* measure
@@ -514,10 +559,22 @@ physics or "science" is the iʿjāz move, and the guardrail refuses it.
 
 ## 15. Reproduce
 
+Paths are from the repository root.
+
 ```bash
-python3 -m pytest cqrf/tests/test_model.py -q     # the propositions
-python3 -m cqrf.tools.build_corpus 2              # rebuild; hash must be stable
+python3 -m pytest research/cqrf/tests/test_model.py -q          # the propositions
+python3 -m pytest research/cqrf/tests -q                        # everything, incl. Lean
+python3 -m research.cqrf.tools.build_corpus 2                   # rebuild one sūrah
+python3 -m research.cqrf.tools.build_corpus --all               # rebuild all 114 + index
+python3 -m research.cqrf.tools.cqrf_cli state                   # measured layer evidence
 ```
 
+`test_dataset.py::test_build_is_reproducible` rebuilds al-Baqarah and requires the same
+`datasetSha256` as the shipped file, so a build that drifts from the data on disk fails.
+
 The build embeds `model_report()` (ledger, claims, rank, α-sensitivity, identity notice)
-into the dataset manifest, so the definitions travel with the data they produced.
+in the dataset manifest, so the definitions travel with the data they produced. The build
+needs the local stores, which are not in git: `data/external/quran_tafsircenter.db`,
+`research/data/tafsir_app/` and `research/data/tafsir_app_json/` (refetch with
+`tools/fetch_tafsir_app.py` and `tools/fetch_tafsir_app_json.py`). Without them the
+store-dependent tests skip rather than fail.

@@ -1,0 +1,336 @@
+"""What the shipped verse records take from the stores and the 2026-10-23 layers.
+
+The surah files were built before the stores were read: every record said qirāʾāt,
+iʿrāb, tajwīd and naskh were `silent`, and every riwāya was `unverified`, while
+`discipline_map.measured_state()` counted full coverage for those layers. A dataset that
+contradicts the model's own measurement is the defect this module removes. `build_corpus`
+calls it per verse, so the shipped files and the hash test stay one build.
+
+Three things are derived here.
+
+**1. The twenty riwāyāt, from `qeraat_info`.** The store lists, per word, groups of
+transmitters and their reading, separately for pausing and for continuing
+("@قالون عن نافع/…@باقي الرواة/…"): a default section, then one headed "عند الوصل". It covers uṣūl (ṣila, imāla, idghām) as well as farsh.
+At each word the group that contains Ḥafṣ reads as the baseline; transmitters in any
+other group **differ**. A transmitter differs at the verse if it differs at any word,
+and **agrees** only if every section of every word parsed and it never differs. If a
+group cannot be parsed, those transmitters stay `unverified`. A transmitter with two
+ways ("بخلف عنه") is recorded as differing, and the note says so.
+
+**2. Discipline evidence per verse.** A discipline becomes `covered` only on verse-level
+evidence that names its source. The naskh discipline follows the guidance obtained from
+ansari.chat on 2026-10-23: a verse is recorded as *discussed in the naskh literature*,
+**never as mansūkh**, since discussion is not abrogation. (Q 2:106 is the verse that
+speaks about naskh, not an abrogated verse.) Mutashābih *lafẓī* is not the muḥkam/mutashābih
+discipline (3:7), so `muhkam` is untouched.
+
+**3. A compact layers block.** Fawāṣil, tawjīh, waqf positions, mutashābih pairs, uṣūlī
+form signals, aḥkām and naskh presence, and lexicon headwords. These are locators and
+classifications only; the commentary text stays in the stores (`core/layers`).
+"""
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+from research.cqrf.core import fawasil, mutashabih, naskh_audit, tawjih, usul_signals, waqf, waqf_marks
+from research.cqrf.core.classical_sources import QIRAAT_READERS
+
+_ROOT = Path(__file__).resolve().parents[3]
+DB = _ROOT / "data" / "external" / "quran_tafsircenter.db"
+JSON_STORE = Path(__file__).resolve().parents[2] / "data" / "tafsir_app_json"
+CLASSICAL = _ROOT / "data" / "quran" / "corpus_extraction" / "classical" / "data" / "classical_corpus.json"
+QIRAAT_SOURCE = "quran_tafsircenter.db · qeraat_info (per word, waqf and waṣl)"
+
+Riwaya = Tuple[str, str]
+ALL: List[Riwaya] = [(r, t) for r, ts in QIRAAT_READERS.items() for t in ts]
+HAFS: Riwaya = ("ʿĀṣim", "Ḥafṣ")
+
+_QARI = {"نافع": "Nāfiʿ", "ابن كثير": "Ibn Kathīr", "أبو عمرو": "Abū ʿAmr", "أبي عمرو": "Abū ʿAmr",
+         "ابن عامر": "Ibn ʿĀmir", "عاصم": "ʿĀṣim", "حمزة": "Ḥamza", "الكسائي": "al-Kisāʾī",
+         "أبو جعفر": "Abū Jaʿfar", "أبي جعفر": "Abū Jaʿfar", "يعقوب": "Yaʿqūb",
+         "خلف العاشر": "Khalaf"}
+_RAWI = {"ورش": "Warsh", "قالون": "Qālūn", "البزي": "al-Bazzī", "قنبل": "Qunbul",
+         "الدوري": "al-Dūrī", "السوسي": "al-Sūsī", "هشام": "Hishām", "ابن ذكوان": "Ibn Dhakwān",
+         "حفص": "Ḥafṣ", "شعبة": "Shuʿbah", "خلف": "Khalaf", "خلاد": "Khallād",
+         "أبو الحارث": "Abū al-Ḥārith", "ابن وردان": "Ibn Wardān", "ابن جماز": "Ibn Jammāz",
+         "رويس": "Ruways", "روح": "Rawḥ", "إسحاق": "Isḥāq", "إدريس": "Idrīs"}
+_REST = "باقي الرواة"
+_DIAC = re.compile("[ً-ْ]")
+
+
+def _token(tok: str) -> Optional[Set[Riwaya]]:
+    """One name in a group → the riwāyāt it denotes, or None if unrecognised."""
+    tok = _DIAC.sub("", tok).strip(" ،.")
+    if tok in _QARI:
+        q = _QARI[tok]
+        return {(q, t) for t in QIRAAT_READERS[q]}
+    m = re.fullmatch(r"(.+?) عن (.+)", tok)
+    if m and m[1] in _RAWI and m[2] in _QARI:
+        q, r = _QARI[m[2]], _RAWI[m[1]]
+        return {(q, r)} if r in QIRAAT_READERS[q] else None
+    if tok in _RAWI:  # a bare transmitter name, only where it is unambiguous
+        hits = {(q, r) for q, ts in QIRAAT_READERS.items() for r in ts if r == _RAWI[tok]}
+        return hits if len(hits) == 1 else None
+    return None
+
+
+def _section(text: str) -> Optional[List[Tuple[Set[Riwaya], str]]]:
+    """Groups of one waqf/waṣl section, or [] for 'no difference', None if unparsable."""
+    text = text.strip()
+    if not text or text.startswith("لا خلاف"):
+        return []
+    groups: List[Tuple[Optional[Set[Riwaya]], str]] = []
+    named: Set[Riwaya] = set()
+    for part in text.split("@")[1:]:
+        who, _, reading = part.partition("/")
+        who = _DIAC.sub("", who).strip()
+        if who == _REST:
+            groups.append((None, reading.strip()))
+            continue
+        members: Set[Riwaya] = set()
+        for tok in re.split(r"\s+و(?=\S)", who):
+            got = _token(tok)
+            if got is None:
+                return None
+            members |= got
+        named |= members
+        groups.append((members, reading.strip()))
+    rest = set(ALL) - named
+    out = [((g if g is not None else rest), r) for g, r in groups]
+    return out if any(HAFS in g for g, _ in out) else None
+
+
+@lru_cache(maxsize=1)
+def _qiraat_rows() -> Dict[str, List[Tuple[int, str]]]:
+    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    try:
+        rows = con.execute("SELECT surahNo, ayahNo, wordNo, content FROM qeraat_info "
+                           "ORDER BY surahNo, ayahNo, wordNo").fetchall()
+    finally:
+        con.close()
+    out: Dict[str, List[Tuple[int, str]]] = {}
+    for s, a, w, c in rows:
+        out.setdefault(f"{s}:{a}", []).append((w, c or ""))
+    return out
+
+
+def riwayat(surah: int, ayah: int) -> Dict[Riwaya, Dict[str, Any]]:
+    """Status of each of the twenty riwāyāt at this verse, against Ḥafṣ."""
+    rows = _qiraat_rows().get(f"{surah}:{ayah}")
+    if not rows:
+        return {r: {"status": "unverified"} for r in ALL}
+    differs: Dict[Riwaya, List[str]] = {}
+    unparsed = False
+    for w, content in rows:
+        for label, sec in zip(("default", "wasl"), re.split(r"\n?---\{عند الوصل\}---\n?", content)):
+            groups = _section(sec)
+            if groups is None:
+                unparsed = True
+                continue
+            hafs_group = next(g for g, _ in groups if HAFS in g) if groups else set(ALL)
+            for g, reading in groups:
+                if HAFS in g:
+                    continue
+                for r in g - hafs_group:
+                    note = f"word {w} ({label}): {reading}"
+                    differs.setdefault(r, []).append(note[:160])
+    out: Dict[Riwaya, Dict[str, Any]] = {}
+    for r in ALL:
+        if r in differs:
+            notes = differs[r]
+            out[r] = {"status": "differs", "note": " | ".join(notes[:3]) +
+                      (f" (+{len(notes) - 3} more)" if len(notes) > 3 else ""),
+                      "khulf": any("بخلف" in n for n in notes)}
+        elif r == HAFS or not unparsed:
+            out[r] = {"status": "agrees"}
+        else:
+            out[r] = {"status": "unverified"}
+    return out
+
+
+# ── discipline evidence ──────────────────────────────────────────────────────────────
+@lru_cache(maxsize=1)
+def _ayah_tables() -> Dict[str, Set[str]]:
+    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    try:
+        q = lambda sql: {f"{s}:{a}" for s, a in con.execute(sql)}
+        return {
+            "irab": q("SELECT surahNo, ayahNo FROM ayah_content_irab "
+                      "WHERE length(coalesce(irabAyah1,''))>0"),
+            "tajwid": q("SELECT surahNo, ayahNo FROM ayah_content_tajweed "
+                        "WHERE length(coalesce(tajweed,''))>0"),
+            "gharib": q("SELECT DISTINCT surahNo, ayahNo FROM word_content_meaning "
+                        "WHERE length(coalesce(meaning,''))>0"),
+        }
+    finally:
+        con.close()
+
+
+@lru_cache(maxsize=8)
+def _json_verses(slug: str) -> Dict[str, str]:
+    out: Dict[str, str] = {}
+    for p in sorted((JSON_STORE / slug).glob("*.json")):
+        for v, span in (json.loads(p.read_text("utf-8")).get("spans") or {}).items():
+            out[v] = span.get("locator")
+    return out
+
+
+@lru_cache(maxsize=1)
+def _confirmed_classical() -> Dict[str, Dict[str, List[str]]]:
+    """family → verse → record ids, for quotation-confirmed wujūh/amthāl records only."""
+    out: Dict[str, Dict[str, List[str]]] = {}
+    if not CLASSICAL.is_file():
+        return out
+    for r in json.loads(CLASSICAL.read_text("utf-8"))["records"]:
+        if r["family"] not in ("wujuh", "amthal"):
+            continue
+        note = (r["citations"][0].get("note") or "") if r.get("citations") else ""
+        if "confirmed against the quoted text" in note and "not confirmed" not in note:
+            out.setdefault(r["family"], {}).setdefault(r["verseKey"], []).append(r["recordId"])
+    return out
+
+
+@lru_cache(maxsize=1)
+def _naskh_by_verse() -> Dict[str, List[Dict[str, Any]]]:
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    for g in naskh_audit.audit()["graded"]:
+        out.setdefault(g["mansukh"], []).append(g)
+    return out
+
+
+def naskh_literature(surah: int, ayah: int) -> Dict[str, Any]:
+    v = f"{surah}:{ayah}"
+    hazm = [{"recordId": g["recordId"], "grade": g["grade"], "nasikhAsRead": g["nasikh"]}
+            for g in _naskh_by_verse().get(v, [])]
+    makki = _json_verses("eedah-naskh-mansukh").get(v)
+    discussed = bool(makki) or any(h["grade"] == "confirmed" for h in hazm)
+    return {
+        "status": "discussed_in_naskh_literature" if discussed else "not_discussed_in_sources_held",
+        "determination": None,
+        "note": ("discussion is not abrogation: works on naskh also discuss verses to reject a "
+                 "claim of abrogation. No verse is recorded as mansūkh by this index "
+                 "(guidance obtained from ansari.chat, 2026-10-23)."),
+        "makkiIdah": {"locator": makki} if makki else None,
+        "ibnHazm": hazm,
+    }
+
+
+APP_STORE = Path(__file__).resolve().parents[2] / "data" / "tafsir_app"
+#: the per-verse tafsir.app works, by the discipline each is read for (core/tafsir_app)
+_APP_DISCIPLINE = {
+    "nathm-aldurar": ("munasabat", "al-Biqāʿī, Naẓm al-Durar"),
+    "kashaf": ("balagha", "al-Zamakhsharī, al-Kashshāf"),
+    "albaydawee": ("balagha", "al-Bayḍāwī, Anwār al-Tanzīl"),
+    "qurtubi": ("ahkam", "al-Qurṭubī, al-Jāmiʿ li-Aḥkām al-Qurʾān"),
+    "tabari": ("tafsir_mathur", "al-Ṭabarī, Jāmiʿ al-Bayān"),
+    "alrazi": ("tafsir_ray", "al-Rāzī, Mafātīḥ al-Ghayb"),
+}
+
+
+@lru_cache(maxsize=256)
+def _app_verses(slug: str, surah: int) -> Set[str]:
+    p = APP_STORE / slug / f"{surah:03d}.json"
+    return set(json.loads(p.read_text("utf-8")).get("spans") or {}) if p.is_file() else set()
+
+
+def evidence(surah: int, ayah: int) -> Dict[str, str]:
+    """discipline id → the source that gives verse-level evidence for it here."""
+    v = f"{surah}:{ayah}"
+    t = _ayah_tables()
+    ev: Dict[str, str] = {}
+    if v in _qiraat_rows():
+        ev["qiraat"] = QIRAAT_SOURCE
+    if v in t["irab"]:
+        ev["irab"] = "quran_tafsircenter.db · ayah_content_irab"
+    if v in t["tajwid"]:
+        ev["tajwid"] = "quran_tafsircenter.db · ayah_content_tajweed"
+    if v in t["gharib"]:
+        ev["gharib"] = "quran_tafsircenter.db · word_content_meaning"
+    if naskh_literature(surah, ayah)["status"] == "discussed_in_naskh_literature":
+        ev["nasikh"] = "Makkī, al-Īḍāḥ / Ibn Ḥazm (quotation-confirmed) — discussed, not determined"
+    for slug, who in (("aljasas", "al-Jaṣṣāṣ"), ("ahkam-ibn-alarabee", "Ibn al-ʿArabī")):
+        if v in _json_verses(slug):
+            ev.setdefault("ahkam", f"{who}, Aḥkām al-Qurʾān")
+    for slug, (disc, who) in _APP_DISCIPLINE.items():
+        if v in _app_verses(slug, surah):
+            ev.setdefault(disc, f"{who} (tafsir.app store)")
+    for fam in ("wujuh", "amthal"):
+        if v in _confirmed_classical().get(fam, {}):
+            ev[fam] = f"classical corpus · {fam} (quotation-confirmed)"
+    return ev
+
+
+def extend_reception(rec: Dict[str, Any], ev: Dict[str, str]) -> Dict[str, Any]:
+    """Add store evidence to a reception block built from citations; never remove."""
+    covered = sorted(set(rec.get("disciplinesCovered") or []) | set(ev))
+    per = dict(rec.get("perDiscipline") or {})
+    for d in ev:
+        per[d] = "covered"
+    rec["disciplinesCovered"] = covered
+    rec["disciplinesSilent"] = [d for d in per if per[d] != "covered"]
+    rec["perDiscipline"] = per
+    rec["evidenceFromStores"] = dict(sorted(ev.items()))
+    return rec
+
+
+# ── the compact layers block ─────────────────────────────────────────────────────────
+@lru_cache(maxsize=4)
+def _lexicon(slug: str) -> Dict[str, Any]:
+    p = JSON_STORE / "lexicons" / f"{slug}.json"
+    return json.loads(p.read_text("utf-8"))["entries"] if p.is_file() else {}
+
+
+@lru_cache(maxsize=1)
+def _verse_roots() -> Dict[str, List[str]]:
+    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    try:
+        out: Dict[str, List[str]] = {}
+        for s, a, r in con.execute("SELECT surahNo, ayahNo, coalesce(root,'') FROM "
+                                   "word_statistics ORDER BY surahNo, ayahNo, wordNo"):
+            if r:
+                out.setdefault(f"{s}:{a}", []).append(r)
+        return out
+    finally:
+        con.close()
+
+
+def layers_block(surah: int, ayah: int) -> Dict[str, Any]:
+    v = f"{surah}:{ayah}"
+    fs = fawasil.surah(surah)
+    taw = tawjih.for_verse(surah, ayah)
+    lex: Dict[str, Dict[str, Optional[str]]] = {}
+    for slug in ("mufradat-ragheb", "maqayees", "lisan", "qamoos"):
+        ents = _lexicon(slug)
+        if ents:
+            lex[slug] = {r: (ents.get(r) or {}).get("headword")
+                         for r in dict.fromkeys(_verse_roots().get(v, []))}
+    return {
+        "note": "classifications and locators only; texts are in the stores (core/layers)",
+        "fawasil": {**fawasil.build_verse(surah, ayah),
+                    "disputedHere": [d for d in fs["disputed"] if d["ayah"] == ayah],
+                    "source": fawasil.SOURCE["work"]},
+        "tawjih": {"status": taw["status"],
+                   "notes": [{"word": n["word"], "tawjih": n["tawjih"]} for n in taw["notes"]],
+                   "kirmaniLocator": (taw["kirmani"] or {}).get("locator")},
+        "waqfPositions": [{k: p[k] for k in ("position", "polarity", "tier")}
+                          for p in waqf.pauses(surah, ayah)],
+        "waqfMarks": [{k: m[k] for k in ("afterWord", "wordIndex", "id", "sign")}
+                      for m in waqf_marks.marks(surah, ayah)],
+        "mutashabihLafzi": {
+            "pairs": [{"with": p["b"] if p["a"] == v else p["a"], "ratio": p["ratio"],
+                       "types": sorted({d["type"] for d in p["differences"]})}
+                      for p in mutashabih.for_verse(surah, ayah)["pairs"]],
+            "repeatedIn": mutashabih.for_verse(surah, ayah)["repeatedIn"],
+            "explanation": None},
+        "usulFormSignals": [{k: x.get(k) for k in ("signal", "category", "word", "formula")}
+                            for x in usul_signals.for_verse(surah, ayah)["signals"]],
+        "naskhLiterature": naskh_literature(surah, ayah),
+        "ahkamWorks": {slug: _json_verses(slug).get(v)
+                       for slug in ("aljasas", "ahkam-ibn-alarabee")},
+        "lexiconHeadwords": lex,
+    }

@@ -121,10 +121,10 @@ LEDGER: Dict[str, Dict[str, str]] = {
         "kind": DERIVED,
         "definition": "order-sensitive word statistics: distinct squares, runs, max "
                        "exponent, distinct palindromes, abelian squares" },
-    "ontologyFusion": {
+    "ontologyAssignment": {
         "kind": AUTHORED,
-        "definition": "μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah); "
-                      "μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) — a chosen rule"},
+        "definition": "M/K/N audience label over 2:2–2:20, verse ranges authored; the "
+                      "division itself is reported from Mujāhid (al-Ṭabarī, Ibn Kathīr)"},
     "residualOmega": {
         "kind": CATEGORICAL, "definition": "categorical levels; the ghayb is not quantifiable"},
 }
@@ -498,27 +498,28 @@ SCOPE_NOTICE = ("NOT exhaustive, and cannot be: the Quran's meanings are inexhau
                 "the respects listed in disciplineCoverage — with everything outside "
                 "that scope declared absent.")
 
+# Arabic first: `nameAr` is the primary label, `name` its transliteration.
 DISCIPLINES: List[Dict[str, str]] = [
-    {"id": "tafsir_mathur", "name": "Tafsīr bi-l-maʾthūr", "tier": "essential"},
-    {"id": "asbab", "name": "Asbāb al-nuzūl", "tier": "essential"},
-    {"id": "nasikh", "name": "al-Nāsikh wa-l-mansūkh", "tier": "essential"},
-    {"id": "muhkam", "name": "al-Muḥkam wa-l-mutashābih", "tier": "essential"},
-    {"id": "qiraat", "name": "ʿUlūm al-qirāʾāt", "tier": "essential"},
-    {"id": "gharib", "name": "Gharīb al-Qurʾān wa-l-lugha", "tier": "essential"},
-    {"id": "irab", "name": "al-Iʿrāb (naḥw/ṣarf)", "tier": "essential"},
-    {"id": "balagha", "name": "al-Balāgha (maʿānī/bayān/badīʿ)", "tier": "essential"},
-    {"id": "munasabat", "name": "al-Munāsabāt", "tier": "essential"},
-    {"id": "ahkam", "name": "Aḥkām al-Qurʾān", "tier": "essential"},
-    {"id": "tafsir_ray", "name": "Tafsīr bi-l-raʾy", "tier": "important"},
-    {"id": "wujuh", "name": "al-Wujūh wa-l-naẓāʾir", "tier": "important"},
-    {"id": "ijaz", "name": "Iʿjāz al-Qurʾān", "tier": "important"},
-    {"id": "hadith", "name": "ʿUlūm al-ḥadīth (isnād)", "tier": "important"},
-    {"id": "tajwid", "name": "al-Tajwīd", "tier": "important"},
-    {"id": "fadail", "name": "Faḍāʾil al-suwar", "tier": "important"},
-    {"id": "mawdui", "name": "al-Tafsīr al-mawḍūʿī", "tier": "supplementary"},
-    {"id": "qisas", "name": "al-Qiṣaṣ wa-l-akhbār", "tier": "supplementary"},
-    {"id": "amthal", "name": "al-Amthāl", "tier": "supplementary"},
-    {"id": "aqsam", "name": "al-Aqsām", "tier": "supplementary"},
+    {"id": "tafsir_mathur", "nameAr": "التفسير بالمأثور", "name": "Tafsīr bi-l-maʾthūr", "tier": "essential"},
+    {"id": "asbab", "nameAr": "أسباب النزول", "name": "Asbāb al-nuzūl", "tier": "essential"},
+    {"id": "nasikh", "nameAr": "الناسخ والمنسوخ", "name": "al-Nāsikh wa-l-mansūkh", "tier": "essential"},
+    {"id": "muhkam", "nameAr": "المحكم والمتشابه", "name": "al-Muḥkam wa-l-mutashābih", "tier": "essential"},
+    {"id": "qiraat", "nameAr": "علوم القراءات", "name": "ʿUlūm al-qirāʾāt", "tier": "essential"},
+    {"id": "gharib", "nameAr": "غريب القرآن واللغة", "name": "Gharīb al-Qurʾān wa-l-lugha", "tier": "essential"},
+    {"id": "irab", "nameAr": "الإعراب (النحو والصرف)", "name": "al-Iʿrāb (naḥw/ṣarf)", "tier": "essential"},
+    {"id": "balagha", "nameAr": "البلاغة (المعاني والبيان والبديع)", "name": "al-Balāgha (maʿānī/bayān/badīʿ)", "tier": "essential"},
+    {"id": "munasabat", "nameAr": "المناسبات", "name": "al-Munāsabāt", "tier": "essential"},
+    {"id": "ahkam", "nameAr": "أحكام القرآن", "name": "Aḥkām al-Qurʾān", "tier": "essential"},
+    {"id": "tafsir_ray", "nameAr": "التفسير بالرأي", "name": "Tafsīr bi-l-raʾy", "tier": "important"},
+    {"id": "wujuh", "nameAr": "الوجوه والنظائر", "name": "al-Wujūh wa-l-naẓāʾir", "tier": "important"},
+    {"id": "ijaz", "nameAr": "إعجاز القرآن", "name": "Iʿjāz al-Qurʾān", "tier": "important"},
+    {"id": "hadith", "nameAr": "علوم الحديث (الإسناد)", "name": "ʿUlūm al-ḥadīth (isnād)", "tier": "important"},
+    {"id": "tajwid", "nameAr": "التجويد", "name": "al-Tajwīd", "tier": "important"},
+    {"id": "fadail", "nameAr": "فضائل السور", "name": "Faḍāʾil al-suwar", "tier": "important"},
+    {"id": "mawdui", "nameAr": "التفسير الموضوعي", "name": "al-Tafsīr al-mawḍūʿī", "tier": "supplementary"},
+    {"id": "qisas", "nameAr": "القصص والأخبار", "name": "al-Qiṣaṣ wa-l-akhbār", "tier": "supplementary"},
+    {"id": "amthal", "nameAr": "الأمثال", "name": "al-Amthāl", "tier": "supplementary"},
+    {"id": "aqsam", "nameAr": "الأقسام", "name": "al-Aqsām", "tier": "supplementary"},
 ]
 
 # disciplines where a PROXY exists but the discipline itself does not: morphology gives

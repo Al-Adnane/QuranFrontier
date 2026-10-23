@@ -137,9 +137,12 @@ def test_reception_discriminates_on_the_corpus(doc):
     s = summary(doc["records"])
     assert s["verses"] == 286
     assert s["discriminates"] is True
-    assert set(s["discriminatingDisciplines"]) == {"asbab", "gharib"}
+    # 1.2.0: gharib is now covered at every verse (word meanings), so it no longer
+    # discriminates; naskh does — 35 verses of al-Baqarah are discussed in the naskh
+    # literature (Makkī / confirmed Ibn Ḥazm) — and one confirmed mathal.
+    assert set(s["discriminatingDisciplines"]) == {"asbab", "nasikh", "amthal"}
     assert s["discriminatingDisciplines"]["asbab"] == 89
-    assert s["discriminatingDisciplines"]["gharib"] == 179
+    assert s["discriminatingDisciplines"]["nasikh"] == 35
     # and where coverage is in fact uniform, the report says so rather than claiming signal
     assert s["statusIsConstant"] is True
     assert s["statusCounts"] == {VERSE_SPECIFIC: 286}

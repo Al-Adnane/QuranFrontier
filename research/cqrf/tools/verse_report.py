@@ -49,26 +49,30 @@ CLOSERS = {
 }
 
 
-def text_block(surah: int, ayah: int) -> Dict[str, Any]:
-    import sqlite3
-    con = sqlite3.connect(f"file:{TD.DB}?mode=ro", uri=True)
-    try:
+def text_block(surah: int, ayah: int, *, fetch: bool = True) -> Dict[str, Any]:
+    """The Uthmani text and its counts.
+
+    `fetch=False` returns an empty text block: the report's ORDER, its gap reporting and
+    its provenance are testable without the network, and a test that reaches quran.com
+    fails for reasons that have nothing to do with what it is checking.
+    """
+    t = ""
+    if fetch:
         import urllib.request
         url = f"https://api.quran.com/api/v4/quran/verses/uthmani?verse_key={surah}:{ayah}"
-        req = urllib.request.Request(url, headers={"User-Agent": "cqrf-probe/1.0"})
-        d = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())
-        t = d["verses"][0]["text_uthmani"]
-    except Exception:                                   # noqa: BLE001
-        t = ""
-    finally:
-        con.close()
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "cqrf-probe/1.0"})
+            d = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())
+            t = d["verses"][0]["text_uthmani"]
+        except Exception:                               # noqa: BLE001
+            t = ""
     return {"textUthmani": t, "numbers": S.number_basis(t) if t else None}
 
 
-def tradition(surah: int, ayah: int) -> Dict[str, Any]:
+def tradition(surah: int, ayah: int, *, remote_fetch: bool = True) -> Dict[str, Any]:
     local = TD.local_works(surah, ayah)
     remote: Dict[str, Any] = {}
-    for rid in (90, 93, 91, 16):
+    for rid in ((90, 93, 91, 16) if remote_fetch else ()):
         try:
             e = TD.qurancom_edition(rid, surah, ayah)
             if e["status"] == "present":
@@ -87,9 +91,9 @@ def tradition(surah: int, ayah: int) -> Dict[str, Any]:
             "tafsirAppMissing": app["missing"]}
 
 
-def disciplines(surah: int, ayah: int) -> Dict[str, Any]:
+def disciplines(surah: int, ayah: int, *, remote_fetch: bool = True) -> Dict[str, Any]:
     ws = S.word_sciences(surah, ayah)
-    app = SA.for_verse(surah, ayah)
+    app = SA.for_verse(surah, ayah) if remote_fetch else {"projects": {}}
     out: Dict[str, Any] = {
         "irab": ws["irab"],
         "wordMeanings": ws["meanings"],
@@ -110,14 +114,17 @@ def evidence(surah: int, ayah: int, *, live: bool) -> Dict[str, Any]:
         return {"error": str(exc)}
 
 
-def build(surah: int, ayah: int, *, live_evidence: bool = False) -> Dict[str, Any]:
-    t = text_block(surah, ayah)
+def build(surah: int, ayah: int, *, live_evidence: bool = False,
+          fetch_text: bool = True) -> Dict[str, Any]:
+    t = text_block(surah, ayah, fetch=fetch_text)
     return {
         "verse": f"{surah}:{ayah}",
         "order": ("1_text", "2_tradition", "3_disciplines", "4_evidence", "5_mathematics"),
         "1_text": t,
-        "2_tradition": tradition(surah, ayah),
-        "3_disciplines": disciplines(surah, ayah),
+        # fetch_text=False keeps the whole report offline: the quran.com editions and the
+        # sura.app projects are live calls too, and a test must not depend on them
+        "2_tradition": tradition(surah, ayah, remote_fetch=fetch_text),
+        "3_disciplines": disciplines(surah, ayah, remote_fetch=fetch_text),
         "4_evidence": evidence(surah, ayah, live=live_evidence),
         "5_mathematics": {"note": ("concordance metrics only; computed by the CQRF record, "
                                    "excluded from this report because no count carries "

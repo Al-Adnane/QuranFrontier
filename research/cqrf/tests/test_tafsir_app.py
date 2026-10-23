@@ -75,8 +75,11 @@ def test_listed_but_unserved_reports_no_page_not_absence(slug):
 
 # ---- the assembled per-verse report --------------------------------------
 def test_verse_report_keeps_the_order_and_reports_gaps():
+    """Offline: this checks ordering, provenance-by-stage and gap reporting, none of
+    which needs the quran.com text. Fetching it made the test fail on a 300 s timeout
+    whenever the suite was busy, for reasons unrelated to what it asserts."""
     from research.cqrf.tools import verse_report as VR
-    doc = VR.build(2, 60, live_evidence=False)
+    doc = VR.build(2, 60, live_evidence=False, fetch_text=False)
     assert doc["order"] == ("1_text", "2_tradition", "3_disciplines", "4_evidence",
                             "5_mathematics")
     assert doc["2_tradition"]["tafsirApp"], "the fetched corpus must appear"
@@ -85,7 +88,7 @@ def test_verse_report_keeps_the_order_and_reports_gaps():
 
 def test_verse_report_marks_absent_lenses_instead_of_filling_them():
     from research.cqrf.tools import verse_report as VR
-    doc = VR.build(2, 60)
+    doc = VR.build(2, 60, fetch_text=False)
     # no generated commentary anywhere: every tradition entry carries stored text
     for v in doc["2_tradition"]["local"].values():
         assert v["text"] and v["chars"] > 0

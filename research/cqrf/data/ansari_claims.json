@@ -1,0 +1,282 @@
+{
+ "note": "Every scholarly claim the code relies on, Arabic first. Reviewed by tools/ansari_review.py; answers in ansari_review.json.",
+ "claims": [
+  {
+   "id": "U1-pipeline-order",
+   "area": "usul al-tafsir",
+   "code": "agent/pipeline.py STAGES",
+   "ar": "ترتيب مراحل التحليل في الأداة: اللغة، ثم البلاغة، ثم تفسير القرآن بالقرآن، ثم المأثور، ثم أسباب النزول، ثم الأحكام، ثم الترجيح.",
+   "en": "The tool's order of ANALYSIS is: language, then balagha, then Qur'an by Qur'an, then ma'thur (Sunnah, Companions, Successors), then asbab al-nuzul, then rulings, then tarjih. Is this an acceptable order of analysis, and how does it relate to the classical ORDER OF AUTHORITY in usul al-tafsir (e.g. Ibn Taymiyya's Muqaddima fi Usul al-Tafsir, Ibn Kathir's introduction), which begins with tafsir of the Qur'an by the Qur'an?",
+   "action": "ADOPTED. agent/pipeline.py now carries orderKind='analysis' and an explicit AUTHORITY_ORDER beginning with the Qurʾān by the Qurʾān."
+  },
+  {
+   "id": "U2-authority-order",
+   "area": "usul al-tafsir",
+   "code": "agent/epistemic.py, agent/pipeline.py",
+   "ar": "مراتب الحجية في التفسير: القرآن بالقرآن، ثم بالسنة، ثم بأقوال الصحابة، ثم بأقوال التابعين، ثم باللغة العربية، ثم بالرأي المحمود المنضبط.",
+   "en": "The order of authority in tafsir is: Qur'an by Qur'an, then Sunnah, then the Companions, then the Successors (with conditions), then the Arabic language, then disciplined opinion (ra'y mahmud)."
+  },
+  {
+   "id": "U3-zanni-qati",
+   "area": "usul al-fiqh",
+   "code": "agent/epistemic.py R1",
+   "ar": "الدليل الظني لا يقدَّم على الدليل القطعي عند التعارض.",
+   "en": "A zanni (probabilistic) proof may not override a qat'i (definitive) one where they conflict."
+  },
+  {
+   "id": "U4-daif",
+   "area": "hadith",
+   "code": "agent/epistemic.py R2",
+   "ar": "الحديث الضعيف ليس حجة في الأحكام، ويجوز ذكره في الفضائل والقصص مع بيان ضعفه عند من أجاز ذلك بشروطه.",
+   "en": "A da'if hadith is not a proof (hujjah) for rulings; it may be cited in fada'il and qisas with its weakness disclosed, according to those who permitted that under conditions."
+  },
+  {
+   "id": "U5-ihdath",
+   "area": "usul al-fiqh",
+   "code": "agent/epistemic.py R3",
+   "ar": "إذا اختلف السلف على قولين لم يجز إحداث قول ثالث يرفعهما، ولا يُنسب قول واحد إلى الإسلام مطلقاً في مسائل الخلاف.",
+   "en": "Where the early scholars differed on two positions, inventing a third position that negates both (ihdath qawl thalith) is not permitted, and one position in a disputed matter may not be presented as 'the view of Islam'.",
+   "action": "ADOPTED. R3 now allows identifying the stronger or majority view with the difference acknowledged; the prohibition applies to presenting one view as the exclusive view of Islam."
+  },
+  {
+   "id": "U6-dalala-per-claim",
+   "area": "usul al-fiqh",
+   "code": "agent/epistemic.py R4; core/usul_signals.py",
+   "ar": "الدلالة (قطعية أو ظنية) تُنسب إلى الحكم المستنبط من النص ومذهب المستنبط، لا إلى الآية جملةً.",
+   "en": "Dalala (definitive or probabilistic signification) attaches to a specific claim derived from a text, within a school, not to a verse as a whole."
+  },
+  {
+   "id": "U7-amr",
+   "area": "usul al-fiqh",
+   "code": "core/usul_signals.py",
+   "ar": "صيغة الأمر (افعل) لا يُحكم بأنها للوجوب أو الندب بمجرد الصيغة؛ ذلك اجتهاد أصولي تختلف فيه المذاهب والقرائن.",
+   "en": "The imperative form (if'al) does not by its form alone settle whether a command is obligatory (wujub) or recommended (nadb); that is an usuli judgement on which schools and contextual indicators (qara'in) differ, though the majority hold the default is wujub."
+  },
+  {
+   "id": "U8-umum-sabab",
+   "area": "usul al-tafsir",
+   "code": "agent/pipeline.py 5_asbab",
+   "ar": "العبرة بعموم اللفظ لا بخصوص السبب.",
+   "en": "The rule 'al-'ibra bi-'umum al-lafz la bi-khusus al-sabab' (the general wording, not the particular occasion, governs) is the majority position."
+  },
+  {
+   "id": "N1-naskh-discussed",
+   "area": "naskh",
+   "code": "core/record_layers.py naskh_literature",
+   "ar": "ذكرُ آيةٍ في كتب الناسخ والمنسوخ لا يعني أنها منسوخة؛ فهذه الكتب تذكر آيات لترد دعوى النسخ فيها.",
+   "en": "That a verse is discussed in a work on al-nasikh wa-l-mansukh does not mean it is abrogated; those works also discuss verses in order to reject a claim of abrogation."
+  },
+  {
+   "id": "N2-naskh-kinds",
+   "area": "naskh",
+   "code": "data/quran/corpus_extraction/classical/extractors.py NASKH_KINDS",
+   "ar": "أنواع النسخ في القرآن ثلاثة: نسخ الحكم دون التلاوة، ونسخ التلاوة دون الحكم، ونسخ الحكم والتلاوة معاً.",
+   "en": "Naskh in the Qur'an is of three kinds: the ruling abrogated with the recitation remaining, the recitation abrogated with the ruling remaining, and both abrogated."
+  },
+  {
+   "id": "N3-ibn-hazm",
+   "area": "naskh",
+   "code": "data/quran/corpus_extraction/classical/sources/editions.json",
+   "ar": "كتاب «الناسخ والمنسوخ» المنسوب إلى ابن حزم الأندلسي، وكتاب «الإيضاح لناسخ القرآن ومنسوخه» لمكي بن أبي طالب، من مصادر علم الناسخ والمنسوخ.",
+   "en": "The work 'al-Nasikh wa-l-Mansukh' attributed to Ibn Hazm al-Andalusi, and Makki ibn Abi Talib's 'al-Idah li-Nasikh al-Qur'an wa-Mansukhih', are sources of the science of abrogation. Is the attribution of the naskh work to Ibn Hazm al-Andalusi secure, or is it disputed (e.g. attributed to another Ibn Hazm)?",
+   "action": "ADOPTED in part. The attribution to Ibn Ḥazm al-Andalusī is recorded as disputed (sources/editions.json). The alternative author is NOT adopted: the samples named different people (d. 320 vs d. 535)."
+  },
+  {
+   "id": "Q1-readers",
+   "area": "qira'at",
+   "code": "core/classical_sources.py QIRAAT_READERS",
+   "ar": "القراء العشرة ورواتهم: نافع (ورش وقالون)، ابن كثير (البزي وقنبل)، أبو عمرو (الدوري والسوسي)، ابن عامر (هشام وابن ذكوان)، عاصم (حفص وشعبة)، حمزة (خلف وخلاد)، الكسائي (أبو الحارث والدوري)، أبو جعفر (ابن وردان وابن جماز)، يعقوب (رويس وروح)، خلف العاشر (إسحاق وإدريس).",
+   "en": "The ten readers and their two transmitters each: Nafi' (Warsh, Qalun), Ibn Kathir (al-Bazzi, Qunbul), Abu 'Amr (al-Duri, al-Susi), Ibn 'Amir (Hisham, Ibn Dhakwan), 'Asim (Hafs, Shu'ba), Hamza (Khalaf, Khallad), al-Kisa'i (Abu al-Harith, al-Duri), Abu Ja'far (Ibn Wardan, Ibn Jammaz), Ya'qub (Ruways, Rawh), Khalaf al-'Ashir (Ishaq, Idris).",
+   "action": "KEPT, clarified. The verdict label says 'incorrect' but every sample's text says the list is correct and asks only that al-Dūrī be identified as one person (Ḥafṣ b. ʿUmar) transmitting from both Abū ʿAmr and al-Kisāʾī; added to core/classical_sources.py."
+  },
+  {
+   "id": "Q2-acceptance",
+   "area": "qira'at",
+   "code": "core/record_layers.py riwayat",
+   "ar": "شروط القراءة المقبولة ثلاثة: صحة السند، وموافقة الرسم العثماني ولو احتمالاً، وموافقة وجه من وجوه العربية.",
+   "en": "The conditions of an accepted reading are three: a sound chain, agreement with the Uthmani rasm even if only potentially, and agreement with a valid aspect of Arabic (as stated by Ibn al-Jazari in al-Nashr)."
+  },
+  {
+   "id": "Q3-usul-farsh",
+   "area": "qira'at",
+   "code": "core/record_layers.py riwayat",
+   "ar": "الخلاف بين القراء نوعان: أصول (كالإمالة والإدغام وصلة الهاء والمدود) وفرش الحروف؛ وكلاهما من الخلاف المروي.",
+   "en": "Differences between the readers are of two kinds: usul (general rules such as imala, idgham, sila of the pronoun ha', and lengths of madd) and farsh al-huruf (word-specific differences); both are transmitted differences, so a transmitter who differs from Hafs only in usul still differs from Hafs."
+  },
+  {
+   "id": "Q4-tawjih",
+   "area": "qira'at",
+   "code": "core/tawjih.py",
+   "ar": "توجيه القراءات علمٌ يبيّن وجه كل قراءة في العربية والمعنى، ككتاب الحجة لأبي علي الفارسي، والكشف لمكي، ومفاتيح الأغاني للكرماني.",
+   "en": "Tawjih al-qira'at is the science that explains the linguistic and semantic justification of each reading, with works such as Abu 'Ali al-Farisi's al-Hujja, Makki's al-Kashf, and Abu al-'Ala' al-Kirmani's Mafatih al-Aghani.",
+   "action": "KEPT. Ansari denies that a tawjīh work 'Mafātīḥ al-Aghānī' exists and conflates Abū al-ʿAlāʾ al-Kirmānī (after 563) with Tāj al-Qurrāʾ al-Kirmānī (al-Burhān). The work's text is on disk: 661 verses fetched from tafsir.app/mafateeh-alaghanee, e.g. 2:106 discussing ننسخ/ننسها readings."
+  },
+  {
+   "id": "A1-hafs-kufi",
+   "area": "'add al-ay",
+   "code": "core/fawasil.py",
+   "ar": "رواية حفص عن عاصم تتبع العدد الكوفي، وعدد آي القرآن فيه ٦٢٣٦ آية، وفي العدد البصري ٦٢٠٤.",
+   "en": "The riwaya of Hafs 'an 'Asim follows the Kufi count, which totals 6,236 verses; the Basri count totals 6,204.",
+   "action": "KEPT. Ansari's 3/3 'incorrect' (Baṣrī = 6,219) is an artefact of confirmation framing: asked neutrally it answers 6,204 (2/2), and asked 'is it 6,219?' it answers 'no, 6,204'. Al-Dānī's own text in the store sums to Baṣrī 6,204 across all 114 sūrahs (core/fawasil.py)."
+  },
+  {
+   "id": "A2-dani-bayan",
+   "area": "'add al-ay",
+   "code": "core/fawasil.py SOURCE",
+   "ar": "كتاب «البيان في عد آي القرآن» لأبي عمرو الداني من أمهات كتب علم العدد، وقد روى عن شيخه أبي الفتح فارس بن أحمد.",
+   "en": "'Al-Bayan fi 'Add Ay al-Qur'an' by Abu 'Amr al-Dani is a principal work of the science of verse counting, and al-Dani transmitted from his teacher Abu al-Fath Faris ibn Ahmad."
+  },
+  {
+   "id": "A3-schools",
+   "area": "'add al-ay",
+   "code": "core/fawasil.py SCHOOLS",
+   "ar": "مدارس العدد ستة: المدني الأول، والمدني الأخير، والمكي، والكوفي، والبصري، والشامي.",
+   "en": "The counting schools are six: Madani I, Madani II, Makki, Kufi, Basri and Shami (some add Himsi as a seventh)."
+  },
+  {
+   "id": "A4-abu-jafar",
+   "area": "'add al-ay",
+   "code": "core/fawasil.py schools_in",
+   "ar": "العدد المدني الأول مروي عن أبي جعفر يزيد بن القعقاع وشيبة بن نصاح.",
+   "en": "The first Madani count is transmitted from Abu Ja'far Yazid ibn al-Qa'qa' and Shayba ibn Nisah, so where al-Dani names Abu Ja'far alone he is reporting a split within Madani I."
+  },
+  {
+   "id": "W1-tiers",
+   "area": "waqf",
+   "code": "core/waqf.py TIERS",
+   "ar": "أقسام الوقف عند الداني في «المكتفى»: التام، والكافي، والحسن، والقبيح.",
+   "en": "The categories of waqf in al-Dani's al-Muktafa are: tamm, kafi, hasan and qabih; and they cannot be assigned to a verse without a waqf authority stating them.",
+   "action": "ADOPTED as rationale. Tiers follow criteria al-Dānī sets out; applying them is a qualified reader's judgement, which this index does not make (core/waqf.py)."
+  },
+  {
+   "id": "M1-mutashabih",
+   "area": "'ulum al-Qur'an",
+   "code": "core/mutashabih.py",
+   "ar": "المتشابه اللفظي (الآيات المتشابهة في ألفاظها مع اختلاف يسير) غير المتشابه المذكور في آية آل عمران ٣:٧، ومن كتبه «البرهان في متشابه القرآن» للكرماني و«ملاك التأويل» لابن الزبير الغرناطي.",
+   "en": "Verbal mutashabih (verses alike in wording with small differences) is distinct from the mutashabih of Al 'Imran 3:7; works on it include al-Kirmani's al-Burhan fi Mutashabih al-Qur'an and Ibn al-Zubayr al-Gharnati's Milak al-Ta'wil."
+  },
+  {
+   "id": "M2-types",
+   "area": "'ulum al-Qur'an",
+   "code": "core/mutashabih.py classify",
+   "ar": "من أنواع الاختلاف في المتشابه اللفظي: التقديم والتأخير، والزيادة والنقص، والإبدال، والتعريف والتنكير، والإفراد والجمع، واختلاف الحروف.",
+   "en": "Types of difference in verbal mutashabih include: taqdim/ta'khir, ziyada/naqs, ibdal, ta'rif/tankir, ifrad/jam' (and other changes of form), and exchange of particles."
+  },
+  {
+   "id": "H1-batn",
+   "area": "hermeneutics",
+   "code": "core/hermeneutics.py",
+   "ar": "حديث «لكل آية ظهر وبطن، ولكل بطن بطن إلى سبعة أبطن» ضعيف أو لا يصح بهذا اللفظ.",
+   "en": "The report 'every verse has an outward and an inward meaning, and every inward meaning has an inward meaning, up to seven' is weak or not authentic in this wording."
+  },
+  {
+   "id": "H2-registers",
+   "area": "hermeneutics",
+   "code": "core/hermeneutics.py",
+   "ar": "التفسير الإشاري مقبول عند كثير من العلماء بشروط: ألا ينافي الظاهر، وأن يشهد له شاهد شرعي، وألا يُدّعى أنه المراد وحده.",
+   "en": "Ishari (allusive) tafsir is accepted by many scholars under conditions: it must not contradict the outward meaning, must have supporting evidence in the Shari'a, and must not be claimed as the sole intended meaning."
+  },
+  {
+   "id": "H3-muqattaat",
+   "area": "hermeneutics",
+   "code": "build_corpus omega positions",
+   "ar": "للعلماء في الحروف المقطعة أقوال، منها: التفويض (الله أعلم بمراده)، والتأويل (أسماء للسور أو إشارة إلى الإعجاز)، ولا يُرجَّح قول منها في الأداة.",
+   "en": "Scholars hold several positions on the disjointed letters (al-muqatta'at), including tafwid (God knows best what is meant) and ta'wil (names of surahs, or an indication of inimitability); the tool records the positions and does not choose among them."
+  },
+  {
+   "id": "R1-dagger-alif",
+   "area": "rasm",
+   "code": "core/normalizer.py",
+   "ar": "الألف الخنجرية في الرسم العثماني حرف (ألف) يُنطق، وليست علامة تشكيل.",
+   "en": "The dagger alif (alif khanjariyya) in the Uthmani rasm represents a pronounced letter alif, not a vowel diacritic."
+  },
+  {
+   "id": "R2-abjad",
+   "area": "rasm",
+   "code": "core/abjad.py",
+   "ar": "حساب الجُمَّل (الأبجدي) نظام عدّ اصطلاحي، ولا تُبنى عليه أحكام ولا دلالات في القرآن.",
+   "en": "Hisab al-jummal (abjad numerals) is a conventional counting system; no rulings or meanings of the Qur'an may be derived from it."
+  },
+  {
+   "id": "I1-ijaz-block",
+   "area": "i'jaz",
+   "code": "core/guardrails.py FORBIDDEN_KEYS",
+   "ar": "لا يجوز أن تُعطي أداة حاسوبية «درجة إعجاز» أو «احتمال معجزة» لآية، وعلم الإعجاز يُنقل من كتبه (كالباقلاني والجرجاني) لا يُحسب.",
+   "en": "A computational tool must not assign a 'miracle score' or 'probability of miracle' to a verse; i'jaz is reported from its works (e.g. al-Baqillani, al-Jurjani), not computed."
+  },
+  {
+   "id": "I2-numerical",
+   "area": "i'jaz",
+   "code": "core/guardrails.py",
+   "ar": "دعاوى «الإعجاز العددي» المبنية على عدّ الحروف والكلمات ليست من الإعجاز الذي قرره العلماء، وكثير منها مبني على عدّ انتقائي.",
+   "en": "Claims of 'numerical miracles' built on counting letters and words are not part of the i'jaz established by the scholars, and many rest on selective counting."
+  },
+  {
+   "id": "O1-ontology-fusion",
+   "area": "theology",
+   "code": "core/models.py ontologyFusion",
+   "ar": "لا يصح إعطاء درجات عددية (بين ٠ و١) لتعلّق الآية بالغيب أو الوحي أو الآخرة؛ والصواب تصنيف وصفي منسوب إلى مصدر.",
+   "en": "Assigning numeric degrees (between 0 and 1) to how much a verse concerns al-ghayb, revelation or the akhira is not appropriate; the correct practice is a categorical, source-cited classification.",
+   "action": "ADOPTED. Ansari permits numeric degrees only as a transparent method with sourced criteria; ontologyFusion had neither values nor sourced criteria and was removed."
+  },
+  {
+   "id": "T1-epistemic",
+   "area": "epistemology",
+   "code": "models.py epistemologicalHierarchy",
+   "ar": "المصادر الأصلية: القرآن والسنة الصحيحة؛ والمصادر التابعة: التفسير المنقول وأصول الفقه؛ والمقاييس الحاسوبية أداة مساعدة لا يُستنبط منها معنى.",
+   "en": "Primary sources are the Qur'an and authentic Sunnah; classical tafsir and usul al-fiqh are secondary; computational metrics are auxiliary tools from which no meaning is derived."
+  },
+  {
+   "id": "T2-ijma-not-indexed",
+   "area": "epistemology",
+   "code": "discipline_map notHeldByAnyIndex",
+   "ar": "الإجماع، وتنزيل الآية على حال القارئ، والإشارات، والاجتهاد في النوازل، لا يحملها فهرس حاسوبي؛ وإنما يُنقل عن أهلها.",
+   "en": "Ijma', applying a verse to the reader's own situation, spiritual allusions, and ijtihad for new cases cannot be held by a computational index; they are transmitted from qualified scholars."
+  },
+  {
+   "id": "L1-lexicons",
+   "area": "lugha",
+   "code": "tools/fetch_tafsir_app_json.py LEXICONS",
+   "ar": "من المعاجم المعتمدة في تفسير ألفاظ القرآن: «مفردات ألفاظ القرآن» للراغب، و«مقاييس اللغة» لابن فارس، و«لسان العرب» لابن منظور، و«القاموس المحيط» للفيروزآبادي.",
+   "en": "Lexicons relied on for the words of the Qur'an include al-Raghib's Mufradat, Ibn Faris's Maqayis al-Lugha, Ibn Manzur's Lisan al-'Arab and al-Firuzabadi's al-Qamus al-Muhit."
+  },
+  {
+   "id": "L2-ahkam-works",
+   "area": "ahkam",
+   "code": "tools/fetch_tafsir_app_json.py VERSE_WORKS",
+   "ar": "«أحكام القرآن» للجصاص يمثل المذهب الحنفي، و«أحكام القرآن» لابن العربي يمثل المذهب المالكي، و«الجامع لأحكام القرآن» للقرطبي مالكي.",
+   "en": "Al-Jassas's Ahkam al-Qur'an represents the Hanafi school, Ibn al-'Arabi's Ahkam al-Qur'an the Maliki school, and al-Qurtubi's al-Jami' li-Ahkam al-Qur'an is Maliki; a balanced index should add a Shafi'i (e.g. Ilkiya al-Harrasi) and a Hanbali source."
+  },
+  {
+   "id": "L3-tafsir-lenses",
+   "area": "tafsir",
+   "code": "core/tafsir_app.py CATALOGUE",
+   "ar": "تصنيف التفاسير: الطبري وابن كثير والبغوي تفسير بالمأثور، والرازي تفسير بالرأي مع عناية بالكلام، والزمخشري والبيضاوي عناية بالبلاغة، والبقاعي بالمناسبات، وابن عاشور بالمقاصد.",
+   "en": "Classification of tafsir works: al-Tabari, Ibn Kathir and al-Baghawi are tafsir bi-l-ma'thur; al-Razi is tafsir bi-l-ra'y with emphasis on kalam; al-Zamakhshari and al-Baydawi emphasise balagha (with al-Zamakhshari's Mu'tazili positions to be read with caution); al-Biqa'i emphasises munasabat; Ibn 'Ashur emphasises maqasid."
+  },
+  {
+   "id": "L4-kashshaf-itizal",
+   "area": "tafsir",
+   "code": "core/tafsir_app.py",
+   "ar": "ينبغي أن ينبّه الفهرس إلى الاعتزال في «الكشاف» للزمخشري، كما نبّه عليه ابن المنيّر في «الانتصاف».",
+   "en": "An index citing al-Zamakhshari's al-Kashshaf should flag its Mu'tazili positions, as Ibn al-Munayyir did in al-Intisaf."
+  },
+  {
+   "id": "O2-embedding-audience",
+   "area": "theology",
+   "code": "tools/build_corpus.py vector_embedding nearest_group; core/models.py ontologyAssignment",
+   "ar": "لا يصح أن تصنّف أداة حاسوبية آيةً بأنها عن المؤمنين أو الكافرين أو المنافقين بقياس تشابه متجهي (embedding)؛ وإنما يُنقل هذا التقسيم عن المفسرين.",
+   "en": "A computational tool should not classify a verse as being about the believers, the disbelievers or the hypocrites by vector-embedding similarity (cosine to group centroids); such a classification should only be reported from the mufassirun with a citation.",
+   "action": "ADOPTED with its own condition. Ansari permits computational audience classification if accurate and verifiable; the embedding's centroids are fitted to the verses they would label, so it is not verifiable. The nearest-group label was removed; cosines stay, marked circular."
+  },
+  {
+   "id": "O3-baqara-opening",
+   "area": "tafsir",
+   "code": "core/models.py ontologyAssignment basis",
+   "ar": "مطلع سورة البقرة: الآيات ٢–٥ في المؤمنين، و٦–٧ في الكافرين، و٨–٢٠ في المنافقين، وهو قول مروي عن مجاهد وذكره الطبري وابن كثير.",
+   "en": "The opening of al-Baqara: verses 2-5 concern the believers, 6-7 the disbelievers, and 8-20 the hypocrites; this division is reported from Mujahid and cited by al-Tabari and Ibn Kathir.",
+   "action": "ADOPTED. The M/K/N assignment now cites the division reported from Mujāhid via al-Ṭabarī and Ibn Kathīr."
+  }
+ ],
+ "protocol": "Each claim is asked 3 times in independent calls; the majority verdict and agreement are recorded. Finding 2026-10-23: Ansari is contrarian under yes/no confirmation framing (it answered 'no' to both 'is Baṣrī 6,204?' and 'is Baṣrī 6,219?'), so a verdict that contradicts a neutral answer or the primary text is adjudicated against that evidence, and the adjudication is recorded in 'action'."
+}

@@ -23,7 +23,11 @@ inventing 97.7% of the labels. This module therefore records:
     polarity     stop / do-not-stop
     tier         the tier IF the source states one, else "unspecified"
 
-and never infers a tier from the position. Closing the tier layer needs a waqf monograph
+and never infers a tier from the position. Ansari (2026-10-23, claim W1) notes that al-Dānī
+sets out grammatical and semantic criteria by which a qualified reader determines the tier,
+so a tier is not only transmitted. Applying those criteria is that reader's judgement, and
+this index does not make it. It records a tier where a source states one. Closing the tier
+layer needs a waqf monograph
 (al-Naḥḥās, al-Qashʿ wa-l-Iʾtināf; or al-Ushmūnī, Manār al-Hudā) — neither of which is on
 tafsir.app, as checked 2026-10-22.
 """
@@ -86,7 +90,7 @@ def pauses(surah: int, ayah: int, db: Path = DB) -> List[Dict[str, Any]]:
     return out
 
 
-def coverage(db: Path = DB) -> Dict[str, Any]:
+def coverage(db: Path = DB, *, include_monograph: bool = False) -> Dict[str, Any]:
     """How much of the waqf science this corpus can actually support."""
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     try:
@@ -108,7 +112,7 @@ def coverage(db: Path = DB) -> Dict[str, Any]:
             tiers[tier] = tiers.get(tier, 0) + 1
             if tier != "unspecified":
                 tiered += 1
-    return {
+    out = {
         "versesTotal": len(rows),
         "versesWithStopStatement": verses_with_statement,
         "pauseStatements": statements,
@@ -119,3 +123,19 @@ def coverage(db: Path = DB) -> Dict[str, Any]:
                    "four tiers would require inventing the labels."),
         "closer": "al-Naḥḥās, al-Qashʿ wa-l-Iʾtināf — or al-Ushmūnī, Manār al-Hudā",
     }
+    if include_monograph:
+        # Corrected 2026-10-23: a monograph IS available — Turath book 30187,
+        # Manāzil al-Qurʾān fī al-Wuqūf — and it labels each pause with a tier.
+        # Saying "no source exists" was a search failure.
+        from . import waqf_tiers as WT
+        mono = WT.collect()
+        out["monograph"] = {
+            "work": WT.WORK, "author": WT.AUTHOR, "turathBookId": WT.WORK_ID,
+            "resolved": mono["resolved"], "ambiguous": mono["ambiguous"],
+            "notFound": mono["notFound"], "tierCounts": mono["tierCounts"],
+        }
+        out["withTier"] += mono["resolved"]
+        out["tierDerivable"] = mono["resolved"] > 0
+        out["reason"] = ("tiers now come from the monograph with its printed page; the "
+                         "tajwīd notes supply pause positions, the monograph supplies the tier")
+    return out

@@ -3,6 +3,8 @@
     python3 -m research.cqrf.tools.cqrf_cli verse 2:183            # layered record, JSON
     python3 -m research.cqrf.tools.cqrf_cli verse 2:183 --jsonld   # JSON-LD
     python3 -m research.cqrf.tools.cqrf_cli verse 2:183 --no-text  # locators only
+    python3 -m research.cqrf.tools.cqrf_cli verse 2:183 --ar       # Arabic summary
+    python3 -m research.cqrf.tools.cqrf_cli verse 2:183 --html     # Arabic RTL page
     python3 -m research.cqrf.tools.cqrf_cli fawasil 2              # al-Dānī's counting record
     python3 -m research.cqrf.tools.cqrf_cli mutashabih 2:49        # verbal-resemblance pairs
     python3 -m research.cqrf.tools.cqrf_cli state                  # measured discipline map
@@ -23,6 +25,7 @@ _ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(_ROOT.parent))
 
 from research.cqrf.core import discipline_map, fawasil, jsonld, layers, mutashabih  # noqa: E402
+from research.cqrf.core import render_ar  # noqa: E402
 
 
 def _key(s: str) -> Tuple[int, int]:
@@ -42,6 +45,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     v.add_argument("key")
     v.add_argument("--jsonld", action="store_true")
     v.add_argument("--no-text", action="store_true")
+    v.add_argument("--ar", action="store_true", help="Arabic summary (Arabic first)")
+    v.add_argument("--html", action="store_true", help="Arabic-first right-to-left page")
     f = sub.add_parser("fawasil")
     f.add_argument("surah", type=int)
     m = sub.add_parser("mutashabih")
@@ -56,12 +61,23 @@ def main(argv: Optional[List[str]] = None) -> int:
     s.add_argument("--port", type=int, default=8765)
     a = ap.parse_args(argv)
 
+    if not layers.DB.is_file():
+        print(f"cqrf: the local store is missing ({layers.DB}).\n"
+              "The stores are not part of the distribution: install from a repository "
+              "checkout with `pip install -e research/cqrf`.", file=sys.stderr)
+        return 2
+
     if a.cmd == "verse":
         rec = layers.verse(*_key(a.key), include_text=not a.no_text)
         if rec is None:
             print(f"no verse {a.key}", file=sys.stderr)
             return 1
-        _out(jsonld.verse_jsonld(rec) if a.jsonld else rec)
+        if a.ar:
+            print(render_ar.render_text(rec))
+        elif a.html:
+            print(render_ar.render_html(rec))
+        else:
+            _out(jsonld.verse_jsonld(rec) if a.jsonld else rec)
     elif a.cmd == "fawasil":
         _out({**fawasil.surah(a.surah), "source": fawasil.SOURCE})
     elif a.cmd == "mutashabih":

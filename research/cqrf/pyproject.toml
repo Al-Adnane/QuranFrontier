@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cqrf"
-version = "1.1.0"
+version = "1.2.0"
 description = "Computational Qur'anic Research Framework — auxiliary indexing, concordance, cross-referencing (NOT tafsir)."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -15,8 +15,29 @@ dependencies = []                     # core has no runtime dependencies
 embeddings = ["sentence-transformers>=2.0"]   # only for the optional Level-4 vector layer
 dev = ["pytest>=7"]
 
-[tool.setuptools.packages.find]
-include = ["cqrf*"]
+[project.scripts]
+cqrf = "research.cqrf.tools.cqrf_cli:main"
 
+# The code imports itself as `research.cqrf.*` (123+ absolute imports), so the
+# distribution maps that dotted name onto this directory; `research` is an implicit
+# namespace. Shipped subpackages follow tools/package.py: agents/, formal/, v4/ and the
+# frontier modules are excluded there as foreign and are excluded here for the same reason.
+[tool.setuptools]
+package-dir = { "research.cqrf" = "." }
+packages = [
+    "research.cqrf",
+    "research.cqrf.core",
+    "research.cqrf.agent",
+    "research.cqrf.tools",
+    "research.cqrf.interface",
+]
+
+[tool.setuptools.package-data]
+"research.cqrf.interface" = ["cqrf_openapi.yaml", "cqrf_schema.graphql"]
+
+# The stores (tafsircenter DB, tafsir.app stores) are not part of the distribution; the
+# modules locate them relative to the repository, so use an editable install
+# (`pip install -e research/cqrf`) for anything that reads data. Tests run from the
+# repository root: `python3 -m pytest research/cqrf/tests`.
 [tool.pytest.ini_options]
-testpaths = ["cqrf/tests"]
+testpaths = ["tests"]

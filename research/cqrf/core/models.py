@@ -305,9 +305,13 @@ class CQRFVerseRecord:
                 "ontologyAssignment": ({
                     "dataKind": _model.AUTHORED,
                     "label": self.ontological_category,
-                    "basis": ("verse-range editorial assignment (2:2–2:5 → M, 2:6–2:7 → K, "
-                              "2:8–2:20 → N) declared in research/math/quran/verse_matrix.py; "
-                              "a classical reading requiring citation, not a computation"),
+                    "basis": ("verse-range assignment (2:2–2:5 → M, 2:6–2:7 → K, "
+                              "2:8–2:20 → N) declared in research/math/quran/verse_matrix.py"),
+                    "classicalBasis": ("the division of al-Baqara's opening into verses on the "
+                                       "believers (2–5), the disbelievers (6–7) and the "
+                                       "hypocrites (8–20) is reported from Mujāhid and cited by "
+                                       "al-Ṭabarī and Ibn Kathīr (confirmed by ansari.chat, "
+                                       "2026-10-23, claim O3, 3/3)"),
                     "circularity": ("the embedding centroids are built from the SAME verse "
                                     "ranges, so the cosine can neither corroborate nor "
                                     "disconfirm this label — it is fitted to it"),
@@ -321,14 +325,11 @@ class CQRFVerseRecord:
                     "disclaimer": ("An authored modelling choice about audience, not a "
                                    "measurement of belief."),
                 } if self.ontological_category else None),
-                # AUTHORED, not derived: a chosen fusion rule. Kept out of Level 4.
-                "ontologyFusion": {
-                    "dataKind": _model.AUTHORED,
-                    "rule": ("μ_min_M = min(μ_ghayb, μ_revelation, μ_ākhirah) (aṣl); "
-                             "μ_complete_M = min(μ_min_M, μ_ṣalāh, μ_rizq) (kamāl)"),
-                    "disclaimer": ("A modelling choice about how sub-measures combine, not a "
-                                   "computation. Authored content belongs to Level 3."),
-                },
+                # ontologyFusion (μ_min = min(μ_ghayb, …)) was removed 2026-10-23. It was a rule
+                # with no values and no use. Ansari (claim O1, 3/3 "partly") holds numeric
+                # degrees on such categories permissible only as a transparent method whose
+                # criteria are sourced from the classical works. This index has no such
+                # sourced criteria, so it makes no such claim.
             },
             "level4_auxiliaryMetrics": {
                 "disclaimer": ("Auxiliary research metrics for indexing/concordance. "

@@ -6,6 +6,7 @@ Endpoints (JSON unless noted; `?text=0` drops commentary bodies, keeping locator
 
     GET /verses/{s}:{a}                the layered record (core/layers.verse)
     GET /verses/{s}:{a}.jsonld         the same as JSON-LD (core/jsonld)
+    GET /verses/{s}:{a}.html           the same as an Arabic-first, right-to-left page
     GET /surahs/{n}/verses             every record of a sūrah (text=0 by default)
     GET /surahs/{n}/fawasil            al-Dānī's counting record for the sūrah
     GET /concordance/roots/{root}      verse keys where a root occurs (Level 4, auxiliary)
@@ -24,7 +25,7 @@ from pathlib import Path
 from typing import Any, Tuple
 from urllib.parse import parse_qs, unquote, urlparse
 
-from research.cqrf.core import discipline_map, fawasil, jsonld, layers
+from research.cqrf.core import discipline_map, fawasil, jsonld, layers, render_ar
 
 SPEC = Path(__file__).with_name("cqrf_openapi.yaml")
 
@@ -42,12 +43,14 @@ def roots_index(root: str) -> Any:
 
 def route(path: str, query: dict) -> Tuple[int, str, Any]:
     text = query.get("text", ["1"])[0] not in ("0", "false")
-    if m := re.fullmatch(r"/verses/(\d{1,3}):(\d{1,3})(\.jsonld)?", path):
+    if m := re.fullmatch(r"/verses/(\d{1,3}):(\d{1,3})(\.jsonld|\.html)?", path):
         rec = layers.verse(int(m[1]), int(m[2]), include_text=text)
         if rec is None:
             return 404, "application/json", {"error": "verse not found"}
-        if m[3]:
+        if m[3] == ".jsonld":
             return 200, "application/ld+json", jsonld.verse_jsonld(rec)
+        if m[3] == ".html":
+            return 200, "text/html", render_ar.render_html(rec)
         return 200, "application/json", rec
     if m := re.fullmatch(r"/surahs/(\d{1,3})/verses", path):
         n = int(m[1])

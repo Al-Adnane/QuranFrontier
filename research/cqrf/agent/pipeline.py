@@ -35,6 +35,23 @@ from .epistemic import Dalalah, Evidence, Position, Purpose, Synthesis, Thubut, 
 STAGES = ("1_linguistic", "2_balagha", "3_quran_by_quran", "4_mathur", "5_asbab",
           "6_juridical", "7_tarjih")
 
+# STAGES is the order of ANALYSIS: you read the words before you weigh what explains them.
+# It is not the order of AUTHORITY, and presenting it as one would misstate uṣūl al-tafsīr.
+# Ansari (ansari.chat, 2026-10-23, claim U1) drew the line: in Ibn Taymiyya's Muqaddima
+# and Ibn Kathīr's introduction the Qurʾān explained by the Qurʾān holds the highest rank,
+# then the Sunnah, the Companions and the Successors, with the language serving throughout
+# rather than ranking first. Every run carries both orders, labelled, so that no reader
+# takes one for the other. (Claim U2: correct.) Tarjīḥ itself still weighs by thubūt and
+# dalāla (agent/epistemic.weigh); it does not yet rank by source type.
+AUTHORITY_ORDER = (
+    ("quran_by_quran", "تفسير القرآن بالقرآن"),
+    ("sunnah", "تفسير القرآن بالسنة"),
+    ("sahaba", "أقوال الصحابة"),
+    ("tabiun", "أقوال التابعين"),
+    ("lugha", "اللغة العربية"),
+    ("ray_mahmud", "الرأي المحمود المنضبط"),
+)
+
 
 def _text(surah: int, ayah: int) -> Dict[str, Any]:
     from ..core import surface as S
@@ -58,8 +75,9 @@ def reason(surah: int, ayah: int, *, question: Optional[str] = None,
     q = question or f"What does {surah}:{ayah} say, and what did the scholars hold?"
     agents = build_council()
     out: Dict[str, Any] = {"verse": f"{surah}:{ayah}", "question": q,
-                           "order": STAGES, "stages": {}, "refusals": [],
-                           "generated": False}
+                           "order": STAGES, "orderKind": "analysis",
+                           "authorityOrder": [{"id": k, "ar": ar} for k, ar in AUTHORITY_ORDER],
+                           "stages": {}, "refusals": [], "generated": False}
 
     # 1. the text, then the language
     out["stages"]["1_linguistic"] = {

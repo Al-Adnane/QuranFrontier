@@ -97,3 +97,29 @@ def test_measured_naskh_counts_only_supported_records():
     s = dm.measured_state()
     d = s["detail"]["naskh"]
     assert s["evidence"]["naskh"] == d["ibnHazmByGrade"]["confirmed"] + d["makkiIdahVerses"]
+
+
+# ---- waqf marks of the printed muṣḥaf -------------------------------------------------
+from research.cqrf.core import waqf_marks  # noqa: E402
+
+
+@pytest.mark.skipif(not waqf_marks.VERSES.is_file(), reason="verse corpus absent")
+def test_waqf_marks_match_the_printed_sources_examples():
+    """The examples the printed sources give for each mark must come out of the text."""
+    import unicodedata
+
+    def nfc(x):  # the corpus orders shadda and kasra differently from typed text
+        return unicodedata.normalize("NFC", x)
+
+    def at(s, a):
+        return [(nfc(m["afterWord"]), m["id"]) for m in waqf_marks.marks(s, a)]
+    assert (nfc("يَسْمَعُونَ"), "lazim") in at(6, 36)       # al-Jarmī, Muʿjam ʿUlūm al-Qurʾān
+    assert (nfc("قَوْلُهُمْ"), "lazim") in at(36, 76)
+    assert (nfc("طَيِّبِينَ"), "mamnu") in at(16, 32)
+    assert at(2, 2) == [(nfc("رَيْبَ"), "muanaqa"), (nfc("فِيهِ"), "muanaqa")]
+
+
+def test_lazim_is_an_obligatory_stop_not_a_preference():
+    """ansari.chat glossed م as 'continuation is preferable'; the printed sources say
+    الوقف اللازم. The sources are followed."""
+    assert waqf_marks.MARKS["ۘ"]["ar"] == "الوقف اللازم"

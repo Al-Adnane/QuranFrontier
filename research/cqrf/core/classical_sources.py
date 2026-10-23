@@ -35,6 +35,10 @@ QIRAAT_READERS: Dict[str, List[str]] = {
     "Yaʿqūb": ["Ruways", "Rawḥ"],
     "Khalaf": ["Isḥāq", "Idrīs"],
 }
+# "al-Dūrī" appears under both Abū ʿAmr and al-Kisāʾī, and it is ONE person: Abū ʿUmar
+# Ḥafṣ b. ʿUmar al-Dūrī transmitted from both readers (Ansari, 2026-10-23, claim Q1; its
+# verdict label read "incorrect" but its text calls the list correct, asking only for this
+# clarification). The two entries are distinct riwāyāt of the same transmitter.
 # The CQRF baseline is Hafs 'an 'Asim.
 BASELINE_READER, BASELINE_TRANSMISSION = "ʿĀṣim", "Ḥafṣ"
 
