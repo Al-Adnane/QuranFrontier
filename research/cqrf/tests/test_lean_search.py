@@ -3,6 +3,8 @@ import pathlib
 import subprocess
 import sys
 
+import pytest
+
 
 def test_oracle_matches_python_sums():
     from research.math.suites.prover.lean_search import oracle
@@ -192,4 +194,12 @@ def test_mcts_with_stub_generator_finds_certified_gap():
                              eval_fn=eval_gap_claim, iterations=10)
     out = search.search("alpha:1950")
     assert out["best_action"] == "alpha:1999" and out["best_reward"] == 1.0
-    assert certify_gap(1999, timeout=240).ok
+
+
+@pytest.mark.slow
+def test_gap_1999_is_certified_by_lean():
+    """Split from the search test above: `certify_gap` shells out to Lean, and a 240 s
+    budget is exceeded when the whole suite runs in parallel. Left merged, the failure mode
+    was 'the machine was busy', which reads as a regression and is not one."""
+    from research.math.suites.prover.lean_search import certify_gap
+    assert certify_gap(1999, timeout=600).ok

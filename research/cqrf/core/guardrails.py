@@ -64,7 +64,12 @@ FORBIDDEN_PATTERNS = [re.compile(p) for p in
                        r".*_(barakah|hidayah|taqwa)_score",
                        r"^(takfir|fatwa|halal|haram)_.*", r".*_fatwa$",
                        r".*_fingerprint$", r".*_fingerprint_\w+", r"^unique_verse_.*",
-                       r"^meaning_(hash|id|identifier)$")]
+                       r"^meaning_(hash|id|identifier)$",
+                       # prefix form too: `batin_levels` starts with the term, so the
+                       # earlier `.*_`-anchored pattern missed it entirely
+                       r"^(batin|esoteric|batn|hidden_meaning)_\w+",
+                       r".*_(batin|esoteric)_\w+",
+                       r"seven_\w*_levels?", r".*_seven_\w+")]
 # Ansari review 2026-10-08: muqattaʿāt — Ω catalogues the classical positions, and
 # the tool takes NO normative stance (tafwīḍ was privileged before; that is a lean).
 # The retired level shape (maximal/high/present/...) is rejected on sight.

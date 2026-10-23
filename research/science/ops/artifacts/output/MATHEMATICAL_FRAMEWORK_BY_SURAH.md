@@ -13,7 +13,7 @@
 > import time in `islamic/quran_core/src/data/quran_metadata.py`.
 
 
-*Generation timestamp:* 2026-10-21 10:06 UTC
+*Generation timestamp:* 2026-10-21 11:57 UTC
 *Corpus totals used:* 6,236 ayahs, 77,647 words, 325,386 letters.
 *Declared totals from metadata:* 6,236 ayahs, 77,430 words, 323,671 letters.
 *HAMZA_AS_ALEF:* True

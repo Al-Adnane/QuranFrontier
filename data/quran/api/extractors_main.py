@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from data.quran.api import extractors_router
+from data.quran.api import classical_router
 
 # Create FastAPI app
 app = FastAPI(
@@ -16,7 +17,9 @@ app = FastAPI(
     version="1.0.0",
     description=(
         "REST API for running all 20 Quranic corpus extractors on verse text. "
-        "Results include source attribution and Ansari scholarly tier validation."
+        "Results include source attribution and Ansari scholarly tier validation. "
+        "Also serves the five classical text families (naskh, wujuh, amthal, "
+        "qisas, fawasil) as citation-grade records, each with its own citation."
     ),
     docs_url="/docs",
     openapi_url="/openapi.json",
@@ -43,8 +46,9 @@ async def health():
     }
 
 
-# Include router
+# Include routers
 app.include_router(extractors_router.router, prefix="/api/v1")
+app.include_router(classical_router.router, prefix="/api/v1")
 
 
 if __name__ == "__main__":

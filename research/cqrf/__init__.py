@@ -6,6 +6,35 @@ intent. (Qur'an 18:109; 31:27.)
 
 Levels: 1 source · 2 classical scholarship · 3 methodology/readings · 4 auxiliary tools.
 """
+import os as _os
+import sys as _sys
+import sysconfig as _sysconfig
+
+
+def _unshadow_stdlib_math() -> None:
+    """Load the REAL stdlib ``math`` before anything resolves ``research/math``.
+
+    ``research/math/`` is a package. With ``research/`` on sys.path — required to import
+    this one — ``import math`` resolves to it, and ``import random`` then dies with
+    ``cannot import name 'log' from 'math'``. Under pytest this is masked (pytest imports
+    math first); every direct invocation failed. Renaming the package would break 123
+    absolute imports, so the stdlib module is loaded once and cached here.
+    """
+    if hasattr(_sys.modules.get("math"), "log"):
+        return
+    _sys.modules.pop("math", None)
+    _dyn = _os.path.join(_sysconfig.get_paths()["stdlib"], "lib-dynload")
+    if not _os.path.isdir(_dyn):
+        return
+    _sys.path.insert(0, _dyn)
+    try:
+        import math  # noqa: F401
+    finally:
+        _sys.path.remove(_dyn)
+
+
+_unshadow_stdlib_math()
+
 from .core.normalizer import (
     ARABIC_ALPHABET_28, count_chars_uthmani, count_letters_sigma28,
     normalize_sigma28, strip_tashkeel,

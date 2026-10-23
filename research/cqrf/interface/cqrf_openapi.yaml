@@ -10,11 +10,12 @@ info:
   license:
     name: CC BY-NC-SA 4.0
 servers:
-  - url: https://example.invalid/cqrf/v4
-    description: illustrative; no hosted instance is bundled
+  - url: http://127.0.0.1:8765
+    description: the bundled read-only server (`python3 -m research.cqrf.tools.cqrf_cli serve`); implemented in interface/api.py
 tags:
   - name: verses
   - name: concordance
+  - name: disciplines
 paths:
   /verses/{verseKey}:
     get:
@@ -73,6 +74,40 @@ paths:
                   root: { type: string }
                   verses: { type: array, items: { type: string } }
                   disclaimer: { type: string }
+  /verses/{verseKey}.jsonld:
+    get:
+      tags: [verses]
+      summary: The layered verse record as JSON-LD (W3C PROV provenance on every citation)
+      parameters:
+        - in: path
+          name: verseKey
+          required: true
+          schema: { type: string, pattern: '^\d{1,3}:\d{1,3}$' }
+        - in: query
+          name: text
+          description: "0 drops commentary bodies and keeps locators"
+          schema: { type: string, enum: ["0", "1"] }
+      responses:
+        "200": { description: JSON-LD, content: { application/ld+json: {} } }
+        "404": { description: verse not found }
+  /surahs/{surahNumber}/fawasil:
+    get:
+      tags: [disciplines]
+      summary: al-Dānī's counting record — per-school totals, disputed verse-ends, self-checks
+      parameters:
+        - in: path
+          name: surahNumber
+          required: true
+          schema: { type: integer, minimum: 1, maximum: 114 }
+      responses:
+        "200": { description: counting record }
+        "404": { description: surah not found }
+  /state:
+    get:
+      tags: [disciplines]
+      summary: Measured evidence per knowledge layer (counts, never verdicts)
+      responses:
+        "200": { description: discipline_map.measured_state() }
 components:
   schemas:
     CQRFVerseRecord:

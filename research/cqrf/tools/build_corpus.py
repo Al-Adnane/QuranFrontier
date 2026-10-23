@@ -32,6 +32,8 @@ from research.cqrf.core import word_combinatorics as _wc
 from research.cqrf.core import quantum_info as _qi
 from research.cqrf.core import morph_parikh as _mp
 from research.cqrf.core.reception import reception as _reception, summary as _reception_summary
+from research.cqrf.core.discipline_map import build_coverage as _discipline_coverage
+from research.cqrf.core import tafsircenter as _tc
 
 SOURCES = {
     "verses": _ROOT / "data" / "corpus" / "verses_raw.json",
@@ -71,6 +73,22 @@ _EDITIONS = {
                            "Linguistic / Grammatical", "irab"),
     "ar-razi": ("Fakhr al-Dīn al-Rāzī", "Mafātīḥ al-Ghayb", "bi-l-Raʾy (theological)",
                 "tafsir_ray"),
+    # the remaining editions the quran.ai MCP exposes; each was available and unfetched,
+    # so each silent discipline below was a retrieval gap, not an absence in the tradition
+    "ar-baghawi": ("al-Baghawī", "Maʿālim al-Tanzīl", "bi-l-Maʾthūr", "tafsir_mathur"),
+    "ar-tahrir-wa-tanwir": ("Ibn ʿĀshūr", "al-Taḥrīr wa-l-Tanwīr",
+                            "Rhetorical / Maqāṣid", "balagha"),
+    "ar-saadi": ("al-Saʿdī", "Taysīr al-Karīm al-Raḥmān", "bi-l-Raʾy", "tafsir_ray"),
+    "ar-muyassar": ("King Fahd Complex", "al-Tafsīr al-Muyassar", "bi-l-Raʾy (concise)",
+                    "tafsir_ray"),
+    "ar-al-wasit": ("al-Ṭanṭāwī", "al-Tafsīr al-Wasīṭ", "Azhari", "tafsir_ray"),
+    "ar-ibn-alqayyim": ("Ibn Qayyim al-Jawziyya", "Tafsīr Ibn al-Qayyim",
+                        "bi-l-Maʾthūr", "tafsir_mathur"),
+    "ar-alaloosi": ("al-Ālūsī", "Rūḥ al-Maʿānī", "Linguistic / Rhetorical", "balagha"),
+    "ar-ibn-kathir": ("Ibn Kathīr", "Tafsīr al-Qurʾān al-ʿAẓīm (Arabic)", "bi-l-Maʾthūr",
+                      "tafsir_mathur"),
+    "en-maarif-ul-quran": ("Shafi ʿUsmani", "Maʿārif al-Qurʾān", "bi-l-Raʾy", "tafsir_ray"),
+    "en-tazkirul-quran": ("Wahiduddin Khan", "Tazkīr al-Qurʾān", "Thematic", "mawdui"),
 }
 _OUT = _ROOT / "research" / "cqrf" / "data"
 
@@ -134,6 +152,15 @@ def _null_summary(records: List[Dict]) -> Dict:
                  "v4.7's uniform-letter null put 99.7% of verses below p05; this "
                  "frequency null is calibrated (median ≈ 0.5) and is reported as such."),
     }
+
+
+def _qiraat_count() -> int:
+    """Verses carrying qirāʾāt variant data (the store is separate from reception)."""
+    p = _ROOT / "data" / "corpus" / "qiraat_variants_selected.json"
+    try:
+        return len((json.loads(p.read_text(encoding="utf-8")) or {}).get("variants") or {})
+    except (OSError, ValueError):
+        return 0
 
 
 def _root_level_summary(records: List[Dict]) -> Dict:
@@ -398,13 +425,22 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
         ).build()
         node = rec.to_dict()
         node["level1_textualFoundation"]["translation"] = " ".join(eng.get(key, "").split())
+        node["level1_textualFoundation"]["revelationOrder"] = (
+            chapters.get(str(surah)) or {}).get("revelationOrder")
         node["provenance"] = {"text": "corpus/verses_raw.json",
                               "tafsir": "research/science/ops/artifacts/output/qurancom_surah_%03d.json" % surah,
                               "qiraat": "corpus/qiraat_variants_selected.json",
+                              "sciences": (_tc.ATTRIBUTION if _tc.available() else "unavailable"),
                               "roots": rts_src,
                               "embedding": ("undefined (non-lexical opening)"
                                             if nonlexical else
                                             "research/science/ops/artifacts/output/verse_matrix_%03d.json" % surah)}
+        if _tc.available():
+            try:
+                node["wordSciences"] = _tc.word_sciences(surah, j)
+                node["ayahSciences"] = _tc.ayah_sciences(surah, j)
+            except Exception as exc:                       # noqa: BLE001
+                node["wordSciences"] = {"error": type(exc).__name__}
         records.append(node)
 
     # hash the CONTENT, excluding volatile fields (per-record build timestamps)
@@ -430,6 +466,8 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
         # citation count overstates the amount of distinct commentary retrieved.
         "level2Coverage": _level2_coverage(records),
         "receptionSummary": _reception_summary(records),
+        # the honest answer to "do we have all of this": 51 sub-disciplines, bucketed
+        "disciplineMap": _discipline_coverage(records, qiraat_store_verses=_qiraat_count()),
         "nullSummary": _null_summary(records),
         "wordProfileSummary": _word_summary(records),
         "quantumSummary": _quantum_summary(records),

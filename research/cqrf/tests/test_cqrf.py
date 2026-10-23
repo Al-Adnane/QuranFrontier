@@ -29,22 +29,31 @@ def test_sigma28_normalization_folds_variants():
 
 
 def test_pinned_dagger_alif_convention():
-    # THE reconciled convention: 2:2 is 26 letters / Abjad 2220 (dagger alif stripped)
-    assert count_letters_sigma28(V22) == 26
-    assert calculate_abjad(V22)[0] == 2220
-    # opt-in counting of the dagger alif gives 28 / 2222 -- available, not default
-    assert count_letters_sigma28(V22, ) == 26
+    """CORRECTED (v1.2): the dagger alif is a REAL LETTER and is counted.
+
+    v1.1 pinned 26 letters / Abjad 2220 by stripping U+0670 as a "combining mark". That
+    was wrong (Ansari, 2026-10-12; rasm al-muṣḥaf): the dagger is how the Uthmani rasm
+    writes a genuine alif. The old rule deleted a real letter from 4,367 of 6,236 verses.
+    """
+    assert count_letters_sigma28(V22) == 28
+    assert calculate_abjad(V22)[0] == 2222
+    # the superseded v1.1 figures remain reproducible, explicitly, for comparison only
+    assert count_letters_sigma28(V22, strip_dagger_alif=True) == 26
+    assert calculate_abjad(V22.replace("\u0670", ""))[0] == 2220
+    # and the two orthographies of the same word now agree
+    from research.cqrf.core.normalizer import normalize_sigma28 as _nu
+    assert _nu("ٱلْكِتَـٰبُ") == _nu("الكتاب")
 
 
 def test_char_count_is_not_letter_count():
     # letters and all-non-whitespace chars are different metrics, reported separately
     assert count_chars_uthmani(V22) == 54
-    assert count_letters_sigma28(V22) == 26
+    assert count_letters_sigma28(V22) == 28
 
 
 def test_abjad_known_values():
     assert calculate_abjad("الم")[0] == 71          # 2:1
-    assert calculate_abjad(V25)[0] == 896           # 2:5
+    assert calculate_abjad(V25)[0] == 899           # 2:5 (v1.2: dagger alifs counted)
 
 
 def test_guardrail_blocks_forbidden_keys():

@@ -7,6 +7,21 @@ purpose of the arrangement.
 
 Nothing here interprets. No map in this file touches meaning, *ḥukm*, or spiritual state.
 
+## Why this is an auxiliary layer, in the Qur'ān's own words
+
+The model is a concordance and indexing aid, and the tradition's own reasons for saying a
+computational layer cannot stand in the place of meaning are textual. Adopted 2026-10-23 from
+a review of the model's epistemological framing:
+
+| verse | what it says about a closed system |
+|---|---|
+| **18:109** | "If the ocean were ink for the words of my Lord, it would run out before the words were finished" — the meaning is not exhaustible by enumeration. |
+| **6:59** | "With Him are the keys of the unseen; none knows them except Him" — the unseen is not a computable field. |
+| **17:88** | "If mankind and the jinn gathered to produce the like of this Qur'ān, they could not" — inimitability is not a metric this layer may score. |
+
+These three are why Level 4 is last, narrowed, and labelled auxiliary, and why the forbidden
+keys in `core/guardrails.py` exist as enforcement rather than advice.
+
 ---
 
 ## 1. The maps

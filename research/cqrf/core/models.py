@@ -91,6 +91,10 @@ class ClassicalTafsirReference:
     # span is NOT verse-specific and the locator must say so.
     attributed_to: Optional[str] = None
     verse_specific: bool = True
+    # which register of reading this citation belongs to (hermeneutics.REGISTERS).
+    # Retrieved tafsīr is ẓāhir by default — the apparent, evidence-bound meaning — and
+    # saying so is the point: the framework reads in one register and now declares it.
+    register: str = "zahir"
 
     def __post_init__(self) -> None:
         if self.naskh_status not in _NASKH:
@@ -126,6 +130,7 @@ class ClassicalTafsirReference:
             "discipline": self.discipline,
             "attributedTo": self.attributed_to,
             "verseSpecific": self.verse_specific,
+            "register": self.register,
         }
 
 
@@ -255,6 +260,27 @@ class CQRFVerseRecord:
                 # Dalālah is per-claim, not per-verse (Ansari, 2026-10-08). Empty
                 # until a claim carries a school and a named classical source.
                 "dalalahClaims": self.dalalah_claims,
+                # THE HERMENEUTIC DECLARATION. The four levels are epistemic, not
+                # hermeneutic; the framework reads in the ẓāhir register and says so.
+                "hermeneuticRegister": {
+                    "readingIn": "zahir",
+                    "registerClaims": [],
+                    "registersCovered": ["zahir"],
+                    "registersAbsent": ["tawil", "ishara", "lataif", "haqaiq", "tafwid"],
+                    "declaration": ("This record reads ẓāhir — the apparent, evidence-bound "
+                                    "meaning — and cites only works that read there. "
+                                    "ishāra/laṭāʾif/ḥaqāʾiq are contested registers and are "
+                                    "not represented; taʾwīl requires cited evidence and is "
+                                    "recorded only where one is given; tafwīḍ is catalogued "
+                                    "in the Ω positions, never resolved."),
+                    "blockedConstruct": {
+                        "construct": ("each verse has a ẓahr and a baṭn to seven baṭns"),
+                        "status": "weak / inauthentic",
+                        "why": ("al-Suyūṭī noted the chains; Ibn Taymiyyah rejected the "
+                                "numerical claim while affirming the Qur'an's depth. "
+                                "Not modelled as structure."),
+                    },
+                },
                 "dalalahNote": ("qat'i/dhanni al-dalalah is a property of a specific "
                                 "dalīl for a specific ḥukm, not of a verse as a whole; it "
                                 "may differ within one verse. A blanket per-verse label "

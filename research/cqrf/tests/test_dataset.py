@@ -88,7 +88,8 @@ def test_build_is_reproducible(doc):
 def test_known_values_in_dataset(doc):
     by = {r["verseKey"]: r for r in doc["records"]}
     m22 = by["2:2"]["level4_auxiliaryMetrics"]
-    assert m22["letterCount_sigma28"] == 26 and m22["abjadValue"]["total"] == 2220
+    # v1.2: dagger alifs are counted, so 2:2 is 28 letters / 2222 (was 26 / 2220)
+    assert m22["letterCount_sigma28"] == 28 and m22["abjadValue"]["total"] == 2222
     m21 = by["2:1"]["level4_auxiliaryMetrics"]
     assert m21["abjadValue"]["total"] == 71
     # 2:9 carries documented variants; 2:2 carries none consulted, so every

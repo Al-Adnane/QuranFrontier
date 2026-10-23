@@ -1,9 +1,33 @@
 """Root conftest.py — adds project root to sys.path for all test modules."""
+import os
 import sys
+import sysconfig
 from pathlib import Path
 
 root_dir = Path(__file__).resolve().parent
 sys.path.insert(0, str(root_dir))
+
+# ---------------------------------------------------------------------------
+# De-shadow the standard-library `math` module.
+#
+# The repository has a package at `research/math/`. With `research/` on sys.path —
+# which it must be, to import `research.cqrf` — `import math` resolves to that package
+# instead of the stdlib, and then `import random` dies with
+# "cannot import name 'log' from 'math'". Under pytest this is *usually* masked because
+# pytest imports `math` first, but any test that imports `research.math` first (or any
+# direct script) fails. Loading the real module once, here, makes the shadow unreachable
+# for the whole session. Renaming the package would be cleaner but 123 absolute imports
+# depend on the current name.
+# ---------------------------------------------------------------------------
+if not hasattr(sys.modules.get("math"), "log"):
+    sys.modules.pop("math", None)
+    _dynload = os.path.join(sysconfig.get_paths()["stdlib"], "lib-dynload")
+    if os.path.isdir(_dynload):
+        sys.path.insert(0, _dynload)
+        try:
+            import math as _stdlib_math  # noqa: F401
+        finally:
+            sys.path.remove(_dynload)
 
 
 
