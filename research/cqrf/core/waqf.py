@@ -26,10 +26,14 @@ inventing 97.7% of the labels. This module therefore records:
 and never infers a tier from the position. Ansari (2026-10-23, claim W1) notes that al-Dānī
 sets out grammatical and semantic criteria by which a qualified reader determines the tier,
 so a tier is not only transmitted. Applying those criteria is that reader's judgement, and
-this index does not make it. It records a tier where a source states one. Closing the tier
-layer needs a waqf monograph
-(al-Naḥḥās, al-Qashʿ wa-l-Iʾtināf; or al-Ushmūnī, Manār al-Hudā) — neither of which is on
-tafsir.app, as checked 2026-10-22.
+this index does not make it. It records a tier where a source states one.
+
+The tiers now come from a monograph (corrected 2026-10-23; see `core/waqf_tiers.py`):
+al-Sarrāj al-Iṣbahānī (d. 524), *Manāzil al-Qurʾān fī al-Wuqūf*, turath.io book 30187. Read
+in full on 2026-10-24, it resolves **6,315 pauses at 3,739 verses**, each with its printed
+page (`data/waqf_tiers_snapshot.json`). The work's tiers are تمام · تام · كاف · حسن · سنة,
+which is the monograph's own taxonomy, not al-Dānī's. Al-Naḥḥās and al-Ushmūnī remain
+unheld.
 """
 from __future__ import annotations
 
@@ -124,18 +128,37 @@ def coverage(db: Path = DB, *, include_monograph: bool = False) -> Dict[str, Any
         "closer": "al-Naḥḥās, al-Qashʿ wa-l-Iʾtināf — or al-Ushmūnī, Manār al-Hudā",
     }
     if include_monograph:
-        # Corrected 2026-10-23: a monograph IS available — Turath book 30187,
-        # Manāzil al-Qurʾān fī al-Wuqūf — and it labels each pause with a tier.
-        # Saying "no source exists" was a search failure.
-        from . import waqf_tiers as WT
-        mono = WT.collect()
-        out["monograph"] = {
-            "work": WT.WORK, "author": WT.AUTHOR, "turathBookId": WT.WORK_ID,
-            "resolved": mono["resolved"], "ambiguous": mono["ambiguous"],
-            "notFound": mono["notFound"], "tierCounts": mono["tierCounts"],
-        }
-        out["withTier"] += mono["resolved"]
-        out["tierDerivable"] = mono["resolved"] > 0
-        out["reason"] = ("tiers now come from the monograph with its printed page; the "
-                         "tajwīd notes supply pause positions, the monograph supplies the tier")
+        # Read the SNAPSHOT, not the search. `waqf_tiers.collect()` queries Turath and
+        # returned 903, 347 and 6,315 distinct verses on three consecutive runs — the
+        # same query, different subsets, because the search endpoint varies and its
+        # `page` parameter does not paginate. `collect_full` reads the whole edition in
+        # one request and writes data/waqf_tiers_snapshot.json, so the figure is stable
+        # and reproducible. Corrected 2026-10-24.
+        import json
+        from pathlib import Path
+        snap = Path(__file__).resolve().parents[1] / "data" / "waqf_tiers_snapshot.json"
+        if snap.is_file():
+            d = json.loads(snap.read_text(encoding="utf-8"))
+            out["monograph"] = {
+                "work": d.get("work"), "author": d.get("author"),
+                "bookPages": d.get("bookPages"),
+                "resolvedEntries": d["resolved"],
+                "ambiguous": d["ambiguous"], "notFound": d["notFound"],
+                "entriesRead": d.get("entriesRead"),
+                "tierCounts": d.get("tierCounts"),
+                "distinctVerses": d.get("versesWithTier"),
+                "surahs": d.get("surahsWithTier"),
+                "attributedToNamedAuthorities": d.get("attributedToNamedAuthorities"),
+                "snapshot": snap.name,
+                "collectedAt": d.get("collectedAt"),
+            }
+            out["tierDerivable"] = True
+            out["tierRetrievalIsDeterministic"] = True
+            out["reason"] = ("tiers read from the whole edition and pinned in "
+                             "waqf_tiers_snapshot.json; reproducible, unlike the search "
+                             "reader, which returned a different subset each run")
+        else:
+            out["monograph"] = {"status": "snapshot_missing",
+                               "command": "python3 -m research.cqrf.tools.waqf_tiers"}
+            out["tierDerivable"] = False
     return out

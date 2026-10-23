@@ -96,3 +96,22 @@ def test_store_manifest_names_how_to_obtain_every_store():
     assert {"tafsircenter_db", "tafsir_app", "tafsir_app_json"} <= ids
     for s in m["stores"]:
         assert s["obtain"] and (s["digest"] or not s["present"])
+
+
+# ---- the waqf layer is described one way everywhere ----------------------------------------
+def test_waqf_layer_is_described_consistently():
+    """The tiers come from al-Sarrāj's monograph and the marks from the printed muṣḥaf.
+    No document or module may still call the tiers unheld, and the figures they quote
+    must be the snapshot's."""
+    snap = json.loads((DATA / "waqf_tiers_snapshot.json").read_text("utf-8"))
+    n = f"{snap['resolved']:,}"
+    root = DATA.parent
+    itqan = {x["n"]: x for x in frameworks.catalogue()["itqan"]}
+    assert "waqf_tiers" in itqan[28]["by"] and n in itqan[28]["by"]
+    for doc in ("STATE_OF_THE_ART.md", "FRAMEWORKS.md"):
+        text = (root / doc).read_text("utf-8")
+        assert n in text, doc
+        assert "four tiers are still unheld" not in text, doc
+        assert "the one layer that remains underivable." not in text.replace("\n", " ") \
+            or "search failure" in text, doc
+    assert "remain unheld (core/waqf.py)" not in (root / "core" / "waqf_marks.py").read_text("utf-8")

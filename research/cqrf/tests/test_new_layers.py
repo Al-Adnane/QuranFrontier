@@ -92,11 +92,20 @@ def test_the_no_naskh_chapter_is_not_counted_as_naskh():
     assert a["supported"] == a["byGrade"]["confirmed"] < a["records"]
 
 
-def test_measured_naskh_counts_only_supported_records():
+def test_measured_naskh_counts_verses_once_across_works():
+    """A verse counts once if either work supplies a determination.
+
+    This assertion used to read `confirmed + makkiIdahVerses` — adding rows to spans, two
+    different units, and double-counting the verses both works discuss. Makkī's rows are
+    now parsed (core/naskh_makki.py), so the figure is the union of verse keys.
+    """
     from research.cqrf.core import discipline_map as dm
     s = dm.measured_state()
     d = s["detail"]["naskh"]
-    assert s["evidence"]["naskh"] == d["ibnHazmByGrade"]["confirmed"] + d["makkiIdahVerses"]
+    counted = s["evidence"]["naskh"]
+    assert counted > d["ibnHazmByGrade"]["confirmed"], "Makki must add verses"
+    assert counted <= d["ibnHazmByGrade"]["confirmed"] + d["makkiIdahVerses"], \
+        "the union can never exceed the sum"
 
 
 # ---- waqf marks of the printed muṣḥaf -------------------------------------------------

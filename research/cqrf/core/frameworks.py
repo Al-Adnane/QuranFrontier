@@ -109,7 +109,7 @@ STATUS: List[Tuple[str, str, str]] = [
     ("العالي والنازل", "absent", "asānīd of the qirāʾāt not held"),
     ("المتواتر والمشهور", "partial", "the ten readings held (qeraat_info); shādhdh readings not held"),
     ("المدرج", "absent", "not held"),
-    ("الوقف والابتداء", "partial", "core/waqf_marks.py — the printed muṣḥaf's six marks at 4,359 places (sourced); al-Dānī's four tiers absent"),
+    ("الوقف والابتداء", "partial", "core/waqf_marks.py — the printed muṣḥaf's six marks at 4,359 places; core/waqf_tiers.py — al-Sarrāj, Manāzil al-Qurʾān fī al-Wuqūf, read in full: 6,315 pauses at 3,739 verses"),
     ("الموصول لفظا", "absent", "not held"),
     ("الإمالة والفتح", "held", "qeraat_info (uṣūl) → core/record_layers.riwayat"),
     ("الإدغام والإظهار", "held", "qeraat_info + ayah_content_tajweed"),

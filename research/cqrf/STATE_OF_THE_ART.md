@@ -138,7 +138,55 @@ spelling. It confirms **6 of 491**. The quotations themselves are destroyed in t
 (`#قد الله لم رز [۱۱]` for *qad aḥsana Allāhu lahu rizqā*), so no matcher closes this. A
 cleaner edition is needed.
 
-## 7. Waqf — the printed muṣḥaf's marks held; al-Dānī's tiers still not
+## 7. Waqf — two sourced taxonomies: a monograph's tiers and the printed muṣḥaf's marks
+
+**Tiers from a monograph, read in full** (`core/waqf_tiers.collect_full`, snapshot
+`data/waqf_tiers_snapshot.json`). The work is al-Sarrāj al-Iṣbahānī, known as al-Ikhshīdh
+(d. 524), *Manāzil al-Qurʾān fī al-Wuqūf*, ed. Huwaydā al-Khaṭīb (Umm al-Qurā doctoral
+thesis), 1,072 pages. It comes from turath.io in one request as the whole edition, and is
+stored as `research/data/turath/30187.json`, hashed in `STORES.json`.
+
+How a pause is read:
+- The main text of every page is parsed. The editor's footnotes are stripped first, because
+  they give *other* works' tiers.
+- A "[n]-" sets the verse for every quoted pause until the next one.
+- Each page is narrowed to one or two sūrahs by the edition's own sūrah headings.
+- A pause counts only if its words occur in exactly one candidate verse.
+
+| | |
+|---|---|
+| tier-labelled pauses read | 6,614 |
+| resolved to one verse | **6,315** |
+| distinct verses with a tier | **3,739 (60.0%)** in 109 sūrahs |
+| ambiguous (refused) · not found | 108 · 191 |
+| tiers | سنة 2,247 · كاف 1,955 · حسن 1,149 · تمام 557 · تام 400 · قبيح 5 · صالح 2 |
+| attributed by the book to a named reader or work | 838 (e.g. "تام عند أبي حاتم") |
+| "مثله" (same tier as the previous pause) | 332 |
+
+Both attributions and "مثله" are kept on each row, so a tier al-Sarrāj *reports* from Abū
+Ḥātim or al-Akhfash is never presented as his own verdict. The five sūrahs with no tier
+(100, 103, 110, 113, 114) have none in the book: it gives them only "وقف عند بعضهم" or
+general remarks.
+
+**Cross-check.** The earlier search-based run read 1,643 rows. The full read agrees with it
+on 1,631, disagrees on **0**, and leaves 12 unresolved rather than guess.
+
+Reading the whole book also exposed three defects in the search reader. It kept only the
+first pause on each "[n]" line. It rejected كافيان and كافي. It mistook printed-page
+positions, because the heading index counts page IDs, offset by four.
+
+**The footnotes are a waqf concordance**, not yet extracted. The editor gives other works'
+tiers with page references. Counted mentions: al-Hamadhānī 2,543 · al-ʿUmānī 1,670 ·
+al-Naḥḥās 988 · al-Dānī 760 · Ibn al-Anbārī 384 · al-Ushmūnī 115 · al-Naqzāwī 48 ·
+al-Sajāwandī 29. So al-Dānī's *Muktafā* tiers are on disk, inside this edition's footnotes.
+
+These are this monograph's tiers (سنة، كاف، حسن، تمام، تام), not al-Dānī's.
+
+Correction: the morning assessment called this layer "the one that remains underivable".
+That was a search failure. The work was on turath.io all along; another process working in
+this repository found it.
+
+**Marks of the printed muṣḥaf.**
 
 `core/waqf_marks.py`: the six pause marks of the printed muṣḥaf are in the Uthmānic text
 itself, **4,359 marks at 2,637 verses**: jāʾiz 1,972 · waṣl awlā 1,682 · waqf awlā 603 ·
@@ -148,9 +196,8 @@ out of the text: 6:36 and 36:76 are lāzim, 16:32 is mamnūʿ, 2:2 is a muʿāna
 ansari.chat glossed م as "continuation preferable" twice. That contradicts the printed
 sources, and the sources are followed.
 
-This is a **different taxonomy** from al-Dānī's tāmm/kāfī/ḥasan/qabīḥ, and it is labelled
-as such. Those four tiers are still unheld (`core/waqf.py`, `tierDerivable: false`), since
-no waqf monograph is on disk.
+This is a **different taxonomy** from the monograph's tiers, and it is labelled as such. The
+two are not merged: a mark and a tier at the same place are two sources, not one fact.
 
 ## 8. Knowledge layers: 16 of 16 with evidence
 
@@ -201,11 +248,13 @@ alif counted.
 
 | | |
 |---|---|
-| Core modules | 50 (+7 today: fawasil, tawjih, mutashabih, usul_signals, naskh_audit, layers, jsonld) |
-| Agent modules | 6 |
-| Tools | 26 (+ `fetch_tafsir_app_json`, `cqrf_cli`) |
-| Test files | 28 in `research/cqrf/tests` + the classical suite |
-| Tests | **461 passed, 3 skipped**, 3 min, fully offline (was 420 this morning) |
+| Core modules | 59 |
+| Agent modules | 5 |
+| Tools | 30 |
+| Interface (API, GraphQL, view) | 10 files |
+| Test files | 37 (32 `research/cqrf/tests` + 5 classical) |
+| Documents | 15 |
+| Tests | **477 passed, 3 skipped** in 136 s, fully offline |
 | Lean | 8 files, 53 declarations |
 
 ```
@@ -272,7 +321,7 @@ in part, lacks 22, and treats 5 as practices no index can hold.
 (`core/arabic.py`); `cqrf verse 2:183 --ar` and `--html` give an Arabic summary and a
 right-to-left page, also served at `/verses/{s}:{a}.html`.
 
-**Reproducibility:** `data/STORES.json` records the SHA-256 of all 1,382 store files and how
+**Reproducibility:** `data/STORES.json` records the SHA-256 of all 1,383 store files and how
 to obtain each store. `--verify` checks a local copy. The tafsircenter database's credited
 origin did not resolve and is recorded as such. The live-network test now runs offline.
 
@@ -287,11 +336,24 @@ JSON-LD.
 **Thin:** wujūh and amthāl (OCR-destroyed quotations, 16 amthāl records); naskh beyond the
 26 confirmed Ibn Ḥazm rows and Makkī's 189 verses; tawjīh for 4,107 variant verses; the Qāmūs.
 
-**Absent:** al-Dānī's four waqf tiers (the printed muṣḥaf's six marks are held), a structured
+**Absent:** waqf tiers at the 2,497 verses where al-Sarrāj gives none, and the other
+authorities' tiers as a structured layer (al-Dānī, al-Naḥḥās, Ibn al-Anbārī, al-Ushmūnī and
+others are cited in the edition's footnotes but not yet extracted), a structured
 source for *why* mutashābih verses differ, graded ḥadīth (pending the Kalimat request in
 `ACCESS_REQUESTS.md`), and the 22 anwāʿ of al-Itqān listed as absent in `FRAMEWORKS.md`. Of
 those, the ones a source would close are Ibn al-Qayyim's *al-Tibyān fī Aqsām al-Qurʾān*,
 the mubhamāt and mushkil works, and the ṭabaqāt of the qurrāʾ and mufassirūn.
+
+**Two entries in this list were stale and are corrected (2026-10-24):**
+
+- *"a structured source for why mutashābih verses differ"* — the source exists: turath.io
+  **book 935, _Tawjīh al-Mutashābih al-Lafẓī_**, whose entries name the pair and the reason
+  ("المسألة الثامنة: الفرق بين ﴿فَادَّارَأْتُمْ فِيهَا﴾ و﴿اضْرِبُوهُ﴾، متشابه بتذكير الضمير
+  وتأنيثه"), and **book 1340, al-Khaṭīb al-Iskāfī's _Durrat al-Tanzīl_**. Both sit
+  unparsed; the gap is a parsing job, not a missing source.
+- *"graded ḥadīth, pending the Kalimat request"* — nothing is pending. The Kalimat key is
+  configured and returns grades now (Bukhari 5020 صحيح, Bukhari 4931 صحيح, AbuDaud 1319
+  ضعيف), and `ansari_live` / `hadith_ref` verify against the cached collections.
 
 **Open discrepancy:** al-Dānī's parsed grand totals match Kūfī, Baṣrī and Madanī II exactly.
 They fall short of the commonly cited Madanī I (−2), Makkī (−2) and Shāmī (−1). Five
@@ -300,3 +362,122 @@ splits Shāmī into Dimashqī and Ḥimṣī. Both are recorded, neither forced.
 
 **Not claimed:** completeness. The Qur'ān is not exhaustible by enumeration (18:109), and no
 index holds ijmāʿ, application, or spiritual reading.
+
+## 15. Scan of 2026-10-24 — what checking the whole thing changed
+
+1. **`waqf.coverage()` was reading the flaky search, not the snapshot.** Its
+   `include_monograph` branch called `waqf_tiers.collect()`, which queries turath.io and
+   returned **903, 347 and 6,315 distinct verses on three consecutive runs** for the same
+   query. The coverage report now reads `data/waqf_tiers_snapshot.json`, which
+   `collect_full()` writes from one whole-edition request, and reports
+   `tierRetrievalIsDeterministic: true`. The monograph figures — 6,315 pauses resolved,
+   **3,739 distinct verses in 109 sūrahs**, 838 tiers attributed to named authorities —
+   are unchanged; what changed is that they are now reproducible.
+2. **A field summed two different units.** Adding the monograph's verses to the tajwīd
+   statement count produced `withTier: 6339`, a figure that looked like whole-Qur'ān
+   coverage and meant nothing. The tajwīd count is now reported alone (24 of 1,032) beside
+   the monograph's own block.
+3. **`ahkam` named three works and reported one work's count.** 6,232 was `max()` —
+   al-Qurṭubī alone — while al-Jaṣṣāṣ covers 972 verses and Ibn al-ʿArabī 787. The label
+   gives the per-work figures.
+4. **A wrong glob made a source look unusable.** The first waqf run read 851 entries and
+   resolved zero because `parents[2]` pointed one directory too high. Same failure mode as
+   the earlier "al-Dānī is absent" and "no mutashābih source" conclusions.
+5. **Two tests failed for reasons unrelated to what they assert**: unseeded MCTS (1 seed in
+   20 wrong at 10 iterations) and a report test that reached the network. Both fixed at the
+   cause; the suite went from 842 s to 217 s.
+
+**Method note.** Five times now a "the source does not exist" conclusion has turned out to
+be a failed search — al-Dānī in Turath, al-Biqāʿī's text, the lexicons by verse, the waqf
+monograph, and the mutashābih tawjīh. The lesson is recorded rather than repeated: before
+recording an absence, search the corpus by author and by book title variant, and check
+inside a specific book rather than across the corpus.
+
+## 16. The merged record, and what "every aspect" means (2026-10-24)
+
+`core/layers.py` now assembles **one record per verse** from local stores only. The four
+classical families, the waqf tiers and asbāb were added to it, so a single call returns
+text, tradition (17 works + aḥkām monographs + asbāb), the word sciences, the cited
+sciences and the computed layers.
+
+`layers.coverage()` reports the honest matrix — **verses carrying each aspect, out of 6,236**:
+
+| aspect | verses | unit | source |
+|---|---|---|---|
+| tafsīr | 6,236 | verse | 17 works |
+| iʿrāb · qirāʾāt · tajwīd | 6,236 each | verse | tafsir-centre |
+| waqf tiers | 3,739 | verse | al-Sarrāj |
+| usūlī form signals | 2,709 | verse | computed, verdict null |
+| waqf marks | 2,637 | verse | printed muṣḥaf, six marks |
+| tawjīh al-qirāʾāt | 1,426 | verse | notes + al-Kirmānī |
+| mutashābih | 821 | verse | computed from the text |
+| wujūh | 336 | verse | al-Dāmghānī |
+| asbāb al-nuzūl | 201 | verse | al-Wāḥidī |
+| naskh | 84 | verse | Ibn Ḥazm + Makkī |
+| amthāl | 16 | verse | ʿAlī Fikrī |
+| qiṣaṣ | 13 | verse | Ibn Kathīr |
+| fawāṣil | 0 | **sūrah** | al-Dānī, per sūrah |
+| lexicons | 0 | **root** | four lexicons, by root |
+
+**So: every layer is present in the algorithm; every aspect is not present at every verse.**
+415 verses carry at least one cited family. That is the shape of the tradition the sources
+give — al-Wāḥidī has a sabab for 201 verses, Ibn Ḥazm determines 84, ʿAlī Fikrī records 16
+parables — not a defect in the merge.
+
+Two aspects are counted in different units and **must not be read as per-verse coverage**:
+fawāṣil is a sūrah-level count, and the lexicons are keyed by root. Reporting them at 0
+"verse" coverage is correct; the surah-level and root-level data is in the same record.
+
+## 17. What the external packages actually taught, and what was added (2026-10-24)
+
+Three packages were reviewed (v1.1 prose, v7.0, v7.1). None was adopted: v7.1 still ships the
+`cli.py` syntax error, the `/home/workdir` path (which blocks even `import`) and the v1
+dagger-alif policy, and holds 1 of 16 layers. But each exposed something real.
+
+### 17.1 Makkī's *al-Īḍāḥ* is now parsed: 466 rows over 169 verses
+
+`core/naskh_makki.py`. The trigger was concrete: v7.1 asserted a determination for **2:240**,
+and our structured naskh family had no 2:240 row — while Makkī discusses 2:240 in our own
+store, as prose nobody parsed. We were under-covering our own holdings.
+
+The structural advantage is decisive. In the JSON store each span is keyed by the verse it
+comments on, so **the verse is the key and needs no resolution** — no ayah-number guessing, no
+ambiguity. And Makkī states the claim *and* the counter-claim.
+
+| | |
+|---|---|
+| spans read | 189 across 114 sūrah files |
+| statements kept | **466** |
+| distinct verses | **169** |
+| affirms · denies · affirms-then-corrects | 261 · 144 · 61 |
+| attributed to a named authority | 126 |
+| abrogating verse resolved | 83 |
+
+2:240 resolves to 2:234, affirmed — matching al-Suyūṭī's *al-Durr al-Manthūr* and Makkī's own
+wording. A row labelled `affirms_then_corrects` means Makkī reports a claim and then states the
+correct position as muḥkam; that distinction is kept rather than flattened.
+
+**Effect on the layer:** naskh was reported as 215 by adding 26 confirmed Ibn Ḥazm *rows* to
+189 Makkī *spans* — two units, with verses both discuss counted twice. It is now **169 distinct
+verses with a determination**, the union of the two works.
+
+### 17.2 One registry for every connector
+
+`core/sources.py`. Eight local stores and eight network connectors, each with what it provides,
+which layers it feeds, and its live status — so "do we have a source for X?" is a call, not a
+code read.
+
+```
+from research.cqrf.core import sources
+sources.health()            # local always; network declared unless network=True
+sources.by_layer("naskh")   # local: makki, families, json store · network: tafsir.app, turath
+```
+
+All eight local stores report present. Of the network connectors: Kalimat available, Ansari
+live, quran.com/tafsir.app/surahapp/Turath open, **Quran Foundation waiting on credentials**
+(and saying where to get them), **mcp.quran.ai refused with 403**. An absent connector always
+carries its reason — "no key", "not fetched", "403" — never an empty success.
+
+**A bug this found:** the first version counted files one level deep, so the three nested
+stores (`alrazi/001.json`) were reported "empty" while holding 912 and 460 files. Recursive
+counting fixed it; a test pins it.

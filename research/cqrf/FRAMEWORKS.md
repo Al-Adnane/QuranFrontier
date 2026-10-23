@@ -16,6 +16,11 @@ Read from the printed editions through turath.io, not from memory. ansari.chat w
 | لا يحمله فهرس (not_indexable) | 5 |
 | محسوب بلا حكم (computed) | 4 |
 
+**الوقف والابتداء (النوع ٢٨)** is held in two sourced taxonomies, kept apart:
+- the tiers of al-Sarrāj's *Manāzil al-Qurʾān fī al-Wuqūf* (d. 524; turath.io book 30187) read in full: **6,315 pauses at 3,739 verses** (`core/waqf_tiers.py`, `data/waqf_tiers_snapshot.json`);
+- the printed muṣḥaf's six pause marks at **4,359 places** in 2,637 verses, with meanings from printed works (`core/waqf_marks.py`).
+It stays *partial*: 2,497 verses have no tier in the book, and the other authorities cited in its footnotes (al-Dānī, al-Naḥḥās, al-Ushmūnī…) are not yet extracted.
+
 | # | النوع | ج/ص | الحالة | المصدر أو ما يسدّه |
 |---|---|---|---|---|
 | 1 | في معرفة المكي والمدني | 1/36 | محفوظ بمصدر | chapters.json revelationPlace (sūrah level); verse-level exceptions not held |
@@ -45,7 +50,7 @@ Read from the printed editions through turath.io, not from memory. ansari.chat w
 | 25 | معرفة المتواتر والمشهور والآحاد والشاذ والموضوع والمدرج | 1/258 | جزئي | the ten readings held (qeraat_info); shādhdh readings not held |
 | 26 | معرفة المتواتر والمشهور والآحاد والشاذ والموضوع والمدرج | 1/258 | جزئي | the ten readings held (qeraat_info); shādhdh readings not held |
 | 27 | معرفة المتواتر والمشهور والآحاد والشاذ والموضوع والمدرج | 1/258 | جزئي | the ten readings held (qeraat_info); shādhdh readings not held |
-| 28 | في معرفة الوقف والابتداء | 1/282 | جزئي | core/waqf_marks.py — the printed muṣḥaf's six marks at 4,359 places (sourced); al-Dānī's four tiers absent |
+| 28 | في معرفة الوقف والابتداء | 1/282 | جزئي | core/waqf_marks.py — the printed muṣḥaf's six marks at 4,359 places; core/waqf_tiers.py — al-Sarrāj, Manāzil al-Qurʾān fī al-Wuqūf, read in full: 6,315 pauses at 3,739 verses |
 | 29 | في بيان الموصول لفظا المفصول معنى | 1/309 | غير محفوظ | not held |
 | 30 | في الإمالة والفتح وما بينهما | 1/313 | محفوظ بمصدر | qeraat_info (uṣūl) → core/record_layers.riwayat |
 | 31 | في الإدغام والإظهار والإخفاء والإقلاب | 1/323 | محفوظ بمصدر | qeraat_info + ayah_content_tajweed |

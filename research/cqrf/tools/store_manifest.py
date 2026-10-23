@@ -38,6 +38,10 @@ STORES: List[Dict[str, Any]] = [
     {"id": "tafsir_app_json", "path": "research/data/tafsir_app_json",
      "obtain": "python3 -m research.cqrf.tools.fetch_tafsir_app_json",
      "feeds": "al-Jaṣṣāṣ, Ibn al-ʿArabī, Makkī, al-Kirmānī, four lexicons"},
+    {"id": "turath_books", "path": "research/data/turath",
+     "obtain": "python3 -c 'from research.cqrf.core import waqf_tiers; waqf_tiers.fetch_book()' "
+               "(files.turath.io/books-v3/30187.json, one request)",
+     "feeds": "waqf tiers from al-Sarrāj, Manāzil al-Qurʾān fī al-Wuqūf"},
     {"id": "classical_scans", "path": "data/quran/corpus_extraction/classical/sources/cache",
      "obtain": "python3 -m data.quran.corpus_extraction.classical.build_corpus --all "
                "(downloads the Internet Archive items named in sources/editions.json)",

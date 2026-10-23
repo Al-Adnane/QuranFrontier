@@ -523,14 +523,16 @@ qirāʾāt, tafsīr and absent rows were superseded the moment the stores were r
 | citations made (out) | measure | 986 | 15.8% | cross-reference graph |
 | a specific sabab | boolean | 201 | 3.2% | ayah_content_nozool |
 | wujūh · amthāl (confirmed) | boolean | 2 · 1 | — | OCR-damaged editions; number-only rows not counted |
-| **waqf tier · ḥadīth (graded) · iʿjāz · aqsām** | **absent** | — | — | named |
+| waqf tier (monograph) | categorical | 3,739 | 60.0% | al-Sarrāj, Manāzil al-Qurʾān fī al-Wuqūf (read in full; 6,315 pauses) |
+| waqf mark (printed muṣḥaf) | categorical | 2,637 | 42.3% | the text's six pause marks; meanings from printed works |
+| **ḥadīth (graded) · iʿjāz · aqsām** | **absent** | — | — | named |
 
 **The naskh row follows guidance obtained from ansari.chat (2026-10-23).** A verse that a
 naskh work discusses is recorded as *discussed*, not as *mansūkh*, because those works also
 discuss verses in order to reject a claim of abrogation. Q 2:106 is the verse that speaks
 about naskh, not an abrogated verse.
 
-**In the v1.1 build: 18 dimensions declared, 12 with data, 6 named absent.** Now: four
+**In the v1.1 build: 18 dimensions declared, 12 with data, 6 named absent.** Now: three
 named absent. An absent dimension is *named
 with its reason*, never zero-filled — a zero would read as "measured, and nothing there",
 which is a different and unsupported claim.

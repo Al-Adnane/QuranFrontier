@@ -1,7 +1,9 @@
 """علامات الوقف — the pause marks of the printed muṣḥaf, classified from printed sources.
 
-`core/waqf.py` refuses al-Dānī's four tiers (tāmm, kāfī, ḥasan, qabīḥ) because no waqf
-monograph is on disk. A second, different taxonomy *is* on disk, inside the text itself:
+The waqf layer has two sourced taxonomies, and they are kept apart. One is the tiers of a
+monograph, al-Sarrāj's *Manāzil al-Qurʾān fī al-Wuqūf*, read in full: 6,315 pauses at
+3,739 verses (`core/waqf_tiers.py`). The other
+is in the text itself:
 the six pause marks of the modern printed muṣḥaf (the Madinah muṣḥaf of the King Fahd
 Complex and the Egyptian editions before it), carried in the Uthmānic text as Unicode
 U+06D6–U+06DB. They are an editorial system of a recognised authority. They are not
@@ -96,5 +98,5 @@ def coverage() -> Dict[str, Any]:
         c.update(m["id"] for m in ms)
     return {"system": SYSTEM, "marks": sum(c.values()), "versesWithAMark": verses,
             "byCategory": dict(c), "sources": SOURCES,
-            "note": ("the printed muṣḥaf's six-mark system; not al-Dānī's four tiers, which "
-                     "remain unheld (core/waqf.py)")}
+            "note": ("the printed muṣḥaf's six-mark system; the monograph's tiers are a "
+                     "separate taxonomy (core/waqf_tiers.py)")}

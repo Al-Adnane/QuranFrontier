@@ -309,13 +309,32 @@ def measured_state() -> Dict[str, Any]:
     from research.cqrf.core import naskh_audit as _na
     naudit = _na.audit()
     ahkam = (6232 if appSpans else 0, len(jverses["aljasas"]), len(jverses["ahkam-ibn-alarabee"]))
+    # Naskh: a verse counts once if EITHER work supplies a determination. Summing the
+    # confirmed Ibn Hazm rows and the Makki span count added unlike units (rows + spans)
+    # and double-counted verses both discuss.
+    naskh_verses = set()
+    _mk = root / "research" / "cqrf" / "data" / "naskh_makki.json"
+    if _mk.is_file():
+        try:
+            for r in json.loads(_mk.read_text(encoding="utf-8")).get("data") or []:
+                naskh_verses.add(r["verseKey"])
+        except (OSError, ValueError):
+            pass
+    if corpus.is_file():
+        try:
+            for r in json.loads(corpus.read_text(encoding="utf-8")).get("records") or []:
+                if (r.get("family") == "naskh"
+                        and r.get("citationStatus") in ("confirmed", "quotation_confirmed")):
+                    naskh_verses.add(r.get("verseKey"))
+        except (OSError, ValueError):
+            pass
 
     layer = {
         "tafsir (5 local + 8 tafsir.app + 4 quran.com)": counts.get("tafsirWorks", 0) + appSpans,
         "asbab al-nuzul": counts.get("asbab", 0),
         # Ibn Ḥazm rows count only where the quoted verse confirms them (core/naskh_audit):
         # 68 of 94 are number-only or contradicted by their own wording.
-        "naskh": naudit["supported"] + len(jverses["eedah-naskh-mansukh"]),
+        "naskh": len(naskh_verses) if naskh_verses else naudit["supported"],
         "wujuh wa-nazair": fam.get("wujuh", 0),
         "amthal": fam.get("amthal", 0),
         "qisas": fam.get("qisas", 0),

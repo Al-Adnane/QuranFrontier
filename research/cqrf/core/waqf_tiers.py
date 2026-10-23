@@ -177,8 +177,225 @@ def collect(*, queries: Optional[List[str]] = None, per_query: int = 40,
         "ambiguous": sum(1 for r in rows if r["resolution"] == "ambiguous"),
         "notFound": sum(1 for r in rows if r["resolution"] == "not_found"),
         "versesWithTier": len(by_verse),
+        # entries and verses are different units: one verse can carry several labelled
+        # pauses, so `resolved` can exceed `versesWithTier`. Report both.
+        "tiersPerVerse": round(len(resolved) / len(by_verse), 2) if by_verse else 0,
         "tierCounts": {t: sum(1 for r in resolved if r["tier"] == t) for t in TIERS},
         "rows": resolved,
         "note": ("tiers come from the monograph, with its printed page. A pause whose verse "
                  "is not uniquely identified is reported as ambiguous, never assigned."),
+    }
+
+
+# ═════════════════════════════════════════════════════════════════════════════════════════
+# The whole book (added 2026-10-24)
+#
+# `collect()` above reads search fragments, so it sees only what a query returns: 1,643
+# verses from 693 of 1,072 pages. It also had two defects that a full read exposes:
+#
+#   1. Each line "[n]- ﴿…﴾ كاف، ﴿…﴾ حسن، ﴿…﴾ تمام" lists SEVERAL pauses of verse n. The
+#      numbered regex took only the first; the rest came back with no number and were
+#      dropped.
+#   2. The editor's footnotes give OTHER authorities' tiers ("كاف عند الداني … المكتفى
+#      ص ٧٢"). A fragment search cannot tell footnote from text, so some of those could be
+#      attributed to al-Sarrāj.
+#
+# `collect_full()` reads every page of the edition from turath.io's book file (one
+# request; stored locally) and fixes both. It strips each page's footnotes
+# ("_________" and below) before parsing, and carries the verse number to every quote
+# until the next "[n]". It also narrows each page to its sūrah from the edition's own
+# headings, so a pause is resolved within one or two sūrahs, not the whole Qurʾān.
+# ═════════════════════════════════════════════════════════════════════════════════════════
+import urllib.request
+
+BOOK_URL = f"https://files.turath.io/books-v3/{WORK_ID}.json"
+STORE = Path(__file__).resolve().parents[2] / "data" / "turath" / f"{WORK_ID}.json"
+
+#: heading spellings in the edition → sūrah number (only where they differ from chapters.json)
+_HEADING_ALIASES = {"براءة": 9, "بني إسرائيل": 17, "المؤمنين": 23, "والصافات": 37,
+                    "المؤمن": 40, "حم السجدة": 41, "حم عسق": 42, "ن": 68, "عم": 78,
+                    "ورة الغاشية": 88, "ألم نشرح": 94, "لم يكن": 98, "أرأيت": 107,
+                    "تبت": 111, "الفلق والناس": 113, "والذاريات": 51, "والطور": 52,
+                    "والنجم": 53, "والشمس": 91, "والليل": 92, "والضحى": 93, "والتين": 95,
+                    "والعاديات": 100, "والعصر": 103}
+
+#: "[١٥٠]-" opens the pauses of verse 150
+_VERSE_OPEN = re.compile(r"\[\s*(?P<n>[٠-٩\d]{1,3})\s*\]\s*[-–]")
+#: a quoted pause followed directly by a tier word (a footnote marker may intervene)
+_PAUSE = re.compile(
+    r"[﴿{]\s*(?P<phrase>[^﴾}]{2,80}?)\s*[﴾}]\s*"
+    r"(?:\(\^[٠-٩\d]+\)\s*)?"
+    r"(?P<tier>(?:" + "|".join(TIERS) + r")(?:يان|ان|ي)?|مثله)(?![ء-ي])"
+    r"(?P<tail>[^،.\n(\[﴿]{0,60})")
+
+
+def _canonical_tier(raw: str) -> str:
+    """'كافيان' (kāfī by both authorities), 'كافي', 'حسنان' → the tier itself."""
+    for t in TIERS:
+        if raw.startswith(t):
+            return t
+    return raw
+#: words after a tier that attribute it to someone else ("تمام أبي حاتم", "كاف عند الأخفش")
+_ATTRIBUTION = re.compile(r"(عند|أبي|أبو|أبوي|ابن|الأخفش|نافع|الكسائي|الفراء|يعقوب|"
+                          r"قتيبة|معاذ|القاسم|فيمن|على قول|في قول|لمن|في الفرش|"
+                          r"في الإبانة|في كتاب|الرازي|الخزاعي)")
+_FOOTNOTE_SPLIT = re.compile(r"\n_{5,}\n")
+
+
+def fetch_book(force: bool = False) -> Path:
+    """The edition as one JSON file (pages with volume and printed page), stored once."""
+    if STORE.is_file() and not force:
+        return STORE
+    STORE.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(BOOK_URL, headers={"User-Agent": T.UA})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        STORE.write_bytes(r.read())
+    return STORE
+
+
+def _book() -> Dict[str, Any]:
+    return json.loads(fetch_book().read_text(encoding="utf-8"))
+
+
+def _surah_numbers() -> Dict[str, int]:
+    ch = json.loads((Path(__file__).resolve().parents[1] / "data" / "chapters.json")
+                    .read_text(encoding="utf-8"))["chapters"]
+    names = {_norm(v["nameArabic"]): int(k) for k, v in ch.items()}
+    names.update({_norm(k): v for k, v in _HEADING_ALIASES.items()})
+    return names
+
+
+def _skeleton(s: str) -> str:
+    """Consonantal skeleton: the edition quotes in standard spelling (اختلاق، داوود), the
+    corpus is Uthmānic (ٱخْتِلَٰقٌ، دَاوُۥدَ). Matching is confined to one verse number in one
+    or two sūrahs, so dropping the long-vowel letters is safe; a collision is refused as
+    ambiguous like any other."""
+    s = _norm(s)
+    return re.sub(r"[اويىءئؤ\s]", "", s.replace("ة", "ه"))
+
+
+def surah_spans(book: Dict[str, Any]) -> List[Tuple[int, int]]:
+    """(first PRINTED page, sūrah) for each sūrah heading of the edition, in page order.
+
+    The heading index gives a page ID (the position in the page list), not the printed
+    page: ID 93 is printed page 97. Using the ID as a printed page shifted every sūrah
+    boundary by about four pages, so the end of al-Fātiḥa was searched in al-Baqara."""
+    printed = [int(pg["page"]) for pg in book["pages"]]
+    headings = next(v for v in book["٘"].values()
+                    if isinstance(v, list) and v and isinstance(v[0], dict))
+    names = _surah_numbers()
+    out: List[Tuple[int, int]] = []
+    for h in headings:
+        if h["level"] != 1 or not (1 <= h["page"] <= len(printed)):
+            continue
+        t = re.sub(r"^(وقوفهم في )?سورة\s*", "", h["title"])
+        t = _norm(re.sub(r"[﵀-﷿ؐ-ؚ]", "", t))
+        n = names.get(t) or names.get("ال" + t)
+        if n:
+            out.append((printed[h["page"] - 1], n))
+    return sorted(out)
+
+
+def _candidates(page: int, spans: List[Tuple[int, int]]) -> List[int]:
+    """Sūrahs a page can hold: from the last heading at or before it, to the next heading
+    (inclusive) — a heading page also ends the previous sūrah, and sūrahs without their own
+    heading (Hūd inside Yūnus's pages) lie between two headings."""
+    before = [s for p, s in spans if p <= page]
+    after = [s for p, s in spans if p > page]
+    lo = before[-1] if before else 1
+    hi = after[0] if after else 114
+    if spans and any(p == page for p, _ in spans):  # the heading page also closes the previous sūrah
+        lo = min([s for p, s in spans if p < page][-1:] or [lo])
+    return list(range(lo, hi + 1))
+
+
+def _verse_index() -> Dict[Tuple[int, int], str]:
+    """(sūrah, ayah) → consonantal skeleton of the verse."""
+    idx: Dict[Tuple[int, int], str] = {}
+    for n, rows in _corpus().items():
+        for key, text in rows:
+            s, a = map(int, key.split(":"))
+            idx[(s, a)] = _skeleton(text)
+    return idx
+
+
+def collect_full() -> Dict[str, Any]:
+    """Every tier-labelled pause in al-Sarrāj's main text, resolved to a verse."""
+    book = _book()
+    spans = surah_spans(book)
+    verses = _verse_index()
+    rows: List[Dict[str, Any]] = []
+    footnote_refs: Dict[str, int] = defaultdict(int)
+    ayah: Optional[int] = None
+    pages_read = 0
+    # the body runs from the first sūrah heading to the page before "الخاتمة"; the
+    # introduction and the editor's conclusion carry no pauses
+    headings = next(v for v in book["\u0658"].values()
+                    if isinstance(v, list) and v and isinstance(v[0], dict))
+    end_id = next(h["page"] for h in headings if h["title"].strip() == "الخاتمة")
+    first, last = spans[0][0], int(book["pages"][end_id - 2]["page"])
+    for pg in book["pages"]:
+        page = int(pg["page"])
+        if page < first or page > last:
+            continue
+        pages_read += 1
+        parts = _FOOTNOTE_SPLIT.split(pg["text"], maxsplit=1)
+        body = parts[0]
+        if len(parts) > 1:
+            for who in ("الداني", "النحاس", "ابن الأنباري", "الأشموني", "العماني",
+                        "الهمذاني", "النكزاوي", "السجاوندي"):
+                footnote_refs[who] += parts[1].count(who)
+        cands = _candidates(page, spans)
+        # walk the body: a "[n]-" sets the verse for every quote until the next one
+        cuts = [(m.start(), int(m.group("n").translate(_DIGITS)))
+                for m in _VERSE_OPEN.finditer(body)]
+        for m in _PAUSE.finditer(body):
+            prior = [n for pos, n in cuts if pos < m.start()]
+            if prior:
+                ayah = prior[-1]
+            if ayah is None:
+                continue
+            raw = m.group("tier")
+            # "مثله" — the same tier as the pause before it in the book
+            tier = (rows[-1]["tier"] if rows else None) if raw == "مثله" else _canonical_tier(raw)
+            if tier is None:
+                continue
+            p = _skeleton(m.group("phrase"))
+            hits = [(s, ayah) for s in cands if len(p) >= 2 and p in verses.get((s, ayah), "")]
+            status = ("resolved" if len(hits) == 1 else
+                      "ambiguous" if hits else "not_found")
+            tail = re.sub(r"\s+", " ", m.group("tail") or "").strip()
+            rows.append({
+                "verseKey": f"{hits[0][0]}:{ayah}" if len(hits) == 1 else None,
+                "ayahInWork": ayah, "phrase": m.group("phrase").strip(),
+                "tier": tier, "tierAsWritten": raw, "byReference": raw == "مثله",
+                # the tier as the book states it: bare (the author's label) or followed by
+                # whom it is attributed to — never presented as one author's verdict
+                "qualifier": tail or None,
+                "attributed": bool(_ATTRIBUTION.search(tail)),
+                "resolution": status,
+                "candidates": [f"{s}:{a}" for s, a in hits] if len(hits) > 1 else None,
+                "volume": pg["vol"], "page": page,
+                "locator": f"{WORK} ({pg['vol']}/{page})",
+            })
+    resolved = [r for r in rows if r["resolution"] == "resolved"]
+    from collections import Counter
+    return {
+        "work": WORK, "author": AUTHOR, "turathBook": WORK_ID, "pagesRead": pages_read,
+        "surahHeadings": len(spans),
+        "entriesRead": len(rows), "resolved": len(resolved),
+        "ambiguous": sum(1 for r in rows if r["resolution"] == "ambiguous"),
+        "notFound": sum(1 for r in rows if r["resolution"] == "not_found"),
+        "versesWithTier": len({r["verseKey"] for r in resolved}),
+        "surahsWithTier": len({r["verseKey"].split(":")[0] for r in resolved}),
+        "tierCounts": dict(Counter(r["tier"] for r in resolved)),
+        "attributedToNamedAuthorities": sum(1 for r in resolved if r["attributed"]),
+        "byReference": sum(1 for r in resolved if r["byReference"]),
+        "bareTier": sum(1 for r in resolved if not r["attributed"]),
+        "footnoteAuthorityMentions": dict(footnote_refs),
+        "rows": rows,
+        "note": ("tiers as al-Sarrāj's main text states them, on every page. A tier followed by "
+                 "a name ('تمام أبي حاتم') is his report of that authority and is marked "
+                 "attributed. The editor's footnotes (other works' tiers) are excluded and only "
+                 "counted. A pause not matched to exactly one verse is reported, never assigned."),
     }
