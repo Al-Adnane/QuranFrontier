@@ -25,13 +25,22 @@ from . import tools as TL
 from .council import council as build_council
 from .epistemic import Dalalah, Evidence, Position, Purpose, Synthesis, Thubut, weigh
 
-# Ansari (ansari.chat, 2026-10-22) corrected the first order. It placed balagha at stage 6,
-# and that was the weakest point: al-Zamakhshari, al-Razi and Abu Hayyan integrate rhetoric
-# INTO the analysis of meaning, and al-Sakkaki and al-Qazwini (Talkhis al-Miftah) treat
-# balagha as inseparable from dalalat al-alfaz. A rhetorical feature is not a commentary on
-# meaning added afterwards; it IS how the meaning is carried. So balagha runs second, before
-# the transmitted tradition, and asbab stays late, where al-Taymiyyah's principle
-# "al-'ibra bi-'umum al-lafz la bi-khusus al-sabab" permits it.
+# THE SETTLEMENT (Ansari, ansari.chat, 2026-10-24), which supersedes its own 2026-10-22
+# answer. The two replies looked contradictory and are reconciled by distinguishing what had
+# been conflated:
+#
+#   competence   knowing Arabic is a PREREQUISITE, not a step. This is what al-Zarkashi and
+#                al-Suyuti mean by calling language the asl of tafsir.
+#   inference    deriving meaning FROM language alone ranks FIFTH, after the Qur'an, the
+#                Sunnah, the Sahaba and the Tabi'un -- Ibn Taymiyya's order in the Muqaddima.
+#   balagha      al-Sakkaki and al-Qazwini treat rhetoric as DESCRIPTIVE of meaning already
+#                established, not constitutive of it. The 2026-10-22 note in this file said a
+#                rhetorical feature "IS how the meaning is carried"; that over-stated it and
+#                is corrected here.
+#
+# So the analysis runs language-first because a reader must parse the words before weighing
+# what explains them, while the AUTHORITY order puts language fifth. Both are emitted, each
+# labelled, and POLICY records the roles so neither can be read as the other.
 STAGES = ("1_linguistic", "2_balagha", "3_quran_by_quran", "4_mathur", "5_asbab",
           "6_juridical", "7_tarjih")
 
@@ -51,6 +60,21 @@ AUTHORITY_ORDER = (
     ("lugha", "اللغة العربية"),
     ("ray_mahmud", "الرأي المحمود المنضبط"),
 )
+
+
+#: The ruling, as data, so a consumer can see which policy produced the output.
+POLICY: Dict[str, Any] = {
+    "ruling": "ansari.chat 2026-10-24, superseding its 2026-10-22 reply on the same question",
+    "languageRole": ("prerequisite (competence) and a filter applied at every stage; "
+                     "independent linguistic inference ranks fifth in authority"),
+    "balaghaRole": ("descriptive of meaning established by the transmitted sources, not "
+                    "constitutive of it (al-Sakkaki, al-Qazwini)"),
+    "analysisOrderRationale": ("a reader must parse the words before weighing what explains "
+                               "them; this is the order of analysis, not of authority"),
+    "authorityOrderRationale": ("Ibn Taymiyya, Muqaddimah fi Usul al-Tafsir: Qur'an by the "
+                                "Qur'an, then the Sunnah, then the Sahaba, then the Tabi'un, "
+                                "then the language"),
+}
 
 
 def _text(surah: int, ayah: int) -> Dict[str, Any]:
@@ -76,6 +100,7 @@ def reason(surah: int, ayah: int, *, question: Optional[str] = None,
     agents = build_council()
     out: Dict[str, Any] = {"verse": f"{surah}:{ayah}", "question": q,
                            "order": STAGES, "orderKind": "analysis",
+                           "policy": POLICY,
                            "authorityOrder": [{"id": k, "ar": ar} for k, ar in AUTHORITY_ORDER],
                            "stages": {}, "refusals": [], "generated": False}
 

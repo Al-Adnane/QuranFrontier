@@ -90,6 +90,40 @@ def test_measured_state_reads_artefacts_not_declarations():
     assert ev["qisas"] > 0
 
 
+def test_no_taxonomy_row_claims_zero_evidence_for_a_family_on_disk():
+    """A taxonomy row that says 'declared, zero evidence' while the corpus holds records
+    for that family is the same defect `measured_state` was written to expose, still live
+    in the static table. The five classical families now have PARTIAL rows measured from
+    the corpus itself, and this pins that they can never silently regress to a note that
+    contradicts the artefact."""
+    counts = dm.classical_family_counts()
+    for fam, c in counts.items():
+        assert c["records"] > 0, fam
+    for row in dm.TAXONOMY:
+        fam = row.get("family")
+        if not fam or fam not in counts:
+            continue
+        assert row["bucket"] == dm.PARTIAL, f"{row['name']} must be partial, not a claim"
+        assert "zero evidence" not in row["note"], row["name"]
+
+
+def test_build_coverage_measures_the_classical_families_from_the_corpus():
+    """`build_coverage` reads `reception.perDiscipline`, which predates the classical
+    corpus, so the four family rows would report `versesCovered: 0`. The
+    `measuredElsewhere` mechanism (borrowed from qiraat_store) routes them to the
+    corpus instead, and the unit is named so a record count cannot pose as a verse count."""
+    cov = dm.build_coverage([])
+    by_name = {e["name"]: e for e in cov["disciplines"]}
+    qisas = by_name["Qaṣaṣ al-Qurʾān"]
+    assert qisas["measuredFrom"].endswith("classical_corpus.json")
+    assert qisas["versesCovered"] == 13, "only 13 qiṣaṣ rows carry a verse key"
+    assert qisas["recordsHeld"] == 490, "and 490 records exist — the two are not one figure"
+    assert qisas["unit"] == "verse"
+    naskh = by_name["Nāsikh wa al-Mansūkh"]
+    assert naskh["versesCovered"] == dm.measured_state()["evidence"]["naskh"], \
+        "build_coverage and measured_state must not drift on the naskh union rule"
+
+
 def test_measured_state_counts_the_layers_closed_2026_10_23():
     """tawjīh, mutashābih, fawāṣil and uṣūlī signals were 'absent' until their sources
     were found on disk (al-Dānī, qeraat_info.note) or computed from the text. They must

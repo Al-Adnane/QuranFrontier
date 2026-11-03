@@ -28,6 +28,7 @@ labelled `computed`; the counting data is labelled `al-Dānī, al-Bayān`.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import sqlite3
 from functools import lru_cache
@@ -251,8 +252,21 @@ def surah(n: int) -> Dict[str, Any]:
     # "من روايتنا"): a six-way table cannot hold it, so it is flagged, not reconciled
     khilaf = bool(re.search(r"بخلاف|خلاف عنه|ويقال|وحده|شيبه|من روايتنا|الا في عدد",
                             head.split("مما يشبه")[0]))
+    # Each row carries ITS OWN citation. al-Dānī's six schools disagree on the total for
+    # most sūrahs, so a single module-level SOURCE is not enough: a reader checking the
+    # Kūfī total against the Makkī total must be able to see that both come from this
+    # sūrah's cell in this store, and to hash that cell. The locator names the store
+    # column and the sūrah row; the content hash fixes the exact text read.
+    cell_hash = hashlib.sha256(raw.encode("utf-8")).hexdigest() if raw else None
+    citation = {**SOURCE, "locator": f"{SOURCE['store']} · surahNo={n}",
+                "contentSha256": cell_hash, "contentChars": len(raw or ""),
+                "status": "located"}
+    disputes = [dict(d, citation={**citation,
+                                  "locator": f"{citation['locator']} · ayah={d['ayah']}"
+                                  if d.get("ayah") else citation["locator"]})
+                for d in disputes]
     return {
-        "surah": n, "source": SOURCE["work"],
+        "surah": n, "source": SOURCE["work"], "citation": citation,
         "corpusCount": corpus_count,
         "statedTotals": totals,
         "disputed": disputes,

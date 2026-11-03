@@ -56,3 +56,86 @@ def test_refuses_an_ambiguous_phrase(idx):
 
 def test_reports_a_miss_as_not_found(idx):
     assert WT.resolve(241, "هذا ليس في الآية", idx)["status"] == "not_found"
+
+
+# ---- collect_full tests (require the turath book store) --------------------
+
+pytestmark_store = pytest.mark.skipif(
+    not WT.STORE.is_file(), reason="turath/30187.json not present"
+)
+
+
+@pytest.fixture(scope="module")
+def book():
+    if not WT.STORE.is_file():
+        pytest.skip("turath/30187.json not present")
+    return WT._book()
+
+
+def test_surah_spans_first_entry(book):
+    """al-Fātiḥah starts at printed page 90 in this edition; the heading page-ID offset
+    is about 4 — using IDs directly shifted every boundary by that amount."""
+    spans = WT.surah_spans(book)
+    assert spans[0] == (90, 1), f"expected (90, 1), got {spans[0]}"
+    assert len(spans) == 108
+
+
+def test_kafyan_normalises_to_kaf(book):
+    """كافيان and كافي are grammatical forms of كاف (dual/construct); they must resolve
+    to the same canonical tier, otherwise ~99 pauses are silently discarded."""
+    spans = WT.surah_spans(book)
+    verses = WT._verse_index()
+    # page 105 holds ayah 13 of al-Baqara (2:13) — first كافيان in the book
+    from research.cqrf.core.waqf_tiers import _candidates, _canonical_tier
+    assert _canonical_tier("كافيان") == "كاف"
+    assert _canonical_tier("كافي") == "كاف"
+
+
+@pytest.fixture(scope="module")
+def full():
+    if not WT.STORE.is_file():
+        pytest.skip("turath/30187.json not present")
+    return WT.collect_full()
+
+
+def test_full_snapshot_figures(full):
+    """Pin the headline numbers so a parser regression is caught immediately."""
+    assert full["entriesRead"] == 6614
+    assert full["resolved"] == 6315
+    assert full["versesWithTier"] == 3739
+    assert full["surahsWithTier"] == 109
+    assert full["pagesRead"] == 978
+    assert full["byReference"] == 332
+    assert full["attributedToNamedAuthorities"] == 838
+
+
+def test_mithluhuu_inherits_previous_tier(full):
+    """مثله ('same as the previous pause') must carry the preceding row's tier, not None.
+    Early versions kept مثله as tier=None and dropped the row entirely."""
+    mithlahu_rows = [r for r in full["rows"] if r["byReference"]]
+    assert len(mithlahu_rows) >= 330
+    # every مثله row must have a non-None tier
+    no_tier = [r for r in mithlahu_rows if r["tier"] is None]
+    assert no_tier == [], f"مثله rows with no tier: {no_tier[:3]}"
+
+
+def test_footnotes_excluded_from_body(full):
+    """The editor's footnotes give other scholars' tiers. They must be counted but
+    not parsed into the main rows — otherwise the footnote concordance contaminates
+    al-Sarrāj's own text."""
+    # footnote_refs should have entries for the major authorities cited below
+    fn = full["footnoteAuthorityMentions"]
+    assert fn.get("الداني", 0) >= 700, "al-Dānī footnote mentions should be ~760"
+    assert fn.get("النحاس", 0) >= 900, "al-Naḥḥās footnote mentions should be ~988"
+    # None of the footnote authorities should appear at that frequency in the body rows
+    # — if they did, we'd have far more attributed rows than the 838 we measured
+    assert full["attributedToNamedAuthorities"] < 900
+
+
+def test_surahs_without_tier_are_genuine(full):
+    """Sūrahs 100, 103, 110, 113, 114 have no tier in the book. The test is that
+    they are absent from the resolved set, not that the parser failed to reach them."""
+    resolved_surahs = {int(r["verseKey"].split(":")[0])
+                       for r in full["rows"] if r["resolution"] == "resolved"}
+    for absent in (100, 103, 110, 113, 114):
+        assert absent not in resolved_surahs, f"sūrah {absent} should have no resolved tier"

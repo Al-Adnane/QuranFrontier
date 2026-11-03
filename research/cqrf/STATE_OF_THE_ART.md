@@ -138,6 +138,15 @@ spelling. It confirms **6 of 491**. The quotations themselves are destroyed in t
 (`#قد الله لم رز [۱۱]` for *qad aḥsana Allāhu lahu rizqā*), so no matcher closes this. A
 cleaner edition is needed.
 
+**The 4,078-instance amthāl corpus does not exist at its cited URL** (chased 2026-10-24).
+The link returns 404, and four searches — Qur'ānic amthāl/instance counts, the figure
+itself, and Arabic-proverb corpus listings — found no artifact matching it. What *is*
+published is general Arabic proverby, not Qur'ānic amthāl: Jawaher (multidialectal),
+a 5,252-verse Yemeni corpus, and an Arabic-quotes collection. None is keyed to Qur'ānic
+verses, so none can serve this layer. The claim is recorded as unrecovered rather than
+quietly dropped, and amthāl therefore stands on ʿAlī Fikrī's 16 records alone — PARTIAL,
+with Ibn al-Qayyim's *al-Amthāl al-Qurʾāniyya* (the work Fikrī draws on) still undigitised.
+
 ## 7. Waqf — two sourced taxonomies: a monograph's tiers and the printed muṣḥaf's marks
 
 **Tiers from a monograph, read in full** (`core/waqf_tiers.collect_full`, snapshot
@@ -413,16 +422,29 @@ sciences and the computed layers.
 | mutashābih | 821 | verse | computed from the text |
 | wujūh | 336 | verse | al-Dāmghānī |
 | asbāb al-nuzūl | 201 | verse | al-Wāḥidī |
-| naskh | 84 | verse | Ibn Ḥazm + Makkī |
+| naskh | 183 | verse | Ibn Ḥazm (confirmed rows) ∪ Makkī |
 | amthāl | 16 | verse | ʿAlī Fikrī |
 | qiṣaṣ | 13 | verse | Ibn Kathīr |
 | fawāṣil | 0 | **sūrah** | al-Dānī, per sūrah |
 | lexicons | 0 | **root** | four lexicons, by root |
 
 **So: every layer is present in the algorithm; every aspect is not present at every verse.**
-415 verses carry at least one cited family. That is the shape of the tradition the sources
-give — al-Wāḥidī has a sabab for 201 verses, Ibn Ḥazm determines 84, ʿAlī Fikrī records 16
-parables — not a defect in the merge.
+516 verses carry at least one cited family (the four verse-anchored families; asbāb counted
+separately above). That is the shape of the tradition the sources
+give — al-Wāḥidī has a sabab for 201 verses, naskh reaches 183 verses across both works,
+ʿAlī Fikrī records 16 parables — not a defect in the merge.
+
+The naskh row was 84 until 2026-10-24, when the count was corrected to take Makkī's
+169 verses together with only the *quotation-confirmed* Ibn Ḥazm rows (26) — a verse counts
+once if **either** work determines it, which is 183 distinct verses. The previous 84 read the
+corpus's verse keys alone while its own label said "Ibn Ḥazm + Makkī", and an earlier
+revision of `measured_state` filtered on a `citationStatus` no record carries, silently
+counting no Ibn Ḥazm rows at all. Both were the same defect: a figure that contradicted
+the source it was attributed to.
+
+The qiṣaṣ figure is deliberately 13, not 490: only 13 of the 490 narratives are anchored to
+a verse key, and 13 of them are Israelite lore whose `borrowed_from` merely restates
+"Israelite" — flagged, not identified (`measured_state.detail.qisas`).
 
 Two aspects are counted in different units and **must not be read as per-verse coverage**:
 fawāṣil is a sūrah-level count, and the lexicons are keyed by root. Reporting them at 0

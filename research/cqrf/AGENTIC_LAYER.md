@@ -129,3 +129,35 @@ env -u KALIMAT_API_KEY python3 -m pytest research/cqrf/tests -q
 ```
 
 The pipeline tests skip when live sources are unreachable rather than passing vacuously.
+
+## 8. The ordering question, settled (Ansari, 2026-10-24)
+
+This document previously recorded that "*balāgha* must precede the transmitted tradition,
+because a rhetorical feature is not commentary added afterwards — it is how the meaning is
+carried." **Ansari has superseded that answer on the same question**, and the correction
+matters.
+
+The two replies are reconciled by separating what had been conflated:
+
+| | |
+|---|---|
+| **competence** | knowing Arabic is a *prerequisite*, not a step. This is what al-Zarkashī and al-Suyūṭī mean by calling language the *aṣl* of tafsīr. |
+| **inference** | deriving meaning from language alone ranks **fifth**, after the Qur'ān, the Sunnah, the Ṣaḥāba and the Tābiʿūn — Ibn Taymiyyah's order in the *Muqaddimah*. |
+| **balāgha** | al-Sakkākī and al-Qazwīnī treat rhetoric as **descriptive** of meaning already established, not constitutive of it. |
+
+So the pipeline emits **two orders, labelled**:
+
+```
+analysis order   linguistic → balagha → Qur'an by Qur'an → ma'thūr → asbāb → juridical → tarjīḥ
+authority order  Qur'an by Qur'an → Sunnah → Ṣaḥāba → Tābiʿūn → LANGUAGE → sound ra'y
+```
+
+Language is first in one and fifth in the other, and that is not a contradiction: a reader
+must parse the words before weighing what explains them, while language carries the lowest
+authority of the classical sources. `pipeline.POLICY` records the ruling, both roles, and
+the fact that it supersedes the earlier answer. Five tests pin it, including one that
+requires the superseded claim to remain visible in the source as superseded.
+
+The practical consequence: if a computed signal ever conflicts with a transmitted reading,
+the transmitted reading wins. The ordering is not decoration — it decides which object has
+authority when they disagree.

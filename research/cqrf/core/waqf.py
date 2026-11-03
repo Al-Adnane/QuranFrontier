@@ -94,7 +94,7 @@ def pauses(surah: int, ayah: int, db: Path = DB) -> List[Dict[str, Any]]:
     return out
 
 
-def coverage(db: Path = DB, *, include_monograph: bool = False) -> Dict[str, Any]:
+def coverage(db: Path = DB, *, include_monograph: bool = True) -> Dict[str, Any]:
     """How much of the waqf science this corpus can actually support."""
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     try:

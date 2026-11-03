@@ -1,9 +1,11 @@
-"""The complete discipline map: all 51 sub-disciplines of Qur'anic engagement, three-bucketed.
+"""The complete discipline map: all 51 sub-disciplines of Qur'anic engagement, five-bucketed.
 
 The honest answer to "do we have all of this" must be a *field*, not a paragraph. Every
 sub-discipline of the 10-layer taxonomy is classified into exactly one bucket:
 
   COVERED          — declared in the schema AND carrying corpus evidence, with a count
+  PARTIAL          — carrying corpus evidence, but thin or unverified; the count is an
+                     artefact, not a verdict (the five classical families live here)
   DECLARED_ONLY    — declared in the schema, ZERO corpus evidence (an empty promise, named)
   ABSENT           — not declared at all, but closable with sources (a real gap)
   NOT_REPRESENTABLE— cannot be modelled by this framework without a category error
@@ -24,14 +26,23 @@ so and reports the distinct store, rather than silently reading 0.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from typing import Any, Dict, List, Optional
 
 COVERED = "covered"
+PARTIAL = "partial"
 DECLARED_ONLY = "declared_only"
 ABSENT = "absent"
 NOT_REPRESENTABLE = "not_representable"
 
-BUCKETS = (COVERED, DECLARED_ONLY, ABSENT, NOT_REPRESENTABLE)
+#: `partial` was added 2026-10-24 with the five classical families wired in. The map
+#: previously had no way to say "this discipline has records on disk, and they are thin":
+#: wujūh, amthāl, qiṣaṣ and naskh sat in DECLARED_ONLY ("ZERO corpus evidence") while
+#: 1,075 records for them were in the corpus — a self-report contradicting its own
+#: contents. COVERED would overstate in the other direction: 16 amthāl records from a
+#: proxy edition, or 466 qiṣaṣ narratives whose provenance is unassessed, are not
+#: coverage. `partial` names the real state: a count that is an artefact, not a verdict.
+BUCKETS = (COVERED, PARTIAL, DECLARED_ONLY, ABSENT, NOT_REPRESENTABLE)
 
 # (layer, sub-discipline, schema key or None, bucket, note)
 TAXONOMY: List[Dict[str, Any]] = [
@@ -82,8 +93,12 @@ TAXONOMY: List[Dict[str, Any]] = [
              "form, root class (tafsircenter, CC BY 4.0)"},
     {"layer": 4, "name": "Naḥw wa Iʿrāb", "key": "irab", "bucket": COVERED,
      "note": "word_content_irab 77,432/77,432 words (tafsircenter) + al-Baḥr al-Muḥīṭ"},
-    {"layer": 4, "name": "Wujūh wa al-Naẓāʾir", "key": "wujuh", "bucket": DECLARED_ONLY,
-     "note": "declared, zero evidence; a wujūh lexicon (al-Ashbah wa-l-Naẓāʾir) needed"},
+    {"layer": 4, "name": "Wujūh wa al-Naẓāʾir", "key": "wujuh", "bucket": PARTIAL,
+     "family": "wujuh", "measuredElsewhere": "classical_corpus",
+     "note": "al-Damghani, al-Ashbah (2010 ed., OCR): 475 records at 475 verses; 473 read "
+             "from the OCR number alone and 2 quotation-confirmed in the citation (a "
+             "spelling-folding retest reached 6 of 491 across wujuh+amthal, STATE_OF_THE_ART "
+             "§6). Served per verse via core/record_layers._confirmed_classical"},
     # ---- L5 Rhetorical and iʿjāz ----------------------------------------
     # TEXT-COMPLETE since 2026-10-22: al-Kashshaf was previously "cited, never generated"
     # because only six surahs had ever been fetched. The tafsir.app corpus now holds it for
@@ -97,8 +112,11 @@ TAXONOMY: List[Dict[str, Any]] = [
      "note": "as above"},
     {"layer": 5, "name": "ʿIlm al-Munāsabāt", "key": "munasabat", "bucket": COVERED,
      "note": "al-Biqa'i, Nazm al-Durar, fetched per verse with printed page (tafsir.app)"},
-    {"layer": 5, "name": "Amthāl al-Qurʾān", "key": "amthal", "bucket": DECLARED_ONLY,
-     "note": "declared, zero evidence; a mathal index needed"},
+    {"layer": 5, "name": "Amthāl al-Qurʾān", "key": "amthal", "bucket": PARTIAL,
+     "family": "amthal", "measuredElsewhere": "classical_corpus",
+     "note": "16 records from ʿAli Fikri's 1936 collection (OCR), which draws on Ibn "
+             "al-Qayyim's al-Amthal al-Qur'aniyya — that work itself is undigitised; 15 "
+             "read from the OCR number alone, 1 quotation-confirmed"},
     {"layer": 5, "name": "Aqsām al-Qurʾān", "key": "aqsam", "bucket": DECLARED_ONLY,
      "note": "declared, zero evidence"},
     {"layer": 5, "name": "Wujūh al-Iʿjāz", "key": "ijaz", "bucket": NOT_REPRESENTABLE,
@@ -115,12 +133,18 @@ TAXONOMY: List[Dict[str, Any]] = [
     {"layer": 6, "name": "Tafsīr Mawḍūʿī", "key": "mawdui", "bucket": DECLARED_ONLY,
      "note": "declared, zero evidence; thematic synthesis is a modern discipline"},
     {"layer": 6, "name": "Isrāʾīliyyāt Analysis", "key": None, "bucket": ABSENT,
-     "note": "critical filtering of Judeo-Christian narratives; would need a flagged source"},
+     "note": "critical filtering of Judeo-Christian narratives; the flagged source now "
+             "EXISTS (13 qisas records carry provenance=israeli with borrowed_from named, "
+             "schema-required), but no analysis of the flagged material has been performed"},
     # ---- L7 Fiqh and uṣūl ------------------------------------------------
     {"layer": 7, "name": "Āyāt al-Aḥkām", "key": "ahkam", "bucket": COVERED,
      "note": "al-Qurṭubī"},
-    {"layer": 7, "name": "Nāsikh wa al-Mansūkh", "key": "nasikh", "bucket": DECLARED_ONLY,
-     "note": "field present and defaults to `Unassessed`; no naskh source retrieved. A determination requires a naskh_source"},
+    {"layer": 7, "name": "Nāsikh wa al-Mansūkh", "key": "nasikh", "bucket": PARTIAL,
+     "family": "naskh", "measuredElsewhere": "classical_corpus",
+     "note": "Ibn Hazm's naskh (94 records, per school: ibn_hazm 91 + Ibn cAbbas 2 + Ibn "
+             "cUmar 1; audit: 26 quotation-confirmed, 57 number-only, 11 contradicted by "
+             "their own wording) + Makkī al-Idah parsed: 466 statements at 169 verses "
+             "(core/naskh_audit.py, core/naskh_makki.py)"},
     {"layer": 7, "name": "Muḥkam / Mutashābih", "key": "muhkam", "bucket": DECLARED_ONLY,
      "note": "per-verse dalālah is a category error (Ansari); claims are per-dalīl and `dalalahClaims` is empty by design"},
     {"layer": 7, "name": "ʿĀmm / Khāṣṣ", "key": None, "bucket": ABSENT,
@@ -135,8 +159,12 @@ TAXONOMY: List[Dict[str, Any]] = [
               "text, so the maqāṣid discourse is citable — only the derivation is not. "
               "Original note: a text index cannot derive them without doing uṣūl")},
     # ---- L8 Narratives and the unseen ------------------------------------
-    {"layer": 8, "name": "Qaṣaṣ al-Qurʾān", "key": "qisas", "bucket": DECLARED_ONLY,
-     "note": "declared, zero evidence"},
+    {"layer": 8, "name": "Qaṣaṣ al-Qurʾān", "key": "qisas", "bucket": PARTIAL,
+     "family": "qisas", "measuredElsewhere": "classical_corpus",
+     "note": "490 narratives from Ibn Kathir's Qisas al-Anbiyā' (OCR); provenance is a "
+             "required field: 11 thaqifi, 13 israeli (flagged, borrowed_from named), 466 "
+             "unassessed — only 13 rows are anchored to a verse key, so the layer reaches "
+             "the per-verse record thinly"},
     {"layer": 8, "name": "Al-Kawniyyāt wa al-Āfāq", "key": None, "bucket": NOT_REPRESENTABLE,
      "note": "reading cosmic content out of the text IS iʿjāz (forbidden); the words can be indexed, the claim cannot be made"},
     {"layer": 8, "name": "Al-Samʿiyyāt / al-Ghayb", "key": None, "bucket": NOT_REPRESENTABLE,
@@ -173,7 +201,103 @@ LAYERS = {
 }
 
 
-def build_coverage(records, *, qiraat_store_verses: Optional[int] = None) -> Dict[str, Any]:
+def tautological_israeli_source(payload: Dict[str, Any]) -> bool:
+    """True when an 'israeli' qiṣaṣ row names no work it was borrowed from.
+
+    The qisas adapter requires `borrowed_from` on such a row, but accepts any non-empty
+    string. All 13 rows on disk carry "borrowed from: الإسرائيليات" — Israelite material
+    borrowed from "the Israelite material" — which satisfies the letter of the rule and
+    defeats its purpose: a reader cannot tell Ibn Kathīr's own report from what he
+    reproduced from al-Thaʿlabī. A source that merely restates the provenance is not a
+    source, so the count of these is reported separately rather than folded into a
+    headline figure of "13 identified".
+
+    This is the single implementation of the rule; `core/layers.py` imports it so the
+    per-verse serving path and the corpus-wide measurement cannot drift.
+    """
+    import re as _re
+    notes = (payload.get("notes") or "")
+    m = _re.search(r"borrowed from:\s*([^|]+)", notes)
+    if not m:
+        return True                      # flagged israeli, no source named at all
+    bare = _re.sub(r"[ً-ْٰـ]", "", m.group(1).strip())
+    bare = _re.sub(r"[أإآٱ]", "ا", bare)       # one alef, whatever form it takes
+    bare = _re.sub(r"[ئؤ]", "ي", bare)         # hamza carriers fold to their base letter
+    bare = bare.replace("ء", "")               # a bare hamza carries no letter of its own
+    if bare.startswith("ال"):
+        bare = bare[2:]                        # drop the definite article
+    # exactly the israeli root + a morphological suffix, and nothing else. A work title
+    # carries more than the root — عرائس المجالس, تاريخ الإسرائيليات — and survives.
+    return bool(_re.fullmatch(r"اسراييل(ي|يين|يان|يات|ية|ات)?", bare))
+
+
+@lru_cache(maxsize=1)
+def classical_family_counts() -> Dict[str, Dict[str, int]]:
+    """Verses and records held per classical family, read from the corpus itself.
+
+    One rule, shared by `build_coverage` and `measured_state`, so the two maps cannot
+    drift apart on how a family is counted:
+
+    * ``verses`` is the number of DISTINCT verse keys the family reaches — the unit a
+      per-verse layer is served in. A family whose records are mostly unanchored
+      (qiṣaṣ: 490 records, 13 with a verse key) reports its small anchored figure here,
+      and its record count next to it, so neither number can masquerade as the other.
+    * ``records`` is every record on disk, anchored or not.
+    * naskh uses the audit's union rule (a verse counts if EITHER Ibn Ḥazm's confirmed
+      rows or Makkī's parsed statements supply a determination) — re-deriving it here
+      from a raw filter is what produced the dead-count bug fixed 2026-10-24.
+    """
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[3]
+    corpus = root / "data" / "quran" / "corpus_extraction" / "classical" / \
+        "data" / "classical_corpus.json"
+    out: Dict[str, Dict[str, int]] = {}
+    verses: Dict[str, set] = {}
+    records: Dict[str, int] = {}
+    if corpus.is_file():
+        try:
+            for r in json.loads(corpus.read_text(encoding="utf-8")).get("records") or []:
+                fam = r.get("family")
+                if not fam:
+                    continue
+                records[fam] = records.get(fam, 0) + 1
+                if r.get("verseKey"):
+                    verses.setdefault(fam, set()).add(r["verseKey"])
+        except (OSError, ValueError):
+            pass
+    for fam, n in records.items():
+        out[fam] = {"verses": len(verses.get(fam, ())), "records": n}
+    # naskh's verse count is a union across TWO works, not the corpus file alone: a verse
+    # counts if EITHER Ibn Ḥazm's confirmed rows OR Makkī's parsed statements supply a
+    # determination. Counting the corpus file alone (84) while `measured_state` reported
+    # the union (180) would be the same class of drift the union rule was written to
+    # prevent, so both paths are fed from here.
+    if "naskh" in out:
+        mk = root / "research" / "cqrf" / "data" / "naskh_makki.json"
+        makki: set = set()
+        if mk.is_file():
+            try:
+                makki = {r["verseKey"] for r in
+                         json.loads(mk.read_text(encoding="utf-8")).get("data") or []
+                         if r.get("verseKey")}
+            except (OSError, ValueError):
+                makki = set()
+        # ...and only the AUDIT-CONFIRMED corpus rows, never all of them. 57 of the 94
+        # rows were resolved from an OCR number alone and 11 are contradicted by their own
+        # wording; counting their verses here would let an unverified figure into the map.
+        from research.cqrf.core import naskh_audit as _na
+        confirmed = {g["mansukh"] for g in _na.audit()["graded"]
+                     if g["grade"] == "confirmed" and g.get("mansukh")}
+        out["naskh"]["verses"] = len(makki | confirmed)
+        out["naskh"]["versesOnlyInMakki"] = len((makki | confirmed) - confirmed)
+    return out
+
+
+def build_coverage(records, *, qiraat_store_verses: Optional[int] = None,
+                   classical_counts: Optional[Dict[str, Dict[str, int]]] = None
+                   ) -> Dict[str, Any]:
     """Measure the map from the corpus rather than asserting it."""
     cov: Dict[str, int] = {}
     for r in records:
@@ -190,6 +314,18 @@ def build_coverage(records, *, qiraat_store_verses: Optional[int] = None) -> Dic
             e["versesCovered"] = qiraat_store_verses
             e["measuredFrom"] = "data/corpus/qiraat_variants_selected.json"
             e["bucket"] = COVERED if (qiraat_store_verses or 0) > 0 else DECLARED_ONLY
+        elif row.get("measuredElsewhere") == "classical_corpus":
+            fam = row.get("family")
+            counts = (classical_counts if classical_counts is not None
+                      else classical_family_counts()).get(fam or "", {})
+            e["versesCovered"] = counts.get("verses", 0)
+            e["recordsHeld"] = counts.get("records", 0)
+            e["measuredFrom"] = ("data/quran/corpus_extraction/classical/data/"
+                                 "classical_corpus.json")
+            e["unit"] = "verse"
+            if e["versesCovered"] == 0:
+                e["bucket"] = DECLARED_ONLY
+                e["downgraded"] = "declared but no anchored record in this corpus"
         elif key:
             e["versesCovered"] = cov.get(key, 0)
             e["measuredFrom"] = "reception.perDiscipline"
@@ -308,10 +444,50 @@ def measured_state() -> Dict[str, Any]:
     usul = _usul.coverage() if db.is_file() else {}
     from research.cqrf.core import naskh_audit as _na
     naudit = _na.audit()
+
+    # qiṣaṣ provenance, read over all rows. Only 13 of 490 carry a verse key, so a
+    # per-verse view sees almost none of this family — and the rows that most need
+    # labelling (the Israelite ones) are precisely the unanchored ones. Reading the
+    # corpus here is the only place the whole family is visible at once.
+    qprov: Dict[str, Any] = {"records": fam.get("qisas", 0), "byProvenance": {},
+                             "israeliFlagged": 0, "israeliSourceUnidentified": 0,
+                             "anchoredToAVerse": 0}
+    if corpus.is_file():
+        try:
+            for r in json.loads(corpus.read_text(encoding="utf-8")).get("records") or []:
+                if r.get("family") != "qisas":
+                    continue
+                p = (r.get("payload") or {}).get("provenance") or "unassessed"
+                qprov["byProvenance"][p] = qprov["byProvenance"].get(p, 0) + 1
+                if r.get("verseKey"):
+                    qprov["anchoredToAVerse"] += 1
+                if p == "israeli":
+                    qprov["israeliFlagged"] += 1
+                    if tautological_israeli_source(r.get("payload") or {}):
+                        qprov["israeliSourceUnidentified"] += 1
+            qprov["byProvenance"] = dict(sorted(qprov["byProvenance"].items()))
+            qprov["note"] = (
+                "provenance is a required field per row and is never averaged into a "
+                "verdict. 'israeli' is Israelite lore, labelled not served as "
+                "authoritative; 'unassessed' means the source has not been evaluated, "
+                "which is not a synonym for 'sound'. israeliSourceUnidentified counts "
+                "rows whose borrowed_from merely restates 'Israelite' (see "
+                "tautological_israeli_source), so they are flagged but NOT identified — "
+                "a filter keyed to a named source will not find them.")
+        except (OSError, ValueError):
+            pass
+
     ahkam = (6232 if appSpans else 0, len(jverses["aljasas"]), len(jverses["ahkam-ibn-alarabee"]))
     # Naskh: a verse counts once if EITHER work supplies a determination. Summing the
     # confirmed Ibn Hazm rows and the Makki span count added unlike units (rows + spans)
     # and double-counted verses both discuss.
+    #
+    # The corpus rows are taken from `naskh_audit.audit()` — the module that grades them —
+    # not re-read here. A previous version filtered on a top-level `citationStatus` of
+    # ("confirmed", "quotation_confirmed"); every record carries `citationStatus:
+    # "located"` and the confirmation lives in the citation *note*, so that filter matched
+    # nothing and the layer reported Makki's verses alone while its own comment claimed to
+    # include the confirmed Ibn Hazm rows.
     naskh_verses = set()
     _mk = root / "research" / "cqrf" / "data" / "naskh_makki.json"
     if _mk.is_file():
@@ -320,14 +496,9 @@ def measured_state() -> Dict[str, Any]:
                 naskh_verses.add(r["verseKey"])
         except (OSError, ValueError):
             pass
-    if corpus.is_file():
-        try:
-            for r in json.loads(corpus.read_text(encoding="utf-8")).get("records") or []:
-                if (r.get("family") == "naskh"
-                        and r.get("citationStatus") in ("confirmed", "quotation_confirmed")):
-                    naskh_verses.add(r.get("verseKey"))
-        except (OSError, ValueError):
-            pass
+    for g in naudit["graded"]:
+        if g["grade"] == "confirmed" and g.get("mansukh"):
+            naskh_verses.add(g["mansukh"])
 
     layer = {
         "tafsir (5 local + 8 tafsir.app + 4 quran.com)": counts.get("tafsirWorks", 0) + appSpans,
@@ -354,10 +525,19 @@ def measured_state() -> Dict[str, Any]:
         "usuli categories (derived)": usul.get("versesWithAnySignal", 0),
     }
     detail = {
-        "naskh": {"ibnHazmRecords": fam.get("naskh", 0),
-                  "ibnHazmByGrade": naudit["byGrade"],
+        # School-neutral keys: these figures cover every naskh record in the corpus
+        # (Ibn Ḥazm's school plus the determinations he transmits from Ibn ʿAbbās
+        # and Ibn ʿUmar), so naming them "ibnHazm" attributed other scholars'
+        # determinations to him. `bySchool` is the per-school split.
+        "naskh": {"records": fam.get("naskh", 0),
+                  "byGrade": naudit["byGrade"],
+                  "bySchool": naudit["bySchool"],
                   "makkiIdahVerses": len(jverses["eedah-naskh-mansukh"]),
-                  "ibnHazmCorroboratedByMakki": naudit["corroboratedByMakki"]},
+                  "corroboratedByMakki": naudit["corroboratedByMakki"]},
+        # qiṣaṣ provenance is read over ALL 490 rows, not just the 13 that carry a verse
+        # key — the israeli-flagged narratives are exactly the ones a per-verse view would
+        # miss, and they are the ones that must never be served as authoritative.
+        "qisas": qprov,
         "fawasil": {k: faw.get(k) for k in ("surahs", "disputedVerseEnds", "kufiEqualsCorpus",
                                             "totalsReconcile", "unreconciledWithKhilafReported",
                                             "schoolGrandTotals")},

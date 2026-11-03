@@ -44,6 +44,8 @@ _ROOT = Path(__file__).resolve().parents[3]
 DB = _ROOT / "data" / "external" / "quran_tafsircenter.db"
 JSON_STORE = Path(__file__).resolve().parents[2] / "data" / "tafsir_app_json"
 CLASSICAL = _ROOT / "data" / "quran" / "corpus_extraction" / "classical" / "data" / "classical_corpus.json"
+#: Makkī's al-Īḍāḥ parsed into rows (core/naskh_makki.py); the artifact of that parse.
+NASKH_MAKKI = Path(__file__).resolve().parents[1] / "data" / "naskh_makki.json"
 QIRAAT_SOURCE = "quran_tafsircenter.db · qeraat_info (per word, waqf and waṣl)"
 
 Riwaya = Tuple[str, str]
@@ -203,20 +205,60 @@ def _naskh_by_verse() -> Dict[str, List[Dict[str, Any]]]:
     return out
 
 
+@lru_cache(maxsize=1)
+def _makki_rows_by_verse() -> Dict[str, List[Dict[str, Any]]]:
+    """Makkī's parsed determinations (core/naskh_makki.py), by the verse they discuss."""
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    if not NASKH_MAKKI.is_file():
+        return out
+    try:
+        doc = json.loads(NASKH_MAKKI.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return out
+    for r in doc.get("data") or []:
+        out.setdefault(r.get("verseKey") or "", []).append(r)
+    return out
+
+
 def naskh_literature(surah: int, ayah: int) -> Dict[str, Any]:
+    """Naskh discussion at this verse, as **parallel determinations, one per school**.
+
+    The schema's rule is carried through to the serving layer: there is no
+    school-less naskh determination, so there is no school-less naskh block
+    here either. Each school's determination keeps its own grade (core/
+    naskh_audit) and its own attribution, and Makkī's parsed statements keep
+    the scholar each statement is attributed to. Ibn Ḥazm's book transmits
+    determinations from Ibn ʿAbbās and Ibn ʿUmar; those appear under *their*
+    attribution, not under his.
+    """
     v = f"{surah}:{ayah}"
-    hazm = [{"recordId": g["recordId"], "grade": g["grade"], "nasikhAsRead": g["nasikh"]}
+    hazm = [{"recordId": g["recordId"], "school": g["school"], "grade": g["grade"],
+             "nasikhAsRead": g["nasikh"] or None}
             for g in _naskh_by_verse().get(v, [])]
-    makki = _json_verses("eedah-naskh-mansukh").get(v)
-    discussed = bool(makki) or any(h["grade"] == "confirmed" for h in hazm)
+    makki_rows = _makki_rows_by_verse().get(v, [])
+    makki_locator = _json_verses("eedah-naskh-mansukh").get(v)
+    discussed = bool(makki_rows or makki_locator) or any(
+        h["grade"] == "confirmed" for h in hazm)
+    # attribution → determinations, preserving first-seen order. A single scalar
+    # here would be the "field" the schema forbids; the count of attributions is
+    # the disagreement itself and is reported, never resolved.
+    by_school: Dict[str, List[Dict[str, Any]]] = {}
+    for h in hazm:
+        by_school.setdefault(h["school"], []).append(h)
+    makki = [{"stance": r["stance"], "attributedTo": r["attributedTo"],
+              "abrogatingVerse": r["abrogatingVerse"], "locator": r["locator"],
+              "wording": r["wording"]} for r in makki_rows]
     return {
         "status": "discussed_in_naskh_literature" if discussed else "not_discussed_in_sources_held",
         "determination": None,
         "note": ("discussion is not abrogation: works on naskh also discuss verses to reject a "
                  "claim of abrogation. No verse is recorded as mansūkh by this index "
-                 "(guidance obtained from ansari.chat, 2026-10-23)."),
-        "makkiIdah": {"locator": makki} if makki else None,
-        "ibnHazm": hazm,
+                 "(guidance obtained from ansari.chat, 2026-10-23). Each determination below "
+                 "belongs to the school or scholar named on it; they are parallel records, "
+                 "never averaged into one verdict."),
+        "makkiIdah": {"locator": makki_locator} if makki_locator else None,
+        "bySchool": by_school,
+        "makkiIdahStatements": makki,
     }
 
 

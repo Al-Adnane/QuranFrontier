@@ -172,3 +172,45 @@ def test_kalimat_reads_the_key_from_dotenv():
         pytest.skip("no .env in this checkout")
     K.available()                       # triggers the loader; must not raise
     assert os.environ.get(K.ENV_KEY), "the key on disk must reach os.environ"
+
+
+# ---- the ordering settlement (Ansari, 2026-10-24) -------------------------
+def test_authority_order_puts_language_fifth():
+    """Ibn Taymiyya's Muqaddimah: Qur'an, Sunnah, Sahaba, Tabi'un, then language.
+    Language RANKS fifth even though the reader parses words first."""
+    keys = [k for k, _ in P.AUTHORITY_ORDER]
+    assert keys == ["quran_by_quran", "sunnah", "sahaba", "tabiun", "lugha",
+                    "ray_mahmud"]
+
+
+def test_analysis_order_is_not_the_authority_order():
+    """The two must be distinguishable, or a reader takes one for the other."""
+    assert P.STAGES[0] == "1_linguistic"
+    assert [k for k, _ in P.AUTHORITY_ORDER].index("lugha") == 4
+    assert P.STAGES[0] != P.AUTHORITY_ORDER[0][0]
+
+
+def test_policy_names_both_roles():
+    pol = P.POLICY
+    assert "prerequisite" in pol["languageRole"]
+    assert "descriptive" in pol["balaghaRole"], "balagha is descriptive, not constitutive"
+    assert "2026-10-24" in pol["ruling"]
+    assert "superseding" in pol["ruling"]
+
+
+def test_policy_is_emitted_with_every_run():
+    try:
+        r = P.reason(2, 60)
+    except Exception as exc:
+        pytest.skip(f"pipeline needs live sources: {exc}")
+    assert r["policy"]["balaghaRole"].startswith("descriptive")
+    assert r["orderKind"] == "analysis"
+
+
+def test_the_2026_10_22_claim_is_marked_superseded_in_the_source():
+    """The earlier note said a rhetorical feature 'IS how the meaning is carried'.
+    Ansari's later ruling corrects that, and the file must say so."""
+    import inspect
+    src = inspect.getsource(P)
+    assert "IS how the meaning is carried" in src      # quoted as superseded
+    assert "that over-stated it" in src

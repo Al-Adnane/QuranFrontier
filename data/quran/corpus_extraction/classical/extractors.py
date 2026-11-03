@@ -726,6 +726,13 @@ class WujuhExtractor:
                 body = parts[i + 1].strip()
                 if not body:
                     continue
+                # The word being glossed is the token before "يعنى" -- "والوجه الثالث:
+                # اتقوا يعنى : فلا تعصوا" glosses اتقوا. The chapter heading was carried
+                # across pages and went stale (مناقب for 4:1, 11:4 and 11:22 alike), so
+                # the word is read from the face itself, not from the chapter.
+                wm = re.match(r"\s*([^\s:\u06D6-\u06ED]{2,30})\s*(?:يعنى|يعني|أي|اى)",
+                              body)
+                discussed = wm.group(1).strip() if wm else None
                 refs = find_verse_references(body)
                 key, method = self._first_key(refs, stats, body)
                 if key is None:
@@ -749,11 +756,13 @@ class WujuhExtractor:
                         "basis": "wujuh",
                         "locator": locator,
                         "chapter": word,
+                        "discussedWord": discussed,
                         "citation_note": ("reference confirmed against the quoted text"
                                           if confirmed else
                                           "reference read from the number only; not "
                                           "confirmed against the quoted text"),
-                        "record_id": f"wujuh:{key}:{(word or 'unknown')}:{ordinal_n}:{locator}",
+                        "record_id": f"wujuh:{key}:{(discussed or word or 'unknown')}:{ordinal_n}:{locator}",
+                        "notes": f"discussed word: {discussed}" if discussed else None,
                     }],
                     "reference": key,
                 })

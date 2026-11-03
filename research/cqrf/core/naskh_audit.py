@@ -68,8 +68,14 @@ def grade(rec: Dict[str, Any]) -> Dict[str, Any]:
     else:
         g = "number_only"
     mansukh = rec["payload"].get("mansukhVerse") or rec.get("verseKey")
+    # The school travels with the record. A determination belongs to a school
+    # (schema.NASKH_SCHOOLS; the adapter refuses to emit one without a school),
+    # so the audit that grades it must not strip the attribution on the way out
+    # — that would rebuild, at the reporting layer, the field-not-per-school
+    # defect the schema was written to prevent.
     return {"recordId": rec["recordId"], "mansukh": mansukh,
-            "nasikh": rec["payload"].get("nasikhVerse"), "grade": g,
+            "nasikh": rec["payload"].get("nasikhVerse"),
+            "school": rec["payload"].get("school") or "unattributed", "grade": g,
             "reasons": sorted(set(reasons)),
             "makkiDiscussesVerse": mansukh in makki_verses() if makki_verses() else None}
 
@@ -81,6 +87,11 @@ def audit() -> Dict[str, Any]:
     return {
         "records": len(graded),
         "byGrade": dict(by),
+        # Per-school, not per-field: the corpus carries Ibn Ḥazm's school plus
+        # determinations he transmits from Ibn ʿAbbās and Ibn ʿUmar. A single
+        # count labelled "Ibn Ḥazm" would attribute other men's determinations
+        # to him, which is exactly the defect this audit exists to catch.
+        "bySchool": dict(Counter(g["school"] for g in graded)),
         "supported": by.get("confirmed", 0),
         "makkiVersesFetched": len(mk),
         "corroboratedByMakki": (sum(1 for g in graded if g["makkiDiscussesVerse"]) if mk else None),
