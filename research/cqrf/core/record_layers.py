@@ -281,7 +281,7 @@ def _app_verses(slug: str, surah: int) -> Set[str]:
     return set(json.loads(p.read_text("utf-8")).get("spans") or {}) if p.is_file() else set()
 
 
-def evidence(surah: int, ayah: int) -> Dict[str, str]:
+def evidence(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str, str]:
     """discipline id → the source that gives verse-level evidence for it here."""
     v = f"{surah}:{ayah}"
     t = _ayah_tables()
@@ -306,9 +306,12 @@ def evidence(surah: int, ayah: int) -> Dict[str, str]:
         if v in _confirmed_classical().get(fam, {}):
             ev[fam] = f"classical corpus · {fam} (quotation-confirmed)"
 
-    # Merge new-source evidence (alqurancloud, spa5k, tanzil, asbab, heq)
-    for disc, source in evidence_from_fetch(surah, ayah).items():
-        ev.setdefault(disc, source)
+    # New-source evidence (alqurancloud, spa5k, tanzil, asbab, heq) is network data:
+    # opt-in only, so an offline build stays deterministic. The agentic runner passes
+    # fetch_ext=True.
+    if fetch_ext:
+        for disc, source in evidence_from_fetch(surah, ayah).items():
+            ev.setdefault(disc, source)
 
     return ev
 
@@ -347,7 +350,7 @@ def _verse_roots() -> Dict[str, List[str]]:
         con.close()
 
 
-def layers_block(surah: int, ayah: int) -> Dict[str, Any]:
+def layers_block(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str, Any]:
     v = f"{surah}:{ayah}"
     fs = fawasil.surah(surah)
     taw = tawjih.for_verse(surah, ayah)
@@ -384,5 +387,5 @@ def layers_block(surah: int, ayah: int) -> Dict[str, Any]:
         # New-source data: alqurancloud rasm, spa5k tafsīr texts, tanzil metadata,
         # asbāb al-nuzūl, mutashābih, HEQ tajweed.  Keys are DISCIPLINES ids.
         # Present only when at least one source returned data for the verse.
-        "ext": fetch_verse(surah, ayah) or None,
+        "ext": (fetch_verse(surah, ayah) or None) if fetch_ext else None,
     }
