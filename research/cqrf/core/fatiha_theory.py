@@ -13,13 +13,25 @@ not entailed, and no axiom is included that is merely a tautology — an axiom t
 `P | True` proves nothing and would misrepresent the source.
 
     python3 -m research.cqrf.core.fatiha_theory
+
+Verification chain
+------------------
+Each axiom now carries a ``citation_ids`` list that points into
+``fatiha_citations.CITATIONS``.  Run ``fatiha_verification.print_report()``
+for the full axiom → tafsir traceability report.
 """
 from __future__ import annotations
 
 from typing import Any, Dict, List
 
+try:
+    from .fatiha_citations import CITATIONS as _CITS
+    _CITS_AVAILABLE = True
+except ImportError:
+    _CITS_AVAILABLE = False
+
 from z3 import (And, BoolSort, Const, DeclareSort, Exists, ForAll, Implies, Not,
-                Solver, Function, unsat)
+                Solver, Function, sat, unsat)
 
 # ---------------------------------------------------------------------------
 # Signature
@@ -52,30 +64,46 @@ Knows = Function("Knows", Being, BoolSort())
 # Axioms — each one a statement the named work makes, and load-bearing for some theorem
 AXIOMS: Dict[str, Dict[str, Any]] = {
     # 1:2 — Rabb is glossed as the three together, not one property.
-    "A_RABB": {"source": "al-Ṭabarī; Ibn Kathīr (1:2): al-Khāliq ∘ al-Mālik ∘ al-Mudabbir",
-               "formula": ForAll([d, Gb], Implies(Rabb(d, Gb),
-                                                  And(Creator(d, Gb), Owner(d, Gb),
-                                                      Governor(d, Gb))))},
-    # 1:3 — al-Raḥmān's scope contains al-Raḥīm's (Ibn ʿAbbās: all creation vs believers).
-    "A_MERCY": {"source": "Ibn ʿAbbās via al-Ṭabarī (1:3)",
-                "formula": ForAll([Gb], Implies(MercyP(Gb), MercyU(Gb)))},
+    "A_RABB": {
+        "source": "al-Ṭabarī; Ibn Kathīr (1:2): al-Khāliq ∘ al-Mālik ∘ al-Mudabbir",
+        "citation_ids": ["A_RABB_primary", "A_RABB_katheer"],
+        "formula": ForAll([d, Gb], Implies(Rabb(d, Gb),
+                                           And(Creator(d, Gb), Owner(d, Gb),
+                                               Governor(d, Gb))))},
+    # 1:3 — al-Raḥmān's scope contains al-Raḥīm's (al-Saʿdī: all creation vs believers).
+    "A_MERCY": {
+        "source": "al-Saʿdī (1:3): vast mercy encompassing all; restricted to the pious",
+        "citation_ids": ["A_MERCY_primary"],
+        "formula": ForAll([Gb], Implies(MercyP(Gb), MercyU(Gb)))},
     # 1:4 — the day belongs to God, so no other owns it. Both readings give exclusivity.
-    "A_DAY": {"source": "al-Ṭabarī (1:4): mālik / malik, ownership and sovereignty",
-              "formula": ForAll([Gb], Implies(Owns(Gb, D), Gb == d))},
+    "A_DAY": {
+        "source": "al-Ṭabarī (1:4): mālik / malik, ownership and sovereignty",
+        "citation_ids": ["A_DAY_primary", "A_DAY_qiraat"],
+        "formula": ForAll([Gb], Implies(Owns(Gb, D), Gb == d))},
     # 1:5 — a biconditional, because the fronted object confines (al-Saʿdī: al-ḥaṣr).
-    "A_WORSHIP": {"source": "1:5 «إياك نعبد» with al-Saʿdī on al-taqdīm",
-                  "formula": ForAll([Gb], Worship(a, Gb) == (Gb == d))},
-    "A_HELP": {"source": "1:5 «وإياك نستعين»",
-               "formula": ForAll([Gb], SeekHelp(a, Gb) == (Gb == d))},
+    "A_WORSHIP": {
+        "source": "1:5 «إياك نعبد» with al-Saʿdī on al-taqdīm",
+        "citation_ids": ["A_WORSHIP_primary"],
+        "formula": ForAll([Gb], Worship(a, Gb) == (Gb == d))},
+    "A_HELP": {
+        "source": "1:5 «وإياك نستعين» — Ibn Kathīr: hasr by taqdim and repetition",
+        "citation_ids": ["A_HELP_primary"],
+        "formula": ForAll([Gb], SeekHelp(a, Gb) == (Gb == d))},
     # 1:7 — the path is the blessed group's, and not the other two.
-    "A_PATH": {"source": "1:7 with Q 4:69",
-               "formula": And(PathOf(Gb, P), Not(PathOf(Gw, P)), Not(PathOf(Gs, P)))},
+    "A_PATH": {
+        "source": "1:7 with Q 4:69 — al-Saʿdī: clear path to God and His Garden",
+        "citation_ids": ["A_PATH_primary"],
+        "formula": And(PathOf(Gb, P), Not(PathOf(Gw, P)), Not(PathOf(Gs, P)))},
     # 1:7 — the two deviation groups differ in what they know.
-    #   Ibn Kathīr: «علموا الحق وعدلوا عنه» for the first; «فقدوا العلم» for the second.
-    "A_KNOWS_W": {"source": "Ibn Kathīr; al-Saʿdī (1:7): the wrathful knew",
-                  "formula": Knows(Gw)},
-    "A_NOT_KNOWS_S": {"source": "Ibn Kathīr; al-Saʿdī (1:7): the astray lacked knowledge",
-                      "formula": Not(Knows(Gs))},
+    #   al-Saʿdī: «عرفوا الحق وتركوه» for the first; «تركوا الحق على جهل» for the second.
+    "A_KNOWS_W": {
+        "source": "al-Saʿdī; Ibn Kathīr (1:7): the wrathful knew",
+        "citation_ids": ["A_KNOWS_W_primary", "A_KNOWS_W_katheer"],
+        "formula": Knows(Gw)},
+    "A_NOT_KNOWS_S": {
+        "source": "al-Saʿdī; Ibn Kathīr (1:7): the astray lacked knowledge",
+        "citation_ids": ["A_NOT_KNOWS_S_primary"],
+        "formula": Not(Knows(Gs))},
 }
 
 # ---------------------------------------------------------------------------
@@ -110,6 +138,26 @@ _THEOREMS: List[Dict[str, Any]] = [
 ]
 
 
+def consistency() -> Dict[str, Any]:
+    """The axiom set as a whole must be satisfiable.
+
+    A theorem is PROVED when axioms + ¬statement is unsat. If the axioms themselves were
+    jointly unsat, *every* statement — including its negation — would be PROVED, and the
+    eight results above would be vacuous. This is the Z3 analogue of the Lean axiom audit:
+    an inconsistent base is the one dependency that silently strengthens every claim.
+    """
+    s = Solver()
+    for ax in AXIOMS.values():
+        s.add(ax["formula"])
+    v = s.check()
+    return {
+        "verdict": "CONSISTENT" if v == sat else "INCONSISTENT",
+        "consistent": v == sat,
+        "note": ("all eight axioms asserted together; `sat` means there is a model, so the "
+                 "theorems in this file are not vacuous."),
+    }
+
+
 def run() -> Dict[str, Any]:
     """Prove each theorem from its stated axioms; report honestly."""
     out = []
@@ -130,7 +178,7 @@ def run() -> Dict[str, Any]:
             "verdict": "PROVED" if v == unsat else "NOT_PROVED",
         })
     return {"theorems": out, "proved": sum(1 for r in out if r["proved"]),
-            "total": len(out),
+            "total": len(out), "consistency": consistency(),
             "note": ("a theorem is PROVED only when the axioms plus its negation are "
                      "unsatisfiable. Tautological axioms are excluded: an axiom of the form "
                      "P or True proves nothing and would misstate the source.")}
