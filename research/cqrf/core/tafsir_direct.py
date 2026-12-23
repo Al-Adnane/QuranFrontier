@@ -37,7 +37,7 @@ from typing import Any, Dict, List, Optional
 
 QURAN_API = "https://api.quran.com/api/v4"
 ALLOWED_HOST = "api.quran.com"
-DB = Path(__file__).resolve().parents[3] / "data" / "external" / "quran_tafsircenter.db"
+from research.cqrf.core.store_paths import TAFSIR_DB as DB
 
 # the five works that are complete in the local DB, keyed to their table
 LOCAL_WORKS: Dict[str, Dict[str, str]] = {
@@ -107,7 +107,7 @@ def local_works(surah: int, ayah: int, *, works: Optional[List[str]] = None,
                 db: Path = DB) -> Dict[str, Dict[str, Any]]:
     """Every local work's entry for one verse, each under its own name."""
     if not db.exists():
-        raise TafsirError(f"tafsir database not found: {db}")
+        return {}  # DB absent; callers treat missing key as unavailable
     keys = works or list(LOCAL_WORKS)
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     try:

@@ -110,10 +110,15 @@ def _section(text: str) -> Optional[List[Tuple[Set[Riwaya], str]]]:
 
 @lru_cache(maxsize=1)
 def _qiraat_rows() -> Dict[str, List[Tuple[int, str]]]:
-    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    try:
+        con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    except Exception:
+        return {}
     try:
         rows = con.execute("SELECT surahNo, ayahNo, wordNo, content FROM qeraat_info "
                            "ORDER BY surahNo, ayahNo, wordNo").fetchall()
+    except Exception:
+        return {}
     finally:
         con.close()
     out: Dict[str, List[Tuple[int, str]]] = {}
@@ -159,7 +164,11 @@ def riwayat(surah: int, ayah: int) -> Dict[Riwaya, Dict[str, Any]]:
 # ── discipline evidence ──────────────────────────────────────────────────────────────
 @lru_cache(maxsize=1)
 def _ayah_tables() -> Dict[str, Set[str]]:
-    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    _empty: Dict[str, Set[str]] = {"irab": set(), "tajwid": set(), "gharib": set()}
+    try:
+        con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    except Exception:
+        return _empty
     try:
         q = lambda sql: {f"{s}:{a}" for s, a in con.execute(sql)}
         return {
@@ -170,6 +179,8 @@ def _ayah_tables() -> Dict[str, Set[str]]:
             "gharib": q("SELECT DISTINCT surahNo, ayahNo FROM word_content_meaning "
                         "WHERE length(coalesce(meaning,''))>0"),
         }
+    except Exception:
+        return _empty
     finally:
         con.close()
 
@@ -338,7 +349,10 @@ def _lexicon(slug: str) -> Dict[str, Any]:
 
 @lru_cache(maxsize=1)
 def _verse_roots() -> Dict[str, List[str]]:
-    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    try:
+        con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    except Exception:
+        return {}
     try:
         out: Dict[str, List[str]] = {}
         for s, a, r in con.execute("SELECT surahNo, ayahNo, coalesce(root,'') FROM "
@@ -346,41 +360,74 @@ def _verse_roots() -> Dict[str, List[str]]:
             if r:
                 out.setdefault(f"{s}:{a}", []).append(r)
         return out
+    except Exception:
+        return {}
     finally:
         con.close()
 
 
+def _safe_call(fn, *args, default=None, **kwargs):
+    """Call fn gracefully; return default on any exception (DB absent, file missing, etc.)."""
+    try:
+        return fn(*args, **kwargs)
+    except Exception:
+        return default
+
+
 def layers_block(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str, Any]:
     v = f"{surah}:{ayah}"
-    fs = fawasil.surah(surah)
-    taw = tawjih.for_verse(surah, ayah)
+
+    fs = _safe_call(fawasil.surah, surah, default={
+        "disputed": [], "source": None, "surah": surah})
+    taw = _safe_call(tawjih.for_verse, surah, ayah, default={
+        "status": "unavailable", "notes": [], "kirmani": None})
+
     lex: Dict[str, Dict[str, Optional[str]]] = {}
     for slug in ("mufradat-ragheb", "maqayees", "lisan", "qamoos"):
         ents = _lexicon(slug)
         if ents:
             lex[slug] = {r: (ents.get(r) or {}).get("headword")
                          for r in dict.fromkeys(_verse_roots().get(v, []))}
+
+    fawasil_block = _safe_call(
+        lambda: {**fawasil.build_verse(surah, ayah),
+                 "disputedHere": [d for d in fs["disputed"] if d["ayah"] == ayah],
+                 "source": fawasil.SOURCE.get("work") if hasattr(fawasil, "SOURCE") else None},
+        default={"unavailable": True})
+
+    waqf_positions = _safe_call(
+        lambda: [{k: p[k] for k in ("position", "polarity", "tier")}
+                 for p in waqf.pauses(surah, ayah)],
+        default=[])
+
+    waqf_marks_data = _safe_call(
+        lambda: [{k: m[k] for k in ("afterWord", "wordIndex", "id", "sign")}
+                 for m in waqf_marks.marks(surah, ayah)],
+        default=[])
+
+    mutashabih_data = _safe_call(mutashabih.for_verse, surah, ayah,
+                                 default={"pairs": [], "repeatedIn": []})
+    usul_data = _safe_call(usul_signals.for_verse, surah, ayah,
+                           default={"signals": []})
+
     return {
         "note": "classifications and locators only; texts are in the stores (core/layers)",
-        "fawasil": {**fawasil.build_verse(surah, ayah),
-                    "disputedHere": [d for d in fs["disputed"] if d["ayah"] == ayah],
-                    "source": fawasil.SOURCE["work"]},
+        "fawasil": fawasil_block,
         "tawjih": {"status": taw["status"],
-                   "notes": [{"word": n["word"], "tawjih": n["tawjih"]} for n in taw["notes"]],
-                   "kirmaniLocator": (taw["kirmani"] or {}).get("locator")},
-        "waqfPositions": [{k: p[k] for k in ("position", "polarity", "tier")}
-                          for p in waqf.pauses(surah, ayah)],
-        "waqfMarks": [{k: m[k] for k in ("afterWord", "wordIndex", "id", "sign")}
-                      for m in waqf_marks.marks(surah, ayah)],
+                   "notes": [{"word": n["word"], "tawjih": n["tawjih"]} for n in taw.get("notes", [])],
+                   "kirmaniLocator": (taw.get("kirmani") or {}).get("locator")},
+        "waqfPositions": waqf_positions,
+        "waqfMarks": waqf_marks_data,
         "mutashabihLafzi": {
             "pairs": [{"with": p["b"] if p["a"] == v else p["a"], "ratio": p["ratio"],
                        "types": sorted({d["type"] for d in p["differences"]})}
-                      for p in mutashabih.for_verse(surah, ayah)["pairs"]],
-            "repeatedIn": mutashabih.for_verse(surah, ayah)["repeatedIn"],
+                      for p in mutashabih_data.get("pairs", [])],
+            "repeatedIn": mutashabih_data.get("repeatedIn", []),
             "explanation": None},
         "usulFormSignals": [{k: x.get(k) for k in ("signal", "category", "word", "formula")}
-                            for x in usul_signals.for_verse(surah, ayah)["signals"]],
-        "naskhLiterature": naskh_literature(surah, ayah),
+                            for x in usul_data.get("signals", [])],
+        "naskhLiterature": _safe_call(naskh_literature, surah, ayah,
+                                      default={"status": "unavailable"}),
         "ahkamWorks": {slug: _json_verses(slug).get(v)
                        for slug in ("aljasas", "ahkam-ibn-alarabee")},
         "lexiconHeadwords": lex,

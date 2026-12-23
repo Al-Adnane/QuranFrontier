@@ -70,7 +70,11 @@ def number_basis(text_uthmani: str) -> Dict[str, Any]:
 
 
 def word_sciences(surah: int, ayah: int, db: Any = DB) -> Dict[str, Any]:
-    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    _absent = {"meanings": [], "irab": None, "qiraatDiverging": [], "qiraatWordsTotal": 0}
+    try:
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    except Exception:
+        return _absent
     try:
         q = "SELECT wordNo, meaning FROM word_content_meaning WHERE surahNo=? AND ayahNo=? ORDER BY wordNo"
         meanings = [{"wordNo": n, "meaning": m} for n, m in con.execute(q, (surah, ayah))]
@@ -89,6 +93,8 @@ def word_sciences(surah: int, ayah: int, db: Any = DB) -> Dict[str, Any]:
         return {"meanings": meanings, "irab": irab[0] if irab else None,
                 "qiraatDiverging": diverging,
                 "qiraatWordsTotal": len(qir)}
+    except Exception:
+        return _absent
     finally:
         con.close()
 
