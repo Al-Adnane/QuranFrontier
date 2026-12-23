@@ -9,6 +9,7 @@ that list, and `health()` checks it.
     sources.health()                  # local stores checked always; network opt-in
     sources.health(network=True)      # also probe the live endpoints
     sources.by_layer("naskh")         # every connector that feeds a layer
+    sources.by_discipline("waqf")     # every connector that feeds a DISCIPLINES id
 
 Design rules, learned the hard way in this repository:
 
@@ -17,6 +18,11 @@ Design rules, learned the hard way in this repository:
   * a connector that needs a credential says which variable and where to get it;
   * a connector known to be refused (mcp.quran.ai answers nginx 403 from here) is listed
     with that status rather than quietly dropped.
+  * new entries carry a `disciplines` field: a list of DISCIPLINES ids from model.py that
+    this source directly supports.  Every id in that list is validated by
+    test_sources_disciplines_reference_real_ids in test_sources_integration.py.
+  * session-only MCPs (mcp__quran__*, mcp__tafsir__*) are registered here for
+    documentation purposes; they cannot be called from Python pipeline code.
 """
 from __future__ import annotations
 
@@ -87,6 +93,43 @@ LOCAL: Dict[str, Dict[str, Any]] = {
         "provides": ["OCR scans for the classical families"],
         "layers": ["wujuh", "amthal", "qisas"],
     },
+    # ---- New stores (2026-12-23 integration pass) ---------------------------
+    "tanzil": {
+        "path": ROOT / "data" / "external" / "tanzil",
+        "provides": ["Uthmānic text with waqf marks", "Uthmanic-simple", "revelation metadata"],
+        "layers": ["waqf", "rasm", "fawasil", "makki_madani"],
+        "disciplines": ["waqf", "rasm", "fawasil", "makki_madani", "asmaa_suwar"],
+        "licence": "Permissive (Tanzil Project; attribution required)",
+        "obtain": (
+            "python -m research.cqrf.core.download_sources tanzil  "
+            "# downloads quran-uthmani.xml and quran_metadata.json from tanzil.net"
+        ),
+    },
+    "mutashabihat": {
+        "path": ROOT / "data" / "external" / "mutashabihat",
+        "provides": ["similar-sounding verse pairs, verse-keyed JSON"],
+        "layers": ["mutashabih"],
+        "disciplines": ["mutashabih_lafz"],
+        "licence": "CC0 (ahmadjz/quran-mutashabihat)",
+        "obtain": "python -m research.cqrf.core.download_sources mutashabihat",
+    },
+    "asbab_dataset": {
+        "path": ROOT / "data" / "external" / "asbab_nuzul",
+        "provides": ["occasion-of-revelation per verse, CSV + JSON + plaintext"],
+        "layers": ["asbab"],
+        "disciplines": ["asbab"],
+        "licence": "MIT (mostafaahmed97/asbab-al-nuzul-dataset)",
+        "obtain": "python -m research.cqrf.core.download_sources asbab",
+    },
+    "heq_werdk": {
+        "path": ROOT / "data" / "external" / "heq_werdk",
+        "provides": ["tajweed rules JSON", "Uthmanic text", "waqf marks",
+                     "fawātiḥ al-suwar dataset"],
+        "layers": ["tajweed", "waqf", "fawasil"],
+        "disciplines": ["tajwid", "waqf", "fawatih_suwar", "mutashabih_lafz"],
+        "licence": "CC BY-NC 4.0 (HuzhaifaEqbal/HEQ-Werdk-Open) — research-only use confirmed",
+        "obtain": "python -m research.cqrf.core.download_sources heq",
+    },
 }
 
 # ---------------------------------------------------------------------------
@@ -151,6 +194,78 @@ NETWORK: Dict[str, Dict[str, Any]] = {
         "layers": ["tafsir", "irab"],
         "status": "REFUSED from this network: nginx 403 on every request incl. /documentation",
     },
+    # ---- New network connectors (2026-12-23 integration pass) ---------------
+    "alquran.cloud": {
+        "url": "https://api.alquran.cloud/v1",
+        "auth": None,
+        "provides": ["331 Quranic editions", "rasm (uthmani/simple/tajweed)",
+                     "waqf marks (uthmani edition)", "6 Arabic tafsīrs", "qirāʾāt"],
+        "layers": ["text", "waqf", "rasm", "tafsir", "qiraat"],
+        "disciplines": ["rasm", "waqf", "qiraat", "tafsir_mathur", "fawasil"],
+        "status": "open",
+        "licence": "Public API (Al-Quran Cloud)",
+    },
+    "spa5k-tafsir-cdn": {
+        "url": "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main",
+        "auth": None,
+        "provides": ["123 tafsīr works", "per-verse JSON on CDN",
+                     "includes al-Rāzī, al-Kashshāf, Ibn Qutayba Mushkil, Naẓm al-Durar"],
+        "layers": ["tafsir", "balagha", "maqasid", "munasabat", "ahkam", "naskh"],
+        "disciplines": ["tafsir_mathur", "tafsir_ray", "ahkam", "gharib", "munasabat",
+                        "mushkil", "balagha", "jadal", "nazm", "mawdui", "qisas",
+                        "amthal", "aqsam", "tabaqat_mufassirin", "ijaz"],
+        "status": "open",
+        "licence": "MIT (spa5k/tafsir_api); note: tafsīr texts themselves retain their own licence",
+    },
+    "sunnah.com": {
+        "url": "https://api.sunnah.com/v1",
+        "auth": "SUNNAH_API_KEY (in .env — register free at https://sunnah.com/developers)",
+        "provides": ["29 hadith collections", "narrator chains", "search"],
+        "layers": ["hadith"],
+        "disciplines": ["hadith", "fadail", "adab_tilawah", "khawas_quran"],
+        "status": "live",
+        "register": "https://sunnah.com/developers",
+    },
+    "quranlab-corpus-graph": {
+        "url": "https://huggingface.co/datasets/quranlab/islamic-corpus-graph",
+        "auth": None,
+        "provides": ["knowledge graph: verses ↔ hadith ↔ commentary by theme"],
+        "layers": ["munasabat", "maqasid"],
+        "disciplines": ["munasabat", "maqasid", "wujuh", "mawdui"],
+        "status": "open; no licence stated — research clone only, do not redistribute",
+        "licence": "No licence stated (quranlab/islamic-corpus-graph)",
+    },
+    "r3genesi5-quran-bil-quran": {
+        "url": "https://github.com/R3GENESI5/quran-bil-quran",
+        "auth": None,
+        "provides": ["root-based verse connections", "semantic verse families"],
+        "layers": ["munasabat", "nazm"],
+        "disciplines": ["munasabat", "nazm"],
+        "status": "open; no licence stated — research clone only, do not redistribute",
+        "licence": "No licence stated (R3GENESI5/quran-bil-quran)",
+    },
+    # Session-only MCP tools — not callable from Python pipeline code.
+    "mcp__quran__session": {
+        "url": "https://mcp.quran.ai",
+        "auth": None,
+        "provides": ["fetch_quran, fetch_translation, fetch_word_morphology, fetch_word_concordance,"
+                     " fetch_word_paradigm, search_quran, fetch_tafsir"],
+        "layers": ["text", "tafsir", "irab"],
+        "disciplines": ["irab", "wujuh", "tadabbur", "tafsir_mathur"],
+        "status": "session-only: available to Claude in interactive sessions; "
+                  "not callable from Python pipeline code",
+    },
+    "mcp__tafsir__session": {
+        "url": "https://mcp.tafsir.ai",
+        "auth": None,
+        "provides": ["fetch_tafsir, fetch_ayah, fetch_nuzool_reason, get_qeraat_variants,"
+                     " analyze_word, list_tafsir_sources, fetch_surah_info"],
+        "layers": ["tafsir", "asbab", "qiraat", "irab"],
+        "disciplines": ["tafsir_mathur", "asbab", "qiraat", "asmaa_suwar",
+                        "tabaqat_mufassirin", "gharib"],
+        "status": "session-only: available to Claude in interactive sessions; "
+                  "not callable from Python pipeline code",
+    },
 }
 
 
@@ -194,6 +309,11 @@ def health(*, network: bool = False) -> Dict[str, Any]:
         elif k == "quran-foundation":
             from . import qf_auth as Q
             base["status"] = "available" if Q.available() else "no credentials"
+        elif k == "sunnah.com":
+            from . import sunnah as SN
+            base["status"] = "available" if SN.available() else "no key"
+        elif "session-only" in v.get("status", ""):
+            base["status"] = "session-only"
         elif network:
             base.update(_probe(v["url"]))
         else:
@@ -219,3 +339,23 @@ def by_layer(layer: str) -> Dict[str, List[str]]:
         if layer in spec["layers"]:
             out["network"].append(name)
     return out
+
+
+def by_discipline(discipline_id: str) -> Dict[str, List[str]]:
+    """Every connector whose `disciplines` list includes this DISCIPLINES id."""
+    out: Dict[str, List[str]] = {"local": [], "network": []}
+    for name, spec in LOCAL.items():
+        if discipline_id in spec.get("disciplines", []):
+            out["local"].append(name)
+    for name, spec in NETWORK.items():
+        if discipline_id in spec.get("disciplines", []):
+            out["network"].append(name)
+    return out
+
+
+def all_discipline_ids() -> List[str]:
+    """Every discipline id referenced across all sources (for validation)."""
+    ids: List[str] = []
+    for spec in {**LOCAL, **NETWORK}.values():
+        ids.extend(spec.get("disciplines", []))
+    return sorted(set(ids))
