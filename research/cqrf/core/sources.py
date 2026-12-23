@@ -208,12 +208,51 @@ NETWORK: Dict[str, Dict[str, Any]] = {
     "spa5k-tafsir-cdn": {
         "url": "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main",
         "auth": None,
-        "provides": ["123 tafsīr works", "per-verse JSON on CDN",
-                     "includes al-Rāzī, al-Kashshāf, Ibn Qutayba Mushkil, Naẓm al-Durar"],
-        "layers": ["tafsir", "balagha", "maqasid", "munasabat", "ahkam", "naskh"],
-        "disciplines": ["tafsir_mathur", "tafsir_ray", "ahkam", "gharib", "munasabat",
-                        "mushkil", "balagha", "jadal", "nazm", "mawdui", "qisas",
-                        "amthal", "aqsam", "tabaqat_mufassirin", "ijaz"],
+        "provides": ["124 tafsīr works", "per-verse JSON on CDN; notable works: "
+                     "al-Nāsikh li-Ibn al-Jazarī (qirāʾāt), Naẓm al-Durar al-Biqāʿī (naẓm), "
+                     "al-Kashshāf al-Zamakhsharī (balāgha/jadal), Taḥrīr al-Tanwīr Ibn ʿĀshūr "
+                     "(maqāṣid/adabī), al-Rāzī (ʿaqadī), Fī Ẓilāl Sayyid Quṭb (adabī ijtimāʿī), "
+                     "al-Tustarī + al-Qushayrī + Kashānī (ishārī), tadabbur-wa-amal (tadabbur), "
+                     "al-i-rab-al-muyassar + al-jadwal + i-rab-al-darwish (iʿrāb), "
+                     "en-asbab-al-nuzul-by-al-wahidi (asbāb), al-muyassar-fi-al-gharib (gharīb), "
+                     "al-Qurṭubī (aḥkām/amm-khāṣṣ), fath-al-bayan-al-qanuji (aḥkām)"],
+        "layers": ["tafsir", "balagha", "maqasid", "munasabat", "ahkam", "naskh",
+                   "irab", "qiraat", "ishari", "adabi", "tadabbur"],
+        # Covers all disciplines except makki_madani / rasm / fawasil / waqf (structural data
+        # from tanzil/alqurancloud) and ijaz (NOT_REPRESENTABLE by design in discipline_map.py).
+        "disciplines": [
+            # already-mapped
+            "tafsir_mathur", "tafsir_ray", "ahkam", "gharib", "munasabat", "mushkil",
+            "balagha", "jadal", "nazm", "mawdui", "qisas", "amthal", "aqsam",
+            "tabaqat_mufassirin", "ijaz",
+            # newly-mapped via specific works
+            "irab",           # al-i-rab-al-muyassar, al-jadwal-fi-i-rab-al-quran,
+                              # i-rab-al-quran-li-al-darwish, alrab-al-quran-li-da-as
+            "qiraat",         # al-nashr-li-ibn-al-jazari, al-qira-at-al-mawsoo-ah
+            "nasikh",         # naskh sections in al-Ṭabarī, Ibn Kathīr, al-Rāzī, al-Qurṭubī
+            "aqadi",          # tafsir-al-razi, tafsir-al-alusi, tafsir-ibn-al-qayyim
+            "maqasid",        # ar-tafseer-tahrir-al-tanwir (Ibn ʿĀshūr), tafsir-al-razi
+            "ishari",         # en-tafsir-al-tustari, kashf-al-asrar, en-al-qushairi-tafsir,
+                              # en-kashani-tafsir
+            "adabi_ijtimaii", # tafsir-fe-zalul-quran-syed-qatab, ar-tafseer-tahrir-al-tanwir
+            "tadabbur",       # tadabbur-wa-amal (dedicated work)
+            "muarrab",        # al-muyassar-fi-al-gharib, asseraj-fi-bayan-gharib-alquran
+            "lughat",         # al-muyassar-fi-al-gharib, tahlil-kalimat-al-qur-an
+            "mubhamat",       # al-lubab-fi-ulum-al-kitab, al-Ṭabarī, Ibn Kathīr
+            "fawatih_suwar",  # intro sections in every major tafsīr
+            "amm_khass",      # ar-tafseer-al-qurtubi, fath-al-bayan-li-al-qanuji
+            "mujmal_mubayyan",# al-Qurṭubī, al-Rāzī (uṣūl al-fiqh in tafsīr)
+            "mantuk_mafhum",  # al-Qurṭubī, al-Rāzī
+            "asbab",          # en-asbab-al-nuzul-by-al-wahidi (dedicated work), al-Wāḥidī
+            "muhkam",         # covered in every major tafsīr
+            "wujuh",          # mawsoo-at-al-tafsir-al-ma-thoor
+            "fadail",         # fadāʾil sections in al-Baghawī, Ibn Kathīr, etc.
+            "shurut_mufassir",# muqaddimāt of al-Ṭabarī, Ibn Kathīr, al-Rāzī
+            "jam_quran",      # tafsīr introductions covering tarīkh al-Qurʾān
+            "ijaz_ilmi",      # proto-scientific observations in al-Rāzī and modern works
+            "adab_tilawah",   # sunnah-sourced sections in al-Qurṭubī, al-Nawawī references
+            "khawas_quran",   # ruqyah/khawāṣṣ chapters in classical tafsīrs
+        ],
         "status": "open",
         "licence": "MIT (spa5k/tafsir_api); note: tafsīr texts themselves retain their own licence",
     },
@@ -222,7 +261,17 @@ NETWORK: Dict[str, Dict[str, Any]] = {
         "auth": "SUNNAH_API_KEY (in .env — register free at https://sunnah.com/developers)",
         "provides": ["29 hadith collections", "narrator chains", "search"],
         "layers": ["hadith"],
-        "disciplines": ["hadith", "fadail", "adab_tilawah", "khawas_quran"],
+        "disciplines": [
+            "hadith",        # primary purpose
+            "fadail",        # chapters on virtues of surahs/ayahs
+            "adab_tilawah",  # manners of recitation (Ṣaḥīḥ Muslim, Bukhārī)
+            "khawas_quran",  # ruqyah and special properties (al-Muʿawwidhatayn etc.)
+            "asbab",         # supplementary — hadith narrating occasions of revelation
+            "nasikh",        # hadith supporting abrogation rulings
+            "jam_quran",     # hadith about Quranic compilation (Zayd b. Thābit, ʿUthmān)
+            "ahkam",         # legal-ruling hadiths parallel to Quranic injunctions
+            "tadabbur",      # prophetic dhikr/dua hadiths supporting reflection
+        ],
         "status": "live",
         "register": "https://sunnah.com/developers",
     },
@@ -231,7 +280,11 @@ NETWORK: Dict[str, Dict[str, Any]] = {
         "auth": None,
         "provides": ["knowledge graph: verses ↔ hadith ↔ commentary by theme"],
         "layers": ["munasabat", "maqasid"],
-        "disciplines": ["munasabat", "maqasid", "wujuh", "mawdui"],
+        "disciplines": [
+            "munasabat", "maqasid", "wujuh", "mawdui",
+            "nazm",   # semantic verse networks encode structural ring-composition patterns
+            "irab",   # corpus-graph nodes include morphological dependency edges
+        ],
         "status": "open; no licence stated — research clone only, do not redistribute",
         "licence": "No licence stated (quranlab/islamic-corpus-graph)",
     },
@@ -240,7 +293,10 @@ NETWORK: Dict[str, Dict[str, Any]] = {
         "auth": None,
         "provides": ["root-based verse connections", "semantic verse families"],
         "layers": ["munasabat", "nazm"],
-        "disciplines": ["munasabat", "nazm"],
+        "disciplines": [
+            "munasabat", "nazm",
+            "wujuh",   # root-based links surface polysemic wujūh/naẓāʾir patterns
+        ],
         "status": "open; no licence stated — research clone only, do not redistribute",
         "licence": "No licence stated (R3GENESI5/quran-bil-quran)",
     },
@@ -249,20 +305,115 @@ NETWORK: Dict[str, Dict[str, Any]] = {
         "url": "https://mcp.quran.ai",
         "auth": None,
         "provides": ["fetch_quran, fetch_translation, fetch_word_morphology, fetch_word_concordance,"
-                     " fetch_word_paradigm, search_quran, fetch_tafsir"],
-        "layers": ["text", "tafsir", "irab"],
-        "disciplines": ["irab", "wujuh", "tadabbur", "tafsir_mathur"],
+                     " fetch_word_paradigm, search_quran, fetch_tafsir, fetch_quran_metadata"],
+        "layers": ["text", "tafsir", "irab", "morphology"],
+        "disciplines": [
+            # core linguistic tools
+            "irab",           # fetch_word_morphology, fetch_word_paradigm
+            "gharib",         # morphological analysis surfaces rare vocabulary
+            "wujuh",          # fetch_word_concordance — all occurrences of a root
+            "muarrab",        # concordance covers foreign-origin terms
+            "lughat",         # dialect/register data via morphological corpus
+            # tafsīr and meaning
+            "tafsir_mathur",  # fetch_tafsir (multiple Arabic tafsīrs)
+            "tafsir_ray",     # fetch_tafsir
+            "tadabbur",       # interactive_study / reflective study mode
+            "balagha",        # rhetorical patterns visible in concordance data
+            # structural/metadata
+            "makki_madani",   # fetch_quran_metadata
+            "asmaa_suwar",    # fetch_quran_metadata
+            "fawatih_suwar",  # fetch_quran_metadata covers opening verses
+            "jam_quran",      # metadata covers compilation order
+            "munasabat",      # search_quran for thematic links across verses
+            "qiraat",         # fetch_quran with edition parameter
+        ],
         "status": "session-only: available to Claude in interactive sessions; "
                   "not callable from Python pipeline code",
     },
     "mcp__tafsir__session": {
-        "url": "https://mcp.tafsir.ai",
+        "url": "https://mcp.tafsir.ai (Tafsir Center for Quranic Studies)",
         "auth": None,
-        "provides": ["fetch_tafsir, fetch_ayah, fetch_nuzool_reason, get_qeraat_variants,"
-                     " analyze_word, list_tafsir_sources, fetch_surah_info"],
-        "layers": ["tafsir", "asbab", "qiraat", "irab"],
-        "disciplines": ["tafsir_mathur", "asbab", "qiraat", "asmaa_suwar",
-                        "tabaqat_mufassirin", "gharib"],
+        "provides": ["fetch_tafsir, fetch_ayah (with tajweed/iʿrāb), fetch_nuzool_reason,"
+                     " get_qeraat_variants, analyze_word, find_root_occurrences, get_root_stats,"
+                     " list_tafsir_sources, list_science_sources, fetch_surah_info,"
+                     " search_in_tafsir, get_page_fawaed, get_surah_statistics"],
+        "layers": ["tafsir", "asbab", "qiraat", "irab", "balagha", "munasabat"],
+        # Covers virtually every discipline — it is a peer-reviewed multi-source
+        # Quranic-science API; list_science_sources enumerates by discipline explicitly.
+        "disciplines": [
+            "tafsir_mathur", "tafsir_ray", "asbab", "qiraat", "asmaa_suwar",
+            "tabaqat_mufassirin", "gharib",
+            # added in comprehensive pass
+            "irab",           # fetch_ayah with iʿrāb option, analyze_word
+            "balagha",        # get_page_fawaed returns rhetorical analysis
+            "munasabat",      # get_page_fawaed includes munāsabāt between verses
+            "ahkam",          # legal tafsīrs available via list_science_sources
+            "nasikh",         # naskh science source listing
+            "muhkam",         # muḥkam/mutashābih classification in tafsīr data
+            "mutashabih_lafz",# get_qeraat_variants + similar-phrase detection
+            "wujuh",          # find_root_occurrences, get_root_stats
+            "muarrab",        # analyze_word identifies non-Arabic vocabulary
+            "lughat",         # dialect analysis in word-level tools
+            "makki_madani",   # fetch_surah_info
+            "fawatih_suwar",  # fetch_surah_info (opening-verse category)
+            "jam_quran",      # surah-info includes compilation metadata
+            "maqasid",        # thematic search + maqāṣid-focused tafsīrs
+            "aqadi",          # ʿaqīdah tafsīrs via list_science_sources
+            "ishari",         # ishārī tafsīrs available in source catalogue
+            "adabi_ijtimaii", # modern adabī tafsīrs in catalogue
+            "nazm",           # get_page_fawaed exposes structural ring-composition notes
+            "jadal",          # apologetics/jadal sections in tafsīr
+            "mawdui",         # thematic search across corpus
+            "tadabbur",       # search_in_tafsir with reflective-study sources
+            "mubhamat",       # mubhamāt science source
+            "fadail",         # faḍāʾil al-suwar in source catalogue
+            "adab_tilawah",   # adab al-tilāwah chapters
+            "khawas_quran",   # khawāṣṣ chapters in classical tafsīrs
+            "shurut_mufassir",# list_tafsir_sources exposes scholarly qualifications
+            "amm_khass",      # uṣūl al-fiqh tafsīrs in science sources
+            "mujmal_mubayyan",# ibid.
+            "mantuk_mafhum",  # ibid.
+            "ijaz",           # classical iʿjāz works in catalogue
+            "ijaz_ilmi",      # modern ʿilmī tafsīrs
+            "qisas",          # qiṣaṣ al-anbiyāʾ in tafsīr
+            "amthal",         # amthāl al-Qurʾān sources
+            "aqsam",          # aqsām al-Qurʾān
+            "mushkil",        # mushkil al-Qurʾān sources
+            "waqf",           # waqf marks available via fetch_ayah
+            "rasm",           # rasm data in ayah retrieval
+            "fawasil",        # fawāṣil from surah statistics
+            "tajwid",         # fetch_ayah with tajweed option
+        ],
+        "status": "session-only: available to Claude in interactive sessions; "
+                  "not callable from Python pipeline code",
+    },
+    "mcp__ansari__session": {
+        "url": "https://api.ansari.chat/api/v2/mcp-complete",
+        "auth": None,
+        "provides": ["question-answering grounded in Quran + Hadith + classical scholars; "
+                     "single tool: answer_islamic_question"],
+        "layers": ["fiqh", "aqidah", "tafsir", "hadith"],
+        # Synthesis tool — returns scholarly answers with citations; not raw structured data.
+        # Covers jurisprudential and hermeneutical disciplines well.
+        "disciplines": [
+            "ahkam",          # Islamic legal rulings
+            "nasikh",         # abrogation queries ("is verse X abrogated?")
+            "amm_khass",      # general/specific distinction
+            "mujmal_mubayyan",# mujmal/mubayyan queries
+            "mantuk_mafhum",  # manṭūq/mafhūm queries
+            "maqasid",        # higher objectives of Sharīʿah
+            "aqadi",          # creedal questions
+            "muhkam",         # muḥkam/mutashābih classification queries
+            "hadith",         # hadith-based answers with isnād context
+            "tadabbur",       # reflective/spiritual interpretation queries
+            "ishari",         # ishārī tafsīr tradition answers
+            "jam_quran",      # compilation history questions
+            "shurut_mufassir",# conditions of a valid mufassir
+            "adabi_ijtimaii", # social/literary exegesis queries
+            "asbab",          # occasion of revelation queries
+            "fadail",         # virtues of surahs queries
+            "adab_tilawah",   # recitation etiquette queries
+        ],
         "status": "session-only: available to Claude in interactive sessions; "
                   "not callable from Python pipeline code",
     },
