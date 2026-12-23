@@ -67,7 +67,8 @@ def asbab_available() -> bool:
 def load_asbab() -> Dict[str, List[Dict[str, Any]]]:
     """Return occasions of revelation keyed by verse reference ('surah:ayah').
 
-    Covers CSV, JSON and plain-text source files from the upstream dataset.
+    Handles the mostafaahmed97/asbab-al-nuzul-dataset structure:
+    data/structured/json/{002..114}.json — one file per surah.
     Returns {ref: [{text, source, ...}]}.
     """
     if not asbab_available():
@@ -78,9 +79,12 @@ def load_asbab() -> Dict[str, List[Dict[str, Any]]]:
     out: Dict[str, List[Dict[str, Any]]] = {}
     for f in sorted(_ASBAB_DIR.rglob("*.json")):
         raw = json.loads(f.read_text(encoding="utf-8"))
+        # mostafaahmed97 format: list of {surah, ayah, text, ...}
         if isinstance(raw, list):
             for entry in raw:
-                ref = f"{entry.get('surah', '?')}:{entry.get('ayah', '?')}"
+                s = entry.get("surah") or entry.get("chapter") or "?"
+                a = entry.get("ayah") or entry.get("verse") or "?"
+                ref = f"{s}:{a}"
                 out.setdefault(ref, []).append(entry)
         elif isinstance(raw, dict):
             for ref, entries in raw.items():
@@ -96,27 +100,45 @@ _TANZIL_DIR = _EXT / "tanzil"
 
 
 def tanzil_available() -> bool:
-    return _TANZIL_DIR.exists() and any(_TANZIL_DIR.glob("*.json"))
+    # Accept either the metadata JS or any JSON file
+    return _TANZIL_DIR.exists() and (
+        (_TANZIL_DIR / "quran_data.js").exists()
+        or any(_TANZIL_DIR.glob("*.json"))
+    )
 
 
 def load_tanzil_metadata() -> Dict[str, Any]:
-    """Return Tanzil revelation-order/makki-madani metadata.
+    """Return Tanzil sura/juz metadata parsed from quran_data.js.
 
-    Expects quran_metadata.json downloaded from tanzil.net.
+    The JS file contains a var declaration; we extract the JSON object inside.
     """
     if not tanzil_available():
         raise RuntimeError(
             "Tanzil metadata not present. "
             "Run: python -m research.cqrf.core.download_sources tanzil"
         )
-    meta_file = _TANZIL_DIR / "quran_metadata.json"
-    if not meta_file.exists():
-        # Try any .json file
-        candidates = list(_TANZIL_DIR.glob("*.json"))
-        if not candidates:
-            raise RuntimeError("No JSON files in tanzil directory.")
-        meta_file = candidates[0]
-    return json.loads(meta_file.read_text(encoding="utf-8"))
+    # Prefer a plain JSON file if present
+    json_candidates = list(_TANZIL_DIR.glob("*.json"))
+    if json_candidates:
+        return json.loads(json_candidates[0].read_text(encoding="utf-8"))
+    # Parse QuranData.X = [...] assignments from tanzil quran_data.js
+    import re as _re
+    js_text = (_TANZIL_DIR / "quran_data.js").read_text(encoding="utf-8")
+    result: Dict[str, Any] = {}
+    import ast as _ast
+    for m in _re.finditer(r"QuranData\.(\w+)\s*=\s*(\[.*?\]);", js_text, _re.DOTALL):
+        key, raw = m.group(1), m.group(2)
+        # Strip JS line comments before parsing
+        raw_clean = _re.sub(r"//[^\n]*", "", raw)
+        try:
+            # JS uses single-quoted strings; ast.literal_eval handles that
+            result[key] = _ast.literal_eval(raw_clean)
+        except (ValueError, SyntaxError):
+            try:
+                result[key] = json.loads(raw_clean)
+            except json.JSONDecodeError:
+                result[key] = raw
+    return result
 
 
 def load_tanzil_waqf(edition: str = "quran-uthmani") -> Optional[Dict[str, Any]]:
@@ -125,7 +147,11 @@ def load_tanzil_waqf(edition: str = "quran-uthmani") -> Optional[Dict[str, Any]]
     Returns a dict keyed by '{surah}:{ayah}' with the encoded verse text, or
     None if the XML file is absent (use alqurancloud.py as fallback in that case).
     """
+    # Tanzil clone puts XML at the repo root
     xml_file = _TANZIL_DIR / f"{edition}.xml"
+    if not xml_file.exists():
+        # Try without the hyphen variant used in some mirrors
+        xml_file = _TANZIL_DIR / f"{edition.replace('-', '_')}.xml"
     if not xml_file.exists():
         return None
     import xml.etree.ElementTree as ET

@@ -38,9 +38,12 @@ _EXT = _ROOT / "data" / "external"
 
 
 def _skip(dest: Path, label: str, *, force: bool) -> bool:
-    if dest.exists() and any(dest.iterdir()) and not force:
-        print(f"  [skip] {label} already present at {dest}")
-        return True
+    if dest.exists() and not force:
+        # Only skip if there is real data (not just a .git dir)
+        non_git = [p for p in dest.iterdir() if p.name != ".git"]
+        if non_git:
+            print(f"  [skip] {label} already present at {dest}")
+            return True
     return False
 
 
@@ -83,48 +86,56 @@ def _git_sparse_clone(repo_url: str, dest_dir: Path, subdirs: list[str]) -> None
 
 
 def download_tanzil(*, force: bool = False) -> None:
-    """Download Tanzil metadata JSON from api.tanzil.net."""
+    """Download Tanzil metadata from tanzil.net (permissive licence).
+
+    Downloads:
+      - quran_data.js  — sura/juz/page metadata (from tanzil.net directly)
+      - quran-uthmani.xml is NOT available via direct HTTP; use alqurancloud.py
+        (edition "quran-uthmani") as the live source for waqf-encoded text.
+    """
     dest = _EXT / "tanzil"
     if _skip(dest, "tanzil", force=force):
         return
     dest.mkdir(parents=True, exist_ok=True)
     print("Downloading Tanzil metadata…")
-    # tanzil.net provides a verse-by-verse metadata JSON
     _https_get(
         "https://tanzil.net/res/text/metadata/quran-data.js",
         dest / "quran_data.js",
     )
-    # Also fetch the chapter/juz/page metadata
-    _https_get(
-        "https://tanzil.net/res/text/metadata/sura.json",
-        dest / "sura.json",
-    )
+    print("  note: quran-uthmani XML not fetched — use alqurancloud.verse(s, a, 'quran-uthmani') for waqf text")
 
 
 def download_mutashabihat(*, force: bool = False) -> None:
-    """Download mutashabihat dataset from GitHub (CC0)."""
+    """Clone mutashabihat dataset — per-surah JSON files (CC0).
+
+    Source: ahmadjz/quran-mutashabihat. Data is in data/{001..114}.json,
+    one file per surah, each containing similar-verse pairs.
+    """
     dest = _EXT / "mutashabihat"
     if _skip(dest, "mutashabihat", force=force):
         return
-    dest.mkdir(parents=True, exist_ok=True)
-    print("Downloading mutashabihat dataset…")
-    # Raw JSON from ahmadjz/quran-mutashabihat
-    _https_get(
-        "https://raw.githubusercontent.com/ahmadjz/quran-mutashabihat/main/data/mutashabihat.json",
-        dest / "mutashabihat.json",
+    print("Cloning mutashabihat dataset…")
+    _git_sparse_clone(
+        "https://github.com/ahmadjz/quran-mutashabihat.git",
+        dest,
+        ["data"],
     )
 
 
 def download_asbab(*, force: bool = False) -> None:
-    """Download asbab al-nuzul dataset from GitHub (MIT licence)."""
+    """Clone asbab al-nuzul dataset — per-surah JSON files (MIT licence).
+
+    Source: mostafaahmed97/asbab-al-nuzul-dataset.
+    Data is in data/structured/json/{002..114}.json.
+    """
     dest = _EXT / "asbab_nuzul"
     if _skip(dest, "asbab_nuzul", force=force):
         return
-    dest.mkdir(parents=True, exist_ok=True)
-    print("Downloading asbab al-nuzul dataset…")
-    _https_get(
-        "https://raw.githubusercontent.com/mostafaahmed97/asbab-al-nuzul-dataset/main/data/asbab_al_nuzul.json",
-        dest / "asbab.json",
+    print("Cloning asbab al-nuzul dataset…")
+    _git_sparse_clone(
+        "https://github.com/mostafaahmed97/asbab-al-nuzul-dataset.git",
+        dest,
+        ["data/structured/json"],
     )
 
 
