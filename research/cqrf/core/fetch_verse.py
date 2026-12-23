@@ -36,31 +36,56 @@ logger = logging.getLogger(__name__)
 # One representative work per discipline; None = not per-verse, skip.
 # ---------------------------------------------------------------------------
 _DISC_SLUG: Dict[str, Optional[str]] = {
-    "irab":            "al-i-rab-al-muyassar",
+    # Essential (15)
+    "tafsir_mathur":   "al-durr-al-manthur",         # al-Suyūṭī — riwāyah-based tafsir
+    "asbab":           "en-asbab-al-nuzul-by-al-wahidi",
     "nasikh":          "ar-tafsir-al-tabari",
+    "muhkam":          "tafsir-ibn-al-qayyim",
+    "qiraat":          "al-nashr-li-ibn-al-jazari",
+    "gharib":          "al-muyassar-fi-al-gharib",
+    "irab":            "al-i-rab-al-muyassar",
+    "balagha":         "al-kashshaf-al-zamakhshari",  # Zamakhsharī — primary balagha tafsir
+    "munasabat":       "ar-tafseer-tahrir-al-tanwir", # Ibn ʿĀshūr — munāsabāt between verses
+    "ahkam":           "ar-tafseer-al-qurtubi",
+    "makki_madani":    None,  # tanzil metadata only — not per-verse text
+    "amm_khass":       "ar-tafseer-al-qurtubi",
+    "mujmal_mubayyan": "ar-tafseer-al-qurtubi",
+    "mantuk_mafhum":   "ar-tafseer-al-qurtubi",
+    "waqf":            None,  # structural / heq — no spa5k text
+    # Important (19)
+    "tafsir_ray":      "tafsir-al-razi",              # Fakhr al-Rāzī — rationalist
+    "wujuh":           "al-lubab-fi-ulum-al-kitab",   # Ibn ʿĀdil — wujūh wa-naẓāʾir
+    "ijaz":            None,                          # NOT_REPRESENTABLE by design
+    "hadith":          None,                          # sunnah.com — no spa5k
+    "tajwid":          None,                          # heq_werdk local — no spa5k needed
+    "fadail":          "ar-tafsir-al-baghawi",
+    "rasm":            None,                          # alqurancloud uthmani — not spa5k
+    "fawasil":         None,                          # tanzil structural — not per-verse text
+    "maqasid":         "ar-tafseer-tahrir-al-tanwir",
     "aqadi":           "tafsir-al-razi",
-    "maqasid":         "ar-tafseer-tahrir-al-tanwir",   # Ibn ʿĀshūr
-    "ishari":          "en-tafsir-al-tustari",
-    "adabi_ijtimaii":  "tafsir-fe-zalul-quran-syed-qatab",
+    "nazm":            "ar-tafseer-tahrir-al-tanwir", # Ibn ʿĀshūr — naẓm al-kalām
     "tadabbur":        "tadabbur-wa-amal",
     "muarrab":         "al-muyassar-fi-al-gharib",
     "lughat":          "al-muyassar-fi-al-gharib",
     "mubhamat":        "al-lubab-fi-ulum-al-kitab",
-    "amm_khass":       "ar-tafseer-al-qurtubi",
-    "mujmal_mubayyan": "ar-tafseer-al-qurtubi",
-    "mantuk_mafhum":   "ar-tafseer-al-qurtubi",
-    "asbab":           "en-asbab-al-nuzul-by-al-wahidi",
-    "muhkam":          "tafsir-ibn-al-qayyim",
+    "fawatih_suwar":   None,                          # first-ayah only — handled separately
+    "mushkil":         "tafsir-ibn-al-qayyim",        # Ibn al-Qayyim — mushkil al-Qurʾān
+    "mutashabih_lafz": "al-lubab-fi-ulum-al-kitab",  # mutashabih structural
+    "jam_quran":       "ar-tafsir-al-tabari",         # surah summary in Ṭabarī
+    # Supplementary (13)
+    "mawdui":          "ar-tafseer-tahrir-al-tanwir", # thematic overview via Ibn ʿĀshūr
+    "qisas":           "ar-tafsir-al-tabari",         # Ṭabarī — qiṣaṣ extensive
+    "amthal":          "tafsir-al-mawardi",           # Māwardī — amthāl explicit
+    "aqsam":           "tafsir-al-razi",              # Rāzī — aqsām al-Qurʾān
+    "jadal":           "tafsir-al-razi",              # Rāzī — jadal / theological debate
+    "ishari":          "en-tafsir-al-tustari",        # Tustarī — isharī
+    "adabi_ijtimaii":  "tafsir-fe-zalul-quran-syed-qatab",
     "ijaz_ilmi":       "tafsir-al-razi",
-    "fadail":          "ar-tafsir-al-baghawi",
-    "qiraat":          "al-nashr-li-ibn-al-jazari",
-    # thematic / surah-level only → not fetched per-verse
-    "jam_quran":       None,
-    "adab_tilawah":    None,
-    "khawas_quran":    None,
-    "fawatih_suwar":   None,  # first ayah of surah handled separately
-    "shurut_mufassir": None,
-    "ijaz":            None,  # NOT_REPRESENTABLE by design
+    "adab_tilawah":    None,                          # sunnah.com / no per-verse spa5k
+    "khawas_quran":    None,                          # no per-verse text
+    "shurut_mufassir": "tafsir-al-razi",             # methodology section in Rāzī intro
+    "tabaqat_mufassirin": "ar-tafsir-al-baghawi",    # Baghawī preface — ṭabaqāt
+    "asmaa_suwar":     None,                          # tanzil metadata — not per-verse
 }
 
 
