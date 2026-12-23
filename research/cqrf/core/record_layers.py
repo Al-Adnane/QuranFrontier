@@ -39,9 +39,10 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from research.cqrf.core import fawasil, mutashabih, naskh_audit, tawjih, usul_signals, waqf, waqf_marks
 from research.cqrf.core.classical_sources import QIRAAT_READERS
+from research.cqrf.core.fetch_verse import evidence_from_fetch, fetch_verse
 
 _ROOT = Path(__file__).resolve().parents[3]
-DB = _ROOT / "data" / "external" / "quran_tafsircenter.db"
+from research.cqrf.core.store_paths import TAFSIR_DB as DB
 JSON_STORE = Path(__file__).resolve().parents[2] / "data" / "tafsir_app_json"
 CLASSICAL = _ROOT / "data" / "quran" / "corpus_extraction" / "classical" / "data" / "classical_corpus.json"
 #: Makkī's al-Īḍāḥ parsed into rows (core/naskh_makki.py); the artifact of that parse.
@@ -304,6 +305,11 @@ def evidence(surah: int, ayah: int) -> Dict[str, str]:
     for fam in ("wujuh", "amthal"):
         if v in _confirmed_classical().get(fam, {}):
             ev[fam] = f"classical corpus · {fam} (quotation-confirmed)"
+
+    # Merge new-source evidence (alqurancloud, spa5k, tanzil, asbab, heq)
+    for disc, source in evidence_from_fetch(surah, ayah).items():
+        ev.setdefault(disc, source)
+
     return ev
 
 
@@ -375,4 +381,8 @@ def layers_block(surah: int, ayah: int) -> Dict[str, Any]:
         "ahkamWorks": {slug: _json_verses(slug).get(v)
                        for slug in ("aljasas", "ahkam-ibn-alarabee")},
         "lexiconHeadwords": lex,
+        # New-source data: alqurancloud rasm, spa5k tafsīr texts, tanzil metadata,
+        # asbāb al-nuzūl, mutashābih, HEQ tajweed.  Keys are DISCIPLINES ids.
+        # Present only when at least one source returned data for the verse.
+        "ext": fetch_verse(surah, ayah) or None,
     }
