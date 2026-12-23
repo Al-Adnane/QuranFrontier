@@ -1,4 +1,4 @@
-"""The complete discipline map: all 51 sub-disciplines of Qur'anic engagement, five-bucketed.
+"""The complete discipline map: all 57 sub-disciplines of Qur'anic engagement, five-bucketed.
 
 The honest answer to "do we have all of this" must be a *field*, not a paragraph. Every
 sub-discipline of the 10-layer taxonomy is classified into exactly one bucket:
@@ -15,7 +15,7 @@ describe states of the READER; a framework that reads only the text cannot repre
 and modelling them would be the gravest failure mode this project has. Recording them as
 not-representable is a statement about what the instrument is, and is itself a result.
 
-Provenance of the taxonomy: a working 10-layer, 51-sub-discipline synthesis, cross-
+Provenance of the taxonomy: a working 10-layer, 57-sub-discipline synthesis, cross-
 referenced to al-Suyūṭī's *al-Itqān* (~80 sciences) and al-Zarkashī's *al-Burhān* (~47).
 It is NOT their enumeration, and claiming it exhausts either would be the same overreach
 as claiming this framework holds them.
@@ -28,6 +28,8 @@ from __future__ import annotations
 
 from functools import lru_cache
 from typing import Any, Dict, List, Optional
+
+from research.cqrf.core.store_paths import TAFSIR_DB as _TAFSIR_DB
 
 COVERED = "covered"
 PARTIAL = "partial"
@@ -95,10 +97,10 @@ TAXONOMY: List[Dict[str, Any]] = [
      "note": "word_content_irab 77,432/77,432 words (tafsircenter) + al-Baḥr al-Muḥīṭ"},
     {"layer": 4, "name": "Wujūh wa al-Naẓāʾir", "key": "wujuh", "bucket": PARTIAL,
      "family": "wujuh", "measuredElsewhere": "classical_corpus",
-     "note": "al-Damghani, al-Ashbah (2010 ed., OCR): 475 records at 475 verses; 473 read "
-             "from the OCR number alone and 2 quotation-confirmed in the citation (a "
-             "spelling-folding retest reached 6 of 491 across wujuh+amthal, STATE_OF_THE_ART "
-             "§6). Served per verse via core/record_layers._confirmed_classical"},
+     "note": "al-Damghani, al-Ashbah (2010 ed., OCR): 475 records at 336 distinct verses; "
+             "473 read from the OCR number alone and 2 quotation-confirmed in the citation "
+             "(a spelling-folding retest reached 6 of 491 across wujuh+amthal, "
+             "STATE_OF_THE_ART §6). Served per verse via core/record_layers._confirmed_classical"},
     # ---- L5 Rhetorical and iʿjāz ----------------------------------------
     # TEXT-COMPLETE since 2026-10-22: al-Kashshaf was previously "cited, never generated"
     # because only six surahs had ever been fetched. The tafsir.app corpus now holds it for
@@ -112,6 +114,9 @@ TAXONOMY: List[Dict[str, Any]] = [
      "note": "as above"},
     {"layer": 5, "name": "ʿIlm al-Munāsabāt", "key": "munasabat", "bucket": COVERED,
      "note": "al-Biqa'i, Nazm al-Durar, fetched per verse with printed page (tafsir.app)"},
+    {"layer": 5, "name": "Naẓm al-Durar / Ring Composition", "key": None, "bucket": DECLARED_ONLY,
+     "note": "al-Biqāʿī's Naẓm al-Durar is held (6,236/6,236) as the munāsabāt source, but the "
+             "Farāhī–Islāḥī ʿamūd al-sūra and ring-composition (symmetry) analysis is not extracted"},
     {"layer": 5, "name": "Amthāl al-Qurʾān", "key": "amthal", "bucket": PARTIAL,
      "family": "amthal", "measuredElsewhere": "classical_corpus",
      "note": "16 records from ʿAli Fikri's 1936 collection (OCR), which draws on Ibn "
@@ -136,6 +141,17 @@ TAXONOMY: List[Dict[str, Any]] = [
      "note": "critical filtering of Judeo-Christian narratives; the flagged source now "
              "EXISTS (13 qisas records carry provenance=israeli with borrowed_from named, "
              "schema-required), but no analysis of the flagged material has been performed"},
+    {"layer": 6, "name": "Tafsīr ʿAqadī / Kalāmī", "key": None, "bucket": DECLARED_ONLY,
+     "note": "creedal exegesis; al-Rāzī's Mafātīḥ al-Ghayb is held as text (6,236/6,236) "
+             "but carries no kalām-specific extraction or per-verse theological claim"},
+    {"layer": 6, "name": "Jadal wa Barāhīn", "key": None, "bucket": ABSENT,
+     "note": "dialectical theology and rational argument; no jadal work held"},
+    {"layer": 6, "name": "Tafsīr Ishārī", "key": None, "bucket": ABSENT,
+     "note": "allusive/spiritual exegesis as a genre; no ishārī work held. Distinct from "
+             "the reader-state layers, which are NOT_REPRESENTABLE by construction"},
+    {"layer": 6, "name": "Tafsīr Adabī Ijtimāʿī", "key": None, "bucket": ABSENT,
+     "note": "socio-literary reformist exegesis (al-Manār, Ibn ʿĀshūr's Tafsīr); Ibn ʿĀshūr "
+             "is held as text but the adabī-ijtimāʿī strand is not separately modelled"},
     # ---- L7 Fiqh and uṣūl ------------------------------------------------
     {"layer": 7, "name": "Āyāt al-Aḥkām", "key": "ahkam", "bucket": COVERED,
      "note": "al-Qurṭubī"},
@@ -158,6 +174,9 @@ TAXONOMY: List[Dict[str, Any]] = [
               "here; Ibn ʿĀshūr's al-Tahrīr wa-l-Tanwīr (6,236/6,236, tafsir.app) is held as "
               "text, so the maqāṣid discourse is citable — only the derivation is not. "
               "Original note: a text index cannot derive them without doing uṣūl")},
+    {"layer": 7, "name": "Maqāṣid al-Sharīʿah", "key": None, "bucket": NOT_REPRESENTABLE,
+     "note": "the five necessities (dīn, nafs, ʿaql, nasl, māl) as a juristic teleology; "
+             "same objection as Maqāṣid al-Qurʾān — citable from the held tafsīrs, not derivable here"},
     # ---- L8 Narratives and the unseen ------------------------------------
     {"layer": 8, "name": "Qaṣaṣ al-Qurʾān", "key": "qisas", "bucket": PARTIAL,
      "family": "qisas", "measuredElsewhere": "classical_corpus",
@@ -199,6 +218,68 @@ LAYERS = {
     9: "Psychological reflection",
     10: "Pragmatic implementation & living character",
 }
+
+# ---- The classical comprehension models -------------------------------------
+# These are not sub-disciplines; they are the models by which the tradition orders
+# *engagement* with the text (fourfold Ibn ʿAbbās; recitation→tafsīr→tadabbur→fahm;
+# ẓāhir/bāṭin; lafẓ/maʿnā/ishāra). Kept as a separate register so a stage such as
+# tadabbur is not misreported as a text-measurable discipline: it is a state of the
+# reader, which the map records as NOT_REPRESENTABLE above.
+COMPREHENSION_MODELS: Dict[str, Any] = {
+    "ibn_abbas_fourfold": {
+        "source": "narrated from ʿAbd Allāh b. ʿAbbās; al-Ṭabarī; al-Suyūṭī, al-Itqān; isnād ḍaʿīf, accepted in meaning (ṣaḥīḥ al-maʿnā) — Ansari check 2026-12-23",
+        "levels": [
+            {"n": 1, "name": "Wajh taʿrifuhu al-ʿArab bi-kalāmihā",
+             "en": "what the Arabs know by their language",
+             "modelled": "text-measurable: lughah, ṣarf, naḥw, balāghah"},
+            {"n": 2, "name": "Tafsīr lā yuʿdharu aḥadun bi-jahālatih",
+             "en": "what no one is excused for not knowing",
+             "modelled": "NOT_REPRESENTABLE: a creedal/juristic judgement about obligation"},
+            {"n": 3, "name": "Tafsīr taʿlamuhu al-ʿulamāʾ",
+             "en": "what the scholars know",
+             "modelled": "the exegetical layers: fiqh, asbāb, nāsikh, naḥw, balāgha"},
+            {"n": 4, "name": "Tafsīr lā yaʿlamuhu illā Allāh",
+             "en": "what only God knows",
+             "modelled": "NOT_REPRESENTABLE: al-ghayb"},
+        ],
+    },
+    "recitation_to_reflection": {
+        "source": "classical Sunni methodology (tilāwah → tafsīr → tadabbur → fahm)",
+        "stages": [
+            {"n": 1, "name": "Tilāwah & Qirāʾah", "en": "recitation/phonetics", "modelled": "Tajwīd, qirāʾāt"},
+            {"n": 2, "name": "Tafsīr", "en": "exegesis of the apparent meaning", "modelled": "bi-l-maʾthūr, bi-l-dirāyah"},
+            {"n": 3, "name": "Tadabbur", "en": "contemplation", "modelled": "NOT_REPRESENTABLE: reader-state"},
+            {"n": 4, "name": "Fahm & Istinbāṭ", "en": "comprehension and deduction", "modelled": "the uṣūl/legal layers; deduction itself is NOT derived here"},
+        ],
+    },
+    "zahir_batin": {
+        "source": "al-Ghazālī, Iḥyāʾ; al-Zarkashī, al-Burhān",
+        "terms": [
+            {"name": "Ẓāhir", "en": "exoteric, binding, established by language and transmission",
+             "modelled": "text-measurable"},
+            {"name": "Ishārī / Bāṭin", "en": "allusive reflection, bounded by the ẓāhir",
+             "modelled": "NOT_REPRESENTABLE: reader-state; only the genre Tafsīr Ishārī is declared"},
+        ],
+    },
+    "lafz_mana_isharah": {
+        "source": "classical hermeneutical triad",
+        "terms": [
+            {"name": "Lafẓ", "en": "lexical/phonetic", "modelled": "ṣarf, naḥw, balāghah"},
+            {"name": "Maʿnā", "en": "denotative meaning", "modelled": "tafsīr bi-l-maʾthūr"},
+            {"name": "Ishārah", "en": "allusive insight", "modelled": "NOT_REPRESENTABLE: reader-state"},
+        ],
+    },
+}
+
+
+def reader_models() -> Dict[str, Any]:
+    """The comprehension models, returned with their epistemic status intact."""
+    return {
+        "models": COMPREHENSION_MODELS,
+        "note": ("Neither a discipline nor a coverage claim: these order engagement with the "
+                 "text. Stages marked NOT_REPRESENTABLE are states of the reader, recorded in "
+                 "the taxonomy's refusal bucket rather than scored."),
+    }
 
 
 def tautological_israeli_source(payload: Dict[str, Any]) -> bool:
@@ -352,7 +433,7 @@ def build_coverage(records, *, qiraat_store_verses: Optional[int] = None,
         "byBucket": by_bucket,
         "byLayer": by_layer,
         "disciplines": out,
-        "provenance": ("a working 10-layer, 51-sub-discipline synthesis cross-referenced to "
+        "provenance": ("a working 10-layer, 57-sub-discipline synthesis cross-referenced to "
                        "al-Suyūṭī's al-Itqān (~80 sciences) and al-Zarkashī's al-Burhān "
                        "(~47). NOT their enumeration; it does not claim exhaustiveness of "
                        "either, and this framework does not claim to hold it."),
@@ -384,7 +465,7 @@ def measured_state() -> Dict[str, Any]:
     if corpus.is_file():
         fam = dict(json.loads(corpus.read_text(encoding="utf-8")).get("familyCounts") or {})
 
-    db = root / "data" / "external" / "quran_tafsircenter.db"
+    db = _TAFSIR_DB
     counts: Dict[str, int] = {}
     if db.is_file():
         import sqlite3

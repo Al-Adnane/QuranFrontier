@@ -1,4 +1,4 @@
-"""The 51-discipline map: every sub-discipline bucketed, coverage measured not asserted."""
+"""The 57-discipline map: every sub-discipline bucketed, coverage measured not asserted."""
 from __future__ import annotations
 
 import json
@@ -7,12 +7,13 @@ from pathlib import Path
 import pytest
 
 from research.cqrf.core import discipline_map as dm
+from research.cqrf.tests._gates import requires_corpus
 
 DATA = Path(__file__).resolve().parents[2] / "cqrf" / "data"
 
 
 def test_every_sub_discipline_is_bucketed_exactly_once():
-    assert len(dm.TAXONOMY) == 51
+    assert len(dm.TAXONOMY) == 57
     for row in dm.TAXONOMY:
         assert row["bucket"] in dm.BUCKETS, row["name"]
         assert 1 <= row["layer"] <= 10, row["name"]
@@ -72,8 +73,8 @@ def test_manifest_carries_the_map():
         pytest.skip("rebuild first")
     m = json.loads(p.read_text(encoding="utf-8"))["manifest"]
     dmj = m["disciplineMap"]
-    assert dmj["taxonomySize"] == 51
-    assert sum(dmj["counts"].values()) == 51
+    assert dmj["taxonomySize"] == 57
+    assert sum(dmj["counts"].values()) == 57
     assert dmj["byBucket"][dm.NOT_REPRESENTABLE], "the refusal bucket must be populated"
 
 
@@ -124,10 +125,15 @@ def test_build_coverage_measures_the_classical_families_from_the_corpus():
         "build_coverage and measured_state must not drift on the naskh union rule"
 
 
+@requires_corpus
 def test_measured_state_counts_the_layers_closed_2026_10_23():
     """tawjīh, mutashābih, fawāṣil and uṣūlī signals were 'absent' until their sources
     were found on disk (al-Dānī, qeraat_info.note) or computed from the text. They must
-    now count — and the computed ones must still derive no explanation or verdict."""
+    now count — and the computed ones must still derive no explanation or verdict.
+
+    Needs the corpus: tawjīh is counted from `qeraat_info.note` inside the Tafsir Center
+    database, so without that store the layer is legitimately reported absent again.
+    """
     s = dm.measured_state()
     for k in ("tawjih al-qira'at", "mutashabih taxonomy", "fawasil (counting schools)",
               "usuli categories (derived)"):
