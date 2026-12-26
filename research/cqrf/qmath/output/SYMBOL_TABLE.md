@@ -117,6 +117,21 @@ balāgha share one source, so their marks are not independent.
 | λ₇ | does righteous deeds |
 | λ₈ | urges others to the truth |
 | λ₉ | urges others to patience |
+| λ₂₅ | is a slanderer |
+| λ₂₆ | is in contempt |
+| λ₂₇ | is in perdition |
+| λ₂₈ | is an elephant |
+| λ₂₉ | is destroyed |
+| λ₃₀ | is annihilated |
+| λ₃₁ | is provided |
+| λ₃₂ | is shaded |
+| λ₃₃ | denies the faith |
+| λ₃₄ | cuts off kinship |
+| λ₃₅ | is negligent of prayer |
+| λ₃₆ | is given abundance |
+| λ₃₇ | prays |
+| λ₃₈ | enters Islam |
+| λ₃₉ | glorifies Allah |
 
 ## Grammar
 
