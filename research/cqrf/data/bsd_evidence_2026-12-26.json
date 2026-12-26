@@ -45,5 +45,44 @@
   "tools_needed": [
     "SageMath",
     "PARI/GP"
-  ]
+  ],
+  "analytic_rank_demonstration": {
+    "timestamp": "2026-12-26T01:43:21.424812+00:00",
+    "curves": {
+      "y^2 = x^3 - x": {
+        "conductor": 32,
+        "rank": 0,
+        "analytic_rank": 0,
+        "gp_version": "2.19.1",
+        "establishes": "analytic rank = 0 for rank-0 curve (rank 0 confirmed)",
+        "doesNotEstablish": "BSD for all curves; one curve's rank/analytic rank does not prove the general conjecture",
+        "method": "PARI/GP ellrank + ellanalyticrank from gp 2.19.1"
+      },
+      "y^2 = x^3 + 1": {
+        "conductor": 36,
+        "rank": 0,
+        "analytic_rank": 0,
+        "gp_version": "2.19.1",
+        "establishes": "analytic rank = 0 for another rank-0 curve",
+        "doesNotEstablish": "BSD for all curves; these two examples are insufficient",
+        "method": "PARI/GP ellrank + ellanalyticrank from gp 2.19.1"
+      },
+      "y^2 = x^3 - 2": {
+        "conductor": 384,
+        "rank": 1,
+        "analytic_rank": 1,
+        "gp_version": "2.19.1",
+        "establishes": "analytic rank = 1 for rank-1 curve (rank 1 confirmed)",
+        "doesNotEstablish": "BSD for all curves; one curve does not prove the general conjecture",
+        "method": "PARI/GP ellrank + ellanalyticrank from gp 2.19.1"
+      }
+    },
+    "scope": "analytic rank computation for individual curves only \u2014 does not establish the BSD conjecture, which requires the statement for every elliptic curve over \u211a. Each curve's analytic rank = algebraic rank is verified individually; the universal statement remains open.",
+    "tools_now_available": [
+      "pari-gp 2.19.1",
+      "gmpy2 2.3.2",
+      "python-flint 0.9.0",
+      "mpmath (via mpmath.mp.dps)"
+    ]
+  }
 }
