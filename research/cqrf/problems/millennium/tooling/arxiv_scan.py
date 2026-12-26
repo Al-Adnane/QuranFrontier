@@ -171,7 +171,10 @@ def build_receipt() -> dict:
         "source": "export.arxiv.org/api/query",
     }
     # stable digest over body excluding generatedAt/digest
-    digest_input = json.dumps(body, sort_keys=True)
+    digest_input = json.dumps(
+        {k: v for k, v in body.items() if k not in ("generatedAt", "digest")},
+        sort_keys=True,
+    )
     body["digest"] = hashlib.sha256(digest_input.encode()).hexdigest()
     return body
 
