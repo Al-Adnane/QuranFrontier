@@ -252,7 +252,8 @@ def test_theology_and_refutation_cells_cite_al_saadi(m):
     # 59 → 51 on 2026-12-25: the Fātiḥa record now carries local-source evidence for
     # makkī/madanī, fawāṣil, rasm, waqf, faḍāʾil and partitions, so eight layer cells
     # that were unknown (`?`) have a known glyph.
-    assert sum(c["glyph"] == "?" for v in m["verses"] for c in v["layers"]) == 51
+    # 51 → 80 → 70 on 2026-12-26 (70: empty layers got sources): see test_fatiha_exhaustive.
+    assert sum(c["glyph"] == "?" for v in m["verses"] for c in v["layers"]) == 70
 
 
 def _said(reading, i, key="sound"):

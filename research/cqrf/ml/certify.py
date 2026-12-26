@@ -77,7 +77,6 @@ def inventory(asked: Asked, suras: List[Tuple[Any, list]], names: Mapping[str, s
     no = [k for k, (_, _, a) in asked.items() if a is False]
     no = [k for k in no if not any(x < k for x in no) and not any(t.about <= k for t in kernel)]
     yes = [k for k, (_, _, a) in asked.items() if a]
-    yes = [k for k in yes if not any(k < x for x in yes)]
     proofs = []
     for k in no:
         fs, goal, _ = asked[k]
@@ -87,7 +86,7 @@ def inventory(asked: Asked, suras: List[Tuple[Any, list]], names: Mapping[str, s
         t = lean.proof("proof", hyps, goal, sig)
         proofs.append(Theorem("proof_" + hashlib.sha256(t.statement.encode()).hexdigest()[:12],
                               t.statement, t.proof, t.about, False))
-    found = sorted((worlds.world([json.loads(f) for f in sorted(k)], sig) for k in yes), key=lambda t: t.name)
+    found = sorted(worlds.cover([[json.loads(f) for f in sorted(k)] for k in yes], sig), key=lambda t: t.name)
     return {"QuranKernel": kernel, "QuranProofs": sorted(proofs, key=lambda t: t.name),
             **{f"QuranWorlds{i + 1}": found[i::PARTS] for i in range(PARTS)}}
 

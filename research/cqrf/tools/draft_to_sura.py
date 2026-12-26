@@ -9,8 +9,13 @@ Draft lines (`#` starts a comment):
     const t1 O | al-ʿaṣr                     a new constant: name, sort | what it stands for
     pred ls B | is in loss                   a new predicate: name, argument sorts | meaning
     oath 103:1                               the wording swears here (an utterance, not a claim)
+    utter command 106:3                      the wording asks or commands here; never a fact
     claim 103:2 [@103:3] | FORMULA | meaning | quotation
     theorem T1 | FORMULA | meaning
+    claim 108:1 @tabari/108:1 | FORMULA | meaning | quotation      another commentary
+    theorem T2 | FORMULA | meaning | tabari baghawi       the commentaries that each prove it, `-` refuted
+    dispute D1 108:1 C1 C2                   two claims that rebut each other; neither is preferred
+    dispute D2 104:1 {a = b} {a = c}         the same, naming each claim by its first conjunct
 
 FORMULA: `A u:B, v:D. F`, `E u:B. F`, `F -> G`, `F <-> G`, `F & G`, `F | G`, `~F`, `p(a,b)`,
 `a = b`, `a != b`. Every claim is `inferred` from al-Saʿdī; the quotation is from the passage of
@@ -35,6 +40,12 @@ from research.cqrf.qmath.formula import _SORT  # noqa: E402
 DRAFTS = store.HERE / "drafts"
 LAYER = "Tafsīr bi-l-Dirāyah / al-Raʾy"
 READING = "asim.hafs"
+#: the default layer follows the commentary's kind; `#tag` overrides it
+LAYERS = {"saadi": LAYER, "tabari": "Tafsīr bi-l-Maʾthūr", "kathir": "Tafsīr bi-l-Maʾthūr",
+          "baghawi": "Tafsīr bi-l-Maʾthūr", "asbab": "Asbāb al-Nuzūl"}
+OTHERS = {"tabari": {"author": "al-Ṭabarī (d. 310 AH)", "work": "Jāmiʿ al-Bayān"},
+          "kathir": {"author": "Ibn Kathīr (d. 774 AH)", "work": "Tafsīr al-Qurʾān al-ʿAẓīm"},
+          "baghawi": {"author": "al-Baghawī (d. 510 AH)", "work": "Maʿālim al-Tanzīl"}}
 SAADI = {"author": "al-Saʿdī (d. 1376 AH)", "work": "Taysīr al-Karīm al-Raḥmān"}
 REVIEW = {
     "writtenBy": "machine (Claude), from al-Saʿdī's commentary",
@@ -205,11 +216,28 @@ def build(n: int, saadi_cache: Dict[str, str]) -> Tuple[Dict[str, Any], int]:
             sura["utterances"].append({"id": f"U{len(sura['utterances']) + 1}", "locus": v,
                                        "readings": [READING], "force": "swear", "evidence": "",
                                        "basis": "modelling assumption", "content": None})
+        elif head == "utter":
+            force, v = rest.split()
+            sura["utterances"].append({"id": f"U{len(sura['utterances']) + 1}", "locus": v,
+                                       "readings": [READING], "force": force, "evidence": "",
+                                       "basis": "modelling assumption", "content": None})
         elif head == "claim":
-            where, formula, meaning, quote = [x.strip() for x in rest.split("|")]
+            # the formula may itself use `|` (or), so read the meaning and quotation from the right
+            where, body = rest.split("|", 1)
+            formula, meaning, quote = [x.strip() for x in body.rsplit("|", 2)]
+            where = where.strip()
+            where, _, tag = where.partition(" #")
             locus, _, at = where.partition("@")
             locus, at = locus.strip(), (at.strip() or locus.strip().partition("#")[0])
-            pid = f"saadi/{at}"
+            src, _, at = at.rpartition("/")
+            src = src or "saadi"
+            pid = f"{src}/{at}"
+            if pid not in pas and src != "saadi":
+                text = saadi_cache.get(pid)
+                if not text:
+                    raise DraftError(f"no text for {pid}")
+                pas[pid] = {**OTHERS[src], "url": "Tafsir Center database (local store)",
+                            "text": text, "sha256": store.sha(text)}
             if pid not in pas:
                 text = saadi_cache.get(at)
                 if not text:
@@ -218,16 +246,29 @@ def build(n: int, saadi_cache: Dict[str, str]) -> Tuple[Dict[str, Any], int]:
                             "text": text, "sha256": store.sha(text)}
             sura["claims"].append({
                 "id": f"C{len(sura['claims']) + 1}", "locus": locus, "readings": [READING],
-                "layer": LAYER, "formula": parse(formula), "meaning": meaning, "source": "saadi",
+                "layer": LAYERS[tag.strip() or src], "formula": parse(formula), "meaning": meaning, "source": src,
                 "passage": pid, "quotation": quote, "basis": "inferred", "school": None,
                 "transmission": None, "indication": None})
         elif head == "theorem":
-            tid, formula, meaning = [x.strip() for x in rest.split("|")]
+            tid, formula, meaning, *who = [x.strip() for x in rest.split("|")]
+            who = who[0].split() if who else ["saadi"]
             sura["theorems"].append({"id": tid, "formula": parse(formula), "meaning": meaning,
-                                     "contexts": [{"reading": READING, "sources": ["saadi"],
-                                                   "expect": "proved"}]})
+                                     "contexts": [{"reading": READING, "sources": [w], "expect": "proved"}
+                                                  for w in who]})
+        elif head == "dispute":
+            did, locus, ends = rest.split(" ", 2)
+            x, y = [next((c["id"] for c in sura["claims"]
+                          if parse(e) in (c["formula"], c["formula"][1])), e)
+                    for e in re.findall(r"\{(.*?)\}|(\S+)", ends) for e in [e[0] or e[1]]]
+            sura["disputes"].append({"id": did, "locus": locus, "arguments": [x, y], "preferences": [],
+                                     "attacks": [{"source": a, "target": b, "kind": "rebut",
+                                                  "status": "admitted"} for a, b in ((x, y), (y, x))]})
         else:
             raise DraftError(f"unknown line: {ln}")
+    used = sorted({c["source"] for c in sura["claims"]})
+    sura["theoryContexts"] = [{"reading": READING, "sources": [u]} for u in used]
+    sura["review"] = {**REVIEW, "writtenBy": "machine (Claude), from " + ", ".join(
+        {**OTHERS, "saadi": SAADI}[u]["author"].split(" (")[0] for u in used)}
     sig_path.write_text(json.dumps(sig, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     pas_path.write_text(json.dumps(pas, ensure_ascii=False, indent=1), encoding="utf-8")
     (store.DATA / f"sura_{n:03d}.json").write_text(

@@ -90,4 +90,7 @@ def test_the_command_line(capsys):
     assert cqrf_cli.main(["analyse", "112:3", "--math"]) == 0
     assert "¬ι(b₁,u)" in capsys.readouterr().out
     assert cqrf_cli.main(["analyse", "1:1", "--reading", "nobody"]) == 1
+    capsys.readouterr()
     assert cqrf_cli.main(["prove", '["sm","b1"]', "--sources", "saadi", "katheer"]) == 1
+    # refused for the sources' own contradiction, not because Lean failed to run
+    assert "Inconsistent" in capsys.readouterr().err

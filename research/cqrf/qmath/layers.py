@@ -62,6 +62,10 @@ _DIACRITIC = re.compile(
     "[\u064b-\u0652\u0670\u06d6-\u06dc\u06df-\u06e8\u06ea-\u06ed]")
 
 
+#: one discipline id ("balagha") spans three layers, so each needs its own terms
+_BY_TERMS = {"ʿIlm al-Maʿānī": "maani", "ʿIlm al-Bayān": "bayan", "ʿIlm al-Badīʿ": "badi"}
+
+
 def _direct(rec: Mapping[str, Any]) -> Dict[str, Tuple[bool, str]]:
     """Layers whose evidence sits in its own field: name -> (present, where)."""
     ws, ly = rec.get("wordSciences") or {}, rec.get("layers") or {}
@@ -69,12 +73,15 @@ def _direct(rec: Mapping[str, Any]) -> Dict[str, Tuple[bool, str]]:
     text = ((rec.get("level1_textualFoundation") or {}).get("textUthmani") or "")
     div = ly.get("divisions") or {}
     return {
+        **{name: (True, why) for name, why in (ly.get("sourced") or {}).items()},
         "Ishtiqāq wa Ṣarf": (_nonempty(ws.get("sarf")), "wordSciences.sarf"),
         "Rasm al-Muṣḥaf": (_nonempty(ws.get("rasm")), "wordSciences.rasm"),
         "ʿIlm al-Fawāṣil": (bool(faw.get("letter")), "layers.fawasil"),
         "Ḍabṭ wa al-Shakl": (bool(_DIACRITIC.search(text)),
                              "level1_textualFoundation.textUthmani"),
         "Takhzīb: Juzʾ, Ḥizb, Rubʿ, Rukūʿ": (bool(div.get("juz")), "layers.divisions"),
+        **{name: (field in (ly.get("balaghaTerms") or {}), "layers.balaghaTerms")
+           for name, field in _BY_TERMS.items()},
         "Imālah, Tashīl, Naql": (bool(ly.get("qiraatFeatures")), "layers.qiraatFeatures"),
         "Waqf wa al-Ibtidāʾ": (bool(ly.get("waqfPositions") or ly.get("waqfMarks")
                                     or ly.get("waqfTiers")), "layers.waqf"),
@@ -101,7 +108,8 @@ def cells(verse: str, rec: Optional[Mapping[str, Any]],
             c = Cell(verse, l.id, yes, tuple(claimed[l.id]))
         elif direct.get(l.name, (False, ""))[0]:
             c = Cell(verse, l.id, yes, (direct[l.name][1],))
-        elif l.key and per.get(l.key) == "covered" and src.get(l.key):
+        elif (l.name not in _BY_TERMS and l.key and per.get(l.key) == "covered"
+              and src.get(l.key)):
             c = Cell(verse, l.id, yes, (src[l.key],))
         elif l.key == "asbab" and sci.get("asbabPresent") is False and sci.get("attribution"):
             c = Cell(verse, l.id, Status.SOURCE_SILENT, (sci["attribution"],))

@@ -281,6 +281,1290 @@ theorem S1_K12_29_0 {B D P M V O : Type}
     (hIK5 : ∃ (u : B), (th1 u) ∧ (th2 u))
     : ¬(∀ (u : B), ¬((th1 u) ∧ (th2 u))) := by grind
 
+theorem S78_T1_0_0 {B D P M V O : Type}
+    (tgh78 : B → Prop)
+    (stay78 : B → Prop)
+    (nocool78 : B → Prop)
+    (hot78 : B → Prop)
+    (hC57 : ∀ (u : B), (tgh78 u) → (stay78 u))
+    (hC60 : ∀ (u : B), (tgh78 u) → (nocool78 u))
+    (hC63 : ∀ (u : B), (tgh78 u) → (hot78 u))
+    : ∀ (u : B), (tgh78 u) → ((stay78 u) ∧ (nocool78 u) ∧ (hot78 u)) := by first | grind | (intro g0; have := hC57 g0; have := hC60 g0; have := hC63 g0; grind)
+
+theorem S78_T1_1_0 {B D P M V O : Type}
+    (tgh78 : B → Prop)
+    (stay78 : B → Prop)
+    (nocool78 : B → Prop)
+    (hot78 : B → Prop)
+    (hC58 : ∀ (u : B), (tgh78 u) → (stay78 u))
+    (hC61 : ∀ (u : B), (tgh78 u) → (nocool78 u))
+    (hC64 : ∀ (u : B), (tgh78 u) → (hot78 u))
+    : ∀ (u : B), (tgh78 u) → ((stay78 u) ∧ (nocool78 u) ∧ (hot78 u)) := by first | grind | (intro g0; have := hC58 g0; have := hC61 g0; have := hC64 g0; grind)
+
+theorem S78_T2_2_0 {B D P M V O : Type}
+    (tqy78 : B → Prop)
+    (win78 : B → Prop)
+    (grd78 : B → Prop)
+    (nolie78 : B → Prop)
+    (hC78 : ∀ (u : B), (tqy78 u) → (win78 u))
+    (hC80 : ∀ (u : B), (tqy78 u) → (grd78 u))
+    (hC85 : ∀ (u : B), (tqy78 u) → (nolie78 u))
+    : ∀ (u : B), (tqy78 u) → ((win78 u) ∧ (grd78 u) ∧ (nolie78 u)) := by first | grind | (intro g0; have := hC78 g0; have := hC80 g0; have := hC85 g0; grind)
+
+theorem S79_T1_0_0 {B D P M V O : Type}
+    (dnier80 : B → Prop)
+    (hrt79 : B → Prop)
+    (lwr79 : B → Prop)
+    (hC19 : ∀ (u : B), (dnier80 u) → (hrt79 u))
+    (hC21 : ∀ (u : B), (dnier80 u) → (lwr79 u))
+    : ∀ (u : B), (dnier80 u) → ((hrt79 u) ∧ (lwr79 u)) := by first | grind | (intro g0; have := hC19 g0; have := hC21 g0; grind)
+
+theorem S79_T2_1_0 {B D P M V O : Type}
+    (dnl79 : B → Prop)
+    (run79 : B → Prop)
+    (lrd79 : B → Prop)
+    (frn9 : B)
+    (hC54 : dnl79 frn9)
+    (hC57 : run79 frn9)
+    (hC63 : lrd79 frn9)
+    : (dnl79 frn9) ∧ (run79 frn9) ∧ (lrd79 frn9) := by grind
+
+theorem S79_T2_2_0 {B D P M V O : Type}
+    (dnl79 : B → Prop)
+    (run79 : B → Prop)
+    (lrd79 : B → Prop)
+    (frn9 : B)
+    (hC55 : dnl79 frn9)
+    (hC58 : run79 frn9)
+    (hC64 : lrd79 frn9)
+    : (dnl79 frn9) ∧ (run79 frn9) ∧ (lrd79 frn9) := by grind
+
+theorem S80_T1_0_0 {B D P M V O : Type}
+    (dust80 : B → Prop)
+    (dark80 : B → Prop)
+    (kfj80 : B → Prop)
+    (hC89 : ∀ (u : B), (dust80 u) → (dark80 u))
+    (hC91 : ∀ (u : B), (dust80 u) → (kfj80 u))
+    : ∀ (u : B), (dust80 u) → ((dark80 u) ∧ (kfj80 u)) := by first | grind | (intro g0; have := hC89 g0; have := hC91 g0; grind)
+
+theorem S80_T1_1_0 {B D P M V O : Type}
+    (dust80 : B → Prop)
+    (dark80 : B → Prop)
+    (kfj80 : B → Prop)
+    (hC90 : ∀ (u : B), (dust80 u) → (dark80 u))
+    (hC92 : ∀ (u : B), (dust80 u) → (kfj80 u))
+    : ∀ (u : B), (dust80 u) → ((dark80 u) ∧ (kfj80 u)) := by first | grind | (intro g0; have := hC90 g0; have := hC92 g0; grind)
+
+theorem S80_T2_2_0 {B D P M V O : Type}
+    (frw80 : B → Prop)
+    (cam80 : B → B → Prop)
+    (msg80 : B)
+    (bln80 : B)
+    (hC1 : frw80 msg80)
+    (hC3 : cam80 bln80 msg80)
+    : (frw80 msg80) ∧ (cam80 bln80 msg80) := by grind
+
+theorem S80_T2_3_0 {B D P M V O : Type}
+    (frw80 : B → Prop)
+    (cam80 : B → B → Prop)
+    (msg80 : B)
+    (bln80 : B)
+    (hC2 : frw80 msg80)
+    (hC4 : cam80 bln80 msg80)
+    : (frw80 msg80) ∧ (cam80 bln80 msg80) := by grind
+
+theorem S81_T1_0_0 {B D P M V O : Type}
+    (mssg81 : B → Prop)
+    (saw81 : B → B → Prop)
+    (jbr81 : B)
+    (msg81 : B)
+    (hC44 : mssg81 jbr81)
+    (hC55 : saw81 msg81 jbr81)
+    : (mssg81 jbr81) ∧ (saw81 msg81 jbr81) := by grind
+
+theorem S81_T1_1_0 {B D P M V O : Type}
+    (mssg81 : B → Prop)
+    (saw81 : B → B → Prop)
+    (jbr81 : B)
+    (msg81 : B)
+    (hC45 : mssg81 jbr81)
+    (hC56 : saw81 msg81 jbr81)
+    : (mssg81 jbr81) ∧ (saw81 msg81 jbr81) := by grind
+
+theorem S81_T1_2_0 {B D P M V O : Type}
+    (mssg81 : B → Prop)
+    (saw81 : B → B → Prop)
+    (jbr81 : B)
+    (msg81 : B)
+    (hC46 : mssg81 jbr81)
+    (hC57 : saw81 msg81 jbr81)
+    : (mssg81 jbr81) ∧ (saw81 msg81 jbr81) := by grind
+
+theorem S81_T1_3_0 {B D P M V O : Type}
+    (mssg81 : B → Prop)
+    (saw81 : B → B → Prop)
+    (jbr81 : B)
+    (msg81 : B)
+    (hC47 : mssg81 jbr81)
+    (hC58 : saw81 msg81 jbr81)
+    : (mssg81 jbr81) ∧ (saw81 msg81 jbr81) := by grind
+
+theorem S81_T2_4_0 {B D P M V O : Type}
+    (wrp81 : O → Prop)
+    (drp81 : O → Prop)
+    (mvd81 : O → Prop)
+    (jbl : O)
+    (st82 : O)
+    (sun81 : O)
+    (hC1 : wrp81 sun81)
+    (hC2 : drp81 st82)
+    (hC5 : mvd81 jbl)
+    : (wrp81 sun81) ∧ (drp81 st82) ∧ (mvd81 jbl) := by grind
+
+theorem S82_T1_0_0 {B D P M V O : Type}
+    (fjr83 : B → Prop)
+    (blz82 : B → Prop)
+    (nvr82 : B → Prop)
+    (hC33 : ∀ (u : B), (fjr83 u) → (blz82 u))
+    (hC37 : ∀ (u : B), (fjr83 u) → (nvr82 u))
+    : ∀ (u : B), (fjr83 u) → ((blz82 u) ∧ (nvr82 u)) := by first | grind | (intro g0; have := hC33 g0; have := hC37 g0; grind)
+
+theorem S82_T1_1_0 {B D P M V O : Type}
+    (fjr83 : B → Prop)
+    (blz82 : B → Prop)
+    (nvr82 : B → Prop)
+    (hC34 : ∀ (u : B), (fjr83 u) → (blz82 u))
+    (hC39 : ∀ (u : B), (fjr83 u) → (nvr82 u))
+    : ∀ (u : B), (fjr83 u) → ((blz82 u) ∧ (nvr82 u)) := by first | grind | (intro g0; have := hC34 g0; have := hC39 g0; grind)
+
+theorem S82_T2_2_0 {B D P M V O : Type}
+    (clv82 : O → Prop)
+    (fll82 : O → Prop)
+    (brst82 : O → Prop)
+    (sk84 : O)
+    (st82 : O)
+    (sea82 : O)
+    (hC1 : clv82 sk84)
+    (hC2 : fll82 st82)
+    (hC6 : brst82 sea82)
+    : (clv82 sk84) ∧ (fll82 st82) ∧ (brst82 sea82) := by grind
+
+theorem S83_T1_0_0 {B D P M V O : Type}
+    (den83 : B → Prop)
+    (vld83 : B → Prop)
+    (jhm83 : B → Prop)
+    (hC26 : ∀ (u : B), (den83 u) → (vld83 u))
+    (hC27 : ∀ (u : B), (den83 u) → (jhm83 u))
+    : ∀ (u : B), (den83 u) → ((vld83 u) ∧ (jhm83 u)) := by first | grind | (intro g0; have := hC26 g0; have := hC27 g0; grind)
+
+theorem S84_T1_0_0 {B D P M V O : Type}
+    (splt84 : O → Prop)
+    (hrd84 : O → Prop)
+    (sk84 : O)
+    (hC1 : splt84 sk84)
+    (hC2 : hrd84 sk84)
+    : (splt84 sk84) ∧ (hrd84 sk84) := by grind
+
+theorem S84_T2_1_0 {B D P M V O : Type}
+    (hrd84 : O → Prop)
+    (strd84 : O → Prop)
+    (sk84 : O)
+    (er84 : O)
+    (hC2 : hrd84 sk84)
+    (hC6 : strd84 er84)
+    : (hrd84 sk84) ∧ (strd84 er84) := by grind
+
+theorem S84_T2_2_0 {B D P M V O : Type}
+    (hrd84 : O → Prop)
+    (strd84 : O → Prop)
+    (sk84 : O)
+    (er84 : O)
+    (hC3 : hrd84 sk84)
+    (hC7 : strd84 er84)
+    : (hrd84 sk84) ∧ (strd84 er84) := by grind
+
+theorem S84_T2_3_0 {B D P M V O : Type}
+    (hrd84 : O → Prop)
+    (strd84 : O → Prop)
+    (sk84 : O)
+    (er84 : O)
+    (hC4 : hrd84 sk84)
+    (hC8 : strd84 er84)
+    : (hrd84 sk84) ∧ (strd84 er84) := by grind
+
+theorem S84_T2_4_0 {B D P M V O : Type}
+    (hrd84 : O → Prop)
+    (strd84 : O → Prop)
+    (sk84 : O)
+    (er84 : O)
+    (hC5 : hrd84 sk84)
+    (hC9 : strd84 er84)
+    : (hrd84 sk84) ∧ (strd84 er84) := by grind
+
+theorem S85_T1_0_0 {B D P M V O : Type}
+    (crs85 : B → Prop)
+    (kng85 : B → Prop)
+    (b1 : B)
+    (own85 : B)
+    (hC11 : crs85 own85)
+    (hC21 : kng85 b1)
+    : (crs85 own85) ∧ (kng85 b1) := by grind
+
+theorem S85_T1_1_0 {B D P M V O : Type}
+    (crs85 : B → Prop)
+    (kng85 : B → Prop)
+    (b1 : B)
+    (own85 : B)
+    (hC13 : crs85 own85)
+    (hC22 : kng85 b1)
+    : (crs85 own85) ∧ (kng85 b1) := by grind
+
+theorem S85_T2_2_0 {B D P M V O : Type}
+    (dng5 : B → Prop)
+    (enc5 : B → Prop)
+    (tbl5 : O → Prop)
+    (b1 : B)
+    (qrn : O)
+    (dny5 : B)
+    (hC47 : dng5 dny5)
+    (hC49 : enc5 b1)
+    (hC56 : tbl5 qrn)
+    : (enc5 b1) ∧ (dng5 dny5) ∧ (tbl5 qrn) := by grind
+
+theorem S85_T2_3_0 {B D P M V O : Type}
+    (dng5 : B → Prop)
+    (enc5 : B → Prop)
+    (tbl5 : O → Prop)
+    (b1 : B)
+    (qrn : O)
+    (dny5 : B)
+    (hC48 : dng5 dny5)
+    (hC51 : enc5 b1)
+    (hC58 : tbl5 qrn)
+    : (enc5 b1) ∧ (dng5 dny5) ∧ (tbl5 qrn) := by grind
+
+theorem S86_T1_0_0 {B D P M V O : Type}
+    (rn86 : O → Prop)
+    (spl86 : O → Prop)
+    (sma : O)
+    (erd86 : O)
+    (hC30 : rn86 sma)
+    (hC33 : spl86 erd86)
+    : (rn86 sma) ∧ (spl86 erd86) := by grind
+
+theorem S86_T1_1_0 {B D P M V O : Type}
+    (rn86 : O → Prop)
+    (spl86 : O → Prop)
+    (sma : O)
+    (erd86 : O)
+    (hC31 : rn86 sma)
+    (hC35 : spl86 erd86)
+    : (rn86 sma) ∧ (spl86 erd86) := by grind
+
+theorem S86_T2_2_0 {B D P M V O : Type}
+    (abl86 : B → Prop)
+    (fsl86 : O → Prop)
+    (nhz86 : O → Prop)
+    (b1 : B)
+    (qrn : O)
+    (rjc86 : O)
+    (man86 : O)
+    (wtr86 : O)
+    (hC20 : (rjc86 = man86) ∧ (man86 ≠ wtr86) ∧ (abl86 b1))
+    (hC36 : fsl86 qrn)
+    (hC39 : nhz86 qrn)
+    : (fsl86 qrn) ∧ (nhz86 qrn) ∧ (abl86 b1) := by grind
+
+theorem S86_T2_3_0 {B D P M V O : Type}
+    (abl86 : B → Prop)
+    (fsl86 : O → Prop)
+    (nhz86 : O → Prop)
+    (b1 : B)
+    (qrn : O)
+    (rjc86 : O)
+    (man86 : O)
+    (wtr86 : O)
+    (hC21 : (rjc86 = man86) ∧ (man86 ≠ wtr86) ∧ (abl86 b1))
+    (hC37 : fsl86 qrn)
+    (hC40 : nhz86 qrn)
+    : (fsl86 qrn) ∧ (nhz86 qrn) ∧ (abl86 b1) := by grind
+
+theorem S86_T2_4_0 {B D P M V O : Type}
+    (abl86 : B → Prop)
+    (fsl86 : O → Prop)
+    (nhz86 : O → Prop)
+    (b1 : B)
+    (qrn : O)
+    (rjc86 : O)
+    (man86 : O)
+    (wtr86 : O)
+    (hC23 : ((rjc86 = wtr86) ∨ (rjc86 = man86)) ∧ (man86 ≠ wtr86) ∧ (abl86 b1))
+    (hC38 : fsl86 qrn)
+    (hC41 : nhz86 qrn)
+    : (fsl86 qrn) ∧ (nhz86 qrn) ∧ (abl86 b1) := by grind
+
+theorem S87_T1_0_0 {B D P M V O : Type}
+    (hds7 : B → Prop)
+    (avd7 : B → Prop)
+    (brn7 : B → Prop)
+    (hC25 : ∀ (u : B), (hds7 u) → ¬(avd7 u))
+    : ∀ (u : B), (hds7 u) → (¬(avd7 u) ∧ ((avd7 u) → (brn7 u))) := by first | grind | (intro g0; have := hC25 g0; grind)
+
+theorem S87_T1_1_0 {B D P M V O : Type}
+    (hds7 : B → Prop)
+    (avd7 : B → Prop)
+    (brn7 : B → Prop)
+    (hC26 : ∀ (u : B), (hds7 u) → ¬(avd7 u))
+    : ∀ (u : B), (hds7 u) → (¬(avd7 u) ∧ ((avd7 u) → (brn7 u))) := by first | grind | (intro g0; have := hC26 g0; grind)
+
+theorem S87_T2_2_0 {B D P M V O : Type}
+    (kno7 : B → Prop)
+    (btr7 : O → Prop)
+    (b1 : B)
+    (akr7 : O)
+    (hC17 : kno7 b1)
+    (hC40 : btr7 akr7)
+    : (btr7 akr7) ∧ (kno7 b1) := by grind
+
+theorem S87_T2_3_0 {B D P M V O : Type}
+    (kno7 : B → Prop)
+    (btr7 : O → Prop)
+    (b1 : B)
+    (akr7 : O)
+    (hC18 : kno7 b1)
+    (hC41 : btr7 akr7)
+    : (btr7 akr7) ∧ (kno7 b1) := by grind
+
+theorem S88_T1_0_0 {B D P M V O : Type}
+    (hmb8 : B → Prop)
+    (rst8 : B → Prop)
+    (fc81 : B)
+    (hC2 : hmb8 fc81)
+    (hC9 : rst8 fc81)
+    : (hmb8 fc81) ∧ (rst8 fc81) := by grind
+
+theorem S88_T1_1_0 {B D P M V O : Type}
+    (hmb8 : B → Prop)
+    (rst8 : B → Prop)
+    (fc81 : B)
+    (hC10 : rst8 fc81)
+    (hC3 : hmb8 fc81)
+    : (hmb8 fc81) ∧ (rst8 fc81) := by grind
+
+theorem S88_T1_2_0 {B D P M V O : Type}
+    (hmb8 : B → Prop)
+    (rst8 : B → Prop)
+    (fc81 : B)
+    (hC11 : rst8 fc81)
+    (hC4 : hmb8 fc81)
+    : (hmb8 fc81) ∧ (rst8 fc81) := by grind
+
+theorem S88_T2_3_0 {B D P M V O : Type}
+    (sgn8 : O → Prop)
+    (ncn8 : B → Prop)
+    (ard : O)
+    (msg8 : B)
+    (hC56 : sgn8 ard)
+    (hC61 : ncn8 msg8)
+    : (ncn8 msg8) ∧ (sgn8 ard) := by grind
+
+theorem S88_T2_4_0 {B D P M V O : Type}
+    (sgn8 : O → Prop)
+    (ncn8 : B → Prop)
+    (ard : O)
+    (msg8 : B)
+    (hC57 : sgn8 ard)
+    (hC62 : ncn8 msg8)
+    : (ncn8 msg8) ∧ (sgn8 ard) := by grind
+
+theorem S89_T1_0_0 {B D P M V O : Type}
+    (pnsd9 : B → Prop)
+    (wtch9 : B → Prop)
+    (b1 : B)
+    (thmd : B)
+    (ad9 : B)
+    (frn9 : B)
+    (hC39 : (pnsd9 ad9) ∧ (pnsd9 thmd) ∧ (pnsd9 frn9))
+    (hC42 : wtch9 b1)
+    : (wtch9 b1) ∧ (pnsd9 ad9) := by grind
+
+theorem S89_T1_1_0 {B D P M V O : Type}
+    (pnsd9 : B → Prop)
+    (wtch9 : B → Prop)
+    (b1 : B)
+    (thmd : B)
+    (ad9 : B)
+    (frn9 : B)
+    (hC40 : (pnsd9 ad9) ∧ (pnsd9 thmd) ∧ (pnsd9 frn9))
+    (hC43 : wtch9 b1)
+    : (wtch9 b1) ∧ (pnsd9 ad9) := by grind
+
+theorem S89_T1_2_0 {B D P M V O : Type}
+    (pnsd9 : B → Prop)
+    (wtch9 : B → Prop)
+    (b1 : B)
+    (thmd : B)
+    (ad9 : B)
+    (frn9 : B)
+    (hC41 : (pnsd9 ad9) ∧ (pnsd9 thmd) ∧ (pnsd9 frn9))
+    (hC44 : wtch9 b1)
+    : (wtch9 b1) ∧ (pnsd9 ad9) := by grind
+
+theorem S89_T2_3_0 {B D P M V O : Type}
+    (pss9 : O → Prop)
+    (nght9 : O)
+    (hjr9 : O)
+    (aql9 : O)
+    (hC10 : pss9 nght9)
+    (hC14 : hjr9 = aql9)
+    : (hjr9 = aql9) ∧ (pss9 nght9) := by grind
+
+theorem S89_T2_4_0 {B D P M V O : Type}
+    (pss9 : O → Prop)
+    (nght9 : O)
+    (hjr9 : O)
+    (aql9 : O)
+    (hC11 : pss9 nght9)
+    (hC15 : hjr9 = aql9)
+    : (hjr9 = aql9) ∧ (pss9 nght9) := by grind
+
+theorem S89_T2_5_0 {B D P M V O : Type}
+    (pss9 : O → Prop)
+    (nght9 : O)
+    (hjr9 : O)
+    (aql9 : O)
+    (hC12 : pss9 nght9)
+    (hC16 : hjr9 = aql9)
+    : (hjr9 = aql9) ∧ (pss9 nght9) := by grind
+
+theorem S89_T2_6_0 {B D P M V O : Type}
+    (pss9 : O → Prop)
+    (nght9 : O)
+    (hjr9 : O)
+    (aql9 : O)
+    (hC13 : pss9 nght9)
+    (hC17 : hjr9 = aql9)
+    : (hjr9 = aql9) ∧ (pss9 nght9) := by grind
+
+theorem S90_T1_0_0 {B D P M V O : Type}
+    (nclm : B → Prop)
+    (mk : O)
+    (bld9 : O)
+    (sbj9 : B)
+    (hC1 : bld9 = mk)
+    (hC34 : nclm sbj9)
+    : (bld9 = mk) ∧ (nclm sbj9) := by grind
+
+theorem S90_T1_1_0 {B D P M V O : Type}
+    (nclm : B → Prop)
+    (mk : O)
+    (bld9 : O)
+    (sbj9 : B)
+    (hC3 : bld9 = mk)
+    (hC36 : nclm sbj9)
+    : (bld9 = mk) ∧ (nclm sbj9) := by grind
+
+theorem S90_T2_2_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (gd10 : B → Prop)
+    (hC30 : ∀ (u : B), (hmn u) → (gd10 u))
+    : ∀ (u : B), (hmn u) → (gd10 u) := by first | grind | (intro g0; have := hC30 g0; grind)
+
+theorem S90_T2_3_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (gd10 : B → Prop)
+    (hC31 : ∀ (u : B), (hmn u) → (gd10 u))
+    : ∀ (u : B), (hmn u) → (gd10 u) := by first | grind | (intro g0; have := hC31 g0; grind)
+
+theorem S90_T2_4_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (gd10 : B → Prop)
+    (hC32 : ∀ (u : B), (hmn u) → (gd10 u))
+    : ∀ (u : B), (hmn u) → (gd10 u) := by first | grind | (intro g0; have := hC32 g0; grind)
+
+theorem S90_T2_5_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (gd10 : B → Prop)
+    (hC33 : ∀ (u : B), (hmn u) → (gd10 u))
+    : ∀ (u : B), (hmn u) → (gd10 u) := by first | grind | (intro g0; have := hC33 g0; grind)
+
+theorem S91_T1_0_0 {B D P M V O : Type}
+    (flw : O → O → Prop)
+    (shms : O)
+    (qmr : O)
+    (dhs : O)
+    (lght : O)
+    (hC1 : dhs = lght)
+    (hC5 : flw qmr shms)
+    : (dhs = lght) ∧ (flw qmr shms) := by grind
+
+theorem S91_T1_1_0 {B D P M V O : Type}
+    (flw : O → O → Prop)
+    (shms : O)
+    (qmr : O)
+    (dhs : O)
+    (lght : O)
+    (hC2 : dhs = lght)
+    (hC6 : flw qmr shms)
+    : (dhs = lght) ∧ (flw qmr shms) := by grind
+
+theorem S91_T1_2_0 {B D P M V O : Type}
+    (flw : O → O → Prop)
+    (shms : O)
+    (qmr : O)
+    (dhs : O)
+    (lght : O)
+    (hC3 : dhs = lght)
+    (hC7 : flw qmr shms)
+    : (dhs = lght) ∧ (flw qmr shms) := by grind
+
+theorem S91_T1_3_0 {B D P M V O : Type}
+    (flw : O → O → Prop)
+    (shms : O)
+    (qmr : O)
+    (dhs : O)
+    (lght : O)
+    (hC4 : dhs = lght)
+    (hC8 : flw qmr shms)
+    : (dhs = lght) ∧ (flw qmr shms) := by grind
+
+theorem S91_T2_4_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (zky : B → Prop)
+    (flh : B → Prop)
+    (zkr : O)
+    (slfp : O)
+    (gd : O)
+    (hC30 : (zkr = slfp) ∧ (slfp ≠ gd) ∧ (∀ (u : B), ((hmn u) ∧ (zky u)) → (flh u)))
+    : ∀ (u : B), ((hmn u) ∧ (zky u)) → (flh u) := by first | grind | (intro g0; grind)
+
+theorem S91_T2_5_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (zky : B → Prop)
+    (flh : B → Prop)
+    (zkr : O)
+    (slfp : O)
+    (gd : O)
+    (hC31 : (zkr = gd) ∧ (slfp ≠ gd) ∧ (∀ (u : B), ((hmn u) ∧ (zky u)) → (flh u)))
+    : ∀ (u : B), ((hmn u) ∧ (zky u)) → (flh u) := by first | grind | (intro g0; grind)
+
+theorem S91_T2_6_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (zky : B → Prop)
+    (flh : B → Prop)
+    (zkr : O)
+    (slfp : O)
+    (gd : O)
+    (hC32 : ((zkr = slfp) ∨ (zkr = gd)) ∧ (slfp ≠ gd) ∧ (∀ (u : B), ((hmn u) ∧ (zky u)) → (flh u)))
+    : ∀ (u : B), ((hmn u) ∧ (zky u)) → (flh u) := by first | grind | (intro g0; grind)
+
+theorem S91_T2_7_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (zky : B → Prop)
+    (flh : B → Prop)
+    (zkr : O)
+    (slfp : O)
+    (gd : O)
+    (hC33 : (zkr = gd) ∧ (slfp ≠ gd) ∧ (∀ (u : B), ((hmn u) ∧ (zky u)) → (flh u)))
+    : ∀ (u : B), ((hmn u) ∧ (zky u)) → (flh u) := by first | grind | (intro g0; grind)
+
+theorem S92_T1_0_0 {B D P M V O : Type}
+    (gdbn : B → Prop)
+    (own : B → Prop)
+    (b1 : B)
+    (hC31 : gdbn b1)
+    (hC35 : own b1)
+    : (gdbn b1) ∧ (own b1) := by grind
+
+theorem S92_T1_1_0 {B D P M V O : Type}
+    (gdbn : B → Prop)
+    (own : B → Prop)
+    (b1 : B)
+    (hC32 : gdbn b1)
+    (hC36 : own b1)
+    : (gdbn b1) ∧ (own b1) := by grind
+
+theorem S92_T1_2_0 {B D P M V O : Type}
+    (gdbn : B → Prop)
+    (own : B → Prop)
+    (b1 : B)
+    (hC33 : gdbn b1)
+    (hC37 : own b1)
+    : (gdbn b1) ∧ (own b1) := by grind
+
+theorem S92_T1_3_0 {B D P M V O : Type}
+    (gdbn : B → Prop)
+    (own : B → Prop)
+    (b1 : B)
+    (hC34 : gdbn b1)
+    (hC38 : own b1)
+    : (gdbn b1) ∧ (own b1) := by grind
+
+theorem S92_T2_4_0 {B D P M V O : Type}
+    (gvw : B → Prop)
+    (cntt : B → Prop)
+    (hC56 : ∀ (u : B), (gvw u) → (cntt u))
+    : ∀ (u : B), (gvw u) → (cntt u) := by first | grind | (intro g0; have := hC56 g0; grind)
+
+theorem S92_T2_5_0 {B D P M V O : Type}
+    (gvw : B → Prop)
+    (cntt : B → Prop)
+    (hC57 : ∀ (u : B), (gvw u) → (cntt u))
+    : ∀ (u : B), (gvw u) → (cntt u) := by first | grind | (intro g0; have := hC57 g0; grind)
+
+theorem S92_T2_6_0 {B D P M V O : Type}
+    (gvw : B → Prop)
+    (cntt : B → Prop)
+    (hC58 : ∀ (u : B), (gvw u) → (cntt u))
+    : ∀ (u : B), (gvw u) → (cntt u) := by first | grind | (intro g0; have := hC58 g0; grind)
+
+theorem S92_T2_7_0 {B D P M V O : Type}
+    (gvw : B → Prop)
+    (cntt : B → Prop)
+    (hC59 : ∀ (u : B), (gvw u) → (cntt u))
+    : ∀ (u : B), (gvw u) → (cntt u) := by first | grind | (intro g0; have := hC59 g0; grind)
+
+theorem S93_T1_0_0 {B D P M V O : Type}
+    (nfr : B → B → Prop)
+    (shl : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (hC17 : shl b6)
+    (hC6 : nfr b1 b6)
+    : (nfr b1 b6) ∧ (shl b6) := by grind
+
+theorem S93_T1_1_0 {B D P M V O : Type}
+    (nfr : B → B → Prop)
+    (shl : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (hC18 : shl b6)
+    (hC7 : nfr b1 b6)
+    : (nfr b1 b6) ∧ (shl b6) := by grind
+
+theorem S93_T1_2_0 {B D P M V O : Type}
+    (nfr : B → B → Prop)
+    (shl : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (hC19 : shl b6)
+    (hC8 : nfr b1 b6)
+    : (nfr b1 b6) ∧ (shl b6) := by grind
+
+theorem S93_T1_3_0 {B D P M V O : Type}
+    (nfr : B → B → Prop)
+    (shl : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (hC20 : shl b6)
+    (hC9 : nfr b1 b6)
+    : (nfr b1 b6) ∧ (shl b6) := by grind
+
+theorem S93_T2_4_0 {B D P M V O : Type}
+    (shl : B → Prop)
+    (enr : B → Prop)
+    (b6 : B)
+    (hC17 : shl b6)
+    (hC24 : enr b6)
+    : (shl b6) ∧ (enr b6) := by grind
+
+theorem S93_T2_5_0 {B D P M V O : Type}
+    (shl : B → Prop)
+    (enr : B → Prop)
+    (b6 : B)
+    (hC18 : shl b6)
+    (hC25 : enr b6)
+    : (shl b6) ∧ (enr b6) := by grind
+
+theorem S93_T2_6_0 {B D P M V O : Type}
+    (shl : B → Prop)
+    (enr : B → Prop)
+    (b6 : B)
+    (hC19 : shl b6)
+    (hC27 : enr b6)
+    : (shl b6) ∧ (enr b6) := by grind
+
+theorem S93_T2_7_0 {B D P M V O : Type}
+    (shl : B → Prop)
+    (enr : B → Prop)
+    (b6 : B)
+    (hC20 : shl b6)
+    (hC28 : enr b6)
+    : (shl b6) ∧ (enr b6) := by grind
+
+theorem S94_T1_0_0 {B D P M V O : Type}
+    (opn : B → Prop)
+    (rmv : B → Prop)
+    (b6 : B)
+    (wzp : O)
+    (dnb : O)
+    (nbw : O)
+    (hC1 : opn b6)
+    (hC5 : (wzp = dnb) ∧ (dnb ≠ nbw) ∧ (rmv b6))
+    : (opn b6) ∧ (rmv b6) := by grind
+
+theorem S94_T1_1_0 {B D P M V O : Type}
+    (opn : B → Prop)
+    (rmv : B → Prop)
+    (b6 : B)
+    (wzp : O)
+    (dnb : O)
+    (nbw : O)
+    (hC2 : opn b6)
+    (hC6 : (wzp = dnb) ∧ (dnb ≠ nbw) ∧ (rmv b6))
+    : (opn b6) ∧ (rmv b6) := by grind
+
+theorem S94_T1_2_0 {B D P M V O : Type}
+    (opn : B → Prop)
+    (rmv : B → Prop)
+    (b6 : B)
+    (wzp : O)
+    (dnb : O)
+    (nbw : O)
+    (hC3 : opn b6)
+    (hC7 : (wzp = dnb) ∧ (dnb ≠ nbw) ∧ (rmv b6))
+    : (opn b6) ∧ (rmv b6) := by grind
+
+theorem S94_T1_3_0 {B D P M V O : Type}
+    (opn : B → Prop)
+    (rmv : B → Prop)
+    (b6 : B)
+    (wzp : O)
+    (dnb : O)
+    (nbw : O)
+    (hC4 : opn b6)
+    (hC8 : ((wzp = dnb) ∨ (wzp = nbw)) ∧ (rmv b6))
+    : (opn b6) ∧ (rmv b6) := by grind
+
+theorem S94_T2_4_0 {B D P M V O : Type}
+    (wth : O → O → Prop)
+    (rgb : B → B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (usr : O)
+    (ysr : O)
+    (ysrw : O)
+    (gnr1 : O)
+    (vct : O)
+    (hC17 : (ysrw = gnr1) ∧ (gnr1 ≠ vct) ∧ (wth usr ysr))
+    (hC29 : rgb b6 b1)
+    : (wth usr ysr) ∧ (rgb b6 b1) := by grind
+
+theorem S94_T2_5_0 {B D P M V O : Type}
+    (wth : O → O → Prop)
+    (rgb : B → B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (usr : O)
+    (ysr : O)
+    (ysrw : O)
+    (gnr1 : O)
+    (vct : O)
+    (hC18 : (ysrw = vct) ∧ (gnr1 ≠ vct) ∧ (wth usr ysr))
+    (hC30 : rgb b6 b1)
+    : (wth usr ysr) ∧ (rgb b6 b1) := by grind
+
+theorem S94_T2_6_0 {B D P M V O : Type}
+    (wth : O → O → Prop)
+    (rgb : B → B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (usr : O)
+    (ysr : O)
+    (hC19 : wth usr ysr)
+    (hC31 : rgb b6 b1)
+    : (wth usr ysr) ∧ (rgb b6 b1) := by grind
+
+theorem S94_T2_7_0 {B D P M V O : Type}
+    (wth : O → O → Prop)
+    (rgb : B → B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (usr : O)
+    (ysr : O)
+    (ysrw : O)
+    (gnr1 : O)
+    (vct : O)
+    (hC20 : (ysrw = vct) ∧ (gnr1 ≠ vct) ∧ (wth usr ysr))
+    (hC32 : rgb b6 b1)
+    : (wth usr ysr) ∧ (rgb b6 b1) := by grind
+
+theorem S95_T1_0_0 {B D P M V O : Type}
+    (mk : O)
+    (bld : O)
+    (hC8 : bld = mk)
+    : bld = mk := by grind
+
+theorem S95_T1_1_0 {B D P M V O : Type}
+    (mk : O)
+    (bld : O)
+    (hC9 : bld = mk)
+    : bld = mk := by grind
+
+theorem S95_T1_2_0 {B D P M V O : Type}
+    (mk : O)
+    (bld : O)
+    (hC10 : bld = mk)
+    : bld = mk := by grind
+
+theorem S95_T1_3_0 {B D P M V O : Type}
+    (mk : O)
+    (bld : O)
+    (hC11 : bld = mk)
+    : bld = mk := by grind
+
+theorem S95_T2_4_0 {B D P M V O : Type}
+    (mk : O)
+    (tin : O)
+    (tfig : O)
+    (zyt : O)
+    (topr : O)
+    (bld : O)
+    (hC1 : (tin = tfig) ∧ (zyt = topr))
+    (hC8 : bld = mk)
+    : (tin = tfig) ∧ (zyt = topr) ∧ (bld = mk) := by grind
+
+theorem S95_T2_5_0 {B D P M V O : Type}
+    (mk : O)
+    (tin : O)
+    (tfig : O)
+    (zyt : O)
+    (topr : O)
+    (bld : O)
+    (hC2 : (tin = tfig) ∧ (zyt = topr))
+    (hC9 : bld = mk)
+    : (tin = tfig) ∧ (zyt = topr) ∧ (bld = mk) := by grind
+
+theorem S95_T2_6_0 {B D P M V O : Type}
+    (mk : O)
+    (tin : O)
+    (tfig : O)
+    (zyt : O)
+    (topr : O)
+    (bld : O)
+    (hC11 : bld = mk)
+    (hC3 : (tin = tfig) ∧ (zyt = topr))
+    : (tin = tfig) ∧ (zyt = topr) ∧ (bld = mk) := by grind
+
+theorem S96_T1_0_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (rtnh : B → Prop)
+    (hC22 : ∀ (u : B), (hmn u) → (rtnh u))
+    : ∀ (u : B), (hmn u) → (rtnh u) := by first | grind | (intro g0; have := hC22 g0; grind)
+
+theorem S96_T1_1_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (rtnh : B → Prop)
+    (hC23 : ∀ (u : B), (hmn u) → (rtnh u))
+    : ∀ (u : B), (hmn u) → (rtnh u) := by first | grind | (intro g0; have := hC23 g0; grind)
+
+theorem S96_T1_2_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (rtnh : B → Prop)
+    (hC24 : ∀ (u : B), (hmn u) → (rtnh u))
+    : ∀ (u : B), (hmn u) → (rtnh u) := by first | grind | (intro g0; have := hC24 g0; grind)
+
+theorem S96_T1_3_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (rtnh : B → Prop)
+    (hC25 : ∀ (u : B), (hmn u) → (rtnh u))
+    : ∀ (u : B), (hmn u) → (rtnh u) := by first | grind | (intro g0; have := hC25 g0; grind)
+
+theorem S96_T2_4_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (tnk : B → Prop)
+    (rtnh : B → Prop)
+    (hC14 : ∀ (u : B), (hmn u) → (tnk u))
+    (hC22 : ∀ (u : B), (hmn u) → (rtnh u))
+    : ∀ (u : B), (hmn u) → ((tnk u) ∧ (rtnh u)) := by first | grind | (intro g0; have := hC14 g0; have := hC22 g0; grind)
+
+theorem S96_T2_5_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (tnk : B → Prop)
+    (rtnh : B → Prop)
+    (hC15 : ∀ (u : B), (hmn u) → (tnk u))
+    (hC23 : ∀ (u : B), (hmn u) → (rtnh u))
+    : ∀ (u : B), (hmn u) → ((tnk u) ∧ (rtnh u)) := by first | grind | (intro g0; have := hC15 g0; have := hC23 g0; grind)
+
+theorem S96_T2_6_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (tnk : B → Prop)
+    (rtnh : B → Prop)
+    (hC16 : ∀ (u : B), (hmn u) → (tnk u))
+    (hC24 : ∀ (u : B), (hmn u) → (rtnh u))
+    : ∀ (u : B), (hmn u) → ((tnk u) ∧ (rtnh u)) := by first | grind | (intro g0; have := hC16 g0; have := hC24 g0; grind)
+
+theorem S96_T2_7_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (tnk : B → Prop)
+    (rtnh : B → Prop)
+    (hC17 : ∀ (u : B), (hmn u) → (tnk u))
+    (hC25 : ∀ (u : B), (hmn u) → (rtnh u))
+    : ∀ (u : B), (hmn u) → ((tnk u) ∧ (rtnh u)) := by first | grind | (intro g0; have := hC17 g0; have := hC25 g0; grind)
+
+theorem S97_T1_0_0 {B D P M V O : Type}
+    (snt : O → O → Prop)
+    (dcr : O → Prop)
+    (qrn : O)
+    (lqd : O)
+    (nzl : O)
+    (bgn : O)
+    (whl : O)
+    (hC1 : (nzl = bgn) ∧ (bgn ≠ whl) ∧ (snt qrn lqd))
+    (hC2 : dcr lqd)
+    : (snt qrn lqd) ∧ (dcr lqd) := by grind
+
+theorem S97_T1_1_0 {B D P M V O : Type}
+    (snt : O → O → Prop)
+    (dcr : O → Prop)
+    (qrn : O)
+    (lqd : O)
+    (nzl : O)
+    (bgn : O)
+    (whl : O)
+    (hC3 : (nzl = whl) ∧ (bgn ≠ whl) ∧ (snt qrn lqd))
+    (hC4 : dcr lqd)
+    : (snt qrn lqd) ∧ (dcr lqd) := by grind
+
+theorem S97_T2_2_0 {B D P M V O : Type}
+    (sfe : O → Prop)
+    (fjr : O → Prop)
+    (lqd : O)
+    (hC18 : sfe lqd)
+    (hC19 : fjr lqd)
+    : (sfe lqd) ∧ (fjr lqd) := by grind
+
+theorem S97_T2_3_0 {B D P M V O : Type}
+    (sfe : O → Prop)
+    (fjr : O → Prop)
+    (lqd : O)
+    (hC20 : (sfe lqd) ∧ (fjr lqd))
+    : (sfe lqd) ∧ (fjr lqd) := by grind
+
+theorem S97_T2_4_0 {B D P M V O : Type}
+    (sfe : O → Prop)
+    (fjr : O → Prop)
+    (lqd : O)
+    (hC21 : (sfe lqd) ∧ (fjr lqd))
+    : (sfe lqd) ∧ (fjr lqd) := by grind
+
+theorem S98_T1_0_0 {B D P M V O : Type}
+    (kpm : B → Prop)
+    (spl : B → Prop)
+    (hC14 : ∀ (u : B), (kpm u) → (spl u))
+    : ∀ (u : B), (kpm u) → (spl u) := by first | grind | (intro g0; have := hC14 g0; grind)
+
+theorem S98_T1_1_0 {B D P M V O : Type}
+    (kpm : B → Prop)
+    (spl : B → Prop)
+    (hC15 : ∀ (u : B), (kpm u) → (spl u))
+    : ∀ (u : B), (kpm u) → (spl u) := by first | grind | (intro g0; have := hC15 g0; grind)
+
+theorem S98_T1_2_0 {B D P M V O : Type}
+    (kpm : B → Prop)
+    (spl : B → Prop)
+    (hC16 : ∀ (u : B), (kpm u) → (spl u))
+    : ∀ (u : B), (kpm u) → (spl u) := by first | grind | (intro g0; have := hC16 g0; grind)
+
+theorem S98_T1_3_0 {B D P M V O : Type}
+    (kpm : B → Prop)
+    (spl : B → Prop)
+    (hC17 : ∀ (u : B), (kpm u) → (spl u))
+    : ∀ (u : B), (kpm u) → (spl u) := by first | grind | (intro g0; have := hC17 g0; grind)
+
+theorem S98_T2_4_0 {B D P M V O : Type}
+    (bl : B → Prop)
+    (rd : B → Prop)
+    (kpm : B → Prop)
+    (nrj : B → Prop)
+    (khrr : B → Prop)
+    (hC26 : ∀ (u : B), (kpm u) → (nrj u))
+    (hC32 : ∀ (u : B), ((bl u) ∧ (rd u)) → (khrr u))
+    : ∀ (u : B), ((kpm u) → (nrj u)) ∧ (((bl u) ∧ (rd u)) → (khrr u)) := by first | grind | (intro g0; have := hC26 g0; have := hC32 g0; grind)
+
+theorem S98_T2_5_0 {B D P M V O : Type}
+    (bl : B → Prop)
+    (rd : B → Prop)
+    (kpm : B → Prop)
+    (nrj : B → Prop)
+    (khrr : B → Prop)
+    (hC28 : ∀ (u : B), (kpm u) → (nrj u))
+    (hC33 : ∀ (u : B), ((bl u) ∧ (rd u)) → (khrr u))
+    : ∀ (u : B), ((kpm u) → (nrj u)) ∧ (((bl u) ∧ (rd u)) → (khrr u)) := by first | grind | (intro g0; have := hC28 g0; have := hC33 g0; grind)
+
+theorem S98_T2_6_0 {B D P M V O : Type}
+    (bl : B → Prop)
+    (rd : B → Prop)
+    (kpm : B → Prop)
+    (nrj : B → Prop)
+    (khrr : B → Prop)
+    (hC30 : ∀ (u : B), (kpm u) → (nrj u))
+    (hC34 : ∀ (u : B), ((bl u) ∧ (rd u)) → (khrr u))
+    : ∀ (u : B), ((kpm u) → (nrj u)) ∧ (((bl u) ∧ (rd u)) → (khrr u)) := by first | grind | (intro g0; have := hC30 g0; have := hC34 g0; grind)
+
+theorem S99_T1_0_0 {B D P M V O : Type}
+    (shk : O → Prop)
+    (ext : O → Prop)
+    (ard : O)
+    (bur : O)
+    (mwtv : O)
+    (mwk : O)
+    (hC1 : shk ard)
+    (hC5 : (bur = mwk) ∧ (mwk ≠ mwtv) ∧ (ext ard))
+    : (shk ard) ∧ (ext ard) := by grind
+
+theorem S99_T1_1_0 {B D P M V O : Type}
+    (shk : O → Prop)
+    (ext : O → Prop)
+    (ard : O)
+    (bur : O)
+    (mwtv : O)
+    (mwk : O)
+    (hC2 : shk ard)
+    (hC6 : (bur = mwtv) ∧ (mwk ≠ mwtv) ∧ (ext ard))
+    : (shk ard) ∧ (ext ard) := by grind
+
+theorem S99_T1_2_0 {B D P M V O : Type}
+    (shk : O → Prop)
+    (ext : O → Prop)
+    (ard : O)
+    (bur : O)
+    (mwtv : O)
+    (mwk : O)
+    (hC3 : shk ard)
+    (hC7 : (bur = mwtv) ∧ (mwk ≠ mwtv) ∧ (ext ard))
+    : (shk ard) ∧ (ext ard) := by grind
+
+theorem S99_T1_3_0 {B D P M V O : Type}
+    (shk : O → Prop)
+    (ext : O → Prop)
+    (ard : O)
+    (bur : O)
+    (mwtv : O)
+    (mwk : O)
+    (hC4 : shk ard)
+    (hC8 : (bur = mwk) ∧ (mwk ≠ mwtv) ∧ (ext ard))
+    : (shk ard) ∧ (ext ard) := by grind
+
+theorem S99_T2_4_0 {B D P M V O : Type}
+    (gdd : B → Prop)
+    (bdd : B → Prop)
+    (sgd : B → Prop)
+    (sbd : B → Prop)
+    (hC27 : ∀ (u : B), (gdd u) → (sgd u))
+    (hC31 : ∀ (u : B), (bdd u) → (sbd u))
+    : ∀ (u : B), ((gdd u) → (sgd u)) ∧ ((bdd u) → (sbd u)) := by first | grind | (intro g0; have := hC27 g0; have := hC31 g0; grind)
+
+theorem S99_T2_5_0 {B D P M V O : Type}
+    (gdd : B → Prop)
+    (bdd : B → Prop)
+    (sgd : B → Prop)
+    (sbd : B → Prop)
+    (hC28 : ∀ (u : B), (gdd u) → (sgd u))
+    (hC32 : ∀ (u : B), (bdd u) → (sbd u))
+    : ∀ (u : B), ((gdd u) → (sgd u)) ∧ ((bdd u) → (sbd u)) := by first | grind | (intro g0; have := hC28 g0; have := hC32 g0; grind)
+
+theorem S99_T2_6_0 {B D P M V O : Type}
+    (gdd : B → Prop)
+    (bdd : B → Prop)
+    (sgd : B → Prop)
+    (sbd : B → Prop)
+    (hC29 : ∀ (u : B), (gdd u) → (sgd u))
+    (hC33 : ∀ (u : B), (bdd u) → (sbd u))
+    : ∀ (u : B), ((gdd u) → (sgd u)) ∧ ((bdd u) → (sbd u)) := by first | grind | (intro g0; have := hC29 g0; have := hC33 g0; grind)
+
+theorem S99_T2_7_0 {B D P M V O : Type}
+    (gdd : B → Prop)
+    (bdd : B → Prop)
+    (sgd : B → Prop)
+    (sbd : B → Prop)
+    (hC30 : ∀ (u : B), (gdd u) → (sgd u))
+    (hC34 : ∀ (u : B), (bdd u) → (sbd u))
+    : ∀ (u : B), ((gdd u) → (sgd u)) ∧ ((bdd u) → (sbd u)) := by first | grind | (intro g0; have := hC30 g0; have := hC34 g0; grind)
+
+theorem S100_T1_0_0 {B D P M V O : Type}
+    (adt : O)
+    (khl : O)
+    (hC1 : adt = khl)
+    : adt = khl := by grind
+
+theorem S100_T1_1_0 {B D P M V O : Type}
+    (adt : O)
+    (khl : O)
+    (hC2 : adt = khl)
+    : adt = khl := by grind
+
+theorem S100_T1_2_0 {B D P M V O : Type}
+    (adt : O)
+    (khl : O)
+    (hC3 : adt = khl)
+    : adt = khl := by grind
+
+theorem S100_T1_3_0 {B D P M V O : Type}
+    (adt : O)
+    (khl : O)
+    (hC4 : adt = khl)
+    : adt = khl := by grind
+
+theorem S100_T2_4_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (rsd : B → Prop)
+    (rqt : B → Prop)
+    (hC33 : ∀ (u : B), (hmn u) → (rsd u))
+    (hC41 : ∀ (u : B), (hmn u) → (rqt u))
+    : ∀ (u : B), (hmn u) → ((rsd u) ∧ (rqt u)) := by first | grind | (intro g0; have := hC33 g0; have := hC41 g0; grind)
+
+theorem S100_T2_5_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (rsd : B → Prop)
+    (rqt : B → Prop)
+    (hC34 : ∀ (u : B), (hmn u) → (rsd u))
+    (hC42 : ∀ (u : B), (hmn u) → (rqt u))
+    : ∀ (u : B), (hmn u) → ((rsd u) ∧ (rqt u)) := by first | grind | (intro g0; have := hC34 g0; have := hC42 g0; grind)
+
+theorem S100_T2_6_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (rsd : B → Prop)
+    (rqt : B → Prop)
+    (hC35 : ∀ (u : B), (hmn u) → (rsd u))
+    (hC43 : ∀ (u : B), (hmn u) → (rqt u))
+    : ∀ (u : B), (hmn u) → ((rsd u) ∧ (rqt u)) := by first | grind | (intro g0; have := hC35 g0; have := hC43 g0; grind)
+
+theorem S100_T2_7_0 {B D P M V O : Type}
+    (hmn : B → Prop)
+    (rsd : B → Prop)
+    (rqt : B → Prop)
+    (hC36 : ∀ (u : B), (hmn u) → (rsd u))
+    (hC44 : ∀ (u : B), (hmn u) → (rqt u))
+    : ∀ (u : B), (hmn u) → ((rsd u) ∧ (rqt u)) := by first | grind | (intro g0; have := hC36 g0; have := hC44 g0; grind)
+
+theorem S101_T1_0_0 {B D P M V O : Type}
+    (thq : B → Prop)
+    (jnn : B → Prop)
+    (hC21 : ∀ (u : B), (thq u) → (jnn u))
+    : ∀ (u : B), (thq u) → (jnn u) := by first | grind | (intro g0; have := hC21 g0; grind)
+
+theorem S101_T1_1_0 {B D P M V O : Type}
+    (thq : B → Prop)
+    (jnn : B → Prop)
+    (hC22 : ∀ (u : B), (thq u) → (jnn u))
+    : ∀ (u : B), (thq u) → (jnn u) := by first | grind | (intro g0; have := hC22 g0; grind)
+
+theorem S101_T1_2_0 {B D P M V O : Type}
+    (thq : B → Prop)
+    (jnn : B → Prop)
+    (hC23 : ∀ (u : B), (thq u) → (jnn u))
+    : ∀ (u : B), (thq u) → (jnn u) := by first | grind | (intro g0; have := hC23 g0; grind)
+
+theorem S101_T1_3_0 {B D P M V O : Type}
+    (thq : B → Prop)
+    (jnn : B → Prop)
+    (hC24 : ∀ (u : B), (thq u) → (jnn u))
+    : ∀ (u : B), (thq u) → (jnn u) := by first | grind | (intro g0; have := hC24 g0; grind)
+
+theorem S101_T4_4_0 {B D P M V O : Type}
+    (thq : B → Prop)
+    (hsn : B → Prop)
+    (jnn : B → Prop)
+    (hC17 : ∀ (u : B), (thq u) → (hsn u))
+    (hC21 : ∀ (u : B), (thq u) → (jnn u))
+    : ∀ (u : B), (thq u) → ((hsn u) ∧ (jnn u)) := by first | grind | (intro g0; have := hC17 g0; have := hC21 g0; grind)
+
+theorem S101_T4_5_0 {B D P M V O : Type}
+    (thq : B → Prop)
+    (hsn : B → Prop)
+    (jnn : B → Prop)
+    (hC19 : ∀ (u : B), (thq u) → (hsn u))
+    (hC23 : ∀ (u : B), (thq u) → (jnn u))
+    : ∀ (u : B), (thq u) → ((hsn u) ∧ (jnn u)) := by first | grind | (intro g0; have := hC19 g0; have := hC23 g0; grind)
+
+theorem S101_T4_6_0 {B D P M V O : Type}
+    (thq : B → Prop)
+    (hsn : B → Prop)
+    (jnn : B → Prop)
+    (hC20 : ∀ (u : B), (thq u) → (hsn u))
+    (hC24 : ∀ (u : B), (thq u) → (jnn u))
+    : ∀ (u : B), (thq u) → ((hsn u) ∧ (jnn u)) := by first | grind | (intro g0; have := hC20 g0; have := hC24 g0; grind)
+
+theorem S101_T2_7_0 {B D P M V O : Type}
+    (lgt : B → Prop)
+    (fyr : B → Prop)
+    (hC29 : ∀ (u : B), (lgt u) → (fyr u))
+    : ∀ (u : B), (lgt u) → (fyr u) := by first | grind | (intro g0; have := hC29 g0; grind)
+
+theorem S101_T2_8_0 {B D P M V O : Type}
+    (lgt : B → Prop)
+    (fyr : B → Prop)
+    (hdf : B → Prop)
+    (hC30 : ∀ (u : B), (lgt u) → ((fyr u) ∧ (hdf u)))
+    : ∀ (u : B), (lgt u) → (fyr u) := by first | grind | (intro g0; have := hC30 g0; grind)
+
+theorem S101_T2_9_0 {B D P M V O : Type}
+    (lgt : B → Prop)
+    (fyr : B → Prop)
+    (hC31 : ∀ (u : B), (lgt u) → (fyr u))
+    : ∀ (u : B), (lgt u) → (fyr u) := by first | grind | (intro g0; have := hC31 g0; grind)
+
+theorem S101_T3_10_0 {B D P M V O : Type}
+    (trk : O → Prop)
+    (yqm : O)
+    (qra : O)
+    (hC1 : (qra = yqm) ∧ (trk qra))
+    : qra = yqm := by grind
+
+theorem S101_T3_11_0 {B D P M V O : Type}
+    (yqm : O)
+    (qra : O)
+    (hC2 : qra = yqm)
+    : qra = yqm := by grind
+
+theorem S101_T3_12_0 {B D P M V O : Type}
+    (trk : O → Prop)
+    (yqm : O)
+    (qra : O)
+    (hC3 : (qra = yqm) ∧ (trk qra))
+    : qra = yqm := by grind
+
+theorem S102_T1_0_0 {B D P M V O : Type}
+    (mkt : B → Prop)
+    (dvr : B → Prop)
+    (yqn : B → Prop)
+    (hC1 : ∀ (u : B), (mkt u) → (dvr u))
+    (hC19 : ∀ (u : B), (yqn u) → ¬(mkt u))
+    : ∀ (u : B), (mkt u) → ((dvr u) ∧ ¬(yqn u)) := by first | grind | (intro g0; have := hC1 g0; have := hC19 g0; grind)
+
+theorem S102_T1_1_0 {B D P M V O : Type}
+    (mkt : B → Prop)
+    (dvr : B → Prop)
+    (yqn : B → Prop)
+    (hC21 : ∀ (u : B), (yqn u) → ¬(mkt u))
+    (hC3 : ∀ (u : B), (mkt u) → (dvr u))
+    : ∀ (u : B), (mkt u) → ((dvr u) ∧ ¬(yqn u)) := by first | grind | (intro g0; have := hC21 g0; have := hC3 g0; grind)
+
+theorem S102_T1_2_0 {B D P M V O : Type}
+    (mkt : B → Prop)
+    (dvr : B → Prop)
+    (yqn : B → Prop)
+    (hC22 : ∀ (u : B), (yqn u) → ¬(mkt u))
+    (hC4 : ∀ (u : B), (mkt u) → (dvr u))
+    : ∀ (u : B), (mkt u) → ((dvr u) ∧ ¬(yqn u)) := by first | grind | (intro g0; have := hC22 g0; have := hC4 g0; grind)
+
+theorem S102_T2_3_0 {B D P M V O : Type}
+    (mkt : B → Prop)
+    (see : B → Prop)
+    (bsr : B → Prop)
+    (hC23 : ∀ (u : B), (mkt u) → (see u))
+    (hC27 : ∀ (u : B), (see u) → (bsr u))
+    : ∀ (u : B), (mkt u) → (bsr u) := by first | grind | (intro g0; have := hC23 g0; have := hC27 g0; grind)
+
+theorem S102_T2_4_0 {B D P M V O : Type}
+    (mkt : B → Prop)
+    (see : B → Prop)
+    (bsr : B → Prop)
+    (hC24 : ∀ (u : B), (mkt u) → (see u))
+    (hC28 : ∀ (u : B), (see u) → (bsr u))
+    : ∀ (u : B), (mkt u) → (bsr u) := by first | grind | (intro g0; have := hC24 g0; have := hC28 g0; grind)
+
 theorem S103_T1_0_0 {B D P M V O : Type}
     (si : B → Prop)
     (ls : B → Prop)
@@ -294,7 +1578,40 @@ theorem S103_T1_0_0 {B D P M V O : Type}
     (hC6 : ∀ (u : B), ((si u) ∧ (bl u) ∧ (rd u) ∧ (et u) ∧ (ep u)) → (gn u))
     : ∀ (u : B), (si u) → ((ls u) ↔ ¬((bl u) ∧ (rd u) ∧ (et u) ∧ (ep u))) := by first | grind | (intro g0; have := hC2 g0; have := hC4 g0; have := hC6 g0; grind)
 
-theorem S103_T2_1_0 {B D P M V O : Type}
+theorem S103_T1_1_0 {B D P M V O : Type}
+    (si : B → Prop)
+    (ls : B → Prop)
+    (bl : B → Prop)
+    (rd : B → Prop)
+    (et : B → Prop)
+    (ep : B → Prop)
+    (hM2 : ∀ (u : B), ((si u) ∧ ¬((bl u) ∧ (rd u) ∧ (et u) ∧ (ep u))) → (ls u))
+    (hM3 : ∀ (u : B), ((si u) ∧ (bl u) ∧ (rd u) ∧ (et u) ∧ (ep u)) → ¬(ls u))
+    : ∀ (u : B), (si u) → ((ls u) ↔ ¬((bl u) ∧ (rd u) ∧ (et u) ∧ (ep u))) := by first | grind | (intro g0; have := hM2 g0; have := hM3 g0; grind)
+
+theorem S103_T1_2_0 {B D P M V O : Type}
+    (si : B → Prop)
+    (ls : B → Prop)
+    (bl : B → Prop)
+    (rd : B → Prop)
+    (et : B → Prop)
+    (ep : B → Prop)
+    (hM4 : ∀ (u : B), ((si u) ∧ ¬((bl u) ∧ (rd u) ∧ (et u) ∧ (ep u))) → (ls u))
+    (hM5 : ∀ (u : B), ((si u) ∧ (bl u) ∧ (rd u) ∧ (et u) ∧ (ep u)) → ¬(ls u))
+    : ∀ (u : B), (si u) → ((ls u) ↔ ¬((bl u) ∧ (rd u) ∧ (et u) ∧ (ep u))) := by first | grind | (intro g0; have := hM4 g0; have := hM5 g0; grind)
+
+theorem S103_T1_3_0 {B D P M V O : Type}
+    (si : B → Prop)
+    (ls : B → Prop)
+    (bl : B → Prop)
+    (rd : B → Prop)
+    (et : B → Prop)
+    (ep : B → Prop)
+    (hM6 : ∀ (u : B), ((si u) ∧ ¬((bl u) ∧ (rd u) ∧ (et u) ∧ (ep u))) → (ls u))
+    (hM7 : ∀ (u : B), ((si u) ∧ (bl u) ∧ (rd u) ∧ (et u) ∧ (ep u)) → ¬(ls u))
+    : ∀ (u : B), (si u) → ((ls u) ↔ ¬((bl u) ∧ (rd u) ∧ (et u) ∧ (ep u))) := by first | grind | (intro g0; have := hM6 g0; have := hM7 g0; grind)
+
+theorem S103_T2_4_0 {B D P M V O : Type}
     (si : B → Prop)
     (ls : B → Prop)
     (lt : B → Prop)
@@ -307,6 +1624,545 @@ theorem S103_T2_1_0 {B D P M V O : Type}
     (hC3 : ∀ (u : B), (lt u) → (ls u))
     (hC6 : ∀ (u : B), ((si u) ∧ (bl u) ∧ (rd u) ∧ (et u) ∧ (ep u)) → (gn u))
     : ∀ (u : B), ((si u) ∧ (bl u) ∧ (rd u) ∧ (et u) ∧ (ep u)) → ¬(lt u) := by first | grind | (intro g0; have := hC2 g0; have := hC3 g0; have := hC6 g0; grind)
+
+theorem S104_T1_0_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (hC20 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u) := by first | grind | (intro g0; have := hC20 g0; grind)
+
+theorem S104_T1_1_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (hC21 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u) := by first | grind | (intro g0; have := hC21 g0; grind)
+
+theorem S104_T1_2_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (hC22 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u) := by first | grind | (intro g0; have := hC22 g0; grind)
+
+theorem S104_T1_3_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (hC23 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u) := by first | grind | (intro g0; have := hC23 g0; grind)
+
+theorem S104_T2_4_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (fw : B → Prop)
+    (hC4 : ∀ (u : B), (lmz u) → (fw u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (fw u) := by first | grind | (intro g0; have := hC4 g0; grind)
+
+theorem S104_T2_5_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (fw : B → Prop)
+    (hC7 : ∀ (u : B), (hmz u) → (fw u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (fw u) := by first | grind | (intro g0; have := hC7 g0; grind)
+
+theorem S104_T2_6_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (fw : B → Prop)
+    (hC5 : ∀ (u : B), (hmz u) → (fw u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (fw u) := by first | grind | (intro g0; have := hC5 g0; grind)
+
+theorem S104_T3_7_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (fd : B → Prop)
+    (hC3 : ∀ (u : B), (hmz u) → (fd u))
+    : ∀ (u : B), (hmz u) → (fd u) := by first | grind | (intro g0; have := hC3 g0; grind)
+
+theorem S104_T4_8_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (fw : B → Prop)
+    (hC5 : ∀ (u : B), (hmz u) → (fw u))
+    : ∀ (u : B), (hmz u) → (fw u) := by first | grind | (intro g0; have := hC5 g0; grind)
+
+theorem S104_T4_9_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (fw : B → Prop)
+    (hC7 : ∀ (u : B), (hmz u) → (fw u))
+    : ∀ (u : B), (hmz u) → (fw u) := by first | grind | (intro g0; have := hC7 g0; grind)
+
+theorem S104_T5_10_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (zkh : B → Prop)
+    (khld : B → Prop)
+    (hC13 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (zkh u))
+    (hC17 : ∀ (u : B), (zkh u) → ¬(khld u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → ¬(khld u) := by first | grind | (intro g0; have := hC13 g0; have := hC17 g0; grind)
+
+theorem S104_T5_11_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (zkh : B → Prop)
+    (khld : B → Prop)
+    (hC14 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (zkh u))
+    (hC18 : ∀ (u : B), (zkh u) → ¬(khld u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → ¬(khld u) := by first | grind | (intro g0; have := hC14 g0; have := hC18 g0; grind)
+
+theorem S104_T5_12_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (zkh : B → Prop)
+    (khld : B → Prop)
+    (hC15 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (zkh u))
+    (hC19 : ∀ (u : B), (zkh u) → ¬(khld u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → ¬(khld u) := by first | grind | (intro g0; have := hC15 g0; have := hC19 g0; grind)
+
+theorem S104_T6_13_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (nar : B → Prop)
+    (qlb : B → Prop)
+    (hC20 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    (hC25 : ∀ (u : B), (htm u) → (nar u))
+    (hC26 : ∀ (u : B), (nar u) → (qlb u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (qlb u) := by first | grind | (intro g0; have := hC20 g0; have := hC25 g0; have := hC26 g0; grind)
+
+theorem S104_T6_14_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (qlb : B → Prop)
+    (hC21 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    (hC27 : ∀ (u : B), (htm u) → (qlb u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (qlb u) := by first | grind | (intro g0; have := hC21 g0; have := hC27 g0; grind)
+
+theorem S104_T6_15_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (qlb : B → Prop)
+    (hC23 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    (hC28 : ∀ (u : B), (htm u) → (qlb u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (qlb u) := by first | grind | (intro g0; have := hC23 g0; have := hC28 g0; grind)
+
+theorem S104_T7_16_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (hbs : B → Prop)
+    (yas : B → Prop)
+    (hC20 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    (hC29 : ∀ (u : B), (htm u) → ((hbs u) ∧ (yas u)))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (hbs u) := by first | grind | (intro g0; have := hC20 g0; have := hC29 g0; grind)
+
+theorem S104_T7_17_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (hbs : B → Prop)
+    (hC21 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    (hC30 : ∀ (u : B), (htm u) → (hbs u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (hbs u) := by first | grind | (intro g0; have := hC21 g0; have := hC30 g0; grind)
+
+theorem S104_T7_18_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (hbs : B → Prop)
+    (hC22 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    (hC31 : ∀ (u : B), (htm u) → (hbs u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (hbs u) := by first | grind | (intro g0; have := hC22 g0; have := hC31 g0; grind)
+
+theorem S104_T7_19_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (hbs : B → Prop)
+    (hC23 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    (hC32 : ∀ (u : B), (htm u) → (hbs u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (hbs u) := by first | grind | (intro g0; have := hC23 g0; have := hC32 g0; grind)
+
+theorem S104_T8_20_0 {B D P M V O : Type}
+    (hmz : B → Prop)
+    (lmz : B → Prop)
+    (htm : B → Prop)
+    (kharj : B → Prop)
+    (hC20 : ∀ (u : B), ((hmz u) ∧ (lmz u)) → (htm u))
+    (hC33 : ∀ (u : B), (htm u) → ¬(kharj u))
+    : ∀ (u : B), ((hmz u) ∧ (lmz u)) → ¬(kharj u) := by first | grind | (intro g0; have := hC20 g0; have := hC33 g0; grind)
+
+theorem S105_T1_0_0 {B D P M V O : Type}
+    (fil : B → Prop)
+    (kyd : B → Prop)
+    (rkd : B → B → Prop)
+    (b1 : B)
+    (hC1 : ∀ (u : B), (fil u) → (kyd u))
+    (hC8 : ∀ (u : B), ((fil u) ∧ (kyd u)) → (rkd b1 u))
+    : ∀ (u : B), (fil u) → (rkd b1 u) := by first | grind | (intro g0; have := hC1 b1; have := hC1 g0; have := hC8 b1; have := hC8 g0; grind)
+
+theorem S105_T1_1_0 {B D P M V O : Type}
+    (fil : B → Prop)
+    (kyd : B → Prop)
+    (rkd : B → B → Prop)
+    (b1 : B)
+    (hC2 : ∀ (u : B), (fil u) → (kyd u))
+    (hC9 : ∀ (u : B), ((fil u) ∧ (kyd u)) → (rkd b1 u))
+    : ∀ (u : B), (fil u) → (rkd b1 u) := by first | grind | (intro g0; have := hC2 b1; have := hC2 g0; have := hC9 b1; have := hC9 g0; grind)
+
+theorem S105_T1_2_0 {B D P M V O : Type}
+    (fil : B → Prop)
+    (kyd : B → Prop)
+    (rkd : B → B → Prop)
+    (b1 : B)
+    (hC11 : ∀ (u : B), ((fil u) ∧ (kyd u)) → (rkd b1 u))
+    (hC3 : ∀ (u : B), (fil u) → (kyd u))
+    : ∀ (u : B), (fil u) → (rkd b1 u) := by first | grind | (intro g0; have := hC11 b1; have := hC11 g0; have := hC3 b1; have := hC3 g0; grind)
+
+theorem S105_T1_3_0 {B D P M V O : Type}
+    (fil : B → Prop)
+    (kyd : B → Prop)
+    (rkd : B → B → Prop)
+    (b1 : B)
+    (hC10 : ∀ (u : B), ((fil u) ∧ (kyd u)) → (rkd b1 u))
+    (hC4 : ∀ (u : B), (fil u) → (kyd u))
+    : ∀ (u : B), (fil u) → (rkd b1 u) := by first | grind | (intro g0; have := hC10 b1; have := hC10 g0; have := hC4 b1; have := hC4 g0; grind)
+
+theorem S105_T2_4_0 {B D P M V O : Type}
+    (fil : B → Prop)
+    (tyr : B → B → Prop)
+    (rmy : B → Prop)
+    (khmd : B → Prop)
+    (asf : B → Prop)
+    (b1 : B)
+    (hC12 : ∀ (u : B), (fil u) → (tyr b1 u))
+    (hC15 : ∀ (u : B), (tyr b1 u) → (rmy u))
+    (hC17 : ∀ (u : B), (rmy u) → (khmd u))
+    (hC18 : ∀ (u : B), (khmd u) → (asf u))
+    : ∀ (u : B), (fil u) → (asf u) := by first | grind | (intro g0; have := hC12 b1; have := hC12 g0; have := hC15 b1; have := hC15 g0; have := hC17 b1; have := hC17 g0; have := hC18 b1; have := hC18 g0; grind)
+
+theorem S105_T2_5_0 {B D P M V O : Type}
+    (fil : B → Prop)
+    (asf : B → Prop)
+    (hC19 : ∀ (u : B), (fil u) → (asf u))
+    : ∀ (u : B), (fil u) → (asf u) := by first | grind | (intro g0; have := hC19 g0; grind)
+
+theorem S105_T2_6_0 {B D P M V O : Type}
+    (fil : B → Prop)
+    (asf : B → Prop)
+    (hC20 : ∀ (u : B), (fil u) → (asf u))
+    : ∀ (u : B), (fil u) → (asf u) := by first | grind | (intro g0; have := hC20 g0; grind)
+
+theorem S106_T1_0_0 {B D P M V O : Type}
+    (ob : B → B → Prop)
+    (qrs : B → Prop)
+    (b1 : B)
+    (hC9 : ∀ (u : B), (qrs u) → (ob u b1))
+    : ∀ (u : B), (qrs u) → (ob u b1) := by first | grind | (intro g0; have := hC9 b1; have := hC9 g0; grind)
+
+theorem S106_T1_1_0 {B D P M V O : Type}
+    (ob : B → B → Prop)
+    (qrs : B → Prop)
+    (b1 : B)
+    (hC10 : ∀ (u : B), (qrs u) → (ob u b1))
+    : ∀ (u : B), (qrs u) → (ob u b1) := by first | grind | (intro g0; have := hC10 b1; have := hC10 g0; grind)
+
+theorem S106_T1_2_0 {B D P M V O : Type}
+    (ob : B → B → Prop)
+    (qrs : B → Prop)
+    (b1 : B)
+    (hC11 : ∀ (u : B), (qrs u) → (ob u b1))
+    : ∀ (u : B), (qrs u) → (ob u b1) := by first | grind | (intro g0; have := hC11 b1; have := hC11 g0; grind)
+
+theorem S106_T1_3_0 {B D P M V O : Type}
+    (ob : B → B → Prop)
+    (qrs : B → Prop)
+    (b1 : B)
+    (hC12 : ∀ (u : B), (qrs u) → (ob u b1))
+    : ∀ (u : B), (qrs u) → (ob u b1) := by first | grind | (intro g0; have := hC12 b1; have := hC12 g0; grind)
+
+theorem S106_T2_4_0 {B D P M V O : Type}
+    (lm : O)
+    (fl1 : O)
+    (aj : O)
+    (hC1 : (lm = fl1) ∧ (fl1 ≠ aj))
+    : lm = fl1 := by grind
+
+theorem S106_T2_5_0 {B D P M V O : Type}
+    (lm : O)
+    (fl1 : O)
+    (aj : O)
+    (hC2 : (lm = fl1) ∧ (fl1 ≠ aj))
+    : lm = fl1 := by grind
+
+theorem S106_T3_6_0 {B D P M V O : Type}
+    (lm : O)
+    (fl1 : O)
+    (aj : O)
+    (hC3 : (lm = aj) ∧ (fl1 ≠ aj))
+    : lm = aj := by grind
+
+theorem S106_T4_7_0 {B D P M V O : Type}
+    (shkr : B → B → Prop)
+    (qrs : B → Prop)
+    (rzq : B → B → Prop)
+    (amn : B → B → Prop)
+    (b1 : B)
+    (hC14 : ∀ (u : B), (qrs u) → ((rzq b1 u) ∧ (amn b1 u)))
+    (hC18 : ∀ (u : B), ((rzq b1 u) ∧ (amn b1 u)) → (shkr u b1))
+    : ∀ (u : B), (qrs u) → (shkr u b1) := by first | grind | (intro g0; have := hC14 b1; have := hC14 g0; have := hC18 b1; have := hC18 g0; grind)
+
+theorem S106_T5_8_0 {B D P M V O : Type}
+    (lm : O)
+    (fl1 : O)
+    (aj : O)
+    (hC3 : (lm = aj) ∧ (fl1 ≠ aj))
+    : lm ≠ fl1 := by grind
+
+theorem S106_T6_9_0 {B D P M V O : Type}
+    (lm : O)
+    (fl1 : O)
+    (aj : O)
+    (hC1 : (lm = fl1) ∧ (fl1 ≠ aj))
+    : lm ≠ aj := by grind
+
+theorem S106_T6_10_0 {B D P M V O : Type}
+    (lm : O)
+    (fl1 : O)
+    (aj : O)
+    (hC2 : (lm = fl1) ∧ (fl1 ≠ aj))
+    : lm ≠ aj := by grind
+
+theorem S107_T1_0_0 {B D P M V O : Type}
+    (kdb : B → Prop)
+    (dua : B → Prop)
+    (hC2 : ∀ (u : B), (kdb u) → (dua u))
+    : ∀ (u : B), (kdb u) → (dua u) := by first | grind | (intro g0; have := hC2 g0; grind)
+
+theorem S107_T1_1_0 {B D P M V O : Type}
+    (kdb : B → Prop)
+    (dua : B → Prop)
+    (hC3 : ∀ (u : B), (kdb u) → (dua u))
+    : ∀ (u : B), (kdb u) → (dua u) := by first | grind | (intro g0; have := hC3 g0; grind)
+
+theorem S107_T1_2_0 {B D P M V O : Type}
+    (kdb : B → Prop)
+    (dua : B → Prop)
+    (hC4 : ∀ (u : B), (kdb u) → (dua u))
+    : ∀ (u : B), (kdb u) → (dua u) := by first | grind | (intro g0; have := hC4 g0; grind)
+
+theorem S107_T1_3_0 {B D P M V O : Type}
+    (kdb : B → Prop)
+    (dua : B → Prop)
+    (hC5 : ∀ (u : B), (kdb u) → (dua u))
+    : ∀ (u : B), (kdb u) → (dua u) := by first | grind | (intro g0; have := hC5 g0; grind)
+
+theorem S107_T2_4_0 {B D P M V O : Type}
+    (kdb : B → Prop)
+    (hdd : B → Prop)
+    (tam : B → Prop)
+    (hC7 : ∀ (u : B), (kdb u) → ¬(hdd u))
+    (hC8 : ∀ (u : B), ¬(hdd u) → ¬(tam u))
+    : ∀ (u : B), (kdb u) → ¬(tam u) := by first | grind | (intro g0; have := hC7 g0; have := hC8 g0; grind)
+
+theorem S107_T2_5_0 {B D P M V O : Type}
+    (kdb : B → Prop)
+    (hdd : B → Prop)
+    (tam : B → Prop)
+    (hC10 : ∀ (u : B), (kdb u) → (¬(tam u) ∧ ¬(hdd u)))
+    : ∀ (u : B), (kdb u) → ¬(tam u) := by first | grind | (intro g0; have := hC10 g0; grind)
+
+theorem S107_T3_6_0 {B D P M V O : Type}
+    (shw : B → Prop)
+    (wqt : B → Prop)
+    (hC14 : ∀ (u : B), (shw u) → (wqt u))
+    : ∀ (u : B), (shw u) → (wqt u) := by first | grind | (intro g0; have := hC14 g0; grind)
+
+theorem S107_T3_7_0 {B D P M V O : Type}
+    (shw : B → Prop)
+    (wqt : B → Prop)
+    (hC16 : ∀ (u : B), (shw u) → (wqt u))
+    : ∀ (u : B), (shw u) → (wqt u) := by first | grind | (intro g0; have := hC16 g0; grind)
+
+theorem S107_T4_8_0 {B D P M V O : Type}
+    (slw : B → Prop)
+    (shw : B → Prop)
+    (mnf : B → Prop)
+    (hC13 : ∀ (u : B), ((slw u) ∧ (shw u)) → (mnf u))
+    : ∀ (u : B), ((slw u) ∧ (shw u)) → (mnf u) := by first | grind | (intro g0; have := hC13 g0; grind)
+
+theorem S107_T4_9_0 {B D P M V O : Type}
+    (slw : B → Prop)
+    (shw : B → Prop)
+    (mnf : B → Prop)
+    (hC12 : ∀ (u : B), ((slw u) ∧ (shw u)) → (mnf u))
+    : ∀ (u : B), ((slw u) ∧ (shw u)) → (mnf u) := by first | grind | (intro g0; have := hC12 g0; grind)
+
+theorem S107_T5_10_0 {B D P M V O : Type}
+    (shw : B → Prop)
+    (maun : B → Prop)
+    (akth : B → Prop)
+    (hC23 : ∀ (u : B), (shw u) → (maun u))
+    (hC24 : ∀ (u : B), (maun u) → (akth u))
+    : ∀ (u : B), (shw u) → (akth u) := by first | grind | (intro g0; have := hC23 g0; have := hC24 g0; grind)
+
+theorem S108_T1_0_0 {B D P M V O : Type}
+    (gv : B → B → O → Prop)
+    (juz : O → O → Prop)
+    (b1 : B)
+    (b6 : B)
+    (k1 : O)
+    (r1 : O)
+    (hC2 : (juz r1 k1) ∧ (gv b1 b6 r1))
+    : gv b1 b6 r1 := by grind
+
+theorem S108_T1_1_0 {B D P M V O : Type}
+    (gv : B → B → O → Prop)
+    (b1 : B)
+    (b6 : B)
+    (kwt : O)
+    (r1 : O)
+    (hC3 : gv b1 b6 kwt)
+    (hC4 : kwt = r1)
+    : gv b1 b6 r1 := by grind
+
+theorem S108_T1_2_0 {B D P M V O : Type}
+    (gv : B → B → O → Prop)
+    (b1 : B)
+    (b6 : B)
+    (kwt : O)
+    (r1 : O)
+    (hC6 : (gv b1 b6 kwt) ∧ (gv b1 b6 r1))
+    : gv b1 b6 r1 := by grind
+
+theorem S108_T1_3_0 {B D P M V O : Type}
+    (gv : B → B → O → Prop)
+    (b1 : B)
+    (b6 : B)
+    (kwt : O)
+    (r1 : O)
+    (hC7 : (gv b1 b6 kwt) ∧ (kwt = r1))
+    : gv b1 b6 r1 := by grind
+
+theorem S108_T2_4_0 {B D P M V O : Type}
+    (kwt : O)
+    (r1 : O)
+    (hC4 : kwt = r1)
+    : kwt = r1 := by grind
+
+theorem S108_T2_5_0 {B D P M V O : Type}
+    (gv : B → B → O → Prop)
+    (b1 : B)
+    (b6 : B)
+    (kwt : O)
+    (r1 : O)
+    (hC7 : (gv b1 b6 kwt) ∧ (kwt = r1))
+    : kwt = r1 := by grind
+
+theorem S108_T3_6_0 {B D P M V O : Type}
+    (gv : B → B → O → Prop)
+    (b1 : B)
+    (b6 : B)
+    (kwt : O)
+    (k1 : O)
+    (hC1 : (gv b1 b6 kwt) ∧ (kwt = k1))
+    : kwt = k1 := by grind
+
+theorem S108_T3_7_0 {B D P M V O : Type}
+    (juz : O → O → Prop)
+    (kwt : O)
+    (k1 : O)
+    (r1 : O)
+    (hC5 : (kwt = k1) ∧ (juz r1 k1) ∧ (r1 ≠ k1))
+    : kwt = k1 := by grind
+
+theorem S108_T4_8_0 {B D P M V O : Type}
+    (khls : O → B → Prop)
+    (b1 : B)
+    (a1 : O)
+    (a2 : O)
+    (hC10 : (khls a1 b1) ∧ (khls a2 b1))
+    : (khls a1 b1) ∧ (khls a2 b1) := by grind
+
+theorem S108_T4_9_0 {B D P M V O : Type}
+    (khls : O → B → Prop)
+    (b1 : B)
+    (a1 : O)
+    (a2 : O)
+    (hC11 : (khls a1 b1) ∧ (khls a2 b1))
+    : (khls a1 b1) ∧ (khls a2 b1) := by grind
+
+theorem S108_T4_10_0 {B D P M V O : Type}
+    (khls : O → B → Prop)
+    (b1 : B)
+    (a1 : O)
+    (a2 : O)
+    (hC12 : (khls a1 b1) ∧ (khls a2 b1))
+    : (khls a1 b1) ∧ (khls a2 b1) := by grind
+
+theorem S108_T5_11_0 {B D P M V O : Type}
+    (shn : B → Prop)
+    (btr : B → Prop)
+    (bkh : B → Prop)
+    (hC13 : ∀ (u : B), (shn u) → ((btr u) ∧ (bkh u)))
+    : ∀ (u : B), (shn u) → (btr u) := by first | grind | (intro g0; have := hC13 g0; grind)
+
+theorem S108_T5_12_0 {B D P M V O : Type}
+    (shn : B → Prop)
+    (btr : B → Prop)
+    (hC15 : ∀ (u : B), (shn u) → (btr u))
+    : ∀ (u : B), (shn u) → (btr u) := by first | grind | (intro g0; have := hC15 g0; grind)
+
+theorem S108_T5_13_0 {B D P M V O : Type}
+    (shn : B → Prop)
+    (btr : B → Prop)
+    (hC18 : ∀ (u : B), (shn u) → (btr u))
+    : ∀ (u : B), (shn u) → (btr u) := by first | grind | (intro g0; have := hC18 g0; grind)
+
+theorem S108_T5_14_0 {B D P M V O : Type}
+    (shn : B → Prop)
+    (btr : B → Prop)
+    (hC19 : ∀ (u : B), (shn u) → (btr u))
+    : ∀ (u : B), (shn u) → (btr u) := by first | grind | (intro g0; have := hC19 g0; grind)
+
+theorem S108_T6_15_0 {B D P M V O : Type}
+    (shkr : B → B → Prop)
+    (gv : B → B → O → Prop)
+    (b1 : B)
+    (b6 : B)
+    (kwt : O)
+    (k1 : O)
+    (hC1 : (gv b1 b6 kwt) ∧ (kwt = k1))
+    (hC8 : (gv b1 b6 kwt) → (shkr b6 b1))
+    : shkr b6 b1 := by grind
+
+theorem S108_T7_16_0 {B D P M V O : Type}
+    (shn : B → Prop)
+    (btr : B → Prop)
+    (bkh : B → Prop)
+    (kml : B → Prop)
+    (b6 : B)
+    (hC13 : ∀ (u : B), (shn u) → ((btr u) ∧ (bkh u)))
+    (hC14 : (kml b6) ∧ ¬(btr b6))
+    : ¬(shn b6) := by grind
+
+theorem S108_T8_17_0 {B D P M V O : Type}
+    (shn : B → Prop)
+    (btr : B → Prop)
+    (as1 : B)
+    (hC19 : ∀ (u : B), (shn u) → (btr u))
+    (hC21 : shn as1)
+    : btr as1 := by grind
+
+theorem S108_T9_18_0 {B D P M V O : Type}
+    (juz : O → O → Prop)
+    (kwt : O)
+    (k1 : O)
+    (r1 : O)
+    (hC5 : (kwt = k1) ∧ (juz r1 k1) ∧ (r1 ≠ k1))
+    : kwt ≠ r1 := by grind
 
 theorem S109_L1_0_0 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
@@ -336,7 +2192,17 @@ theorem S109_L1_1_1 {B D P M V O : Type}
     (hG5 : om1 m1 b6 b1)
     : ∀ (u : B), (Ka u) → ¬(om1 m1 u b1) := by first | grind | (intro g0; have := hG2 b1; have := hG2 b6; have := hG2 g0; have := fun a0 => hG2 a0 b1; have := fun a0 => hG2 a0 b6; have := fun a0 => hG2 a0 g0; grind)
 
-theorem S109_L2_2_0 {B D P M V O : Type}
+theorem S109_L1_2_0 {B D P M V O : Type}
+    (om1 : M → B → B → Prop)
+    (Ka : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (m1 : M)
+    (hM1 : ∀ (u : B) (v : B), ((Ka u) ∧ (om1 m1 u v)) → ¬(om1 m1 b6 v))
+    (hM4 : om1 m1 b6 b1)
+    : ∀ (u : B), (Ka u) → ¬(om1 m1 u b1) := by first | grind | (intro g0; have := hM1 b1; have := hM1 b6; have := hM1 g0; have := fun a0 => hM1 a0 b1; have := fun a0 => hM1 a0 b6; have := fun a0 => hM1 a0 g0; grind)
+
+theorem S109_L2_3_0 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
     (Ka : B → Prop)
     (b1 : B)
@@ -344,7 +2210,7 @@ theorem S109_L2_2_0 {B D P M V O : Type}
     (hJ3 : ∀ (u : B), (Ka u) → ¬(om1 m2 u b1))
     : ∀ (u : B), (Ka u) → ¬(om1 m2 u b1) := by first | grind | (intro g0; have := hJ3 b1; have := hJ3 g0; grind)
 
-theorem S109_L2_3_0 {B D P M V O : Type}
+theorem S109_L2_4_0 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
     (Ka : B → Prop)
     (b1 : B)
@@ -355,7 +2221,18 @@ theorem S109_L2_3_0 {B D P M V O : Type}
     (hG5 : om1 m1 b6 b1)
     : ∀ (u : B), (Ka u) → ¬(om1 m2 u b1) := by first | grind | (intro g0; have := hG4 b1; have := hG4 b6; have := hG4 g0; have := fun a0 => hG4 a0 b1; have := fun a0 => hG4 a0 b6; have := fun a0 => hG4 a0 g0; grind)
 
-theorem S109_L3_4_0 {B D P M V O : Type}
+theorem S109_L2_5_0 {B D P M V O : Type}
+    (om1 : M → B → B → Prop)
+    (Ka : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (m1 : M)
+    (m2 : M)
+    (hM3 : ∀ (u : B) (v : B), ((Ka u) ∧ (om1 m1 b6 v)) → ¬(om1 m2 u v))
+    (hM4 : om1 m1 b6 b1)
+    : ∀ (u : B), (Ka u) → ¬(om1 m2 u b1) := by first | grind | (intro g0; have := hM3 b1; have := hM3 b6; have := hM3 g0; have := fun a0 => hM3 a0 b1; have := fun a0 => hM3 a0 b6; have := fun a0 => hM3 a0 g0; grind)
+
+theorem S109_L3_6_0 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
     (Ka : B → Prop)
     (b1 : B)
@@ -365,7 +2242,7 @@ theorem S109_L3_4_0 {B D P M V O : Type}
     (hJ4 : om1 m1 b6 b1)
     : ¬(Ka b6) := by grind
 
-theorem S109_L3_5_0 {B D P M V O : Type}
+theorem S109_L3_7_0 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
     (Ka : B → Prop)
     (b1 : B)
@@ -375,7 +2252,7 @@ theorem S109_L3_5_0 {B D P M V O : Type}
     (hG5 : om1 m1 b6 b1)
     : ¬(Ka b6) := by grind
 
-theorem S109_L3_5_1 {B D P M V O : Type}
+theorem S109_L3_7_1 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
     (Ka : B → Prop)
     (b1 : B)
@@ -385,7 +2262,17 @@ theorem S109_L3_5_1 {B D P M V O : Type}
     (hG5 : om1 m1 b6 b1)
     : ¬(Ka b6) := by grind
 
-theorem S109_L4_6_0 {B D P M V O : Type}
+theorem S109_L3_8_0 {B D P M V O : Type}
+    (om1 : M → B → B → Prop)
+    (Ka : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (m1 : M)
+    (hM1 : ∀ (u : B) (v : B), ((Ka u) ∧ (om1 m1 u v)) → ¬(om1 m1 b6 v))
+    (hM4 : om1 m1 b6 b1)
+    : ¬(Ka b6) := by grind
+
+theorem S109_L4_9_0 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
     (Ka : B → Prop)
     (b1 : B)
@@ -397,7 +2284,7 @@ theorem S109_L4_6_0 {B D P M V O : Type}
     (hJ5 : Ka b7)
     : b6 ≠ b7 := by grind
 
-theorem S109_L4_7_0 {B D P M V O : Type}
+theorem S109_L4_10_0 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
     (Ka : B → Prop)
     (b1 : B)
@@ -409,7 +2296,7 @@ theorem S109_L4_7_0 {B D P M V O : Type}
     (hJ5 : Ka b7)
     : b6 ≠ b7 := by grind
 
-theorem S109_L4_7_1 {B D P M V O : Type}
+theorem S109_L4_10_1 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
     (Ka : B → Prop)
     (b1 : B)
@@ -421,24 +2308,206 @@ theorem S109_L4_7_1 {B D P M V O : Type}
     (hJ5 : Ka b7)
     : b6 ≠ b7 := by grind
 
-theorem S109_L5_8_0 {B D P M V O : Type}
+theorem S109_L4_11_0 {B D P M V O : Type}
+    (om1 : M → B → B → Prop)
+    (Ka : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (b7 : B)
+    (m1 : M)
+    (hJ5 : Ka b7)
+    (hM1 : ∀ (u : B) (v : B), ((Ka u) ∧ (om1 m1 u v)) → ¬(om1 m1 b6 v))
+    (hM4 : om1 m1 b6 b1)
+    : b6 ≠ b7 := by grind
+
+theorem S109_L5_12_0 {B D P M V O : Type}
     (om1 : M → B → B → Prop)
     (Ka : B → Prop)
     (b6 : B)
     (m1 : M)
     : (∀ (u : B) (v : B), ((Ka u) ∧ (om1 m1 u v)) → ¬(om1 m1 b6 v)) ↔ (∀ (u : B) (v : B), ((Ka u) ∧ (om1 m1 b6 v)) → ¬(om1 m1 u v)) := by grind
 
-theorem S109_L6_10_0 {B D P M V O : Type}
+theorem S109_L6_14_0 {B D P M V O : Type}
     (nu : V → Prop)
     (v1096 : V)
     (hN1 : nu v1096)
     : nu v1096 := by grind
 
-theorem S109_L6_11_0 {B D P M V O : Type}
+theorem S109_L6_15_0 {B D P M V O : Type}
     (nu : V → Prop)
     (v1096 : V)
     (hN2 : ¬(nu v1096))
     : ¬(nu v1096) := by grind
+
+theorem S110_T1_0_0 {B D P M V O : Type}
+    (nsr : B → B → Prop)
+    (fth : B → O → Prop)
+    (ajl : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (mk : O)
+    (hC1 : (nsr b1 b6) ∧ (fth b6 mk))
+    (hC11 : (nsr b1 b6) → (ajl b6))
+    : ajl b6 := by grind
+
+theorem S110_T1_1_0 {B D P M V O : Type}
+    (ajl : B → Prop)
+    (b6 : B)
+    (hC12 : ajl b6)
+    : ajl b6 := by grind
+
+theorem S110_T1_2_0 {B D P M V O : Type}
+    (ajl : B → Prop)
+    (b6 : B)
+    (hC14 : ajl b6)
+    : ajl b6 := by grind
+
+theorem S110_T1_3_0 {B D P M V O : Type}
+    (ajl : B → Prop)
+    (b6 : B)
+    (hC13 : ajl b6)
+    : ajl b6 := by grind
+
+theorem S110_T2_4_0 {B D P M V O : Type}
+    (dkl : B → Prop)
+    (adw : B → Prop)
+    (ansr : B → Prop)
+    (hC4 : ∃ (u : B), (dkl u) ∧ (adw u) ∧ (ansr u))
+    : ∃ (u : B), dkl u := by grind
+
+theorem S110_T2_5_0 {B D P M V O : Type}
+    (dkl : B → Prop)
+    (hC5 : ∃ (u : B), dkl u)
+    : ∃ (u : B), dkl u := by grind
+
+theorem S110_T2_6_0 {B D P M V O : Type}
+    (dkl : B → Prop)
+    (hC7 : ∃ (u : B), dkl u)
+    : ∃ (u : B), dkl u := by grind
+
+theorem S110_T2_7_0 {B D P M V O : Type}
+    (dkl : B → Prop)
+    (hC6 : ∃ (u : B), dkl u)
+    : ∃ (u : B), dkl u := by grind
+
+theorem S110_T3_8_0 {B D P M V O : Type}
+    (nsr : B → B → Prop)
+    (fth : B → O → Prop)
+    (b1 : B)
+    (b6 : B)
+    (mk : O)
+    (hC1 : (nsr b1 b6) ∧ (fth b6 mk))
+    : fth b6 mk := by grind
+
+theorem S110_T3_9_0 {B D P M V O : Type}
+    (fth : B → O → Prop)
+    (b6 : B)
+    (mk : O)
+    (hC2 : fth b6 mk)
+    : fth b6 mk := by grind
+
+theorem S110_T3_10_0 {B D P M V O : Type}
+    (fth : B → O → Prop)
+    (b6 : B)
+    (mk : O)
+    (hC3 : fth b6 mk)
+    : fth b6 mk := by grind
+
+theorem S110_T4_11_0 {B D P M V O : Type}
+    (shkr : B → B → Prop)
+    (nsr : B → B → Prop)
+    (fth : B → O → Prop)
+    (sbh : B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (mk : O)
+    (hC1 : (nsr b1 b6) ∧ (fth b6 mk))
+    (hC8 : (nsr b1 b6) → ((shkr b6 b1) ∧ (sbh b6)))
+    : shkr b6 b1 := by grind
+
+theorem S110_T5_12_0 {B D P M V O : Type}
+    (amil : B → Prop)
+    (dwm : B → B → Prop)
+    (b1 : B)
+    (b6 : B)
+    (hC10 : (amil b6) → (dwm b1 b6))
+    (hC9 : amil b6)
+    : dwm b1 b6 := by grind
+
+theorem S111_T1_0_0 {B D P M V O : Type}
+    (lss : B → Prop)
+    (bl1 : B)
+    (hC2 : lss bl1)
+    : lss bl1 := by grind
+
+theorem S111_T1_1_0 {B D P M V O : Type}
+    (lss : B → Prop)
+    (bl1 : B)
+    (hC3 : lss bl1)
+    : lss bl1 := by grind
+
+theorem S111_T1_2_0 {B D P M V O : Type}
+    (lss : B → Prop)
+    (bl1 : B)
+    (hC5 : lss bl1)
+    : lss bl1 := by grind
+
+theorem S111_T2_3_0 {B D P M V O : Type}
+    (slf : B → Prop)
+    (bl1 : B)
+    (bl2 : B)
+    (hC24 : (slf bl1) ∧ (slf bl2))
+    : slf bl1 := by grind
+
+theorem S111_T2_4_0 {B D P M V O : Type}
+    (slf : B → Prop)
+    (bl1 : B)
+    (hC11 : slf bl1)
+    : slf bl1 := by grind
+
+theorem S111_T2_5_0 {B D P M V O : Type}
+    (slf : B → Prop)
+    (bl1 : B)
+    (hC12 : slf bl1)
+    : slf bl1 := by grind
+
+theorem S111_T2_6_0 {B D P M V O : Type}
+    (slf : B → Prop)
+    (bl1 : B)
+    (hC13 : slf bl1)
+    : slf bl1 := by grind
+
+theorem S111_T3_7_0 {B D P M V O : Type}
+    (slm : B → Prop)
+    (bl1 : B)
+    (bl2 : B)
+    (hC25 : ¬(slm bl1) ∧ ¬(slm bl2))
+    : ¬(slm bl1) ∧ ¬(slm bl2) := by grind
+
+theorem S111_T3_8_0 {B D P M V O : Type}
+    (slm : B → Prop)
+    (bl1 : B)
+    (bl2 : B)
+    (hC26 : ¬(slm bl1) ∧ ¬(slm bl2))
+    : ¬(slm bl1) ∧ ¬(slm bl2) := by grind
+
+theorem S111_T4_9_0 {B D P M V O : Type}
+    (slf : B → Prop)
+    (rop : B → Prop)
+    (bl1 : B)
+    (bl2 : B)
+    (hC11 : slf bl1)
+    (hC22 : rop bl2)
+    : (slf bl1) ∧ (rop bl2) := by grind
+
+theorem S111_T4_10_0 {B D P M V O : Type}
+    (slf : B → Prop)
+    (rop : B → Prop)
+    (bl1 : B)
+    (bl2 : B)
+    (hC13 : slf bl1)
+    (hC23 : rop bl2)
+    : (slf bl1) ∧ (rop bl2) := by grind
 
 theorem S112_O1_0_0 {B D P M V O : Type}
     (io : B → B → Prop)
@@ -467,7 +2536,13 @@ theorem S112_O1_2_0 {B D P M V O : Type}
     (hG3 : ∀ (v : B), (sm v) → (∀ (u : B), ¬(io v u) ∧ ¬(io u v)))
     : ∀ (u : B), ¬(io b1 u) ∧ ¬(io u b1) := by first | grind | (intro g0; have := hG3 b1; have := hG3 g0; have := fun a0 a1 => hG3 a0 a1 b1; have := fun a0 a1 => hG3 a0 a1 g0; grind)
 
-theorem S112_O2_4_0 {B D P M V O : Type}
+theorem S112_O1_4_0 {B D P M V O : Type}
+    (io : B → B → Prop)
+    (b1 : B)
+    (hM8 : ∀ (u : B), ¬(io b1 u) ∧ ¬(io u b1))
+    : ∀ (u : B), ¬(io b1 u) ∧ ¬(io u b1) := by first | grind | (intro g0; have := hM8 b1; have := hM8 g0; grind)
+
+theorem S112_O2_5_0 {B D P M V O : Type}
     (sm : B → Prop)
     (nd : B → B → Prop)
     (b1 : B)
@@ -475,7 +2550,7 @@ theorem S112_O2_4_0 {B D P M V O : Type}
     (hI4 : ∀ (u : B), ¬(nd b1 u))
     : ∀ (v : B), (sm v) → (v = b1) := by first | grind | (intro g0; have := hI3 b1; have := hI3 g0; have := fun a0 a1 => hI3 a0 a1 b1; have := fun a0 a1 => hI3 a0 a1 g0; have := hI4 b1; have := hI4 g0; grind)
 
-theorem S112_O3_6_0 {B D P M V O : Type}
+theorem S112_O3_7_0 {B D P M V O : Type}
     (sm : B → Prop)
     (nd : B → B → Prop)
     (b1 : B)
@@ -483,7 +2558,7 @@ theorem S112_O3_6_0 {B D P M V O : Type}
     (hI3 : ∀ (v : B), (sm v) → (∀ (u : B), (u ≠ v) → (nd u v)))
     : ∀ (u : B), (u ≠ b1) → (nd u b1) := by first | grind | (intro g0; have := hI3 b1; have := hI3 g0; have := fun a0 a1 => hI3 a0 a1 b1; have := fun a0 a1 => hI3 a0 a1 g0; grind)
 
-theorem S112_O3_7_0 {B D P M V O : Type}
+theorem S112_O3_8_0 {B D P M V O : Type}
     (sm : B → Prop)
     (nd : B → B → Prop)
     (b1 : B)
@@ -491,7 +2566,13 @@ theorem S112_O3_7_0 {B D P M V O : Type}
     (hG4 : ∀ (v : B), (sm v) → (∀ (u : B), (u ≠ v) → (nd u v)))
     : ∀ (u : B), (u ≠ b1) → (nd u b1) := by first | grind | (intro g0; have := hG4 b1; have := hG4 g0; have := fun a0 a1 => hG4 a0 a1 b1; have := fun a0 a1 => hG4 a0 a1 g0; grind)
 
-theorem S112_O4_9_0 {B D P M V O : Type}
+theorem S112_O3_10_0 {B D P M V O : Type}
+    (nd : B → B → Prop)
+    (b1 : B)
+    (hM4 : ∀ (u : B), (u ≠ b1) → (nd u b1))
+    : ∀ (u : B), (u ≠ b1) → (nd u b1) := by first | grind | (intro g0; have := hM4 b1; have := hM4 g0; grind)
+
+theorem S112_O4_11_0 {B D P M V O : Type}
     (sm : B → Prop)
     (nd : B → B → Prop)
     (b1 : B)
@@ -500,37 +2581,49 @@ theorem S112_O4_9_0 {B D P M V O : Type}
     (hI4 : ∀ (u : B), ¬(nd b1 u))
     : ∀ (u : B), (∀ (v : B), ¬(nd u v)) ↔ (u = b1) := by first | grind | (intro g0; have := hI3 b1; have := hI3 g0; have := fun a0 a1 => hI3 a0 a1 b1; have := fun a0 a1 => hI3 a0 a1 g0; have := hI4 b1; have := hI4 g0; grind)
 
-theorem S112_O5_11_0 {B D P M V O : Type}
+theorem S112_O5_13_0 {B D P M V O : Type}
     (un : B → Prop)
     (b1 : B)
     (hI1 : ∀ (u : B), (un u) ↔ (u = b1))
     : ∀ (u : B), (u ≠ b1) → ¬(un u) := by first | grind | (intro g0; have := hI1 b1; have := hI1 g0; grind)
 
-theorem S112_O6_13_0 {B D P M V O : Type}
+theorem S112_O5_15_0 {B D P M V O : Type}
+    (un : B → Prop)
+    (b1 : B)
+    (hM1 : ∀ (u : B), (un u) ↔ (u = b1))
+    : ∀ (u : B), (u ≠ b1) → ¬(un u) := by first | grind | (intro g0; have := hM1 b1; have := hM1 g0; grind)
+
+theorem S112_O6_16_0 {B D P M V O : Type}
     (pe : M → B → B → Prop)
     (b1 : B)
     (hI6 : ∀ (m : M) (u : B), ¬(pe m u b1))
     : ∀ (m : M) (u : B), ¬(pe m u b1) := by first | grind | (intro g0 g1; have := hI6 g0; have := fun a0 => hI6 a0 b1; have := fun a0 => hI6 a0 g1; grind)
 
-theorem S112_O6_14_0 {B D P M V O : Type}
+theorem S112_O6_17_0 {B D P M V O : Type}
     (pe : M → B → B → Prop)
     (b1 : B)
     (hG5 : ∀ (m : M) (u : B), ¬(pe m u b1))
     : ∀ (m : M) (u : B), ¬(pe m u b1) := by first | grind | (intro g0 g1; have := hG5 g0; have := fun a0 => hG5 a0 b1; have := fun a0 => hG5 a0 g1; grind)
 
-theorem S112_O6_15_0 {B D P M V O : Type}
+theorem S112_O6_18_0 {B D P M V O : Type}
     (pe : M → B → B → Prop)
     (b1 : B)
     (hF5 : ∀ (m : M) (u : B), ¬(pe m u b1))
     : ∀ (m : M) (u : B), ¬(pe m u b1) := by first | grind | (intro g0 g1; have := hF5 g0; have := fun a0 => hF5 a0 b1; have := fun a0 => hF5 a0 g1; grind)
 
-theorem S112_O7_17_0 {B D P M V O : Type}
+theorem S112_O6_20_0 {B D P M V O : Type}
+    (pe : M → B → B → Prop)
+    (b1 : B)
+    (hM2 : ∀ (m : M) (u : B), ¬(pe m u b1))
+    : ∀ (m : M) (u : B), ¬(pe m u b1) := by first | grind | (intro g0 g1; have := hM2 g0; have := fun a0 => hM2 a0 b1; have := fun a0 => hM2 a0 g1; grind)
+
+theorem S112_O7_21_0 {B D P M V O : Type}
     (fa : B → Prop)
     (b1 : B)
     (hF2 : ¬(fa b1))
     : ¬(fa b1) := by grind
 
-theorem S112_O7_18_0 {B D P M V O : Type}
+theorem S112_O7_22_0 {B D P M V O : Type}
     (rho2 : B → B → Prop)
     (sm : B → Prop)
     (fa : B → Prop)
@@ -539,7 +2632,13 @@ theorem S112_O7_18_0 {B D P M V O : Type}
     (hG9 : ∀ (v : B), (sm v) → (¬(fa v) ∧ (∀ (u : B), (rho2 v u) → (fa u))))
     : ¬(fa b1) := by grind
 
-theorem S112_O8_20_0 {B D P M V O : Type}
+theorem S112_O7_24_0 {B D P M V O : Type}
+    (fa : B → Prop)
+    (b1 : B)
+    (hM7 : ¬(fa b1))
+    : ¬(fa b1) := by grind
+
+theorem S112_O8_25_0 {B D P M V O : Type}
     (sm : B → Prop)
     (ho : B → Prop)
     (b1 : B)
@@ -547,7 +2646,13 @@ theorem S112_O8_20_0 {B D P M V O : Type}
     (hG7 : ∀ (v : B), (sm v) → ¬(ho v))
     : ¬(ho b1) := by grind
 
-theorem S112_O9_22_0 {B D P M V O : Type}
+theorem S112_O8_27_0 {B D P M V O : Type}
+    (ho : B → Prop)
+    (b1 : B)
+    (hM5 : ¬(ho b1))
+    : ¬(ho b1) := by grind
+
+theorem S112_O9_28_0 {B D P M V O : Type}
     (sm : B → Prop)
     (ea : B → Prop)
     (df : B → Prop)
@@ -558,6 +2663,92 @@ theorem S112_O9_22_0 {B D P M V O : Type}
     (hG2 : sm b1)
     (hG8 : ∀ (v : B), (sm v) → ¬(ea v))
     : ¬(ea b1) ∧ ¬(df b1) ∧ (∀ (u : B), ¬(ab u b1)) := by first | grind | (have := hG10 b1; have := fun a0 a1 => hG10 a0 a1 b1; have := hG11 b1; have := hG8 b1; grind)
+
+theorem S113_T1_0_0 {B D P M V O : Type}
+    (rfs : O → Prop)
+    (krt : O)
+    (sw : O)
+    (hC14 : rfs sw)
+    (hC7 : rfs krt)
+    : (rfs krt) ∧ (rfs sw) := by grind
+
+theorem S113_T1_1_0 {B D P M V O : Type}
+    (rfs : O → Prop)
+    (krt : O)
+    (sw : O)
+    (hC15 : rfs sw)
+    (hC8 : rfs krt)
+    : (rfs krt) ∧ (rfs sw) := by grind
+
+theorem S113_T1_2_0 {B D P M V O : Type}
+    (rfs : O → Prop)
+    (krt : O)
+    (sw : O)
+    (hC16 : rfs sw)
+    (hC9 : rfs krt)
+    : (rfs krt) ∧ (rfs sw) := by grind
+
+theorem S113_T2_3_0 {B D P M V O : Type}
+    (flq : O)
+    (alf : O)
+    (sbhf : O)
+    (hC5 : (flq = sbhf) ∧ (alf ≠ sbhf))
+    : flq = sbhf := by grind
+
+theorem S113_T2_4_0 {B D P M V O : Type}
+    (flq : O)
+    (alf : O)
+    (sbhf : O)
+    (hC6 : (flq = sbhf) ∧ (alf ≠ sbhf))
+    : flq = sbhf := by grind
+
+theorem S114_T1_0_0 {B D P M V O : Type}
+    (syt : B → Prop)
+    (ws : B)
+    (hC9 : syt ws)
+    : syt ws := by grind
+
+theorem S114_T1_1_0 {B D P M V O : Type}
+    (syt : B → Prop)
+    (ws : B)
+    (hC11 : syt ws)
+    : syt ws := by grind
+
+theorem S114_T1_2_0 {B D P M V O : Type}
+    (syt : B → Prop)
+    (ws : B)
+    (hC13 : syt ws)
+    : syt ws := by grind
+
+theorem S114_T1_3_0 {B D P M V O : Type}
+    (syt : B → Prop)
+    (ws : B)
+    (hC14 : syt ws)
+    : syt ws := by grind
+
+theorem S114_T2_4_0 {B D P M V O : Type}
+    (syt : B → Prop)
+    (khn : B → Prop)
+    (ws : B)
+    (hC10 : khn ws)
+    (hC9 : syt ws)
+    : (syt ws) ∧ (khn ws) := by grind
+
+theorem S114_T2_5_0 {B D P M V O : Type}
+    (syt : B → Prop)
+    (khn : B → Prop)
+    (ws : B)
+    (hC11 : syt ws)
+    (hC12 : khn ws)
+    : (syt ws) ∧ (khn ws) := by grind
+
+theorem S114_T2_6_0 {B D P M V O : Type}
+    (syt : B → Prop)
+    (khn : B → Prop)
+    (ws : B)
+    (hC14 : syt ws)
+    (hC16 : khn ws)
+    : (syt ws) ∧ (khn ws) := by grind
 
 #print axioms S1_K1_0_0
 #print axioms S1_K1_0_1
@@ -585,34 +2776,300 @@ theorem S112_O9_22_0 {B D P M V O : Type}
 #print axioms S1_K11_26_0
 #print axioms S1_K12_27_0
 #print axioms S1_K12_29_0
+#print axioms S78_T1_0_0
+#print axioms S78_T1_1_0
+#print axioms S78_T2_2_0
+#print axioms S79_T1_0_0
+#print axioms S79_T2_1_0
+#print axioms S79_T2_2_0
+#print axioms S80_T1_0_0
+#print axioms S80_T1_1_0
+#print axioms S80_T2_2_0
+#print axioms S80_T2_3_0
+#print axioms S81_T1_0_0
+#print axioms S81_T1_1_0
+#print axioms S81_T1_2_0
+#print axioms S81_T1_3_0
+#print axioms S81_T2_4_0
+#print axioms S82_T1_0_0
+#print axioms S82_T1_1_0
+#print axioms S82_T2_2_0
+#print axioms S83_T1_0_0
+#print axioms S84_T1_0_0
+#print axioms S84_T2_1_0
+#print axioms S84_T2_2_0
+#print axioms S84_T2_3_0
+#print axioms S84_T2_4_0
+#print axioms S85_T1_0_0
+#print axioms S85_T1_1_0
+#print axioms S85_T2_2_0
+#print axioms S85_T2_3_0
+#print axioms S86_T1_0_0
+#print axioms S86_T1_1_0
+#print axioms S86_T2_2_0
+#print axioms S86_T2_3_0
+#print axioms S86_T2_4_0
+#print axioms S87_T1_0_0
+#print axioms S87_T1_1_0
+#print axioms S87_T2_2_0
+#print axioms S87_T2_3_0
+#print axioms S88_T1_0_0
+#print axioms S88_T1_1_0
+#print axioms S88_T1_2_0
+#print axioms S88_T2_3_0
+#print axioms S88_T2_4_0
+#print axioms S89_T1_0_0
+#print axioms S89_T1_1_0
+#print axioms S89_T1_2_0
+#print axioms S89_T2_3_0
+#print axioms S89_T2_4_0
+#print axioms S89_T2_5_0
+#print axioms S89_T2_6_0
+#print axioms S90_T1_0_0
+#print axioms S90_T1_1_0
+#print axioms S90_T2_2_0
+#print axioms S90_T2_3_0
+#print axioms S90_T2_4_0
+#print axioms S90_T2_5_0
+#print axioms S91_T1_0_0
+#print axioms S91_T1_1_0
+#print axioms S91_T1_2_0
+#print axioms S91_T1_3_0
+#print axioms S91_T2_4_0
+#print axioms S91_T2_5_0
+#print axioms S91_T2_6_0
+#print axioms S91_T2_7_0
+#print axioms S92_T1_0_0
+#print axioms S92_T1_1_0
+#print axioms S92_T1_2_0
+#print axioms S92_T1_3_0
+#print axioms S92_T2_4_0
+#print axioms S92_T2_5_0
+#print axioms S92_T2_6_0
+#print axioms S92_T2_7_0
+#print axioms S93_T1_0_0
+#print axioms S93_T1_1_0
+#print axioms S93_T1_2_0
+#print axioms S93_T1_3_0
+#print axioms S93_T2_4_0
+#print axioms S93_T2_5_0
+#print axioms S93_T2_6_0
+#print axioms S93_T2_7_0
+#print axioms S94_T1_0_0
+#print axioms S94_T1_1_0
+#print axioms S94_T1_2_0
+#print axioms S94_T1_3_0
+#print axioms S94_T2_4_0
+#print axioms S94_T2_5_0
+#print axioms S94_T2_6_0
+#print axioms S94_T2_7_0
+#print axioms S95_T1_0_0
+#print axioms S95_T1_1_0
+#print axioms S95_T1_2_0
+#print axioms S95_T1_3_0
+#print axioms S95_T2_4_0
+#print axioms S95_T2_5_0
+#print axioms S95_T2_6_0
+#print axioms S96_T1_0_0
+#print axioms S96_T1_1_0
+#print axioms S96_T1_2_0
+#print axioms S96_T1_3_0
+#print axioms S96_T2_4_0
+#print axioms S96_T2_5_0
+#print axioms S96_T2_6_0
+#print axioms S96_T2_7_0
+#print axioms S97_T1_0_0
+#print axioms S97_T1_1_0
+#print axioms S97_T2_2_0
+#print axioms S97_T2_3_0
+#print axioms S97_T2_4_0
+#print axioms S98_T1_0_0
+#print axioms S98_T1_1_0
+#print axioms S98_T1_2_0
+#print axioms S98_T1_3_0
+#print axioms S98_T2_4_0
+#print axioms S98_T2_5_0
+#print axioms S98_T2_6_0
+#print axioms S99_T1_0_0
+#print axioms S99_T1_1_0
+#print axioms S99_T1_2_0
+#print axioms S99_T1_3_0
+#print axioms S99_T2_4_0
+#print axioms S99_T2_5_0
+#print axioms S99_T2_6_0
+#print axioms S99_T2_7_0
+#print axioms S100_T1_0_0
+#print axioms S100_T1_1_0
+#print axioms S100_T1_2_0
+#print axioms S100_T1_3_0
+#print axioms S100_T2_4_0
+#print axioms S100_T2_5_0
+#print axioms S100_T2_6_0
+#print axioms S100_T2_7_0
+#print axioms S101_T1_0_0
+#print axioms S101_T1_1_0
+#print axioms S101_T1_2_0
+#print axioms S101_T1_3_0
+#print axioms S101_T4_4_0
+#print axioms S101_T4_5_0
+#print axioms S101_T4_6_0
+#print axioms S101_T2_7_0
+#print axioms S101_T2_8_0
+#print axioms S101_T2_9_0
+#print axioms S101_T3_10_0
+#print axioms S101_T3_11_0
+#print axioms S101_T3_12_0
+#print axioms S102_T1_0_0
+#print axioms S102_T1_1_0
+#print axioms S102_T1_2_0
+#print axioms S102_T2_3_0
+#print axioms S102_T2_4_0
 #print axioms S103_T1_0_0
-#print axioms S103_T2_1_0
+#print axioms S103_T1_1_0
+#print axioms S103_T1_2_0
+#print axioms S103_T1_3_0
+#print axioms S103_T2_4_0
+#print axioms S104_T1_0_0
+#print axioms S104_T1_1_0
+#print axioms S104_T1_2_0
+#print axioms S104_T1_3_0
+#print axioms S104_T2_4_0
+#print axioms S104_T2_5_0
+#print axioms S104_T2_6_0
+#print axioms S104_T3_7_0
+#print axioms S104_T4_8_0
+#print axioms S104_T4_9_0
+#print axioms S104_T5_10_0
+#print axioms S104_T5_11_0
+#print axioms S104_T5_12_0
+#print axioms S104_T6_13_0
+#print axioms S104_T6_14_0
+#print axioms S104_T6_15_0
+#print axioms S104_T7_16_0
+#print axioms S104_T7_17_0
+#print axioms S104_T7_18_0
+#print axioms S104_T7_19_0
+#print axioms S104_T8_20_0
+#print axioms S105_T1_0_0
+#print axioms S105_T1_1_0
+#print axioms S105_T1_2_0
+#print axioms S105_T1_3_0
+#print axioms S105_T2_4_0
+#print axioms S105_T2_5_0
+#print axioms S105_T2_6_0
+#print axioms S106_T1_0_0
+#print axioms S106_T1_1_0
+#print axioms S106_T1_2_0
+#print axioms S106_T1_3_0
+#print axioms S106_T2_4_0
+#print axioms S106_T2_5_0
+#print axioms S106_T3_6_0
+#print axioms S106_T4_7_0
+#print axioms S106_T5_8_0
+#print axioms S106_T6_9_0
+#print axioms S106_T6_10_0
+#print axioms S107_T1_0_0
+#print axioms S107_T1_1_0
+#print axioms S107_T1_2_0
+#print axioms S107_T1_3_0
+#print axioms S107_T2_4_0
+#print axioms S107_T2_5_0
+#print axioms S107_T3_6_0
+#print axioms S107_T3_7_0
+#print axioms S107_T4_8_0
+#print axioms S107_T4_9_0
+#print axioms S107_T5_10_0
+#print axioms S108_T1_0_0
+#print axioms S108_T1_1_0
+#print axioms S108_T1_2_0
+#print axioms S108_T1_3_0
+#print axioms S108_T2_4_0
+#print axioms S108_T2_5_0
+#print axioms S108_T3_6_0
+#print axioms S108_T3_7_0
+#print axioms S108_T4_8_0
+#print axioms S108_T4_9_0
+#print axioms S108_T4_10_0
+#print axioms S108_T5_11_0
+#print axioms S108_T5_12_0
+#print axioms S108_T5_13_0
+#print axioms S108_T5_14_0
+#print axioms S108_T6_15_0
+#print axioms S108_T7_16_0
+#print axioms S108_T8_17_0
+#print axioms S108_T9_18_0
 #print axioms S109_L1_0_0
 #print axioms S109_L1_1_0
 #print axioms S109_L1_1_1
-#print axioms S109_L2_2_0
+#print axioms S109_L1_2_0
 #print axioms S109_L2_3_0
-#print axioms S109_L3_4_0
-#print axioms S109_L3_5_0
-#print axioms S109_L3_5_1
-#print axioms S109_L4_6_0
-#print axioms S109_L4_7_0
-#print axioms S109_L4_7_1
-#print axioms S109_L5_8_0
-#print axioms S109_L6_10_0
-#print axioms S109_L6_11_0
+#print axioms S109_L2_4_0
+#print axioms S109_L2_5_0
+#print axioms S109_L3_6_0
+#print axioms S109_L3_7_0
+#print axioms S109_L3_7_1
+#print axioms S109_L3_8_0
+#print axioms S109_L4_9_0
+#print axioms S109_L4_10_0
+#print axioms S109_L4_10_1
+#print axioms S109_L4_11_0
+#print axioms S109_L5_12_0
+#print axioms S109_L6_14_0
+#print axioms S109_L6_15_0
+#print axioms S110_T1_0_0
+#print axioms S110_T1_1_0
+#print axioms S110_T1_2_0
+#print axioms S110_T1_3_0
+#print axioms S110_T2_4_0
+#print axioms S110_T2_5_0
+#print axioms S110_T2_6_0
+#print axioms S110_T2_7_0
+#print axioms S110_T3_8_0
+#print axioms S110_T3_9_0
+#print axioms S110_T3_10_0
+#print axioms S110_T4_11_0
+#print axioms S110_T5_12_0
+#print axioms S111_T1_0_0
+#print axioms S111_T1_1_0
+#print axioms S111_T1_2_0
+#print axioms S111_T2_3_0
+#print axioms S111_T2_4_0
+#print axioms S111_T2_5_0
+#print axioms S111_T2_6_0
+#print axioms S111_T3_7_0
+#print axioms S111_T3_8_0
+#print axioms S111_T4_9_0
+#print axioms S111_T4_10_0
 #print axioms S112_O1_0_0
 #print axioms S112_O1_1_0
 #print axioms S112_O1_2_0
-#print axioms S112_O2_4_0
-#print axioms S112_O3_6_0
+#print axioms S112_O1_4_0
+#print axioms S112_O2_5_0
 #print axioms S112_O3_7_0
-#print axioms S112_O4_9_0
-#print axioms S112_O5_11_0
-#print axioms S112_O6_13_0
-#print axioms S112_O6_14_0
-#print axioms S112_O6_15_0
-#print axioms S112_O7_17_0
-#print axioms S112_O7_18_0
-#print axioms S112_O8_20_0
-#print axioms S112_O9_22_0
+#print axioms S112_O3_8_0
+#print axioms S112_O3_10_0
+#print axioms S112_O4_11_0
+#print axioms S112_O5_13_0
+#print axioms S112_O5_15_0
+#print axioms S112_O6_16_0
+#print axioms S112_O6_17_0
+#print axioms S112_O6_18_0
+#print axioms S112_O6_20_0
+#print axioms S112_O7_21_0
+#print axioms S112_O7_22_0
+#print axioms S112_O7_24_0
+#print axioms S112_O8_25_0
+#print axioms S112_O8_27_0
+#print axioms S112_O9_28_0
+#print axioms S113_T1_0_0
+#print axioms S113_T1_1_0
+#print axioms S113_T1_2_0
+#print axioms S113_T2_3_0
+#print axioms S113_T2_4_0
+#print axioms S114_T1_0_0
+#print axioms S114_T1_1_0
+#print axioms S114_T1_2_0
+#print axioms S114_T1_3_0
+#print axioms S114_T2_4_0
+#print axioms S114_T2_5_0
+#print axioms S114_T2_6_0

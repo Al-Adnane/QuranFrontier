@@ -39,6 +39,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from research.cqrf.core import (fawasil, mutashabih, naskh_audit, tawjih, usul_signals,
                                 waqf, waqf_marks, waqf_tiers)
+from research.cqrf.core import content_evidence
 from research.cqrf.core.classical_sources import QIRAAT_READERS
 from research.cqrf.core.fetch_verse import evidence_from_fetch, fetch_verse
 
@@ -374,7 +375,7 @@ def _confirmed_classical() -> Dict[str, Dict[str, List[str]]]:
     if not CLASSICAL.is_file():
         return out
     for r in json.loads(CLASSICAL.read_text("utf-8"))["records"]:
-        if r["family"] not in ("wujuh", "amthal"):
+        if r["family"] not in ("wujuh", "amthal", "qisas"):
             continue
         note = (r["citations"][0].get("note") or "") if r.get("citations") else ""
         if "confirmed against the quoted text" in note and "not confirmed" not in note:
@@ -449,12 +450,9 @@ def naskh_literature(surah: int, ayah: int) -> Dict[str, Any]:
 
 APP_STORE = Path(__file__).resolve().parents[2] / "data" / "tafsir_app"
 #: the per-verse tafsir.app works, by the discipline each is read for (core/tafsir_app)
+#: works whose whole subject is the discipline: holding the passage is the evidence
 _APP_DISCIPLINE = {
     "nathm-aldurar": ("munasabat", "al-Biqāʿī, Naẓm al-Durar"),
-    "kashaf": ("balagha", "al-Zamakhsharī, al-Kashshāf"),
-    "albaydawee": ("balagha", "al-Bayḍāwī, Anwār al-Tanzīl"),
-    "qurtubi": ("ahkam", "al-Qurṭubī, al-Jāmiʿ li-Aḥkām al-Qurʾān"),
-    "tabari": ("tafsir_mathur", "al-Ṭabarī, Jāmiʿ al-Bayān"),
     "alrazi": ("tafsir_ray", "al-Rāzī, Mafātīḥ al-Ghayb"),
 }
 
@@ -517,23 +515,26 @@ def evidence(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str, str
         ev.setdefault("adab_tilawah", "tanzil/quran_data.js — Sajda rows")
     if surah in _sura_fadael():
         ev.setdefault("fadail", "quran_tafsircenter.db · surah_content.surahFadael (surah-level)")
-    # The project's own discipline → representative work mapping (fetch_verse._DISC_SLUG),
-    # evaluated on the local app store instead of the network.
-    if v in _app_verses("alrazi", surah):
-        ev.setdefault("aqadi", "al-Rāzī, Mafātīḥ al-Ghayb (tafsir.app store)")
-        ev.setdefault("jadal", "al-Rāzī, Mafātīḥ al-Ghayb (tafsir.app store)")
-    if v in _app_verses("qurtubi", surah):
-        for disc in ("amm_khass", "mantuk_mafhum", "mujmal_mubayyan"):
-            ev.setdefault(disc, "al-Qurṭubī, al-Jāmiʿ li-Aḥkām al-Qurʾān (tafsir.app store)")
-    if v in _app_verses("tabari", surah):
-        ev.setdefault("qisas", "al-Ṭabarī, Jāmiʿ al-Bayān (tafsir.app store)")
+    # General works: the passage must use the subject's own terms (content_evidence).
+    for disc in content_evidence.SOURCES:
+        hit = content_evidence.evidence(disc, surah, ayah)
+        if hit:
+            ev.setdefault(disc, hit)
+    for field in ("maani", "bayan", "badi"):
+        if field in ev:
+            ev.setdefault("balagha", ev[field])
+        ev.pop(field, None)  # carried per field in the layers block
+    qisas = _confirmed_classical().get("qisas", {})
+    if v in qisas:
+        ev["qisas"] = "classical corpus · qisas (quotation-confirmed)"
 
     # New-source evidence (alqurancloud, spa5k, tanzil, asbab, heq) is network data:
     # opt-in only, so an offline build stays deterministic. The agentic runner passes
     # fetch_ext=True.
     if fetch_ext:
         for disc, source in evidence_from_fetch(surah, ayah).items():
-            ev.setdefault(disc, source)
+            if disc not in content_evidence.GATED:
+                ev.setdefault(disc, source)
 
     return ev
 
@@ -583,6 +584,28 @@ def _safe_call(fn, *args, default=None, **kwargs):
         return fn(*args, **kwargs)
     except Exception:
         return default
+
+
+#: layers whose subject the general commentaries name in their own words (content_evidence)
+_BY_DISCIPLINE = {"Tafsīr ʿAqadī / Kalāmī": "aqadi", "Jadal wa Barāhīn": "jadal",
+                  "ʿĀmm / Khāṣṣ": "amm_khass", "Manṭūq / Mafhūm": "mantuk_mafhum"}
+
+
+@lru_cache(maxsize=1)
+def _layer_sources() -> Dict[str, Dict[str, str]]:
+    """Built by tools/build_layer_sources.py; a missing file leaves those layers unmodelled."""
+    f = Path(__file__).resolve().parents[1] / "data" / "layer_sources.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+
+
+def sourced(surah: int, ayah: int) -> Dict[str, str]:
+    """layer name -> the source that addresses that subject at this verse."""
+    v = f"{surah}:{ayah}"
+    out = {name: hits[v] for name, hits in _layer_sources().items() if v in hits}
+    for name, disc in _BY_DISCIPLINE.items():
+        if e := content_evidence.evidence(disc, surah, ayah):
+            out[name] = e
+    return out
 
 
 def layers_block(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str, Any]:
@@ -642,6 +665,9 @@ def layers_block(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str,
         "waqfTiers": waqf_tier_rows,
         "divisions": divisions,
         "qiraatFeatures": _safe_call(qiraat_features, surah, ayah, default={}),
+        "balaghaTerms": {f: e for f in ("maani", "bayan", "badi")
+                         if (e := content_evidence.evidence(f, surah, ayah))},
+        "sourced": sourced(surah, ayah),
         "mutashabihLafzi": {
             "pairs": [{"with": p["b"] if p["a"] == v else p["a"], "ratio": p["ratio"],
                        "types": sorted({d["type"] for d in p["differences"]})}

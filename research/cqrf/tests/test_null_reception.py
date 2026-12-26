@@ -144,7 +144,9 @@ def test_reception_discriminates_on_the_corpus(doc):
     # waqf (265 verses), rasm (279), mutashabih_lafz (30), wujuh (1) — and asbab rises
     # from 89 to 94 through ayah_content_nozool and the static asbāb dataset.
     assert set(s["discriminatingDisciplines"]) == {
-        "asbab", "nasikh", "amthal", "waqf", "rasm", "mutashabih_lafz", "wujuh"}
+        "asbab", "nasikh", "amthal", "waqf", "rasm", "mutashabih_lafz", "wujuh",
+        # 2026-12-26: these now need the passage to use the subject's terms, so they vary
+        "amm_khass", "aqadi", "jadal", "mujmal_mubayyan", "mantuk_mafhum"}
     assert s["discriminatingDisciplines"]["asbab"] == 94
     assert s["discriminatingDisciplines"]["nasikh"] == 35
     # and where coverage is in fact uniform, the report says so rather than claiming signal

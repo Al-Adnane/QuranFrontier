@@ -15,7 +15,7 @@ without the Tafsir Center database.
 |---|---|---|---|
 | 1 | Tajwīd | Tajwīd | covered |
 | 2 | Qirāʾāt & Aḥruf | Aḥruf Sabʿah wa Qirāʾāt | declared_only (measured from qirāʾāt store) |
-| 3 | Waqf wa Ibtidāʾ | Waqf wa al-Ibtidāʾ | partial (al-Sarrāj's tiers 3,739 verses; printed marks 2,637; 2,833 with either pause statements or marks in the verse records; corrected 2026-12-24) |
+| 3 | Waqf wa Ibtidāʾ | Waqf wa al-Ibtidāʾ | partial (al-Sarrāj's tiers 3,739 verses; printed marks 2,637; 4,203 with either pause statements or marks in the verse records; corrected 2026-12-26) |
 | 4 | Rasm & Ḍabṭ | Rasm al-Muṣḥaf; Ḍabṭ wa al-Shakl | absent |
 | 5 | Fawāṣil & Ruʾūs al-Āyāt | ʿIlm al-Fawāṣil | partial (verse endings for 6,236 verses; corrected 2026-12-24) |
 | 6 | Ṣarf & Ishtiqāq | Ishtiqāq wa Ṣarf | covered |

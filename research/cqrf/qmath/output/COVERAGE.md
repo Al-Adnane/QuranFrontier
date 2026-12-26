@@ -8,54 +8,54 @@ Claims entered by hand for individual suras are not included.
 
 | # | Layer | attested | structural | source silent | unmodeled | base | not representable |
 |---|---|---|---|---|---|---|---|
-| 1 | Kayfiyyat al-Waḥy | 0 | 0 | 0 | 6236 | 0 | 0 |
+| 1 | Kayfiyyat al-Waḥy | 16 | 0 | 0 | 6220 | 0 | 0 |
 | 2 | Asbāb al-Nuzūl | 279 | 0 | 5957 | 0 | 0 | 0 |
 | 3 | Makkī wa Madanī | 6236 | 0 | 0 | 0 | 0 | 0 |
-| 4 | Awāʾil wa Awākhir al-Nuzūl | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 5 | Ḥaḍarī wa Safarī / Laylī wa Nahārī | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 6 | Tārīkh al-Jamʿ wa al-Tadwīn | 0 | 0 | 0 | 6236 | 0 | 0 |
+| 4 | Awāʾil wa Awākhir al-Nuzūl | 36 | 0 | 0 | 6200 | 0 | 0 |
+| 5 | Ḥaḍarī wa Safarī / Laylī wa Nahārī | 36 | 0 | 0 | 6200 | 0 | 0 |
+| 6 | Tārīkh al-Jamʿ wa al-Tadwīn | 7 | 0 | 0 | 6229 | 0 | 0 |
 | 7 | Aḥruf Sabʿah wa Qirāʾāt | 0 | 0 | 0 | 0 | 6236 | 0 |
-| 8 | Shawādhdh al-Qirāʾāt | 0 | 0 | 0 | 6236 | 0 | 0 |
+| 8 | Shawādhdh al-Qirāʾāt | 68 | 0 | 0 | 6168 | 0 | 0 |
 | 9 | Tajwīd | 0 | 6219 | 0 | 17 | 0 | 0 |
 | 10 | Waqf wa al-Ibtidāʾ | 0 | 4203 | 0 | 2033 | 0 | 0 |
-| 11 | Imālah, Tashīl, Naql | 0 | 0 | 0 | 6236 | 0 | 0 |
+| 11 | Imālah, Tashīl, Naql | 0 | 5027 | 0 | 1209 | 0 | 0 |
 | 12 | Sanad wa Ijāzah | 0 | 0 | 0 | 0 | 0 | 6236 |
 | 13 | Rasm al-Muṣḥaf | 0 | 5415 | 0 | 821 | 0 | 0 |
 | 14 | Ḍabṭ wa al-Shakl | 0 | 6216 | 0 | 20 | 0 | 0 |
 | 15 | ʿIlm al-Fawāṣil | 0 | 6236 | 0 | 0 | 0 | 0 |
 | 16 | Takhzīb: Juzʾ, Ḥizb, Rubʿ, Rukūʿ | 0 | 6236 | 0 | 0 | 0 | 0 |
 | 17 | Mufradāt wa Gharīb al-Qurʾān | 6236 | 0 | 0 | 0 | 0 | 0 |
-| 18 | Muʿarrab / Dakhīl | 0 | 0 | 0 | 6236 | 0 | 0 |
+| 18 | Muʿarrab / Dakhīl | 12 | 0 | 0 | 6224 | 0 | 0 |
 | 19 | Ishtiqāq wa Ṣarf | 0 | 6236 | 0 | 0 | 0 | 0 |
 | 20 | Naḥw wa Iʿrāb | 0 | 6236 | 0 | 0 | 0 | 0 |
 | 21 | Wujūh wa al-Naẓāʾir | 51 | 0 | 0 | 6185 | 0 | 0 |
-| 22 | ʿIlm al-Maʿānī | 6236 | 0 | 0 | 0 | 0 | 0 |
-| 23 | ʿIlm al-Bayān | 6236 | 0 | 0 | 0 | 0 | 0 |
-| 24 | ʿIlm al-Badīʿ | 6236 | 0 | 0 | 0 | 0 | 0 |
+| 22 | ʿIlm al-Maʿānī | 614 | 0 | 0 | 5622 | 0 | 0 |
+| 23 | ʿIlm al-Bayān | 900 | 0 | 0 | 5336 | 0 | 0 |
+| 24 | ʿIlm al-Badīʿ | 121 | 0 | 0 | 6115 | 0 | 0 |
 | 25 | ʿIlm al-Munāsabāt | 6236 | 0 | 0 | 0 | 0 | 0 |
 | 26 | Naẓm al-Durar / Ring Composition | 0 | 0 | 0 | 6236 | 0 | 0 |
 | 27 | Amthāl al-Qurʾān | 1 | 0 | 0 | 6235 | 0 | 0 |
-| 28 | Aqsām al-Qurʾān | 0 | 0 | 0 | 6236 | 0 | 0 |
+| 28 | Aqsām al-Qurʾān | 45 | 0 | 0 | 6191 | 0 | 0 |
 | 29 | Wujūh al-Iʿjāz | 0 | 0 | 0 | 0 | 0 | 6236 |
-| 30 | Tafsīr bi-l-Maʾthūr | 6236 | 0 | 0 | 0 | 0 | 0 |
+| 30 | Tafsīr bi-l-Maʾthūr | 5471 | 0 | 0 | 765 | 0 | 0 |
 | 31 | Tafsīr bi-l-Dirāyah / al-Raʾy | 6236 | 0 | 0 | 0 | 0 | 0 |
 | 32 | Tawjīh al-Qirāʾāt | 1394 | 0 | 0 | 4842 | 0 | 0 |
-| 33 | Dafʿ Īhām al-Ikhtilāf | 0 | 0 | 0 | 6236 | 0 | 0 |
+| 33 | Dafʿ Īhām al-Ikhtilāf | 99 | 0 | 0 | 6137 | 0 | 0 |
 | 34 | Tafsīr Mawḍūʿī | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 35 | Isrāʾīliyyāt Analysis | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 36 | Tafsīr ʿAqadī / Kalāmī | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 37 | Jadal wa Barāhīn | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 38 | Tafsīr Ishārī | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 39 | Tafsīr Adabī Ijtimāʿī | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 40 | Āyāt al-Aḥkām | 6232 | 0 | 0 | 4 | 0 | 0 |
+| 35 | Isrāʾīliyyāt Analysis | 22 | 0 | 0 | 6214 | 0 | 0 |
+| 36 | Tafsīr ʿAqadī / Kalāmī | 1699 | 0 | 0 | 4537 | 0 | 0 |
+| 37 | Jadal wa Barāhīn | 3423 | 0 | 0 | 2813 | 0 | 0 |
+| 38 | Tafsīr Ishārī | 1891 | 0 | 0 | 4345 | 0 | 0 |
+| 39 | Tafsīr Adabī Ijtimāʿī | 6236 | 0 | 0 | 0 | 0 | 0 |
+| 40 | Āyāt al-Aḥkām | 1272 | 0 | 0 | 4964 | 0 | 0 |
 | 41 | Nāsikh wa al-Mansūkh | 201 | 0 | 0 | 6035 | 0 | 0 |
-| 42 | Muḥkam / Mutashābih | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 43 | ʿĀmm / Khāṣṣ | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 44 | Muṭlaq / Muqayyad | 0 | 0 | 0 | 6236 | 0 | 0 |
-| 45 | Manṭūq / Mafhūm | 0 | 0 | 0 | 6236 | 0 | 0 |
+| 42 | Muḥkam / Mutashābih | 50 | 0 | 0 | 6186 | 0 | 0 |
+| 43 | ʿĀmm / Khāṣṣ | 442 | 0 | 0 | 5794 | 0 | 0 |
+| 44 | Muṭlaq / Muqayyad | 11 | 0 | 0 | 6225 | 0 | 0 |
+| 45 | Manṭūq / Mafhūm | 6 | 0 | 0 | 6230 | 0 | 0 |
 | 46 | Maqāṣid al-Qurʾān | 0 | 0 | 0 | 0 | 0 | 6236 |
 | 47 | Maqāṣid al-Sharīʿah | 0 | 0 | 0 | 0 | 0 | 6236 |
-| 48 | Qaṣaṣ al-Qurʾān | 6236 | 0 | 0 | 0 | 0 | 0 |
+| 48 | Qaṣaṣ al-Qurʾān | 0 | 0 | 0 | 6236 | 0 | 0 |
 | 49 | Al-Kawniyyāt wa al-Āfāq | 0 | 0 | 0 | 0 | 0 | 6236 |
 | 50 | Al-Samʿiyyāt / al-Ghayb | 0 | 0 | 0 | 0 | 0 | 6236 |
 | 51 | Khuṣūṣiyyat al-Khiṭāb | 0 | 0 | 0 | 0 | 0 | 6236 |

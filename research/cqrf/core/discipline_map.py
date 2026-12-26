@@ -49,25 +49,25 @@ BUCKETS = (COVERED, PARTIAL, DECLARED_ONLY, ABSENT, NOT_REPRESENTABLE)
 # (layer, sub-discipline, schema key or None, bucket, note)
 TAXONOMY: List[Dict[str, Any]] = [
     # ---- L1 Epistemic and historical -------------------------------------
-    {"layer": 1, "name": "Kayfiyyat al-Waḥy", "key": None, "bucket": ABSENT,
-     "note": "modes of revelation; evidence is ḥadīth, not commentary — closable via a ḥadīth store"},
+    {"layer": 1, "name": "Kayfiyyat al-Waḥy", "key": None, "bucket": PARTIAL,
+     "note": "al-Itqān, chapter 16: verses the chapter quotes"},
     {"layer": 1, "name": "Asbāb al-Nuzūl", "key": "asbab", "bucket": COVERED,
      "note": "al-Wāḥidī, verbatim with locators"},
     {"layer": 1, "name": "Makkī wa Madanī", "key": "makki_madani", "bucket": PARTIAL,
      "note": "tanzil/quran_data.js gives the type of every surah; the ḥadīth-based classification of 18 disputed surahs is not modelled"},
-    {"layer": 1, "name": "Awāʾil wa Awākhir al-Nuzūl", "key": None, "bucket": ABSENT,
-     "note": "first/last revealed; a ḥadīth matter"},
-    {"layer": 1, "name": "Ḥaḍarī wa Safarī / Laylī wa Nahārī", "key": None, "bucket": ABSENT,
-     "note": "circumstance of revelation; a ḥadīth matter"},
-    {"layer": 1, "name": "Tārīkh al-Jamʿ wa al-Tadwīn", "key": None, "bucket": ABSENT,
-     "note": "compilation history; historical source, not per-verse"},
+    {"layer": 1, "name": "Awāʾil wa Awākhir al-Nuzūl", "key": None, "bucket": PARTIAL,
+     "note": "al-Itqān, chapters 7-8: verses the chapters quote"},
+    {"layer": 1, "name": "Ḥaḍarī wa Safarī / Laylī wa Nahārī", "key": None, "bucket": PARTIAL,
+     "note": "al-Itqān, chapters 2-3: verses the chapters quote"},
+    {"layer": 1, "name": "Tārīkh al-Jamʿ wa al-Tadwīn", "key": None, "bucket": PARTIAL,
+     "note": "al-Itqān, chapter 18: verses the chapter quotes"},
     # ---- L2 Oral transmission and performance ---------------------------
     {"layer": 2, "name": "Aḥruf Sabʿah wa Qirāʾāt", "key": "qiraat", "bucket": DECLARED_ONLY,
      "measuredElsewhere": "qiraat_store",
      "note": "247 verses carry variant data in data/corpus/qiraat_variants_selected.json; "
              "the reception layer cannot see it, so this map reads the store directly"},
-    {"layer": 2, "name": "Shawādhdh al-Qirāʾāt", "key": None, "bucket": ABSENT,
-     "note": "anomalous readings; no source held"},
+    {"layer": 2, "name": "Shawādhdh al-Qirāʾāt", "key": None, "bucket": PARTIAL,
+     "note": "al-Kashshāf and al-Qurṭubī where they name an anomalous reading or codex"},
     {"layer": 2, "name": "Tajwīd", "key": "tajwid", "bucket": COVERED,
      "note": "ayah_content_tajweed, 6,236/6,236 — tafsircenter (CC BY 4.0)"},
     # The waqf and fawāṣil buckets below are out of date: evidence is on file
@@ -91,8 +91,8 @@ TAXONOMY: List[Dict[str, Any]] = [
     # ---- L4 Linguistic ---------------------------------------------------
     {"layer": 4, "name": "Mufradāt wa Gharīb al-Qurʾān", "key": "gharib", "bucket": COVERED,
      "note": "Ibn Qutaybah, verbatim"},
-    {"layer": 4, "name": "Muʿarrab / Dakhīl", "key": None, "bucket": ABSENT,
-     "note": "loanwords; classical monographs (al-Suyūṭī's al-Muhadhdhab) needed"},
+    {"layer": 4, "name": "Muʿarrab / Dakhīl", "key": None, "bucket": PARTIAL,
+     "note": "al-Itqān, chapter 38: verses the chapter quotes"},
     {"layer": 4, "name": "Ishtiqāq wa Ṣarf", "key": "sarf", "bucket": COVERED,
      "note": "word_content_sarf, 77,432/77,432 words — gender, number, definiteness, "
              "form, root class (tafsircenter, CC BY 4.0)"},
@@ -125,8 +125,8 @@ TAXONOMY: List[Dict[str, Any]] = [
      "note": "16 records from ʿAli Fikri's 1936 collection (OCR), which draws on Ibn "
              "al-Qayyim's al-Amthal al-Qur'aniyya — that work itself is undigitised; 15 "
              "read from the OCR number alone, 1 quotation-confirmed"},
-    {"layer": 5, "name": "Aqsām al-Qurʾān", "key": "aqsam", "bucket": DECLARED_ONLY,
-     "note": "declared, zero evidence"},
+    {"layer": 5, "name": "Aqsām al-Qurʾān", "key": "aqsam", "bucket": PARTIAL,
+     "note": "al-Itqān, chapter 67, and al-Kashshāf where the verse carries an oath"},
     {"layer": 5, "name": "Wujūh al-Iʿjāz", "key": "ijaz", "bucket": NOT_REPRESENTABLE,
      "note": "miracle scoring is a FORBIDDEN key by design. The dimension exists and refuses to be populated; rendering the Qur'an into physics or 'science' is the iʿjāz move the guardrail blocks"},
     # ---- L6 Hermeneutics -------------------------------------------------
@@ -136,25 +136,20 @@ TAXONOMY: List[Dict[str, Any]] = [
      "note": "al-Jalālayn, al-Rāzī"},
     {"layer": 6, "name": "Tawjīh al-Qirāʾāt", "key": None, "bucket": ABSENT,
      "note": "how variant readings bear on meaning; needs a qirāʾāt-tafsīr work"},
-    {"layer": 6, "name": "Dafʿ Īhām al-Ikhtilāf", "key": None, "bucket": ABSENT,
-     "note": "reconciling apparently contradictory verses (Mushkil al-Qurʾān); a distinct classical genre"},
+    {"layer": 6, "name": "Dafʿ Īhām al-Ikhtilāf", "key": None, "bucket": PARTIAL,
+     "note": "al-Itqān, chapter 48, al-Rāzī and al-Qurṭubī where they reconcile verses"},
     {"layer": 6, "name": "Tafsīr Mawḍūʿī", "key": "mawdui", "bucket": DECLARED_ONLY,
      "note": "declared, zero evidence; thematic synthesis is a modern discipline"},
-    {"layer": 6, "name": "Isrāʾīliyyāt Analysis", "key": None, "bucket": ABSENT,
-     "note": "critical filtering of Judeo-Christian narratives; the flagged source now "
-             "EXISTS (13 qisas records carry provenance=israeli with borrowed_from named, "
-             "schema-required), but no analysis of the flagged material has been performed"},
-    {"layer": 6, "name": "Tafsīr ʿAqadī / Kalāmī", "key": None, "bucket": DECLARED_ONLY,
-     "note": "creedal exegesis; al-Rāzī's Mafātīḥ al-Ghayb is held as text (6,236/6,236) "
-             "but carries no kalām-specific extraction or per-verse theological claim"},
-    {"layer": 6, "name": "Jadal wa Barāhīn", "key": None, "bucket": ABSENT,
-     "note": "dialectical theology and rational argument; no jadal work held"},
-    {"layer": 6, "name": "Tafsīr Ishārī", "key": None, "bucket": ABSENT,
-     "note": "allusive/spiritual exegesis as a genre; no ishārī work held. Distinct from "
-             "the reader-state layers, which are NOT_REPRESENTABLE by construction"},
-    {"layer": 6, "name": "Tafsīr Adabī Ijtimāʿī", "key": None, "bucket": ABSENT,
-     "note": "socio-literary reformist exegesis (al-Manār, Ibn ʿĀshūr's Tafsīr); Ibn ʿĀshūr "
-             "is held as text but the adabī-ijtimāʿī strand is not separately modelled"},
+    {"layer": 6, "name": "Isrāʾīliyyāt Analysis", "key": None, "bucket": PARTIAL,
+     "note": "Ibn Kathīr where he names Israelite reports"},
+    {"layer": 6, "name": "Tafsīr ʿAqadī / Kalāmī", "key": None, "bucket": PARTIAL,
+     "note": "al-Rāzī where the passage uses a creedal term"},
+    {"layer": 6, "name": "Jadal wa Barāhīn", "key": None, "bucket": PARTIAL,
+     "note": "al-Rāzī where the passage uses a dialectical term"},
+    {"layer": 6, "name": "Tafsīr Ishārī", "key": None, "bucket": PARTIAL,
+     "note": "al-Tustarī and al-Qushayrī, English translations"},
+    {"layer": 6, "name": "Tafsīr Adabī Ijtimāʿī", "key": None, "bucket": PARTIAL,
+     "note": "Fī Ẓilāl al-Qurʾān, Urdu translation"},
     # ---- L7 Fiqh and uṣūl ------------------------------------------------
     {"layer": 7, "name": "Āyāt al-Aḥkām", "key": "ahkam", "bucket": COVERED,
      "note": "al-Qurṭubī"},
@@ -164,14 +159,14 @@ TAXONOMY: List[Dict[str, Any]] = [
              "cUmar 1; audit: 26 quotation-confirmed, 57 number-only, 11 contradicted by "
              "their own wording) + Makkī al-Idah parsed: 466 statements at 169 verses "
              "(core/naskh_audit.py, core/naskh_makki.py)"},
-    {"layer": 7, "name": "Muḥkam / Mutashābih", "key": "muhkam", "bucket": DECLARED_ONLY,
-     "note": "per-verse dalālah is a category error (Ansari); claims are per-dalīl and `dalalahClaims` is empty by design"},
-    {"layer": 7, "name": "ʿĀmm / Khāṣṣ", "key": None, "bucket": ABSENT,
-     "note": "uṣūlī scope categories; per-versus-per-ruling, same objection as dalālah"},
-    {"layer": 7, "name": "Muṭlaq / Muqayyad", "key": None, "bucket": ABSENT,
-     "note": "as above"},
-    {"layer": 7, "name": "Manṭūq / Mafhūm", "key": None, "bucket": ABSENT,
-     "note": "as above"},
+    {"layer": 7, "name": "Muḥkam / Mutashābih", "key": "muhkam", "bucket": PARTIAL,
+     "note": "al-Itqān, chapter 43, and al-Rāzī where he calls a matter mutashābih"},
+    {"layer": 7, "name": "ʿĀmm / Khāṣṣ", "key": None, "bucket": PARTIAL,
+     "note": "al-Qurṭubī where the passage uses the term; no scope is asserted"},
+    {"layer": 7, "name": "Muṭlaq / Muqayyad", "key": None, "bucket": PARTIAL,
+     "note": "al-Itqān, chapter 49, and al-Qurṭubī where he restricts an unrestricted wording"},
+    {"layer": 7, "name": "Manṭūq / Mafhūm", "key": None, "bucket": PARTIAL,
+     "note": "al-Qurṭubī where the passage uses the term"},
     {"layer": 7, "name": "Maqāṣid al-Qurʾān", "key": None, "bucket": NOT_REPRESENTABLE,
      "note": ("the five necessities are a juristic-teleological judgement and cannot be DERIVED "
               "here; Ibn ʿĀshūr's al-Tahrīr wa-l-Tanwīr (6,236/6,236, tafsir.app) is held as "
