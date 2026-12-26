@@ -194,7 +194,7 @@ class Ayah5725IronExtraterrestrial:
         """Connect to real Quranic corpus data."""
         try:
             import sys, os, re
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
             from corpus_connector import CorpusConnector
             cc = CorpusConnector()
             src = getattr(self, 'islamic_source', '')

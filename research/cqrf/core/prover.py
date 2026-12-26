@@ -6,14 +6,11 @@ Lean formalizations. Some of the unformalized results could have issues." That d
 is the standard this module adopts: **formalize what a checker can carry, and name what it
 cannot.**
 
-Lean is not installed in this environment, so the prover used is **Z3**. Each claim below
-is emitted as SMT-LIB2 (independently re-runnable with any solver) and discharged, and the
-result is recorded with the query text and the solver's verdict — `unsat` of the negation
-means **proved**.
+Two checkers are used. **Lean 4** proves the claims themselves, for every word; `LEAN` below names the
+theorem behind each one. **Z3** discharges the claims that fit SMT-LIB2, and the query text is recorded so
+any solver can run it again: `unsat` of the negation means proved.
 
-Claims that are genuinely beyond SMT — the word-level theorems (P1, P2, P6, P9, P10) and
-corpus-level facts (P8) — are catalogued as `unformalized (needs Lean)` rather than
-quietly omitted.
+P7 compares files with their definitions, so it is a computation, not a theorem.
 """
 from __future__ import annotations
 
@@ -130,15 +127,29 @@ BUILDERS = [smt_kernel_nontrivial, smt_one_and_abjad_independent, smt_abjad_extr
 
 
 # --------------------------------------------------------------------------
+_F, _Q = "research/math/formal/", "research/cqrf/qmath/lean/"
+LEAN = {
+    "P1": (_F + "Sigma28Letter.lean", ["parikh_append"]),
+    "P2": (_F + "CoreModel.lean", ["P2_kernel", "P2_onto"]),
+    "P3": (_F + "CoreModel.lean", ["P3_independent", "P3_kernel"]),
+    "P4": (_F + "Sigma28Letter.lean", ["S_letter_non_injective"]),
+    "P5": (_F + "Sigma28Image.lean", ["abjadVal_bounds_all"]),
+    "P6": (_F + "CoreModel.lean", ["P6"]),
+    "P8": (_Q + "QuranBaqarah.lean", ["P8_letters", "P8_values", "P8_pairs", "P8_verbatim"]),
+    "P9": (_F + "CoreModel.lean", ["P9", "P9_assoc", "P9_one", "P9_not_additive"]),
+    "P10": (_F + "CoreModel.lean", ["P10", "P10_word", "P10_path"]),
+    "CHSH": (_F + "CoreModel.lean", ["CHSH"]),
+}
+
+
 def formalization_catalogue() -> Dict[str, Any]:
     """Per-claim verification status, disclosed rather than implied.
 
     Modelled on openai/math: they publish ~42% formalized and say plainly that the rest
-    are not. The same disclosure here, with three honest grades:
+    are not. The same disclosure here, with two grades:
 
-      smt_proved          — discharged by Z3 from SMT-LIB2 (query text included)
-      computation_verified— asserted at serialisation / by exhaustive computation
-      unformalized        — no checker available here; needs a word-level prover (Lean)
+      lean_proved         — a Lean 4 theorem, named with its file; Z3's query too where there is one
+      computation_verified— asserted when the files are written
     """
     smt = verify_all()
     by_id = {r["id"]: r for r in smt["results"]}
@@ -147,31 +158,20 @@ def formalization_catalogue() -> Dict[str, Any]:
     rows: List[Dict[str, Any]] = []
     smt_map = {"P3": "one_and_abjad_independent", "P4": "S_letter_not_injective",
                "P5": "abjad_extremes"}
-    for c in CLAIMS:
+    smt_map["CHSH"] = "chsh_classical_bound"
+    chsh = {"id": "CHSH", "checkedBy": "test_quantum_info.test_text_is_classical_under_the_chsh_control",
+            "statement": "For any joint distribution over four ±1 observables, the CHSH combination satisfies S ≤ 2"}
+    for c in [*CLAIMS, chsh]:
         pid = c["id"]
+        row = {"id": pid, "statement": c["statement"], "pythonTest": c["checkedBy"]}
+        if pid in LEAN:
+            row.update(status="lean_proved", checker=LEAN[pid][0], theorems=LEAN[pid][1])
+        else:
+            row.update(status="computation_verified", checker="assertion when the files are written")
         if pid in smt_map:
             r = by_id[smt_map[pid]]
-            rows.append({"id": pid, "statement": c["statement"], "status": "smt_proved",
-                         "checker": f"z3 4.16 (SMT-LIB2: {r['id']})",
-                         "proved": r["proved"], "witness": r.get("witness"),
-                         "pythonTest": c["checkedBy"]})
-        elif pid in ("P7", "P8"):
-            rows.append({"id": pid, "statement": c["statement"],
-                         "status": "computation_verified",
-                         "checker": "serialisation assertion / exhaustive corpus computation",
-                         "pythonTest": c["checkedBy"]})
-        else:
-            rows.append({"id": pid, "statement": c["statement"],
-                         "status": "unformalized",
-                         "needs": ("Lean 4 / Mathlib — a word-level prover; Z3 cannot "
-                                   "reason about words as sequences"),
-                         "pythonTest": c["checkedBy"]})
-    rows.append({"id": "CHSH", "status": "smt_proved",
-                 "statement": "For any joint distribution over four ±1 observables, the "
-                              "CHSH combination satisfies S ≤ 2",
-                 "checker": f"z3 4.16 (SMT-LIB2: chsh_classical_bound)",
-                 "proved": by_id["chsh_classical_bound"]["proved"],
-                 "pythonTest": "test_quantum_info.test_text_is_classical_under_the_chsh_control"})
+            row.update(smtQuery=r["id"], proved=r["proved"], witness=r.get("witness"))
+        rows.append(row)
 
     counts: Dict[str, int] = {}
     for r in rows:
@@ -180,11 +180,11 @@ def formalization_catalogue() -> Dict[str, Any]:
         "prover": smt["prover"],
         "claims": rows,
         "counts": counts,
-        "percentFormalized": round(100 * (counts.get("smt_proved", 0)
-                                          + counts.get("computation_verified", 0)) / len(rows), 1),
-        "disclosure": ("Formalized what a checker could carry; named the rest. The "
-                       "'unformalized' claims have passing tests but no machine-checked "
-                       "proof, and could have issues — that is stated, not implied."),
+        "percentFormalized": round(100 * counts.get("lean_proved", 0) / len(rows), 1),
+        "disclosure": ("Every claim about words has a Lean proof, except one part of P10: that the BEST "
+                       "formula counts the Eulerian paths is a cited theorem, checked on small cases, and "
+                       "could have issues. P7 is a computation over files. P9's statement names W_n loosely: "
+                       "the ends hold up to n-1 letters, and Lean proves the join associative on states of words."),
         "smtQueries": [{"id": r["id"], "expected": r["expected"], "verdict": r["verdict"],
                         "smt2": r["smt2"]} for r in smt["results"]],
     }

@@ -1,0 +1,220 @@
+{
+ "generatedAt": "2026-11-21T01:00:20.122385+00:00",
+ "problem": "RH",
+ "domain": "number_theory",
+ "status": "CLAIMED_UNVERIFIED",
+ "map": {
+  "digest": "24f4043bb0dd4318f05ed221ed50d3f2b86b7cf584cb708d1c81a30fafc15f1f",
+  "byKind": {
+   "implies": 4,
+   "equivalent": 2,
+   "shares_methods": 5,
+   "no_known_relation": 4
+  }
+ },
+ "formalStatement": null,
+ "formalisationGap": "core Lean has no ℂ and no zeta function; a proxy would be the autoformalisation error of arXiv:2610.08144",
+ "probes": {
+  "zeta_identities": {
+   "available": true,
+   "checks": [
+    {
+     "identity": "ζ(0) = −1/2",
+     "ok": true
+    },
+    {
+     "identity": "ζ(−1) = −1/12",
+     "ok": true
+    },
+    {
+     "identity": "ζ(2) = π²/6",
+     "ok": true
+    },
+    {
+     "identity": "ζ(−2) = 0",
+     "ok": true
+    },
+    {
+     "identity": "ζ(−4) = 0",
+     "ok": true
+    }
+   ],
+   "allOk": true,
+   "establishes": "the implementation computes ζ at the checked points",
+   "doesNotEstablish": "anything about zeros off the critical line",
+   "method": "mpmath at 30 decimal digits"
+  },
+  "zeros": {
+   "available": true,
+   "zeros": [
+    {
+     "k": 1,
+     "gamma": 14.134725141734695,
+     "table": 14.134725141734693,
+     "error": 7.904572519835619e-16,
+     "onCriticalLine": true,
+     "residual": 6.207071946501536e-31
+    },
+    {
+     "k": 2,
+     "gamma": 21.022039638771556,
+     "table": 21.022039638771556,
+     "error": 7.371520406103322e-18,
+     "onCriticalLine": true,
+     "residual": 4.331483172259611e-31
+    },
+    {
+     "k": 3,
+     "gamma": 25.01085758014569,
+     "table": 25.01085758014569,
+     "error": 2.3678620900743775e-16,
+     "onCriticalLine": true,
+     "residual": 1.5567111264559666e-30
+    },
+    {
+     "k": 4,
+     "gamma": 30.424876125859512,
+     "table": 30.424876125859512,
+     "error": 2.1031189753058398e-16,
+     "onCriticalLine": true,
+     "residual": 1.3679479753274117e-30
+    },
+    {
+     "k": 5,
+     "gamma": 32.93506158773919,
+     "table": 32.93506158773919,
+     "error": 3.0933763103592257e-16,
+     "onCriticalLine": true,
+     "residual": 1.9570941292763096e-30
+    },
+    {
+     "k": 6,
+     "gamma": 37.586178158825675,
+     "table": 37.58617815882567,
+     "error": 2.5721776348070786e-16,
+     "onCriticalLine": true,
+     "residual": 3.1218695384085027e-30
+    },
+    {
+     "k": 7,
+     "gamma": 40.9187190121475,
+     "table": 40.9187190121475,
+     "error": 1.8739812691463485e-16,
+     "onCriticalLine": true,
+     "residual": 1.4297460968890813e-30
+    },
+    {
+     "k": 8,
+     "gamma": 43.327073280915,
+     "table": 43.327073280915,
+     "error": 5.194961221654044e-16,
+     "onCriticalLine": true,
+     "residual": 5.1353541983028e-30
+    },
+    {
+     "k": 9,
+     "gamma": 48.00515088116716,
+     "table": 48.00515088116716,
+     "error": 2.720575272505714e-16,
+     "onCriticalLine": true,
+     "residual": 3.323714298052725e-30
+    },
+    {
+     "k": 10,
+     "gamma": 49.7738324776723,
+     "table": 49.7738324776723,
+     "error": 1.8191678467856607e-16,
+     "onCriticalLine": true,
+     "residual": 2.3985379135636416e-30
+    }
+   ],
+   "maxError": 7.904572519835619e-16,
+   "maxResidual": 5.1353541983028e-30,
+   "allOnLine": true,
+   "establishes": "the first 10 zeros found numerically lie on Re = 1/2, match the 15-digit tables to 7.9e-16, and satisfy |ζ| ≤ 5.1e-30",
+   "doesNotEstablish": "that no zero off the line exists; a search finds, it does not exclude",
+   "method": "mpmath.zetazero, refined by findroot on Re ζ(1/2+it), 30 digits"
+  },
+  "mertens": {
+   "available": true,
+   "limit": 1000000,
+   "atPowersOfTen": {
+    "10": -1,
+    "100": 1,
+    "1000": 2,
+    "10000": -23,
+    "100000": -48,
+    "1000000": 212
+   },
+   "control": {
+    "10": -1,
+    "100": 1,
+    "1000": 2,
+    "10000": -23,
+    "100000": -48,
+    "1000000": 212
+   },
+   "controlOk": true,
+   "maxAbsOverSqrt": {
+    "ratio": 0.8944,
+    "at": 5
+   },
+   "establishes": "M(x) through 1,000,000 is consistent with the values of the Mertens function",
+   "doesNotEstablish": "RH. The equivalence is asymptotic; a finite prefix, however long, is a sample, not a bound.",
+   "method": "linear sieve for μ, prefix sums"
+  },
+  "prime_counting": {
+   "available": true,
+   "limit": 1000000,
+   "atPowersOfTen": {
+    "10": 4,
+    "100": 25,
+    "1000": 168,
+    "10000": 1229,
+    "100000": 9592,
+    "1000000": 78498
+   },
+   "control": {
+    "10": 4,
+    "100": 25,
+    "1000": 168,
+    "10000": 1229,
+    "100000": 9592,
+    "1000000": 78498
+   },
+   "controlOk": true,
+   "againstLi": {
+    "10": {
+     "li": 6.165599504787298,
+     "liMinusPi": 2.165599504787298
+    },
+    "100": {
+     "li": 30.12614158407963,
+     "liMinusPi": 5.12614158407963
+    },
+    "1000": {
+     "li": 177.60965799015221,
+     "liMinusPi": 9.609657990152227
+    },
+    "10000": {
+     "li": 1246.1372158993884,
+     "liMinusPi": 17.13721589938846
+    },
+    "100000": {
+     "li": 9629.809001050799,
+     "liMinusPi": 37.8090010507982
+    },
+    "1000000": {
+     "li": 78627.54915946219,
+     "liMinusPi": 129.54915946218193
+    }
+   },
+   "establishes": "π values match the tables and li − π is positive at every checked power",
+   "doesNotEstablish": "RH, or even PNT — these are instances. Skewes' number shows the sign of li − π eventually changes.",
+   "method": "sieve of Eratosthenes; mpmath.li for the logarithmic integral"
+  }
+ },
+ "note": "No probe here can prove RH. They verify that the object is what it claims to be and that its finite projections match the published tables, each with its scope stated.",
+ "digest": "c273862301e921cab2f95b76aebc08790d1e2f7cd441db61ef9a7b9558dd5bfd",
+ "probeLimit": 1000000
+}

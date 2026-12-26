@@ -45,7 +45,7 @@ def test_root_frequencies_sum(frameworks):
 def test_entropy_bounds(frameworks):
     for fw in frameworks.values():
         assert 0.0 <= fw.roots.root_entropy_normalized <= 1.0 + 1e-12
-        assert 0.0 <= fw.semantic_fields.field_entropy_normalized <= 1.0 + 1e-12
+        assert fw.semantic_fields is None          # no valid source: absent, never zero
         assert 0.0 <= fw.clusters.cluster_entropy_normalized <= 1.0 + 1e-12
 
 
@@ -65,3 +65,22 @@ def test_shares_sum_to_one(frameworks):
     agg = aggregate_report(frameworks)
     assert math.isclose(agg["share_sums"]["word"], 1.0, rel_tol=1e-9)
     assert math.isclose(agg["share_sums"]["root"], 1.0, rel_tol=1e-9)
+
+
+def test_counts_match_the_morphology_files(frameworks):
+    """Expected values are read straight from the source JSON."""
+    import json
+    from collections import Counter
+    from research.math.quran._paths import ARTIFACTS_OUT
+    every = Counter()
+    for s, fw in frameworks.items():
+        doc = json.loads((ARTIFACTS_OUT / f"qurancom_morphology_{s:03d}.json").read_text(encoding="utf-8"))
+        ws = [w for v in doc["verses"].values() for w in v["words"]]
+        roots = Counter(w["root"] for w in ws if w["root"])
+        every += roots
+        assert fw.measure.word_count == len(ws)
+        assert fw.roots.root_type_count == len(roots)
+        assert fw.roots.hapax_roots == sum(1 for n in roots.values() if n == 1)
+        assert fw.morphology.rootless_token_count == len(ws) - sum(roots.values())
+    assert sum(fw.measure.word_count for fw in frameworks.values()) == 77429
+    assert len(every) == 1642

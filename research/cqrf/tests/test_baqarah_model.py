@@ -228,11 +228,12 @@ def test_millennium_not_in_S_or_X() -> None:
     from research.cqrf.core.discipline_map import TAXONOMY
     d = _load()
     assert len(d["S"]) == len(TAXONOMY)
-    # X counts must match the tri-state audit: 286 / 14302 / 39 (57 sciences)
+    # X counts must match the tri-state audit: 286 / 14302 / 38 (57 sciences).
+    # It was 39 until Makkī wa Madanī became attested from tanzil's surah type (2026-12-25).
     from collections import Counter
     counts = Counter(c["claimType"] for c in d["X"])
     assert counts["FACTUAL"] == 286
-    assert counts["ABSTAIN"] == 39
+    assert counts["ABSTAIN"] == 38
     # no Millennium problem name appears in any claim proposition
     for c in d["X"]:
         blob = json.dumps(c, ensure_ascii=False)

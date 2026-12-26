@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ℳ = (Σ, A, T, V, L, τ, σ, 𝒦_⊥, Ω)</title>
+<style>
+:root {
+  --font-mono: "SF Mono","Fira Code","Cascadia Code",Consolas,monospace;
+  --radius: 8px;
+  --border: rgba(0,0,0,0.10);
+  --border-strong: rgba(0,0,0,0.22);
+  --surface-0: #f5f5f5;
+  --surface-1: #fafafa;
+  --surface-2: #ffffff;
+  --bg-neutral: #efefef;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666;
+  --text-muted: #999;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --border: rgba(255,255,255,0.10);
+    --border-strong: rgba(255,255,255,0.22);
+    --surface-0: #111;
+    --surface-1: #161616;
+    --surface-2: #1f1f1f;
+    --bg-neutral: #282828;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --text-muted: #666;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --border: rgba(255,255,255,0.10);
+  --border-strong: rgba(255,255,255,0.22);
+  --surface-0: #111;
+  --surface-1: #161616;
+  --surface-2: #1f1f1f;
+  --bg-neutral: #282828;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --text-muted: #666;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--surface-0);
+  color:var(--text-primary);
+  font-family:var(--font-mono);
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:2rem 1rem;
+}
+.r{width:100%;max-width:740px}
+
+/* model header */
+.mh{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:1.25rem}
+.mt{font-size:12px;padding:3px 7px;border-radius:var(--radius);border:.5px solid var(--border);color:var(--text-secondary);background:var(--bg-neutral);cursor:pointer;transition:border-color .15s}
+.mt:hover,.mt.on{border-color:#257de0;color:#257de0}
+.ms{color:var(--text-muted);font-size:13px}
+
+/* tabs */
+.tabs{display:flex;gap:2px;border-bottom:.5px solid var(--border);margin-bottom:1.25rem}
+.tab{padding:6px 14px;font-size:12px;font-weight:500;border:none;background:transparent;cursor:pointer;color:var(--text-secondary);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:#257de0;border-bottom-color:#257de0}
+
+/* axiom grid */
+.ag{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media(max-width:520px){.ag{grid-template-columns:repeat(2,1fr)}}
+.ac{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:9px;cursor:pointer;transition:border-color .15s}
+.ac:hover,.ac:focus-visible{border-color:var(--border-strong);outline:none}
+.ac.sel{border-color:#257de0}
+.aid{font-size:12px;font-weight:500;color:#257de0;margin-bottom:2px}
+.af{font-size:9px;color:var(--text-secondary);line-height:1.5;word-break:break-all}
+.av{font-size:9.5px;color:var(--text-muted);margin-top:2px}
+.vb{display:inline-block;font-size:10px;font-weight:500;padding:1px 5px;border-radius:4px;margin-top:3px;background:#eaf3de;color:#3b6d11}
+
+/* citation panel */
+.cp{background:var(--surface-2);border:.5px solid var(--border-strong);border-radius:12px;padding:1rem 1.25rem;margin-top:9px;min-height:56px}
+.cr{margin-bottom:.7rem;padding-bottom:.7rem;border-bottom:.5px solid var(--border)}
+.cr:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.sch{font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:4px}
+.prop{font-size:11px;color:var(--text-primary);line-height:1.6;margin:2px 0}
+.cm{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.ck{font-size:10px;padding:1px 5px;border-radius:4px;background:var(--bg-neutral);color:var(--text-secondary)}
+.ck.d{background:#e6f1fb;color:#185fa5}
+.ck.i{background:#faeeda;color:#854f0b}
+
+/* corpus matrix */
+.mw{overflow-x:auto}
+.mx{border-collapse:collapse;font-size:9px;width:100%}
+.mx th{font-weight:500;color:var(--text-secondary);padding:3px 2px;text-align:center;white-space:nowrap;border-bottom:.5px solid var(--border);font-size:8.5px}
+.mx th.la{background:#faeeda;color:#854f0b}
+.mx td{width:24px;height:20px;text-align:center;border:.5px solid var(--border);cursor:pointer;font-size:9px;font-weight:500}
+.mx td.rp{background:#eaf3de;color:#3b6d11}
+.mx td.rm{background:var(--bg-neutral);color:var(--text-muted)}
+.mx td.a{background:var(--surface-1);color:var(--border-strong)}
+.mx td.la-rp{background:#eaf3de;color:#3b6d11;border-left:2px solid #ef9f27}
+.mx td.la-rm{background:var(--bg-neutral);color:var(--text-muted);border-left:2px solid #ef9f27}
+.mx td.la-a{background:#faeeda;color:#854f0b;border-left:2px solid #ef9f27}
+.rl{font-size:9px;color:var(--text-secondary);white-space:nowrap;padding-right:5px;text-align:right}
+.mx td:hover,.mx td:focus{outline:2px solid #257de0;outline-offset:-1px;z-index:2}
+.ci{margin-top:9px;background:var(--surface-2);border:.5px solid var(--border-strong);border-radius:12px;padding:9px;font-size:11px;color:var(--text-secondary)}
+
+/* sigma legend */
+.lg{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:.7rem;font-size:11px;color:var(--text-secondary);align-items:center}
+.lsq{width:11px;height:11px;border-radius:2px;display:inline-block;margin-right:3px;vertical-align:middle}
+
+/* omega */
+.ob{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin-bottom:.75rem}
+.oe{font-size:12px;color:var(--text-primary);margin-bottom:.6rem;line-height:1.75}
+.ok{font-size:11px;padding:2px 7px;border-radius:4px;background:#e6f1fb;color:#185fa5;margin-right:4px;margin-bottom:4px;display:inline-block}
+
+/* kappa table */
+.ktbl{width:100%;border-collapse:collapse;font-size:11px;margin:.5rem 0 .9rem}
+.ktbl th{font-size:10px;color:var(--text-muted);font-weight:500;padding:4px 8px;text-align:left;border-bottom:.5px solid var(--border)}
+.ktbl td{padding:5px 8px;border-bottom:.5px solid var(--border);color:var(--text-secondary);vertical-align:top}
+.ktbl td:first-child{color:#257de0;font-weight:500}
+.ktbl tr:last-child td{border-bottom:none}
+.gs-s{color:#3b6d11}
+.gs-w{color:#854f0b}
+
+/* T9 */
+.t9{background:var(--bg-neutral);border:.5px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;font-size:11px;line-height:1.7;color:var(--text-secondary)}
+.t9 .label{font-size:10px;color:var(--text-muted);margin-bottom:.4rem}
+
+/* theme toggle */
+.tbtn{position:fixed;top:1rem;right:1rem;font-family:var(--font-mono);font-size:11px;padding:4px 9px;border:.5px solid var(--border);border-radius:var(--radius);background:var(--surface-2);color:var(--text-secondary);cursor:pointer}
+.tbtn:hover{border-color:var(--border-strong)}
+</style>
+</head>
+<body>
+<button class="tbtn" onclick="toggleTheme()" aria-label="toggle theme">◑</button>
+<div class="r">
+
+<!-- model header -->
+<div class="mh">
+  <span class="mt" onclick="st('a')">ℳ</span>
+  <span class="ms">=</span>
+  <span class="mt" onclick="st('a')">(Σ,</span>
+  <span class="mt" onclick="st('a')">A,</span>
+  <span class="mt" onclick="st('a')">T,</span>
+  <span class="mt" onclick="st('c')">V,</span>
+  <span class="mt" onclick="st('c')">L,</span>
+  <span class="mt" onclick="st('c')">τ,</span>
+  <span class="mt" onclick="st('c')">σ,</span>
+  <span class="mt" onclick="st('o')">𝒦_⊥,</span>
+  <span class="mt" onclick="st('o')">Ω)</span>
+</div>
+
+<!-- type declarations -->
+<div style="font-size:10px;color:var(--text-muted);margin-bottom:1.25rem;line-height:1.9">
+  τ : V×L → 𝒫(𝒦) &nbsp;&nbsp;
+  σ : V×L → {⊢, ∅, ?} &nbsp;&nbsp;
+  Ω = 𝒦_⊥ \ range(τ) &nbsp;&nbsp;
+  Λ_A = {L₄, L₅, L₆, L₁₃} ⊂ L
+</div>
+
+<!-- tabs -->
+<div class="tabs">
+  <button class="tab on" onclick="st('a')" id="tab-a">A ⊢ Γ</button>
+  <button class="tab" onclick="st('c')" id="tab-c">σ : V×L</button>
+  <button class="tab" onclick="st('o')" id="tab-o">Ω · 𝒦_⊥ · T₉</button>
+</div>
+
+<!-- AXIOMS TAB -->
+<div id="p-a">
+  <div class="ag" id="ag"></div>
+  <div class="cp" id="cp"><span style="font-size:11px;color:var(--text-muted)">∅</span></div>
+</div>
+
+<!-- CORPUS TAB -->
+<div id="p-c" style="display:none">
+  <div class="lg">
+    <span><span class="lsq" style="background:#eaf3de;border:.5px solid #c0dd97"></span>R⁺ : ⊢</span>
+    <span><span class="lsq" style="background:var(--bg-neutral);border:.5px solid var(--border)"></span>R⁻ : ∅</span>
+    <span><span class="lsq" style="background:var(--surface-1);border:.5px solid var(--border-strong)"></span>A : ?</span>
+    <span><span class="lsq" style="background:#faeeda;border-left:2px solid #ef9f27"></span>Λ_A col</span>
+  </div>
+  <div class="mw">
+    <table class="mx" id="mx" role="grid" aria-label="σ : V×L → {⊢,∅,?}  7×20 matrix al-Fātiḥa"></table>
+  </div>
+  <div class="ci" id="ci">σ(·,·) = ∅</div>
+</div>
+
+<!-- OMEGA TAB -->
+<div id="p-o" style="display:none">
+
+  <div class="ob">
+    <div class="oe">Ω = 𝒦_⊥ \ range(τ)</div>
+    <div class="oe">Ω = Ω<sub>core</sub> ∪ Ω<sub>irred</sub></div>
+    <div style="font-size:9.5px;color:var(--text-muted);margin-bottom:.5rem">𝒦_⊥ = {κ ∈ 𝒦 | ⊬<sub>ℳ</sub> κ} &nbsp;·&nbsp; Ω<sub>core</sub> = {κ₁,κ₂,κ₃,κ₄} ⊂ 𝒦_⊥</div>
+
+    <table class="ktbl">
+      <thead><tr>
+        <th>κ</th><th>ι (name)</th><th>⌊·⌋ (verse)</th><th>gs (grounding)</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>κ₁</td><td>ι (inimitability)</td><td>17:88</td><td class="gs-s">⊢<sub>s</sub></td></tr>
+        <tr><td>κ₂</td><td>η (guidance)</td><td>6:59</td><td class="gs-s">⊢<sub>s</sub></td></tr>
+        <tr><td>κ₃</td><td>γ (unseen)</td><td>6:59</td><td class="gs-s">⊢<sub>s</sub></td></tr>
+        <tr><td>κ₄</td><td>β (blessing)</td><td>18:109</td><td class="gs-w">⊢<sub>w</sub> <span style="font-size:9px;color:var(--text-muted)">[soft]</span></td></tr>
+      </tbody>
+    </table>
+
+    <div style="font-size:10px;color:var(--text-muted);margin-bottom:.5rem">∀φ ∈ Ω<sub>irred</sub> : ¬⊢<sub>ℳ</sub> φ ∧ ¬⊢<sub>ℳ</sub> ¬φ</div>
+  </div>
+
+  <div class="ob">
+    <div style="font-size:10px;color:var(--text-muted);margin-bottom:.5rem">T₉ &nbsp;·&nbsp; ℰ(ℳ) = admissible extensions of ℳ</div>
+    <div class="t9">
+      <div class="label">T₉ :</div>
+      <div>∀ε ∈ ℰ(ℳ) : Ω<sub>irred</sub>(ε) ≠ ∅</div>
+      <div style="font-size:10px;color:var(--text-muted);margin-top:.4rem">[asserted ∉ A, ∉ T — epistemic boundary, not derivable from A₁..A₈]</div>
+    </div>
+    <div style="border-top:.5px solid var(--border);margin-top:.9rem;padding-top:.75rem">
+      <div style="font-size:9px;color:var(--text-muted);margin-bottom:.5rem">∀Aₙ ∈ A : ⊢<sub>Z₃</sub> Aₙ</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px" id="cs"></div>
+    </div>
+  </div>
+
+</div>
+</div><!-- .r -->
+
+<script>
+const A=[
+  {n:"A₁",v:"v₁:₂",f:"∀x.Rabb(d,x)→Cr(d,x)∧Rsq(d,x)∧Gov(d,x)",
+   g:[{s:"𝒮₁₃₇₆",p:"Rabb(d,x) ≡ Cr(d,x) ∧ Rsq(d,x) ∧ Gov(d,x)",t:"→"},
+      {s:"𝒦₇₇₄", p:"Rabb(d,x) ≡ Own(d,x) ∧ Pwr(d,x) ∧ Dis(d,x)",t:"→"}]},
+  {n:"A₂",v:"v₁:₃",f:"∀x.R_U(d,x) ∧ ∀x.B(x)→R_P(d,x)",
+   g:[{s:"𝒮₁₃₇₆",p:"dom(R_U) = 𝒰 ∧ dom(R_P) ⊇ {x : B(x)}",t:"→"}]},
+  {n:"A₃",v:"v₁:₄",f:"∀x. x≠d → ¬Own(x,D)",
+   g:[{s:"𝒯₃₁₀", p:"∀x. x≠d ∧ t=D → Jur(x,t) = ∅",t:"→"},
+      {s:"𝒦₇₇₄", p:"mālik(d,D) ∨ malik(d,D) ⊢ ∀x.x≠d→¬Own(x,D)",t:"→"}]},
+  {n:"A₄",v:"v₁:₅",f:"∀x. W(a,x) ↔ x=d",
+   g:[{s:"𝒮₁₃₇₆",p:"front(obj(W)) ⊢ ∀x.W(a,x)↔x=d  [ḥaṣr]",t:"→"}]},
+  {n:"A₅",v:"v₁:₅",f:"∀x. H(a,x) ↔ x=d",
+   g:[{s:"𝒦₇₇₄", p:"front(obj(H)) ∧ rep(obj(H)) ⊢ ∀x.H(a,x)↔x=d",t:"→"}]},
+  {n:"A₆",v:"v₁:₆",f:"∃!p. Ṣrṭ(p) ∧ Path(d,p)",
+   g:[{s:"𝒮₁₃₇₆",p:"Ṣrṭ(p) ≡ Clear(p) ∧ Leads(p,d) ∧ Leads(p,J)",t:"→"}]},
+  {n:"A₇",v:"v₁:₇",f:"∀x. Mgh(x) → Kn(x,T) ∧ ¬Fol(x,T)",
+   g:[{s:"𝒮₁₃₇₆",p:"Mgh(x) ↔ Kn(x,T) ∧ ¬Fol(x,T)",t:"→"},
+      {s:"𝒦₇₇₄", p:"Mgh(x) → Kn(x,T) ∧ ¬Fol(x,T)",t:"⇒"}]},
+  {n:"A₈",v:"v₁:₇",f:"∀x. Ḍll(x) → ¬Kn(x,T)",
+   g:[{s:"𝒮₁₃₇₆",p:"Ḍll(x) ↔ ¬Kn(x,T) ∧ Jhl(x)",t:"→"}]}
+];
+
+/* Real LAYER_NAMES from e2_sections.py:22 — abbreviated formal labels */
+const LN = [
+  "τfs","asb","nsk","wjh","amt","qṣṣ","fwṣ","irb",
+  "grb","qrā","twj","tjd","mns","ḥkm","mts","uṣl",
+  "wqp","wqm","blg","jdr"
+];
+const L  = LN.map((_,i)=>`L${['₁','₂','₃','₄','₅','₆','₇','₈','₉','₁₀','₁₁','₁₂','₁₃','₁₄','₁₅','₁₆','₁₇','₁₈','₁₉','₂₀'][i]}`);
+
+/* Λ_A: wujuh(3), amthal(4), qisas(5), munasabat(12) — 0-based */
+const LA = new Set([3,4,5,12]);
+
+const V = ["1:1","1:2","1:3","1:4","1:5","1:6","1:7"];
+
+/* σ matrix: R+ = ⊢, R- = ∅, A = ? */
+const S = [
+  ["R+","R-","R-","R+","R-","R-","R+","R+","R+","R-","R+","R+","R+","R+","R-","R+","R+","R+","R+","R+"],
+  ["R+","R-","R-","R+","R-","R-","R+","R+","R+","R-","R+","R+","R+","R+","R-","R+","R+","R+","R+","R+"],
+  ["R+","R-","R-","R+","R-","R-","R+","R+","R+","R-","R+","R+","R+","R-","R-","R+","R+","R+","R+","R+"],
+  ["R+","R-","R-","R+","R-","R-","R+","R+","R+","R+","R+","R+","R+","R+","R-","R+","R+","R+","R+","R+"],
+  ["R+","R-","R-","R+","R-","R-","R+","R+","R+","R-","R+","R+","R+","R+","R-","R+","R+","R+","R+","R+"],
+  ["R+","R-","R-","R+","R-","R-","R+","R+","R+","R+","R+","R+","R+","R+","R-","R+","R+","R+","R+","R+"],
+  ["R+","R-","R-","R+","R-","R+","R+","R+","R+","R+","R+","R+","R+","R+","R+","R+","R+","R+","R+","R+"]
+];
+
+function cellCls(s, isLA) {
+  if (isLA) return s==="R+"?"la-rp":s==="R-"?"la-rm":"la-a";
+  return s==="R+"?"rp":s==="R-"?"rm":"a";
+}
+function sym(s){ return s==="R+"?"⊢":s==="R-"?"∅":"?"; }
+
+function buildMatrix() {
+  const t = document.getElementById("mx");
+  let h = "<thead><tr><th></th>";
+  LN.forEach((name,i) => {
+    const cls = LA.has(i) ? " class=\"la\"" : "";
+    h += `<th${cls} title="${L[i]} = ${name}">${L[i]}</th>`;
+  });
+  h += "</tr></thead><tbody>";
+  V.forEach((v,vi) => {
+    h += `<tr><td class="rl">${v}</td>`;
+    S[vi].forEach((s,li) => {
+      const cls = cellCls(s, LA.has(li));
+      h += `<td class="${cls}" tabindex="0" role="gridcell"
+              aria-label="σ(${v},${L[li]})=${sym(s)}"
+              onclick="showCell(${vi},${li})"
+              onkeydown="if(e.key==='Enter'||e.key===' ')showCell(${vi},${li})"
+              >${sym(s)}</td>`;
+    });
+    h += "</tr>";
+  });
+  h += "</tbody>";
+  t.innerHTML = h;
+}
+
+function showCell(vi, li) {
+  const s = S[vi][li];
+  const la = LA.has(li) ? " ∈ Λ_A" : "";
+  document.getElementById("ci").textContent =
+    `σ(${V[vi]}, ${L[li]}) = ${sym(s)}${la}`;
+}
+
+function buildAxioms() {
+  document.getElementById("ag").innerHTML = A.map((a,i) => `
+    <div class="ac" id="ac${i}" onclick="selAxiom(${i})"
+         tabindex="0" role="button" aria-label="${a.n}"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selAxiom(${i})}">
+      <div class="aid">${a.n}</div>
+      <div class="af">${a.f}</div>
+      <div class="av">${a.v}</div>
+      <div class="vb">⊢</div>
+    </div>`).join("");
+}
+
+function selAxiom(i) {
+  document.querySelectorAll(".ac").forEach(c => c.classList.remove("sel"));
+  document.getElementById("ac"+i).classList.add("sel");
+  const a = A[i];
+  document.getElementById("cp").innerHTML =
+    `<div style="font-size:10px;color:var(--text-muted);margin-bottom:.55rem">Γ(${a.n}) =</div>` +
+    a.g.map(c => `
+      <div class="cr">
+        <div class="sch">${c.s}</div>
+        <div class="prop">${c.p}</div>
+        <div class="cm">
+          <span class="ck ${c.t==="→"?"d":"i"}">${c.t}</span>
+          <span class="ck">⊢</span>
+        </div>
+      </div>`).join("");
+}
+
+function buildChain() {
+  document.getElementById("cs").innerHTML = A.map(a => `
+    <div style="display:flex;align-items:center;gap:5px;font-size:10px">
+      <span style="background:#eaf3de;color:#3b6d11;padding:1px 5px;border-radius:4px">⊢</span>
+      <span style="color:var(--text-secondary)">${a.n}</span>
+    </div>`).join("");
+}
+
+function st(n) {
+  ["a","c","o"].forEach(x => {
+    document.getElementById("p-"+x).style.display = x===n ? "block" : "none";
+    document.getElementById("tab-"+x).classList.toggle("on", x===n);
+  });
+}
+
+function toggleTheme() {
+  const r = document.documentElement;
+  r.setAttribute("data-theme", r.getAttribute("data-theme")==="dark" ? "light" : "dark");
+}
+
+buildAxioms();
+buildMatrix();
+buildChain();
+</script>
+</body>
+</html>

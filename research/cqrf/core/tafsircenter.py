@@ -27,7 +27,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-DB = Path(__file__).resolve().parents[3] / "data" / "external" / "quran_tafsircenter.db"
+from research.cqrf.core.store_paths import TAFSIR_DB as DB
 
 ATTRIBUTION = ("Tafsir Center for Quranic Studies — tafsircenter/tafsir-mcp-data, CC BY 4.0")
 

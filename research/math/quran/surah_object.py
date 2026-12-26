@@ -11,7 +11,7 @@ with its real mathematical content (no statistics table):
   Abjad     alpha_i = A.v_i
   morphology R: words->roots (Parikh images), root graph Gamma_R with rho
   syntax    Pi = POS transition operator over {N,V,P}
-  semantics Phi: words->field vectors
+  semantics Phi: words->fields, declared; no valid source, so undefined
   discourse kappa = cluster partition
   recitation chi
   occasion  beta = (period, theme partition)
@@ -27,7 +27,6 @@ import json
 import math
 import statistics
 import sys
-from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, List
 
@@ -36,6 +35,8 @@ from ._paths import ROOT as _ROOT
 from research.math.quran.alphabet import (  # noqa: E402
     ABJAD_VALUES, SIGMA28, normalize_to_alphabet,
 )
+from research.cqrf.core.links import quotation_counts
+from research.math.quran._morphology import count_words, distinct_roots, words
 
 _OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _CORPUS = _ROOT / "data" / "corpus"
@@ -68,31 +69,19 @@ def gather(surah: int):
     keys = sorted(verses, key=lambda k: int(k.split(":")[1]))
 
     v = [parikh(verses[k]) for k in keys]
-    w = [len(verses[k].split()) for k in keys]
+    w = [count_words(verses[k]) for k in keys]
     l = [sum(x) for x in v]
     alpha = [sum(A[j] * x[j] for j in range(28)) for x in v]
     tau = [(tafsir.get(k) or {}).get("chars", 0) for k in keys]
-    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
-    lam = [(len(v2h[k]) if k in v2h and isinstance(v2h[k], list) else 0) for k in keys]
+    quoted = quotation_counts()  # hadiths quoting each verse
+    lam = [quoted.get(k, 0) for k in keys]
     qir = _load(_CORPUS / "qiraat_variants_selected.json").get("variants") or {}
     chi = [len((qir.get(k) or {}).get("variants") or {}) for k in keys]
 
-    # per-word morphology/semantics -> verse-level
-    roots = defaultdict(set); fieldsets = defaultdict(set)
-    pos_seq = defaultdict(list)
-    for x in _load(_CORPUS / "word_corpus.json"):
-        if int(x.get("surah_number", 0) or 0) != surah:
-            continue
-        vk = str(x.get("verse_key", ""))
-        r = str(x.get("root", "") or "")
-        if r:
-            roots[vk].add(r)
-        cls = POSMAP.get(str(x.get("word_class", "") or ""))
-        if cls is not None:
-            pos_seq[vk].append(cls)
-        for f in (x.get("semantic_fields") or []):
-            if isinstance(f, dict) and f.get("field"):
-                fieldsets[vk].add(str(f["field"]))
+    # per-word morphology -> verse-level
+    morph = words(surah)
+    roots = {k: distinct_roots(morph[k]) for k in keys}
+    pos_seq = {k: [POSMAP[x.cls] for x in morph[k]] for k in keys}
 
     # POS transition operator (3x3, row-stochastic) over the whole surah
     C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
@@ -109,10 +98,6 @@ def gather(surah: int):
     th_id = {t: i for i, t in enumerate(themes)}
     beta = [th_id[(asb.get(k) or {}).get("theme", "")] for k in keys]
 
-    fields = sorted({f for s in fieldsets.values() for f in s})
-    fid = {f: i for i, f in enumerate(fields)}
-    phi = [[fid[f] for f in sorted(fieldsets.get(k, []))] for k in keys]
-
     # root Parikh images (real content of the morphology layer)
     rootvec = {}
     for k in keys:
@@ -120,8 +105,8 @@ def gather(surah: int):
 
     fw = _load(_OUT / f"surah_{surah:03d}.json")
     return dict(keys=keys, v=v, w=w, l=l, alpha=alpha, tau=tau, lam=lam, chi=chi,
-                Pi=Pi, kappa=kappa, beta=beta, phi=phi, rootvec=rootvec,
-                nfields=len(fields), nthemes=len(themes),
+                Pi=Pi, kappa=kappa, beta=beta, rootvec=rootvec,
+                nthemes=len(themes),
                 rho=fw["graph"]["spectral_radius"], V=fw["vocabulary"]["type_count"],
                 gamma=fw["vocabulary"]["zipf_exponent"])
 
@@ -175,12 +160,9 @@ def build(surah: int) -> str:
     o.append(r"\[ \Pi=\begin{pmatrix} %s \end{pmatrix} \]"
              % r" \\ ".join(" & ".join(f"{x:.3f}" for x in row) for row in d["Pi"]))
 
-    # semantics
+    # semantics: no valid source (see _morphology), so declared and left undefined
     o.append(r"\noindent$\mathbf{5.}$\;\textbf{semantics.}\ "
-             r"$\Phi:\mathcal{W}\to 2^{\mathcal{F}},\ \ \mathcal{F}=\{\varphi_0,\dots,\varphi_{%d}\},"
-             r"\qquad \Phi_i\subseteq[%d]$" % (d["nfields"] - 1, d["nfields"]))
-    o.append(r"\[ \Phi_{1}=%s,\quad \Phi_{2}=%s \]"
-             % (_set(d["phi"][0]), _set(d["phi"][1])))
+             r"$\Phi:\mathcal{W}\to 2^{\mathcal{F}},\qquad \Phi_i=\bot$ (no source)")
 
     # discourse
     o.append(r"\noindent$\mathbf{6.}$\;\textbf{discourse.}\ "
@@ -218,10 +200,6 @@ def build(surah: int) -> str:
              r"\pi(\nu(a_i))\cdot\Gamma\Bigr),\qquad \gamma=%.4f \]" % (surah, d["gamma"]))
     o.append(r"\end{document}")
     return "\n".join(o) + "\n"
-
-
-def _set(ids):
-    return (r"\{" + ",".join(str(x) for x in ids) + r"\}") if ids else r"\varnothing"
 
 
 def main(surah: int = 2) -> None:

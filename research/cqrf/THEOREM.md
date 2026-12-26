@@ -29,6 +29,9 @@ the multiplicities in the deck. The start vertex is `⊳^{n-1}` and the end vert
 2. Equivalently, **the number of words `u` with `Φ_n(u) = Φ_n(w)` equals the number of
    Eulerian paths in `G_n(w)`.**
 
+The Theorem is proved in Lean 4 for every alphabet and every n ≥ 2: `P10`, `P10_word` and `P10_path` in
+`research/math/formal/CoreModel.lean` (2026-12-25). The proof by hand:
+
 ### Proof
 
 **(⇐)** Suppose `G_n(w)` has exactly one Eulerian path. Let `u` satisfy `Φ_n(u) = Φ_n(w)`.
@@ -45,11 +48,14 @@ edge multiset. Hence Φ_n is not injective. ∎
 
 ### Corollary 1 — a sufficient condition
 
-**If every n-gram of ŵ is distinct, then Φ_n is injective on w.**
+**If no two n-grams of ŵ begin with the same n−1 letters, then Φ_n determines w.**
 
-*Proof.* Distinct n-grams mean `G_n(w)` has no repeated edge. Each vertex then has out-degree
-≤ 1, so an Eulerian path never has a choice: it is forced from the start vertex. The path is
-unique, and the Theorem applies. ∎
+*Proof.* Each vertex then has out-degree ≤ 1, so an Eulerian path never has a choice: it is forced from the
+start vertex. The path is unique, and the Theorem applies. ∎ (Lean: `P10_when_starts_differ`.)
+
+*Corrected 2026-12-25.* This corollary asked only that the n-grams differ from each other. That is not enough:
+`abaca` and `acaba` have the same bigrams, each once, because the vertex `a` still leads to both `b` and `c`
+(Lean: `P10_distinct_not_enough`).
 
 ### Corollary 2 — exact kernel size, computable in polynomial time
 
@@ -85,11 +91,12 @@ which is the kind of gap a citation cannot reveal and a computation can.
 
 ## The refutation, with witnesses
 
-Exhaustive search over `|w| ≤ 11` on a two-letter alphabet, sentinels included:
+Exhaustive search over `|w| ≤ 11` on a two-letter alphabet, sentinels included. Each word after the first
+in its deck counts once, as a reversal if it is that first word reversed:
 
 | n | total collisions | reversals | **non-reversal** |
 |---|---|---|---|
-| 2 | 96 | 96 | **0** |
+| 2 | 3,632 | 164 | **3,468** |
 | 3 | 2,358 | 252 | **2,106** |
 
 At n = 3 the kernel is far larger than reversal — this is what falsifies P10:
@@ -102,14 +109,15 @@ aaabaab  ~  aabaaab
 aababba  ~  aabbaba
 ```
 
-The first row is the cleanest: three distinct words share one deck, and none is a reversal
-of another. P10's "unique Eulerian path" step fails precisely here — the trigram `aaa`
+The first row is the cleanest: three distinct words share one deck, while reversal alone gives at
+most two. P10's "unique Eulerian path" step fails precisely here — the trigram `aaa`
 repeats, giving the path a choice.
 
-**Reversal is always in the kernel.** `Φ_n(w) = Φ_n(w^R)` because reversing ŵ reverses every
-n-gram, preserving the multiset; the sentinels are symmetric under the same reversal. So
-`w ~ w^R` for every `w`, at every `n ≥ 2` — including with sentinels, contrary to the claim
-that sentinels force injectivity.
+**Reversal is sometimes in the kernel, not always.** `aaba` and `abaa` share a deck. `ab` and `ba` do
+not: only the first has the bigram `⊳a`. Lean: `P10_reversal_not_always` (`CoreModel.lean`).
+
+*Corrected 2026-12-25.* This section said that `w ~ w^R` for every `w`. That was false: reversing ŵ also
+exchanges ⊳ and ⊲, so the marks do not give the same n-grams. The n = 2 row said 96, 96 and 0.
 
 ## Verification (machine-checked, reproducible)
 

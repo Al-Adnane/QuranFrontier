@@ -36,7 +36,7 @@ Let `Σ₂₈` be the 28 canonical letters in Abjad order (`normalizer.ARABIC_AL
 | `ℓ` | ℕ²⁸ → ℕ | `ℓ = 𝟙 · v` — the unweighted letter functional |
 | `α` | ℕ²⁸ → ℕ | `α = A · v` — the Abjad-weighted functional (`A` = al-Ḥisāb al-Jumalī weights) |
 | `S_letter` | ℕ²⁸ → ℕ² | `S_letter = (ℓ, α) = L · v` with `L = [𝟙 ; A] : ℚ²⁸ → ℚ²` |
-| `W_word` | Text → ℕ | `W_word(a) = |τ(a)|`, `τ` = whitespace segmentation |
+| `W_word` | Text → ℕ | `W_word(a) = # { t ∈ τ(a) : ν(t) ≠ ε }`, `τ` = whitespace segmentation, `ν` = the Σ₂₈ normalization: a token counts as a word iff it carries at least one Σ₂₈ letter (standalone waqf marks do not count) |
 
 **Two monoids, kept apart.** `ν`, `π`, `ℓ`, `α`, `S_letter` live on the *letter* monoid
 `Σ₂₈*`. `W_word` lives on the *word* monoid of `τ`. `W_word` is **not** a functional of
@@ -169,7 +169,8 @@ letter n-grams "preserves P1–P2, still a monoid homomorphism". That is false f
 Counterexample: `ngram_counts("اب"+"جد", 2) ≠ ngram_counts("اب",2) + ngram_counts("جد",2)`,
 because `بج` straddles the join and belongs to neither side.
 
-The correct statement: define the **sliding-window monoid**
+The correct statement: define the **sliding-window operation** (heads and tails hold *up to* n−1 letters,
+so that short words are covered; it is associative on the images of words)
 
 $$W_n \;=\; \Sigma^{n-1} \times \mathbb{N}^{(\Sigma^n)} \times \Sigma^{n-1},
 \qquad (p,c,s)\otimes(p',c',s') \;=\; \bigl(p,\; c + c' + \beta(s,p'),\; s'\bigr)$$
@@ -192,16 +193,17 @@ naive form fails, so the correction cannot be silently reverted).
 for n ≥ 2"*, proved by a "unique Eulerian path". **Eulerian paths in a multigraph with
 repeated n-grams are not unique**, so the claim is false and has been since it was written.
 
-**Counterexample (n = 3, sentinels included, none a reversal):**
+**Counterexample (n = 3, sentinels included; reversal alone would give at most two words):**
 
 ```
 aaaabaa  ~  aaabaaa  ~  aabaaaa       three words, one deck
 deck = { ⊳⊳a, ⊳aa, aa⊳, a⊳⊳, aaa, aab, aba, baa }
 ```
 
-Exhaustive search over |w| ≤ 11 on a two-letter alphabet: at n = 2, **96** collisions (all
-reversals); at n = 3, **2,358** collisions of which **2,106 are non-reversal**. Reversal is
-*always* in the kernel — `Φ_n(w) = Φ_n(w^R)` at every n, sentinels notwithstanding.
+Exhaustive search over |w| ≤ 11 on a two-letter alphabet: at n = 2, **3,632** collisions, of which
+**3,468 are non-reversal**; at n = 3, **2,358**, of which **2,106 are non-reversal**. A word and its
+reverse *can* share a deck (`aaba`, `abaa`) but need not (`ab`, `ba`). *Corrected 2026-12-25: this said
+"96, all reversals" at n = 2, and that reversal is always in the kernel. Lean refutes the second.*
 
 **The corrected theorem** (full statement, proof and verification in
 [`THEOREM.md`](THEOREM.md)):
@@ -210,8 +212,10 @@ reversals); at n = 3, **2,358** collisions of which **2,106 are non-reversal**. 
 > Eulerian path**. The number of words sharing a deck equals the Eulerian path count, which
 > the **BEST theorem** computes in polynomial time via an arborescence count.
 
-**Corollary (sufficient condition).** If every n-gram of the bracketed word is distinct,
-the graph is a simple path, the Eulerian path is forced, and Φ_n is injective.
+**Corollary (sufficient condition).** If no two n-grams of the bracketed word begin with the same n−1 letters,
+the path never has a choice, and Φ_n determines the word (Lean: `P10_when_starts_differ`). *Corrected
+2026-12-25: this asked only that the n-grams differ from each other, which is not enough: `abaca` and `acaba`
+have the same bigrams, each once (Lean: `P10_distinct_not_enough`).*
 
 Verified: the Eulerian path count equals the colliding-word count on **938/938** distinct
 decks (words of length 2–9, alphabet {a,b}). Computed in the package by
@@ -333,46 +337,38 @@ Modelled on `openai/math`, which publishes 719 manuscripts of which ~42% carry L
 formalizations and states plainly that *"some of the unformalized results could have
 issues."* That disclosure is the standard adopted here.
 
-**Two checkers, both installed.**
+**Lean 4 is the last word.** One `lake build` (core Lean, no Mathlib) checks everything below. No theorem uses
+`sorry`, `native_decide` or an axiom of ours; `#print axioms` is asked for each one.
 
-* **Lean 4** (elan toolchain, core Lean, no Mathlib): 8 files in `research/math/formal/`,
-  **53 theorem declarations**, checked by `research/cqrf/tests/test_lean.py`, which also
-  fails on any `sorry`. Every proof is by `decide` or by structural reasoning checked in the
-  kernel, **except one**: `r3_small_length` in `BehrendLemma.lean` uses `native_decide`,
-  which trusts compiled code rather than the kernel. It is the weakest proof in the set and
-  is named here for that reason.
-* **Z3** for four SMT-LIB2 queries in `research/cqrf/data/smt/`, re-dischargeable with any
-  solver:
+* `research/math/formal/`: the mathematics of the model, written by hand.
+* `research/cqrf/qmath/lean/`: the logic of the Qurʾān model, generated from its data by
+  `python -m research.cqrf.ml.certify`.
 
-```bash
-z3 research/cqrf/data/smt/chsh_classical_bound.smt2        # unsat -> proved
-z3 research/cqrf/data/smt/one_and_abjad_independent.smt2   # unsat -> proved
-```
+Z3 finds the proofs and Lean checks them. While the model is built for all 20 readings, every question put to Z3
+is recorded, and each answer must follow from a Lean theorem: a proof when formulas cannot hold together, a small
+finite world when they can. `certify --check` fails and names the gap otherwise, so a new sura needs its Lean
+proofs to pass.
 
-(An earlier version of this section said "Lean is not installed in this environment, so the
-checker used is Z3". That was true when it was written and has been false since the Lean
-files were added. Corrected 2026-10-23.)
-
-| claim | grade | how |
+| claim | grade | theorem |
 |---|---|---|
-| **P1** π is a monoid homomorphism | **lean_proved** | `parikh_append` (Sigma28Letter) |
-| **P3** rank L = 2 | **smt_proved** | 𝟙 and A linearly independent (`unsat` of the negation) |
-| **P4** S_letter not injective | **lean_proved** + smt witness | `S_letter_non_injective`, `S_not_injective`, `S_has_nontrivial_kernel` |
-| **P5** α moves by ≤1000, ℓ by 1 | **lean_proved** + smt | `abjadVal_bounds_all` (Sigma28Image) |
-| **P10, corrected** — Φₙ does not determine the word | **lean_proved** | `phi_three_not_injective`, `same_deck`, `kernel_size_w1` (DeckKernel); the positive cases `distinct_bigrams_determine`, `distinct_trigrams_determine` |
-| **CHSH** classical bound | **smt_proved** | for any joint distribution over four ±1 observables, S ≤ 2 |
-| **P7** shipped = definitions | computation_verified | asserted at serialisation |
-| **P8** S-classes on al-Baqarah | computation_verified | exhaustive over 286 verses |
-| **P2, P6, P9** | **unformalized** | statements about sequences that need list/permutation lemmas not yet written |
+| **P1** π is a monoid homomorphism | **lean_proved** | `parikh_append` |
+| **P2** kernel of π is the anagram relation; π is onto ℕ²⁸ | **lean_proved** | `P2_kernel`, `P2_onto` |
+| **P3** rank L = 2, dim ker L = 26 | **lean_proved** | `P3_independent`, `P3_kernel` |
+| **P4** S_letter not injective | **lean_proved** | `S_letter_non_injective`, `S_not_injective`, `S_has_nontrivial_kernel` |
+| **P5** α moves by ≤1000, ℓ by 1 | **lean_proved** | `abjadVal_bounds_all` |
+| **P6** the word count is no function of v | **lean_proved** | `P6` |
+| **P7** stored numbers equal their definitions | computation_verified | a statement about files, asserted when they are written |
+| **P8** S-classes on al-Baqarah | **lean_proved** | `P8_letters`, `P8_values`, `P8_pairs`, `P8_verbatim`: ℓ and α computed by Lean from the letters |
+| **P9** the n-gram lift | **lean_proved** | `P9`, `P9_assoc`, `P9_one`, `P9_not_additive` |
+| **P10** a deck determines its word iff it has one Eulerian path; words and paths correspond one to one | **lean_proved**, every alphabet, every n ≥ 2 | `P10`, `P10_word`, `P10_path`, `P10_when_starts_differ`; refutation of the first draft: `phi_three_not_injective` |
+| **CHSH** classical bound, any finite distribution | **lean_proved** | `CHSH` |
 
-Beyond the propositions, Lean also proves the T1 strip (`strip_bounds`,
-`lower_strip_realized`), the ℓ = 2 top-boundary gap (`top_boundary_gap`), the gap law for
-every ℓ ≥ 2 (`Q_all`, `dense_prefix_all`), r₃(8) = 4, and the epistemic order
-(`no_aux_to_divine`: no term infers from Level 4 to the text).
+**Not in Lean.** (1) That the BEST formula counts the Eulerian paths: a cited theorem, checked here against
+enumeration on small cases. (2) That a formula is the right translation of a verse, and that a quotation is in its
+source. (3) ν, the reduction of the written text to 28 letters, which is Python.
 
-**Formalized: 8 of 11** (6 machine-proved, 2 computation-verified). P2, P6 and P9 have
-passing tests and **no machine-checked proof**; they could have issues, and saying so is the
-point.
+*(Corrected 2026-12-25: this section named a `native_decide` proof that no longer exists, and listed P2, P6 and P9
+as unformalized.)*
 
 **The P4 witness, machine-found and then re-verified by hand.** Z3 produced two distinct
 letter multisets with identical (ℓ, α):
@@ -559,9 +555,101 @@ physics or "science" is the iʿjāz move, and the guardrail refuses it.
 
 ---
 
-## 15. Reproduce
+## 15. The 31-layer taxonomy of Qur'anic understanding
+
+Classical encyclopedists documented the full scope of Qur'anic sciences: al-Zarkashī's
+*al-Burhān* (47 disciplines) and al-Suyūṭī's *al-Itqān* (80 disciplines). The Ansari
+taxonomy (consulted 2026-12-23) synthesises these into 31 practical layers. Every layer
+is registered in `DISCIPLINES` in `core/model.py`. The table below maps each to its
+discipline ID and coverage status. Absent ≠ unimportant — it means named, with reason.
+
+**Measured status.** `qmath/output/COVERAGE.md` counts all 57 sub-disciplines over 6,236 verses, from
+the verse records only. Stores outside the records (al-Sarrāj's pause tiers, for example) are not in
+those counts, so a figure below can be higher. *Corrected 2026-12-24:* tajwīd and wujūh were listed here as
+"named absent", which the records contradict.
+
+The framework can never be exhaustive: 18:109 and 31:27 state that the Quran's meanings
+are inexhaustible, and a completeness claim would be theologically wrong.
+
+| # | Ansari layer | Arabic name | Discipline ID | Status |
+|---|---|---|---|---|
+| **I. Auditory, Textual & Orthographic** | | | | |
+| 1 | Tajwīd (phonetics, makhārij, sifāt) | التجويد | `tajwid` | partial — statements on file for 6,219 verses; no phonetic model |
+| 2 | Qirāʾāt & Aḥruf (10 canonical readings) | علوم القراءات | `qiraat` | partial — data exists in qeraat_info (20 riwāyāt, 6,152 verses); no API exposes the full set directly |
+| 3 | Waqf wa Ibtidāʾ (pausal marks) | الوقف والابتداء | `waqf` | partial — al-Sarrāj *Manāzil* tiers present (3,739 verses); six printed marks (2,637 verses); full syntactic analysis absent |
+| 4 | Rasm al-Muṣḥaf (Uthmanic script) | رسم المصحف والضبط | `rasm` | named absent |
+| 5 | Fawāṣil & Ruʾūs al-Āyāt (verse endings) | الفواصل ورؤوس الآيات | `fawasil` | partial — fāṣila computed per verse (6,236); cadence not formally analysed |
+| **II. Linguistic & Philological** | | | | |
+| 6 | Ṣarf & Ishtiqāq (morphology, derivation) | الصرف والاشتقاق | `irab` | partial — morphology gives root/lemma/stem/POS via `irab` (nahw/sarf merged); full derivational analysis absent |
+| 7 | Naḥw & Iʿrāb (syntax, parsing) | النحو والإعراب | `irab` | partial — same proxy as Layer 6 |
+| 8 | Gharīb al-Qurʾān (archaic lexis) | غريب القرآن واللغة | `gharib` | covered — cited: Ibn Qutaybah |
+| 9 | al-Wujūh wa-l-Naẓāʾir (polysemy) | الوجوه والنظائر | `wujuh` | partial, very thin — attested in 2 verse records; 475 corpus records, largely number-only references |
+| **III. Rhetorical & Literary** | | | | |
+| 10 | ʿIlm al-Maʿānī (expressive precision) | علم المعاني | `balagha` | covered — maʿānī/bayān/badīʿ merged; cited: al-Kashshāf |
+| 11 | ʿIlm al-Bayān (figurative language) | علم البيان | `balagha` | covered (merged, see Layer 10) |
+| 12 | ʿIlm al-Badīʿ (literary aesthetics) | علم البديع | `balagha` | covered (merged, see Layer 10) |
+| 13 | Iʿjāz al-Qurʾān (inimitability) | إعجاز القرآن | `ijaz` | named absent — blocked by design; miracle scoring is a forbidden key |
+| **IV. Historical, Contextual & Transmitted** | | | | |
+| 14 | Makkī wa Madanī (chronology) | المكي والمدني | `makki_madani` | partial — revelationPlace in L1 carries FACTUAL/ABSTAIN status; full chronological ordering present |
+| 15 | Asbāb al-Nuzūl (occasions of revelation) | أسباب النزول | `asbab` | covered — cited: al-Wāḥidī; 201 verses with specific sabab |
+| 16 | al-Nāsikh wa-l-Mansūkh (abrogation) | الناسخ والمنسوخ | `nasikh` | partial — 201 verses discussed in naskh literature (never labelled mansūkh; quotation-confirmed method) |
+| 17 | Tafsīr bi-l-Maʾthūr (transmitted exegesis) | التفسير بالمأثور | `tafsir_mathur` | covered — cited: al-Ṭabarī, Ibn Kathīr; 6,236 verses |
+| 18 | Qiṣaṣ al-Anbiyāʾ & Isrāʾīliyyāt | القصص والأخبار | `qisas` | named absent (Isrāʾīliyyāt authentication not modelled) |
+| **V. Jurisprudential & Hermeneutical** | | | | |
+| 19 | Āyāt al-Aḥkām (legal verses) | أحكام القرآن | `ahkam` | covered — cited: al-Qurṭubī (6,232 verses); + al-Jaṣṣāṣ, Ibn al-ʿArabī |
+| 20 | al-ʿĀmm wa-l-Khāṣṣ / al-Muṭlaq wa-l-Muqayyad | العام والخاص / المطلق والمقيد | `amm_khass` | named absent — uṣūl form signals present (2,709 verses) but not formally tagged |
+| 21 | al-Muḥkam wa-l-Mutashābih | المحكم والمتشابه | `muhkam` | named absent — field present, not assessed; dalalahClaims empty by design |
+| 22 | Maqāṣid al-Sharīʿah | مقاصد الشريعة | `maqasid` | named absent |
+| **VI. Theological & Philosophical** | | | | |
+| 23 | Tafsīr ʿAqadī / Kalāmī (creedal) | التفسير العقدي / الكلامي | `aqadi` | named absent |
+| 24 | Jadal wa Barāhīn (rational proofs) | الجدل والبراهين | `jadal` | named absent |
+| **VII. Structural, Coherence & Thematic** | | | | |
+| 25 | ʿIlm al-Munāsabāt (inter-verse coherence) | المناسبات | `munasabat` | covered — cited: al-Biqāʿī, *Naẓm al-Durar*; cross-reference graph (2,748 edges) |
+| 26 | Naẓm al-Qurʾān / Ring composition (ʿAmūd al-Sūrah) | نظم القرآن / التناظر | `nazm` | named absent — macro-structural detection is an open research problem; munasabat is a proxy |
+| 27 | al-Tafsīr al-Mawḍūʿī (thematic synthesis) | التفسير الموضوعي | `mawdui` | named absent (not modelled) |
+| **VIII. Spiritual, Psychological & Modern** | | | | |
+| 28 | Tadabbur & Tazkiyah (contemplation) | التدبر والتزكية | `tadabbur` | named absent — personal transformation is not a computational output |
+| 29 | Tafsīr Ishārī (spiritual allusion) | التفسير الإشاري | `ishari` | named absent — falls outside ABSTAIN-enforced scope |
+| 30 | al-Tafsīr al-Adabī al-Ijtimāʿī (socio-reformist) | التفسير الأدبي الاجتماعي | `adabi_ijtimaii` | named absent — modern commentary corpora not yet integrated |
+| 31 | al-Iʿjāz al-ʿIlmī wa-l-Kawnī (cosmological signs) | الإعجاز العلمي والكوني | `ijaz_ilmi` | named absent — caution: fleeting scientific hypotheses must not be imposed on definitive revelation |
+
+**Coverage summary (of the 31 Ansari layers):**
+- Covered: 6 layers (8, 10–12, 15, 17, 19, 25) — count includes merged balagha sub-layers
+- Partial: 7 layers (2, 3, 5, 6/7, 14, 16, 20)
+- Named absent: 18 layers (1, 4, 9, 13, 18, 21–24, 26–31)
+
+The absent layers are not gaps to paper over — they are the accurate boundary of what a computational framework can do. Layers 28–31 (tadabbur, ishari, adabi-ijtima'i, cosmological i'jaz) involve the reader's heart, the community's history, and spiritual dimensions that are properties of persons, not of texts. They belong in this table as named and respected, not as zeros.
+
+### 15b. Additional Zarkashī/Suyūṭī disciplines (gap-fill 2026-12-23)
+
+Comparing the Ansari API's full listing of al-Zarkashī's 47 and al-Suyūṭī's 80 against the 33-entry taxonomy revealed 14 classical disciplines not yet registered. All are now named in `DISCIPLINES` (bringing the total to 47).
+
+| Discipline ID | Arabic name | Name | Source | Tier | Status |
+|---|---|---|---|---|---|
+| `muarrab` | الألفاظ المعربة | Non-Arabic/Arabized vocabulary | Zarkashī #12; Suyūṭī #38 | important | named absent — specialised lexicographic tagging not yet integrated |
+| `lughat` | لغات القرآن | Arabic dialects in the Quran | Zarkashī #11; Suyūṭī #37 | important | named absent — multi-ahruf dialect corpus not yet integrated |
+| `mujmal_mubayyan` | المجمل والمبين | Concise and detailed expressions | Zarkashī #41; Suyūṭī #47 | essential | named absent — requires usul al-fiqh rule classification |
+| `mantuk_mafhum` | المنطوق والمفهوم | Explicit and implicit meanings | Zarkashī #42; Suyūṭī #50 | essential | named absent — mafhūm inference requires cross-verse semantic reasoning |
+| `mubhamat` | المبهمات | Unnamed persons and places | Zarkashī #36; Suyūṭī #68 | important | named absent — named-entity resolution for Quranic allusions not yet implemented |
+| `fawatih_suwar` | فواتح السور | Surah openings (ḥurūf muqaṭṭaʿah etc.) | Suyūṭī #60 | important | named absent — opening typology tracked as metadata but not formally analysed |
+| `mushkil` | مشكل القرآن | Apparent contradictions and reconciliation | Zarkashī #34; Suyūṭī #49 | important | named absent — apparent-contradiction detection requires cross-verse logical reasoning |
+| `mutashabih_lafz` | متشابه اللفظ | Similar-sounding verses | Zarkashī #16; Suyūṭī #63 | important | named absent — string-similarity detection is tractable but not yet implemented |
+| `adab_tilawah` | آداب التلاوة | Etiquette of recitation | Zarkashī #38; Suyūṭī #35 | supplementary | named absent — normative/behavioural, not a text property |
+| `jam_quran` | جمع القرآن وترتيبه | Compilation and arrangement of the text | Zarkashī #9; Suyūṭī #18 | important | named absent — historical-SOURCE layer, not computable from text |
+| `khawas_quran` | خواص القرآن | Special properties and ruqyah | Suyūṭī #72 | supplementary | named absent — normative/spiritual designation, not computable |
+| `shurut_mufassir` | شروط المفسر وآدابه | Conditions and etiquette of the exegete | Zarkashī #47; Suyūṭī #75 | supplementary | named absent — meta-disciplinary (about scholars, not text) |
+| `tabaqat_mufassirin` | طبقات المفسرين | Generations of commentators | Suyūṭī #77 | supplementary | named absent — biographical/generational historiography |
+| `asmaa_suwar` | أسماء السور | Names of Quranic chapters | Zarkashī #10; Suyūṭī #17 | supplementary | named absent — etymology data not yet ingested |
+
+**Total DISCIPLINES after gap-fill: 47** (matching al-Zarkashī's count of *anwāʿ* by coincidence, not by design).
+The model does not claim to have implemented 47 disciplines — it claims to have *named* them all, with honest status for each.
+
+---
+
+## 16. Reproduce
 
 Paths are from the repository root.
+
 
 ```bash
 python3 -m pytest research/cqrf/tests/test_model.py -q          # the propositions

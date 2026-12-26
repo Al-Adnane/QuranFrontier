@@ -35,7 +35,10 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-DB = Path(__file__).resolve().parents[3] / "data" / "external" / "quran_tafsircenter.db"
+#: The transmitted-sciences store. It may live outside the tree (a cached copy from
+#: tafsircenter/tafsir-mcp-data on Hugging Face is one such copy), so the location is
+#: overridable; the default is the path the repository expects.
+from research.cqrf.core.store_paths import TAFSIR_DB as DB
 
 SOURCE = {"author": "أبو عمرو الداني (ت 444هـ)", "work": "البيان في عد آي القرآن",
           "store": "quran_tafsircenter.db · surah_content.surahAyahCount0",

@@ -89,3 +89,45 @@ def test_r3_table_matches():
 def test_behrend_is_apfree():
     r = behrend_set(20000, d=6)
     assert r["status"] == "INSTRUMENT_VERIFIED_3AP_FREE"
+
+
+# ---- the core math: exact image of S and the false log-concavity conjecture ----
+def test_image_staircase_equals_bruteforce_fibers():
+    """H = {(ell, ell+d) : ell >= c(d)}, c(d) = min coins from E = {a-1} summing to d.
+    Checked exhaustively against the exact fibers, so the strip is proved insufficient
+    (necessary, not sufficient) rather than merely suspected."""
+    from research.cqrf.core.normalizer import ARABIC_ALPHABET_28 as S28
+    from research.cqrf.core.abjad import ABJAD_MASHRIQI
+    E = sorted({ABJAD_MASHRIQI[c] - 1 for c in S28})
+    D = 400
+    INF = 10 ** 9
+    c = [INF] * (D + 1)
+    c[0] = 0
+    for e in E:
+        for x in range(e, D + 1):
+            if c[x - e] + 1 < c[x]:
+                c[x] = c[x - e] + 1
+    rows = fiber_counts_exact(8)
+    for ell in range(1, 9):
+        for d in range(0, min(D, 999 * ell) + 1):
+            assert (rows[ell].get(ell + d, 0) > 0) == (ell >= c[d]), (ell, d)
+
+
+def test_top_boundary_gap_is_a_staircase_hole():
+    """1900 and 2000 are two-letter sums, 1901..1999 are not: the strip is not the image."""
+    from research.cqrf.core.normalizer import ARABIC_ALPHABET_28 as S28
+    from research.cqrf.core.abjad import ABJAD_MASHRIQI
+    A = sorted(ABJAD_MASHRIQI[c] for c in S28)
+    pair = {x + y for x in A for y in A}
+    assert 1900 in pair and 2000 in pair
+    assert not any(a in pair for a in range(1901, 2000))
+
+
+def test_log_concavity_conjecture_is_refuted_not_open():
+    """C1 is false at the bottom of the support: fiber(2,2)=1, fiber(2,3)=1, fiber(2,4)=2."""
+    from research.math.suites.frontier import conjecture_log_concavity
+    rows = fiber_counts_exact(8)
+    r = conjecture_log_concavity(rows, 2)
+    assert r["status"] == "REFUTED"
+    assert r["violations"][0] == {"alpha": [2, 3, 4], "fiber": [1, 1, 2]}
+    assert rows[2][2] == 1 and rows[2][3] == 1 and rows[2][4] == 2

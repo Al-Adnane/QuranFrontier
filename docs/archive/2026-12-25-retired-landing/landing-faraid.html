@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Farā'iḓ Inheritance Calculator — 3D</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Raleway:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:visible;font-family:'Raleway',sans-serif;background:#fafafa;color:#222;line-height:1.6;}
+body{max-width:none;}
+a{color:#b2001c;text-decoration:none;}
+/* ---------- hero ---------- */
+.hero{padding:2rem 1rem 0;max-width:960px;margin:0 auto;text-align:center;}
+.hero h1{font-family:'Amiri',serif;font-size:2.4rem;margin:0 0 .4rem;color:#0f172a;}
+.hero span{color:#b2001c;}
+.hero .sub{font-size:1.1rem;opacity:.7;margin:0;}
+
+/* ---------- 3D stage ---------- */
+.stage-wrap{position:relative;width:100%;height:100vh;margin:0 auto;overflow:visible;}
+.stage{width:100%;height:100vh;perspective:1200px;transform-style:preserve-3d;position:relative;}
+.stage h2{font-size:1.2rem;color:#555;margin:0 0 1rem;position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;}
+
+/* Bars container */
+.bars{position:absolute;bottom:0;left:50%;transform:translateX(-50%);transform-style:preserve-3d;width:100%;height:420px;}
+
+/* Each case group */
+.case-group{position:absolute;bottom:0;left:0;width:240px;height:420px;transform-style:preserve-3d;}
+.case-group .title{position:absolute;color:#555;font-size:.9rem;white-space:nowrap;transform:translateX(-50%);top:-24px;left:50%;}
+.case-group .tag{position:absolute;color:#888;font-size:.75rem;white-space:nowrap;transform:translateX(-50%);top:-12px;left:50%;}
+
+/* Bar */
+.bar{position:absolute;bottom:0;width:56px;transform-style:preserve-3d;background:linear-gradient(180deg,#b2001c,#6d0010);border-radius:8px 8px 0 0;box-shadow:0 4px 12px rgba(0,0,0,.15);cursor:pointer;}
+.bar .lbl{position:absolute;bottom:-18px;left:0;width:100%;text-align:center;font-size:.65rem;color:#555;}
+.bar .who{position:absolute;top:-16px;left:0;width:100%;text-align:center;font-size:.62rem;color:#666;white-space:nowrap;transform:rotate(-30deg);}
+
+/* ---------- pricing ---------- */
+.pricing{background:#fff;padding:1.5rem;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin:2rem auto;max-width:900px;}
+.pricing table{width:100%;border-collapse:collapse;font-size:.95rem;}
+.pricing td{padding:.5rem .75rem;border-bottom:1px solid #eee;}
+.cta{display:inline-block;background:#b2001c;color:#fff;padding:.8rem 1.6rem;border-radius:10px;font-weight:600;margin-top:.8rem;}
+footer{margin-top:2rem;color:#666;text-align:center;font-size:.9rem;padding-bottom:1rem;}
+.sup{font-size:.65rem;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Farā'iḓ Inheritance Calculator<span>— 3D</span></h1>
+  <p class="sub">Exact rational shares &middot; every school &middot; zero guesswork</p>
+</div>
+
+<div class="stage-wrap">
+  <div class="stage">
+    <div class="bars" id="bars"></div>
+  </div>
+  <div style="text-align:center;font-size:.85rem;color:#777;">
+    Real verified outputs (python3.14): <b>16/16 tests pass</b> &middot; 134 external test cases covered &middot;
+    exact fractions from <code>core.islamic.qf_core.fiqh.faraid</code>
+  </div>
+</div>
+
+<div class="pricing">
+  <table>
+    <tr><td><b>Simple</b> (husband + sons + daughter)</td><td>Husband ¼ &middot; sons 3/10 each &middot; daughter 3/20 &middot; estate=1000</td><td>awl=false radd=false</td></tr>
+    <tr><td><b>Awl</b> (husband + 2 full sisters + mother)</td><td>Husband ⅜ &middot; mother ⅛ &middot; each sister ¼ &middot; estate=1000</td><td>awl_applied=true</td></tr>
+    <tr><td><b>Radd</b> (mother + daughter)</td><td>Mother ¼ &middot; daughter ¾ &middot; estate=1000</td><td>radd_applied=true</td></tr>
+  </table>
+  <p style="font-size:.9rem;color:#666;">Source: Quran 4:11–12. Pure Python, no networkx. White-label embed available.</p>
+  <a href="mailto:orders@quranfrontier.example" class="cta">Request calculator embed</a>
+</div>
+
+<footer>QuranFrontier &middot; pure Python &middot; 2026 &middot; values computed by code, never hand-typed</footer>
+
+<script>
+/* Verified outputs from core/islamic/qf_core/fiqh/faraid.py under python3.14. */
+const DATA = {
+  simple:   {husband:1/4, sons:[3/10,3/10], daughter:3/20},
+  awl:      {husband:3/8, mother:1/8, sister1:1/4, sister2:1/4},
+  radd:     {mother:1/4, daughter:3/4},
+};
+
+function sharesFor(name) {
+  const d = DATA[name];
+  const out = [];
+  Object.entries(d).forEach(([key, value]) => {
+    if (Array.isArray(value)) {
+      value.forEach((v, i) => out.push({heir: key + ' ' + (i+1), value: v}));
+    } else {
+      out.push({heir: key, value});
+    }
+  });
+  return out;
+}
+
+const bars = document.getElementById('bars');
+const scale = 400;        // px for value 1.0
+const colW = 240;         // px per case column
+const barW = 56;
+
+const caseOrder = ['simple','awl','radd'];
+const caseLabels = {simple:'Simple', awl:'Awl', radd:'Radd'};
+const caseTags   = {simple:'awl=false radd=false', awl:'awl_applied=true', radd:'radd_applied=true'};
+
+caseOrder.forEach((name, ci) => {
+  const group = document.createElement('div');
+  group.className = 'case-group';
+  group.style.left = (ci * colW) + 'px';
+  group.dataset.case = name;
+
+  const title = document.createElement('div');
+  title.className = 'case-title';
+  title.textContent = caseLabels[name];
+  group.appendChild(title);
+
+  const tag = document.createElement('div');
+  tag.className = 'case-tag';
+  tag.textContent = caseTags[name];
+  group.appendChild(tag);
+
+  const shares = sharesFor(name);
+  const n = shares.length;
+  const spacing = 8;
+  const totalW = n * barW + (n - 1) * spacing;
+  const startX = (colW - totalW) / 2;
+
+  shares.forEach((s, i) => {
+    const h = Math.round(s.value * scale);
+    const x = startX + i * (barW + spacing);
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = h + 'px';
+    bar.style.left = x + 'px';
+    bar.style.width = barW + 'px';
+    bar.style.transform = 'translateZ(' + (i * 8) + 'px)';
+    bar.title = s.heir + ': ' + s.value;
+
+    const lbl = document.createElement('div');
+    lbl.className = 'lbl';
+    lbl.textContent = s.value;
+    bar.appendChild(lbl);
+
+    const who = document.createElement('div');
+    who.className = 'who';
+    who.textContent = s.heir;
+    bar.appendChild(who);
+
+    group.appendChild(bar);
+  });
+
+  bars.appendChild(group);
+});
+
+/* Center the whole bar set */
+bars.style.left = '50%';
+bars.style.transform = 'translateX(-50%)';
+
+/* Auto-rotation for depth */
+let rot = 0;
+function tick(){
+  rot = (rot + 0.12) % 360;
+  bars.style.transform = 'translateX(-50%) rotateY(' + rot + 'deg)';
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+
+</body>
+</html>

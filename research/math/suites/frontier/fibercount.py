@@ -57,9 +57,21 @@ def ehrhart_scaling_check(t: float, ells=range(6, 25)) -> Dict[str, Any]:
 
 
 def conjecture_log_concavity(rows, ell: int) -> Dict[str, Any]:
-    """C1 (CONJECTURE): sequence alpha -> fiber(ell, alpha) is log-concave in its support."""
-    seq = [c for _, c in sorted(rows[ell].items()) if c > 0]
-    violations = [i for i in range(1, len(seq) - 1)
-                  if seq[i] ** 2 < seq[i - 1] * seq[i + 1]]
+    """C1, as originally stated: is alpha -> fiber(ell, alpha) log-concave on its support?
+
+    It is NOT, and the smallest witness is at the bottom of the support (ell = 2):
+    fiber(2, 2) = 1, fiber(2, 3) = 1, fiber(2, 4) = 2, so 1^2 < 1 * 2. Violations persist
+    inside every contiguous run of the support for every ell tested up to 32, so this is
+    not an artifact of skipped zeros. The status is REFUTED, and each violation is
+    returned with its three (alpha, fiber) pairs so the refutation is checkable rather
+    than asserted.
+    """
+    seq = [(a, c) for a, c in sorted(rows[ell].items()) if c > 0]
+    violations = []
+    for i in range(1, len(seq) - 1):
+        (a0, n0), (a1, n1), (a2, n2) = seq[i - 1], seq[i], seq[i + 1]
+        if n1 ** 2 < n0 * n2:
+            violations.append({"alpha": [a0, a1, a2], "fiber": [n0, n1, n2]})
     return {"ell": ell, "length": len(seq), "violations": violations,
-            "holds": not violations, "status": "CONJECTURE"}
+            "holds": not violations,
+            "status": "REFUTED" if violations else "CONJECTURE"}

@@ -37,14 +37,14 @@ class PsychologyDomainIntegration:
         return ''.join(['_' + c.lower() if c.isupper() else c for c in name]).lstrip('_')
 
     def _import_module_class(self, mod_name: str):
-        """Dynamically import a QSM module class by CamelCase name."""
-        import importlib, os, sys
-        science_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        if science_dir not in sys.path:
-            sys.path.insert(0, science_dir)
-        snake = self._camel_to_snake(mod_name)
-        module = importlib.import_module(f"{snake}.{snake}")
-        return getattr(module, mod_name)
+        """Load a model class by its CamelCase name (see applied/model_loader.py)."""
+        import sys
+        from pathlib import Path
+        root = str(Path(__file__).resolve().parents[4])
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from research.science.applied.model_loader import load_model
+        return load_model(mod_name)
 
     def compute(self, inputs: Dict[str, Any]) -> Dict[str, Any]:
         """Aggregate computation across all relevant psychology domain modules."""
@@ -107,7 +107,7 @@ class PsychologyDomainIntegration:
                 "delayed_gratification": delayed_gratification,
                 "psychological_coherence": float(np.mean(score_array)) * max(emotional_stability, 0.0),
             },
-            "integration_ready": len(results) > 0,
+            "integration_ready": any("error" not in r for r in results.values()),
         }
 
     def verify(self) -> Dict[str, Any]:
@@ -123,7 +123,7 @@ class PsychologyDomainIntegration:
         """Connect to real Quranic corpus data."""
         try:
             import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
             from corpus_connector import CorpusConnector
             cc = CorpusConnector()
             return cc.corpus_stats()

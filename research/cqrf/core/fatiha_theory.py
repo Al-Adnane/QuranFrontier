@@ -14,6 +14,9 @@ not entailed, and no axiom is included that is merely a tautology — an axiom t
 
     python3 -m research.cqrf.core.fatiha_theory
 
+Known limit: T3, T4, T7 and T8 restate their axioms, so "8/8 proved" overstates the result.
+The current kernel is `research/cqrf/qmath`.
+
 Verification chain
 ------------------
 Each axiom now carries a ``citation_ids`` list that points into

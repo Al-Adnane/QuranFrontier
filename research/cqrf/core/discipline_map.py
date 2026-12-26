@@ -53,8 +53,8 @@ TAXONOMY: List[Dict[str, Any]] = [
      "note": "modes of revelation; evidence is ḥadīth, not commentary — closable via a ḥadīth store"},
     {"layer": 1, "name": "Asbāb al-Nuzūl", "key": "asbab", "bucket": COVERED,
      "note": "al-Wāḥidī, verbatim with locators"},
-    {"layer": 1, "name": "Makkī wa Madanī", "key": None, "bucket": ABSENT,
-     "note": "revelation PLACE is held per verse; the ḥadīth-based classification of 18 disputed surahs is not"},
+    {"layer": 1, "name": "Makkī wa Madanī", "key": "makki_madani", "bucket": PARTIAL,
+     "note": "tanzil/quran_data.js gives the type of every surah; the ḥadīth-based classification of 18 disputed surahs is not modelled"},
     {"layer": 1, "name": "Awāʾil wa Awākhir al-Nuzūl", "key": None, "bucket": ABSENT,
      "note": "first/last revealed; a ḥadīth matter"},
     {"layer": 1, "name": "Ḥaḍarī wa Safarī / Laylī wa Nahārī", "key": None, "bucket": ABSENT,
@@ -70,6 +70,9 @@ TAXONOMY: List[Dict[str, Any]] = [
      "note": "anomalous readings; no source held"},
     {"layer": 2, "name": "Tajwīd", "key": "tajwid", "bucket": COVERED,
      "note": "ayah_content_tajweed, 6,236/6,236 — tafsircenter (CC BY 4.0)"},
+    # The waqf and fawāṣil buckets below are out of date: evidence is on file
+    # (qmath/output/COVERAGE.md). They stay ABSENT until the al-Baqarah model, which counts
+    # them, can be rebuilt with the Tafsir Center database.
     {"layer": 2, "name": "Waqf wa al-Ibtidāʾ", "key": None, "bucket": ABSENT,
      "note": "pause marks are a muṣḥaf feature; codicological source needed"},
     {"layer": 2, "name": "Imālah, Tashīl, Naql", "key": None, "bucket": ABSENT,
@@ -454,6 +457,14 @@ def build_coverage(records, *, qiraat_store_verses: Optional[int] = None,
 # `measured_state` reads the artefacts and returns, per discipline, how much evidence
 # actually exists. It does not infer a bucket; it counts, and where a source is verified
 # absent it says so.
+#: Layers of `measured_state` that are read from the Tafsir Center database.
+_NEEDS_TAFSIR_DB = (
+    "asbab al-nuzul", "fawasil (counting schools)", "i'rab", "gharib / lexemes",
+    "qira'at (variants)", "tawjih al-qira'at", "tajwid", "mutashabih taxonomy",
+    "usuli categories (derived)",
+)
+
+
 def measured_state() -> Dict[str, Any]:
     """Per-discipline evidence counts, read from the files rather than declared."""
     import json
@@ -632,11 +643,18 @@ def measured_state() -> Dict[str, Any]:
         "waqfMarks": ({k: v for k, v in _wm.coverage().items() if k != "sources"}
                       if _wm.VERSES.is_file() else None),
     }
-    absent = [k for k, v in layer.items() if not v]
+    # A missing store says nothing about the tradition. Those layers are "unmeasured", and
+    # their figure is None: reporting 0 or "absent" would turn "we did not look" into
+    # "there is nothing" (docs/MATH_FRAMEWORK_SPEC.md, C2).
+    unmeasured = [] if db.is_file() else [k for k in _NEEDS_TAFSIR_DB if not layer[k]]
+    for k in unmeasured:
+        layer[k] = None
+    absent = [k for k, v in layer.items() if not v and k not in unmeasured]
     return {
+        "unmeasured": unmeasured,
         "evidence": layer,
         "detail": detail,
-        "layersWithEvidence": len(layer) - len(absent),
+        "layersWithEvidence": len(layer) - len(absent) - len(unmeasured),
         "layersTotal": len(layer),
         "absent": absent,
         "notHeldByAnyIndex": [

@@ -23,16 +23,20 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List
 
+from .kalimat import _load_dotenv
+
 _ALLOWED_HOST = "api.sunnah.com"
 _API_BASE = "https://api.sunnah.com/v1"
 _CACHE = Path(__file__).resolve().parents[1] / "data" / "cache" / "sunnah"
 
 
 def available() -> bool:
+    _load_dotenv()
     return bool(os.environ.get("SUNNAH_API_KEY", "").strip())
 
 
 def _key() -> str:
+    _load_dotenv()
     key = os.environ.get("SUNNAH_API_KEY", "").strip()
     if not key:
         raise RuntimeError(

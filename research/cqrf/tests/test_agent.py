@@ -12,6 +12,7 @@ from research.cqrf.agent import (Dalalah, Evidence, Position, Purpose, Synthesis
 from research.cqrf.agent import pipeline as P
 from research.cqrf.agent.council import (HadithEvaluatorAgent, RhetoricAgent,
                                         SynthesisAgent, UsuliAgent, council)
+from research.cqrf.tests._gates import requires_corpus
 
 
 # ---- R2: a weak narration is not proof ------------------------------------
@@ -96,6 +97,7 @@ def test_agent_never_marks_itself_generated():
         assert a._result({})["generated"] is False, name
 
 
+@requires_corpus
 def test_usuli_withholds_the_interpretive_labels():
     r = UsuliAgent().run(2, 60)
     withheld = r["findings"]["notDerivedByTool"]

@@ -56,7 +56,7 @@ def make_surah(s):
     <br/>
     Emergent protocol:<br/>
     Î = [H(m)+H(Δx)-H(m,Δx)]/min(d,d_out)<br/>
-    S_CHSH = |E00+E01+E10-E11| > 2<br/>
+    Î_coupling > θ_I  [classical mutual-information gate; CHSH > 2 is impossible classically]<br/>
     """
     story.append(Paragraph(txt, body))
     doc.build(story)

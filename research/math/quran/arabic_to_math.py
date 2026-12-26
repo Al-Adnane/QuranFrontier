@@ -17,12 +17,12 @@ from __future__ import annotations
 
 import json
 import sys
-from collections import defaultdict
 from pathlib import Path
-from typing import Dict, List, Set
+from typing import Dict, List
 
 from ._paths import ROOT as _ROOT
 
+from research.math.quran._morphology import distinct_roots, load_json as _load, words
 from research.math.quran.ayah_breakdown import build_surah_ayahs  # noqa: E402
 
 _OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
@@ -31,37 +31,11 @@ _FONT_DIR = "/System/Library/Fonts/Supplemental"
 _FONT = "Damascus.ttc"
 
 
-def _load(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
-
-
 def load_arabic(surah: int) -> Dict[str, str]:
     """Full (diacritised) Arabic per verse key."""
     return {x["verse_key"]: x.get("text_ar", "")
             for x in _load(_CORPUS / "verses_raw.json")
             if int(x.get("surah_number", 0) or 0) == surah}
-
-
-def load_roots_fields(surah: int):
-    roots: Dict[str, List[str]] = defaultdict(list)
-    fields: Dict[str, List[str]] = defaultdict(list)
-    seen_r: Dict[str, Set[str]] = defaultdict(set)
-    seen_f: Dict[str, Set[str]] = defaultdict(set)
-    for w in _load(_CORPUS / "word_corpus.json"):
-        if int(w.get("surah_number", 0) or 0) != surah:
-            continue
-        vk = str(w.get("verse_key", ""))
-        r = str(w.get("root", "") or "")
-        if r and r not in seen_r[vk]:
-            seen_r[vk].add(r)
-            roots[vk].append(r)
-        for f in (w.get("semantic_fields") or []):
-            if isinstance(f, dict) and f.get("field"):
-                g = str(f["field"])
-                if g not in seen_f[vk]:
-                    seen_f[vk].add(g)
-                    fields[vk].append(g)
-    return roots, fields
 
 
 def tex_escape_latin(s: str) -> str:
@@ -75,7 +49,7 @@ def tex_escape_latin(s: str) -> str:
 def build(surah: int, name_en: str) -> str:
     recs = {r.ayah: r for r in build_surah_ayahs(surah)}
     arabic = load_arabic(surah)
-    roots, fields = load_roots_fields(surah)
+    roots = {vk: distinct_roots(ws) for vk, ws in words(surah).items()}
     n = len(recs)
     W = sum(r.words for r in recs.values())
     L_ = sum(r.letters for r in recs.values())
@@ -138,9 +112,8 @@ def build(surah: int, name_en: str) -> str:
         vk = f"{surah}:{i}"
         ar = arabic.get(vk, "")
         rset = roots.get(vk, [])
-        fset = fields.get(vk, [])
         roots_tex = ("\\{" + ", ".join("\\ar{%s}" % x for x in rset) + "\\}") if rset else r"$\varnothing$"
-        fields_tex = ("\\{" + ", ".join("\\ar{%s}" % x for x in fset) + "\\}") if fset else r"$\varnothing$"
+        fields_tex = r"$\bot$"  # no valid semantic-field source (see _morphology)
         beta = "madinan" if r.asbab_period == "madinan" else tex_escape_latin(r.asbab_period)
         o.append(r"\noindent\textbf{%d:%d}\quad\textit{%s}\par"
                  % (surah, i, tex_escape_latin(r.meaning)))
@@ -161,8 +134,8 @@ def build(surah: int, name_en: str) -> str:
     o.append(r"\item The Arabic is \texttt{corpus/verses\_raw.json} (\texttt{text\_ar}, "
              r"fully vocalised); letters $\ell_i$ and Abjad $\alpha_i$ are computed from the "
              r"normalized form in \texttt{corpus/normalized\_quran\_searchable.json}.")
-    o.append(r"\item Roots $\mathcal{R}$ and fields $\Phi$ are the corpus's own annotations "
-             r"(\texttt{corpus/word\_corpus.json}); $\kappa$ from \texttt{verse\_clusters.json}; "
+    o.append(r"\item Roots $\mathcal{R}$ are from the quran.ai morphology; fields $\Phi$ are "
+             r"undefined ($\bot$), there being no valid source; $\kappa$ from \texttt{verse\_clusters.json}; "
              r"$\chi$ from \texttt{qiraat\_variants\_selected.json}; $\beta$ from "
              r"\texttt{asbab\_corpus.json}.")
     o.append(r"\item $\mathcal{M}$ (meaning) is a translation into English, not a computed "

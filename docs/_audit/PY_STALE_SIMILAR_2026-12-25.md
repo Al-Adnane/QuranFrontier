@@ -1,0 +1,670 @@
+# Remaining Python files that look similar or stale — scan 2026-12-25
+
+Scanned: 1751 .py files (excl. `_archive/`, `dist/`, builds, venvs, caches).
+Method: AST function-body hashing (>5 lines, whitespace-normalized) for similarity; marker regex (TODO/FIXME/NotImplementedError/placeholder/STUB/superseded/legacy/deprecated/XXX) for stale; empty/tiny/phantom-import/syntax checks.
+
+## Similar: identical function bodies across files
+
+- `get_corpus_data` (10 lines) ×69 in 69 files: `research/science/akhlaq/game_theory_shura/game_theory_shura.py`, `research/science/akhlaq/ihsan_optimization/ihsan_optimization.py`, `research/science/akhlaq/istighfar_error_correction/istighfar_error_correction.py`, `research/science/akhlaq/khilafa_stewardship_dynamics/khilafa_stewardship_dynamics.py`, `research/science/akhlaq/nonequilibrium_dawah/nonequilibrium_dawah.py`, `research/science/akhlaq/normative_topology/normative_topology.py`, `research/science/akhlaq/rahma_mercy_kernel/rahma_mercy_kernel.py`, `research/science/akhlaq/sabr_patience_temporal_discounting/sabr_patience_temporal_discounting.py` …
+- `_save_checkpoint` (15 lines) ×32 in 32 files: `data/quran/corpus_extraction/extraction/agent_1.py`, `data/quran/corpus_extraction/extraction/agent_10.py`, `data/quran/corpus_extraction/extraction/agent_11.py`, `data/quran/corpus_extraction/extraction/agent_12.py`, `data/quran/corpus_extraction/extraction/agent_13.py`, `data/quran/corpus_extraction/extraction/agent_14.py`, `data/quran/corpus_extraction/extraction/agent_15.py`, `data/quran/corpus_extraction/extraction/agent_16.py` …
+- `_save_results` (6 lines) ×32 in 32 files: `data/quran/corpus_extraction/extraction/agent_1.py`, `data/quran/corpus_extraction/extraction/agent_10.py`, `data/quran/corpus_extraction/extraction/agent_11.py`, `data/quran/corpus_extraction/extraction/agent_12.py`, `data/quran/corpus_extraction/extraction/agent_13.py`, `data/quran/corpus_extraction/extraction/agent_14.py`, `data/quran/corpus_extraction/extraction/agent_15.py`, `data/quran/corpus_extraction/extraction/agent_16.py` …
+- `get_islamic_principles` (7 lines) ×13 in 13 files: `research/science/applied/business/business.py`, `research/science/applied/cosmology/cosmology.py`, `research/science/applied/creative/creative.py`, `research/science/applied/education/education.py`, `research/science/applied/engineering/engineering.py`, `research/science/applied/finance/finance.py`, `research/science/applied/government/government.py`, `research/science/applied/healthcare/healthcare.py` …
+- `_import_module_class` (9 lines) ×13 in 13 files: `research/science/applied/business/business.py`, `research/science/applied/cosmology/cosmology.py`, `research/science/applied/creative/creative.py`, `research/science/applied/education/education.py`, `research/science/applied/engineering/engineering.py`, `research/science/applied/finance/finance.py`, `research/science/applied/government/government.py`, `research/science/applied/healthcare/healthcare.py` …
+- `verify` (8 lines) ×13 in 13 files: `research/science/applied/business/business.py`, `research/science/applied/cosmology/cosmology.py`, `research/science/applied/creative/creative.py`, `research/science/applied/education/education.py`, `research/science/applied/engineering/engineering.py`, `research/science/applied/finance/finance.py`, `research/science/applied/government/government.py`, `research/science/applied/healthcare/healthcare.py` …
+- `convert_numpy` (10 lines) ×6 in 6 files: `core/hadith/scripts/complete_advanced_integration.py`, `core/hadith/scripts/extract/all_mathematical_enhancements.py`, `core/hadith/scripts/extract/improve_models.py`, `core/hadith/scripts/extract/train_all_models.py`, `core/hadith/scripts/extract/train_lstm_ensemble.py`, `core/hadith/src/hadith_math/unified_integration.py`
+- `test_verify` (7 lines) ×4 in 4 files: `research/science/akhlaq/ihsan_optimization/test_ihsan_optimization.py`, `research/science/akhlaq/rahma_mercy_kernel/test_rahma_mercy_kernel.py`, `research/science/akhlaq/sabr_patience_temporal_discounting/test_sabr_patience_temporal_discounting.py`, `research/science/akhlaq/tawakkul_trust_stochastic/test_tawakkul_trust_stochastic.py`
+- `test_initialization` (6 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/test_ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/test_ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/test_ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/test_ayah_8_60_deterrence_game_theory.py`
+- `test_has_get_mathematical_structures` (6 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/test_ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/test_ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/test_ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/test_ayah_8_60_deterrence_game_theory.py`
+- `test_has_get_key_equations` (6 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/test_ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/test_ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/test_ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/test_ayah_8_60_deterrence_game_theory.py`
+- `test_get_mathematical_structures_returns_list` (6 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/test_ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/test_ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/test_ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/test_ayah_8_60_deterrence_game_theory.py`
+- `test_get_key_equations_returns_list` (6 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/test_ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/test_ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/test_ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/test_ayah_8_60_deterrence_game_theory.py`
+- `test_verify_returns_dict` (7 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/test_ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/test_ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/test_ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/test_ayah_8_60_deterrence_game_theory.py`
+- `test_verify_checks_are_valid` (9 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/test_ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/test_ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/test_ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/test_ayah_8_60_deterrence_game_theory.py`
+- `test_verify_passes_all_basic_checks` (7 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/test_ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/test_ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/test_ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/test_ayah_8_60_deterrence_game_theory.py`
+- `get_key_equations` (6 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/ayah_8_60_deterrence_game_theory.py`
+- `verify` (27 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/ayah_8_60_deterrence_game_theory.py`
+- `get_corpus_data` (18 lines) ×4 in 4 files: `research/science/quran/ayah_18_25_309_solar_lunar_correction/ayah_18_25_309_solar_lunar_correction.py`, `research/science/quran/ayah_4_11_12_inheritance_algebra/ayah_4_11_12_inheritance_algebra.py`, `research/science/quran/ayah_57_25_iron_extraterrestrial/ayah_57_25_iron_extraterrestrial.py`, `research/science/quran/ayah_8_60_deterrence_game_theory/ayah_8_60_deterrence_game_theory.py`
+- `get_key_equations` (6 lines) ×3 in 3 files: `research/science/akhlaq/ummah_network_resilience/ummah_network_resilience.py`, `research/science/aqidah/qadar_causal_inference/qadar_causal_inference.py`, `research/science/fiqh/rizq_stochastic_distribution/rizq_stochastic_distribution.py`
+- `get_corpus_data` (16 lines) ×3 in 3 files: `research/science/quran/root_ma_water/root_ma_water.py`, `research/science/quran/root_nhr_river/root_nhr_river.py`, `research/science/quran/root_sma_heavens/root_sma_heavens.py`
+- `_has_tracked_changes` (10 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validate.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validate.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validate.py`
+- `main` (122 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validate.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validate.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validate.py`
+- `get_soffice_env` (9 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/soffice.py`
+- `run_soffice` (9 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/soffice.py`
+- `_needs_shim` (7 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/soffice.py`
+- `_ensure_shim` (13 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/soffice.py`
+- `validate` (41 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `validate_whitespace_preservation` (45 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `validate_deletions` (50 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `count_paragraphs_in_unpacked` (15 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `count_paragraphs_in_original` (22 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `validate_insertions` (40 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `compare_paragraph_counts` (10 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `validate_id_constraints` (55 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `validate_comment_markers` (87 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `repair_durableId` (54 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`
+- `__init__` (7 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `validate` (53 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_parts_to_compare` (9 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_compare_part` (10 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_flatten_text_elements` (6 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_text_elements` (7 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_new_tracked_changes` (38 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_generate_detailed_diff` (41 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_get_git_word_diff` (72 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_remove_tracked_changes` (50 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_merge_split_paragraphs` (21 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_extract_text_content` (10 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `_paragraph_text` (50 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`
+- `validate` (45 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `_package_map` (15 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `validate_master_theme_uniqueness` (18 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `validate_charts` (13 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `_original_slide_defects` (29 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `validate_slides` (50 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `_preprocess_for_schema` (18 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `validate_uuid_ids` (37 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `validate_slide_layout_ids` (67 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `validate_no_duplicate_slide_layouts` (37 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `validate_notes_slide_references` (62 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`
+- `_load_schema` (6 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `__init__` (14 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `repair_whitespace_preservation` (34 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `validate_xml` (26 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `validate_namespaces` (28 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `validate_unique_ids` (91 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `validate_file_references` (97 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `validate_all_relationship_ids` (85 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `_get_expected_relationship_type` (22 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `validate_content_types` (105 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `validate_file_against_xsd` (37 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `validate_against_xsd` (48 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `_get_schema_path` (17 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `_clean_ignorable_namespaces` (19 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `_remove_ignorable_elements` (18 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `_preprocess_for_mc_ignorable` (7 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `_validate_single_file_xsd` (32 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `_get_original_file_errors` (29 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `_remove_template_tags_from_text_nodes` (30 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `process_text_content` (11 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`
+- `opc_target` (32 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/__init__.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/__init__.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/__init__.py`
+- `safe_extract` (9 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/__init__.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/__init__.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/__init__.py`
+- `rezip` (27 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/__init__.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/__init__.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/__init__.py`
+- `_strip_ext_lst` (7 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_chart.py`
+- `_check_stacked_label_positions` (18 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_chart.py`
+- `_canonical_ids` (10 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_chart.py`
+- `_undeclared_axes` (8 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_chart.py`
+- `_check_chart_axis_references` (29 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_chart.py`
+- `_ext_lst_spans` (17 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_chart.py`
+- `find_chart_problems` (7 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_chart.py`
+- `fatal_slide_errors` (8 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_slide.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_slide.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_slide.py`
+- `_theme_rel` (13 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_theme.py`
+- `_notes_master_share_is_inert` (6 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_theme.py`
+- `_shares` (13 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_theme.py`
+- `live_shared_master_themes` (7 lines) ×3 in 3 files: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_theme.py`
+- `_lean` (6 lines) ×2 in 2 files: `research/cqrf/tests/test_axiom_audit.py`, `research/cqrf/tests/test_lean.py`
+- `digest` (7 lines) ×2 in 2 files: `research/cqrf/problems/complexity/domain.py`, `research/cqrf/problems/number_theory/domain.py`
+- `_coin_minima` (10 lines) ×2 in 2 files: `research/cqrf/ml/quran_math_translator.py`, `research/cqrf/ml/validate_interlingua_surah.py`
+- `__init__` (6 lines) ×2 in 2 files: `research/cqrf/ml/quran_meaning_to_math.py`, `research/cqrf/ml/quran_semantic_interlingua.py`
+- `_citations` (24 lines) ×2 in 2 files: `research/cqrf/ml/quran_meaning_to_math.py`, `research/cqrf/ml/quran_semantic_interlingua.py`
+- `build_deduction_chain` (6 lines) ×2 in 2 files: `research/algorithms/MASTER_ALGORITHMS_CONSOLIDATED.py`, `research/bulma_engine/core/strategic_reasoning.py`
+- `detect_contradictions` (9 lines) ×2 in 2 files: `research/algorithms/MASTER_ALGORITHMS_CONSOLIDATED.py`, `research/bulma_engine/core/strategic_reasoning.py`
+- `model_scenarios` (11 lines) ×2 in 2 files: `research/algorithms/MASTER_ALGORITHMS_CONSOLIDATED.py`, `research/bulma_engine/core/strategic_reasoning.py`
+- `identify_ruling_type` (16 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/jurisprudence_analyzer.py`, `research/science/quran/quranic_studies/algorithms/jurisprudence_analyzer.py`
+- `extract_conditions` (14 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/jurisprudence_analyzer.py`, `research/science/quran/quranic_studies/algorithms/jurisprudence_analyzer.py`
+- `analyze_principle` (16 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/jurisprudence_analyzer.py`, `research/science/quran/quranic_studies/algorithms/jurisprudence_analyzer.py`
+- `extract_metaphors` (20 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/metaphor_extraction.py`, `research/science/quran/quranic_studies/algorithms/metaphor_extraction.py`
+- `_classify_marker` (11 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/metaphor_extraction.py`, `research/science/quran/quranic_studies/algorithms/metaphor_extraction.py`
+- `get_figurative_density` (14 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/metaphor_extraction.py`, `research/science/quran/quranic_studies/algorithms/metaphor_extraction.py`
+- `identify_image_clusters` (18 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/metaphor_extraction.py`, `research/science/quran/quranic_studies/algorithms/metaphor_extraction.py`
+- `extract_root_patterns` (20 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/metaphor_extraction.py`, `research/science/quran/quranic_studies/algorithms/metaphor_extraction.py`
+- `rank_metaphors_by_frequency` (16 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/metaphor_extraction.py`, `research/science/quran/quranic_studies/algorithms/metaphor_extraction.py`
+- `__init__` (9 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/madhab_lookup.py`, `research/science/quran/quranic_studies/algorithms/madhab_lookup.py`
+- `get_ruling_by_madhab` (13 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/madhab_lookup.py`, `research/science/quran/quranic_studies/algorithms/madhab_lookup.py`
+- `compare_madhabs` (15 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/madhab_lookup.py`, `research/science/quran/quranic_studies/algorithms/madhab_lookup.py`
+- `find_consensus` (15 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/madhab_lookup.py`, `research/science/quran/quranic_studies/algorithms/madhab_lookup.py`
+- `register_ruling` (15 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/madhab_lookup.py`, `research/science/quran/quranic_studies/algorithms/madhab_lookup.py`
+- `extract_roots` (9 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/morphological_analyzer.py`, `research/science/quran/quranic_studies/algorithms/morphological_analyzer.py`
+- `analyze_morphology` (24 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/morphological_analyzer.py`, `research/science/quran/quranic_studies/algorithms/morphological_analyzer.py`
+- `extract_affixes` (17 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/morphological_analyzer.py`, `research/science/quran/quranic_studies/algorithms/morphological_analyzer.py`
+- `batch_analyze` (6 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/morphological_analyzer.py`, `research/science/quran/quranic_studies/algorithms/morphological_analyzer.py`
+- `__init__` (47 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/verse_concept_mapper.py`, `research/science/quran/quranic_studies/models/verse_concept_mapper.py`
+- `map_verse` (137 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/verse_concept_mapper.py`, `research/science/quran/quranic_studies/models/verse_concept_mapper.py`
+- `_calculate_confidence` (12 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/verse_concept_mapper.py`, `research/science/quran/quranic_studies/models/verse_concept_mapper.py`
+- `map_all_verses` (18 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/verse_concept_mapper.py`, `research/science/quran/quranic_studies/models/verse_concept_mapper.py`
+- `get_statistics` (39 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/verse_concept_mapper.py`, `research/science/quran/quranic_studies/models/verse_concept_mapper.py`
+- `get_concept_usage_distribution` (15 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/verse_concept_mapper.py`, `research/science/quran/quranic_studies/models/verse_concept_mapper.py`
+- `save_mappings` (31 lines) ×2 in 2 files: `data/quran/corpus_extraction/ontology/verse_concept_mapper.py`, `research/science/quran/quranic_studies/models/verse_concept_mapper.py`
+- `__post_init__` (10 lines) ×2 in 2 files: `core/islamic/qf_core/fiqh/faraid.py`, `research/algorithms/MASTER_ALGORITHMS_CONSOLIDATED.py`
+- `coin_minima` (9 lines) ×2 in 2 files: `research/scripts/baqarah_full_record.py`, `research/scripts/verify_math_translation.py`
+- `union` (10 lines) ×2 in 2 files: `core/islamic/quran_core/src/topology/persistent_homology.py`, `core/products/papers/topological/homology_analysis.py`
+- `assert_no_nan_inf` (8 lines) ×2 in 2 files: `core/nomos/tests/test_frontier_models.py`, `core/nomos/tests/test_integrations.py`
+- `p_adic_norm` (9 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `ultrametric_distance` (7 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `create_p_adic_network` (8 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `__init__` (11 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `forward` (8 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `__init__` (15 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `forward` (35 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `__init__` (14 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `forward` (29 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `forward` (18 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `__init__` (35 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `forward` (40 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `_compute_ultrametric_structure` (14 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`, `core/islamic/traditions/analysis/p_adic_network.py`
+- `create_sufi_imaginal_network` (7 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `__init__` (21 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `forward` (17 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `__init__` (15 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `forward` (14 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `__init__` (20 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `forward` (23 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `__init__` (24 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `forward` (22 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `__init__` (20 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `forward` (35 lines) ×2 in 2 files: `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/sufi_imaginal_network.py`
+- `create_catuskoti_network` (7 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `__init__` (15 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `forward` (6 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `__init__` (7 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `negation` (13 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `conjunction` (16 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `disjunction` (15 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `__init__` (17 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `forward` (25 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `__init__` (11 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `forward` (23 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `__init__` (24 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `forward` (47 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `evaluate_proposition` (17 lines) ×2 in 2 files: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `transliterate` (14 lines) ×2 in 2 files: `data/quran/word_modules/core/corpus_extractor.py`, `data/quran/word_modules/scripts/build_corpus.py`
+- `tokenize_verse` (7 lines) ×2 in 2 files: `data/quran/corpus_extraction/scripts/fetch_and_generate_corpus.py`, `data/quran/corpus_extraction/scripts/generate_full_quran_corpus.py`
+- `__init__` (10 lines) ×2 in 2 files: `data/quran/corpus_extraction/sources/crossref_client.py`, `data/quran/corpus_extraction/sources/semantic_scholar_client.py`
+- `wait` (6 lines) ×2 in 2 files: `data/quran/corpus_extraction/sources/crossref_client.py`, `data/quran/corpus_extraction/sources/semantic_scholar_client.py`
+
+## Similar: basename collisions (top)
+
+- `conftest.py` ×9: `conftest.py`, `research/cqrf/tests/conftest.py`, `research/science/quran/quranic_studies/algorithms/tests/conftest.py`, `research/science/quran/quranic_studies/models/tests/conftest.py`, `research/math/quran/from_quran_algorithms_pkg/tests/conftest.py`, `core/nomos/tests/conftest.py` …
+- `engine.py` ×9: `research/cqrf/v4/engine.py`, `core/products/interpretation_scanner/engine.py`, `core/products/claim_provenance/engine.py`, `core/products/arabic_nlp/engine.py`, `core/products/analogy_engine/engine.py`, `core/products/reasoning_audit/engine.py` …
+- `server.py` ×7: `core/products/interpretation_scanner/server.py`, `core/products/claim_provenance/server.py`, `core/products/arabic_nlp/server.py`, `core/products/analogy_engine/server.py`, `core/products/reasoning_audit/server.py`, `core/islamic/quran_core/src/api/server.py` …
+- `api.py` ×5: `research/cqrf/interface/api.py`, `core/nomos/applications/consciousness_metrics/api.py`, `core/nomos/applications/text_profiler/api.py`, `core/hadith/src/hadith_math/api.py`, `core/islamic/traditions/analysis/models/api.py`
+- `pipeline.py` ×5: `research/cqrf/agent/pipeline.py`, `research/science/ai/frontier_neuro_symbolic/system_integration/pipeline.py`, `research/math/ledger/pipeline.py`, `research/math/suites/prover/pipeline.py`, `data/quran/word_modules/pipeline.py`
+- `app.py` ×5: `core/infra/deploy/huggingface_space/app.py`, `core/products/claims_lab/app.py`, `core/products/dashboard/app.py`, `core/products/frontier/app.py`, `core/nomos/serving/app.py`
+- `main.py` ×4: `core/nomos/consciousness/main.py`, `core/nomos/applications/main.py`, `core/islamic/quran_core/src/api/main.py`, `core/islamic/traditions/texts/qwen_cli/main.py`
+- `base.py` ×4: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py`, `data/quran/corpus_extraction/classical/families/base.py`
+- `build_corpus.py` ×3: `research/cqrf/tools/build_corpus.py`, `data/quran/word_modules/scripts/build_corpus.py`, `data/quran/corpus_extraction/classical/build_corpus.py`
+- `models.py` ×3: `research/cqrf/core/models.py`, `core/islamic/quran_core/src/api/models.py`, `data/quran/api/models.py`
+- `model.py` ×3: `research/cqrf/core/model.py`, `research/cqrf/qmath/model.py`, `research/science/ai/unified_model/model.py`
+- `orchestrator.py` ×3: `research/cqrf/agents/orchestrator.py`, `research/bulma_engine/api/orchestrator.py`, `core/nomos/applications/ethics_core/orchestrator.py`
+- `domain.py` ×3: `research/cqrf/problems/number_theory/domain.py`, `research/cqrf/problems/mathematical_physics/domain.py`, `research/cqrf/problems/complexity/domain.py`
+- `ontology.py` ×3: `research/cqrf/v4/ontology.py`, `research/math/suites/frontier/ontology.py`, `research/math/quran/ontology.py`
+- `metaphor_extraction.py` ×3: `research/science/quran/quranic_studies/algorithms/metaphor_extraction.py`, `core/islamic/quran_core/src/analysis/metaphor_extraction.py`, `data/quran/corpus_extraction/ontology/metaphor_extraction.py`
+- `morphological_analyzer.py` ×3: `research/science/quran/quranic_studies/algorithms/morphological_analyzer.py`, `research/math/quran/from_quran_algorithms_pkg/morphological_analyzer.py`, `data/quran/corpus_extraction/ontology/morphological_analyzer.py`
+- `generate.py` ×3: `research/math/corpus/generate.py`, `research/math/quran/generate.py`, `research/math/hadith/generate.py`
+- `framework.py` ×3: `research/math/corpus/framework.py`, `research/math/quran/framework.py`, `research/math/hadith/framework.py`
+- `loader.py` ×3: `research/math/corpus/loader.py`, `research/math/quran/loader.py`, `research/math/hadith/loader.py`
+- `test_invariants.py` ×3: `research/math/corpus/tests/test_invariants.py`, `research/math/quran/tests/test_invariants.py`, `research/math/hadith/tests/test_invariants.py`
+- `test_integration.py` ×3: `research/math/quran/tests/test_integration.py`, `core/nomos/tests/test_integration.py`, `core/hadith/tests/test_integration.py`
+- `validate.py` ×3: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validate.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validate.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validate.py`
+- `soffice.py` ×3: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/soffice.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/soffice.py`
+- `docx.py` ×3: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/docx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/docx.py`
+- `redlining.py` ×3: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/redlining.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/redlining.py`
+- `pptx.py` ×3: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/pptx.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/pptx.py`
+- `pptx_chart.py` ×3: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_chart.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_chart.py`
+- `pptx_slide.py` ×3: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_slide.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_slide.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_slide.py`
+- `pptx_theme.py` ×3: `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/helpers/pptx_theme.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/helpers/pptx_theme.py`
+- `fetch_qurancom.py` ×2: `research/cqrf/tools/fetch_qurancom.py`, `research/math/quran/fetch_qurancom.py`
+- `fawasil.py` ×2: `research/cqrf/core/fawasil.py`, `data/quran/corpus_extraction/classical/families/fawasil.py`
+- `layers.py` ×2: `research/cqrf/core/layers.py`, `research/cqrf/qmath/layers.py`
+- `test_agent.py` ×2: `research/cqrf/tests/test_agent.py`, `core/nomos/tests/agentic/test_agent.py`
+- `test_warrant.py` ×2: `research/cqrf/tests/test_warrant.py`, `research/math/general/warrant_m/test_warrant.py`
+- `critic.py` ×2: `research/cqrf/agents/critic.py`, `research/math/quran/critic.py`
+- `tools.py` ×2: `research/cqrf/agent/tools.py`, `core/islamic/quran_core/src/agentic/tools.py`
+- `render.py` ×2: `research/cqrf/qmath/render.py`, `research/math/quran/render.py`
+- `education.py` ×2: `research/science/applied/education/education.py`, `core/islamic/traditions/analysis/models/professional/education.py`
+- `business.py` ×2: `research/science/applied/business/business.py`, `core/islamic/traditions/analysis/models/professional/business.py`
+- `cosmology.py` ×2: `research/science/applied/cosmology/cosmology.py`, `core/islamic/traditions/analysis/models/natural/cosmology.py`
+- `legal.py` ×2: `research/science/applied/legal/legal.py`, `core/islamic/traditions/analysis/models/professional/legal.py`
+- `hadith_linker.py` ×2: `research/science/corpus/hadith_linker.py`, `data/corpus/integrations/hadith_linker.py`
+- `jurisprudence_analyzer.py` ×2: `research/science/quran/quranic_studies/algorithms/jurisprudence_analyzer.py`, `data/quran/corpus_extraction/ontology/jurisprudence_analyzer.py`
+- `madhab_lookup.py` ×2: `research/science/quran/quranic_studies/algorithms/madhab_lookup.py`, `data/quran/corpus_extraction/ontology/madhab_lookup.py`
+- `verse_concept_mapper.py` ×2: `research/science/quran/quranic_studies/models/verse_concept_mapper.py`, `data/quran/corpus_extraction/ontology/verse_concept_mapper.py`
+- `parser.py` ×2: `research/science/quran/study_quran_integration/parser.py`, `research/science/ai/frontier_neuro_symbolic/rql/parser.py`
+- `botany_module.py` ×2: `research/science/quran/from_quran_modules/botany_module.py`, `data/quran/corpus_extraction/ontology/science_modules/botany_module.py`
+- `embryology_module.py` ×2: `research/science/quran/from_quran_modules/embryology_module.py`, `data/quran/corpus_extraction/ontology/science_modules/embryology_module.py`
+- `medicine_module.py` ×2: `research/science/quran/from_quran_modules/medicine_module.py`, `data/quran/corpus_extraction/ontology/science_modules/medicine_module.py`
+- `astronomy_module.py` ×2: `research/science/quran/from_quran_modules/astronomy_module.py`, `data/quran/corpus_extraction/ontology/science_modules/astronomy_module.py`
+- `ecology_module.py` ×2: `research/science/quran/from_quran_modules/ecology_module.py`, `data/quran/corpus_extraction/ontology/science_modules/ecology_module.py`
+- `test_science_modules_integration.py` ×2: `research/science/quran/from_quran_modules/tests/test_science_modules_integration.py`, `data/quran/corpus_extraction/tests/test_science_modules_integration.py`
+- `message_passing.py` ×2: `research/science/ai/frontier_neuro_symbolic/sheaf_nn/message_passing.py`, `core/islamic/quran_core/src/physics/message_passing.py`
+- `liquid_network.py` ×2: `research/science/ai/frontier_neuro_symbolic/liquid_network/liquid_network.py`, `core/islamic/traditions/analysis/models/wild/liquid_network.py`
+- `entanglement.py` ×2: `research/science/ai/frontier_neuro_symbolic/sura_clustering_tool/entanglement.py`, `core/nomos/consciousness/architecture/entanglement.py`
+- `run_eval.py` ×2: `research/science/ops/benchmark/run_eval.py`, `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/skill-creator/scripts/run_eval.py`
+- `_paths.py` ×2: `research/math/_paths.py`, `research/math/quran/_paths.py`
+- `isnad.py` ×2: `research/math/quran/isnad.py`, `core/islamic/quran_core/src/logic/isnad.py`
+- `test_morphological_analyzer.py` ×2: `research/math/quran/from_quran_algorithms_pkg/tests/test_morphological_analyzer.py`, `data/quran/corpus_extraction/ontology/tests/test_morphological_analyzer.py`
+- `generate_embeddings.py` ×2: `core/infra/embeddings/generate_embeddings.py`, `data/quran/embeddings/generate_embeddings.py`
+- `data_loader.py` ×2: `core/infra/deploy/huggingface_space/src/data_loader.py`, `data/quran/graph/data_loader.py`
+- `test_all.py` ×2: `core/products/test_all.py`, `core/islamic/qf_core/tests/test_all.py`
+- `benchmark.py` ×2: `core/products/papers/topological/benchmark.py`, `core/products/arabic_nlp/benchmark.py`
+- `hybrid.py` ×2: `core/nomos/research/quantum_classical/hybrid_layers/hybrid.py`, `core/islamic/traditions/analysis/models/research/quantum_classical/hybrid.py`
+- `diagnosis.py` ×2: `core/nomos/applications/healthcare/diagnosis.py`, `core/islamic/traditions/analysis/models/med/diagnosis.py`
+- `registry.py` ×2: `core/nomos/registry/registry.py`, `data/quran/corpus_extraction/classical/registry.py`
+- `tafsir_integration.py` ×2: `core/nomos/discourse/tafsir_integration.py`, `core/islamic/quran_core/src/data/tafsir_integration.py`
+- `deontic.py` ×2: `core/islamic/quran_core/src/logic/deontic.py`, `core/islamic/traditions/analysis/models/symbolic/deontic.py`
+- `naskh.py` ×2: `core/islamic/quran_core/src/logic/naskh.py`, `data/quran/corpus_extraction/classical/families/naskh.py`
+- `tajweed.py` ×2: `core/islamic/quran_core/src/linguistic/tajweed.py`, `core/islamic/qf_core/practice/tajweed.py`
+- `validation.py` ×2: `core/islamic/quran_core/src/q_sdk/validation.py`, `data/quran/corpus_extraction/classical/validation.py`
+- `p_adic_network.py` ×2: `core/islamic/traditions/analysis/p_adic_network.py`, `core/islamic/traditions/analysis/models/frontier/p_adic_network.py`
+- `sufi_imaginal_network.py` ×2: `core/islamic/traditions/analysis/sufi_imaginal_network.py`, `core/islamic/traditions/analysis/models/frontier/sufi_imaginal_network.py`
+- `catuskoti_network.py` ×2: `core/islamic/traditions/analysis/catuskoti_network.py`, `core/islamic/traditions/analysis/models/frontier/catuskoti_network.py`
+- `extractor.py` ×2: `data/quran/word_modules/core/extractor.py`, `data/quran/phases/phase3/extractor.py`
+- `coordinator.py` ×2: `data/quran/word_modules/agents/coordinator.py`, `data/quran/phases/phase3/coordinator.py`
+- `ansari_validator.py` ×2: `data/quran/corpus_extraction/ansari_validator.py`, `data/quran/corpus_extraction/ontology/ansari_validator.py`
+- `phase3_coordinator.py` ×2: `data/quran/corpus_extraction/phase3_coordinator.py`, `data/quran/verse_extraction/phase3_coordinator.py`
+- `test_ansari_validator.py` ×2: `data/quran/corpus_extraction/tests/test_ansari_validator.py`, `data/quran/corpus_extraction/ontology/tests/test_ansari_validator.py`
+- `verse_extractor.py` ×2: `data/quran/corpus_extraction/extraction/verse_extractor.py`, `data/quran/verse_extraction/verse_extractor.py`
+- `verse_mapping.py` ×2: `data/quran/corpus_extraction/extraction/verse_mapping.py`, `data/quran/verse_extraction/verse_mapping.py`
+
+## Stale-marker files
+
+- `conftest.py` — legacy
+- `research/cqrf/tools/build_corpus.py` — placeholder
+- `research/cqrf/core/guardrails.py` — legacy
+- `research/cqrf/core/normalizer.py` — superseded
+- `research/cqrf/tests/test_agent.py` — superseded
+- `research/cqrf/tests/test_cqrf.py` — superseded
+- `research/cqrf/agents/predicates.py` — placeholder
+- `research/cqrf/agents/specialists.py` — placeholder
+- `research/cqrf/v4/engine.py` — placeholder
+- `research/cqrf/ml/quran_corpus_object.py` — placeholder
+- `research/bulma_engine/FULL_STACK_EXAMPLE.py` — legacy
+- `research/science/fiqh/zakat_purification_economic_flow/zakat_purification_economic_flow.py` — legacy
+- `research/science/corpus/quran_linker.py` — legacy
+- `research/science/corpus/qsm_base.py` — NotImplementedError
+- `research/science/ai/unified_model/tests/test_compendium.py` — placeholder
+- `research/science/ops/run_reality_check.py` — NotImplementedError, STUB
+- `research/science/ops/tools_scripts/pipeline/complete_phase_abc_implementation.py` — placeholder
+- `research/science/ops/tools_scripts/pipeline/execute_all_tasks.py` — placeholder
+- `research/science/ops/tools_scripts/pipeline/unified_model_training.py` — NotImplementedError
+- `research/algorithms/MASTER_ALGORITHMS_CONSOLIDATED.py` — NotImplementedError
+- `research/math/suites/prover/pipeline.py` — placeholder
+- `research/math/suites/prover/lean_bridge.py` — placeholder
+- `research/math/quran/framework.py` — placeholder
+- `research/math/quran/ayah_breakdown.py` — placeholder
+- `research/math/quran/ayah_breakdown_pdf.py` — placeholder
+- `research/scripts/patents/_builder.py` — superseded
+- `research/scripts/audit/content_audit.py` — TODO, FIXME, NotImplementedError, placeholder, XXX
+- `research/scripts/audit/content_report.py` — placeholder
+- `core/infra/database/scripts/ingest_corpus_data.py` — placeholder
+- `core/infra/etl/update_normalized_data.py` — placeholder
+- `core/infra/etl/etl_pipeline.py` — placeholder
+- `core/products/papers/topological/sheaf_nn.py` — STUB
+- `core/products/papers/physics_morphology/paper_figures.py` — placeholder
+- `core/products/claims_lab/app.py` — placeholder
+- `core/products/dashboard/app.py` — placeholder
+- `core/products/dashboard/pages/verse_explorer.py` — placeholder
+- `core/products/frontier/app.py` — placeholder
+- `core/nomos/consciousness/main.py` — NotImplementedError
+- `core/nomos/tests/core/test_quran_data.py` — placeholder
+- `core/nomos/discourse/discourse_exporter.py` — placeholder
+- `core/nomos/traditions/__init__.py` — TODO
+- `core/nomos/engine/demo_5layer_pipeline.py` — STUB
+- `core/hadith/corpus/fetch_real_hadiths.py` — placeholder
+- `core/hadith/scripts/download/download_hadith_enhanced.py` — placeholder
+- `core/hadith/src/hadith_math/transformer.py` — placeholder
+- `core/islamic/quran_core/src/api/semantic_search_mock.py` — placeholder
+- `core/islamic/quran_core/src/api/main.py` — NotImplementedError
+- `core/islamic/quran_core/src/q_sdk/mirah_core.py` — NotImplementedError
+- `core/islamic/quran_core/src/data/quran_text.py` — placeholder
+- `core/islamic/traditions/analysis/models/linguistic/balaghah_bottleneck.py` — placeholder
+- `deliverable/physical_products/asl_pendant/build_root_card.py` — placeholder
+- `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/xlsx/scripts/office/validators/base.py` — NotImplementedError
+- `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/thumbnail.py` — placeholder
+- `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/office/validators/base.py` — NotImplementedError
+- `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/office/validators/base.py` — NotImplementedError
+- `data/quran/hadith_bridge.py` — placeholder
+- `data/quran/word_modules/core/extractor.py` — placeholder
+- `data/quran/word_modules/core/corpus_extractor.py` — placeholder
+- `data/quran/word_modules/agents/coordinator.py` — placeholder
+- `data/quran/search/verse_similarity_engine.py` — NotImplementedError
+- `data/quran/search/tests/test_verse_similarity_engine.py` — NotImplementedError
+- `data/quran/corpus_extraction/tests/test_concept_wiring.py` — placeholder
+- `data/quran/corpus_extraction/tests/test_corpus_text_wiring.py` — placeholder
+- `data/quran/corpus_extraction/tests/test_real_sources.py` — XXX
+- `data/quran/corpus_extraction/ontology/ansari_validator.py` — placeholder
+- `data/quran/corpus_extraction/classical/families/base.py` — NotImplementedError
+- `data/quran/corpus_extraction/adapters/tafsir_enrichment_adapter.py` — placeholder
+- `data/quran/corpus_extraction/scripts/enrich_tafsir.py` — placeholder
+- `data/quran/corpus_extraction/scripts/bridge_sciences_modules.py` — placeholder
+- `data/quran/corpus_extraction/scripts/discover_real_sources.py` — XXX
+- `data/quran/corpus_extraction/scripts/wire_real_text.py` — placeholder
+- `data/quran/corpus_extraction/sources/doi_validator.py` — XXX
+- `data/quran/corpus_extraction/sources/tests/test_zero_source_resolution.py` — XXX
+- `data/quran/verse_extraction/verse_extractor.py` — placeholder, STUB
+- `data/quran/phases/phase3/extractor.py` — placeholder
+
+## Empty files
+
+- `research/cqrf/tests/__init__.py` (1 lines)
+- `research/cqrf/problems/__init__.py` (1 lines)
+- `research/cqrf/problems/number_theory/__init__.py` (1 lines)
+- `research/cqrf/problems/mathematical_physics/__init__.py` (1 lines)
+- `research/cqrf/problems/complexity/__init__.py` (1 lines)
+- `research/cqrf/qmath/tests/__init__.py` (1 lines)
+- `research/science/fiqh/__init__.py` (1 lines)
+- `research/science/applied/__init__.py` (1 lines)
+- `research/science/corpus/__init__.py` (1 lines)
+- `research/science/akhlaq/__init__.py` (1 lines)
+- `research/science/quran/__init__.py` (1 lines)
+- `research/science/quran/ayah_18_25_309_solar_lunar_correction/__init__.py` (1 lines)
+- `research/science/quran/ayah_57_25_iron_extraterrestrial/__init__.py` (1 lines)
+- `research/science/quran/root_sma_heavens/__init__.py` (1 lines)
+- `research/science/quran/root_ma_water/__init__.py` (1 lines)
+- `research/science/quran/quranic_studies/__init__.py` (1 lines)
+- `research/science/quran/quranic_studies/algorithms/__init__.py` (1 lines)
+- `research/science/quran/quranic_studies/algorithms/tests/__init__.py` (1 lines)
+- `research/science/quran/quranic_studies/models/__init__.py` (1 lines)
+- `research/science/quran/quranic_studies/models/tests/__init__.py` (1 lines)
+- `research/science/quran/ayah_4_11_12_inheritance_algebra/__init__.py` (1 lines)
+- `research/science/quran/ayah_8_60_deterrence_game_theory/__init__.py` (1 lines)
+- `research/science/quran/root_nhr_river/__init__.py` (1 lines)
+- `research/science/hadith/__init__.py` (1 lines)
+- `research/science/ai/__init__.py` (1 lines)
+- `research/science/aqidah/__init__.py` (1 lines)
+- `research/science/mind/__init__.py` (1 lines)
+- `research/science/ops/__init__.py` (1 lines)
+- `research/algorithms/__init__.py` (1 lines)
+- `research/math/quran/from_quran_algorithms_pkg/__init__.py` (1 lines)
+- `research/math/quran/from_quran_algorithms_pkg/tests/__init__.py` (1 lines)
+- `core/infra/deploy/huggingface_space/src/__init__.py` (1 lines)
+- `core/products/interpretation_scanner/__init__.py` (1 lines)
+- `core/products/claim_provenance/__init__.py` (1 lines)
+- `core/products/arabic_nlp/__init__.py` (1 lines)
+- `core/products/analogy_engine/__init__.py` (1 lines)
+- `core/products/reasoning_audit/__init__.py` (1 lines)
+- `core/nomos/research/benchmarks/__init__.py` (1 lines)
+- `core/nomos/infra/__init__.py` (1 lines)
+- `core/nomos/infra/automl/__init__.py` (1 lines)
+- `core/nomos/infra/compression/__init__.py` (1 lines)
+- `core/nomos/consciousness/__init__.py` (1 lines)
+- `core/nomos/tests/__init__.py` (1 lines)
+- `core/nomos/tests/core/__init__.py` (1 lines)
+- `core/nomos/tests/agentic/__init__.py` (1 lines)
+- `core/nomos/tests/categorical/__init__.py` (1 lines)
+- `core/nomos/tests/api/__init__.py` (1 lines)
+- `core/nomos/tests/geometry/__init__.py` (1 lines)
+- `core/nomos/tests/data/__init__.py` (1 lines)
+- `core/nomos/reasoning/__init__.py` (1 lines)
+- `core/nomos/integrations/__init__.py` (1 lines)
+- `core/nomos/integrations/multimodal/__init__.py` (1 lines)
+- `core/nomos/integrations/applications/__init__.py` (1 lines)
+- `core/nomos/applications/__init__.py` (1 lines)
+- `core/nomos/applications/government/__init__.py` (1 lines)
+- `core/nomos/applications/education/__init__.py` (1 lines)
+- `core/nomos/applications/business/__init__.py` (1 lines)
+- `core/nomos/applications/creative/__init__.py` (1 lines)
+- `core/nomos/applications/scientific/__init__.py` (1 lines)
+- `core/islamic/quran_core/__init__.py` (1 lines)
+- `core/islamic/quran_core/formal/__init__.py` (1 lines)
+- `core/islamic/quran_core/tests/__init__.py` (1 lines)
+- `core/islamic/quran_core/tests/topology/__init__.py` (1 lines)
+- `core/islamic/quran_core/tests/phase3/__init__.py` (1 lines)
+- `core/islamic/quran_core/tests/logic/__init__.py` (1 lines)
+- `core/islamic/quran_core/tests/search/__init__.py` (1 lines)
+- `core/islamic/quran_core/tests/linguistic/__init__.py` (1 lines)
+- `core/islamic/quran_core/tests/physics/__init__.py` (1 lines)
+- `core/islamic/quran_core/models/__init__.py` (1 lines)
+- `core/islamic/quran_core/src/topology/__init__.py` (1 lines)
+- `core/islamic/quran_core/src/core/__init__.py` (1 lines)
+- `core/islamic/quran_core/src/logic/__init__.py` (1 lines)
+- `core/islamic/quran_core/src/agentic/__init__.py` (1 lines)
+- `core/islamic/quran_core/src/categorical/__init__.py` (1 lines)
+- `core/islamic/quran_core/src/search/__init__.py` (1 lines)
+- `core/islamic/quran_core/src/api/__init__.py` (1 lines)
+- `core/islamic/quran_core/src/geometry/__init__.py` (1 lines)
+- `core/islamic/quran_core/src/physics/__init__.py` (1 lines)
+- `core/islamic/qf_core/fiqh/__init__.py` (1 lines)
+- `core/islamic/qf_core/verify/__init__.py` (1 lines)
+- `core/islamic/qf_core/tests/__init__.py` (1 lines)
+- `core/islamic/qf_core/practice/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/multi_agent/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/continual/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/causal/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/self_improving/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/nas/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/xai/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/neuro_symbolic/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/brain_computer/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/meta_learning/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/cross_lingual/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/federated/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/uncertainty/__init__.py` (1 lines)
+- `core/islamic/traditions/analysis/models/research/evolutionary/__init__.py` (1 lines)
+- `deliverable/apps/explorer/__init__.py` (1 lines)
+- `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/skill-creator/scripts/__init__.py` (1 lines)
+- `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pptx/scripts/__init__.py` (1 lines)
+- `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/docx/scripts/__init__.py` (2 lines)
+- `data/corpus/integrations/__init__.py` (1 lines)
+- `data/quran/__init__.py` (1 lines)
+- `data/quran/embeddings/__init__.py` (1 lines)
+- `data/quran/embeddings/tests/__init__.py` (1 lines)
+- `data/quran/search/__init__.py` (1 lines)
+- `data/quran/search/tests/__init__.py` (1 lines)
+- `data/quran/api/tests/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/framework/tests/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/ontology/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/ontology/tests/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/verification/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/sources/tests/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/infrastructure/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/data/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/tafsir/__init__.py` (1 lines)
+- `data/quran/corpus_extraction/tafsir/tests/__init__.py` (1 lines)
+
+## Tiny files (<25 lines, excl. __init__/conftest/tests)
+
+- `research/cqrf/math_frontier.py` (7 lines)
+- `research/cqrf/frontier.py` (7 lines)
+- `research/cqrf/core/store_paths.py` (23 lines)
+- `research/cqrf/qmath/errors.py` (22 lines)
+- `research/math/suites/frontier/conjectures.py` (23 lines)
+- `research/math/general/graph_theory.py` (23 lines)
+- `core/nomos/applications/government/policy_simulator.py` (16 lines)
+- `core/nomos/applications/government/crisis_response.py` (14 lines)
+- `core/nomos/applications/healthcare/drug_discovery.py` (17 lines)
+- `core/nomos/applications/healthcare/diagnosis.py` (17 lines)
+- `core/nomos/applications/education/grading.py` (16 lines)
+- `core/nomos/applications/education/tutor.py` (16 lines)
+- `core/nomos/applications/business/strategy.py` (14 lines)
+- `core/nomos/applications/business/market_research.py` (16 lines)
+- `core/nomos/applications/finance/trading.py` (16 lines)
+- `core/nomos/applications/finance/risk.py` (16 lines)
+- `core/nomos/applications/creative/art_generator.py` (18 lines)
+- `core/nomos/applications/creative/music_composer.py` (16 lines)
+- `core/nomos/applications/legal/case_predictor.py` (15 lines)
+- `core/nomos/applications/legal/contract_analyzer.py` (16 lines)
+- `core/nomos/applications/scientific/hypothesis.py` (16 lines)
+- `core/nomos/applications/scientific/experiment.py` (14 lines)
+- `core/islamic/traditions/analysis/models/research/multi_agent/collaboration.py` (15 lines)
+- `core/islamic/traditions/analysis/models/research/continual/replay.py` (17 lines)
+- `core/islamic/traditions/analysis/models/research/causal/discovery.py` (17 lines)
+- `core/islamic/traditions/analysis/models/research/self_improving/meta.py` (16 lines)
+- `core/islamic/traditions/analysis/models/research/nas/search_controller.py` (17 lines)
+- `core/islamic/traditions/analysis/models/research/quantum_classical/hybrid.py` (15 lines)
+- `core/islamic/traditions/analysis/models/research/xai/saliency.py` (12 lines)
+- `core/islamic/traditions/analysis/models/research/neuro_symbolic/integration.py` (16 lines)
+- `core/islamic/traditions/analysis/models/research/brain_computer/architecture.py` (15 lines)
+- `core/islamic/traditions/analysis/models/research/meta_learning/maml.py` (18 lines)
+- `core/islamic/traditions/analysis/models/research/cross_lingual/embeddings.py` (14 lines)
+- `core/islamic/traditions/analysis/models/research/federated/aggregation.py` (14 lines)
+- `core/islamic/traditions/analysis/models/research/uncertainty/bayesian.py` (16 lines)
+- `core/islamic/traditions/analysis/models/research/evolutionary/search.py` (14 lines)
+- `core/islamic/traditions/analysis/models/art/cubism.py` (23 lines)
+- `core/islamic/traditions/analysis/models/econ/game_theory.py` (23 lines)
+- `core/islamic/traditions/analysis/models/eco/food_web.py` (23 lines)
+- `core/islamic/traditions/analysis/models/physics/string_theory.py` (24 lines)
+- `core/islamic/traditions/analysis/models/physics/relativity.py` (23 lines)
+- `core/islamic/traditions/analysis/models/physics/thermodynamics.py` (24 lines)
+- `core/islamic/traditions/analysis/models/chem/periodic.py` (23 lines)
+- `core/islamic/traditions/analysis/models/chem/molecular.py` (24 lines)
+- `core/islamic/traditions/analysis/models/chem/reaction.py` (24 lines)
+- `core/islamic/traditions/analysis/models/med/diagnosis.py` (23 lines)
+- `.claude/skills/synced/7cd35cfb-cf1b-4db7-a9bf-ce6ae499f2a8_ea9fcb0b-d1ce-479b-be3d-04eeff58abcf/pdf/scripts/check_fillable_fields.py` (12 lines)
+- `data/quran/surah_analysis/run_analysis.py` (19 lines)
+
+## Phantom imports
+
+
+### `corpus_connector` (78 files)
+
+- `research/science/fiqh/qisas_retribution_optimal/qisas_retribution_optimal.py`
+- `research/science/fiqh/zakat_purification_economic_flow/zakat_purification_economic_flow.py`
+- `research/science/fiqh/maqasid_optimal_transport/maqasid_optimal_transport.py`
+- `research/science/fiqh/rizq_stochastic_distribution/rizq_stochastic_distribution.py`
+- `research/science/fiqh/miras_inheritance_mechanism/miras_inheritance_mechanism.py`
+- `research/science/fiqh/stochastic_jurisprudence/stochastic_jurisprudence.py`
+- `research/science/fiqh/bayesian_fiqh_network/bayesian_fiqh_network.py`
+- `research/science/fiqh/floer_ibadah/floer_ibadah.py`
+- `research/science/fiqh/algebraic_topology_salah/algebraic_topology_salah.py`
+- `research/science/applied/government/government.py`
+- `research/science/applied/healthcare/healthcare.py`
+- `research/science/applied/psychology/psychology.py`
+- `research/science/applied/education/education.py`
+- `research/science/applied/business/business.py`
+- `research/science/applied/mathematics/mathematics.py`
+- `research/science/applied/cosmology/cosmology.py`
+- `research/science/applied/finance/finance.py`
+- `research/science/applied/creative/creative.py`
+- `research/science/applied/systems/systems.py`
+- `research/science/applied/legal/legal.py`
+- `research/science/applied/engineering/engineering.py`
+- `research/science/applied/scientific/scientific.py`
+- `research/science/neuroscience/spectral_connectome.py`
+- `research/science/neuroscience/active_inference_perception.py`
+- `research/science/neuroscience/tda_neural_activity.py`
+- `research/science/corpus/hadith_linker.py`
+- `research/science/corpus/tradition_comparator.py`
+- `research/science/chemistry/information_geometry_molecules.py`
+- `research/science/chemistry/stochastic_reaction_kinetics.py`
+- `research/science/akhlaq/sukun_dynamical_equilibrium/sukun_dynamical_equilibrium.py`
+- `research/science/akhlaq/tazkiyah_information_purification/tazkiyah_information_purification.py`
+- `research/science/akhlaq/game_theory_shura/game_theory_shura.py`
+- `research/science/akhlaq/rahma_mercy_kernel/rahma_mercy_kernel.py`
+- `research/science/akhlaq/istighfar_error_correction/istighfar_error_correction.py`
+- `research/science/akhlaq/khilafa_stewardship_dynamics/khilafa_stewardship_dynamics.py`
+- `research/science/akhlaq/ummah_network_resilience/ummah_network_resilience.py`
+- `research/science/akhlaq/normative_topology/normative_topology.py`
+- `research/science/akhlaq/ihsan_optimization/ihsan_optimization.py`
+- `research/science/akhlaq/shura_consultation_vertex/shura_consultation_vertex.py`
+- `research/science/akhlaq/stochastic_tawbah/stochastic_tawbah.py`
+- `research/science/akhlaq/adl_justice_equilibrium/adl_justice_equilibrium.py`
+- `research/science/akhlaq/nonequilibrium_dawah/nonequilibrium_dawah.py`
+- `research/science/akhlaq/tawakkul_trust_stochastic/tawakkul_trust_stochastic.py`
+- `research/science/akhlaq/sabr_patience_temporal_discounting/sabr_patience_temporal_discounting.py`
+- `research/science/quran/ayah_18_25_309_solar_lunar_correction/ayah_18_25_309_solar_lunar_correction.py`
+- `research/science/quran/ayah_57_25_iron_extraterrestrial/ayah_57_25_iron_extraterrestrial.py`
+- `research/science/quran/root_sma_heavens/root_sma_heavens.py`
+- `research/science/quran/root_ma_water/root_ma_water.py`
+- `research/science/quran/quranic_studies/algorithms/jurisprudence_analyzer.py`
+- `research/science/quran/quranic_studies/algorithms/metaphor_extraction.py`
+- `research/science/quran/quranic_studies/algorithms/madhab_lookup.py`
+- `research/science/quran/quranic_studies/algorithms/morphological_analyzer.py`
+- `research/science/quran/quranic_studies/models/verse_concept_mapper.py`
+- `research/science/quran/quranic_studies/models/concept_sources.py`
+- `research/science/quran/study_quran_integration/integrator.py`
+- `research/science/quran/study_quran_integration/parser.py`
+- `research/science/quran/ayah_4_11_12_inheritance_algebra/ayah_4_11_12_inheritance_algebra.py`
+- `research/science/quran/ayah_8_60_deterrence_game_theory/ayah_8_60_deterrence_game_theory.py`
+- `research/science/quran/causal_abrogation_mechanics/causal_abrogation_mechanics.py`
+- `research/science/quran/root_nhr_river/root_nhr_river.py`
+- `research/science/quran/tajweed_wavelet_tomography/tajweed_wavelet_tomography.py`
+- `research/science/hadith/causal_inference_sunnah/causal_inference_sunnah.py`
+- `research/science/hadith/random_matrix_hadith/random_matrix_hadith.py`
+- `research/science/medicine/bayesian_diagnostic.py`
+- `research/science/medicine/causal_inference_treatment.py`
+- `research/science/aqidah/information_geometry_iman/information_geometry_iman.py`
+- `research/science/aqidah/qadar_causal_inference/qadar_causal_inference.py`
+- `research/science/mind/qalb_heart_dynamical/qalb_heart_dynamical.py`
+- `research/science/ops/run_reality_check.py`
+- `research/science/climate/nonequilibrium_climate.py`
+- `research/science/climate/percolation_tipping_points.py`
+- `research/science/physics/renormalization_group_critical.py`
+- `research/science/physics/random_matrix_quantum_chaos.py`
+- `research/science/physics/topological_phases_matter.py`
+- `research/science/biology/stochastic_gene_expression.py`
+- `research/science/biology/information_geometry_evolution.py`
+- `research/science/biology/optimal_transport_single_cell.py`
+- `data/quran/corpus_extraction/qurashi_enricher.py`
+
+### `frontier_models` (16 files)
+
+- `research/science/ai/frontier_neuro_symbolic/integrations/hrr_qiraat_binding.py`
+- `research/science/ai/frontier_neuro_symbolic/integrations/moe_three_world.py`
+- `core/nomos/research/benchmarks/benchmark_models.py`
+- `core/nomos/research/benchmarks/performance/benchmark_suite.py`
+- `core/nomos/tests/test_pipeline_integration.py`
+- `core/nomos/tests/test_frontier_models.py`
+- `core/nomos/tests/test_all_frontier_models.py`
+- `core/nomos/integrations/huggingface/models/hf_integration.py`
+- `core/nomos/engine/pipeline_orchestrator.py`
+- `core/nomos/engine/consciousness_orchestrator.py`
+- `core/nomos/engine/master_integration.py`
+- `core/nomos/engine/demo_5layer_pipeline.py`
+- `core/islamic/traditions/analysis/models/api.py`
+- `core/islamic/traditions/analysis/models/test_all_models.py`
+- `core/islamic/traditions/analysis/models/demos/wild_models_demo.py`
+- `core/islamic/traditions/analysis/models/demos/comprehensive_demo.py`
+
+### `frontierqu` (40 files)
+
+- `research/science/ai/frontier_neuro_symbolic/integrations/topological_pipeline.py`
+- `core/nomos/tests/conftest.py`
+- `core/nomos/tests/test_v3_integration.py`
+- `core/nomos/tests/test_imports.py`
+- `core/nomos/tests/test_integration.py`
+- `core/nomos/tests/core/test_tensor.py`
+- `core/nomos/tests/core/test_simplicial.py`
+- `core/nomos/tests/core/test_qiraat.py`
+- `core/nomos/tests/core/test_quran_data.py`
+- `core/nomos/tests/agentic/test_agent.py`
+- `core/nomos/tests/agentic/test_tafsir_agent.py`
+- `core/nomos/tests/agentic/test_tools.py`
+- `core/nomos/tests/api/test_server.py`
+- `core/nomos/tests/geometry/test_fisher_metric.py`
+- `core/nomos/tests/data/test_corpus_coverage.py`
+- `core/nomos/tests/data/test_morphology_lexicon.py`
+- `core/nomos/engine/demo_5layer_pipeline.py`
+- `core/islamic/quran_core/tests/topology/test_persistent_homology.py`
+- `core/islamic/quran_core/tests/logic/test_naskh.py`
+- `core/islamic/quran_core/tests/logic/test_deontic.py`
+- `core/islamic/quran_core/tests/logic/test_isnad.py`
+- `core/islamic/quran_core/tests/search/test_embedding_store.py`
+- `core/islamic/quran_core/tests/linguistic/test_nahw.py`
+- `core/islamic/quran_core/tests/linguistic/test_balaghah.py`
+- `core/islamic/quran_core/tests/linguistic/test_tajweed.py`
+- `core/islamic/quran_core/tests/linguistic/test_sarf.py`
+- `core/islamic/quran_core/tests/physics/test_message_passing.py`
+- `core/islamic/quran_core/src/topology/persistent_homology.py`
+- `core/islamic/quran_core/src/core/qiraat.py`
+- `core/islamic/quran_core/src/core/simplicial.py`
+- `core/islamic/quran_core/src/core/tensor.py`
+- `core/islamic/quran_core/src/agentic/tools.py`
+- `core/islamic/quran_core/src/agentic/agent.py`
+- `core/islamic/quran_core/src/agentic/tafsir_agent.py`
+- `core/islamic/quran_core/src/search/embedding_store.py`
+- `core/islamic/quran_core/src/linguistic/sarf.py`
+- `core/islamic/quran_core/src/api/server.py`
+- `core/islamic/quran_core/src/physics/message_passing.py`
+- `core/islamic/quran_core/src/data/quran_text.py`
+- `core/islamic/quran_core/src/data/__init__.py`
+
+### `substrates` (2 files)
+
+- `core/nomos/consciousness/orchestrator_v2.py`
+- `core/nomos/consciousness/test_year2.py`
+
+## Syntax-broken
+
+(none)

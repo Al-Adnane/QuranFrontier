@@ -95,7 +95,7 @@ def render(records: List[AyahRecord], surah: int, name_en: str) -> str:
         cl = "" if r.cluster is None else str(r.cluster)
         L.append(
             f"{r.ayah} & {r.words} & {r.letters} & {r.abjad:,} & {r.roots} & "
-            f"{r.fields} & {cl} & {r.qiraat_variants} & {r.tafsir_entries} & "
+            f"{'--' if r.fields is None else r.fields} & {cl} & {r.qiraat_variants} & {r.tafsir_entries} & "
             f"{tex_safe(r.meaning)} \\\\"
         )
     L.append(r"\bottomrule")

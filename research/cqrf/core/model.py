@@ -520,12 +520,59 @@ DISCIPLINES: List[Dict[str, str]] = [
     {"id": "qisas", "nameAr": "القصص والأخبار", "name": "al-Qiṣaṣ wa-l-akhbār", "tier": "supplementary"},
     {"id": "amthal", "nameAr": "الأمثال", "name": "al-Amthāl", "tier": "supplementary"},
     {"id": "aqsam", "nameAr": "الأقسام", "name": "al-Aqsām", "tier": "supplementary"},
+    # --- Ansari-taxonomy additions (2026-12-23) ---
+    # Layer 3 (Ansari): syntactic pauses determine grammatical dependencies and legal meaning
+    {"id": "waqf", "nameAr": "الوقف والابتداء", "name": "al-Waqf wa-l-ibtidāʾ", "tier": "essential"},
+    # Layer 4 (Ansari): Uthmanic script, archaic spelling, calligraphic signs
+    {"id": "rasm", "nameAr": "رسم المصحف والضبط", "name": "Rasm al-muṣḥaf wa-l-ḍabṭ", "tier": "important"},
+    # Layer 5 (Ansari): verse endings, rhyme cadences, rhetorical alignment
+    {"id": "fawasil", "nameAr": "الفواصل ورؤوس الآيات", "name": "al-Fawāṣil wa-ruʾūs al-āyāt", "tier": "important"},
+    # Layer 14 (Ansari): chronological framework; Makkan vs. Medinan contextualization
+    {"id": "makki_madani", "nameAr": "المكي والمدني", "name": "al-Makkī wa-l-Madanī", "tier": "essential"},
+    # Layer 20 (Ansari): general/specific, absolute/qualified — foundational hermeneutics
+    {"id": "amm_khass", "nameAr": "العام والخاص / المطلق والمقيد", "name": "al-ʿĀmm wa-l-khāṣṣ / al-Muṭlaq wa-l-muqayyad", "tier": "essential"},
+    # Layer 22 (Ansari): higher objectives of Islamic law — the teleological reading layer
+    {"id": "maqasid", "nameAr": "مقاصد الشريعة", "name": "Maqāṣid al-sharīʿah", "tier": "important"},
+    # Layer 23 (Ansari): divine attributes, Tawhid, predestination, eschatology
+    {"id": "aqadi", "nameAr": "التفسير العقدي / الكلامي", "name": "al-Tafsīr al-ʿaqadī / al-kalāmī", "tier": "important"},
+    # Layer 24 (Ansari): rational proofs, cosmological arguments, anti-skepticism
+    {"id": "jadal", "nameAr": "الجدل والبراهين", "name": "al-Jadal wa-l-barāhīn", "tier": "supplementary"},
+    # Layer 26 (Ansari): macro-structure, ring composition, central theme per surah (ʿAmūd)
+    {"id": "nazm", "nameAr": "نظم القرآن / التناظر", "name": "Naẓm al-Qurʾān / ring composition", "tier": "important"},
+    # Layer 28 (Ansari): personal transformation, the Qur'an as direct address to the reader's soul
+    {"id": "tadabbur", "nameAr": "التدبر والتزكية", "name": "al-Tadabbur wa-l-tazkiyah", "tier": "important"},
+    # Layer 29 (Ansari): spiritual allusions bounded by orthodox outer text — Ishari layer
+    {"id": "ishari", "nameAr": "التفسير الإشاري", "name": "al-Tafsīr al-ishārī", "tier": "supplementary"},
+    # Layer 30 (Ansari): Qur'an as dynamic guide for societal reform — Abduh/Rida/Ibn Ashur tradition
+    {"id": "adabi_ijtimaii", "nameAr": "التفسير الأدبي الاجتماعي", "name": "al-Tafsīr al-adabī al-ijtimāʿī", "tier": "supplementary"},
+    # Layer 31 (Ansari): cosmological/biological/geological Quranic signs — requires caution on scientific claims
+    {"id": "ijaz_ilmi", "nameAr": "الإعجاز العلمي والكوني", "name": "al-Iʿjāz al-ʿilmī wa-l-kawnī", "tier": "supplementary"},
+    # Zarkashī / Suyūṭī gap-fill (2026-12-23) ─ 14 disciplines absent from the 33-entry list
+    {"id": "muarrab", "nameAr": "الألفاظ المعربة", "name": "al-Muʿarrab / Non-Arabic vocabulary", "tier": "important"},
+    {"id": "lughat", "nameAr": "لغات القرآن", "name": "Lughāt al-Qurʾān / Arabic dialects", "tier": "important"},
+    {"id": "mujmal_mubayyan", "nameAr": "المجمل والمبين", "name": "al-Mujmal wa-l-mubayyan", "tier": "essential"},
+    {"id": "mantuk_mafhum", "nameAr": "المنطوق والمفهوم", "name": "al-Manṭūq wa-l-mafhūm", "tier": "essential"},
+    {"id": "mubhamat", "nameAr": "المبهمات", "name": "al-Mubhamāt / Unnamed persons and places", "tier": "important"},
+    {"id": "fawatih_suwar", "nameAr": "فواتح السور", "name": "Fawātiḥ al-suwar / Surah openings", "tier": "important"},
+    {"id": "mushkil", "nameAr": "مشكل القرآن", "name": "Mushkil al-Qurʾān / Apparent contradictions", "tier": "important"},
+    {"id": "mutashabih_lafz", "nameAr": "متشابه اللفظ", "name": "al-Mutashābih al-lafẓī / Similar-sounding verses", "tier": "important"},
+    {"id": "adab_tilawah", "nameAr": "آداب التلاوة", "name": "Ādāb al-tilāwah / Etiquette of recitation", "tier": "supplementary"},
+    {"id": "jam_quran", "nameAr": "جمع القرآن وترتيبه", "name": "Jamʿ al-Qurʾān wa-tartībuh / Compilation", "tier": "important"},
+    {"id": "khawas_quran", "nameAr": "خواص القرآن", "name": "Khawāṣṣ al-Qurʾān / Special properties and ruqyah", "tier": "supplementary"},
+    {"id": "shurut_mufassir", "nameAr": "شروط المفسر وآدابه", "name": "Shurūṭ al-mufassir / Conditions of the exegete", "tier": "supplementary"},
+    {"id": "tabaqat_mufassirin", "nameAr": "طبقات المفسرين", "name": "Ṭabaqāt al-mufassirīn / Generations of commentators", "tier": "supplementary"},
+    {"id": "asmaa_suwar", "nameAr": "أسماء السور", "name": "Asmāʾ al-suwar / Names of chapters", "tier": "supplementary"},
 ]
 
-# disciplines where a PROXY exists but the discipline itself does not: morphology gives
-# root/lemma/stem/POS, which is not full iʿrāb parsing. Counted separately so the report
-# cannot claim more than it holds.
-PARTIAL_DISCIPLINES = {"irab"}
+# disciplines where a PROXY exists but the discipline itself does not. Counted separately
+# so the report cannot claim more than it holds.
+#   irab: morphology gives root/lemma/stem/POS, not full parsing
+#   waqf: al-Sarrāj tiers + printed marks present; full syntactic analysis absent
+#   fawasil: fāṣila per verse computed; cadence not formally analysed
+#   makki_madani: revelationPlace field present (FACTUAL/ABSTAIN); full chronology absent
+#   nasikh: discussed-in-naskh-literature flag present; not assessed as mansūkh/ghair-mansūkh
+#   amm_khass: uṣūl form signals present (2,709 verses); not formally tagged
+PARTIAL_DISCIPLINES = {"irab", "waqf", "fawasil", "makki_madani", "nasikh", "amm_khass"}
 
 # disciplines the framework computes or cites directly, and how
 DISCIPLINE_METHOD: Dict[str, str] = {
@@ -537,13 +584,42 @@ DISCIPLINE_METHOD: Dict[str, str] = {
     "gharib": "cited: Ibn Qutaybah, Gharīb al-Qurʾān",
     "tafsir_ray": "cited: al-Jalālayn and further editions",
     "irab": "partial: morphology gives root/lemma/stem/POS, not full iʿrāb",
-    "nasikh": "field present; NOT assessed (naskhStatus defaults to Unassessed)",
+    "nasikh": "partial: 201 verses discussed in naskh literature (never labelled mansūkh; quotation-confirmed); assessment deferred",
     "muhkam": "not assessed; dalalahClaims is empty by design",
     "qiraat": "NOT AVAILABLE: neither quran.com nor ansari.chat exposes qirāʾāt",
     "wujuh": "not modelled", "ijaz": "not modelled (and no miracle scoring permitted)",
     "hadith": "not modelled; hadith are not an integer", "tajwid": "not modelled",
     "fadail": "not modelled", "mawdui": "not modelled", "qisas": "not modelled",
     "amthal": "not modelled", "aqsam": "not modelled",
+    # Ansari-taxonomy additions (2026-12-23)
+    "waqf": "not modelled; requires waqf-mark edition (al-Sarrāj tiers are a proxy at the surah level only)",
+    "rasm": "not modelled; Uthmanic orthographic variants require a specialised corpus",
+    "fawasil": "partial: verse-ending rhyme detectable from transliteration; cadence not formally analysed",
+    "makki_madani": "partial: revelationPlace field in L1 carries FACTUAL/ABSTAIN status (sourced from quran.com metadata)",
+    "amm_khass": "not modelled; requires usul al-fiqh rule tagging beyond current scope",
+    "maqasid": "not modelled; objectives-based tagging not yet implemented",
+    "aqadi": "not modelled; creedal tagging requires a dedicated theological taxonomy",
+    "jadal": "not modelled; polemical passages identifiable thematically but not formally tagged",
+    "nazm": "not modelled; ring-composition / ʿAmūd detection is an open research problem; munasabat cites al-Biqāʿī as a proxy",
+    "tadabbur": "not modelled; personal transformation is not a computational output",
+    "ishari": "not modelled; spiritual allusion tagging falls outside the ABSTAIN-enforced scope",
+    "adabi_ijtimaii": "not modelled; socio-reformist reading requires modern commentary corpora not yet integrated",
+    "ijaz_ilmi": "not modelled (and scientific i'jaz scoring is not permitted — caution: fleeting hypotheses must not be imposed on definitive revelation)",
+    # Zarkashī / Suyūṭī gap-fill (2026-12-23)
+    "muarrab": "not modelled; identifying foreign-origin vocabulary requires specialised lexicographic tagging (distinct from gharib)",
+    "lughat": "not modelled; dialectal variant analysis requires a multi-ahruf corpus not yet integrated",
+    "mujmal_mubayyan": "not modelled; concise/detailed tagging requires usul al-fiqh rule classification beyond current scope",
+    "mantuk_mafhum": "not modelled; mafhum al-muwafaqah and mafhum al-mukhalafah require semantic inference not yet implemented",
+    "mubhamat": "not modelled; named-entity resolution for Quranic allusions (unnamed persons/places) requires dedicated corpus",
+    "fawatih_suwar": "not modelled; ḥurūf muqaṭṭaʿah and surah-opening typology tracked as metadata but not formally analysed",
+    "mushkil": "not modelled; apparent-contradiction detection requires cross-verse logical reasoning",
+    "mutashabih_lafz": "not modelled; similar-sounding verse detection is tractable computationally (string similarity) but not yet implemented",
+    "adab_tilawah": "not modelled; recitation etiquette is a normative/behavioural discipline, not a text property",
+    "jam_quran": "not modelled; compilation history is SOURCE-layer historiography, not a computable property of the text",
+    "khawas_quran": "not modelled; special properties are a normative/spiritual designation, not computable",
+    "shurut_mufassir": "not modelled; conditions of the exegete are meta-disciplinary (about scholars, not the text)",
+    "tabaqat_mufassirin": "not modelled; biographical/generational classification of commentators is historiography",
+    "asmaa_suwar": "not modelled; chapter-name etymologies are SOURCE-layer data not yet ingested",
 }
 
 

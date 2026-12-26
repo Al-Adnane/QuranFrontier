@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Quran Algorithm (CQRF) — what was built</title>
+<style>
+  :root{
+    --ink:#142314; --paper:#faf8f0; --accent:#2e7d4f; --accent-deep:#1f5c38;
+    --accent-light:#eaf3ea; --muted:#5c6b5c; --line:#ddd4c2; --warn:#b3261e;
+    --warn-bg:#fdf2f0; --amber:#8a5a14; --amber-bg:#fdf6ec; --blue:#2f6db0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+       color:var(--ink);background:var(--paper);line-height:1.55}
+  .container{max-width:1060px;margin:0 auto;padding:0 22px}
+  header{padding:34px 0 10px;text-align:center}
+  .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);
+          font-weight:900;margin-bottom:10px}
+  h1{font-size:36px;line-height:1.15;margin:0 0 10px;letter-spacing:-0.5px}
+  .sub{color:var(--muted);max-width:720px;margin:0 auto;font-size:16px}
+  h2{font-size:22px;margin:0 0 6px;letter-spacing:-0.3px}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  section{padding:26px 0}
+  .rule{height:1px;background:var(--line);margin:10px 0 26px}
+
+  /* pipeline */
+  .flow{display:flex;flex-direction:column;gap:0;max-width:760px;margin:0 auto}
+  .stage{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:stretch}
+  .stage .label{background:var(--accent);color:#fff;border-radius:12px;padding:12px 14px;
+                font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;
+                text-align:center}
+  .stage .body{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+               font-size:14px;color:var(--ink)}
+  .stage .body b{color:var(--accent-deep)}
+  .arrow{height:26px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .arrow::before{content:"▼";font-size:12px}
+
+  /* family cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;
+        flex-direction:column;gap:6px}
+  .card h3{margin:0;font-size:15.5px}
+  .card .big{font-size:24px;font-weight:900;letter-spacing:-0.4px}
+  .card p{margin:0;font-size:12.8px;color:var(--muted)}
+  .chip{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+        padding:2px 8px;border-radius:5px;width:max-content}
+  .chip.ok{background:var(--accent-light);color:var(--accent-deep);border:1px solid #c6dfc9}
+  .chip.part{background:var(--amber-bg);color:var(--amber);border:1px solid #eadbb8}
+  .chip.bad{background:var(--warn-bg);color:var(--warn);border:1px solid #ecc8c3}
+
+  /* honesty buckets */
+  .buckets{display:flex;flex-direction:column;gap:8px;max-width:760px}
+  .bucket{display:grid;grid-template-columns:170px 1fr 46px;gap:10px;align-items:center;font-size:13.5px}
+  .bar{height:16px;background:#ece7da;border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px}
+  .b-covered{background:var(--accent)}
+  .b-partial{background:#d9a441}
+  .b-declared{background:#a9b8a9}
+  .b-absent{background:#c9a3a3}
+  .b-notrep{background:#b9b3c9}
+
+  /* annex */
+  .annex{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.annex{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .panel h3{margin:0 0 8px;font-size:16px}
+  .panel p{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+  .formula{font-family:"Courier New",monospace;background:#101d10;color:#d7e4d7;
+           padding:12px 14px;border-radius:8px;font-size:13px;text-align:center;margin:10px 0}
+  ul.tight{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+  ul.tight b{color:var(--ink)}
+  .remains{background:var(--warn-bg);border:1px solid #ecc8c3;border-radius:14px;padding:18px}
+  .remains h3{margin:0 0 8px;font-size:16px;color:var(--warn)}
+  .remains li{font-size:13.5px;margin-bottom:4px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var(--muted);
+         font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="kicker">QuranFrontier · CQRF</div>
+    <h1>The Quran Algorithm</h1>
+    <p class="sub">What this working session built: a citation-backed classical corpus, per-school serving,
+    a measured honesty layer, and the primon-gas instrument that tests what all of it actually contains.</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>1 · The pipeline</h2>
+    <p class="hint">From OCR'd primary sources to a reproducible per-verse record.</p>
+    <div class="flow">
+      <div class="stage"><div class="label">Sources</div><div class="body">
+        6 classical works (OCR) · Makkī's <b>al-Īḍāḥ</b> · al-Dānī's <b>al-Bayān</b> (tafsircenter DB) ·
+        qirāʾāt store · tafsir spans · printed muṣḥaf waqf marks
+      </div></div>
+      <div class="arrow"></div>
+      <div class="stage"><div class="label">Adapters</div><div class="body">
+        One per family (naskh, wujūh, amthāl, qiṣaṣ, fawāṣil). Guards enforce provenance rules;
+        a source that restates its own conclusion is rejected.
+      </div></div>
+      <div class="arrow"></div>
+      <div class="stage"><div class="label">Corpus</div><div class="body">
+        <b>1,075 records</b> · naskh 94 · wujūh 475 · amthāl 16 · qiṣaṣ 490 · fawāṣil 0 rows
+        (served instead from the DB). Rebuilt and validated: 0 errors.
+      </div></div>
+      <div class="arrow"></div>
+      <div class="stage"><div class="label">record_layers</div><div class="body">
+        Per-verse merge: naskh <b>bySchool</b> + Makkī statements · quotation-confirmed wujūh/amthāl ·
+        qiṣaṣ provenance (unassessed / israeli / thaqifi) · waqf tiers
+      </div></div>
+      <div class="arrow"></div>
+      <div class="stage"><div class="label">Verse record</div><div class="body">
+        <b>cited_sciences</b> · naskhMakki · qisas provenance · waqfTiers · wujūh lemma index
+      </div></div>
+      <div class="arrow"></div>
+      <div class="stage"><div class="label">Dataset</div><div class="body">
+        114 sūrah JSONs, each manifest pinned by <b>datasetSha256</b> → rebuild is byte-reproducible.
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>2 · The five classical families</h2>
+    <p class="hint">Records held, and what the citation audit actually supports.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="chip part">partial</span>
+        <h3>Naskh</h3>
+        <div class="big">94 + Makkī</div>
+        <p>3 schools (Ibn Ḥazm 91 · Ibn ʿAbbās 2 · Ibn ʿUmar 1).
+        26 confirmed · 57 number-only · 11 contradicted. Makkī: 466 statements at 169 verses.
+        Union rule → <b>183 verses</b>.</p>
+      </div>
+      <div class="card">
+        <span class="chip part">partial</span>
+        <h3>Wujūh wa-Naẓāʾir</h3>
+        <div class="big">475</div>
+        <p>Records at <b>336 distinct verses</b>. 473 number-only · 2 confirmed.
+        Spelling-folding retest: 6 of 491 across wujūh + amthāl.</p>
+      </div>
+      <div class="card">
+        <span class="chip part">partial</span>
+        <h3>Amthāl</h3>
+        <div class="big">16</div>
+        <p>ʿAlī Fikrī 1936 (drawing on Ibn al-Qayyim). 15 number-only · 1 confirmed.
+        The 4,078-instance corpus URL is dead.</p>
+      </div>
+      <div class="card">
+        <span class="chip bad">flagged</span>
+        <h3>Qiṣaṣ</h3>
+        <div class="big">490</div>
+        <p>Ibn Kathīr (OCR). 466 unassessed · 13 israeli · 11 thaqifi.
+        Only <b>13</b> anchored to a verse. All 13 israeli sources are tautologies
+        ("borrowed from: الإسرائيليات") → flagged, <b>not identified</b>.</p>
+      </div>
+      <div class="card">
+        <span class="chip ok">per-row cited</span>
+        <h3>Fawāṣil</h3>
+        <div class="big">241 sūrahs</div>
+        <p>0 corpus rows; served from al-Dānī's <i>al-Bayān</i>. Six schools per sūrah,
+        each row carrying locator + <b>content hash</b>. Disagreements shown, never averaged.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>3 · The honesty layer</h2>
+    <p class="hint">51 sub-disciplines, measured from artifacts into five buckets. Nothing is a percentage of "done".</p>
+    <div class="buckets">
+      <div class="bucket"><span>Covered</span><div class="bar"><i class="b-covered" style="width:0%"></i></div><b>0</b></div>
+      <div class="bucket"><span>Partial</span><div class="bar"><i class="b-partial" style="width:47%"></i></div><b>4</b></div>
+      <div class="bucket"><span>Declared only</span><div class="bar"><i class="b-declared" style="width:94%"></i></div><b>16</b></div>
+      <div class="bucket"><span>Absent</span><div class="bar"><i class="b-absent" style="width:100%"></i></div><b>19</b></div>
+      <div class="bucket"><span>Not representable</span><div class="bar"><i class="b-notrep" style="width:70%"></i></div><b>12</b></div>
+    </div>
+    <p class="hint" style="margin-top:12px">"Partial" means evidence exists but is thin or unverified. "Not representable" is not a gap:
+    some disciplines describe the reader or a juristic judgement, and modelling them would be the category error the framework refuses.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>4 · The mathematical annex</h2>
+    <div class="annex">
+      <div class="panel">
+        <h3>Primon gas · <span style="color:var(--accent)">implemented &amp; tested</span></h3>
+        <p>The exact identity behind "ζ as a partition function", with a rigorous truncation bound:</p>
+        <div class="formula">ζ(β) = ∏<sub>p</sub> (1 − p<sup>−β</sup>)<sup>−1</sup> = Σ<sub>n</sub> n<sup>−β</sup></div>
+        <ul class="tight">
+          <li>Exact gas: Hagedorn <b>pole at β = 1</b> (simple pole).</li>
+          <li>Finite spectra: <b>no pole at all</b>; C(β) decreases monotonically from M to 0.</li>
+          <li>Applied to all 7 measurable Tier A items via their prime spectra.</li>
+          <li><b>11 tests passing</b> · <code>research/math/general/primon_gas/</code></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>RH → KT → factoring · <span style="color:var(--warn)">negative result</span></h3>
+        <p>Investigated against primary sources and recorded:</p>
+        <ul class="tight">
+          <li>RH → KT: <b>no primary source</b>; nearest is KT RG → cyclic RG → Berry–Keating.</li>
+          <li>KT → factoring: <b>category error</b> (a transition is not an algorithm).</li>
+          <li>RH → factoring: at most <b>N<sup>1/5</sup></b> class-group methods under GRH, still exponential.</li>
+          <li>Shor is <b>order finding</b>; zeta zeros play no role.</li>
+          <li>Local numerics: ζ zeros are <b>GUE-like</b> (KS 0.071 vs Poisson 0.353).</li>
+          <li><b>38 primary references</b> · <code>docs/RIEMANN_KT_FACTORING.md</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="remains">
+      <h3>What remains open</h3>
+      <ul>
+        <li>Full <code>build_corpus --all</code> rebuild after the final discipline-map edits (114 sūrahs), then the full CQRF suite.</li>
+        <li>Committing on <code>cqrf/sixteen-layers</code> — only my files; a concurrent process is editing the same tree.</li>
+        <li>The 4,078-instance amthāl corpus: URL 404, no substitute found.</li>
+        <li>Wujūh/amthāl quotations are OCR-destroyed (6 of 491 recoverable) — a cleaner edition is needed.</li>
+        <li>Formal layer: Lean scaffold without ℂ/ζ, so even RH's statement cannot yet be formalized.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    QuranFrontier · CQRF · generated 2026-12-12 · figures measured from stored artifacts, never estimated.<br>
+    A research framework, not a mushaf replacement or a fatwa service.
+  </div>
+</footer>
+
+</body>
+</html>

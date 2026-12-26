@@ -28,10 +28,16 @@ derived mechanically. It is the honest floor of a "mathematical translation", no
 """
 from __future__ import annotations
 
+import json
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import surface as S
+
+SYMBOLS = Path(__file__).resolve().parents[1] / "qmath" / "data" / "signature.json"
+_SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 
 #: iʿrāb term -> relation. The mapping is a declared policy, not a fact of Arabic.
 ROLES: Dict[str, str] = {
@@ -92,14 +98,18 @@ def _verse_tokens(surah: int, ayah: int) -> set:
     import sqlite3
     from .tafsir_direct import DB
     from .normalizer import tokenize
-    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    rows = []
     try:
-        rows = con.execute("SELECT wordText FROM word_statistics "
-                           "WHERE surahNo=? AND ayahNo=?", (surah, ayah)).fetchall()
-    except sqlite3.Error:
+        con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+        try:
+            rows = con.execute("SELECT wordText FROM word_statistics "
+                               "WHERE surahNo=? AND ayahNo=?", (surah, ayah)).fetchall()
+        except sqlite3.Error:
+            rows = []
+        finally:
+            con.close()
+    except Exception:
         rows = []
-    finally:
-        con.close()
     out = set()
     for (w,) in rows:
         for t in tokenize(w or ""):
@@ -126,9 +136,84 @@ def _declared_words(irab: str) -> List[Tuple[str, str, str]]:
         body = head[1]
         if not word or len(word) > 40 or "{" in word:
             continue
-        role = next((v for k, v in ROLES.items() if k in body), None)
+        # a verb's clause goes on to name its agent; that role is the agent's, not the verb's
+        plain = re.sub(r"[\u064B-\u065F\u0670]", "", body).strip()
+        role = "VERB" if re.match(r"فعل\b", plain) else next((v for k, v in ROLES.items() if k in body), None)
         out.append((word, role or "", body.strip()))
     return out
+
+
+@lru_cache(maxsize=1)
+def _table() -> Dict[str, Any]:
+    """The grammar symbols and the numbered roots, from the model's one symbol table."""
+    d = json.loads(SYMBOLS.read_text(encoding="utf-8"))
+    return {"terms": [(k, re.compile(rf"(?:{g['terms']})(?!\w)" if not g["terms"].endswith(")") else g["terms"]))
+                      for k, g in d["grammar"].items() if g["terms"]],
+            "glyph": {k: g["glyph"] for k, g in d["grammar"].items()},
+            "root": {r: i for i, r in enumerate(d["roots"]["list"].split(), 1)},
+            "god": d["consts"]["b1"]["glyph"]}
+
+
+def _word_terms(clause: str) -> Tuple[List[str], bool, bool]:
+    """(grammar terms, is the name of God, heads a possessive) for one word's iʿrāb."""
+    found: List[str] = []
+    god = False
+    plain = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", clause)
+    for seg in re.split(r"،\s*|\s+و(?=[﴿(])", plain):
+        seg = re.sub(r"^و?(?:[﴿(][^﴾)]*[﴾)]\s*)", "", seg.strip()).strip()
+        seg = re.sub(r"^(?:المزحلقة|الفارقة|الموطئة|الأولى|الثانية|المحذوفة)\s+", "", seg)
+        if re.match(r"و?(?:شبه )?(?:الجملة|جملة|المصدر)", seg):
+            continue                                    # about a phrase, not about this word
+        if re.match(r"و?(?:نائب )?(?:ال)?فاعل ضمير مستتر|و?نائب الفاعل ضمير مستتر", seg):
+            found.append("hidden_agent")
+            continue
+        m = re.match(r"(?:اسم|لفظ) الجلالة\s*", seg)
+        if m:
+            god, seg = True, seg[m.end():]
+        for part in (seg, *re.findall(r"في محل (?:رفع|نصب|جر|جزم) (.+)", seg)):
+            for group in (("particle", "verb", "noun"), ("role",)):
+                hit = next((k for k, rx in _table()["terms"] if k.partition(".")[0] in group and rx.match(part)), None)
+                if hit and hit not in found:
+                    found.append(hit)
+        if re.match(r"فعل", seg) and "لم يسم فاعله" in seg:
+            found.append("passive")
+    return found, god, "وهو مضاف" in plain or "وهي مضاف" in plain
+
+
+def structure(irab: Mapping[str, str], words: Sequence[Mapping[str, Any]] = ()) -> Dict[str, Any]:
+    """The verse's grammar as one formula over its word positions 1..n.
+
+    Read word by word from the numbered iʿrāb of the verse record, so every symbol belongs to a
+    known word. The formula states grammatical function only, never meaning.
+    """
+    if not irab:
+        return {"status": "absent", "value": "?", "reason": "no word-by-word iʿrāb on file"}
+    t, n = _table(), len(irab)
+    roots = {w["position"]: w.get("root") for w in words} if len(words) == n else {}
+    rows, atoms, unread, heads = [], [], [], set()
+    sub = lambda k: str(k).translate(_SUB)
+    for i in range(1, n + 1):
+        terms, god, head = _word_terms(irab.get(str(i), ""))
+        if head:
+            heads.add(i)
+        parts = []
+        for k in terms:
+            if k == "role.genitive" and i - 1 in heads and "noun.attached" not in terms:
+                parts.append(f"{t['glyph']['possessive']}({i - 1},{i})")
+            else:
+                parts.append(f"{t['glyph'][k]}({i})")
+        if roots.get(i) in t["root"]:
+            parts.append(f"√{sub(t['root'][roots[i]])}({i})")
+        if god:
+            parts.append(f"{i} ↦ {t['god']}")
+        if not terms:
+            unread.append(i)
+        rows.append({"word": i, "terms": terms, "root": roots.get(i), "irab": irab.get(str(i))})
+        atoms += parts
+    return {"status": "computed", "formula": " ∧ ".join(atoms), "words": rows, "unclassified": unread,
+            **({} if roots else {"rootsNote": "morphology and iʿrāb count the words differently; roots left out"}),
+            "source": "Tafsir Center iʿrāb, word by word; roots from quran.com morphology",
+            "note": "grammatical function only; not tafsīr"}
 
 
 def translate(surah: int, ayah: int, *, irab: Optional[str] = None) -> Dict[str, Any]:

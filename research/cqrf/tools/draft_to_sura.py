@@ -1,0 +1,252 @@
+"""Turn a machine-written draft (qmath/drafts/sura_NNN.txt) into qmath/data/sura_NNN.json.
+
+    .venv/bin/python -m research.cqrf.tools.draft_to_sura 103 --saadi CACHE.json
+
+Draft lines (`#` starts a comment):
+
+    sura 103
+    sort O                                   a new sort (its symbol must be in formula._SORT)
+    const t1 O | al-ʿaṣr                     a new constant: name, sort | what it stands for
+    pred ls B | is in loss                   a new predicate: name, argument sorts | meaning
+    oath 103:1                               the wording swears here (an utterance, not a claim)
+    claim 103:2 [@103:3] | FORMULA | meaning | quotation
+    theorem T1 | FORMULA | meaning
+
+FORMULA: `A u:B, v:D. F`, `E u:B. F`, `F -> G`, `F <-> G`, `F & G`, `F | G`, `~F`, `p(a,b)`,
+`a = b`, `a != b`. Every claim is `inferred` from al-Saʿdī; the quotation is from the passage of
+the verse named after `@` (default: the claim's own verse) and is checked word for word on load.
+The draft is the record of what the machine wrote; the JSON is derived from it.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
+
+_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(_ROOT.parent))
+
+from research.cqrf.qmath import store  # noqa: E402
+from research.cqrf.qmath.formula import _SORT  # noqa: E402
+
+DRAFTS = store.HERE / "drafts"
+LAYER = "Tafsīr bi-l-Dirāyah / al-Raʾy"
+READING = "asim.hafs"
+SAADI = {"author": "al-Saʿdī (d. 1376 AH)", "work": "Taysīr al-Karīm al-Raḥmān"}
+REVIEW = {
+    "writtenBy": "machine (Claude), from al-Saʿdī's commentary",
+    "checked": "every quotation word for word against the stored passage; every formula "
+               "well-typed; the claims of each source consistent; every theorem proved by Z3 and Lean",
+    "notChecked": "whether each formula says what al-Saʿdī meant; no person has reviewed it",
+    "readings": "Ḥafs ʿan ʿĀṣim only",
+}
+_SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
+class DraftError(ValueError):
+    pass
+
+
+# ------------------------------------------------------------------ formulas
+_TOK = re.compile(r"\s*(<->|->|!=|[A-Za-z_][A-Za-z0-9_]*|[(),.:&|~=])")
+
+
+def _tokens(s: str) -> List[str]:
+    out, at = [], 0
+    s = s.rstrip()
+    while at < len(s):
+        m = _TOK.match(s, at)
+        if not m:
+            raise DraftError(f"cannot read formula at: {s[at:]!r}")
+        out.append(m.group(1))
+        at = m.end()
+    return out
+
+
+class _Parser:
+    def __init__(self, s: str):
+        self.t, self.i = _tokens(s), 0
+
+    def peek(self) -> str:
+        return self.t[self.i] if self.i < len(self.t) else ""
+
+    def take(self, want: str = "") -> str:
+        tok = self.peek()
+        if want and tok != want:
+            raise DraftError(f"expected {want!r}, got {tok!r}")
+        self.i += 1
+        return tok
+
+    def formula(self) -> Any:
+        f = self.iff()
+        if self.peek():
+            raise DraftError(f"unexpected {self.peek()!r}")
+        return f
+
+    def iff(self) -> Any:
+        if self.peek() in ("A", "E"):
+            q = "all" if self.take() == "A" else "ex"
+            vs = []
+            while True:
+                n = self.take()
+                self.take(":")
+                vs.append([n, self.take()])
+                if self.peek() != ",":
+                    break
+                self.take(",")
+            self.take(".")
+            return [q, vs, self.iff()]
+        left = self.imp()
+        if self.peek() == "<->":
+            self.take()
+            return ["<->", left, self.iff()]
+        return left
+
+    def imp(self) -> Any:
+        left = self.disj()
+        if self.peek() == "->":
+            self.take()
+            return ["->", left, self.iff()]
+        return left
+
+    def _chain(self, op: str, sub) -> Any:
+        parts = [sub()]
+        while self.peek() == op:
+            self.take()
+            parts.append(sub())
+        return parts[0] if len(parts) == 1 else [op, *parts]
+
+    def disj(self) -> Any:
+        return self._chain("|", self.conj)
+
+    def conj(self) -> Any:
+        return self._chain("&", self.unary)
+
+    def unary(self) -> Any:
+        if self.peek() == "~":
+            self.take()
+            return ["~", self.unary()]
+        if self.peek() == "(":
+            self.take()
+            f = self.iff()
+            self.take(")")
+            return f
+        if self.peek() in ("A", "E"):
+            return self.iff()
+        name = self.take()
+        if self.peek() == "(":
+            self.take()
+            args = [self.take()]
+            while self.peek() == ",":
+                self.take()
+                args.append(self.take())
+            self.take(")")
+            return [name, *args]
+        op = self.take()
+        if op not in ("=", "!="):
+            raise DraftError(f"expected a predicate or an equation near {name!r}")
+        return [op, name, self.take()]
+
+
+def parse(s: str) -> Any:
+    return _Parser(s).formula()
+
+
+# ------------------------------------------------------------------ drafts
+def _glyph(base: str, taken: set) -> str:
+    i = 1
+    while f"{base}{str(i).translate(_SUB)}" in taken:
+        i += 1
+    return f"{base}{str(i).translate(_SUB)}"
+
+
+def build(n: int, saadi_cache: Dict[str, str]) -> Tuple[Dict[str, Any], int]:
+    path = DRAFTS / f"sura_{n:03d}.txt"
+    lines = [ln.split("  #")[0].rstrip() for ln in path.read_text(encoding="utf-8").splitlines()]
+    lines = [ln for ln in lines if ln.strip() and not ln.lstrip().startswith("#")]
+    sig_path, pas_path = store.DATA / "signature.json", store.DATA / "passages.json"
+    sig, pas = store.load_json(sig_path), store.load_json(pas_path)
+    taken = {v["glyph"] for part in ("consts", "preds") for v in sig[part].values()}
+    taken |= {g["glyph"] for g in sig.get("grammar", {}).values()}
+    sura: Dict[str, Any] = {"sura": n, "review": REVIEW, "readingGroups": {}, "variants": [],
+                            "utterances": [], "claims": [], "theorems": [], "disputes": [],
+                            "theoryContexts": [{"reading": READING, "sources": ["saadi"]}]}
+    added = 0
+    for ln in lines:
+        head, _, rest = ln.partition(" ")
+        if head == "sura":
+            if int(rest) != n:
+                raise DraftError(f"draft says sura {rest}")
+        elif head == "sort":
+            s = rest.strip()
+            if s not in _SORT:
+                raise DraftError(f"sort {s} has no symbol in formula._SORT")
+            if s not in sig["sorts"]:
+                sig["sorts"].append(s)
+        elif head in ("const", "pred"):
+            decl, _, means = rest.partition("|")
+            name, kinds = decl.split()
+            part = "consts" if head == "const" else "preds"
+            entry = ({"sort": kinds} if head == "const" else {"args": kinds.split(",")})
+            if name in sig["consts"] or name in sig["preds"]:
+                old = sig["consts"].get(name) or sig["preds"].get(name)
+                if {k: old[k] for k in entry} != entry or old["means"] != means.strip():
+                    raise DraftError(f"{name} already means something else: {old}")
+                continue
+            g = _glyph("q" if head == "const" else "λ", taken)
+            taken.add(g)
+            sig[part][name] = {**entry, "glyph": g, "means": means.strip()}
+            added += 1
+        elif head == "oath":
+            v = rest.strip()
+            sura["utterances"].append({"id": f"U{len(sura['utterances']) + 1}", "locus": v,
+                                       "readings": [READING], "force": "swear", "evidence": "",
+                                       "basis": "modelling assumption", "content": None})
+        elif head == "claim":
+            where, formula, meaning, quote = [x.strip() for x in rest.split("|")]
+            locus, _, at = where.partition("@")
+            locus, at = locus.strip(), (at.strip() or locus.strip().partition("#")[0])
+            pid = f"saadi/{at}"
+            if pid not in pas:
+                text = saadi_cache.get(at)
+                if not text:
+                    raise DraftError(f"no al-Saʿdī text for {at}")
+                pas[pid] = {**SAADI, "url": f"https://quran.com/{at}/tafsirs/91",
+                            "text": text, "sha256": store.sha(text)}
+            sura["claims"].append({
+                "id": f"C{len(sura['claims']) + 1}", "locus": locus, "readings": [READING],
+                "layer": LAYER, "formula": parse(formula), "meaning": meaning, "source": "saadi",
+                "passage": pid, "quotation": quote, "basis": "inferred", "school": None,
+                "transmission": None, "indication": None})
+        elif head == "theorem":
+            tid, formula, meaning = [x.strip() for x in rest.split("|")]
+            sura["theorems"].append({"id": tid, "formula": parse(formula), "meaning": meaning,
+                                     "contexts": [{"reading": READING, "sources": ["saadi"],
+                                                   "expect": "proved"}]})
+        else:
+            raise DraftError(f"unknown line: {ln}")
+    sig_path.write_text(json.dumps(sig, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    pas_path.write_text(json.dumps(pas, ensure_ascii=False, indent=1), encoding="utf-8")
+    (store.DATA / f"sura_{n:03d}.json").write_text(
+        json.dumps(sura, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return sura, added
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("suras", type=int, nargs="+")
+    ap.add_argument("--saadi", required=True, help="JSON cache: verse key -> al-Saʿdī text")
+    a = ap.parse_args()
+    cache = json.loads(Path(a.saadi).read_text(encoding="utf-8"))
+    for n in a.suras:
+        s, added = build(n, cache)
+        print(f"sura {n}: {len(s['claims'])} claims, {len(s['theorems'])} theorems, "
+              f"{len(s['utterances'])} oaths, {added} new symbols")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

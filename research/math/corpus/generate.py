@@ -40,15 +40,15 @@ def render_markdown(
     L = ["# Mathematical Framework of the Multi-Layer Corpus\n"]
     L.append(
         "Generated from the corpus annotation layers by `research/math/corpus`. "
-        "Layers work from the morphological word list, the root inventory, the "
-        "semantic-field tags, the 20 verse clusters and the qiraat variants — "
+        "Layers work from the morphological word list, the root inventory, "
+        "the 20 verse clusters and the qiraat variants — "
         "complementary to the text-based `research/math/quran`. Every number is "
         "computed; nothing is hand-entered.\n"
     )
     L.append("## 0. Scope\n")
     L.append(
         "Descriptive only. These are measured properties of the corpus "
-        "annotations, not claims about meaning. All layers are tiered `ENGINE`.\n"
+        "annotations, not claims about meaning. Layers are tiered `ENGINE`; semantic fields are `ABSENT`.\n"
     )
     L.append("## 1. Corpus totals (computed)\n")
     L.append(f"- Words: **{int(totals['words']):,}**")
@@ -74,41 +74,35 @@ def render_markdown(
         f"{agg['spectral_radius']['max']:.2f}; "
         f"{agg['spectral_radius']['total_root_edges']:,} root edges in total"
     )
-    sf = agg["semantic_fields"]
-    L.append(
-        f"- Semantic fields: **{sf['distinct_across_corpus']}** distinct across the "
-        "corpus; most frequent: "
-        + ", ".join(f"{k} ({v:,})" for k, v in sf["top"][:5])
-    )
+    L.append("- Semantic fields: no valid source; layer left empty")
     L.append(
         f"- Qiraat: **{agg['qiraat']['variant_verses']}** verses carry a "
         "documented variant (Hafs baseline)\n"
     )
     L.append("## 4. Per-surah frameworks\n")
-    L.append("| surah | name | words | roots | hapax | γ | ρ (roots) | fields | "
+    L.append("| surah | name | words | roots | hapax | γ | ρ (roots) | "
              "cluster | variants |")
-    L.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    L.append("|---|---|---:|---:|---:|---:|---:|---:|---:|")
     for f in fws:
         gam = f"{f.roots.zipf_exponent:.2f}" if f.roots.zipf_exponent else "—"
         L.append(
             f"| {f.surah} | {f.name_en} | {f.measure.word_count} "
             f"| {f.roots.root_type_count} | {f.roots.hapax_roots} | {gam} "
             f"| {f.roots.graph_spectral_radius:.2f} "
-            f"| {f.semantic_fields.distinct_fields} "
             f"| {f.clusters.dominant_cluster} "
             f"| {f.qiraat.variant_verse_count} |"
         )
     L.append("")
     L.append("## 5. Caveats\n")
     L.append(
-        "- **Roots.** The `root` field is the corpus's own morphological "
-        "annotation; particles and some function words carry no root and are "
+        "- **Roots.** The `root` field comes from the quran.ai word "
+        "morphology; particles and some function words carry no root and are "
         "counted as `rootless_token_count`, not as roots."
     )
     L.append(
-        "- **Semantic fields.** Tags come from the corpus's own "
-        "`semantic_fields` list (WordNet + classical-lexicography derived); a "
-        "word may carry several or none. Entropy is over tagged occurrences."
+        "- **Semantic fields.** The tags in `word_corpus.json` are "
+        "accidental substring matches, so the layer is empty rather than wrong. "
+        "Verb forms and the definite-article rate are absent for the same reason."
     )
     L.append(
         "- **Clusters.** Cluster ids come from `verse_clusters.json` (20 "
@@ -121,7 +115,7 @@ def render_markdown(
     )
     L.append("## 6. What This Does NOT Establish\n")
     L.append(
-        "Root counts, field entropies and cluster distributions describe the "
+        "Root counts and cluster distributions describe the "
         "*annotation files*, not the Quran. A high root-graph spectral radius "
         "means the corpus's own root annotations co-occur densely in that "
         "surah; it is not a theological or semantic claim.\n"
@@ -169,7 +163,6 @@ def main() -> None:
                 "roots": fw.roots.root_type_count,
                 "zipf": fw.roots.zipf_exponent,
                 "rho_roots": fw.roots.graph_spectral_radius,
-                "fields": fw.semantic_fields.distinct_fields,
                 "dominant_cluster": fw.clusters.dominant_cluster,
             }
             for fw in (frameworks[s] for s in range(1, 115))

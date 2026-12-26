@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import pytest
+from pathlib import Path as _P
 
 from research.cqrf.core import prover
 from research.cqrf.core.model import A, DIM, SIGMA28, CLAIMS
@@ -66,17 +67,15 @@ def test_catalogue_covers_every_proposition_and_grades_honestly():
     cat = prover.formalization_catalogue()
     ids = {r["id"] for r in cat["claims"]}
     assert ids == {c["id"] for c in CLAIMS} | {"CHSH"}
+    root = _P(__file__).resolve().parents[3]
     for r in cat["claims"]:
-        assert r["status"] in ("smt_proved", "computation_verified", "unformalized")
-        if r["status"] == "smt_proved":
-            assert r["proved"] is True
-        if r["status"] == "unformalized":
-            assert r.get("needs"), f"{r['id']} must say what it would need"
-        assert r["pythonTest"]
-    # the word-level claims must NOT be dressed up as proved
-    for pid in ("P1", "P2", "P6", "P9", "P10"):
-        row = next(r for r in cat["claims"] if r["id"] == pid)
-        assert row["status"] == "unformalized", pid
+        assert r["status"] in ("lean_proved", "computation_verified")
+        assert r.get("proved", True) is True and r["pythonTest"]
+        # what says lean_proved names theorems that are in the Lean file it names
+        for name in r.get("theorems", []):
+            assert f"theorem {name} " in (root / r["checker"]).read_text(encoding="utf-8"), name
+        assert (r["status"] == "lean_proved") == bool(r.get("theorems"))
+    assert [r["id"] for r in cat["claims"] if r["status"] != "lean_proved"] == ["P7"]
     assert 0 < cat["percentFormalized"] < 100
     assert "could have issues" in cat["disclosure"]
 
@@ -109,20 +108,22 @@ def test_theorem_ledger_grades_our_own_result_honestly():
     grades = {c["grade"] for c in d["claims"]}
     assert grades <= {"machine_complete", "machine_bounded", "hand_proof", "cited",
                       "measured", "assumption"}, grades
-    # a hand proof must never be recorded as machine-checked: the four hand_proof claims
-    # stay hand_proof, and machine_complete may only cover the DECIDABLE refutation
+    # a hand proof must never be recorded as machine-checked: whatever says machine_complete
+    # names a theorem that is in the Lean file it names
     claim = {c["id"]: c for c in d["claims"]}
-    for cid in ("T1", "T2", "T4", "T7"):
-        assert claim[cid]["grade"] == "hand_proof", cid
+    formal = _P(__file__).resolve().parents[2] / "math" / "formal"
+    for cid in ("T1", "T2", "T3", "T4", "T7"):
+        assert claim[cid]["grade"] == "machine_complete", cid
+        file, name = claim[cid]["checker"].split(" :: ")
+        assert f"theorem {name} " in (formal / _P(file).name).read_text(encoding="utf-8"), cid
     assert claim["T6"]["grade"] == "machine_complete"
     assert claim["T6"].get("upgraded_from"), "the upgrade must be recorded"
     assert "Lean" in claim["T6"]["evidence"] or "LEAN" in claim["T6"]["evidence"]
     assert d["percentMachineChecked"] < 100
-    # the general iff-characterisation must still be named as unformalised
+    # the general BEST formula must still be named as unformalised
     assert any("GENERAL" in x["item"] or "general" in x["item"] for x in d["notChecked"])
     # the bounded evidence must say so
-    t3 = next(c for c in d["claims"] if c["id"] == "T3")
-    assert t3["grade"] == "machine_bounded" and "bounded, NOT general" in t3.get("domain", "")
+    assert claim["T5"]["grade"] == "machine_bounded"
     # T5 was `cited`; it is now machine-checked on a bounded domain, and the upgrade is
     # recorded rather than silently absorbed
     t5 = next(c for c in d["claims"] if c["id"] == "T5")
@@ -132,6 +133,5 @@ def test_theorem_ledger_grades_our_own_result_honestly():
     # the general statement must still be named as not checked
     assert any("GENERAL" in x["item"] or "general" in x["item"] for x in d["notChecked"])
     # and the unverifiable items must be named with reasons
-    assert len(d["notChecked"]) >= 3
-    assert all(x["why"] for x in d["notChecked"])
+    assert d["notChecked"] and all(x["why"] for x in d["notChecked"])
     assert "formalised" in d["verdict"] or "would be false" in d["verdict"]

@@ -18,9 +18,11 @@ from __future__ import annotations
 
 import json
 import sys
-from collections import defaultdict
 from pathlib import Path
 
+from research.cqrf.core.links import quotation_counts
+
+from ._morphology import load_json as _load, words
 from ._paths import ROOT as _ROOT
 
 _OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
@@ -51,23 +53,13 @@ AUTHORED = {
 FORCE = {"A": r"\F{Assertive}", "D": r"\F{Directive}", "I": r"\F{Interrogative}"}
 
 
-def _load(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
-
-
 def main(surah: int = 2) -> None:
     rows = {r["verse"]: r for r in _load(_OUT / f"verse_matrix_{surah:03d}.json")}
     uth = _load(_OUT / f"qurancom_surah_{surah:03d}.json")["verses"]
     keys = sorted(rows, key=lambda k: int(k.split(":")[1]))
 
-    order = defaultdict(list)
-    for w in sorted(_load(_CORPUS / "word_corpus.json"),
-                    key=lambda w: (str(w.get("verse_key")), int(w.get("position_in_verse", 0) or 0))):
-        if int(w.get("surah_number", 0) or 0) != surah:
-            continue
-        r = str(w.get("root", "") or "")
-        if r:
-            order[str(w["verse_key"])].append(r)
+    order = {k: [w.root for w in ws if w.root] for k, ws in words(surah).items()}
+    quoted = quotation_counts()
 
     def psi_derived(vk):
         rs = order.get(vk, [])
@@ -115,7 +107,7 @@ def main(surah: int = 2) -> None:
         o.append(r"$S=(%d,%d,%d)$; $\F{nn}=\F{%s}\,(%s,%s,%s)$; $G="
                  % (r["W"], r["L"], r["A"], r["nn"], r["cM"], r["cK"], r["cN"])
                  + gtex + r"$; $\tau=%d$,\ $\chi=%d$,\ $\lambda=%d$\par"
-                 % (r["tau"], r["chi"], r["lam"]))
+                 % (r["tau"], r["chi"], quoted.get(k, 0)))
         o.append(r"\vspace{0.5em}")
     o.append(r"\end{multicols}")
     o.append(r"\end{document}")

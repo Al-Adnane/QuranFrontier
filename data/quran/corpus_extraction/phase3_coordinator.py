@@ -38,14 +38,9 @@ class Phase3Coordinator:
         """Initialize the coordinator."""
         self.num_agents = 32
         self.verses_per_agent = 195  # Roughly 6236 / 32
-        self.base_path = (
-            str(Path(__file__).resolve().parents[2]) + '/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/extraction'
-        )
-        self.output_dir = (
-            str(Path(__file__).resolve().parents[2]) + '/.claude/worktrees/magical-faraday'
-            '/quran/corpus_extraction/output'
-        )
+        here = Path(__file__).resolve().parent
+        self.base_path = str(here / 'extraction')
+        self.output_dir = str(here / 'output')
 
         # Ensure output directory exists
         os.makedirs(self.output_dir, exist_ok=True)
@@ -68,19 +63,19 @@ class Phase3Coordinator:
         """
         logger.info(f"Starting parallel execution with {max_workers} workers")
 
-        futures = []
+        futures = {}
         start_time = datetime.now()
 
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             for agent_num in range(1, self.num_agents + 1):
-                agent_script = os.path.join(self.base_path, f'agent_{agent_num}.py')
+                agent_script = os.path.join(self.base_path, 'agent.py')
 
                 future = executor.submit(
                     self._run_agent,
                     agent_num,
                     agent_script
                 )
-                futures.append((agent_num, future))
+                futures[future] = agent_num
 
                 logger.info(f"Submitted agent {agent_num}")
 
@@ -88,7 +83,8 @@ class Phase3Coordinator:
             results = {}
             completed_count = 0
 
-            for agent_num, future in as_completed(futures):
+            for future in as_completed(futures):
+                agent_num = futures[future]
                 try:
                     result = future.result(timeout=3600)  # 1 hour timeout per agent
                     results[agent_num] = result
@@ -132,7 +128,7 @@ class Phase3Coordinator:
         try:
             # Run agent as subprocess
             result = subprocess.run(
-                [sys.executable, agent_script],
+                [sys.executable, agent_script, str(agent_num)],
                 capture_output=True,
                 text=True,
                 timeout=3600  # 1 hour timeout

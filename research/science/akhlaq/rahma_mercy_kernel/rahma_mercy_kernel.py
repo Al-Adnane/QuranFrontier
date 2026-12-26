@@ -240,6 +240,17 @@ class RahmaMercyKernel:
         all_passed = all(c["passed"] for c in checks)
         return {"valid": all_passed, "checks": checks, "model_id": self.model_id}
 
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}
+
 
 if __name__ == "__main__":
     model = RahmaMercyKernel()
@@ -259,13 +270,3 @@ if __name__ == "__main__":
     v = model.verify()
     print(f"Verification: {v['valid']}")
 
-    def get_corpus_data(self) -> dict:
-        """Connect to real Quranic corpus data."""
-        try:
-            import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            from corpus_connector import CorpusConnector
-            cc = CorpusConnector()
-            return cc.corpus_stats()
-        except Exception:
-            return {}

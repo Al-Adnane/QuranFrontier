@@ -328,6 +328,17 @@ class NashBargainingShura:
             },
         }
 
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}
+
 
 if __name__ == "__main__":
     import math
@@ -378,13 +389,3 @@ if __name__ == "__main__":
     for p, gain in nbs["gains_from_cooperation"].items():
         print(f"    {p}: {gain:+.4f}")
 
-    def get_corpus_data(self) -> dict:
-        """Connect to real Quranic corpus data."""
-        try:
-            import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            from corpus_connector import CorpusConnector
-            cc = CorpusConnector()
-            return cc.corpus_stats()
-        except Exception:
-            return {}

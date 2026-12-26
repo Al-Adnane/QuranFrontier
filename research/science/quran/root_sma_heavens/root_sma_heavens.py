@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Root س-م-و: Root Sma Heavens.
 
-Root س-م-و encompasses semantic variations with 382 occurrences in the Quran.
+Root س-م-و encompasses semantic variations with 381 occurrences in the Quran (310 of them sky/heavens).
 Modelled using Friedmann Cosmological Dynamics (cosmic expansion).
 """
 from typing import Any, Dict, List, Optional
@@ -12,13 +12,13 @@ import numpy as np
 class RootSmaHeavens:
     """Mathematical model grounded in root س-م-و.
     
-    Islamic source: س-م-و — 382 occurrences in the Quran — Lisan al-Arab.
+    Islamic source: س-م-و — 381 occurrences in the Quran — quran.ai morphology.
     """
 
     model_id = "QSM-919"
     root_trilateral = "س-م-و"
-    occurrence_count = 382
-    islamic_source = "س-م-و — {occurrences} occurrences in the Quran — Lisan al-Arab"
+    occurrence_count = 381
+    islamic_source = "س-م-و — 381 occurrences in the Quran — quran.ai morphology"
     SCHOLARLY_TIER = "TIER_2_MATHEMATICAL"
 
     def __init__(self, config: Optional[Dict] = None) -> None:
@@ -37,7 +37,7 @@ class RootSmaHeavens:
         """Return list of key equations as strings."""
         return [
             "Semantic space: S = {s1, s2, ..., sn} for {root}",
-            "Occurrence frequency: ω(س-م-و) = 382",
+            "Occurrence frequency: ω(س-م-و) = 381",
             "Distribution: P(word | س-م-و) ∝ context_embedding",
             "Cosmological Topology: models transformation via cosmological topology",
         ]
@@ -179,7 +179,7 @@ class RootSmaHeavens:
         """Connect to real Quranic corpus data."""
         try:
             import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
             from corpus_connector import CorpusConnector
             cc = CorpusConnector()
             root = getattr(self, 'root_trilateral', None) or getattr(self, 'root_code', '')
@@ -187,7 +187,7 @@ class RootSmaHeavens:
             return {
                 'root': root,
                 'derivations': derivations,
-                'occurrence_count': getattr(self, 'occurrence_count', getattr(self, 'occurrences_in_quran', 0)),
+                'occurrence_count': len(derivations),   # counted, not the class constant
             }
         except Exception:
             return {}

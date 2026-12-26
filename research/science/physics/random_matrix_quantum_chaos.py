@@ -672,6 +672,17 @@ class QuantumChaosClassifier:
         gamma_E = 0.5772156649  # Euler-Mascheroni constant
         return (1.0 / np.pi**2) * (np.log(2 * np.pi * L) + gamma_E - 5.0 / 4.0 - np.pi**2 / 8.0)
 
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'corpus'))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}
+
 
 # ---------------------------------------------------------------------------
 # Demo
@@ -782,13 +793,3 @@ def run_demo() -> None:
 if __name__ == "__main__":
     run_demo()
 
-    def get_corpus_data(self) -> dict:
-        """Connect to real Quranic corpus data."""
-        try:
-            import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            from corpus_connector import CorpusConnector
-            cc = CorpusConnector()
-            return cc.corpus_stats()
-        except Exception:
-            return {}

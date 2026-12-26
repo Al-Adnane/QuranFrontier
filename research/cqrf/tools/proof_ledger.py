@@ -8,7 +8,7 @@ of evidence exists** — and it refuses to let a hand-proof be reported as a che
 
 Grades, in descending strength:
 
-    machine_complete   discharged by a checker on the full stated domain (none here)
+    machine_complete   discharged by a checker on the full stated domain 
     machine_bounded    discharged by exhaustive computation on a stated finite domain
     hand_proof         a written proof; NOT machine-checked, and could be wrong
     cited              appealed to a classical theorem (the proof is in the literature)
@@ -35,24 +35,23 @@ GRADES = ("machine_complete", "machine_bounded", "hand_proof", "cited", "measure
 # the claims of THEOREM.md, graded individually
 THEOREM_CLAIMS: List[Dict[str, str]] = [
     {"id": "T1", "claim": "Φ_n(w) determines w ⟸ G_n(w) has a unique Eulerian path",
-     "grade": "hand_proof",
-     "evidence": "written argument: u's bracketed word is an Eulerian path; uniqueness forces u = w",
-     "checker": None},
+     "grade": "machine_complete",
+     "evidence": "LEAN 4.34.1, every alphabet, every n >= 2: `P10`, right to left",
+     "checker": "research/math/formal/CoreModel.lean :: P10", "upgraded_from": "hand_proof"},
     {"id": "T2", "claim": "Φ_n(w) determines w ⟹ G_n(w) has a unique Eulerian path",
-     "grade": "hand_proof",
-     "evidence": "written argument: distinct Eulerian paths differ in some edge, hence in "
-                 "some letter, hence yield distinct words",
-     "checker": None},
-    {"id": "T3", "claim": "the two directions together: iff-characterisation",
-     "grade": "machine_bounded",
-     "evidence": "Eulerian path count == colliding-word count on 938/938 distinct decks "
+     "grade": "machine_complete",
+     "evidence": "LEAN 4.34.1, every alphabet, every n >= 2: `P10`, left to right",
+     "checker": "research/math/formal/CoreModel.lean :: P10", "upgraded_from": "hand_proof"},
+    {"id": "T3", "claim": "words sharing a deck and Eulerian paths correspond one to one",
+     "grade": "machine_complete",
+     "evidence": "LEAN 4.34.1: `P10_path` and `P10_word`. Also counted on 938/938 distinct decks "
                  "(words of length 2-9, alphabet {a,b})",
-     "checker": "cqrf/tests/test_model.py::test_P10_corrected_characterisation_holds",
-     "domain": "|w| <= 9, |Σ| = 2 — bounded, NOT general"},
-    {"id": "T4", "claim": "C1: all n-grams distinct ⟹ Φ_n injective on w",
-     "grade": "hand_proof",
-     "evidence": "written argument: distinct n-grams give out-degree <= 1, so the path is forced",
-     "checker": "cqrf/tests/test_model.py::test_P10_corrected_sufficient_condition_and_reversal"},
+     "checker": "research/math/formal/CoreModel.lean :: P10_word", "domain": "every alphabet, every n >= 2", "upgraded_from": "machine_bounded"},
+    {"id": "T4", "claim": "C1: no two n-grams begin with the same n-1 letters ⟹ Φ_n determines w",
+     "grade": "machine_complete",
+     "evidence": "LEAN 4.34.1: `P10_when_starts_differ`. Corrected 2026-12-25: the condition was 'all "
+                 "n-grams distinct', on a hand proof; `P10_distinct_not_enough` refutes it (abaca, acaba).",
+     "checker": "research/math/formal/CoreModel.lean :: P10_when_starts_differ", "upgraded_from": "hand_proof"},
     {"id": "T5", "claim": "C2: kernel size = Eulerian trail count = BEST-theorem value",
      "grade": "machine_bounded",
      "evidence": "BEST implemented (directed Matrix-Tree arborescence count + factorials) "
@@ -91,25 +90,20 @@ THEOREM_CLAIMS: List[Dict[str, str]] = [
                  "cqrf/tests/test_image_law.py.",
      "checker": "research/math/formal/GapLaw.lean :: dense_prefix_all",
      "domain": "all ell >= 2"},
-    {"id": "T7", "claim": "reversal is always in the kernel, sentinels included",
-     "grade": "hand_proof",
-     "evidence": "reversing the bracketed word reverses every n-gram, preserving the multiset; "
-                 "verified on the reversal pair aaba/abaa (kernel 2 each)",
-     "checker": None},
+    {"id": "T7", "claim": "reversal is sometimes in the kernel, not always",
+     "grade": "machine_complete",
+     "evidence": "LEAN 4.34.1: aaba/abaa share a bigram deck (`reversal_pair`); ab/ba do not "
+                 "(`P10_reversal_not_always`). Corrected 2026-12-25: this entry claimed 'always', "
+                 "on a hand proof that forgot that reversal exchanges the two sentinels.",
+     "checker": "research/math/formal/CoreModel.lean :: P10_reversal_not_always",
+     "upgraded_from": "hand_proof"},
 ]
 
 # what is NOT checked, and cannot be here
 NOT_CHECKED = [
-    {"item": "the general theorem over ALL alphabets and ALL n",
-     "why": "the machine evidence is bounded (|Σ|=2, |w|≤9); the hand proofs carry the "
-            "general claim and are not machine-checked"},
     {"item": "BEST-theorem arithmetic on the GENERAL domain",
      "why": "the formula is computed and agrees with enumeration on a bounded domain; the "
             "general statement still rests on the cited theorem, not on our computation"},
-    {"item": "the GENERAL iff theorem in Lean",
-     "why": "only the decidable core is formalised (refutation, kernel sizes, sufficient-"
-            "condition instances). The iff-characterisation itself is hand-proved in "
-            "THEOREM.md and is NOT in the Lean file"},
 ]
 
 
@@ -143,12 +137,10 @@ def main() -> None:
         "notChecked": NOT_CHECKED,
         "toolchains": {"lean": have_lean, "z3": have_z3},
         "verdict": (
-            "The REFUTATION is machine_complete: Lean 4.34.1 checks three distinct words "
-            "sharing one deck, by `decide`, in the kernel. The kernel-size formula is "
-            "machine-checked on a bounded domain against enumeration, and the BEST theorem "
-            "itself remains cited. The GENERAL iff theorem still rests on two hand proofs "
-            "and is NOT formalised. Reporting the whole result as 'formalised' would be "
-            "false; reporting the refutation as formalised is accurate."
+            "The theorem itself, its first corollary and the refutation of the first draft are "
+            "machine_complete in Lean 4.34.1, for every alphabet and every n >= 2. That the BEST "
+            "formula counts the Eulerian paths is cited, and checked against enumeration on a "
+            "bounded domain only: reporting that part as formalised would be false."
         ),
     }
     dest = _DATA / "theorem_ledger.json"

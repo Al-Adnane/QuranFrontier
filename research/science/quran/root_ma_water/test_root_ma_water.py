@@ -74,3 +74,7 @@ class TestRootMaWater:
     def test_compute_with_context(self, model):
         result = model.compute({"word": "example", "context": "test_context"})
         assert result["context"] == "test_context"
+
+    def test_corpus_data_finds_the_root(self, model):
+        data = model.get_corpus_data()
+        assert data["occurrence_count"] == len(data["derivations"]) == 63

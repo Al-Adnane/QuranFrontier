@@ -4,10 +4,10 @@
 
 Reads the annotation layers that live directly under ``corpus/``:
 
-1. ``corpus/word_corpus.json`` -- 77,647 words, each with root, word class,
-   form number, definite-article flag, occurrence number and semantic fields,
-   tagged by surah and verse.
-2. ``corpus/verses_raw.json`` -- 6,236 verses with Arabic and English text.
+1. the quran.ai word morphology (``quran/_morphology.py``) -- 77,429 words, each
+   with its root and word class. ``corpus/word_corpus.json`` is not used: its roots
+   and semantic fields are wrong (see ``_morphology``).
+2. ``corpus/verses_raw.json(.gz)`` -- 6,236 verses with Arabic and English text.
 3. ``corpus/chapters.json`` -- the 114 surahs (names, revelation metadata).
 4. ``corpus/integrations/verse_clusters.json`` -- 20 topical clusters over the
    6,236 verses.
@@ -20,7 +20,6 @@ surah; every statistic lives in :mod:`framework`.
 
 from __future__ import annotations
 
-import json
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -28,9 +27,10 @@ from typing import Dict, List, Optional
 
 # research/math/corpus/loader.py -> repo root via _paths
 from .._paths import ROOT as _ROOT
+from ..quran._morphology import load_json as _load_json, words as _morphology, written_words
+
 _CORPUS_DIR = _ROOT / "data" / "corpus"
 
-_WORDS_PATH = _CORPUS_DIR / "word_corpus.json"
 _VERSES_PATH = _CORPUS_DIR / "verses_raw.json"
 _CHAPTERS_PATH = _CORPUS_DIR / "chapters.json"
 _CLUSTERS_PATH = _CORPUS_DIR / "integrations" / "verse_clusters.json"
@@ -41,16 +41,11 @@ _QIRAAT_PATH = _CORPUS_DIR / "qiraat_variants_selected.json"
 class Word:
     """One annotated word of the corpus."""
 
-    id: str
-    text: str                 # text_ar_stripped (diacritics removed)
+    text: str                 # the word as written in the verse
     verse_key: str            # e.g. "1:1"
     surah: int
     root: str                 # may be empty for particles
     word_class: str
-    form: int
-    definite_article: bool
-    occurrence: int
-    semantic_fields: tuple    # tuple[str, ...]
 
 
 @dataclass
@@ -70,12 +65,6 @@ class CorpusLayers:
         return {"surahs": len(self.by_surah), "words": len(self.words)}
 
 
-def _load_json(path: Path):
-    if not path.exists():
-        raise FileNotFoundError(f"corpus layer not found: {path}")
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
 def load_layers() -> CorpusLayers:
     """Load every layer into a :class:`CorpusLayers`.
 
@@ -83,30 +72,13 @@ def load_layers() -> CorpusLayers:
         FileNotFoundError: if a required layer is missing.
         ValueError: if the word layer does not cover exactly 114 surahs.
     """
-    raw_words = _load_json(_WORDS_PATH)
-    if not isinstance(raw_words, list):
-        raise ValueError(f"{_WORDS_PATH}: expected a JSON list")
-
+    verses = {str(v["verse_key"]): v for v in _load_json(_VERSES_PATH)}
     words: List[Word] = []
-    for w in raw_words:
-        words.append(
-            Word(
-                id=str(w.get("word_id", "")),
-                text=str(w.get("text_ar_stripped", "") or ""),
-                verse_key=str(w.get("verse_key", "")),
-                surah=int(w.get("surah_number", 0) or 0),
-                root=str(w.get("root", "") or ""),
-                word_class=str(w.get("word_class", "") or ""),
-                form=int(w.get("form_number", 0) or 0),
-                definite_article=bool(w.get("has_definite_article", False)),
-                occurrence=int(w.get("occurrence_number", 0) or 0),
-                semantic_fields=tuple(
-                    str(f.get("field"))
-                    for f in (w.get("semantic_fields") or [])
-                    if isinstance(f, dict) and f.get("field")
-                ),
-            )
-        )
+    for surah in range(1, 115):
+        for vk, ws in _morphology(surah).items():
+            for t, w in zip(written_words(verses[vk]["text_ar"], len(ws), vk), ws):
+                words.append(Word(text=t, verse_key=vk, surah=surah,
+                                  root=w.root or "", word_class=w.cls))
 
     grouped: Dict[int, List[Word]] = defaultdict(list)
     for w in words:
@@ -116,7 +88,6 @@ def load_layers() -> CorpusLayers:
         raise ValueError(f"expected 114 surahs in word layer, got {len(by_surah)}")
 
     chapters = {int(c["number"]): c for c in _load_json(_CHAPTERS_PATH)}
-    verses = {str(v["verse_key"]): v for v in _load_json(_VERSES_PATH)}
 
     clusters_raw = _load_json(_CLUSTERS_PATH)
     cluster_of = {

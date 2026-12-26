@@ -22,7 +22,7 @@ class TestRootSmaHeavens:
         assert model.root_trilateral == "س-م-و"
 
     def test_occurrence_count(self, model):
-        assert model.occurrence_count == 382
+        assert model.occurrence_count == 381
 
     def test_scholarly_tier(self, model):
         assert model.SCHOLARLY_TIER == "TIER_2_MATHEMATICAL"
@@ -50,7 +50,7 @@ class TestRootSmaHeavens:
 
     def test_compute_occurrence_count(self, model):
         result = model.compute({})
-        assert result["occurrence_count"] == 382
+        assert result["occurrence_count"] == 381
 
     def test_compute_model_id(self, model):
         result = model.compute({})
@@ -74,3 +74,7 @@ class TestRootSmaHeavens:
     def test_compute_with_context(self, model):
         result = model.compute({"word": "example", "context": "test_context"})
         assert result["context"] == "test_context"
+
+    def test_corpus_data_finds_the_root(self, model):
+        data = model.get_corpus_data()
+        assert data["occurrence_count"] == len(data["derivations"]) == 381

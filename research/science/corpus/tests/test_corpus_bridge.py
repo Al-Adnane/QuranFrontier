@@ -54,14 +54,14 @@ class TestCorpusBridgeLoading:
     def test_word_corpus_loads(self, bridge: CorpusBridge):
         wc = bridge.word_corpus
         assert isinstance(wc, list)
-        assert len(wc) == 77647
+        assert len(wc) == 77429
 
     def test_morphological_db_loads(self, bridge: CorpusBridge):
         db = bridge.morphological_db
         assert isinstance(db, dict)
         assert "roots" in db
         assert "metadata" in db
-        assert len(db["roots"]) > 4000
+        assert len(db["roots"]) == 1642
 
     def test_tafsir_loads(self, bridge: CorpusBridge):
         data = bridge.tafsir_data
@@ -140,9 +140,11 @@ class TestWordCorpus:
     def test_get_verse_words(self, bridge: CorpusBridge):
         words = bridge.get_verse_words(1, 1)
         assert len(words) == 4
-        roots = [w["root"] for w in words]
-        assert "بسم" in roots
-        assert "ٱله" in roots
+        assert [w["root"] for w in words] == ["سمو", "اله", "رحم", "رحم"]
+
+    def test_merged_verses_carry_the_real_roots(self, bridge: CorpusBridge):
+        assert bridge.get_verse(1, 1)["words"] == bridge.get_verse_words(1, 1)
+        assert bridge.merged_corpus["morphological_database"]["roots"] == bridge.morphological_db["roots"]
 
 
 class TestMorphologicalData:
@@ -157,9 +159,11 @@ class TestMorphologicalData:
         assert info["exists"] is False
 
     def test_search_roots(self, bridge: CorpusBridge):
-        results = bridge.search_roots("بسم")
-        assert len(results) > 0
-        assert all(w["root"] == "بسم" for w in results)
+        results = bridge.search_roots("رحم")
+        assert len(results) == 339
+        assert all(w["root"] == "رحم" for w in results)
+        assert bridge.search_roots("ٱلر") == []      # what the old table gave for ٱلرحمن
+        assert [w["verse_key"] for w in bridge.search_roots("بسم")] == ["27:19"]   # تبسّم
 
 
 class TestSemanticFields:
@@ -167,11 +171,11 @@ class TestSemanticFields:
 
     def test_get_semantic_fields_by_root(self, bridge: CorpusBridge):
         fields = bridge.get_semantic_fields("ا ل هـ")
-        assert isinstance(fields, list)
+        assert fields == ["divine_names"]
 
     def test_get_semantic_fields_by_word(self, bridge: CorpusBridge):
-        fields = bridge.get_semantic_fields("رحم")
-        assert isinstance(fields, list)
+        assert "mercy_forgiveness" in bridge.get_semantic_fields("رحم")
+        assert bridge.get_semantic_fields("zzz") == []
 
 
 class TestAsbabAlNuzul:

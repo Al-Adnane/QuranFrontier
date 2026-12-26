@@ -42,7 +42,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-DB = Path(__file__).resolve().parents[3] / "data" / "external" / "quran_tafsircenter.db"
+from research.cqrf.core.store_paths import TAFSIR_DB as DB
 
 #: A statement about stopping that names the word it applies to.
 _PAUSE = re.compile(

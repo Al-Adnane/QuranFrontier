@@ -46,6 +46,11 @@ STORES: List[Dict[str, Any]] = [
      "obtain": "python3 -m data.quran.corpus_extraction.classical.build_corpus --all "
                "(downloads the Internet Archive items named in sources/editions.json)",
      "feeds": "naskh, wujūh, qiṣaṣ, amthāl records"},
+    {"id": "lk_hadith_bukhari", "path": "data/external/lk_hadith/Bukhari",
+     "obtain": "git clone --depth 1 --filter=blob:none --sparse "
+               "https://github.com/ShathaTm/LK-Hadith-Corpus && cd LK-Hadith-Corpus && "
+               "git sparse-checkout set Bukhari",
+     "feeds": "isnād/matn segmentation and bilingual alignment for Bukhari"},
 ]
 
 
@@ -65,19 +70,45 @@ def _files(base: Path) -> List[Path]:
 
 
 def build() -> Dict[str, Any]:
-    out: Dict[str, Any] = {"schemaVersion": 1, "stores": []}
+    """Recompute the manifest, preserving the record of stores absent from this machine.
+
+    A regeneration on a machine missing a 234 MB store used to overwrite its recorded hashes
+    with nulls — losing the only evidence of what that store should contain. Absence is a
+    property of the machine (see `verify`), not a reason to forget the manifest.
+    """
+    previous: Dict[str, Dict[str, Any]] = {}
+    if OUT.exists():
+        try:
+            previous = {s["id"]: s for s in json.loads(OUT.read_text("utf-8"))["stores"]}
+        except (KeyError, ValueError):
+            previous = {}
+
+    out: Dict[str, Any] = {"schemaVersion": 2, "stores": []}
     for s in STORES:
         base = ROOT / s["path"]
         files = {str(p.relative_to(ROOT)): _sha(p) for p in _files(base)} if base.exists() else {}
+        if not files and previous.get(s["id"], {}).get("files"):
+            prior = previous[s["id"]]
+            out["stores"].append({**s, "fileCount": prior["fileCount"], "bytes": prior["bytes"],
+                                  "digest": prior["digest"], "files": prior["files"],
+                                  "preservedFromPrevious": True})
+            continue
         digest = hashlib.sha256("".join(f"{k}:{v}\n" for k, v in sorted(files.items()))
                                 .encode()).hexdigest()
-        out["stores"].append({**s, "present": bool(files), "fileCount": len(files),
+        out["stores"].append({**s, "fileCount": len(files),
                               "bytes": sum((ROOT / k).stat().st_size for k in files),
                               "digest": digest if files else None, "files": files})
     return out
 
 
 def verify() -> Dict[str, Any]:
+    """Compare the recorded manifest with disk: missing, changed, and *added* files.
+
+    `present` is computed, never read: whether a 234 MB store exists is a property of the
+    machine, not of the record, and storing it made the manifest claim `present: true` for
+    a file that was gone. Extra files matter as much as missing ones — an unrecorded file
+    is an input no digest covers.
+    """
     want = json.loads(OUT.read_text("utf-8"))
     report = []
     for s in want["stores"]:
@@ -88,10 +119,22 @@ def verify() -> Dict[str, Any]:
                 missing.append(rel)
             elif _sha(p) != sha:
                 changed.append(rel)
-        report.append({"id": s["id"], "files": s["fileCount"], "missing": len(missing),
-                       "changed": len(changed), "ok": not missing and not changed,
-                       "obtain": s["obtain"], "examples": (missing + changed)[:3]})
-    return {"ok": all(r["ok"] for r in report), "stores": report}
+        recorded = set(s["files"])
+        on_disk = {str(p.relative_to(ROOT)) for p in _files(ROOT / s["path"])}
+        added = sorted(on_disk - recorded) if (ROOT / s["path"]).exists() else []
+        landed = sum(1 for rel in recorded if (ROOT / rel).is_file())
+        absent = landed == 0                      # wholly absent: a missing download
+        complete = bool(recorded) and landed == len(recorded)
+        report.append({"id": s["id"], "present": complete, "absent": absent,
+                       "files": s["fileCount"], "landed": landed,
+                       "missing": len(missing), "changed": len(changed), "added": len(added),
+                       "ok": complete and not changed and not added,
+                       "obtain": s["obtain"], "examples": (missing + changed + added)[:3]})
+    # An absent store is reported, not failed: the gate is "everything present is exact".
+    # A *partial* store is a failure — that is a download that stopped mid-way.
+    return {"ok": all(r["ok"] or r["absent"] for r in report),
+            "absent": [r["id"] for r in report if r["absent"]],
+            "stores": report}
 
 
 def main(argv=None) -> int:
@@ -105,8 +148,10 @@ def main(argv=None) -> int:
     doc = build()
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1), "utf-8")
     for s in doc["stores"]:
-        print(f"{s['id']:18} files={s['fileCount']:5} bytes={s['bytes']:>11,} "
+        state = "recorded" if s["fileCount"] else "absent"
+        print(f"{s['id']:18} {state:9} files={s['fileCount']:5} bytes={s['bytes']:>11,} "
               f"digest={(s['digest'] or '-')[:16]}")
+    print("now verify against disk: python3 -m research.cqrf.tools.store_manifest --verify")
     return 0
 
 

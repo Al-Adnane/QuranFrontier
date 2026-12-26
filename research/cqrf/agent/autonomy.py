@@ -33,13 +33,36 @@ def _sha(obj: Any) -> str:
         json.dumps(obj, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
-def coverage(ev: Dict[str, str]) -> Dict[str, Any]:
-    """The 47-discipline coverage of one verse, measured from the evidence map."""
+#: Disciplines that cannot apply at every verse by definition, not by absence of effort.
+#: `ijaz` (wujūh al-iʿjāz) is NOT_REPRESENTABLE in the taxonomy; fawātih al-suwar concerns
+#: the opening verse of a sūra only.
+_ALWAYS_NA = {"ijaz"}
+_NA_BY_POSITION = {"fawatih_suwar": lambda surah, ayah: ayah != 1}
+
+
+def not_applicable(surah: int, ayah: int) -> List[str]:
+    out = sorted(_ALWAYS_NA)
+    out += sorted(d for d, f in _NA_BY_POSITION.items() if f(surah, ayah))
+    return out
+
+
+def coverage(ev: Dict[str, str], surah: Optional[int] = None,
+             ayah: Optional[int] = None) -> Dict[str, Any]:
+    """The 47-discipline coverage of one verse, measured from the evidence map.
+
+    ``covered / missing`` cover all 47 ids. ``applicable`` removes the ids that cannot
+    apply at this verse by definition (not by missing data); the grade-relevant fraction
+    is ``coveredCount / applicableCount``.
+    """
     ids = [d["id"] for d in DISCIPLINES]
     covered = sorted(d for d in ids if d in ev)
     missing = sorted(d for d in ids if d not in ev)
-    return {"total": len(ids), "coveredCount": len(covered), "covered": covered,
-            "missingCount": len(missing), "missing": missing}
+    na = not_applicable(surah, ayah) if (surah is not None and ayah is not None) else []
+    out: Dict[str, Any] = {"total": len(ids), "coveredCount": len(covered), "covered": covered,
+                           "missingCount": len(missing), "missing": missing}
+    out["notApplicable"] = na
+    out["applicableCount"] = len(ids) - len(na)
+    return out
 
 
 def run(surah: int, ayah: int, *, online: bool = True,
@@ -53,7 +76,7 @@ def run(surah: int, ayah: int, *, online: bool = True,
 
     violations = G.scan_for_violations(layers)
 
-    cov = coverage(ev)
+    cov = coverage(ev, surah, ayah)
     out: Dict[str, Any] = {
         "schemaVersion": RUNNER_SCHEMA,
         "verse": f"{surah}:{ayah}",

@@ -25,9 +25,10 @@ where normalised mutual information<br/>
 Î = [ H(m) + H(Δx) - H(m, Δx) ] / min(d, d_out) , (4)<br/>
 and compositionality c = |∪_j D_j| / d → 1 marks convergence to a code.<br/>
 <br/>
-Definition 5.2 CHSH coupling gate. For setting pairs (a,b) ∈ {0,1}^2 with N_{ab} outcomes, the coupling is certified iff<br/>
-S_CHSH = |E_00 + E_01 + E_10 - E_11| > 2 , (5)<br/>
-with fidelity decay F = F0 e^{-γ(t - t0)} triggering re-entanglement below θ_F.<br/>
+Definition 5.2 Mutual-information coupling gate. Substrates are coupled when normalised mutual information exceeds a threshold θ_I:<br/>
+Î = [ H(m) + H(Δx) - H(m, Δx) ] / min(d, d_out) > θ_I , (5)<br/>
+with fidelity decay F = F0 e^{-γ(t - t0)} triggering re-coupling below θ_F.<br/>
+Note: an earlier version of this document used S_CHSH > 2 as the coupling criterion. That condition is impossible for any classical joint distribution (CHSH ≤ 2 always holds classically) and has been replaced by the mutual-information criterion above.<br/>
 <br/>
 Definition 5.3 Lifecycle. Health assignment is graded over heartbeat metric sets; a failing component is quarantined while its live work moves elsewhere; and each input character gets compute time in proportion to how informative it is.<br/>
 <br/>

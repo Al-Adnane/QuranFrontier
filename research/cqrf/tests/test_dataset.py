@@ -12,6 +12,7 @@ from research.cqrf.core.abjad import calculate_abjad
 from research.cqrf.core.guardrails import validate_record, scan_for_violations
 from research.cqrf.core.normalizer import count_chars_uthmani, count_letters_sigma28
 from research.cqrf.tools.build_corpus import build
+from research.cqrf.tests._gates import requires_corpus
 
 _ROOT = Path(__file__).resolve().parents[2]
 _DATASET = _ROOT / "cqrf" / "data" / "surah_002_1_286_cqrf.json"
@@ -79,10 +80,29 @@ def test_provenance_present(doc):
         assert p and p.get("text") and p.get("tafsir")
 
 
+@requires_corpus
 def test_build_is_reproducible(doc):
-    """Re-running the offline build must yield the same dataset hash."""
+    """Re-running the offline build must yield the same dataset hash.
+
+    Needs the corpus: the stored document records qirāʾāt verdicts (`agrees`/`differs`)
+    derived from `qeraat_info` inside the Tafsir Center database. Without that store a
+    rebuild is honest but different — it reports those readings `unverified` — so the hash
+    can only be compared when the inputs are the same. Determinism of the code itself is
+    pinned separately, by `test_build_is_deterministic_given_its_inputs`.
+    """
     rebuilt = build(2, 1, 286)
     assert rebuilt["manifest"]["datasetSha256"] == doc["manifest"]["datasetSha256"]
+
+
+def test_build_is_deterministic_given_its_inputs():
+    """Two builds in a row agree byte for byte on the hashed body.
+
+    `generatedAt` is excluded from the hash (build_corpus.py:479), so a wall-clock stamp
+    cannot make a reproducible build look irreproducible. This holds with or without the
+    corpus — it is a property of the code, not of the environment.
+    """
+    a, b = build(2, 1, 2), build(2, 1, 2)
+    assert a["manifest"]["datasetSha256"] == b["manifest"]["datasetSha256"]
 
 
 def test_known_values_in_dataset(doc):

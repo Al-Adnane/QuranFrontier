@@ -43,11 +43,54 @@ def _lookup(name: str) -> Dict[str, Any]:
     raise KeyError(name)
 
 
+def _held(record: Dict[str, Any], cited: Dict[str, Any]) -> Dict[str, tuple]:
+    """Verdicts that this verse's own record settles, over the taxonomy's general note."""
+    out: Dict[str, tuple] = {}
+    layers = record.get("layers") or {}
+    place = (record.get("level1_textualFoundation") or {}).get("revelationType")
+    if place:
+        out["Makkī wa Madanī"] = (PRESENT, f"recorded as {place}")
+    if ((record.get("level2_classicalScholarship") or {}).get("asbabCitations")):
+        out["Asbāb al-Nuzūl"] = (SERVED, "al-Wāḥidī, Asbāb al-Nuzūl: entry for this verse")
+    elif (record.get("ayahSciences") or {}).get("asbabPresent"):
+        out["Asbāb al-Nuzūl"] = (SERVED, "quran_tafsircenter.db · ayah_content_nozool")
+    marks = layers.get("waqfMarks") or []
+    if marks:
+        out["Waqf wa al-Ibtidāʾ"] = (PRESENT, f"{len(marks)} pause marks in the printed muṣḥaf")
+    faw = layers.get("fawasil") or {}
+    if faw.get("letter"):
+        out["ʿIlm al-Fawāṣil"] = (PRESENT, f"verse ends on {faw['word']}, letter {faw['letter']}")
+    rasm = (record.get("wordSciences") or {}).get("rasm") or {}
+    if rasm:
+        out["Rasm al-Muṣḥaf"] = (SERVED, f"rasm notes on {len(rasm)} words")
+    if (record.get("ayahSciences") or {}).get("tajweed"):
+        out["Tajwīd"] = (SERVED, "a tajwīd note is held for this verse")
+    taw = (layers.get("tawjih") or {}).get("status")
+    if taw == "tawjih_present":
+        out["Tawjīh al-Qirāʾāt"] = (PRESENT, "a tawjīh note is held for this verse")
+    elif taw == "variants_without_tawjih":
+        out["Tawjīh al-Qirāʾāt"] = (APPLICABLE, "readings differ here; no tawjīh note held")
+    elif taw == "no_variant":
+        out["Tawjīh al-Qirāʾāt"] = (NOT_APPLICABLE, "no variant recorded to explain")
+    naskh = (layers.get("naskhLiterature") or {}).get("status")
+    if naskh == "discussed_in_naskh_literature":
+        out["Nāsikh wa al-Mansūkh"] = (SERVED, "discussed in the naskh works held; not determined here")
+    elif naskh:
+        out["Nāsikh wa al-Mansūkh"] = (APPLICABLE, "not discussed in the naskh works held")
+    for name, key in (("Wujūh wa al-Naẓāʾir", "wujuh"), ("Amthāl al-Qurʾān", "amthal"),
+                      ("Qaṣaṣ al-Qurʾān", "qisas")):
+        recs = (cited.get(key) or {}).get("records") or []
+        if recs:
+            out[name] = (SERVED, f"{len(recs)} located references; see each record's citation status")
+    return out
+
+
 def analyse_verse(verse_key: str, record: Dict[str, Any], *,
                   words: Optional[List[Dict[str, Any]]] = None,
                   qiraat: Optional[Dict[str, Any]] = None,
                   crossref_degree: Optional[Dict[str, int]] = None,
-                  has_tafsir: bool = True) -> Dict[str, Any]:
+                  has_tafsir: bool = True,
+                  cited: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """One verdict per sub-discipline for one verse."""
     from .discipline_map import TAXONOMY
 
@@ -57,7 +100,11 @@ def analyse_verse(verse_key: str, record: Dict[str, Any], *,
     l4 = record.get("level4_auxiliaryMetrics") or {}
     rec = l2.get("reception") or {}
     per = rec.get("perDiscipline") or {}
+    sources = rec.get("evidenceFromStores") or {}
     text = l1.get("textUthmani") or ""
+    if not text:
+        raise ValueError(f"{verse_key}: not a full CQRF record (no level1 text); "
+                         "use core.verse_inputs.for_verse")
     from .model import nu
     letters = nu(text)
     nonlexical = len(letters) < 4
@@ -66,11 +113,16 @@ def analyse_verse(verse_key: str, record: Dict[str, Any], *,
 
     def add(name: str, verdict: str, evidence: str, **extra) -> None:
         t = _lookup(name)
+        if verdict == SERVED:            # name the work actually held, not the usual one
+            evidence = sources.get(t.get("key")) or evidence
         rows.append({"layer": t["layer"], "discipline": name, "verdict": verdict,
                      "evidence": evidence, **extra})
 
+    held = _held(record, cited or {})
     for t in TAXONOMY:
         n = t["name"]
+        if n in held:
+            add(n, *held[n]); continue
         key = t.get("key")
         bucket = t["bucket"]
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import pytest
 
 from research.cqrf.core import tafsir_app as TA
+from research.cqrf.tests._gates import requires_corpus
 
 
 def test_each_absent_discipline_maps_to_a_named_work():
@@ -74,6 +75,7 @@ def test_listed_but_unserved_reports_no_page_not_absence(slug):
 
 
 # ---- the assembled per-verse report --------------------------------------
+@requires_corpus
 def test_verse_report_keeps_the_order_and_reports_gaps():
     """Offline: this checks ordering, provenance-by-stage and gap reporting, none of
     which needs the quran.com text. Fetching it made the test fail on a 300 s timeout
@@ -86,6 +88,7 @@ def test_verse_report_keeps_the_order_and_reports_gaps():
     assert doc["4_evidence"].get("skipped"), "live evidence is opt-in, not silently empty"
 
 
+@requires_corpus
 def test_verse_report_marks_absent_lenses_instead_of_filling_them():
     from research.cqrf.tools import verse_report as VR
     doc = VR.build(2, 60, fetch_text=False)

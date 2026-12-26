@@ -3,15 +3,16 @@
 
 Provides lazy-loaded, cached access to:
 - normalized_quran_searchable.json  (6,236 verses)
-- word_corpus.json                  (77,647 word tokens with roots)
-- morphological_database.json       (4,106 roots)
+- quran.ai word morphology          (77,429 words, 1,642 roots) through
+  research/math/quran/_morphology.py. word_corpus.json and
+  morphological_database.json are not used: their roots are wrong.
 - qiraat_corpus.json                (10 reading traditions + variant mappings)
 - asbab_corpus.json                 (revelation context entries)
 
-Uses only Python stdlib (json, os, functools).
 """
 import json
 import os
+import sys
 from typing import Any, Dict, List, Optional
 
 # Resolve corpus directory relative to this file. Walk up from here until the
@@ -24,6 +25,12 @@ while os.path.dirname(_REPO_ROOT) != _REPO_ROOT and not os.path.isdir(
         os.path.join(_REPO_ROOT, "data", "corpus")):
     _REPO_ROOT = os.path.dirname(_REPO_ROOT)
 _CORPUS_DIR = os.path.join(_REPO_ROOT, "data", "corpus")
+
+# The science modules import this file as a top-level ``corpus_connector``.
+if _REPO_ROOT not in sys.path:
+    sys.path.append(_REPO_ROOT)
+
+from research.math.quran._morphology import root_key, word_records  # noqa: E402
 
 
 class CorpusConnector:
@@ -43,7 +50,6 @@ class CorpusConnector:
         self._word_corpus: Optional[List[Dict]] = None
         self._root_index: Optional[Dict[str, List[Dict]]] = None
         self._word_text_index: Optional[Dict[str, List[Dict]]] = None
-        self._morphological_roots: Optional[List[str]] = None
         self._qiraat_data: Optional[Dict] = None
         self._asbab_data: Optional[Dict] = None
 
@@ -95,35 +101,21 @@ class CorpusConnector:
         """Load and index the word corpus."""
         if self._word_corpus is not None:
             return
-        data = self._load_json("word_corpus.json")
-        if data is None or not isinstance(data, list):
-            self._word_corpus = []
-            self._root_index = {}
-            self._word_text_index = {}
-            return
-        self._word_corpus = data
+        # a corpus directory without the verse text has no words either
+        self._ensure_verses()
+        self._word_corpus = word_records() if self._verses else []
         self._root_index = {}
         self._word_text_index = {}
         for w in self._word_corpus:
             root = w.get("root", "")
             if root:
-                self._root_index.setdefault(root, []).append(w)
+                self._root_index.setdefault(root_key(root), []).append(w)
             stripped = w.get("text_ar_stripped", "")
             if stripped:
                 self._word_text_index.setdefault(stripped, []).append(w)
             full = w.get("text_ar_full", "")
             if full and full != stripped:
                 self._word_text_index.setdefault(full, []).append(w)
-
-    def _ensure_morphological(self) -> None:
-        """Load the morphological database root list."""
-        if self._morphological_roots is not None:
-            return
-        data = self._load_json("morphological_database.json")
-        if data is None or "roots" not in data:
-            self._morphological_roots = []
-            return
-        self._morphological_roots = data["roots"]
 
     def _ensure_qiraat(self) -> None:
         """Load the qiraat corpus."""
@@ -159,13 +151,14 @@ class CorpusConnector:
         return dict(self._verse_index.get(key, {}))
 
     def get_root_derivations(self, root: str) -> List[Dict[str, Any]]:
-        """Return all word-corpus entries whose root matches *root*.
+        """Return all word-corpus entries whose root matches *root*
+        (written joined, spaced or hyphenated).
 
         Each entry contains word text, verse_key, word_class, etc.
         Returns an empty list if no derivations are found.
         """
         self._ensure_word_corpus()
-        entries = self._root_index.get(root, [])
+        entries = self._root_index.get(root_key(root), [])
         return [dict(e) for e in entries]
 
     def get_word_occurrences(self, word: str) -> List[Dict[str, Any]]:
@@ -231,14 +224,13 @@ class CorpusConnector:
         return dict(entries.get(verse_key, {}))
 
     def get_all_roots(self) -> List[str]:
-        """Return the full list of roots from the morphological database."""
-        self._ensure_morphological()
-        return list(self._morphological_roots)
+        """Return every root that occurs in the Qur'an, sorted."""
+        self._ensure_word_corpus()
+        return sorted({w["root"] for w in self._word_corpus if w["root"]})
 
     def root_exists(self, root: str) -> bool:
-        """Check whether *root* is present in the morphological database."""
-        self._ensure_morphological()
-        return root in self._morphological_roots
+        """Check whether *root* occurs in the Qur'an."""
+        return bool(self.get_root_derivations(root))
 
     # ------------------------------------------------------------------
     # Summary / diagnostics
@@ -248,13 +240,12 @@ class CorpusConnector:
         """Return basic counts for each loaded corpus file."""
         self._ensure_verses()
         self._ensure_word_corpus()
-        self._ensure_morphological()
         self._ensure_qiraat()
         self._ensure_asbab()
         return {
             "total_verses": len(self._verses),
             "total_words": len(self._word_corpus),
-            "total_roots": len(self._morphological_roots),
+            "total_roots": len(self.get_all_roots()),
             "total_qiraat_traditions": len(self._qiraat_data.get("traditions", [])),
             "total_qiraat_variants": len(self._qiraat_data.get("variants", {})),
             "total_asbab_entries": len(self._asbab_data.get("entries", {})),

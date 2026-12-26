@@ -133,6 +133,7 @@ def test_spa5k_always_available():
 
 def test_sunnah_unavailable_without_key(monkeypatch):
     monkeypatch.delenv("SUNNAH_API_KEY", raising=False)
+    monkeypatch.setattr("research.cqrf.core.kalimat._ENV_LOADED", True)   # ignore the real .env
     from research.cqrf.core import sunnah as sn
     # Need to reload because monkeypatch changes env
     import importlib
@@ -142,6 +143,7 @@ def test_sunnah_unavailable_without_key(monkeypatch):
 
 def test_sunnah_raises_without_key(monkeypatch):
     monkeypatch.delenv("SUNNAH_API_KEY", raising=False)
+    monkeypatch.setattr("research.cqrf.core.kalimat._ENV_LOADED", True)   # ignore the real .env
     from research.cqrf.core import sunnah as sn
     import importlib; importlib.reload(sn)
     with pytest.raises(RuntimeError, match="SUNNAH_API_KEY"):

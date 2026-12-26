@@ -64,8 +64,8 @@ def rev (w : List Nat) : List Nat := w.reverse
 
 /-! ## The refutation (T6)
 
-P10 is false: three distinct words share one trigram deck, and none is a reversal of
-another. `[0,0,0,0,1,0,0]` = aaabaa-style, `[0,0,0,1,0,0,0]`, `[0,0,1,0,0,0,0]`. -/
+P10 as first stated is false: three distinct words share one trigram deck. The third is the
+first reversed; the second is no reversal of either. `[0,0,0,0,1,0,0]` = aaabaa-style, `[0,0,0,1,0,0,0]`, `[0,0,1,0,0,0,0]`. -/
 
 def w1 : List Nat := [0, 0, 0, 0, 1, 0, 0]
 def w2 : List Nat := [0, 0, 0, 1, 0, 0, 0]
@@ -89,9 +89,10 @@ theorem phi_three_not_injective :
 /-- The kernel size at w1, computed exhaustively over {0,1}^7: **three**. -/
 theorem kernel_size_w1 : kernelSize 2 3 w1 = 3 := by decide
 
-/-! ## Reversal is always in the kernel -/
+/-! ## Reversal can be in the kernel -/
 
-/-- Φ_n(w) = Φ_n(wᵀ): the deck is reversal-invariant, so no sentinel choice fixes it. -/
+/-- A word and its reverse can share a deck, sentinels included. They need not:
+    `P10_reversal_not_always` in `CoreModel.lean`. -/
 theorem reversal_in_kernel : deck 2 [0, 1, 0, 0] = deck 2 [0, 0, 1, 0] := by decide
 
 /-- `aaba` and `abaa` share a bigram deck, and are not the same word. -/

@@ -21,6 +21,8 @@ Frameworks applied per verse:
   F13 hermeneutic      the register of every claim                     hermeneutics
   F14 discipline map   which of the 51 sub-disciplines this verse serves
   F15 systemic         the verified A[i] and its invariants            systemic
+  F16 hadith quotations  al-Bukhari and Muslim hadiths quoting the verse   links
+  F17 science models   models declaring the verse as their source      links
 
 Each block carries `status`: computed / absent (with a reason) / not-applicable. A framework
 that cannot apply says so — it does not return zero.
@@ -33,8 +35,15 @@ FRAMEWORKS = [
     "F1_algebra", "F2_ngram_lift", "F3_nulls", "F4_word_combinatorics", "F5_quantum",
     "F6_morphology", "F7_additive_image", "F8_graph", "F9_information", "F10_citation",
     "F11_transmission", "F12_reception", "F13_hermeneutic", "F14_discipline",
-    "F15_systemic",
+    "F15_systemic", "F16_hadith_quotations", "F17_science_models",
 ]
+
+
+def _no_variant_note(qiraat: Optional[Dict[str, Any]]) -> str:
+    s = (qiraat or {}).get("summary") or {}
+    if s.get("total") and not s.get("unverified"):
+        return f"all {s['total']} transmissions checked; none recorded as differing"
+    return "no source consulted for this verse — not 'agrees'"
 
 
 def analyse(text: str, *, verse_key: str, record: Optional[Dict[str, Any]] = None,
@@ -102,7 +111,7 @@ def analyse(text: str, *, verse_key: str, record: Optional[Dict[str, Any]] = Non
         }
     else:
         out["F3_nulls"] = {"status": "absent",
-                           "reason": "too short for a contrast" if not freq else "short verse"}
+                           "reason": "no letter frequencies supplied" if not freq else "short verse"}
 
     # ---------------- F4 word combinatorics ------------------------------
     if len(letters) >= 4:
@@ -213,7 +222,7 @@ def analyse(text: str, *, verse_key: str, record: Optional[Dict[str, Any]] = Non
         "framework": "qirāʾāt divergence relation",
         "differingReaders": sorted(qv),
         "types": sorted({d.get("type") for d in qv.values() if d.get("type")}),
-        **({} if qv else {"note": "no source consulted for this verse — not 'agrees'"}),
+        **({} if qv else {"note": _no_variant_note(qiraat)}),
     }
 
     # ---------------- F12 reception --------------------------------------
@@ -262,6 +271,11 @@ def analyse(text: str, *, verse_key: str, record: Optional[Dict[str, Any]] = Non
     else:
         out["F15_systemic"] = {"status": "absent", "reason": "no record"}
 
+    # ---------------- F16 hadith quotations, F17 science models ----------
+    from . import links
+    out["F16_hadith_quotations"] = links.hadith_block(verse_key)
+    out["F17_science_models"] = links.science_block(verse_key)
+
     computed = [k for k, b in out.items() if b.get("status") == "computed"]
     return {
         "verseKey": verse_key,
@@ -270,3 +284,38 @@ def analyse(text: str, *, verse_key: str, record: Optional[Dict[str, Any]] = Non
         "absent": [k for k in FRAMEWORKS if k not in computed],
         "total": len(FRAMEWORKS),
     }
+
+
+def formulas(verse_key: str, record: Dict[str, Any], reading: str = "asim.hafs") -> Dict[str, Any]:
+    """The verse as formulas: its grammar (every verse) and its meaning (where one is entered)."""
+    from ..qmath import verse as Q
+    from .math_translation import structure
+    return {"grammarFormula": structure((record.get("wordSciences") or {}).get("irab") or {},
+                                        record.get("_words") or []),
+            "meaningFormula": Q.meaning(verse_key, reading)}
+
+
+def math_only(verse_key: str, text: str, record: Dict[str, Any], reading: str = "asim.hafs") -> str:
+    """The verse in symbols alone. Raises if a word of any language gets through."""
+    import re
+    from .model import letter_functionals, pi
+    v = pi(text)
+    lf, f = letter_functionals(v), formulas(verse_key, record, reading)
+    g, m = f["grammarFormula"], f["meaningFormula"]
+    out = ["(" + verse_key.replace(":", ",") + ")",
+           "𝐯 = (" + ",".join(map(str, v)) + ")", f"ℓ = {lf['ell']}   α = {lf['alpha']}",
+           "𝒢 : " + (g.get("formula") or "?")]
+    if g.get("unclassified"):
+        out.append("𝒢(i) = ? : i ∈ {" + ",".join(map(str, g["unclassified"])) + "}")
+    if m["status"] != "computed":
+        out.append("𝒮 : ?")
+    else:
+        out += [f"𝒮 : {x['force']} {x['formula']}" for x in m["wording"]]
+        out += [f"𝒞 : {x['mark']} {x['formula']}" for x in m["commentary"]]
+        out += list(dict.fromkeys(f"{x['mark']} {x['formula']}" for x in m["proved"]))
+    out.append("Ω ≠ ∅")
+    s = "\n".join(out)
+    bad = re.findall(r"[A-Za-z]{2,}|[\u0600-\u06FF]", s)
+    if bad:
+        raise ValueError(f"words in the symbols-only output of {verse_key}: {sorted(set(bad))[:5]}")
+    return s

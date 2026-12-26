@@ -158,14 +158,14 @@ def test_model_report_is_json_serialisable():
 
 
 def test_discipline_taxonomy_and_scope_notice():
-    """Ansari (2026-10-08): 20 disciplines in three tiers; exhaustiveness is
-    theologically impossible (18:109, 31:27), so the model must declare its scope
-    and must never claim completeness."""
+    """Ansari (2026-12-23): expanded from 20 to 33 disciplines (all 31 Ansari-taxonomy
+    layers registered), three tiers; exhaustiveness is theologically impossible
+    (18:109, 31:27), so the model must declare its scope and must never claim completeness."""
     tiers = {}
     for d in M.DISCIPLINES:
         tiers[d["tier"]] = tiers.get(d["tier"], 0) + 1
-    assert len(M.DISCIPLINES) == 20
-    assert tiers == {"essential": 10, "important": 6, "supplementary": 4}
+    assert len(M.DISCIPLINES) == 47
+    assert tiers == {"essential": 15, "important": 19, "supplementary": 13}
     assert "cannot be" in M.SCOPE_NOTICE and "18:109" in M.SCOPE_NOTICE
 
 
@@ -269,10 +269,13 @@ def test_P10_corrected_characterisation_holds():
 
 def test_P10_corrected_sufficient_condition_and_reversal():
     from research.cqrf.core.model import eulerian_path_count as ec, deck_determines_word as dd
-    # all n-grams distinct  =>  determined
+    # no two n-grams begin alike  =>  determined
     assert dd("abcd", 2) is True
     assert dd("abcabcabc", 3) is True
-    # reversal is ALWAYS in the kernel, sentinels included
+    # distinct n-grams are not enough: abaca and acaba share a deck
+    assert not dd("abaca", 2) and ec("abaca", 2) == 2
+    # reversal can be in the kernel, sentinels included, but need not be
+    assert dd("ab", 2)
     assert ec("aaba", 2) == ec("abaa", 2) == 2
     assert not dd("aaba", 2)
     # repeated n-grams give a larger kernel

@@ -108,7 +108,9 @@ Language is first in one order and fifth in the other: competence is a prerequis
 
 **Asbāb** — absent
 
-**Legal** — naskh 1 · aḥkām 1
+**Legal** — naskh ∅ (NO_STRUCTURED_CLAIM, not Muḥkam) · aḥkām 1
+
+*Corrected 2026-12-24: this line read "naskh 1". The only record filed here (`naskh:1:6:-:ibn_hazm:scan-p-68`) quotes al-Kāfirūn 109:6 and is graded `contradicted` by `core/naskh_audit.py`.*
 
 **5 Language / balāgha** — iʿrāb 302ch · qirāʾāt 1 word(s) · waqf قبيح@﴿اهْدِنَا﴾, قبيح@﴿الصِّرَاطَ﴾, حسن@﴿الْمُسْتَقِيمَ﴾ · uṣūl amr (verdict ∅)
 

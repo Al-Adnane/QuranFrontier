@@ -41,6 +41,7 @@ COLLECTIONS: Dict[str, str] = {
     "bukhari": "Sahih al-Bukhari", "sahih al-bukhari": "Sahih al-Bukhari",
     "muslim": "Sahih Muslim", "sahih muslim": "Sahih Muslim",
     "abu dawud": "Sunan Abi Dawud", "abu daud": "Sunan Abi Dawud",
+    "abi dawud": "Sunan Abi Dawud", "abudaud": "Sunan Abi Dawud",
     "tirmidhi": "Jamiʿ al-Tirmidhi", "tirmizi": "Jamiʿ al-Tirmidhi",
     "at-tirmidhi": "Jamiʿ al-Tirmidhi",
     "nasai": "Sunan al-Nasa'i", "nasa'i": "Sunan al-Nasa'i", "nasāʾī": "Sunan al-Nasa'i",
@@ -59,6 +60,15 @@ _GRADE_RE = re.compile(r"\b(sahih[- ]?authentic|sahih|hasan[- ]?good|hasan|daif[
 # list marker: in "1. **Bukhari 1916**" the "1" is the bullet, and reading it as a hadith
 # number yields a textbook of wrong pointers.
 _NUM_RE = re.compile(r"[A-Za-zʿʾ'][\s*_]*(\d{1,5})(?![\d:])")
+
+
+# The reference list that closes a reply carries the narration itself:
+#   [1] AbuDaud - Chapter 14: Fasting, Hadith 2179 (Grade: Hasan Sahih) (LK id 3_14_767_2179)
+#       Arabic: ...
+#       English: ...
+_CITATION_RE = re.compile(
+    r"^[ \t]*\[\d+\][ \t]*(?P<name>[^\n]+?)[ \t]+-[ \t]+[^\n]*?\bHadith[ \t]+(?P<num>\d{1,5})\b(?P<rest>[^\n]*)"
+    r"(?:\n[ \t]*Arabic:[ \t]*(?P<ar>[^\n]*))?(?:\n[ \t]*English:[ \t]*(?P<en>[^\n]*))?", re.MULTILINE)
 
 
 def _norm_grade(g: str) -> str:
@@ -95,6 +105,35 @@ def extract_locators(answer: str) -> List[Dict[str, Any]]:
     """
     out: List[Dict[str, Any]] = []
     seen = set()
+
+    def add(coll: str, num: str, grade, raw: str, claim_ar: str) -> None:
+        if (coll, num) in seen:
+            return
+        seen.add((coll, num))
+        out.append({
+            "collection": coll,
+            "number": num,
+            "grade": _norm_grade(grade.group(1)) if grade else "ungraded",
+            "rawLine": raw,
+            # Arabic first: this is the language of every collection and every matn, so
+            # a pointer that carries Arabic is scored without any translation step.
+            "claimArabic": claim_ar,
+            "claimIsArabic": bool(claim_ar),
+            "status": "unverified",
+            "verification": ("pointer only. Check the number and grade against the collection "
+                             "before citing; the collection then becomes the source, not Ansari."),
+        })
+
+    # The reference list first: it quotes the narration, so its pointers are the most checkable.
+    def citation(m) -> str:
+        name = m["name"].lower()
+        coll = next((c for a, c in _ALIASES_LONGEST_FIRST if a in name), None)
+        if coll:
+            add(coll, m["num"], _GRADE_RE.search(m["rest"]),
+                (m["en"] or m["ar"] or m[0]).strip(), (m["ar"] or "").strip())
+        return ""
+    answer = _CITATION_RE.sub(citation, answer)
+
     heading: Optional[str] = None
     gap = 0
     for line in answer.splitlines():
@@ -143,24 +182,7 @@ def extract_locators(answer: str) -> List[Dict[str, Any]]:
             pairs = [(coll, n) for n in nums]
 
         for coll, num in pairs:
-            key = (coll, num)
-            if key in seen:
-                continue
-            seen.add(key)
-            claim_ar = _arabic_part(line)
-            out.append({
-                "collection": coll,
-                "number": num,
-                "grade": _norm_grade(grade.group(1)) if grade else "ungraded",
-                "rawLine": line.strip(),
-                # Arabic first: this is the language of every collection and every matn, so
-                # a pointer that carries Arabic is scored without any translation step.
-                "claimArabic": claim_ar,
-                "claimIsArabic": bool(claim_ar),
-                "status": "unverified",
-                "verification": ("pointer only. Check the number and grade against the collection "
-                                 "before citing; the collection then becomes the source, not Ansari."),
-            })
+            add(coll, num, grade, line.strip(), _arabic_part(line))
         if named:
             heading, gap = named, 0
     return out
@@ -235,7 +257,9 @@ def evidence_for_verse(surah: int, ayah: int, *, timeout: float = 180.0,
                 "gradeInCollection": c.get("collectionGrade"),
                 "text": c.get("collectionText"),
                 "matchScore": c.get("matchScore"),
-                "source": f"{c['collection']} via fawazahmed0/hadith-api",
+                "source": (f"{c['collection']} via " + ("Kalimat, the index Ansari itself searches"
+                           if c.get("numbering") == "kalimat" else "fawazahmed0/hadith-api")),
+                "numbering": c.get("numbering"),
                 "trail": "Ansari supplied the pointer; the collection supplied the text.",
             })
             continue

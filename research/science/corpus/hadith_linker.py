@@ -398,7 +398,7 @@ def get_modules_by_topic(topic: str) -> Dict[str, List[Dict]]:
         """Connect to real Quranic corpus data."""
         try:
             import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'corpus'))
             from corpus_connector import CorpusConnector
             cc = CorpusConnector()
             return cc.corpus_stats()

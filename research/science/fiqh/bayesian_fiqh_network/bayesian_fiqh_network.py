@@ -335,6 +335,17 @@ class FiqhDAG:
         ])
         return softmax(logits)
 
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}
+
 
 if __name__ == "__main__":
     print("=" * 60)
@@ -397,13 +408,3 @@ if __name__ == "__main__":
     print(f"  Joint probability of evidence: {p_joint:.4f}")
     print(f"  Ruling posterior: {dict(zip(RULINGS, [round(p,4) for p in p_ruling]))}")
 
-    def get_corpus_data(self) -> dict:
-        """Connect to real Quranic corpus data."""
-        try:
-            import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            from corpus_connector import CorpusConnector
-            cc = CorpusConnector()
-            return cc.corpus_stats()
-        except Exception:
-            return {}

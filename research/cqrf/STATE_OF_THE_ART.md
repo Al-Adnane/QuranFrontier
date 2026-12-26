@@ -1,3 +1,5 @@
+> **SUPERSEDED (2026-12-25):** current verified state is `docs/FUNCTIONING_MODEL.md`. This file is retained in place because tests and provenance anchors in `core/facts.py` read it; its figures are the 2026-10-23 snapshot.
+
 # State of the art — reassessed 2026-10-23 (evening)
 
 Measured, not estimated. Every figure is produced by a command in this repository; the
@@ -514,7 +516,7 @@ roots), **57 sciences in 10 groups**, **20 riwāyāt per verse** (live + record 
 Burhān**), **T1–T9** with the T9 grade conflict carried (`CONF-1`), quantum (0/286 parity),
 deck kernel (word kernel=1 5,893 · >1 224 · max 8), and the R1–R4 agentic canaries (4/4 fire).
 Four conflicts are carried unresolved; nothing is averaged. Build hash
-`1b19fff0a9d4088a6bc17a5f0831da1e178f8aa3f981ee921efdb06914f9a8cd`; 27/27 tests.
+`7b588af45632cb2fe24f33786010f541d72f887fe08850116b3890a4edec13d4`; 27/27 tests.
 The Islamic checks (Ansari, 2026-12-23) confirmed Itqān 80 / Burhān 47, 20 riwāyāt =
 10 readers × 2 transmitters, and the tafsīr genre classifications; the Ibn ʿAbbās fourfold
 report is recorded as **ḍaʿīf in isnād, accepted in meaning**.

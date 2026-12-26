@@ -6,6 +6,7 @@ import pytest
 
 from research.cqrf.core import arabic, frameworks
 from research.cqrf.core.model import DISCIPLINES
+from research.cqrf.core.store_paths import TAFSIR_DB
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
@@ -72,8 +73,7 @@ def test_every_discipline_has_an_arabic_name():
     assert arabic.label("nasikh") == "الناسخ والمنسوخ"
 
 
-@pytest.mark.skipif(not (Path(__file__).resolve().parents[3] / "data" / "external" /
-                         "quran_tafsircenter.db").is_file(), reason="store absent")
+@pytest.mark.skipif(not TAFSIR_DB.is_file(), reason="store absent")
 def test_arabic_page_is_rtl_and_carries_the_disclaimer():
     from research.cqrf.core import layers, render_ar
     page = render_ar.render_html(layers.verse(6, 36, include_text=False))
@@ -91,11 +91,18 @@ def test_pipeline_separates_analysis_from_authority():
 
 # ---- store manifest -----------------------------------------------------------------------
 def test_store_manifest_names_how_to_obtain_every_store():
+    """Every store says how to obtain it and carries a digest of what it should contain.
+
+    `present` was removed from the schema: presence is a property of the machine, not of the
+    record, and storing it let the manifest claim `present: true` for a file that was gone.
+    `store_manifest --verify` computes it instead.
+    """
     m = json.loads((DATA / "STORES.json").read_text("utf-8"))
     ids = {s["id"] for s in m["stores"]}
     assert {"tafsircenter_db", "tafsir_app", "tafsir_app_json"} <= ids
     for s in m["stores"]:
-        assert s["obtain"] and (s["digest"] or not s["present"])
+        assert s["obtain"] and s["digest"] and s["fileCount"], s["id"]
+        assert "present" not in s, s["id"]
 
 
 # ---- the waqf layer is described one way everywhere ----------------------------------------

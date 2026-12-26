@@ -139,9 +139,10 @@ namespace CQRF
 theorem phi_injective_iff_unique_eulerian (n : ℕ) (hn : 2 ≤ n) (w : List (Fin 28)) :
     Function.InjectiveOn (· = w) (phi n) ↔ UniqueEulerianPath (ngramMultigraph w n) := by
   sorry
-/-- No-repeated-n-gram is a sufficient condition for injectivity. -/
-theorem phi_injective_of_distinct_ngrams (n : ℕ) (hn : 2 ≤ n) (w : List (Fin 28))
-    (h : (ngramMultigraph w n).IsSimplePath) : DeckDetermines w n := by
+/-- Sufficient: no two n-grams begin with the same n-1 letters. (Distinct n-grams are not enough:
+    abaca and acaba share a deck.) -/
+theorem phi_injective_of_distinct_starts (n : ℕ) (hn : 2 ≤ n) (w : List (Fin 28))
+    (h : ∀ v, (ngramMultigraph w n).outDegree v ≤ 1) : DeckDetermines w n := by
   sorry
 end CQRF""",
 }

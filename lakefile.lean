@@ -13,4 +13,12 @@ package cqrf_frontier where
 lean_lib CQRFMath where
   srcDir := "research/math/formal"
   roots := #[`Sigma28Letter, `TopBoundary, `R3Small, `Epistemic, `GapLaw,
-             `DeckKernel, `Sigma28Image]
+             `DeckKernel, `Sigma28Image, `BehrendLemma, `OpenProblems, `CoreModel]
+
+/-- The Qurʾān model: every proof and every world its results rest on, for each sura entered.
+    Generated from the model's data by `python -m research.cqrf.ml.certify`. -/
+@[default_target]
+lean_lib QuranModel where
+  srcDir := "research/cqrf/qmath/lean"
+  roots := #[`QuranKernel, `QuranProofs, `QuranWorlds1, `QuranWorlds2, `QuranWorlds3, `QuranWorlds4,
+             `QuranBaqarah]

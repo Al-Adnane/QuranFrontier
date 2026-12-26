@@ -17,7 +17,6 @@ variants = {
         "ibn_kathir":    {"text": "مَلِكِ يَوْمِ ٱلدِّينِ", "type": "vowel_length", "note": "malik vs maalik"},
         "ibn_amir":      {"text": "مَلِكِ يَوْمِ ٱلدِّينِ", "type": "vowel_length", "note": "malik vs maalik"},
         "khalaf":        {"text": "مَلِكِ يَوْمِ ٱلدِّينِ", "type": "vowel_length", "note": "malik vs maalik"},
-        "al_kisai":      {"text": "مَلِكِ يَوْمِ ٱلدِّينِ", "type": "vowel_length", "note": "malik vs maalik"},
         "abu_jafar":     {"text": "مَلِكِ يَوْمِ ٱلدِّينِ", "type": "vowel_length", "note": "malik vs maalik"},
     }
 },

@@ -27,6 +27,8 @@ point: the refusal is the epistemically correct output.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional
@@ -97,6 +99,20 @@ class Evidence:
     def weakened(self) -> bool:
         return (self.grade or "").lower() in WEAK
 
+    def as_dict(self) -> Dict[str, Any]:
+        return {
+            "source": self.source,
+            "kind": self.kind,
+            "thubut": self.thubut.value,
+            "dalalah": self.dalalah.value if self.dalalah else None,
+            "grade": self.grade,
+            "school": self.school,
+            "claim": self.claim,
+            "purpose": self.purpose.value,
+            "weakened": self.weakened(),
+            "textSha256": hashlib.sha256(self.text.encode("utf-8")).hexdigest(),
+        }
+
 
 @dataclass
 class Position:
@@ -137,6 +153,44 @@ class Synthesis:
                      "position is reported as the majority or stronger view, the report "
                      "names who reports it and the difference stays visible."),
         }
+
+    def receipt(self) -> Dict[str, Any]:
+        """Emit the warrant: what each claim rests on, graded, with a digest.
+
+        `check()` and every `Evidence.check_use()`/`check_dalalah()` run first, so a synthesis
+        that would violate R2–R4 cannot produce a receipt at all — the refusal happens instead
+        of being described. A receipt does not make a claim stronger; it makes the claim's
+        dependencies visible and diffable, which is the one thing prose cannot do.
+        """
+        self.check()
+        evidence: List[Evidence] = [e for p in self.positions for e in p.evidence]
+        for e in evidence:
+            e.check_dalalah()
+            e.check_use()
+        body: Dict[str, Any] = {
+            "question": self.question,
+            "consensus": self.consensus,
+            "positions": [{"holder": p.holder, "statement": p.statement, "source": p.source,
+                           "evidence": [e.as_dict() for e in p.evidence]}
+                          for p in self.positions],
+            "unresolved": self.unresolved,
+            "refused": self.refused,
+            "admissibility": weigh(evidence),
+            "grades": {
+                "qati": sum(1 for e in evidence if e.thubut == Thubut.QATI),
+                "dhanni": sum(1 for e in evidence if e.thubut == Thubut.DHANNI),
+                "weakened": sum(1 for e in evidence if e.weakened()),
+                "ungraded": sum(1 for e in evidence if not e.grade),
+            },
+            "rulesApplied": ["R1 thubut ordering", "R2 daif is not hujjah",
+                             "R3 no iḥdāth qawl thālith", "R4 dalalah per claim + school"],
+            "note": ("Every claim above names its source and grade. `admissibility` reports "
+                     "ẓannī items offered against qatʿī ones; `refusedOverrides` is empty only "
+                     "when no such override was attempted."),
+        }
+        body["digest"] = hashlib.sha256(
+            json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        return body
 
 
 def weigh(evidence: List[Evidence]) -> Dict[str, Any]:

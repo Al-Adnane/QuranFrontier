@@ -1,0 +1,165 @@
+{
+ "generatedAt": "2026-12-26T00:48:07.862887+00:00",
+ "problem": "PNP",
+ "domain": "complexity",
+ "status": "OPEN",
+ "map": {
+  "digest": "150e223b2b76aba24bdb91ab281ecb82e650019b704c252ecab68011b23b89ec",
+  "byKind": {
+   "implies": 9,
+   "equivalent": 1,
+   "shares_methods": 2,
+   "no_known_relation": 2
+  }
+ },
+ "formalStatement": null,
+ "formalisationGap": "core Lean has no Turing machines, complexity classes or asymptotics over languages; stating P vs NP would need a machine model and a formalised class hierarchy",
+ "probes": {
+  "sat_vs_bruteforce": {
+   "available": true,
+   "trials": 40,
+   "agree": 40,
+   "establishes": "the DPLL implementation agrees with exhaustive search on the sampled instances",
+   "doesNotEstablish": "anything about worst-case complexity; agreement on 40 instances is a correctness check, not a lower bound",
+   "method": "random 3-CNF, n=5, m=6, seeded"
+  },
+  "cook_levin": {
+   "available": true,
+   "trials": 15,
+   "agree": 15,
+   "establishes": "the reduction preserves satisfiability on every sampled instance",
+   "doesNotEstablish": "the Cook–Levin theorem, which is proved independently; these are instances of a known theorem",
+   "method": "explicit reduction + exhaustive clique search"
+  },
+  "gi_certificates": {
+   "available": true,
+   "trials": 10,
+   "accepted": 10,
+   "rejected": 10,
+   "establishes": "the witness relation for GI is checkable in polynomial time and a corrupted witness fails",
+   "doesNotEstablish": "membership in P, or non-isomorphism of any pair: checking a witness is the easy half",
+   "method": "random 8-vertex graphs, permutation relabelling"
+  },
+  "shor_reduction": {
+   "available": true,
+   "targets": [
+    15,
+    21,
+    33,
+    35,
+    77,
+    143,
+    323,
+    899
+   ],
+   "rows": [
+    {
+     "n": 15,
+     "a": 2,
+     "order": 4,
+     "factor": 3,
+     "cofactor": 5,
+     "via": "order"
+    },
+    {
+     "n": 21,
+     "a": 2,
+     "order": 6,
+     "factor": 7,
+     "cofactor": 3,
+     "via": "order"
+    },
+    {
+     "n": 33,
+     "a": 3,
+     "factor": 3,
+     "via": "gcd shortcut"
+    },
+    {
+     "n": 35,
+     "a": 2,
+     "order": 12,
+     "factor": 7,
+     "cofactor": 5,
+     "via": "order"
+    },
+    {
+     "n": 77,
+     "a": 2,
+     "order": 30,
+     "factor": 7,
+     "cofactor": 11,
+     "via": "order"
+    },
+    {
+     "n": 143,
+     "a": 2,
+     "order": 60,
+     "factor": 11,
+     "cofactor": 13,
+     "via": "order"
+    },
+    {
+     "n": 323,
+     "a": 2,
+     "order": 72,
+     "factor": 19,
+     "cofactor": 17,
+     "via": "order"
+    },
+    {
+     "n": 899,
+     "a": 2,
+     "order": 140,
+     "factor": 31,
+     "cofactor": 29,
+     "via": "order"
+    }
+   ],
+   "factored": 8,
+   "establishes": "the classical reduction factors every listed semiprime once an even order is supplied",
+   "doesNotEstablish": "that factoring is easy, that BQP ⊋ BPP, or anything about P vs NP — the quantum part is a hypothesis here, not a machine",
+   "method": "brute-force multiplicative order + gcd; no quantum simulation"
+  },
+  "proof_strategy_dispute": {
+   "nodes": 7,
+   "attacks": 3,
+   "grounded": [
+    "AW",
+    "BGS",
+    "CL",
+    "PARITY",
+    "RR"
+   ],
+   "techniquesInGrounded": [],
+   "groundedWhenBarriersUnmodeled": [
+    "AW",
+    "BGS",
+    "CIRCUIT",
+    "CL",
+    "DIAG",
+    "PARITY",
+    "RR"
+   ],
+   "techniquesInGroundedWhenUnmodeled": [
+    "CIRCUIT",
+    "DIAG"
+   ],
+   "preferredCount": 1,
+   "stableCount": 1,
+   "establishes": "with the three barrier theorems admitted as undercutters, no proof-strategy node is in the grounded, preferred or stable extensions; the grounded extension holds only the barriers and the two established results. With the barriers left unmodeled the two strategies reappear in the grounded extension — the admission gate alone controls the outcome.",
+   "doesNotEstablish": "whether the classes P and NP are equal or distinct. Barriers refute proof methods, not statements, and the graph is a bookkeeping device over known theorems with the edge reasons recorded as assertions, not re-proved here."
+  },
+  "ars_confluence": {
+   "universe": "3 elements",
+   "systemsChecked": 72,
+   "nonconfluent": 0,
+   "dynamicNormalForms": 2,
+   "dynamicStatus": "STATE_DEPENDENT_NOT_CONFLUENT: 2 normal forms [[1], [1, 2]]",
+   "establishes": "for every static rule system over a 3-element universe (72 systems: 8 with one rule, 64 with two) every rule order reaches the same normal form in at most one pass per rule; order-dependence appears only when rule admission is state-dependent, and the model's own counterexample yields two normal forms.",
+   "doesNotEstablish": "anything about a time or length separation between deterministic and nondeterministic computation: the saturation has no resource bound and its static normal form is order-independent by construction, so the model cannot express the quantity a complexity separation is about."
+  }
+ },
+ "note": "No probe here bears on P vs NP: the question quantifies over all languages and all polynomials, so there is no finite counterexample to search for. Each probe checks a proved ingredient with its scope stated.",
+ "digest": "e6669970352739a3762bcc66578f968e3db05a8a4c162a719f422e5f62851e19"
+}

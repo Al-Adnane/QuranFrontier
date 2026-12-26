@@ -792,6 +792,17 @@ class EvolutionaryInference:
             crb = np.linalg.pinv(I_reg)
         return crb
 
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'corpus'))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}
+
 
 # ---------------------------------------------------------------------------
 # Demo
@@ -967,13 +978,3 @@ if __name__ == "__main__":
     _demo_inference()
     print("\nDone.")
 
-    def get_corpus_data(self) -> dict:
-        """Connect to real Quranic corpus data."""
-        try:
-            import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            from corpus_connector import CorpusConnector
-            cc = CorpusConnector()
-            return cc.corpus_stats()
-        except Exception:
-            return {}

@@ -3,7 +3,7 @@
 **Artifact:** `research/science/ops/artifacts/output/BAQARAH_MATH_EXPLANATION.json`
 **Builder:** `research/cqrf/ml/baqarah_model.py` + `research/cqrf/ml/e2_sections.py`
 **Tests:** `research/cqrf/tests/test_baqarah_model.py` — **27/27 passing**
-**Build hash:** `1b19fff0a9d4088a6bc17a5f0831da1e178f8aa3f981ee921efdb06914f9a8cd` (deterministic; unchanged across rebuilds)
+**Build hash:** `7b588af45632cb2fe24f33786010f541d72f887fe08850116b3890a4edec13d4` (deterministic; changed 2026-12-25 when the verse records gained local-source evidence and the waqf tiers / divisions fields)
 **Spec:** `docs/SPEC_E2_V2.md` · **Approved §8 answers:** recommended for all three
 **Runtime:** ~51 s with store `~/.cache/tafsir-mcp/quran.db` (`QURAN_TAFSIRCENTER_DB`)
 
@@ -11,9 +11,10 @@
 
 ## 1. What changed from `E-1.0`
 
-v1 is intact: `V 286 · W 6,117 · S 57 · X 14,627 · M 7 · Π`. v2 adds the sections below and
-updates `schemaVersion` to `E-2.0`. `claimCount` is unchanged (14,627 = 286 FACTUAL + 14,302
-ATTRIBUTED + 39 ABSTAIN) — see §6 deviation.
+v1 is intact: `V 286 · W 6,117 · S 57 · X 14,626 · M 7 · Π`. v2 adds the sections below and
+updates `schemaVersion` to `E-2.0`. `claimCount` is 14,626 = 286 FACTUAL + 14,302 ATTRIBUTED
++ 38 ABSTAIN (39 until 2026-12-25, when Makkī wa Madanī became attested from tanzil's surah
+type; the ABSTAIN row for it is no longer emitted) — see §6 deviation.
 
 | System | Content | Measured |
 |---|---|---|
@@ -78,11 +79,11 @@ Every verse carries exactly 20 cells; each is `present`, `absent`, or `ABSTAIN(r
 ## 6. Deviation from the spec (declared)
 
 §4-X described new claim families (layer aggregates, deck/quantum/riwāyat aggregates, T1–T9,
-canaries) added to `X`. This build **keeps `X` as in v1** (14,627 claims; unchanged counts) and
+canaries) added to `X`. This build **keeps `X` as a per-verse ledger plus the abstain register**
+(14,626 claims = 286 FACTUAL + 14,302 ATTRIBUTED + 38 ABSTAIN after 2026-12-25; see §1) and
 carries those aggregates in `meta` and the section payloads (`meta.deckStats`,
-`meta.quantumMismatches`, `F`, `T`, `A`, `CONF`, `V[*].payload.*`) instead. No claim was added,
-so the tri-state audit and its 286/14,302/39 totals are untouched and the 22 v1 tests remain
-valid. If the claim ledger is to carry them, it is a separate change with its own count update.
+`meta.quantumMismatches`, `F`, `T`, `A`, `CONF`, `V[*].payload.*`) instead. No aggregate claim
+was added to `X`, so the tri-state audit totals move only when a layer's evidence changes.
 
 ## 7. Reproduce
 
@@ -92,5 +93,5 @@ QURAN_TAFSIRCENTER_DB=$HOME/.cache/tafsir-mcp/quran.db python3 research/cqrf/ml/
 QURAN_TAFSIRCENTER_DB=$HOME/.cache/tafsir-mcp/quran.db python3 -m pytest research/cqrf/tests/test_baqarah_model.py -q
 ```
 
-Expected: build hash `1b19fff0a9d4088a6bc17a5f0831da1e178f8aa3f981ee921efdb06914f9a8cd`;
+Expected: build hash `7b588af45632cb2fe24f33786010f541d72f887fe08850116b3890a4edec13d4`;
 tests 27 passed.

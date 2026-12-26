@@ -37,7 +37,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from research.cqrf.core import fawasil, mutashabih, naskh_audit, tawjih, usul_signals, waqf, waqf_marks
+from research.cqrf.core import (fawasil, mutashabih, naskh_audit, tawjih, usul_signals,
+                                waqf, waqf_marks, waqf_tiers)
 from research.cqrf.core.classical_sources import QIRAAT_READERS
 from research.cqrf.core.fetch_verse import evidence_from_fetch, fetch_verse
 
@@ -194,6 +195,150 @@ def _json_verses(slug: str) -> Dict[str, str]:
     return out
 
 
+# ── deterministic local sources (committed files and the local store, no network) ──
+@lru_cache(maxsize=1)
+def _nozool_verses() -> Set[str]:
+    """Verses carrying an asbāb al-nuzūl entry in the store (`ayah_content_nozool`)."""
+    try:
+        con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    except Exception:
+        return set()
+    try:
+        return {f"{s}:{a}" for s, a in con.execute(
+            "SELECT surahNo, ayahNo FROM ayah_content_nozool "
+            "WHERE length(coalesce(nozoolInfo,''))>0")}
+    except Exception:
+        return set()
+    finally:
+        con.close()
+
+
+@lru_cache(maxsize=1)
+def _rasm_verses() -> Set[str]:
+    """Verses with at least one rasm remark in `word_content_rasm` (not the bare word)."""
+    try:
+        con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    except Exception:
+        return set()
+    try:
+        return {f"{s}:{a}" for s, a in con.execute(
+            "SELECT DISTINCT surahNo, ayahNo FROM word_content_rasm "
+            "WHERE trim(coalesce(rasm,'')) NOT IN ('', '-')")}
+    except Exception:
+        return set()
+    finally:
+        con.close()
+
+
+@lru_cache(maxsize=1)
+def _tanzil_sura() -> Dict[int, Dict[str, str]]:
+    """Surah-level facts from the local tanzil file: type (Meccan/Medinan) and names."""
+    try:
+        from research.cqrf.core import static_loaders as SL
+        if not SL.tanzil_available():
+            return {}
+        rows = SL.load_tanzil_metadata().get("Sura") or []
+        out: Dict[int, Dict[str, str]] = {}
+        for i, r in enumerate(rows):
+            if i == 0 or not isinstance(r, list) or len(r) < 8 or i > 114:
+                continue
+            out[i] = {"type": r[7], "nameAr": r[4], "nameEn": r[6]}
+        return out
+    except Exception:
+        return {}
+
+
+@lru_cache(maxsize=1)
+def _sajda_verses() -> Set[str]:
+    """The fifteen sajda verses listed in the local tanzil file."""
+    try:
+        from research.cqrf.core import static_loaders as SL
+        if not SL.tanzil_available():
+            return set()
+        out: Set[str] = set()
+        for r in SL.load_tanzil_metadata().get("Sajda") or []:
+            if isinstance(r, list) and len(r) >= 2:
+                out.add(f"{r[0]}:{r[1]}")
+        return out
+    except Exception:
+        return set()
+
+
+WUJUH_TASREEF = Path(__file__).resolve().parents[1] / "data" / "wujuh_tasreef.json"
+
+
+@lru_cache(maxsize=1)
+def _sura_fadael() -> Dict[int, str]:
+    """Surahs whose `surah_content.surahFadael` carries a passage on the sūra's virtues."""
+    try:
+        con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    except Exception:
+        return {}
+    try:
+        return {s: f"{s}:{int(n)}" for s, n in con.execute(
+            "SELECT surahNo, length(surahFadael) FROM surah_content "
+            "WHERE length(coalesce(surahFadael,''))>0")}
+    except Exception:
+        return {}
+    finally:
+        con.close()
+
+
+@lru_cache(maxsize=1)
+def _wujuh_tasreef_verses() -> Set[str]:
+    """Verses Yaḥyā b. Sallām's al-Taṣārīf resolves to a quoted verse."""
+    if not WUJUH_TASREEF.is_file():
+        return set()
+    try:
+        d = json.loads(WUJUH_TASREEF.read_text(encoding="utf-8"))
+        return {f["verseKey"] for v in (d.get("lemmas") or {}).values()
+                for f in (v.get("faces") or []) if f.get("verseKey")}
+    except Exception:
+        return set()
+
+
+_TANZIL_TABLES = {"Juz": "juz", "HizbQaurter": "hizbQuarter", "Ruku": "ruku",
+                  "Page": "page", "Manzil": "manzil"}
+
+
+@lru_cache(maxsize=1)
+def _division_tables() -> Dict[str, List[Tuple[int, int]]]:
+    """Section-start rows from the local tanzil file: division → [(surah, ayah), …]."""
+    try:
+        from research.cqrf.core import static_loaders as SL
+        if not SL.tanzil_available():
+            return {}
+        tm = SL.load_tanzil_metadata()
+        return {name: [(int(r[0]), int(r[1])) for r in (tm.get(k) or [])
+                       if isinstance(r, list) and len(r) >= 2]
+                for k, name in _TANZIL_TABLES.items()}
+    except Exception:
+        return {}
+
+
+def _division_of(rows: List[Tuple[int, int]], surah: int, ayah: int) -> int:
+    """The ordinal (1-based) of the last section that starts at or before this verse."""
+    n = 0
+    for rs, ra in rows:
+        if (rs, ra) <= (surah, ayah):
+            n += 1
+        else:
+            break
+    return n
+
+
+@lru_cache(maxsize=1)
+def _asbab_static() -> Dict[str, Any]:
+    """Occasions from the local asbab-al-nuzul dataset, keyed 'surah:ayah'."""
+    try:
+        from research.cqrf.core import static_loaders as SL
+        if not SL.asbab_available():
+            return {}
+        return {k: v for k, v in SL.load_asbab().items() if not k.endswith(":?")}
+    except Exception:
+        return {}
+
+
 @lru_cache(maxsize=1)
 def _confirmed_classical() -> Dict[str, Dict[str, List[str]]]:
     """family → verse → record ids, for quotation-confirmed wujūh/amthāl records only."""
@@ -317,6 +462,44 @@ def evidence(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str, str
         if v in _confirmed_classical().get(fam, {}):
             ev[fam] = f"classical corpus · {fam} (quotation-confirmed)"
 
+    # Deterministic local sources: committed files and the local store. They are part of
+    # every offline build, so the coverage does not depend on the network being up.
+    if v in _nozool_verses():
+        ev.setdefault("asbab", "quran_tafsircenter.db · ayah_content_nozool (asbāb al-nuzūl)")
+    if v in _asbab_static():
+        ev.setdefault("asbab", "mostafaahmed97/asbab-al-nuzul-dataset")
+    if _safe_call(lambda: bool((fawasil.build_verse(surah, ayah) or {}).get("letter")),
+                  default=False):
+        ev.setdefault("fawasil", "ʿIlm al-Fawāṣil · al-Bayān fī ʿadd āy al-Qurʾān (computed fāṣila)")
+    if v in _rasm_verses():
+        ev.setdefault("rasm", "quran_tafsircenter.db · word_content_rasm")
+    if v in _wujuh_tasreef_verses():
+        ev.setdefault("wujuh", "Yaḥyā b. Sallām, al-Taṣārīf (Turath 11783)")
+    if _safe_call(lambda: bool(mutashabih.for_verse(surah, ayah).get("pairs")), default=False):
+        ev.setdefault("mutashabih_lafz", "core/mutashabih · mutashābih lafẓī pairs")
+    if (_safe_call(lambda: bool(waqf.pauses(surah, ayah)), default=False)
+            or _safe_call(lambda: bool(waqf_marks.marks(surah, ayah)), default=False)):
+        ev.setdefault("waqf", "quran_tafsircenter.db · ayah_content_tajweed (waqf statements; marks)")
+    if v in _safe_call(waqf_tiers.by_verse, default={}):
+        ev.setdefault("waqf", "al-Sarrāj, Manāzil al-Qurʾān fī l-Wuqūf (Turath 30187)")
+    if _tanzil_sura().get(surah):
+        ev.setdefault("makki_madani", "tanzil/quran_data.js — surah type (Meccan/Medinan)")
+        ev.setdefault("asmaa_suwar", "tanzil/quran_data.js — surah name")
+    if v in _sajda_verses():
+        ev.setdefault("adab_tilawah", "tanzil/quran_data.js — Sajda rows")
+    if surah in _sura_fadael():
+        ev.setdefault("fadail", "quran_tafsircenter.db · surah_content.surahFadael (surah-level)")
+    # The project's own discipline → representative work mapping (fetch_verse._DISC_SLUG),
+    # evaluated on the local app store instead of the network.
+    if v in _app_verses("alrazi", surah):
+        ev.setdefault("aqadi", "al-Rāzī, Mafātīḥ al-Ghayb (tafsir.app store)")
+        ev.setdefault("jadal", "al-Rāzī, Mafātīḥ al-Ghayb (tafsir.app store)")
+    if v in _app_verses("qurtubi", surah):
+        for disc in ("amm_khass", "mantuk_mafhum", "mujmal_mubayyan"):
+            ev.setdefault(disc, "al-Qurṭubī, al-Jāmiʿ li-Aḥkām al-Qurʾān (tafsir.app store)")
+    if v in _app_verses("tabari", surah):
+        ev.setdefault("qisas", "al-Ṭabarī, Jāmiʿ al-Bayān (tafsir.app store)")
+
     # New-source evidence (alqurancloud, spa5k, tanzil, asbab, heq) is network data:
     # opt-in only, so an offline build stays deterministic. The agentic runner passes
     # fetch_ext=True.
@@ -410,6 +593,16 @@ def layers_block(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str,
     usul_data = _safe_call(usul_signals.for_verse, surah, ayah,
                            default={"signals": []})
 
+    waqf_tier_rows = _safe_call(
+        lambda: [{"phrase": t["phrase"], "tier": t["tier"],
+                  "byReference": t["byReference"], "locator": t["locator"]}
+                 for t in (_safe_call(waqf_tiers.by_verse, default={}) or {}).get(v, [])],
+        default=[])
+
+    _div = _safe_call(_division_tables, default={}) or {}
+    divisions = ({name: _division_of(rows, surah, ayah) for name, rows in _div.items()}
+                 if _div else {})
+
     return {
         "note": "classifications and locators only; texts are in the stores (core/layers)",
         "fawasil": fawasil_block,
@@ -418,6 +611,8 @@ def layers_block(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str,
                    "kirmaniLocator": (taw.get("kirmani") or {}).get("locator")},
         "waqfPositions": waqf_positions,
         "waqfMarks": waqf_marks_data,
+        "waqfTiers": waqf_tier_rows,
+        "divisions": divisions,
         "mutashabihLafzi": {
             "pairs": [{"with": p["b"] if p["a"] == v else p["a"], "ratio": p["ratio"],
                        "types": sorted({d["type"] for d in p["differences"]})}

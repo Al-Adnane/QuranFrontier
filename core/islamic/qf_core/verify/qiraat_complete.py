@@ -1,20 +1,23 @@
-"""Complete Qiraat Dataset — all 495 canonical reading variants across 85 surahs.
+"""Complete Qiraat Dataset -- the reading variants the corpus carries.
 
 VERIFY. The complete qiraat variant dataset from the corpus, mechanically
-extracted and categorized by consequence probability (HIGH, MEDIUM, PHONETIC_ONLY).
+extracted and categorised by consequence type (semantic, juristic, phonetic-only).
+The graph assigns each variant a consequence type based on the mechanism; variants
+marked HIGH and MEDIUM are candidates for detailed consequence analysis, while
+PHONETIC_ONLY variants affect recitation but not meaning.
 
-This is the full inventory of:
-- 495 variant readings
-- 170 distinct verses
-- 85 surahs (1–114, gaps where no variants are transmitted)
-- 10 mutawatir reader traditions
+Measured from data/corpus/qiraat_variants_complete.json on 2026-12-12:
+- 395 variant readings
+- 248 distinct verses, with at least one in each of the 114 surahs
+- 10 reader labels: Ibn Kathir 142, Warsh 119, Ibn Amir 49, al-Duri Abu Amr 24,
+  al-Kisa'i 19, Qalun 16, Abu Ja'far 14, al-Susi 4, Khalaf 4, Ibn Mas'ud riwayah 4.
+  The last is a companion-codex label, NOT one of the ten canonical readings.
+- types: word_variant 146, hamza 69, vowel_length 62, imalah 53, idgham 19, mad 18,
+  gender_agreement 13, singular_plural 8, ishmam 5, word_variety 1, spelling_variant 1.
 
-The graph assigns each variant a consequence type (semantic, juristic, phonetic-only)
-based on the mechanism. Variants marked HIGH and MEDIUM are candidates for detailed
-consequence analysis; PHONETIC_ONLY variants affect recitation but not meaning.
-
-Building this revealed: ~50 variants have clear juristic/semantic consequences;
-~100 may have implications; ~345 are purely phonetic (recitation/tajweed).
+NOTE. Earlier revisions of this docstring claimed 495 variants, 170 verses, 85
+surahs and a 50/100/345 consequence split. Those figures cannot be reproduced from
+the shipped file and are withdrawn; the numbers above replace them.
 """
 import json
 import glob

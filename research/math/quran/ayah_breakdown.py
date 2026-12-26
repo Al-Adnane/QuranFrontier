@@ -7,8 +7,8 @@ surah, this module resolves every layer **per ayah**, so each verse carries:
 
   * L1  words |tau(a)| and letters |nu(a)|
   * L6  Abjad value of the normalized Arabic text
-  * C2  distinct roots in the verse (corpus morphology)
-  * C4  distinct semantic fields tagged in the verse
+  * C2  distinct roots in the verse (quran.ai morphology)
+  * C4  semantic fields: always null, there is no valid source
   * C5  verse cluster id (20-cluster partition)
   * L8  qiraat: number of documented variant readings for the verse
   * L8  tafsir: number of tafsir entries for the verse
@@ -18,11 +18,9 @@ surah, this module resolves every layer **per ayah**, so each verse carries:
 Writes ``research/science/ops/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.json`` (machine) and
 ``research/science/ops/artifacts/output/SURAH_<n>_AYAH_BREAKDOWN.csv`` (tabular).
 
-Data honesty: the tafsir layer is reported with a ``tafsir_source`` field.
-The repository's ``corpus/normalized_tafsir.json`` holds 50,000 entries, of
-which 49,997 are ``source == "generated"`` (synthetic placeholders such as
-"Commentary on 1:1") and only 3 are real classical tafsir. The count is emitted
-but must be read as *synthetic* wherever that flag says so.
+Data honesty: ``corpus/normalized_tafsir.json`` currently holds 3 entries (1:1,
+1:2, 112:1), so the tafsir count is 0 for every other verse. That is the size of
+this file, not a statement that no tafsir exists.
 """
 
 from __future__ import annotations
@@ -38,6 +36,7 @@ from typing import Dict, List, Optional
 
 from ._paths import ROOT as _ROOT
 
+from ._morphology import count_words, distinct_roots, load_json as _load, words
 from research.math.quran.alphabet import (  # noqa: E402
     abjad_value,
     normalize_to_alphabet,
@@ -56,7 +55,7 @@ class AyahRecord:
     letters: int
     abjad: int
     roots: int
-    fields: int
+    fields: Optional[int]
     cluster: Optional[int]
     qiraat_variants: int
     tafsir_entries: int
@@ -65,12 +64,6 @@ class AyahRecord:
     asbab_theme: str
     has_specific_sabab: bool
     meaning: str
-
-
-def _load(path: Path):
-    if not path.exists():
-        raise FileNotFoundError(path)
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _clean_english(text: str) -> str:
@@ -93,18 +86,8 @@ def build_surah_ayahs(surah: int) -> List[AyahRecord]:
         if int(x.get("surah_number", 0) or 0) == surah
     }
 
-    # --- C2/C4 morphology per verse ---
-    word_roots: Dict[str, set] = defaultdict(set)
-    word_fields: Dict[str, set] = defaultdict(set)
-    for w in _load(_CORPUS / "word_corpus.json"):
-        if int(w.get("surah_number", 0) or 0) != surah:
-            continue
-        vk = str(w.get("verse_key", ""))
-        if w.get("root"):
-            word_roots[vk].add(str(w["root"]))
-        for f in (w.get("semantic_fields") or []):
-            if isinstance(f, dict) and f.get("field"):
-                word_fields[vk].add(str(f["field"]))
+    # --- C2 morphology per verse ---
+    morph = words(surah)
 
     # --- C5 clusters ---
     clusters = {
@@ -143,11 +126,11 @@ def build_surah_ayahs(surah: int) -> List[AyahRecord]:
         records.append(
             AyahRecord(
                 ayah=int(vk.split(":")[1]),
-                words=len(text.split()),
+                words=count_words(text),
                 letters=len(letters),
                 abjad=abjad_value(text),
-                roots=len(word_roots.get(vk, ())),
-                fields=len(word_fields.get(vk, ())),
+                roots=len(distinct_roots(morph[vk])),
+                fields=None,  # no valid semantic-field source (see _morphology)
                 cluster=clusters.get(vk),
                 qiraat_variants=qiraat.get(vk, 0),
                 tafsir_entries=tafsir_count.get(vk, 0),
@@ -200,7 +183,7 @@ def main(surah: int = 2) -> None:
     print(f"  qiraat variant verses={s['qiraat_variant_verses']} "
           f"(total variants={s['qiraat_total_variants']})")
     print(f"  tafsir entries={s['tafsir_entries_total']} across "
-          f"{s['tafsir_verses_covered']} verses  <-- SYNTHETIC, see docstring")
+          f"{s['tafsir_verses_covered']} verses (see docstring)")
     print(f"  asbab-specific verses={s['asbab_specific']} clusters={s['clusters_used']}")
 
 

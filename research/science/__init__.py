@@ -1,8 +1,8 @@
 """
 QuranFrontier Science Module
 =============================
-49 speculative scientific frameworks emerging from the intersection of
-Islamic scholarship, frontier mathematics, and computational science.
+Live research frameworks at the intersection of Islamic scholarship,
+frontier mathematics, and computational science.
 
 EPISTEMIC STATUS
 -----------------
@@ -25,6 +25,22 @@ Tier 3 — Metaphorical/analogical models:
   models (Kramers rate, master equation) to spiritual states metaphorically.
   The mathematics is correct; the application requires philosophical grounding.
 
+ARCHIVED (2026-12-23): The following modules were moved to
+_archive/pseudoscience_2026-12-23/ because they used advanced mathematical
+vocabulary (AQFT superselection sectors, Bell/CHSH inequalities, Geometric
+Langlands, morphogenetic PDEs) without instantiating the required structure.
+They are preserved and can be restored; they should not be cited as results.
+  - quantum_isnad_verification  (replaced by bayesian_isnad in hadith_math)
+  - quantum_maqasid_field_theory
+  - geometric_langlands_fiqh
+  - ijma_renormalization_group
+  - rhetorical_thermodynamics (ijaz_score formula)
+  - morphogenetic_grammar
+  - crystallographic_hadith
+  - spectral_tradition_theory
+  - quantum_walk_tafsir
+  - and ~40 others (see _archive/pseudoscience_2026-12-23/MANIFEST.json)
+
 VERIFIED ISLAMIC FACTS:
   - 114 surahs, 6236 verses (Egyptian standard, Hafs ʿan ʿĀṣim recitation)
   - Basmala = 19 Arabic letters: ب س م ا ل ل ه ا ل ر ح م ن ا ل ر ح ي م
@@ -35,99 +51,50 @@ VERIFIED ISLAMIC FACTS:
   - Witr: minimum 1 rak'ah (commonly 1, 3, 5, 7, or 11)
   - Tarawih: 20 rak'ahs (majority scholarly position)
 
-Original 13 Fields
--------------------
+Live Fields
+-----------
 1.  normative_topology              — Betti numbers of legal systems
-2.  phylosemantic_linguistics       — Evolutionary trees of Arabic meaning
-3.  causal_abrogation_mechanics     — Do-calculus on Quranic naskh DAG
-4.  scriptural_phase_transition     — Percolation critical exponents of canonization
-5.  maqasid_optimal_transport       — Wasserstein distance between ethical rulings
-6.  topological_consciousness       — IIT Phi of verse networks
-7.  quantum_isnad_verification      — Channel capacity bounds on hadith authenticity
-8.  morphogenetic_grammar           — Free energy wells of Arabic syntax
-9.  toposophic_ontology             — Noncommutative theological topos theory
-10. free_energy_revelation          — Active inference model of prophetic cognition
-11. rhetorical_thermodynamics       — Phase transitions in literary compression
-12. stochastic_jurisprudence        — Jarzynski equality for abrogation free energy
-13. spectral_tradition_theory       — Simplicial Laplacian eigenspectrum of 23 traditions
-
-Ensemble-Synthesized Fields (11 additional)
----------------------------------------------
-14. symplectic_jurisprudence        — Hamiltonian flows on legal phase space
-15. ijma_renormalization_group      — Ising model of scholarly consensus + block-spin RG
-16. tajweed_wavelet_tomography      — CWT phonemic integrity tensor for Quranic recitation
-17. zakat_hydrodynamics             — Navier-Stokes wealth fluid + Gini dynamics
-18. cohomological_hermeneutics      — Sheaf cohomology H^0/H^1/H^2 of interpretive communities
-19. sufic_renormalization_group     — Beta-function RG for Sufi maqamat + HRV multifractals
-20. cymatic_tajwid_mechanics        — Acoustic resonance topology (Sajdah Manifold) of phonemes
-21. geometric_langlands_fiqh        — Hecke eigensheaves on Bun_G(C_fiqh) — qiyas as Hecke modification
-22. crystallographic_hadith         — Diffraction pattern I(k) of isnad — narrator reliability as form factor
-23. quantum_maqasid_field_theory    — C*-algebraic net over 5 Maqasid superselection sectors
-24. persistent_homology_mystical    — Persistence diagrams of Sufi mystical state trajectories
-
-Unified Theory
---------------
-25. sacred_information_geometry     — Functorial correspondence: DeonticSheaf → QuantumChannel
-                                      Fisher-Rao manifold unifying all 24 fields
+2.  causal_abrogation_mechanics     — Do-calculus on Quranic naskh DAG
+3.  maqasid_optimal_transport       — Wasserstein distance between ethical rulings
+4.  stochastic_jurisprudence        — Jarzynski equality for abrogation free energy
+5.  tajweed_wavelet_tomography      — CWT phonemic integrity tensor for Quranic recitation
+6.  zakat_hydrodynamics             — Navier-Stokes wealth fluid + Gini dynamics
+7.  cohomological_hermeneutics      — Sheaf cohomology H^0/H^1/H^2 of interpretive communities
+8.  persistent_homology_mystical    — Persistence diagrams of mystical state trajectories
+9.  padic_quran                     — p-adic ultrametric on verse distance
+10. floer_ibadah                    — Floer persistence of the 5-pillar Hamiltonian system
+11. algebraic_topology_salah        — Topological invariants of prayer sequence
+12. stochastic_tawbah               — Kramers rate model of spiritual state transitions
+13. nonequilibrium_dawah            — Master equation for community conversion dynamics
+14. bayesian_fiqh_network           — Bayesian network inference on ruling dependencies
+15. game_theory_shura               — Nash equilibria in consultative decision-making
+16. information_geometry_iman       — Fisher-Rao metric on belief manifolds
+17. causal_inference_sunnah         — Do-calculus causal graphs for prophetic precedents
+18. random_matrix_hadith            — Random matrix theory for transmission network spectra
 """
 
 FIELDS = [
-    # Original 13
+    # Topology / geometry
     "normative_topology",
-    "phylosemantic_linguistics",
     "causal_abrogation_mechanics",
-    "scriptural_phase_transition",
     "maqasid_optimal_transport",
-    "topological_consciousness",
-    "quantum_isnad_verification",
-    "morphogenetic_grammar",
-    "toposophic_ontology",
-    "free_energy_revelation",
-    "rhetorical_thermodynamics",
-    "stochastic_jurisprudence",
-    "spectral_tradition_theory",
-    # Ensemble-synthesized 11
-    "symplectic_jurisprudence",
-    "ijma_renormalization_group",
     "tajweed_wavelet_tomography",
-    "zakat_hydrodynamics",
     "cohomological_hermeneutics",
-    "sufic_renormalization_group",
-    "cymatic_tajwid_mechanics",
-    "geometric_langlands_fiqh",
-    "crystallographic_hadith",
-    "quantum_maqasid_field_theory",
     "persistent_homology_mystical",
-    # Unified theory
-    "sacred_information_geometry",
-    # Wave 3 — new fields
-    "conformal_quran_theory",
-    "knot_theory_isnad",
-    "turing_arabesque",
-    "tropical_jurisprudence",
-    "ergodic_recitation",
-    # OCR Integration Layer
-    "study_quran_integration",
-    # Wave 4 — geometric/stochastic/dynamical
     "padic_quran",
-    "mirror_symmetry_shariah",
     "floer_ibadah",
-    "cellular_automata_tafsir",
     "algebraic_topology_salah",
+    # Stochastic / dynamical systems
+    "stochastic_jurisprudence",
+    "zakat_hydrodynamics",
     "stochastic_tawbah",
-    "geometric_waqf",
     "nonequilibrium_dawah",
-    # Wave 5 — spectral/quantum/probabilistic/fractal
-    "spectral_graph_quran",
-    "quantum_walk_tafsir",
+    # Probabilistic / information-theoretic
     "bayesian_fiqh_network",
-    "fractal_arabesque_dimension",
-    # Wave 6 — information-theoretic/game-theoretic
-    "entropy_tafsir_compression",
     "game_theory_shura",
     "information_geometry_iman",
-    # Wave 7 — random matrix/causal/operadic
-    "random_matrix_hadith",
     "causal_inference_sunnah",
-    "operadic_fiqh",
+    "random_matrix_hadith",
+    # OCR Integration Layer
+    "study_quran_integration",
 ]

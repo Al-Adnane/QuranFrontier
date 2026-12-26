@@ -259,6 +259,17 @@ class IsnadRandomMatrix:
             "interpretation": "Largest eigenvalue tests whether any chain is mutawatir (outlier from bulk)",
         }
 
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}
+
 
 if __name__ == "__main__":
     print("=" * 60)
@@ -305,13 +316,3 @@ if __name__ == "__main__":
         rho = marchenko_pastur_density(lam, c, sigma2)
         print(f"  ρ({lam:.1f}) = {rho:.4f}")
 
-    def get_corpus_data(self) -> dict:
-        """Connect to real Quranic corpus data."""
-        try:
-            import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            from corpus_connector import CorpusConnector
-            cc = CorpusConnector()
-            return cc.corpus_stats()
-        except Exception:
-            return {}

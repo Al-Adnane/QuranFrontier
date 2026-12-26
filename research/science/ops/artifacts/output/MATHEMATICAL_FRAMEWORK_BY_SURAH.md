@@ -13,7 +13,7 @@
 > import time in `islamic/quran_core/src/data/quran_metadata.py`.
 
 
-*Generation timestamp:* 2026-10-21 11:57 UTC
+*Generation timestamp:* 2026-12-25 11:27 UTC
 *Corpus totals used:* 6,236 ayahs, 77,647 words, 325,386 letters.
 *Declared totals from metadata:* 6,236 ayahs, 77,430 words, 323,671 letters.
 *HAMZA_AS_ALEF:* True
@@ -337,7 +337,7 @@ Each statement below is an additive identity or a range that the generated frame
 
 **L7 -- Position in corpus.** Revelation order 5, share^aya = 0.001123, share^w = 0.000373, share^l = 0.000427, cumulative ayah share = 0.001123; rank by words = 101, rank by letters = 99.
 
-**L8 -- Multi-dimensional.** Qiraat variants available: 10; qiraat ayah entropy mean: 1.0986; qiraat mean edit distance: 2.0000; tafsir embedding dim: 384; asbab label: makkan; asbab category: specific_asbab_count:0. Notes: Populated from repo corpora
+**L8 -- Multi-dimensional.** Qiraat variants available: 10; qiraat ayah entropy mean: 0.6931; qiraat mean edit distance: 2.0000; tafsir embedding dim: 384; asbab label: makkan; asbab category: specific_asbab_count:0. Notes: Populated from repo corpora
 
 **Invariants.** All 15 checks yes; failures: none.
 

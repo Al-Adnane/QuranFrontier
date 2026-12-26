@@ -22,7 +22,7 @@ import json
 import math
 import statistics
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 from typing import Dict, List
 
@@ -31,6 +31,8 @@ from ._paths import ROOT as _ROOT
 from research.math.quran.alphabet import (  # noqa: E402
     ABJAD_VALUES, SIGMA28, normalize_to_alphabet,
 )
+from research.cqrf.core.links import quotation_counts
+from research.math.quran._morphology import count_words
 
 _OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _CORPUS = _ROOT / "data" / "corpus"
@@ -58,24 +60,16 @@ def data(surah: int):
     w = []; l = []; a = []; tau = []
     for vk in keys:
         v = _parikh(verses[vk])
-        w.append(len(verses[vk].split()))
+        w.append(count_words(verses[vk]))
         l.append(sum(v))
         a.append(sum(A_VEC[j] * v[j] for j in range(28)))
         tau.append((tafsir.get(vk) or {}).get("chars", 0))
 
-    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
-    lam = [(len(v2h[k]) if k in v2h and isinstance(v2h[k], list) else 0) for k in keys]
+    quoted = quotation_counts()  # hadiths quoting each verse
+    lam = [quoted.get(k, 0) for k in keys]
     qiraat = (_load(_CORPUS / "qiraat_variants_selected.json").get("variants") or {})
     chi = [len((qiraat.get(k) or {}).get("variants") or {}) for k in keys]
-    fld = defaultdict(int)
-    for x in _load(_CORPUS / "word_corpus.json"):
-        if int(x.get("surah_number", 0) or 0) != surah:
-            continue
-        vk = str(x.get("verse_key", ""))
-        if x.get("semantic_fields"):
-            fld[vk] = max(fld[vk], len({f["field"] for f in x["semantic_fields"]
-                                        if isinstance(f, dict) and f.get("field")}))
-    return dict(keys=keys, w=w, l=l, a=a, tau=tau, lam=lam, chi=chi, fld=fld, qc=qc)
+    return dict(keys=keys, w=w, l=l, a=a, tau=tau, lam=lam, chi=chi, qc=qc)
 
 
 def poly(counts: List[int], var="x") -> str:

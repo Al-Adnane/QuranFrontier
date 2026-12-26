@@ -140,8 +140,12 @@ def test_reception_discriminates_on_the_corpus(doc):
     # 1.2.0: gharib is now covered at every verse (word meanings), so it no longer
     # discriminates; naskh does — 35 verses of al-Baqarah are discussed in the naskh
     # literature (Makkī / confirmed Ibn Ḥazm) — and one confirmed mathal.
-    assert set(s["discriminatingDisciplines"]) == {"asbab", "nasikh", "amthal"}
-    assert s["discriminatingDisciplines"]["asbab"] == 89
+    # 2026-12-25: local-source evidence adds partial-coverage disciplines to the set —
+    # waqf (265 verses), rasm (279), mutashabih_lafz (30), wujuh (1) — and asbab rises
+    # from 89 to 94 through ayah_content_nozool and the static asbāb dataset.
+    assert set(s["discriminatingDisciplines"]) == {
+        "asbab", "nasikh", "amthal", "waqf", "rasm", "mutashabih_lafz", "wujuh"}
+    assert s["discriminatingDisciplines"]["asbab"] == 94
     assert s["discriminatingDisciplines"]["nasikh"] == 35
     # and where coverage is in fact uniform, the report says so rather than claiming signal
     assert s["statusIsConstant"] is True

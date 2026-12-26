@@ -23,6 +23,7 @@ from ._paths import ROOT as _ROOT
 from research.math.quran.alphabet import (  # noqa: E402
     ABJAD_VALUES, SIGMA28, normalize_to_alphabet,
 )
+from research.cqrf.core.links import quotation_counts
 
 _OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
 _CORPUS = _ROOT / "data" / "corpus"
@@ -48,7 +49,7 @@ def word_symbol(word: str) -> str:
 def gather(surah: int):
     qc = _load(_OUT / f"qurancom_surah_{surah:03d}.json")
     verses = qc["verses"]; tafsir = qc["tafsir"]
-    v2h = _load(_ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json")["verse_to_hadith"]
+    quoted = quotation_counts()  # hadiths quoting each verse
     qir = _load(_CORPUS / "qiraat_variants_selected.json").get("variants") or {}
     cl = _load(_CORPUS / "integrations" / "verse_clusters.json").get("verse_cluster_assignments") or {}
     asb = _load(_CORPUS / "asbab_corpus.json").get("entries") or {}
@@ -73,13 +74,13 @@ def gather(surah: int):
             vk=vk,
             text=text,
             alpha=sum(A[j] * v[j] for j in range(28)),
-            w=len(words),
+            w=len(parts),
             l=sum(v),
             kappa=(int(cl[vk]) if vk in cl else -1),
             chi=len((qir.get(vk) or {}).get("variants") or {}),
             theta=tid.get((asb.get(vk) or {}).get("theme", ""), -1),
             tau=(tafsir.get(vk) or {}).get("chars", 0),
-            lam=(len(v2h[vk]) if vk in v2h and isinstance(v2h[vk], list) else 0),
+            lam=quoted.get(vk, 0),
         ))
     return rows
 

@@ -19,7 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List
 
-DB = Path(__file__).resolve().parents[3] / "data" / "external" / "quran_tafsircenter.db"
+from research.cqrf.core.store_paths import TAFSIR_DB as DB
 KIRMANI = Path(__file__).resolve().parents[2] / "data" / "tafsir_app_json" / "mafateeh-alaghanee"
 
 NO_VARIANT = "لا خلاف بين القراء في هذا الموضع"

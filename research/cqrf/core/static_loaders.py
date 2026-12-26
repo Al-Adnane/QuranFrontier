@@ -79,13 +79,16 @@ def load_asbab() -> Dict[str, List[Dict[str, Any]]]:
     out: Dict[str, List[Dict[str, Any]]] = {}
     for f in sorted(_ASBAB_DIR.rglob("*.json")):
         raw = json.loads(f.read_text(encoding="utf-8"))
-        # mostafaahmed97 format: list of {surah, ayah, text, ...}
+        # mostafaahmed97 format: list of {surah, ayahs: [..], occasions: [..]}.
+        # An entry can name several āyāt; each gets the same occasion.
         if isinstance(raw, list):
             for entry in raw:
                 s = entry.get("surah") or entry.get("chapter") or "?"
-                a = entry.get("ayah") or entry.get("verse") or "?"
-                ref = f"{s}:{a}"
-                out.setdefault(ref, []).append(entry)
+                a = entry.get("ayahs") or entry.get("ayah") or entry.get("verse") or ["?"]
+                if not isinstance(a, list):
+                    a = [a]
+                for ay in a:
+                    out.setdefault(f"{s}:{ay}", []).append(entry)
         elif isinstance(raw, dict):
             for ref, entries in raw.items():
                 if isinstance(entries, list):

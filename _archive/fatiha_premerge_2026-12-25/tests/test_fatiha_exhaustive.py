@@ -1,0 +1,77 @@
+"""The exhaustive receipt: the grid is accounted for, the Ω is published, the digest is stable."""
+from __future__ import annotations
+
+from research.cqrf.ml import fatiha_exhaustive as E
+import json
+
+OPEN_DOMAINS = {"ijaz", "maqasid", "tadabbur", "ishari", "adabi_ijtimai", "ijaz_ilmi"}
+
+
+def test_the_grid_is_fully_accounted_for():
+    for r in E.READINGS:
+        cells = E.build(r)["cells"]
+        parts = [c["part"] for c in cells]
+        assert len(cells) == 7 * 31, cells
+        assert parts.count("EXACT") + parts.count("OPEN") + parts.count("Ω") == 7 * 31
+
+
+def test_every_open_domain_layer_is_omega_and_nothing_else():
+    for r in E.READINGS:
+        for c in E.build(r)["cells"]:
+            if c["domain"] == "open":
+                assert c["part"] == "Ω" and c["glyph"] == "Ω" and c["domain"] == "open", c
+                assert c["layer"] in OPEN_DOMAINS
+            elif c["part"] == "Ω":
+                raise AssertionError(f"Ω cell outside open domains: {c}")
+
+
+def test_coverage_tally_matches_the_inventory():
+    receipt = E.build_both()
+    for r, v in receipt["readings"].items():
+        t = v["tally"]
+        assert t["EXACT"] + t["OPEN"] + t["Ω"] == 7 * 31, r
+        assert t["Ω"] == 42 and v["emptyingInventory"]["cellsNotRepresentable"] == 42, r
+        assert v["emptyingInventory"]["cellsWithoutFile"] == 59, r
+        assert t["en"] == 14, t
+        assert t["fibres"] == 4, t
+
+
+def test_endings_are_exactly_two_countings_of_seven_parts():
+    for r in E.READINGS:
+        endings = E.build(r)["endings"]
+        assert len({e["counting"] for e in endings}) == 2
+        per_counting = {c: sum(1 for e in endings if e["counting"] == c) for c in ("basmala", "anamta")}
+        assert per_counting == {"basmala": 7, "anamta": 7}
+
+
+def test_fibres_carry_an_extension_set_and_metamorphic_invariance():
+    for r in E.READINGS:
+        for fb in E.build(r)["fibres"]:
+            assert fb["extensionSet"], fb
+            assert fb["metamorphicInvariant"] is True, fb
+
+
+def test_checks_pass_and_the_receipt_digest_is_stable():
+    receipt = E.build_both()
+    for r, v in receipt["readings"].items():
+        assert all(v["checks"].values()), {k: v for k, v in v["checks"].items() if not v}
+        assert v["tally"]["checks"] == v["tally"]["checksTotal"] >= 27, (r, v["tally"])
+    fresh = E.build_both()
+    assert receipt["digest"] == fresh["digest"]
+    for r, v in receipt["readings"].items():
+        assert v["digest"] == fresh["readings"][r]["digest"]
+
+
+def test_empty_cells_are_enumerated_verbatim():
+    receipt = E.build_both()
+    for r, v in receipt["readings"].items():
+        inv = v["emptyingInventory"]
+        empty = [c for c in v["cells"] if c["glyph"] == "?"]
+        assert len(empty) == 59
+        assert len(inv["emptyCells"]) == 59
+
+
+def test_check_passes_without_drift():
+    receipt = E.build_both()
+    r = E.check(receipt)
+    assert r["ok"], r

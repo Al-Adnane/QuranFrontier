@@ -10,17 +10,17 @@ its letter composition. On top of that every layer is computed:
   L2 Abjad        alpha_i = A.v_i
   L3 morphology   R_i (real roots), r_i, diversity d_i, root-letter profile rho_i
   L4 syntax       sigma_i = POS sequence over {N,V,P}
-  L5 semantics    |Phi_i| (lexical fields)
+  L5 semantics    Phi_i (lexical fields): no valid source, printed as undefined
   L6 discourse    kappa_i (cluster)
   L7 recitation   chi_i (qiraat variants)
   L8 occasion     beta_i = (1, theta_i) (asbab period, theme)
   L9 exegesis     tau_i = tafsir length (REAL, Ibn Kathir via Quran.com)
-  L10 intertext   lambda_i (hadith links)
+  L10 intertext   lambda_i (hadiths quoting the verse)
 
 and a composed understanding operator U_i = mean z-score over the layer features.
 
 Data: real text/tafsir from ``research/science/ops/artifacts/output/qurancom_surah_<n>.json`` (Quran.com);
-morphology, fields, clusters, qiraat, asbab and hadith links from the repository.
+roots and word classes from the quran.ai morphology; clusters, qiraat, asbab and hadith links from the repository.
 Emits ``research/science/ops/artifacts/output/SURAH_<n>_MODEL.tex``.
 """
 
@@ -30,19 +30,20 @@ import json
 import math
 import statistics
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 from typing import Dict, List
 
-from ._paths import ROOT, ARTIFACTS_OUT, DATA_CORPUS, COMPREHENSIVE
+from ._paths import ARTIFACTS_OUT, DATA_CORPUS
 from .alphabet import (  # noqa: E402
     ABJAD_VALUES,
     SIGMA28,
     normalize_to_alphabet,
 )
+from research.cqrf.core.links import quotation_counts
+from ._morphology import count_words, distinct_roots, words
 
 _OUT = ARTIFACTS_OUT
-_CORPUS_WORD = COMPREHENSIVE      # word_corpus.json lives under comprehensive/
 _CORPUS_META = DATA_CORPUS       # qiraat, asbab, clusters under data/corpus/
 
 # Abjad value vector A, ordered by SIGMA28 -- the numeric identity of each letter.
@@ -50,6 +51,11 @@ A_VEC = [ABJAD_VALUES[c] for c in SIGMA28]
 _IDX = {c: j for j, c in enumerate(SIGMA28)}
 
 POS = {"noun": "N", "verb": "V", "particle": "P"}
+
+# features of U, with the symbol each is printed as
+SYMBOL = {"w": "w", "l": r"\ell", "alpha": r"\alpha", "r": "r", "chi": r"\chi",
+          "lam": r"\lambda", "logtau": r"\ln(1{+}\tau)"}
+FEATS = list(SYMBOL)
 
 
 def _load(p: Path):
@@ -68,26 +74,9 @@ def gather(surah: int):
     verses = qc["verses"]
     tafsir = qc["tafsir"]
 
-    roots = defaultdict(list)
-    seen = defaultdict(set)
-    classes = defaultdict(Counter)
-    fields = defaultdict(list)
-    seenf = defaultdict(set)
-    for w in _load(_CORPUS_WORD / "word_corpus.json"):
-        if int(w.get("surah_number", 0) or 0) != surah:
-            continue
-        vk = str(w.get("verse_key", ""))
-        r = str(w.get("root", "") or "")
-        if r and r not in seen[vk]:
-            seen[vk].add(r); roots[vk].append(r)
-        cl = POS.get(str(w.get("word_class", "") or ""), "")
-        if cl:
-            classes[vk][cl] += 1
-        for f in (w.get("semantic_fields") or []):
-            if isinstance(f, dict) and f.get("field"):
-                g = str(f["field"])
-                if g not in seenf[vk]:
-                    seenf[vk].add(g); fields[vk].append(g)
+    morph = words(surah)
+    roots = {vk: distinct_roots(ws) for vk, ws in morph.items()}
+    classes = {vk: Counter(POS[x.cls] for x in ws) for vk, ws in morph.items()}
 
     clusters = {str(k): int(v) for k, v in
                 _load(_CORPUS_META / "integrations" / "verse_clusters.json")
@@ -95,12 +84,7 @@ def gather(surah: int):
     qiraat = {k: len(v.get("variants") or {}) for k, v in
               (_load(_CORPUS_META / "qiraat_variants_selected.json").get("variants") or {}).items()}
     asbab = _load(_CORPUS_META / "asbab_corpus.json").get("entries") or {}
-    _hadith_path = ROOT / "data" / "quran" / "data" / "verse_to_hadith_index.json"
-    if _hadith_path.exists():
-        v2h = _load(_hadith_path)["verse_to_hadith"]
-    else:
-        v2h = {}
-    links = {k: (len(v) if isinstance(v, list) else 0) for k, v in v2h.items()}
+    links = quotation_counts()  # hadiths quoting each verse
     themes = sorted({(asbab.get(vk) or {}).get("theme", "") for vk in verses})
     tid = {t: i for i, t in enumerate(themes)}
 
@@ -114,14 +98,12 @@ def gather(surah: int):
         for r in rlist:
             for c in normalize_to_alphabet(r):
                 rvec[_IDX[c]] += 1
-        pos_seq = "".join(sorted(classes.get(vk, Counter()).elements()))  # keep counts
         cc = classes.get(vk, Counter())
         rows.append(dict(
-            i=i, v=v, w=len(text.split()), l=sum(v),
+            i=i, v=v, w=count_words(text), l=sum(v),
             alpha=sum(A_VEC[j] * v[j] for j in range(28)),
             r=len(rlist), rvec=rvec,
             n=cc.get("N", 0), vc=cc.get("V", 0), p=cc.get("P", 0),
-            fld=len(fields.get(vk, [])),
             kappa=clusters.get(vk),
             chi=qiraat.get(vk, 0),
             theta=tid.get((asbab.get(vk) or {}).get("theme", ""), -1),
@@ -130,7 +112,8 @@ def gather(surah: int):
         ))
 
     # understanding operator: mean of z-scores over the layer features
-    feats = ["w", "l", "alpha", "r", "fld", "chi", "lam", "logtau"]
+    # (|Phi| is not one of them: the semantic-field layer has no valid source)
+    feats = FEATS
     for row in rows:
         row["logtau"] = math.log1p(row["tau"])
     for f in feats:
@@ -205,7 +188,7 @@ def build(surah: int) -> str:
     o.append(r"\section*{$\mathbf{3}$}")
     o.append(r"\[ U_i=\frac{1}{K}\sum_{k=1}^{K} z_i^{(k)},\qquad "
              r"z_i^{(k)}=\frac{f_i^{(k)}-\mu_k}{\sigma_k},\qquad "
-             r"f=(w,\ell,\alpha,r,|\Phi|,\chi,\lambda,\ln(1{+}\tau)),\ K=8 \]")
+             r"f=(%s),\ K=%d \]" % (",".join(SYMBOL.values()), len(FEATS)))
 
     # 4 per-verse table
     o.append(r"\section*{$\mathbf{4}$}")
@@ -218,7 +201,7 @@ def build(surah: int) -> str:
         d = (r["r"] / r["w"]) if r["w"] else 0
         kap = r["kappa"] if r["kappa"] is not None else r"$\varnothing$"
         o.append(f"{r['i']}&{r['w']}&{r['l']}&{r['alpha']}&{r['r']}&{d:.2f}&"
-                 f"{r['n']}&{r['vc']}&{r['p']}&{r['fld']}&{kap}&{r['chi']}&{r['theta']}&"
+                 f"{r['n']}&{r['vc']}&{r['p']}&$\\bot$&{kap}&{r['chi']}&{r['theta']}&"
                  f"{r['tau']}&{r['lam']}&{r['U']:.2f}\\\\")
     o.append(r"\bottomrule\end{longtable}}")
 

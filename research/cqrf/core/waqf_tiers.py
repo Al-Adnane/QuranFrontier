@@ -31,6 +31,7 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -235,6 +236,29 @@ def _canonical_tier(raw: str) -> str:
         if raw.startswith(t):
             return t
     return raw
+
+
+SNAPSHOT = Path(__file__).resolve().parents[1] / "data" / "waqf_tiers_snapshot.json"
+
+
+@lru_cache(maxsize=1)
+def by_verse() -> Dict[str, List[Dict[str, Any]]]:
+    """Verse key → its resolved pause tiers from al-Sarrāj, with the printed locator.
+
+    Reads the committed snapshot (`data/waqf_tiers_snapshot.json`); never the network.
+    Only rows whose pause was matched to exactly one verse are returned.
+    """
+    if not SNAPSHOT.is_file():
+        return {}
+    rows = json.loads(SNAPSHOT.read_text(encoding="utf-8")).get("rows") or []
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    for r in rows:
+        vk = r.get("verseKey")
+        if vk and r.get("resolution") == "resolved" and r.get("tier"):
+            out.setdefault(vk, []).append({
+                "phrase": r.get("phrase"), "tier": r.get("tier"),
+                "byReference": bool(r.get("byReference")), "locator": r.get("locator")})
+    return out
 #: words after a tier that attribute it to someone else ("تمام أبي حاتم", "كاف عند الأخفش")
 _ATTRIBUTION = re.compile(r"(عند|أبي|أبو|أبوي|ابن|الأخفش|نافع|الكسائي|الفراء|يعقوب|"
                           r"قتيبة|معاذ|القاسم|فيمن|على قول|في قول|لمن|في الفرش|"

@@ -22,7 +22,7 @@ class TestRootNhrRiver:
         assert model.root_trilateral == "ن-ه-ر"
 
     def test_occurrence_count(self, model):
-        assert model.occurrence_count == 14
+        assert model.occurrence_count == 113
 
     def test_scholarly_tier(self, model):
         assert model.SCHOLARLY_TIER == "TIER_2_MATHEMATICAL"
@@ -50,7 +50,7 @@ class TestRootNhrRiver:
 
     def test_compute_occurrence_count(self, model):
         result = model.compute({})
-        assert result["occurrence_count"] == 14
+        assert result["occurrence_count"] == 113
 
     def test_compute_model_id(self, model):
         result = model.compute({})
@@ -74,3 +74,7 @@ class TestRootNhrRiver:
     def test_compute_with_context(self, model):
         result = model.compute({"word": "example", "context": "test_context"})
         assert result["context"] == "test_context"
+
+    def test_corpus_data_finds_the_root(self, model):
+        data = model.get_corpus_data()
+        assert data["occurrence_count"] == len(data["derivations"]) == 113

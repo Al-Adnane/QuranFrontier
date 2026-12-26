@@ -10,6 +10,7 @@ import pytest
 
 from research.cqrf.core import layers as L
 from research.cqrf.core import wujuh_tasreef as WT
+from research.cqrf.tests._gates import requires_corpus
 
 
 def test_the_edition_is_cached_or_fetchable():
@@ -49,6 +50,7 @@ def test_lemma_lookup_is_keyed_by_word_not_verse():
     assert "faces" in idx[key] and idx[key]["faces"]
 
 
+@requires_corpus
 def test_verse_reports_words_looked_up():
     c = L.verse(1, 4, include_text=False)["3_disciplines"]["citedSciences"]["wujuhLemma"]
     assert c["wordsLooked"] == 3          # مالك، يوم، الدين

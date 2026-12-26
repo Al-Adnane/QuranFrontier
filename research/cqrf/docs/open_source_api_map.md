@@ -1,5 +1,11 @@
 # Open-Source Data & API Map for CQRF's 47 Disciplines
-*Generated 2026-12-23. All APIs confirmed live; GitHub stars current as of survey date.*
+*Generated 2026-12-23. Corrected 2026-12-23 (ID audit). All APIs confirmed live; GitHub stars current as of survey date.*
+
+> **Tier-grouping caveat.** The tier sections below (Essential / Important / Supplementary) were assigned by the fork agent that created this file and do not fully match the official tiers in `DISCIPLINES` (see `core/model.py`). For the authoritative tier of each discipline, consult MODEL.md. Confirmed mismatches: `mushkil` is *important*, not essential; `muhkam`, `munasabat`, `makki_madani`, `waqf`, `mujmal_mubayyan`, `mantuk_mafhum`, `amm_khass` are *essential*, not important.
+
+> **Session-MCP caveat.** `mcp__quran__*` and `mcp__tafsir__*` tools are available to Claude during interactive sessions but **cannot be called from Python pipeline code**. They are listed here as interactive tools, not as programmatic data sources for the cqrf Python module.
+
+> **ijaz guardrail.** `ijaz` appears in the DISCIPLINES taxonomy but is marked `NOT_REPRESENTABLE` in `discipline_map.py` ("miracle scoring is a FORBIDDEN key by design"). Classical tafsīr sources cover the rhetorical discussion; no scoring or metric extraction is permitted.
 
 ---
 
@@ -170,13 +176,15 @@ General and specific expressions.
 
 ---
 
-### 14. `mutlaq_muqayyad` — المطلق والمقيد
-Absolute and conditional expressions.
+### 14. `ijaz` — وجوه الإعجاز
+Inimitability of the Qurʾān (rhetorical and stylistic dimensions only).
+
+> **NOT_REPRESENTABLE in `discipline_map.py`.** Miracle-scoring and iʿjāz-metric extraction are forbidden by the guardrail. Only classical rhetorical discussion (Wujūh al-Iʿjāz) is sourced here.
 
 | Resource | Type | Coverage | License | URL |
 |----------|------|----------|---------|-----|
-| spa5k/tafsir_api | Static JSON | Fiqh-oriented tafsīrs | MIT | https://github.com/spa5k/tafsir_api |
-| **Gap** | — | No standalone annotation dataset | — | — |
+| spa5k/tafsir_api | Static JSON | Classical works discuss inimitability: al-Rāzī, al-Zamakhsharī, al-Bayḍāwī | MIT | https://github.com/spa5k/tafsir_api |
+| **Gap** | — | `quranlab/quran-ijaz` (HuggingFace) *would* cover iʿjāz metrics but conflicts with the NOT_REPRESENTABLE guardrail — not to be integrated | — | — |
 
 ---
 
@@ -204,7 +212,7 @@ Meccan and Medinan classification.
 
 ---
 
-### 17. `muhkam_mutashabih` — المحكم والمتشابه
+### 17. `muhkam` — المحكم والمتشابه
 Clear and ambiguous verses.
 
 | Resource | Type | Coverage | License | URL |
@@ -269,7 +277,7 @@ Uthmanic orthographic conventions.
 
 ---
 
-### 23. `wujuh_nazair` — الوجوه والنظائر
+### 23. `wujuh` — الوجوه والنظائر
 Polysemous and homonymous terms.
 
 | Resource | Type | Coverage | License | URL |
@@ -494,42 +502,46 @@ Generations of commentators.
 
 ---
 
-### 44. `isnah` — علم الإسناد
-Chain-of-transmission analysis (Bayesian isnād in CQRF).
+### 44. `mawdui` — التفسير الموضوعي
+Thematic / topical exegesis.
 
 | Resource | Type | Coverage | License | URL |
 |----------|------|----------|---------|-----|
-| sunnah.com API | REST | Hadith chains with narrator names; 29 collections | Free key | https://sunnah.com/developers |
-| **Note** | — | Formal isnād graph datasets (rijāl al-ḥadīth) are not yet openly available as machine-readable graphs | — | — |
+| spa5k/tafsir_api | Static JSON | Thematic tafsīrs (Fī Ẓilāl al-Qurʾān, al-Mawdūdī's Tafhīm) among 123 sources | MIT | https://github.com/spa5k/tafsir_api |
+| R3GENESI5/quran-bil-quran | Git Dataset | Root-based verse connections; semantic families | — | https://github.com/R3GENESI5/quran-bil-quran |
+| quranlab/islamic-corpus-graph | HuggingFace | Knowledge graph linking verses, hadith, commentary by theme | — | https://huggingface.co/datasets/quranlab/islamic-corpus-graph |
+| **Gap** | — | No dedicated per-verse thematic-tafsīr annotation layer | — | — |
 
 ---
 
-### 45. `translations` — الترجمات
-Translations of meanings.
+### 45. `qisas` — قصص القرآن
+Narratives of prophets and peoples.
 
 | Resource | Type | Coverage | License | URL |
 |----------|------|----------|---------|-----|
-| quran.com API v4 | REST | 126 translations in 50+ languages | Public API | https://api.quran.com/api/v4/resources/translations |
-| alquran.cloud | REST | 331 editions including multilingual translations | Public API | https://alquran.cloud/api |
-| `mcp__quran__fetch_translation` | MCP | Translation with grounding rules | Commercial | In-session MCP |
-| `mcp__quran__list_editions` | MCP | Full edition catalogue | Commercial | In-session MCP |
-| Tanzil translations | Download | 100+ translations available for download | Permissive | https://tanzil.net/trans/ |
-| quranlab/quran | HuggingFace dataset | Multilingual, verse-aligned, 80+ languages | — | https://huggingface.co/datasets/quranlab/quran |
+| spa5k/tafsir_api | Static JSON | Tafsīrs extensively cover qiṣaṣ narratives; al-Ṭabarī and Ibn Kathīr are primary | MIT | https://github.com/spa5k/tafsir_api |
+| meibassam/Quran-Data-JSON | Static JSON | 242 tafsīrs including narrative-rich works | MIT | https://github.com/meibassam/Quran-Data-JSON |
+| **Gap** | — | No standalone structured qiṣaṣ dataset; NLP extraction from tafsīr required | — | — |
 
 ---
 
-### 46. `irab_tilawah` — قراءات الوقف (additional)
-*(Maps to waqf/fawasil; no separate ID, covered above.)*
-
----
-
-### 47. `seerah_tarikh` — السيرة والتاريخ القرآني (contextual)
-Historical context supporting asbāb and jam.
+### 46. `amthal` — أمثال القرآن
+Parables and similitudes.
 
 | Resource | Type | Coverage | License | URL |
 |----------|------|----------|---------|-----|
-| sunnah.com API | REST | Sīrah-related hadith collections | Free key | https://sunnah.com/developers |
-| HEQ-Werdk-Open | Static JSON (CC BY-NC) | Seerah map (chronological events) dataset | CC BY-NC 4.0 | https://github.com/HuzhaifaEqbal/HEQ-Werdk-Open |
+| spa5k/tafsir_api | Static JSON | Classical tafsīrs annotate amthāl in context; dedicated work: al-Māwardī's Amthāl al-Qurʾān | MIT | https://github.com/spa5k/tafsir_api |
+| **Gap** | — | No standalone amthāl dataset; NLP extraction from tafsīr required | — | — |
+
+---
+
+### 47. `aqsam` — أقسام القرآن
+Oaths in the Qurʾān.
+
+| Resource | Type | Coverage | License | URL |
+|----------|------|----------|---------|-----|
+| spa5k/tafsir_api | Static JSON | Classical tafsīrs cover oaths in context; dedicated works: Ibn al-Qayyim's al-Tibyān fī Aqsām al-Qurʾān | MIT | https://github.com/spa5k/tafsir_api |
+| **Gap** | — | No standalone aqsām dataset; NLP extraction from tafsīr required | — | — |
 
 ---
 
@@ -542,18 +554,18 @@ Historical context supporting asbāb and jam.
 | **spa5k/tafsir_api** (MIT) | MIT | tafsir_mathur, tafsir_ray, ahkam, gharib, munasabat, mushkil, balagha, jadal, adabi_ijtimaii, nazm, tabaqat_mufassirin | Low — static JSON on CDN |
 | **meibassam/Quran-Data-JSON** (MIT) | MIT | tafsir_mathur, tafsir_ray, translations, tabaqat | Low — clone repo |
 | **Tanzil.net** | Permissive (attribution) | waqf, rasm, fawasil, makki_madani, asmaa_suwar, translations | Low — download files |
-| **Quranic Arabic Corpus** | Research (contact Kais Dukes) | irab, lughat, muarrab, gharib, wujuh_nazair | Medium — web scrape or Java API |
-| **sunnah.com API** | Free API key | hadith, fadail, adab_tilawah, khawas_quran, isnah, seerah | Low — REST JSON (register) |
+| **Quranic Arabic Corpus** | Research (contact Kais Dukes) | irab, lughat, muarrab, gharib, wujuh | Medium — web scrape or Java API |
+| **sunnah.com API** | Free API key | hadith, fadail, adab_tilawah, khawas_quran | Low — REST JSON (register) |
 | **CAMeL Tools** | MIT | irab, lughat (Arabic NLP base) | Medium — Python package |
 | **ahmadjz/quran-mutashabihat** | CC0 | mutashabih_lafz | Low — clone repo |
 | **HEQ-Werdk-Open** | CC BY-NC 4.0 | waqf, tajwid, mutashabih_lafz, fawatih_suwar, seerah | Low — JSON CDN or clone |
 | **mostafaahmed97/asbab-al-nuzul-dataset** | MIT | asbab | Low — clone repo |
 | **quranlab/quran-ijaz** | — | balagha, ijaz_ilmi, fawatih_suwar | Low — HuggingFace datasets |
-| **quranlab/islamic-corpus-graph** | — | munasabat, maqasid, wujuh_nazair | Medium — HuggingFace datasets |
+| **quranlab/islamic-corpus-graph** | — | munasabat, maqasid, wujuh, mawdui | Medium — HuggingFace datasets |
 | **R3GENESI5/quran-bil-quran** | — | munasabat, nazm | Low — clone repo |
 | **kaisdukes/quran-neural-parser** | — | irab (dependency graphs) | Medium — Python tool |
-| **`mcp__quran__*`** (in-session) | Commercial | irab, wujuh_nazair, translations, tadabbur | None — already connected |
-| **`mcp__tafsir__*`** (in-session) | Commercial | tafsir_mathur, asbab, qiraat, asmaa_suwar, tabaqat, gharib, isnah | None — already connected |
+| **`mcp__quran__*`** (in-session MCP, not Python) | Commercial | irab, wujuh, tadabbur | None — interactive only |
+| **`mcp__tafsir__*`** (in-session MCP, not Python) | Commercial | tafsir_mathur, asbab, qiraat, asmaa_suwar, tabaqat_mufassirin, gharib | None — interactive only |
 
 ---
 
@@ -562,9 +574,9 @@ Historical context supporting asbāb and jam.
 The following disciplines have no dedicated open machine-readable dataset as of 2026-12-23. Coverage requires deriving data from classical tafsīr text via NLP or manual annotation:
 
 - `nasikh` — no standalone abrogation annotation layer
-- `muhkam_mutashabih` — no verse classification dataset
+- `muhkam` — no verse-level clear/ambiguous classification dataset
 - `ahkam` — no machine-readable legal-verse tagging
-- `mujmal_mubayyan`, `mantuk_mafhum`, `amm_khass`, `mutlaq_muqayyad` — uṣūl al-fiqh categories, no NLP dataset
+- `mujmal_mubayyan`, `mantuk_mafhum`, `amm_khass` — uṣūl al-fiqh categories, no NLP dataset
 - `mubhamat` — no named-entity dataset for anonymous Quranic persons/places
 - `muarrab` — no open muʿarrab lexicon
 - `lughat` — no dialect annotation layer
@@ -572,7 +584,8 @@ The following disciplines have no dedicated open machine-readable dataset as of 
 - `aqadi` — no creedal-verse classification dataset
 - `jadal` — no rhetorical argumentation annotation
 - `nazm` — no ring-structure / naẓm annotation
-- `mushkil` — text exists (Ibn Qutayba) but no annotation layer
+- `mushkil` — text exists (Ibn Qutayba via spa5k) but no annotation layer
+- `mawdui`, `qisas`, `amthal`, `aqsam` — NLP extraction from tafsīr required
 
 For these gaps, the recommended path is to run NLP extraction against spa5k/tafsir_api classical texts using CAMeL Tools (Arabic) or transformer-based classifiers, then validate against the in-session `mcp__tafsir__*` tools.
 

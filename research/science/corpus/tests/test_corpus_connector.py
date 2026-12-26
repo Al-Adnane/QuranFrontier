@@ -83,7 +83,8 @@ class TestGetRootDerivations:
     def test_root_derivation_count_khlq(self, cc):
         """The root خلق should have a substantial number of derivations."""
         derivs = cc.get_root_derivations("خلق")
-        assert len(derivs) >= 50, f"Expected >= 50 derivations for خلق, got {len(derivs)}"
+        assert len(derivs) == 261
+        assert cc.get_root_derivations("خ-ل-ق") == derivs
 
     def test_empty_corpus_returns_empty(self, empty_cc):
         assert empty_cc.get_root_derivations("خلق") == []
@@ -211,7 +212,7 @@ class TestGetQiraatTraditions:
 class TestRoots:
     def test_root_list_length(self, cc):
         roots = cc.get_all_roots()
-        assert len(roots) > 4000
+        assert len(roots) == 1642
 
     def test_root_khlq_exists(self, cc):
         assert cc.root_exists("خلق")
@@ -234,8 +235,8 @@ class TestCorpusStats:
     def test_stats_values(self, cc):
         stats = cc.corpus_stats()
         assert stats["total_verses"] == 6236
-        assert stats["total_words"] == 77647
-        assert stats["total_roots"] > 4000
+        assert stats["total_words"] == 77429
+        assert stats["total_roots"] == 1642
 
 
 # ===========================================================================

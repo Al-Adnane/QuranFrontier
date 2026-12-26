@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype Ramadan - Maroc (non commercialisé)</title>
+<style>
+  :root {
+    --bone: #F4EFE6;
+    --ink: #1F2A2E;
+    --muted: #6B6F66;
+    --teal: #2F5D5A;
+    --brass: #B0873C;
+    --card: #FFFDF8;
+    --line: #DCD3C2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, "Noto Sans Arabic", sans-serif;
+    color: var(--ink);
+    background: var(--bone);
+    line-height: 1.55;
+  }
+  body[dir="rtl"] { direction: rtl; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 6px; font-size: 14px; color: var(--muted); gap: 12px; flex-wrap: wrap; }
+  .lang button {
+    font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--teal); background: transparent; color: var(--teal); border-radius: 4px; cursor: pointer; margin-left: 4px;
+  }
+  .lang button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+  .notice {
+    display: inline-block; border: 1px solid var(--brass); color: #6e4f18; background: #FBF3E2; padding: 6px 12px; font-size: 13px; border-radius: 4px;
+  }
+  .hero { padding: 48px 0 36px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 500; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin: 16px 0 16px;
+  }
+  .hero p { font-size: 17px; color: var(--muted); margin: 0 0 22px; max-width: 48ch; }
+  .anchor {
+    display: inline-block; background: var(--teal); color: #fff; padding: 12px 20px; border-radius: 4px; text-decoration: none; font-weight: 600;
+  }
+  .anchor.secondary { background: transparent; color: var(--teal); border: 1px solid var(--teal); margin-inline-start: 10px; }
+  .hero-art { background: var(--teal); border-radius: 6px; padding: 28px; display: flex; justify-content: center; }
+
+  .value { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 8px 0 40px; }
+  .value .card h3 { margin-top: 0; }
+
+  section.product { padding: 48px 0; border-top: 1px solid var(--line); }
+  .product-head h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 500; font-size: 34px; margin: 0 0 8px;
+  }
+  .product-head p { margin: 0 0 24px; color: var(--muted); max-width: 62ch; }
+  .product-body { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 22px; }
+  .card h3 { margin: 0 0 10px; font-size: 17px; }
+  .card ul { margin: 0; padding-inline-start: 18px; color: var(--muted); }
+  .card li + li { margin-top: 6px; }
+
+  .clock-wrap { display: flex; justify-content: center; }
+  .clock-fields { display: grid; gap: 10px; margin-top: 14px; }
+  .clock-fields label { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+  .clock-fields input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  .board { overflow-x: auto; }
+  .board-grid { display: grid; gap: 6px; min-width: 620px; }
+  .board-row { display: grid; grid-template-columns: 190px repeat(30, 1fr); gap: 4px; align-items: center; }
+  .board-row input.name { font: inherit; font-size: 14px; border: 1px solid transparent; background: transparent; padding: 4px; color: var(--ink); }
+  .cell { height: 26px; border-radius: 4px; border: 1px solid var(--line); background: #fff; cursor: pointer; padding: 0; }
+  .cell.on { background: var(--teal); border-color: var(--teal); }
+  .day-head { font-size: 11px; color: var(--muted); text-align: center; }
+  .summary { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+  .status-box { background: #FBF3E2; border-inline-start: 3px solid var(--brass); padding: 16px 18px; border-radius: 4px; font-size: 15px; }
+  .status-box strong { color: #6e4f18; }
+  .notes { width: 100%; min-height: 90px; font: inherit; font-size: 14px; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: #fff; margin-top: 8px; }
+
+  footer { padding: 36px 0 56px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .hero, .product-body, .value { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="notice" data-i="notice">Prototype. Non commercialisé. Aucun prix, aucune date de livraison.</span>
+    <span class="lang" role="group" aria-label="Langue">
+      <button type="button" data-lang="fr" aria-pressed="true">Français</button>
+      <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+    </span>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1 data-i="heroTitle">Un tableau pour le mois, une horloge pour votre quartier.</h1>
+      <p data-i="heroText">Deux objets simples pour le ramadan au Maroc : un tableau d'habitudes pour toute la famille, et une horloge où vous écrivez les horaires de prière de votre ville.</p>
+      <a class="anchor" href="#board" data-i="btnBoard">Voir le tableau</a>
+      <a class="anchor secondary" href="#clock" data-i="btnClock">Voir l'horloge</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg width="260" height="260" viewBox="0 0 260 260">
+        <circle cx="130" cy="130" r="112" fill="#F4EFE6"/>
+        <circle cx="130" cy="130" r="112" fill="none" stroke="#B0873C" stroke-width="3"/>
+        <path d="M130 130 L130 40 A90 90 0 0 1 207 82 Z" fill="#2F5D5A" opacity=".75"/>
+        <path d="M130 130 L207 82 A90 90 0 0 1 207 178 Z" fill="#B0873C" opacity=".75"/>
+        <path d="M130 130 L207 178 A90 90 0 0 1 130 220 Z" fill="#2F5D5A" opacity=".5"/>
+        <path d="M130 130 L130 220 A90 90 0 0 1 53 178 Z" fill="#B0873C" opacity=".5"/>
+        <path d="M130 130 L53 178 A90 90 0 0 1 130 40 Z" fill="#2F5D5A" opacity=".35"/>
+        <circle cx="130" cy="130" r="6" fill="#1F2A2E"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="value">
+    <div class="card">
+      <h3 data-i="v1h">Pour la table du soir</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px" data-i="v1p">Le tableau inclut une ligne « aider en cuisine » : harira, dattes et chebakia se préparent à plusieurs.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="v2h">Pour les horaires de prière</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px" data-i="v2p">Les cinq prières sont déjà nommées. Vous écrivez les heures de votre ville, selon le calendrier publié par le ministère.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="v3h">Pour les enfants</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px" data-i="v3p">Des habitudes simples, une case par jour, un marqueur effaçable. Pas de texte religieux imprimé.</p>
+    </div>
+  </div>
+
+  <section class="product" id="board">
+    <div class="product-head">
+      <h2 data-i="boardTitle">Tableau d'habitudes familial</h2>
+      <p data-i="boardLede">Trente jours, cinq habitudes. Touchez une case pour marquer le jour. Modifiez les noms des habitudes selon votre famille. Rien n'est enregistré après la fermeture de la page.</p>
+    </div>
+    <div class="product-body">
+      <div>
+        <div class="card board">
+          <div class="board-grid" id="grid"></div>
+          <div class="summary" id="summary"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3 data-i="boardWhatH">Ce qu'il y a sur le tableau</h3>
+          <ul>
+            <li data-i="boardW1">Trente colonnes, une par jour du ramadan.</li>
+            <li data-i="boardW2">Cinq lignes, à nommer vous-même.</li>
+            <li data-i="boardW3">Surface effaçable et marqueur inclus.</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3 data-i="notesH">Horaires de l'école pendant le ramadan</h3>
+          <p style="margin:0;color:var(--muted);font-size:13px" data-i="notesP">Les écoles marocaines adaptent leurs horaires pendant le ramadan, et les académies peuvent les ajuster. Notez ici les horaires de votre établissement.</p>
+          <textarea class="notes" id="notes" aria-label="Notes horaires école"></textarea>
+        </div>
+        <div class="status-box" style="margin-top:16px">
+          <strong data-i="pendH">Pas encore décidé :</strong> <span data-i="pendT">le matériau, la taille, le prix et la date de livraison dépendent d'un devis fournisseur.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product" id="clock">
+    <div class="product-head">
+      <h2 data-i="clockTitle">Horloge des cinq prières</h2>
+      <p data-i="clockLede">Une horloge murale simple, cinq zones. Les noms des prières sont déjà sur le cadran. Vous écrivez les heures de votre ville au marqueur. L'horloge n'imprime aucune heure, donc elle fonctionne dans toutes les villes.</p>
+    </div>
+    <div class="product-body">
+      <div>
+        <div class="card clock-wrap">
+          <svg id="clockFace" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Cadran avec cinq zones">
+            <circle cx="160" cy="160" r="150" fill="#FFFDF8" stroke="#2F5D5A" stroke-width="4"/>
+            <g id="zones"></g>
+            <g id="labels"></g>
+            <circle cx="160" cy="160" r="7" fill="#1F2A2E"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3 data-i="writeH">Écrivez les heures de votre ville</h3>
+          <p style="margin:0 0 10px;color:var(--muted);font-size:14px" data-i="writeP">Les noms des prières sont fixes. Les heures changent selon la ville et la date : copiez-les depuis le calendrier officiel. Ce prototype garde les saisies seulement pendant que la page est ouverte.</p>
+          <div class="clock-fields" id="fields"></div>
+        </div>
+        <div class="status-box" style="margin-top:16px">
+          <strong data-i="pendH">Pas encore décidé :</strong> <span data-i="pendT">le matériau, la taille, le prix et la date de livraison dépendent d'un devis fournisseur.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer data-i="footer">
+    Prototype préparé pour relecture. Aucun prix, aucune date de livraison, aucun fournisseur et aucune promesse de vente n'est annoncé sur cette page. Nom de travail uniquement ; aucune marque n'est revendiquée.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var T = {
+    fr: {
+      notice: "Prototype. Non commercialisé. Aucun prix, aucune date de livraison.",
+      heroTitle: "Un tableau pour le mois, une horloge pour votre quartier.",
+      heroText: "Deux objets simples pour le ramadan au Maroc : un tableau d'habitudes pour toute la famille, et une horloge où vous écrivez les horaires de prière de votre ville.",
+      btnBoard: "Voir le tableau", btnClock: "Voir l'horloge",
+      v1h: "Pour la table du soir", v1p: "Le tableau inclut une ligne « aider en cuisine » : harira, dattes et chebakia se préparent à plusieurs.",
+      v2h: "Pour les horaires de prière", v2p: "Les cinq prières sont déjà nommées. Vous écrivez les heures de votre ville, selon le calendrier publié par le ministère.",
+      v3h: "Pour les enfants", v3p: "Des habitudes simples, une case par jour, un marqueur effaçable. Pas de texte religieux imprimé.",
+      boardTitle: "Tableau d'habitudes familial",
+      boardLede: "Trente jours, cinq habitudes. Touchez une case pour marquer le jour. Modifiez les noms des habitudes selon votre famille. Rien n'est enregistré après la fermeture de la page.",
+      boardWhatH: "Ce qu'il y a sur le tableau", boardW1: "Trente colonnes, une par jour du ramadan.", boardW2: "Cinq lignes, à nommer vous-même.", boardW3: "Surface effaçable et marqueur inclus.",
+      notesH: "Horaires de l'école pendant le ramadan",
+      notesP: "Les écoles marocaines adaptent leurs horaires pendant le ramadan, et les académies peuvent les ajuster. Notez ici les horaires de votre établissement.",
+      pendH: "Pas encore décidé :", pendT: "le matériau, la taille, le prix et la date de livraison dépendent d'un devis fournisseur.",
+      clockTitle: "Horloge des cinq prières",
+      clockLede: "Une horloge murale simple, cinq zones. Les noms des prières sont déjà sur le cadran. Vous écrivez les heures de votre ville au marqueur. L'horloge n'imprime aucune heure, donc elle fonctionne dans toutes les villes.",
+      writeH: "Écrivez les heures de votre ville",
+      writeP: "Les noms des prières sont fixes. Les heures changent selon la ville et la date : copiez-les depuis le calendrier officiel. Ce prototype garde les saisies seulement pendant que la page est ouverte.",
+      footer: "Prototype préparé pour relecture. Aucun prix, aucune date de livraison, aucun fournisseur et aucune promesse de vente n'est annoncé sur cette page. Nom de travail uniquement ; aucune marque n'est revendiquée.",
+      habits: ["Lecture 10 minutes", "Aider en cuisine", "Aider à la maison", "Un geste de bonté", "Coucher à l'heure"],
+      zones: ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"],
+      zoneHint: "Heure à écrire"
+    },
+    ar: {
+      notice: "نموذج أولي. غير معروض للبيع. لا يوجد سعر ولا تاريخ توصيل.",
+      heroTitle: "جدول للشهر، وساعة لحيّك.",
+      heroText: "قطعتان بسيطتان لرمضان في المغرب: جدول عادات للأسرة كلها، وساعة تكتبون عليها أوقات الصلاة في مدينتكم.",
+      btnBoard: "الجدول", btnClock: "الساعة",
+      v1h: "لمائدة المساء", v1p: "الجدول يتضمن سطر «المساعدة في المطبخ»: الحريرة والتمر والشباكية يُعدّان معاً.",
+      v2h: "لأوقات الصلاة", v2p: "الصلوات الخمس مكتوبة مسبقاً. تكتبون أوقات مدينتكم حسب التقويم الصادر عن الوزارة.",
+      v3h: "للأطفال", v3p: "عادات بسيطة، خانة لكل يوم، وقلم يُمسح. بدون نص ديني مطبوع.",
+      boardTitle: "جدول عادات الأسرة",
+      boardLede: "ثلاثون يوماً، خمس عادات. اضغطوا على خانة لتعليم اليوم. عدّلوا أسماء العادات حسب أسرتكم. لا يُحفظ شيء بعد إغلاق الصفحة.",
+      boardWhatH: "ما في الجدول", boardW1: "ثلاثون عموداً، عمود لكل يوم من رمضان.", boardW2: "خمسة صفوف، تسمّونها بأنفسكم.", boardW3: "سطح يُمسح وقلم مرفق.",
+      notesH: "أوقات المدرسة في رمضان",
+      notesP: "المدارس المغربية تعدّل أوقاتها في رمضان، والأكاديميات يمكنها تعديلها. اكتبوا هنا أوقات مؤسستكم.",
+      pendH: "لم يُحسم بعد:", pendT: "المادة والحجم والسعر وتاريخ التوصيل تتوقف على عرض السعر من المورّد.",
+      clockTitle: "ساعة الصلوات الخمس",
+      clockLede: "ساعة حائط بسيطة، خمس مناطق. أسماء الصلوات مكتوبة على الوجه. تكتبون أوقات مدينتكم بالقلم. الساعة لا تطبع أي وقت، فتعمل في كل مدينة.",
+      writeH: "اكتبوا أوقات مدينتكم",
+      writeP: "أسماء الصلوات ثابتة. الأوقات تتغير حسب المدينة والتاريخ: انقلوها من التقويم الرسمي. هذا النموذج يحفظ ما تكتبونه فقط ما دامت الصفحة مفتوحة.",
+      footer: "نموذج أولي معدّ للمراجعة. لا يُعلن عن سعر ولا تاريخ توصيل ولا مورّد ولا وعد بالبيع في هذه الصفحة. اسم عمل مؤقت فقط؛ لا تُدّعى أي علامة تجارية.",
+      habits: ["قراءة 10 دقائق", "المساعدة في المطبخ", "المساعدة في البيت", "عمل خير", "النوم في وقته"],
+      zones: ["الفجر", "الظهر", "العصر", "المغرب", "العشاء"],
+      zoneHint: "اكتبوا الوقت"
+    }
+  };
+
+  var lang = "fr";
+  var habits = T.fr.habits.slice();
+  var days = 30;
+  var state = habits.map(function () { return new Array(days).fill(false); });
+  var zoneTexts = ["", "", "", "", ""];
+
+  var grid = document.getElementById("grid");
+  var summary = document.getElementById("summary");
+  var fields = document.getElementById("fields");
+  var zonesG = document.getElementById("zones");
+  var labelsG = document.getElementById("labels");
+  var cx = 160, cy = 160, r = 140;
+  var colors = ["#2F5D5A", "#B0873C", "#2F5D5A", "#B0873C", "#2F5D5A"];
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  function pt(angleDeg, radius) {
+    var a = (angleDeg - 90) * Math.PI / 180;
+    return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)];
+  }
+
+  function renderSummary() {
+    var total = 0;
+    state.forEach(function (row) { row.forEach(function (v) { if (v) total++; }); });
+    var text = total + " / " + (habits.length * days);
+    summary.textContent = lang === "ar"
+      ? "خانات مُعلَّمة في هذه الصفحة: " + text
+      : "cases marquées sur cette page : " + text;
+  }
+
+  function renderGrid() {
+    grid.innerHTML = "";
+    var head = document.createElement("div");
+    head.className = "board-row";
+    head.appendChild(document.createElement("div"));
+    for (var d = 1; d <= days; d++) {
+      var h = document.createElement("div");
+      h.className = "day-head";
+      h.textContent = d;
+      head.appendChild(h);
+    }
+    grid.appendChild(head);
+    habits.forEach(function (name, rr) {
+      var row = document.createElement("div");
+      row.className = "board-row";
+      var label = document.createElement("input");
+      label.className = "name";
+      label.value = name;
+      label.setAttribute("aria-label", "Habitude " + (rr + 1));
+      label.addEventListener("change", function () { habits[rr] = label.value; });
+      row.appendChild(label);
+      for (var c = 0; c < days; c++) {
+        (function (r2, c2) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "cell" + (state[r2][c2] ? " on" : "");
+          b.setAttribute("aria-label", "Jour " + (c2 + 1) + ", habitude " + (r2 + 1));
+          b.addEventListener("click", function () {
+            state[r2][c2] = !state[r2][c2];
+            b.classList.toggle("on", state[r2][c2]);
+            renderSummary();
+          });
+          row.appendChild(b);
+        })(rr, c);
+      }
+      grid.appendChild(row);
+    });
+    renderSummary();
+  }
+
+  function drawZones() {
+    zonesG.innerHTML = "";
+    for (var i = 0; i < 5; i++) {
+      var start = i * 72 + 4, end = (i + 1) * 72 - 4;
+      var p1 = pt(start, r), p2 = pt(end, r);
+      var path = document.createElementNS(SVGNS, "path");
+      path.setAttribute("d", "M" + cx + " " + cy + " L" + p1[0] + " " + p1[1] + " A" + r + " " + r + " 0 0 1 " + p2[0] + " " + p2[1] + " Z");
+      path.setAttribute("fill", colors[i]);
+      path.setAttribute("opacity", ".16");
+      zonesG.appendChild(path);
+    }
+  }
+
+  function drawLabels() {
+    labelsG.innerHTML = "";
+    for (var i = 0; i < 5; i++) {
+      var mid = i * 72 + 36;
+      var p = pt(mid, 84);
+      var name = document.createElementNS(SVGNS, "text");
+      name.setAttribute("x", p[0]);
+      name.setAttribute("y", p[1] - 8);
+      name.setAttribute("text-anchor", "middle");
+      name.setAttribute("font-size", "14");
+      name.setAttribute("font-weight", "600");
+      name.setAttribute("fill", "#1F2A2E");
+      name.textContent = T[lang].zones[i];
+      labelsG.appendChild(name);
+      var time = document.createElementNS(SVGNS, "text");
+      var q = pt(mid, 106);
+      time.setAttribute("x", q[0]);
+      time.setAttribute("y", q[1] + 8);
+      time.setAttribute("text-anchor", "middle");
+      time.setAttribute("font-size", "15");
+      time.setAttribute("fill", "#2F5D5A");
+      time.textContent = zoneTexts[i];
+      labelsG.appendChild(time);
+    }
+  }
+
+  function buildFields() {
+    fields.innerHTML = "";
+    for (var k = 0; k < 5; k++) {
+      (function (idx) {
+        var wrap = document.createElement("label");
+        var span = document.createElement("span");
+        span.textContent = T[lang].zones[idx];
+        var input = document.createElement("input");
+        input.value = zoneTexts[idx];
+        input.placeholder = T[lang].zoneHint;
+        input.setAttribute("aria-label", T[lang].zones[idx]);
+        input.addEventListener("input", function () {
+          zoneTexts[idx] = input.value;
+          drawLabels();
+        });
+        wrap.appendChild(span);
+        wrap.appendChild(input);
+        fields.appendChild(wrap);
+      })(k);
+    }
+  }
+
+  function applyText() {
+    var dict = T[lang];
+    document.documentElement.lang = lang;
+    document.body.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    document.querySelectorAll("[data-i]").forEach(function (el) {
+      var key = el.getAttribute("data-i");
+      if (typeof dict[key] === "string") el.textContent = dict[key];
+    });
+    document.getElementById("clockFace").setAttribute("aria-label", lang === "ar" ? "وجه الساعة بخمس مناطق" : "Cadran avec cinq zones");
+    document.getElementById("notes").setAttribute("aria-label", lang === "ar" ? "ملاحظات أوقات المدرسة" : "Notes horaires école");
+    document.getElementById("notes").setAttribute("placeholder", lang === "ar" ? "اكتبوا هنا" : "Écrivez ici");
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    // Habit names: replace only the default names, keep any the user edited.
+    habits = habits.map(function (name, i) {
+      var isDefault = T.fr.habits.indexOf(name) !== -1 || T.ar.habits.indexOf(name) !== -1;
+      return isDefault ? dict.habits[i] : name;
+    });
+    buildFields();
+    renderGrid();
+    drawLabels();
+    renderSummary();
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang");
+      applyText();
+    });
+  });
+
+  var notes = document.getElementById("notes");
+  notes.addEventListener("input", function () { /* kept only while the page is open */ });
+
+  drawZones();
+  applyText();
+})();
+</script>
+</body>
+</html>

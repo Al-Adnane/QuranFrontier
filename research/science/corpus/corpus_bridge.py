@@ -7,8 +7,10 @@ commitments.
 
 Data sources:
     - merged_corpus.json    (59 MB)  — main corpus with verses, chapters, words
-    - word_corpus.json      (34 MB)  — 77,647 word-level tokens
-    - morphological_database.json    — 4,063 Arabic roots
+    - quran.ai word morphology       — 77,429 words, 1,642 roots, through
+      research/math/quran/_morphology.py. word_corpus.json and
+      morphological_database.json are not used, and the copies of them inside
+      merged_corpus.json are replaced on load: their roots are wrong.
     - normalized_tafsir.json (11 MB) — 50,000 tafsir commentaries
     - asbab_corpus.json              — asbab al-nuzul entries
     - qiraat_corpus.json             — 10 qiraat traditions
@@ -32,6 +34,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
+from research.math.quran._morphology import root_key, word_records
+
 
 # Repository root, found by walking up until data/corpus is visible. This file
 # lives at research/science/corpus/ and used to hardcode parents[2] (correct
@@ -47,8 +51,6 @@ _SEMANTIC_DIR = (_PROJECT_ROOT / "data" / "quran" / "corpus_extraction"
 # File paths (all relative to project root).
 _FILES = {
     "merged_corpus": _CORPUS_DIR / "merged_corpus.json",
-    "word_corpus": _CORPUS_DIR / "word_corpus.json",
-    "morphological_database": _CORPUS_DIR / "morphological_database.json",
     "normalized_tafsir": _CORPUS_DIR / "normalized_tafsir.json",
     "asbab_corpus": _CORPUS_DIR / "asbab_corpus.json",
     "qiraat_corpus": _CORPUS_DIR / "qiraat_corpus.json",
@@ -107,23 +109,39 @@ class CorpusBridge:
 
     @property
     def merged_corpus(self) -> Dict[str, Any]:
-        """The full merged corpus dict (verses, chapters, etc.)."""
+        """The full merged corpus dict (verses, chapters, etc.).
+
+        The file embeds the false word table; its word lists and root database
+        are replaced by the real ones here.
+        """
         if self._merged_corpus is None:
-            self._merged_corpus = self._load_json("merged_corpus")
+            data = self._load_json("merged_corpus")
+            self._ensure_word_index()
+            for v in data["verses"]:
+                v["words"] = self._word_corpus_by_verse[v["verse_key"]]  # type: ignore[index]
+            data["morphological_database"] = self.morphological_db
+            data["metadata"]["total_roots"] = len(self.morphological_db["roots"])
+            self._merged_corpus = data
         return self._merged_corpus
 
     @property
     def word_corpus(self) -> List[Dict[str, Any]]:
-        """Full list of 77,647 word token dicts."""
+        """Full list of 77,429 word dicts (see ``word_records``)."""
         if self._word_corpus is None:
-            self._word_corpus = self._load_json("word_corpus")
+            self._word_corpus = word_records()
         return self._word_corpus
 
     @property
     def morphological_db(self) -> Dict[str, Any]:
-        """The morphological database (roots and metadata)."""
+        """The roots that occur in the Qur'an, with metadata."""
         if self._morphological_db is None:
-            self._morphological_db = self._load_json("morphological_database")
+            rooted = [w["root"] for w in self.word_corpus if w["root"]]
+            roots = sorted(set(rooted))
+            self._morphological_db = {
+                "metadata": {"source": "quran.ai morphology", "total_roots": len(roots),
+                             "total_derivations": len(rooted)},
+                "roots": roots,
+            }
         return self._morphological_db
 
     @property
@@ -231,14 +249,15 @@ class CorpusBridge:
     # ── word methods ──────────────────────────────────────────────────────
 
     def get_word_corpus(self) -> List[Dict[str, Any]]:
-        """Return the full word corpus (77,647 token dicts)."""
+        """Return the full word corpus (77,429 word dicts)."""
         return self.word_corpus
 
     def get_verse_words(self, surah: int, ayah: int) -> List[Dict[str, Any]]:
         """Return all word-level data for a specific verse.
 
         Each word dict includes: word_id, text_ar_full, text_ar_stripped,
-        root, word_class, form_number, semantic_fields, etc.
+        root, word_class. form_number, has_definite_article and
+        semantic_fields are None: no valid source.
 
         Args:
             surah: Surah number.
@@ -263,9 +282,7 @@ class CorpusBridge:
             Dict with 'root', 'exists' (bool), and metadata.
         """
         db = self.morphological_db
-        roots_list = db.get("roots", [])
-        # The roots list contains plain root strings.
-        found = root in roots_list
+        found = bool(self.search_roots(root))
         return {
             "root": root,
             "exists": found,
@@ -281,49 +298,31 @@ class CorpusBridge:
         Returns:
             List of word dicts from the word corpus that share the root.
         """
-        return [w for w in self.word_corpus if w.get("root") == root]
+        key = root_key(root)
+        return [w for w in self.word_corpus if w["root"] and root_key(w["root"]) == key]
 
     # ── semantic field methods ────────────────────────────────────────────
 
     def get_semantic_fields(self, word: str) -> List[str]:
-        """Return semantic field tags for a given word.
+        """Return the semantic fields of a root, or of a word through its real root.
 
-        Searches the word corpus for the word and returns its
-        semantic field tags.  Also supports lookup by Arabic root
-        via the semantic field mapping.
+        The only source is the hand-made list of 83 roots in
+        ``complete_semantic_fields.json``; it is not derived from the verses. An
+        empty list means the root is not on that list, not that it has no meaning.
 
         Args:
-            word: Arabic word or root.
+            word: Arabic root (joined, spaced or hyphenated) or undiacritised word.
 
         Returns:
-            List of semantic field identifiers (e.g. ["divine_names"]).
+            Sorted list of semantic field identifiers (e.g. ["divine_names"]).
         """
-        fields: set = set()
-        for w in self.word_corpus:
-            if w.get("root") == word or w.get("text_ar_stripped") == word:
-                sf = w.get("semantic_fields", [])
-                for entry in sf:
-                    if isinstance(entry, dict):
-                        fname = entry.get("field")
-                        if fname:
-                            fields.add(fname)
-                    elif isinstance(entry, str):
-                        fields.add(entry)
-
-        # Also check the root-to-field mapping.
-        sfd = self.semantic_fields_data
-        rfm = sfd.get("root_to_field_mapping", {})
-        if word in rfm:
-            mapped = rfm[word]
-            for entry in mapped:
-                if isinstance(entry, str):
-                    fields.add(entry)
-                elif isinstance(entry, dict):
-                    fname = entry.get("field")
-                    if fname:
-                        fields.add(fname)
-
-        return sorted(fields)
+        mapping = {root_key(r): f for r, f in
+                   self.semantic_fields_data.get("root_to_field_mapping", {}).items()}
+        keys = {root_key(word)}
+        if not keys & mapping.keys():
+            keys = {root_key(w["root"]) for w in self.word_corpus
+                    if w["root"] and w["text_ar_stripped"] == word}
+        return sorted({f for k in keys for f in mapping.get(k, [])})
 
     # ── asbab al-nuzul methods ────────────────────────────────────────────
 

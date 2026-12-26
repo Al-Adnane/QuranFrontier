@@ -99,12 +99,12 @@ Formalise what a checker can carry; name what it cannot.
 
 | grade | here |
 |---|---|
-| **smt_proved** (Z3, SMT-LIB2, re-dischargeable with any solver) | P3 rank L = 2 · P4 S_letter not injective (with witness) · P5 Abjad extremes · CHSH classical bound |
-| computation_verified | P7 shipped = definitions · P8 corpus collisions |
-| **unformalized — needs Lean** | P1, P2, P6, P9, P10 (word-level) |
+| **lean_proved** (Lean 4, `lake build`) | P1–P6, P8, P9, P10 and the CHSH classical bound; theorem names in `MODEL.md` §11 |
+| also discharged by Z3 (SMT-LIB2) | P3, P4 (with witness), P5, CHSH |
+| computation_verified | P7 shipped = definitions |
+| cited, checked on small cases | that the BEST formula counts Eulerian paths |
 
-**54.5% formalized, disclosed.** The unformalized five have passing tests and no
-machine-checked proof; they could have issues.
+*Updated 2026-12-25: P1, P2, P6, P9 and P10 were listed here as needing Lean.*
 > **Gate G6.** Publish the percentage, and never present a tested claim as a proved one.
 
 ### Phase 7 — Declare scope

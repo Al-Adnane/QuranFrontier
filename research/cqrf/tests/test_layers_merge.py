@@ -9,6 +9,9 @@ from __future__ import annotations
 import pytest
 
 from research.cqrf.core import layers as L
+from research.cqrf.tests._gates import requires_corpus
+
+pytestmark = requires_corpus      # every test here assembles a verse from the corpus DB
 
 
 def test_record_carries_all_three_sections_in_order():

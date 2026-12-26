@@ -140,18 +140,19 @@ class QadarCausalAnalysis:
             "Islamic source: see module docstring",
         ]
 
-if __name__ == "__main__":
-    model = QadarCausalAnalysis()
-    r = model.compute({"base_probability": 0.7, "agency_factor": 0.4, "causal_chain": [0.8, 0.75]})
-    print(f"Outcome: {r['outcome_probability']}, Agency score: {r['agency_score']}")
-
     def get_corpus_data(self) -> dict:
         """Connect to real Quranic corpus data."""
         try:
             import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
             from corpus_connector import CorpusConnector
             cc = CorpusConnector()
             return cc.corpus_stats()
         except Exception:
             return {}
+
+if __name__ == "__main__":
+    model = QadarCausalAnalysis()
+    r = model.compute({"base_probability": 0.7, "agency_factor": 0.4, "causal_chain": [0.8, 0.75]})
+    print(f"Outcome: {r['outcome_probability']}, Agency score: {r['agency_score']}")
+

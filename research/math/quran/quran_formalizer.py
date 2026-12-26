@@ -151,16 +151,18 @@ CENTROID_GROUP_TEXTS = {
 }
 
 
-# Root-level anchors (the corpus's root annotation per reference verse). Embedding
-# roots instead of surface forms removes morphological-suffix bias -- this is what
-# resolves the 2:5 divergence (surface nearest K -> root nearest M).
-ROOT_ANCHORS = {
-    "M": ["ذلك ٱلك ريب فيه هدي لمت", "ٱلذ ؤمن بٱل ويق ٱلص ومم رزق نفق",
-          "ٱلذ ؤمن بما نزل الي وما نزل قبل بٱل يوق", "لئك علي هدي ربه لئك ٱلم"],
-    "K": ["ٱلذ كفر سوا علي ءنذ تنذ ؤمن", "ختم ٱله علي قلب وعل سمع وعل بصر غشه لهم عذب عظم"],
-    "N": ["ومن ٱلن يقو ءام بٱل بٱل ٱلخ وما بمؤ", "خدع ٱله ٱلذ ءمن وما خدع الا نفس وما شعر",
-          "قلب مرض فزد ٱله مرض لهم عذب الي بما كان كذب"],
-}
+# Root-level anchors: the real roots of the reference verses (2:2-2:10). Embedding
+# roots instead of surface forms removes morphological-suffix bias. An earlier version
+# used cut-off word forms as "roots"; its finding that this resolves the 2:5 divergence
+# has not been re-measured on the real ones.
+_ANCHOR_VERSES = {"M": range(2, 6), "K": (6, 7), "N": range(8, 11)}
+
+
+def root_anchors() -> Dict[str, List[str]]:
+    from ._morphology import words
+    morph = words(2)
+    return {g: [" ".join(w.root for w in morph[f"2:{j}"] if w.root) for j in js]
+            for g, js in _ANCHOR_VERSES.items()}
 
 
 class MeasuredDataEngine:
@@ -175,7 +177,7 @@ class MeasuredDataEngine:
             for g, texts in CENTROID_GROUP_TEXTS.items():
                 vecs = self.model.encode([normalize28(t) for t in texts], normalize_embeddings=True)
                 self.centroids[g] = np.asarray(vecs).mean(axis=0)
-            for g, texts in ROOT_ANCHORS.items():
+            for g, texts in root_anchors().items():
                 vecs = self.model.encode([normalize28(t) for t in texts], normalize_embeddings=True)
                 self.root_centroids[g] = np.asarray(vecs).mean(axis=0)
         except Exception:
@@ -201,7 +203,7 @@ class MeasuredDataEngine:
             if roots_text and self.root_centroids:
                 rvec = self.model.encode(normalize28(roots_text), normalize_embeddings=True)
                 rcos = self._cos(rvec, self.root_centroids)
-                out["root_level"] = {"preprocessing": "roots (corpus annotation)",
+                out["root_level"] = {"preprocessing": "roots (quran.ai morphology)",
                                      "cosine_to_M": rcos["M"], "cosine_to_K": rcos["K"],
                                      "cosine_to_N": rcos["N"],
                                      "nearest_group": max(rcos, key=rcos.get)}
@@ -411,7 +413,7 @@ class QuranFormalizerPipeline:
         for n in graph:
             g = group_of(n["classical_scholarship"]["ontological_category"]["primary"])
             e = n["computational_tools"]["vector_embedding"]
-            if g is None:
+            if g is None or "surface" not in e:   # no category, or no model to compare with
                 continue
             grouped += 1
             snn = e.get("surface", {}).get("nearest_group")
@@ -456,7 +458,7 @@ class QuranFormalizerPipeline:
                 "E": f"{EMBEDDING_MODEL_NAME} (384-d, L2); DUAL level -- surface (normalize28) and root-level",
                 "root_embedding": "root-level removes morphological-suffix bias; a model CALIBRATION, not a discovery of intent",
                 "authored_reviewed_by": "Ansari (ansari.chat) over MCP: partition, 2:6-2:10 attributions, naskh (muhkam), balagha (khabar) confirmed",
-                "excluded": "quran.com v4 exposes no root/lemma (token morphology is the corpus annotation); Study Quran included from the PDF text layer as a MODERN compilation",
+                "excluded": "quran.com v4 exposes no root/lemma (token morphology is from quran.ai); Study Quran included from the PDF text layer as a MODERN compilation",
                 "study_quran": "The Study Quran (Nasr et al., 2015) from quran/reference/The Study Quran.pdf; editorial framework Perennialist/Traditionalist; secondary, not equated with classical mufassirun",
                 "abjad_conventions": ABJAD_CONVENTIONS,
                 "safety": "no network, no XML, no external services",
@@ -545,21 +547,11 @@ def _load_repo_verses(surah: int, a: int, b: int) -> List[Dict[str, Any]]:
     rows = {}
     if vm_path.exists():
         rows = {r["verse"]: r for r in json.loads(vm_path.read_text(encoding="utf-8"))}
-    roots: Dict[str, List[str]] = {}
-    fields: Dict[str, List[str]] = {}
-    wc = _ROOT / "data" / "corpus" / "word_corpus.json"
-    if wc.exists():
-        for w in json.loads(wc.read_text(encoding="utf-8")):
-            if int(w.get("surah_number", 0) or 0) != surah:
-                continue
-            vk = str(w.get("verse_key", ""))
-            # keep EVERY word's root, in order, repeats included: the root string
-            # mirrors the surface text, so root-level embedding reflects the verse.
-            if w.get("root"):
-                roots.setdefault(vk, []).append(str(w["root"]))
-            for f in (w.get("semantic_fields") or []):
-                if isinstance(f, dict) and f.get("field") and str(f["field"]) not in fields.setdefault(vk, []):
-                    fields[vk].append(str(f["field"]))
+    from research.cqrf.core.links import quotation_counts
+    from ._morphology import words
+    # EVERY word's root, in order, repeats included: root-level embedding reflects the verse
+    roots = {k: [w.root for w in ws if w.root] for k, ws in words(surah).items()}
+    quoted = quotation_counts()
     # fine-grained qira'at: attributed readers + variant type/note per verse
     qiraat: Dict[str, List[Dict[str, str]]] = {}
     qp = _ROOT / "data" / "corpus" / "qiraat_variants_selected.json"
@@ -590,10 +582,10 @@ def _load_repo_verses(surah: int, a: int, b: int) -> List[Dict[str, Any]]:
         ab = asbab.get(k, {})
         verses.append({"surah": surah, "ayah": j, "text_arabic": uth.get(k, ""), "text_english": "",
                        "metadata": {
-                           "morphology": {"tier": "measured", "source": "corpus/word_corpus.json",
-                                          "note": "root values are the corpus's own annotation (stem-like, not clean radicals)",
-                                          "roots": roots.get(k, []), "root_count": r.get("roots"),
-                                          "semantic_fields": fields.get(k, [])},
+                           "morphology": {"tier": "measured", "source": "quran.ai morphology",
+                                          "note": "roots in word order, repeats kept; semantic fields have no valid source",
+                                          "roots": roots.get(k, []), "root_count": len(set(roots.get(k, []))),
+                                          "semantic_fields": None},
                            "discourse": {"tier": "measured", "cluster": r.get("kappa")},
                            "recitation": {"tier": "measured", "qiraat_variants": r.get("chi"),
                                           "readers": [q["reader"] for q in qiraat.get(k, [])],
@@ -606,7 +598,8 @@ def _load_repo_verses(surah: int, a: int, b: int) -> List[Dict[str, Any]]:
                                                for rd in CANONICAL_READERS]},
                            "exegesis": {"tier": "measured", "source": "Ibn Kathir (Quran.com)",
                                         "tafsir_chars": r.get("tau")},
-                           "intertext": {"tier": "measured", "hadith_links": r.get("lam")},
+                           "intertext": {"tier": "measured", "hadith_links": quoted.get(k, 0),
+                                         "meaning": "hadiths quoting this verse"},
                            "asbab": {"tier": "measured", "period": ab.get("period", "madinan"),
                                      "theme": ab.get("theme", ""),
                                      "has_specific_sabab": ab.get("has_specific_sabab", False),
@@ -631,6 +624,9 @@ if __name__ == "__main__":
         verses = [{"surah": 2, "ayah": 1, "text_arabic": "الٓمٓ", "text_english": "Alif, Lam, Meem."}]
     doc = QuranFormalizerPipeline().convert_corpus(verses)
     out = _ROOT / "research" / "science" / "ops" / "artifacts" / "output" / f"BAQARAH_{surah:03d}_{a}_{b}_FORMALIZED.jsonld"
+    if out.exists() and MeasuredDataEngine().model is None:
+        # never replace a file holding measured embeddings with one that has none
+        out = out.with_name(out.stem + "_NO_EMBEDDINGS.jsonld")
     _atomic_write(out, json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=False))
     # publish the centroid arrays so offline verification is complete
     pipe = QuranFormalizerPipeline.__new__(QuranFormalizerPipeline)

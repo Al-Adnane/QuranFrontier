@@ -18,9 +18,11 @@ from __future__ import annotations
 
 import json
 import sys
-from collections import defaultdict
 from pathlib import Path
 
+from research.cqrf.core.links import quotation_counts
+
+from ._morphology import distinct_roots, load_json as _load, words
 from ._paths import ROOT as _ROOT
 
 _OUT = _ROOT / "research" / "science" / "ops" / "artifacts" / "output"
@@ -93,10 +95,6 @@ OMEGA = {
 }
 
 
-def _load(p: Path):
-    return json.loads(p.read_text(encoding="utf-8"))
-
-
 def main(surah: int = 2) -> None:
     rows = {r["verse"]: r for r in _load(_OUT / f"verse_matrix_{surah:03d}.json")}
     qc = _load(_OUT / f"qurancom_surah_{surah:03d}.json")
@@ -105,17 +103,9 @@ def main(surah: int = 2) -> None:
            if int(x.get("surah_number", 0) or 0) == surah}
     asb = _load(_CORPUS / "asbab_corpus.json").get("entries") or {}
 
-    roots = defaultdict(list); fields = defaultdict(list)
-    for w in sorted(_load(_CORPUS / "word_corpus.json"),
-                    key=lambda w: (str(w.get("verse_key")), int(w.get("position_in_verse", 0) or 0))):
-        if int(w.get("surah_number", 0) or 0) != surah:
-            continue
-        vk = str(w["verse_key"])
-        if w.get("root"):
-            roots[vk].append(str(w["root"]))
-        for f in (w.get("semantic_fields") or []):
-            if isinstance(f, dict) and f.get("field"):
-                fields[vk].append(str(f["field"]))
+    morph = words(surah)
+    roots = {k: [w.root for w in ws if w.root] for k, ws in morph.items()}
+    quoted = quotation_counts()
 
     keys = [f"{surah}:{j}" for j in range(1, 11)]
     W = sum(rows[k]["W"] for k in keys); L = sum(rows[k]["L"] for k in keys)
@@ -135,15 +125,16 @@ def main(surah: int = 2) -> None:
                 "word_count": r["W"], "letter_count": r["L"], "abjad_sum": r["A"],
             },
             "morphology": {
-                "tier": "measured", "root_count": r["roots"],
-                "roots": roots.get(k, []), "semantic_field_count": r["fields"],
-                "semantic_fields": sorted(set(fields.get(k, []))),
+                "tier": "measured", "root_count": len(distinct_roots(morph[k])),
+                "roots": roots[k],
+                "semantic_field_count": None, "semantic_fields": None,  # no valid source
             },
             "discourse": {"tier": "measured", "cluster": r["kappa"]},
             "recitation": {"tier": "measured", "qiraat_variants": r["chi"]},
             "exegesis": {"tier": "measured", "source": "Ibn Kathir (Quran.com)",
                          "tafsir_chars": r["tau"]},
-            "intertext": {"tier": "measured", "hadith_links": r["lam"]},
+            "intertext": {"tier": "measured", "hadith_links": quoted.get(k, 0),
+                                         "meaning": "hadiths quoting this verse"},
             "asbab": {"tier": "measured", "period": "madinan",
                       "theme": (asb.get(k) or {}).get("theme", "")},
             "vector_embedding": {

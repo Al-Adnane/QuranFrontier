@@ -1,0 +1,101 @@
+{
+ "generatedAt": "2026-10-11T23:47:35.060698+00:00",
+ "subject": "cqrf/THEOREM.md — the corrected P10",
+ "claims": [
+  {
+   "id": "T1",
+   "claim": "Φ_n(w) determines w ⟸ G_n(w) has a unique Eulerian path",
+   "grade": "hand_proof",
+   "evidence": "written argument: u's bracketed word is an Eulerian path; uniqueness forces u = w",
+   "checker": null
+  },
+  {
+   "id": "T2",
+   "claim": "Φ_n(w) determines w ⟹ G_n(w) has a unique Eulerian path",
+   "grade": "hand_proof",
+   "evidence": "written argument: distinct Eulerian paths differ in some edge, hence in some letter, hence yield distinct words",
+   "checker": null
+  },
+  {
+   "id": "T3",
+   "claim": "the two directions together: iff-characterisation",
+   "grade": "machine_bounded",
+   "evidence": "Eulerian path count == colliding-word count on 938/938 distinct decks (words of length 2-9, alphabet {a,b})",
+   "checker": "cqrf/tests/test_model.py::test_P10_corrected_characterisation_holds",
+   "domain": "|w| <= 9, |Σ| = 2 — bounded, NOT general"
+  },
+  {
+   "id": "T4",
+   "claim": "C1: all n-grams distinct ⟹ Φ_n injective on w",
+   "grade": "hand_proof",
+   "evidence": "written argument: distinct n-grams give out-degree <= 1, so the path is forced",
+   "checker": "cqrf/tests/test_model.py::test_P10_corrected_sufficient_condition_and_reversal"
+  },
+  {
+   "id": "T5",
+   "claim": "C2: kernel size = Eulerian trail count = BEST-theorem value",
+   "grade": "machine_bounded",
+   "evidence": "BEST implemented (directed Matrix-Tree arborescence count + factorials) and verified against exponential enumeration on 1836/1836 cases (|w|<=7 over {a,b}, |w|<=5 over {a,b,c}, n in (2,3,4)). Two corrections were required and were found by calibration, not by trusting the citation: self-loops must come off the Laplacian diagonal, and parallel edges must be divided out because a word cannot distinguish two copies of the same n-gram.",
+   "checker": "cqrf/tests/test_deck_kernel.py::test_polynomial_formula_matches_brute_force_exhaustively",
+   "upgraded_from": "cited"
+  },
+  {
+   "id": "T6",
+   "claim": "P10 as originally shipped is FALSE",
+   "grade": "machine_complete",
+   "evidence": "LEAN 4.34.1, research/math/formal/DeckKernel.lean: `phi_three_not_injective` and `same_deck` discharged by `decide` in the KERNEL — no sorry, no axioms, no Mathlib. Three distinct words over {0,1} share one trigram deck and are pairwise unequal. Independently corroborated in Python: 2,358 collisions at n=3 over |w| <= 11, 2,106 of them non-reversal.",
+   "checker": "research/math/formal/DeckKernel.lean :: phi_three_not_injective (by decide)",
+   "upgraded_from": "machine_bounded"
+  },
+  {
+   "id": "T8",
+   "claim": "T1 image strip: ell <= alpha <= 1000*ell, and the lower strip [ell, 2*ell] is FULLY realised",
+   "grade": "machine_complete",
+   "evidence": "LEAN 4.34.1, research/math/formal/Sigma28Image.lean: `strip_bounds` and `lower_strip_realized` — no sorry, no Mathlib, no axioms. The Abjad table in that file is GENERATED from cqrf/core/abjad.py, not hand-written.",
+   "checker": "research/math/formal/Sigma28Image.lean :: strip_bounds, lower_strip_realized"
+  },
+  {
+   "id": "T9",
+   "claim": "the first unreachable alpha at letter-count ell equals 1000*ell - 1889",
+   "grade": "measured",
+   "evidence": "exact bitset DP: the ell-fold sumset of the 28 Abjad values; the law holds for every ell in [2,60] and G_ell contains the full interval [ell, 1000*ell - 1890]",
+   "checker": "cqrf/tests/test_deck_kernel.py",
+   "domain": "ell in [2,60]; NOT proved in general"
+  },
+  {
+   "id": "T7",
+   "claim": "reversal is always in the kernel, sentinels included",
+   "grade": "hand_proof",
+   "evidence": "reversing the bracketed word reverses every n-gram, preserving the multiset; verified on the reversal pair aaba/abaa (kernel 2 each)",
+   "checker": null
+  }
+ ],
+ "counts": {
+  "hand_proof": 4,
+  "machine_bounded": 2,
+  "machine_complete": 2,
+  "measured": 1
+ },
+ "claimsTotal": 9,
+ "claimsMachineChecked": 4,
+ "percentMachineChecked": 44.4,
+ "notChecked": [
+  {
+   "item": "the general theorem over ALL alphabets and ALL n",
+   "why": "the machine evidence is bounded (|Σ|=2, |w|≤9); the hand proofs carry the general claim and are not machine-checked"
+  },
+  {
+   "item": "BEST-theorem arithmetic on the GENERAL domain",
+   "why": "the formula is computed and agrees with enumeration on a bounded domain; the general statement still rests on the cited theorem, not on our computation"
+  },
+  {
+   "item": "the GENERAL iff theorem in Lean",
+   "why": "only the decidable core is formalised (refutation, kernel sizes, sufficient-condition instances). The iff-characterisation itself is hand-proved in THEOREM.md and is NOT in the Lean file"
+  }
+ ],
+ "toolchains": {
+  "lean": true,
+  "z3": true
+ },
+ "verdict": "The REFUTATION is machine_complete: Lean 4.34.1 checks three distinct words sharing one deck, by `decide`, in the kernel. The kernel-size formula is machine-checked on a bounded domain against enumeration, and the BEST theorem itself remains cited. The GENERAL iff theorem still rests on two hand proofs and is NOT formalised. Reporting the whole result as 'formalised' would be false; reporting the refutation as formalised is accurate."
+}

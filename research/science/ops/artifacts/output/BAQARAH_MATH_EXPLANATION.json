@@ -5,11 +5,11 @@
   "verseCount": 286,
   "wordCount": 6117,
   "scienceCount": 57,
-  "claimCount": 14627,
+  "claimCount": 14626,
   "claimTypes": {
     "FACTUAL": 286,
     "ATTRIBUTED": 14302,
-    "ABSTAIN": 39
+    "ABSTAIN": 38
   },
   "V": {
     "verse:2:1": {
@@ -200257,12 +200257,12 @@
       "label": "Makkī wa Madanī",
       "payload": {
         "layer": 1,
-        "key": null,
-        "bucket": "absent",
+        "key": "makki_madani",
+        "bucket": "partial",
         "verseCount": 0,
-        "evidenceNote": "revelation PLACE is held per verse; the ḥadīth-based classification of 18 disputed surahs is not",
+        "evidenceNote": "tanzil/quran_data.js gives the type of every surah; the ḥadīth-based classification of 18 disputed surahs is not modelled",
         "sourceStore": "none",
-        "corpusBucket": "absent",
+        "corpusBucket": "partial",
         "group": "Epistemic & historical foundations"
       },
       "provenance": {
@@ -493861,20 +493861,6 @@
       }
     },
     {
-      "claimId": "claim:ABSTAIN:makk_wa_madan",
-      "verseKey": "ALL",
-      "science": "Makkī wa Madanī",
-      "claimType": "ABSTAIN",
-      "proposition": {
-        "reason": "revelation PLACE is held per verse; the ḥadīth-based classification of 18 disputed surahs is not",
-        "bucket": "absent"
-      },
-      "evidence": [],
-      "provenance": {
-        "source": "research/cqrf/core/discipline_map.py:TAXONOMY"
-      }
-    },
-    {
       "claimId": "claim:ABSTAIN:aw_il_wa_aw_khir_al_nuz_l",
       "verseKey": "ALL",
       "science": "Awāʾil wa Awākhir al-Nuzūl",
@@ -495842,10 +495828,10 @@
       "T1": {
         "id": "T1",
         "claim": "Φ_n(w) determines w ⟸ G_n(w) has a unique Eulerian path",
-        "gradeLedger": "hand_proof",
-        "gradeSource": "hand_proof",
-        "evidenceLedger": "written argument: u's bracketed word is an Eulerian path; uniqueness forces u = w",
-        "evidenceSource": "written argument: u's bracketed word is an Eulerian path; uniqueness forces u = w",
+        "gradeLedger": "machine_complete",
+        "gradeSource": "machine_complete",
+        "evidenceLedger": "LEAN 4.34.1, every alphabet, every n >= 2: `P10`, right to left",
+        "evidenceSource": "LEAN 4.34.1, every alphabet, every n >= 2: `P10`, right to left",
         "toolchain": {
           "lean": true,
           "z3": true
@@ -495855,10 +495841,10 @@
       "T2": {
         "id": "T2",
         "claim": "Φ_n(w) determines w ⟹ G_n(w) has a unique Eulerian path",
-        "gradeLedger": "hand_proof",
-        "gradeSource": "hand_proof",
-        "evidenceLedger": "written argument: distinct Eulerian paths differ in some edge, hence in some letter, hence yield distinct words",
-        "evidenceSource": "written argument: distinct Eulerian paths differ in some edge, hence in some letter, hence yield distinct words",
+        "gradeLedger": "machine_complete",
+        "gradeSource": "machine_complete",
+        "evidenceLedger": "LEAN 4.34.1, every alphabet, every n >= 2: `P10`, left to right",
+        "evidenceSource": "LEAN 4.34.1, every alphabet, every n >= 2: `P10`, left to right",
         "toolchain": {
           "lean": true,
           "z3": true
@@ -495867,11 +495853,11 @@
       },
       "T3": {
         "id": "T3",
-        "claim": "the two directions together: iff-characterisation",
-        "gradeLedger": "machine_bounded",
-        "gradeSource": "machine_bounded",
-        "evidenceLedger": "Eulerian path count == colliding-word count on 938/938 distinct decks (words of length 2-9, alphabet {a,b})",
-        "evidenceSource": "Eulerian path count == colliding-word count on 938/938 distinct decks (words of length 2-9, alphabet {a,b})",
+        "claim": "words sharing a deck and Eulerian paths correspond one to one",
+        "gradeLedger": "machine_complete",
+        "gradeSource": "machine_complete",
+        "evidenceLedger": "LEAN 4.34.1: `P10_path` and `P10_word`. Also counted on 938/938 distinct decks (words of length 2-9, alphabet {a,b})",
+        "evidenceSource": "LEAN 4.34.1: `P10_path` and `P10_word`. Also counted on 938/938 distinct decks (words of length 2-9, alphabet {a,b})",
         "toolchain": {
           "lean": true,
           "z3": true
@@ -495880,11 +495866,11 @@
       },
       "T4": {
         "id": "T4",
-        "claim": "C1: all n-grams distinct ⟹ Φ_n injective on w",
-        "gradeLedger": "hand_proof",
-        "gradeSource": "hand_proof",
-        "evidenceLedger": "written argument: distinct n-grams give out-degree <= 1, so the path is forced",
-        "evidenceSource": "written argument: distinct n-grams give out-degree <= 1, so the path is forced",
+        "claim": "C1: no two n-grams begin with the same n-1 letters ⟹ Φ_n determines w",
+        "gradeLedger": "machine_complete",
+        "gradeSource": "machine_complete",
+        "evidenceLedger": "LEAN 4.34.1: `P10_when_starts_differ`. Corrected 2026-12-25: the condition was 'all n-grams distinct', on a hand proof; `P10_distinct_not_enough` refutes it (abaca, acaba).",
+        "evidenceSource": "LEAN 4.34.1: `P10_when_starts_differ`. Corrected 2026-12-25: the condition was 'all n-grams distinct', on a hand proof; `P10_distinct_not_enough` refutes it (abaca, acaba).",
         "toolchain": {
           "lean": true,
           "z3": true
@@ -495919,11 +495905,11 @@
       },
       "T7": {
         "id": "T7",
-        "claim": "reversal is always in the kernel, sentinels included",
-        "gradeLedger": "hand_proof",
-        "gradeSource": "hand_proof",
-        "evidenceLedger": "reversing the bracketed word reverses every n-gram, preserving the multiset; verified on the reversal pair aaba/abaa (kernel 2 each)",
-        "evidenceSource": "reversing the bracketed word reverses every n-gram, preserving the multiset; verified on the reversal pair aaba/abaa (kernel 2 each)",
+        "claim": "reversal is sometimes in the kernel, not always",
+        "gradeLedger": "machine_complete",
+        "gradeSource": "machine_complete",
+        "evidenceLedger": "LEAN 4.34.1: aaba/abaa share a bigram deck (`reversal_pair`); ab/ba do not (`P10_reversal_not_always`). Corrected 2026-12-25: this entry claimed 'always', on a hand proof that forgot that reversal exchanges the two sentinels.",
+        "evidenceSource": "LEAN 4.34.1: aaba/abaa share a bigram deck (`reversal_pair`); ab/ba do not (`P10_reversal_not_always`). Corrected 2026-12-25: this entry claimed 'always', on a hand proof that forgot that reversal exchanges the two sentinels.",
         "toolchain": {
           "lean": true,
           "z3": true
@@ -495972,8 +495958,8 @@
         "status": "carried_unresolved"
       }
     ],
-    "ledgerGeneratedAt": "2026-10-11T23:47:35.060698+00:00",
-    "ledgerSha256": "718f2269c30848f2f1eb9f21d49fadbe6d50dbbedcb246137c8cccb2c32997ab"
+    "ledgerGeneratedAt": "2026-12-25T22:19:19.420370+00:00",
+    "ledgerSha256": "f9735fb9464c5c0705bb049d999f7479f1623ffc0e2b00e303adfe48ae5edb2e"
   },
   "A": {
     "rules": [
@@ -496410,12 +496396,6 @@
       "sourceStore": "none"
     },
     {
-      "science": "Makkī wa Madanī",
-      "bucket": "absent",
-      "reason": "revelation PLACE is held per verse; the ḥadīth-based classification of 18 disputed surahs is not",
-      "sourceStore": "none"
-    },
-    {
       "science": "Awāʾil wa Awākhir al-Nuzūl",
       "bucket": "absent",
       "reason": "first/last revealed; a ḥadīth matter",
@@ -496639,13 +496619,13 @@
     }
   ],
   "Pi": {
-    "buildHash": "1b19fff0a9d4088a6bc17a5f0831da1e178f8aa3f981ee921efdb06914f9a8cd",
+    "buildHash": "7b588af45632cb2fe24f33786010f541d72f887fe08850116b3890a4edec13d4",
     "schemaVersion": "E-2.0",
     "deterministic": true,
     "inputs": {
-      "research/cqrf/core/discipline_map.py": "ecf9a812c072eba38654acd597a42bee70a95a57b7cf5185ec709dcdc8c2bfa9",
-      "research/cqrf/data/surah_002_1_286_cqrf.json": "dcaca448bc1eca7a88a9895f1b1ee09a2096c067482943ee4e04b8dd78e7a25c",
-      "research/cqrf/data/theorem_ledger.json": "718f2269c30848f2f1eb9f21d49fadbe6d50dbbedcb246137c8cccb2c32997ab",
+      "research/cqrf/core/discipline_map.py": "53cab4d503dd1f17dc3642ba73542429c610f933961ec2ee2b565e1a3891fbb2",
+      "research/cqrf/data/surah_002_1_286_cqrf.json": "df3dae82b4f919397b63d9c0def7d753de1bfa7136853b80dfdda511640937ac",
+      "research/cqrf/data/theorem_ledger.json": "f9735fb9464c5c0705bb049d999f7479f1623ffc0e2b00e303adfe48ae5edb2e",
       "research/cqrf/agent/epistemic.py": "cedd669714e64cee55efb9ab857d33a49ee89ac0b3908668f634cc302953d4f9",
       "research/cqrf/core/frameworks.py": "556bc3f6233a7950261d1297ad3504f83361a10f0fdd20c7fb41e9a1a13a4212",
       "research/cqrf/core/normalizer.py": "2e4886db62cd6668785fbd42aa7fbaa87bcfdc837c934ed9eb81d3e3c230d082"

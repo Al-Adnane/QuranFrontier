@@ -1,3 +1,5 @@
+> **SUPERSEDED (2026-12-25):** current verified state is `docs/FUNCTIONING_MODEL.md`. Retained in place because `core/facts.py` provenance and tests read it.
+
 # Achieved state — measured 2026-10-22
 
 Every figure below came from a command in this repository. Where a claim could not be

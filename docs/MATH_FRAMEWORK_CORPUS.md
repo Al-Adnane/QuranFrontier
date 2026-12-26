@@ -26,8 +26,8 @@ python3 -m pytest research/math/quran/tests research/math/hadith/tests \
 
 ### `corpus/` → 114 annotation frameworks (new)
 
-Works from the annotation layers that live under `corpus/`: the 77,647-word
-morphological list, the root inventory, the 20 semantic-field tags, the 20 verse
+Works from the annotation layers that live under `corpus/`: the 77,429-word
+quran.ai morphology, the root inventory, the 20 verse
 clusters, and the documented qiraat variants — i.e. the layers that
 `research/math/quran` (which works from raw ayah text) does not touch. They are
 complementary, not duplicates.
@@ -36,8 +36,8 @@ complementary, not duplicates.
 |---|---|
 | C1 | Word measure: word/letter measures, per-verse word-count distribution and its entropy |
 | C2 | Root layer: root inventory, hapax roots, root entropy and Zipf exponent, **root co-occurrence graph** (within-verse) with density, largest component, spectral radius |
-| C3 | Morphology: word-class and verb-form distributions, definite-article rate |
-| C4 | Semantic fields: field distribution and entropy, tagged-word coverage |
+| C3 | Morphology: word-class distribution. Verb forms and definite-article rate: absent, no valid source |
+| C4 | Semantic fields: absent, no valid source |
 | C5 | Verse clusters: the topical-cluster distribution of the surah's verses and its entropy |
 | C6 | Qiraat: verses carrying a documented recitation variant |
 | C7 | Position in the whole-corpus measures |
@@ -67,25 +67,32 @@ multidimensional layer. Left exactly as found.
 
 ## 2. Results (all computed)
 
+> **Corrected 2026-12-25.** The `corpus/` column was first computed from `word_corpus.json`,
+> whose roots are right in only 23 of 6,236 verses. It now uses the quran.ai morphology.
+> Replaced figures: 66,520 rooted tokens, γ 0.516, 361,166 root edges, ρ 401.8, and all
+> semantic-field counts.
+
 | | `quran/` | `hadith/` | `corpus/` |
 |---|---:|---:|---:|
 | Frameworks | 114 | 155 | 114 |
 | Units | 6,236 ayahs | 15,152 hadiths | 6,236 verses |
-| Words | 77,647 | 1,108,441 | 77,647 |
-| Letters (28-letter alphabet) | 325,386 | 4,019,328 | — |
+| Words | 77,647 (includes 214 marks) | 1,108,441 | 77,429 |
+| Letters (28-letter alphabet) | 325,386 | 4,019,328 | 325,386 |
 | Invariants passed | **114/114** | **155/155** | **114/114** |
-| Zipf γ (mean over units) | 0.425 | 0.817 | 0.516 |
-| Largest graph (nodes / edges) | 546,395 lexical edges | 60,954 narrator edges | 361,166 root edges |
-| Peak spectral radius ρ | 399.7 | 41.4 | 401.8 |
+| Zipf γ (mean over units) | 0.425 | 0.817 | 0.584 |
+| Largest graph (nodes / edges) | 546,395 lexical edges | 60,954 narrator edges | 169,881 root edges |
+| Peak spectral radius ρ | 399.7 | 41.4 | 312.1 |
 
-Cross-checks that hold: the Quran framework's computed word count (77,647) equals
-the corpus word layer's row count exactly, and every `share_sum` over the units is
+Word counts: the Quran framework's 77,647 includes 214 section and prostration marks
+(199 ۞, 15 ۩) that are not words. Without them the text has 77,433 written words; the
+morphology has 77,429, because it treats four written pairs as one word (2:181, 8:6,
+13:37, 37:130). Both layers have the same 325,386 letters. Every `share_sum` over the units is
 `1.000000` — the measures provably partition the corpora.
 
 Notable hadith figures: mean isnad chain length **3.19**; 418 hadiths carry no
 explicit chain (counted, not dropped); the narrator graph has **60,954 edges**
-across 155 books. Notable corpus figures: **66,520** rooted tokens; the most
-frequent semantic fields are الإيمان (6,493), الأسرة (3,464), القصص (3,299);
+across 155 books. Notable corpus figures: **49,967** rooted tokens and
+**1,642** distinct roots;
 **247** verses carry a documented qiraat variant (Hafs-baseline differential).
 
 ---
@@ -121,9 +128,9 @@ frequent semantic fields are الإيمان (6,493), الأسرة (3,464), ال�
   stripping only, so one narrator can appear as several nodes. The narrator graph is
   a **lower bound** on the true transmission network. Reported with a parse-quality
   figure for exactly this reason.
-- **Morphology (C3).** `word_class`/`form_number` come from the corpus's own
-  annotation, not recomputed.
-- **Roots (C2).** The `root` field is the corpus's annotation; particles carry no
+- **Morphology (C3).** word classes come from the quran.ai morphology, not
+  recomputed.
+- **Roots (C2).** Roots come from the quran.ai morphology; particles carry no
   root and are counted as `rootless_token_count`, not as roots.
 - **Clusters (C5).** Cluster ids come from `verse_clusters.json`; unassigned
   (`-1`) verses are excluded from the distribution.

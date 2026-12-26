@@ -19,10 +19,9 @@ C1      Word measure: the word-count and letter-count measures of
 C2      Root layer: root inventory, hapax roots, root entropy and
         Zipf exponent, and the root co-occurrence graph within a
         verse (density, largest component, spectral radius).
-C3      Morphology: word-class and verb-form distributions, and the
-        definite-article rate.
-C4      Semantic-field layer: the field distribution, its entropy,
-        and the tagged-word coverage.
+C3      Morphology: word-class distribution. Verb forms and the
+        definite-article rate have no valid source and are None.
+C4      Semantic-field layer: declared, None (no valid source).
 C5      Verse-cluster layer: the topical-cluster distribution of the
         surah's verses and its entropy.
 C6      Qiraat layer: the count of verses carrying a documented
@@ -107,8 +106,8 @@ class C2Roots:
 class C3Morphology:
     tier: str
     word_class_counts: Dict[str, int]
-    form_counts: Dict[int, int]
-    definite_article_rate: float
+    form_counts: Optional[Dict[int, int]]
+    definite_article_rate: Optional[float]
     rootless_token_count: int
 
 
@@ -154,7 +153,6 @@ class Invariants:
     verse_measure_decomposes: bool
     root_frequencies_sum_to_rooted_tokens: bool
     root_entropy_within_bounds: bool
-    field_entropy_within_bounds: bool
     cluster_entropy_within_bounds: bool
     normalized_entropies_in_unit_interval: bool
     zipf_exponent_nonnegative: bool
@@ -176,7 +174,7 @@ class CorpusFramework:
     measure: C1WordMeasure
     roots: C2Roots
     morphology: C3Morphology
-    semantic_fields: C4SemanticFields
+    semantic_fields: Optional[C4SemanticFields]
     clusters: C5VerseClusters
     qiraat: C6Qiraat
     position: C7Position
@@ -308,31 +306,12 @@ def _build(
 
     # ---------------- C3 morphology ----------------
     class_counts = Counter(w.word_class for w in words if w.word_class)
-    form_counts = Counter(w.form for w in words if w.form)
     morph = C3Morphology(
         tier=TIER_ENGINE,
         word_class_counts=dict(class_counts),
-        form_counts={int(k): int(v) for k, v in form_counts.items()},
-        definite_article_rate=(sum(1 for w in words if w.definite_article) / n)
-        if n else 0.0,
+        form_counts=None,
+        definite_article_rate=None,
         rootless_token_count=sum(1 for w in words if not w.root),
-    )
-
-    # ---------------- C4 semantic fields ----------------
-    field_counts: Counter = Counter()
-    tagged = 0
-    for w in words:
-        if w.semantic_fields:
-            tagged += 1
-            field_counts.update(w.semantic_fields)
-    fcounts = list(field_counts.values())
-    sem = C4SemanticFields(
-        tier=TIER_ENGINE,
-        field_counts=dict(field_counts),
-        distinct_fields=len(field_counts),
-        field_entropy_nats=shannon_entropy(fcounts),
-        field_entropy_normalized=normalized_entropy(fcounts, len(fcounts)),
-        tagged_word_coverage=(tagged / n) if n else 0.0,
     )
 
     # ---------------- C5 verse clusters ----------------
@@ -377,9 +356,6 @@ def _build(
         root_entropy_within_bounds=(
             0.0 <= roots.root_entropy_nats <= math.log(max(1, roots.root_type_count)) + _EPS
         ),
-        field_entropy_within_bounds=(
-            0.0 <= sem.field_entropy_nats <= math.log(max(1, sem.distinct_fields)) + _EPS
-        ),
         cluster_entropy_within_bounds=(
             0.0 <= clusters.cluster_entropy_nats
             <= math.log(max(1, clusters.distinct_clusters)) + _EPS
@@ -388,7 +364,6 @@ def _build(
             -_EPS <= x <= 1.0 + _EPS
             for x in (measure.verse_word_entropy_normalized,
                       roots.root_entropy_normalized,
-                      sem.field_entropy_normalized,
                       clusters.cluster_entropy_normalized)
         ),
         zipf_exponent_nonnegative=(gamma is None or gamma >= -_EPS),
@@ -408,7 +383,7 @@ def _build(
         measure=measure,
         roots=roots,
         morphology=morph,
-        semantic_fields=sem,
+        semantic_fields=None,
         clusters=clusters,
         qiraat=qiraat,
         position=position,
@@ -417,7 +392,7 @@ def _build(
             "C1_word_measure": TIER_ENGINE,
             "C2_roots": TIER_ENGINE,
             "C3_morphology": TIER_ENGINE,
-            "C4_semantic_fields": TIER_ENGINE,
+            "C4_semantic_fields": "ABSENT",
             "C5_verse_clusters": TIER_ENGINE,
             "C6_qiraat": TIER_ENGINE,
             "C7_position": TIER_ENGINE,
@@ -486,9 +461,6 @@ def aggregate_report(frameworks: Dict[int, CorpusFramework]) -> Dict[str, object
     """Corpus-wide identities that only make sense over all 114 frameworks."""
     fws = [frameworks[s] for s in sorted(frameworks)]
     gammas = [f.roots.zipf_exponent for f in fws if f.roots.zipf_exponent is not None]
-    field_totals: Counter = Counter()
-    for f in fws:
-        field_totals.update(f.semantic_fields.field_counts)
     return {
         "surahs": len(fws),
         "words": sum(f.measure.word_count for f in fws),
@@ -511,10 +483,7 @@ def aggregate_report(frameworks: Dict[int, CorpusFramework]) -> Dict[str, object
             "max": max(f.roots.graph_spectral_radius for f in fws),
             "total_root_edges": sum(f.roots.graph_edges for f in fws),
         },
-        "semantic_fields": {
-            "distinct_across_corpus": len(field_totals),
-            "top": field_totals.most_common(10),
-        },
+        "semantic_fields": None,
         "qiraat": {
             "variant_verses": sum(f.qiraat.variant_verse_count for f in fws),
         },

@@ -294,6 +294,17 @@ class TawbahGeometry:
                 curvatures[name] = {"coords": (x, y), "ricci_scalar": 0.0, "curvature_type": "flat"}
         return curvatures
 
+    def get_corpus_data(self) -> dict:
+        """Connect to real Quranic corpus data."""
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
+            from corpus_connector import CorpusConnector
+            cc = CorpusConnector()
+            return cc.corpus_stats()
+        except Exception:
+            return {}
+
 
 if __name__ == "__main__":
     print("=" * 60)
@@ -338,13 +349,3 @@ if __name__ == "__main__":
     for state, data in list(curv_map.items())[:5]:
         print(f"  {state:15s}: R = {data['ricci_scalar']:+.4f} ({data['curvature_type']})")
 
-    def get_corpus_data(self) -> dict:
-        """Connect to real Quranic corpus data."""
-        try:
-            import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            from corpus_connector import CorpusConnector
-            cc = CorpusConnector()
-            return cc.corpus_stats()
-        except Exception:
-            return {}

@@ -86,7 +86,7 @@ timestamps), so a rebuild can be verified.
 | ʿulūm al-Qurʾān | 6 of 10 essential disciplines; 12 of 20 absent, each with its reason |
 | "quantum" | **mathematics only** — quantum information theory on text. No verse is a quantum system. |
 | exhaustiveness | **not claimed, and not possible** (18:109) |
-| formal proofs | **54.5% of claims** are machine-checked (Z3/SMT-LIB2); the other five are **unformalized** — word-level claims that need Lean, disclosed rather than implied |
+| formal proofs | 10 of 11 claims are proved in Lean 4 (`MODEL.md` §11); P7 is a computation over files, and the BEST formula in P10 is cited, not proved here |
 
 ## Provenance
 

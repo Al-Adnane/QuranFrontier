@@ -1,0 +1,136 @@
+{
+ "generatedAt": "2026-12-23T02:02:32.023693+00:00",
+ "problem": "YM",
+ "domain": "mathematical_physics",
+ "status": "OPEN",
+ "map": {
+  "digest": "3a59d75f14a17eb72d7831ac4c23dd15e3e90c1830b15617c660ea43451fcf40",
+  "byKind": {
+   "implies": 4,
+   "shares_methods": 4
+  }
+ },
+ "formalStatement": null,
+ "formalisationGap": "core Lean 4.34.1 has no functional analysis, no gauge groups, and no quantum field theory; the Jaffe–Witten axioms (Wightman, Osterwalder–Schrader) are not formalised in any available toolchain",
+ "probes": {
+  "instanton_action": {
+   "available": true,
+   "rho": 1.0,
+   "steps": 100000,
+   "integralRaw": 78.955365,
+   "action": 78.955365,
+   "target": 78.956835,
+   "relativeError": 1.863e-05,
+   "ok": true,
+   "establishes": "the BPST instanton's classical action equals 8π²/g² to within 1.9e-05 relative error; this confirms the analytic formula and the point-counting of the action density",
+   "doesNotEstablish": "existence of the quantum Yang–Mills theory; the classical action is one ingredient in a semiclassical approximation, not a construction of the quantum theory or a proof of the mass gap",
+   "method": "trapezoidal rule on [0, 20ρ], 100,000 steps; 4D radial reduction",
+   "note": "BPST: Belavin–Polyakov–Schwarz–Tyupkin, Phys. Lett. B 59 (1975) 85–87"
+  },
+  "bps_bound": {
+   "available": true,
+   "topologicalCharge": 1,
+   "rows": [
+    {
+     "rho": 0.0625,
+     "action": 78.955365,
+     "bound": 78.956835,
+     "satisfiesBound": true,
+     "saturates": true
+    },
+    {
+     "rho": 0.125,
+     "action": 78.955365,
+     "bound": 78.956835,
+     "satisfiesBound": true,
+     "saturates": true
+    },
+    {
+     "rho": 0.25,
+     "action": 78.955365,
+     "bound": 78.956835,
+     "satisfiesBound": true,
+     "saturates": true
+    },
+    {
+     "rho": 0.5,
+     "action": 78.955365,
+     "bound": 78.956835,
+     "satisfiesBound": true,
+     "saturates": true
+    },
+    {
+     "rho": 1.0,
+     "action": 78.955365,
+     "bound": 78.956835,
+     "satisfiesBound": true,
+     "saturates": true
+    },
+    {
+     "rho": 2.0,
+     "action": 78.955365,
+     "bound": 78.956835,
+     "satisfiesBound": true,
+     "saturates": true
+    },
+    {
+     "rho": 4.0,
+     "action": 78.955365,
+     "bound": 78.956835,
+     "satisfiesBound": true,
+     "saturates": true
+    },
+    {
+     "rho": 8.0,
+     "action": 78.955365,
+     "bound": 78.956835,
+     "satisfiesBound": true,
+     "saturates": true
+    },
+    {
+     "rho": 16.0,
+     "action": 78.955365,
+     "bound": 78.956835,
+     "satisfiesBound": true,
+     "saturates": true
+    }
+   ],
+   "allSatisfyBound": true,
+   "allSaturate": true,
+   "establishes": "S ≥ 8π²|k| is verified numerically for the instanton at scales ρ ∈ [2^-4, 2^4]; equality holds in all cases (the instanton is self-dual)",
+   "doesNotEstablish": "the mass gap; the BPS bound is a classical inequality. For non-self-dual configurations, S > 8π²|k|, but that does not constrain the quantum spectrum.",
+   "method": "radial quadrature at each ρ; Bogomolny = Belavin–Polyakov bound",
+   "note": "Bogomolny, Sov. J. Nucl. Phys. 24 (1976) 449"
+  },
+  "uhlenbeck_gauge": {
+   "available": true,
+   "gridSize": 8,
+   "epsilon": 0.05,
+   "residualBefore": 0.402154,
+   "residualAfter": 0.0,
+   "reductionFactor": 7635151.26,
+   "gaugeFixed": true,
+   "establishes": "gradient descent on the Coulomb gauge functional reduces the divergence by a factor of 7635151.3× on this 8×8 grid with small-action U(1) initial data",
+   "doesNotEstablish": "Uhlenbeck's theorem (which is proved classically for the full nonlinear problem); this is a discrete, abelian, finite-volume check. The Gribov obstruction (non-uniqueness of gauge fixing for large-action data) is not probed here.",
+   "method": "iterative Coulomb gauge descent, 8×8 grid, 200 steps",
+   "note": "Uhlenbeck, Commun. Math. Phys. 83 (1982) 11–29"
+  },
+  "lattice_mass_gap": {
+   "available": true,
+   "sites": 8,
+   "h": 2.0,
+   "J": 1.0,
+   "E0": -17.018164,
+   "E1": -15.015253,
+   "massGap": 2.002912,
+   "gapPositive": true,
+   "theoreticalGap": 2.0,
+   "establishes": "the 1+1D transverse-field Ising model at h=2.0, J=1.0 on 8 sites has a mass gap Δ = 2.0029 > 0, consistent with the exactly-known gap 2|h−J| = 2.0000",
+   "doesNotEstablish": "the Yang–Mills mass gap; this is a 1+1D abelian spin model, not a 3+1D non-abelian gauge theory. The mass gap in YM is non-perturbative and arises from the full quantum path integral, which cannot be constructed on a finite lattice with current mathematics.",
+   "method": "numpy.linalg.eigvalsh, 8 sites, dim=256",
+   "note": "Kramers–Wannier; Onsager 1944; Kogut–Susskind lattice gauge theory, Phys. Rev. D 11 (1975) 395"
+  }
+ },
+ "note": "No probe here bears on the Clay Prize: neither existence of the quantum theory nor the mass gap. Each probe checks a proved classical ingredient — BPST, BPS, Uhlenbeck, lattice spectral gap — with its scope stated. The classical/quantum gap is acknowledged at every step.",
+ "digest": "b6c6af63d588dac3850f797976d58c5de1995f8d07238cccae9611e84871fd14"
+}

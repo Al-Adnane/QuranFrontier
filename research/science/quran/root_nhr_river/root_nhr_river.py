@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Root ن-ه-ر: Root Nhr River.
 
-Root ن-ه-ر encompasses semantic variations with 14 occurrences in the Quran.
+Root ن-ه-ر encompasses semantic variations with 113 occurrences in the Quran (54 river, 57 daytime, 2 repulse).
 Modelled using Fluid Dynamics / Open Channel Flow (Manning's Equation).
 """
 from typing import Any, Dict, List, Optional
@@ -12,13 +12,13 @@ import numpy as np
 class RootNhrRiver:
     """Mathematical model grounded in root ن-ه-ر.
     
-    Islamic source: ن-ه-ر — 14 occurrences in the Quran — Lisan al-Arab.
+    Islamic source: ن-ه-ر — 113 occurrences in the Quran — quran.ai morphology.
     """
 
     model_id = "QSM-921"
     root_trilateral = "ن-ه-ر"
-    occurrence_count = 14
-    islamic_source = "ن-ه-ر — {occurrences} occurrences in the Quran — Lisan al-Arab"
+    occurrence_count = 113
+    islamic_source = "ن-ه-ر — 113 occurrences in the Quran — quran.ai morphology"
     SCHOLARLY_TIER = "TIER_2_MATHEMATICAL"
 
     def __init__(self, config: Optional[Dict] = None) -> None:
@@ -37,7 +37,7 @@ class RootNhrRiver:
         """Return list of key equations as strings."""
         return [
             "Semantic space: S = {s1, s2, ..., sn} for {root}",
-            "Occurrence frequency: ω(ن-ه-ر) = 14",
+            "Occurrence frequency: ω(ن-ه-ر) = 113",
             "Distribution: P(word | ن-ه-ر) ∝ context_embedding",
             "Network Flow Theory: models transformation via network flow theory",
         ]
@@ -189,7 +189,7 @@ class RootNhrRiver:
         """Connect to real Quranic corpus data."""
         try:
             import sys, os
-            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'corpus'))
             from corpus_connector import CorpusConnector
             cc = CorpusConnector()
             root = getattr(self, 'root_trilateral', None) or getattr(self, 'root_code', '')
@@ -197,7 +197,7 @@ class RootNhrRiver:
             return {
                 'root': root,
                 'derivations': derivations,
-                'occurrence_count': getattr(self, 'occurrence_count', getattr(self, 'occurrences_in_quran', 0)),
+                'occurrence_count': len(derivations),   # counted, not the class constant
             }
         except Exception:
             return {}

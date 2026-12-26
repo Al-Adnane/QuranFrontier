@@ -1,0 +1,156 @@
+{
+ "prover": "z3 4.16.0",
+ "claims": [
+  {
+   "id": "P1",
+   "statement": "π is a monoid homomorphism: π(u·w) = π(u) + π(w), π(ε) = 0.",
+   "status": "unformalized",
+   "needs": "Lean 4 / Mathlib — a word-level prover; Z3 cannot reason about words as sequences",
+   "pythonTest": "test_P1_pi_is_a_monoid_homomorphism"
+  },
+  {
+   "id": "P2",
+   "statement": "π(a) = π(b) ⟺ a ~ b (anagram); π is the isomorphism Σ₂₈*/~ ≅ ℕ²⁸.",
+   "status": "unformalized",
+   "needs": "Lean 4 / Mathlib — a word-level prover; Z3 cannot reason about words as sequences",
+   "pythonTest": "test_P2_kernel_is_the_anagram_relation"
+  },
+  {
+   "id": "P3",
+   "statement": "rank([𝟙;A]) = 2, dim ker = 26; S_letter is a rank-2 quotient.",
+   "status": "smt_proved",
+   "checker": "z3 4.16 (SMT-LIB2: one_and_abjad_independent)",
+   "proved": true,
+   "witness": null,
+   "pythonTest": "test_P3_rank_and_kernel_of_L"
+  },
+  {
+   "id": "P4",
+   "statement": "S_letter is not injective; equal S_letter does not imply anagram.",
+   "status": "smt_proved",
+   "checker": "z3 4.16 (SMT-LIB2: S_letter_not_injective)",
+   "proved": true,
+   "witness": {
+    "u": {
+     "ب": 1748,
+     "ت": 1,
+     "خ": 1,
+     "ع": 1,
+     "غ": 1,
+     "ل": 1,
+     "و": 1,
+     "ي": 1
+    },
+    "w": {
+     "ا": 1736,
+     "ث": 1,
+     "ج": 1,
+     "ح": 1,
+     "د": 1,
+     "ذ": 1,
+     "ر": 1,
+     "ز": 1,
+     "س": 1,
+     "ش": 1,
+     "ص": 1,
+     "ض": 1,
+     "ط": 1,
+     "ظ": 1,
+     "ف": 1,
+     "ق": 1,
+     "ك": 1,
+     "م": 1,
+     "ن": 1,
+     "ه": 1
+    }
+   },
+   "pythonTest": "test_P4_S_is_not_injective_and_not_sufficient"
+  },
+  {
+   "id": "P5",
+   "statement": "α moves by up to ±1000 per letter while ℓ moves by ±1.",
+   "status": "smt_proved",
+   "checker": "z3 4.16 (SMT-LIB2: abjad_extremes)",
+   "proved": true,
+   "witness": null,
+   "pythonTest": "test_P5_alpha_is_high_variance"
+  },
+  {
+   "id": "P6",
+   "statement": "W_word is not a function of v (word monoid ≠ letter monoid).",
+   "status": "unformalized",
+   "needs": "Lean 4 / Mathlib — a word-level prover; Z3 cannot reason about words as sequences",
+   "pythonTest": "test_P6_word_monoid_is_independent_of_v"
+  },
+  {
+   "id": "P7",
+   "statement": "α = Abjad total and ℓ = letter count, on every shipped record.",
+   "status": "computation_verified",
+   "checker": "serialisation assertion / exhaustive corpus computation",
+   "pythonTest": "test_P7_shipped_numbers_equal_the_definitions"
+  },
+  {
+   "id": "P8",
+   "statement": "On al-Baqarah the non-trivial S_letter-classes are exactly the verbatim repetitions; the layer cannot separate a verse from its repeat.",
+   "status": "computation_verified",
+   "checker": "serialisation assertion / exhaustive corpus computation",
+   "pythonTest": "test_P8_S_equivalence_is_verbatim_repetition"
+  },
+  {
+   "id": "P9",
+   "statement": "The n-gram lift Φ_n is a homomorphism into the sliding-window monoid W_n = Σ^(n-1) × ℕ^(Σⁿ) × Σ^(n-1), not into ℕ^(Σⁿ) — n-grams straddle the join. Φ_1 reduces to π.",
+   "status": "unformalized",
+   "needs": "Lean 4 / Mathlib — a word-level prover; Z3 cannot reason about words as sequences",
+   "pythonTest": "test_P9_ngram_lift_is_a_sliding_window_homomorphism"
+  },
+  {
+   "id": "P10",
+   "statement": "CORRECTED. Φ_n is injective on w IFF the n-gram multigraph of the sentinel-bracketed word admits a UNIQUE Eulerian path; the number of words sharing the deck equals the Eulerian path count (BEST theorem). It is NOT injective in general: the earlier claim ('injective for n ≥ 2, unique Eulerian path') was FALSE — Eulerian paths in a multigraph with repeated n-grams are not unique. Witness at n=3: aaaabaa ~ aaabaaa ~ aabaaaa. See THEOREM.md.",
+   "status": "unformalized",
+   "needs": "Lean 4 / Mathlib — a word-level prover; Z3 cannot reason about words as sequences",
+   "pythonTest": "test_P10_refuted_unconditional_injectivity_is_false"
+  },
+  {
+   "id": "CHSH",
+   "status": "smt_proved",
+   "statement": "For any joint distribution over four ±1 observables, the CHSH combination satisfies S ≤ 2",
+   "checker": "z3 4.16 (SMT-LIB2: chsh_classical_bound)",
+   "proved": true,
+   "pythonTest": "test_quantum_info.test_text_is_classical_under_the_chsh_control"
+  }
+ ],
+ "counts": {
+  "unformalized": 5,
+  "smt_proved": 4,
+  "computation_verified": 2
+ },
+ "percentFormalized": 54.5,
+ "disclosure": "Formalized what a checker could carry; named the rest. The 'unformalized' claims have passing tests but no machine-checked proof, and could have issues — that is stated, not implied.",
+ "smtQueries": [
+  {
+   "id": "S_letter_not_injective",
+   "expected": "sat",
+   "verdict": "sat",
+   "smt2": "; P4 — S_letter is not injective: two multisets, equal (l, alpha), distinct\n(set-logic QF_LIA)\n(declare-const u0 Int)\n(assert (>= u0 0))\n(declare-const u1 Int)\n(assert (>= u1 0))\n(declare-const u2 Int)\n(assert (>= u2 0))\n(declare-const u3 Int)\n(assert (>= u3 0))\n(declare-const u4 Int)\n(assert (>= u4 0))\n(declare-const u5 Int)\n(assert (>= u5 0))\n(declare-const u6 Int)\n(assert (>= u6 0))\n(declare-const u7 Int)\n(assert (>= u7 0))\n(declare-const u8 Int)\n(assert (>= u8 0))\n(declare-const u9 Int)\n(assert (>= u9 0))\n(declare-const u10 Int)\n(assert (>= u10 0))\n(declare-const u11 Int)\n(assert (>= u11 0))\n(declare-const u12 Int)\n(assert (>= u12 0))\n(declare-const u13 Int)\n(assert (>= u13 0))\n(declare-const u14 Int)\n(assert (>= u14 0))\n(declare-const u15 Int)\n(assert (>= u15 0))\n(declare-const u16 Int)\n(assert (>= u16 0))\n(declare-const u17 Int)\n(assert (>= u17 0))\n(declare-const u18 Int)\n(assert (>= u18 0))\n(declare-const u19 Int)\n(assert (>= u19 0))\n(declare-const u20 Int)\n(assert (>= u20 0))\n(declare-const u21 Int)\n(assert (>= u21 0))\n(declare-const u22 Int)\n(assert (>= u22 0))\n(declare-const u23 Int)\n(assert (>= u23 0))\n(declare-const u24 Int)\n(assert (>= u24 0))\n(declare-const u25 Int)\n(assert (>= u25 0))\n(declare-const u26 Int)\n(assert (>= u26 0))\n(declare-const u27 Int)\n(assert (>= u27 0))\n(declare-const w0 Int)\n(assert (>= w0 0))\n(declare-const w1 Int)\n(assert (>= w1 0))\n(declare-const w2 Int)\n(assert (>= w2 0))\n(declare-const w3 Int)\n(assert (>= w3 0))\n(declare-const w4 Int)\n(assert (>= w4 0))\n(declare-const w5 Int)\n(assert (>= w5 0))\n(declare-const w6 Int)\n(assert (>= w6 0))\n(declare-const w7 Int)\n(assert (>= w7 0))\n(declare-const w8 Int)\n(assert (>= w8 0))\n(declare-const w9 Int)\n(assert (>= w9 0))\n(declare-const w10 Int)\n(assert (>= w10 0))\n(declare-const w11 Int)\n(assert (>= w11 0))\n(declare-const w12 Int)\n(assert (>= w12 0))\n(declare-const w13 Int)\n(assert (>= w13 0))\n(declare-const w14 Int)\n(assert (>= w14 0))\n(declare-const w15 Int)\n(assert (>= w15 0))\n(declare-const w16 Int)\n(assert (>= w16 0))\n(declare-const w17 Int)\n(assert (>= w17 0))\n(declare-const w18 Int)\n(assert (>= w18 0))\n(declare-const w19 Int)\n(assert (>= w19 0))\n(declare-const w20 Int)\n(assert (>= w20 0))\n(declare-const w21 Int)\n(assert (>= w21 0))\n(declare-const w22 Int)\n(assert (>= w22 0))\n(declare-const w23 Int)\n(assert (>= w23 0))\n(declare-const w24 Int)\n(assert (>= w24 0))\n(declare-const w25 Int)\n(assert (>= w25 0))\n(declare-const w26 Int)\n(assert (>= w26 0))\n(declare-const w27 Int)\n(assert (>= w27 0))\n(assert (= (+ u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27) (+ w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27)))\n(assert (= (+ (* 1 u0) (* 2 u1) (* 400 u2) (* 500 u3) (* 3 u4) (* 8 u5) (* 600 u6) (* 4 u7) (* 700 u8) (* 200 u9) (* 7 u10) (* 60 u11) (* 300 u12) (* 90 u13) (* 800 u14) (* 9 u15) (* 900 u16) (* 70 u17) (* 1000 u18) (* 80 u19) (* 100 u20) (* 20 u21) (* 30 u22) (* 40 u23) (* 50 u24) (* 5 u25) (* 6 u26) (* 10 u27))\n           (+ (* 1 w0) (* 2 w1) (* 400 w2) (* 500 w3) (* 3 w4) (* 8 w5) (* 600 w6) (* 4 w7) (* 700 w8) (* 200 w9) (* 7 w10) (* 60 w11) (* 300 w12) (* 90 w13) (* 800 w14) (* 9 w15) (* 900 w16) (* 70 w17) (* 1000 w18) (* 80 w19) (* 100 w20) (* 20 w21) (* 30 w22) (* 40 w23) (* 50 w24) (* 5 w25) (* 6 w26) (* 10 w27))))\n(assert (not (and (= u0 w0) (= u1 w1) (= u2 w2) (= u3 w3) (= u4 w4) (= u5 w5) (= u6 w6) (= u7 w7) (= u8 w8) (= u9 w9) (= u10 w10) (= u11 w11) (= u12 w12) (= u13 w13) (= u14 w14) (= u15 w15) (= u16 w16) (= u17 w17) (= u18 w18) (= u19 w19) (= u20 w20) (= u21 w21) (= u22 w22) (= u23 w23) (= u24 w24) (= u25 w25) (= u26 w26) (= u27 w27))))\n(check-sat)\n(get-model)\n"
+  },
+  {
+   "id": "one_and_abjad_independent",
+   "expected": "unsat",
+   "verdict": "unsat",
+   "smt2": "; P3 — 1 and A are linearly independent (rank L = 2)\n(set-logic QF_LIA)\n(declare-const c1 Int)\n(declare-const c2 Int)\n(assert (or (not (= c1 0)) (not (= c2 0))))\n(assert (= (+ (* c1 1) (* c2 1)) 0))\n(assert (= (+ (* c1 1) (* c2 2)) 0))\n(assert (= (+ (* c1 1) (* c2 400)) 0))\n(assert (= (+ (* c1 1) (* c2 500)) 0))\n(assert (= (+ (* c1 1) (* c2 3)) 0))\n(assert (= (+ (* c1 1) (* c2 8)) 0))\n(assert (= (+ (* c1 1) (* c2 600)) 0))\n(assert (= (+ (* c1 1) (* c2 4)) 0))\n(assert (= (+ (* c1 1) (* c2 700)) 0))\n(assert (= (+ (* c1 1) (* c2 200)) 0))\n(assert (= (+ (* c1 1) (* c2 7)) 0))\n(assert (= (+ (* c1 1) (* c2 60)) 0))\n(assert (= (+ (* c1 1) (* c2 300)) 0))\n(assert (= (+ (* c1 1) (* c2 90)) 0))\n(assert (= (+ (* c1 1) (* c2 800)) 0))\n(assert (= (+ (* c1 1) (* c2 9)) 0))\n(assert (= (+ (* c1 1) (* c2 900)) 0))\n(assert (= (+ (* c1 1) (* c2 70)) 0))\n(assert (= (+ (* c1 1) (* c2 1000)) 0))\n(assert (= (+ (* c1 1) (* c2 80)) 0))\n(assert (= (+ (* c1 1) (* c2 100)) 0))\n(assert (= (+ (* c1 1) (* c2 20)) 0))\n(assert (= (+ (* c1 1) (* c2 30)) 0))\n(assert (= (+ (* c1 1) (* c2 40)) 0))\n(assert (= (+ (* c1 1) (* c2 50)) 0))\n(assert (= (+ (* c1 1) (* c2 5)) 0))\n(assert (= (+ (* c1 1) (* c2 6)) 0))\n(assert (= (+ (* c1 1) (* c2 10)) 0))\n(check-sat)\n"
+  },
+  {
+   "id": "abjad_extremes",
+   "expected": "unsat",
+   "verdict": "unsat",
+   "smt2": "; P5 — Abjad extremes\n(set-logic QF_LIA)\n(assert (or (not (= 1000 1000)) (not (= 1 1))))\n(check-sat)\n"
+  },
+  {
+   "id": "chsh_classical_bound",
+   "expected": "unsat",
+   "verdict": "unsat",
+   "smt2": "; CHSH classical bound — no joint distribution over four ±1 bits gives S > 2\n(set-logic QF_LRA)\n(declare-const w0 Real)\n(assert (>= w0 0))\n(declare-const w1 Real)\n(assert (>= w1 0))\n(declare-const w2 Real)\n(assert (>= w2 0))\n(declare-const w3 Real)\n(assert (>= w3 0))\n(declare-const w4 Real)\n(assert (>= w4 0))\n(declare-const w5 Real)\n(assert (>= w5 0))\n(declare-const w6 Real)\n(assert (>= w6 0))\n(declare-const w7 Real)\n(assert (>= w7 0))\n(declare-const w8 Real)\n(assert (>= w8 0))\n(declare-const w9 Real)\n(assert (>= w9 0))\n(declare-const w10 Real)\n(assert (>= w10 0))\n(declare-const w11 Real)\n(assert (>= w11 0))\n(declare-const w12 Real)\n(assert (>= w12 0))\n(declare-const w13 Real)\n(assert (>= w13 0))\n(declare-const w14 Real)\n(assert (>= w14 0))\n(declare-const w15 Real)\n(assert (>= w15 0))\n(assert (= (+ w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15) 1))\n(assert (> (+ (+ (* w0 1) (* w1 1) (* w2 -1) (* w3 -1) (* w4 1) (* w5 1) (* w6 -1) (* w7 -1) (* w8 -1) (* w9 -1) (* w10 1) (* w11 1) (* w12 -1) (* w13 -1) (* w14 1) (* w15 1)) (- (+ (* w0 1) (* w1 -1) (* w2 1) (* w3 -1) (* w4 1) (* w5 -1) (* w6 1) (* w7 -1) (* w8 -1) (* w9 1) (* w10 -1) (* w11 1) (* w12 -1) (* w13 1) (* w14 -1) (* w15 1))) (+ (* w0 1) (* w1 1) (* w2 -1) (* w3 -1) (* w4 -1) (* w5 -1) (* w6 1) (* w7 1) (* w8 1) (* w9 1) (* w10 -1) (* w11 -1) (* w12 -1) (* w13 -1) (* w14 1) (* w15 1)) (+ (* w0 1) (* w1 -1) (* w2 1) (* w3 -1) (* w4 -1) (* w5 1) (* w6 -1) (* w7 1) (* w8 1) (* w9 -1) (* w10 1) (* w11 -1) (* w12 -1) (* w13 1) (* w14 -1) (* w15 1))) 2))\n(check-sat)\n"
+  }
+ ],
+ "generatedAt": "2026-10-11T23:10:34.772888+00:00"
+}
