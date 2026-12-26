@@ -51,7 +51,7 @@ PROBLEMS: List[Dict[str, Any]] = [
      "probe": None,
      "statusBasis": "Alpöge announced a Lean proof on 2026-11-20; the independent replay "
                     "(rohanarun/alpoge-rh-replay) reports its source build, axiom audit and "
-                    "fresh-kernel check as pending. No verification receipt exists.",
+                    "Replay progress: 109,719/175,187 modules have recorded evidence; grh-lean builds with only propext, Classical.choice, Quot.sound (0 sorry). No verification receipt exists.",
      "sources": ["https://alpo.ge/remark.pdf", "https://github.com/rohanarun/alpoge-rh-replay"]},
     {"id": "NS", "name": "Navier–Stokes existence and smoothness", "field": "PDE",
      "statement": "For 3D incompressible Navier–Stokes: either global smooth solutions exist "

@@ -14,6 +14,11 @@
     python3 -m research.cqrf.tools.cqrf_cli state                  # measured discipline map
     python3 -m research.cqrf.tools.cqrf_cli export --out dist/cqrf.jsonl [--jsonld]
     python3 -m research.cqrf.tools.cqrf_cli serve --port 8765      # read-only HTTP API
+    python3 -m research.cqrf.tools.cqrf_cli catalog --update       # write data/CATALOG.md + .json
+    python3 -m research.cqrf.tools.cqrf_cli check [--fix]          # catalogue + receipts validation
+    python3 -m research.cqrf.tools.cqrf_cli agent 2 60 [--offline] # autonomous runner (agent.autonomy)
+    python3 -m research.cqrf.tools.cqrf_cli coverage [--json]      # 57-layer coverage summary
+    python3 -m research.cqrf.tools.cqrf_cli rebuild 2 1 286 --force # rebuild one sūra (dev)
 
 Every command reads local stores only, except `analyse --live`, which sends the verse number to
 Ansari over MCP and checks each hadith it cites against the collections.
@@ -73,9 +78,28 @@ def main(argv: Optional[List[str]] = None) -> int:
     s = sub.add_parser("serve")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8765)
+    c = sub.add_parser("catalog", help="data catalogue: summary, --update (write) or --check")
+    c.add_argument("--update", action="store_true", help="write CATALOG.md and CATALOG.json")
+    c.add_argument("--check", action="store_true", help="exit 1 on drift / stray / unclassified / gaps")
+    k = sub.add_parser("check", help="validate the data catalogue and receipts (read-only unless --fix)")
+    k.add_argument("--fix", action="store_true", help="move stray files and refresh the catalogue")
+    g = sub.add_parser("agent", help="autonomous runner for one verse (agent.autonomy.run)")
+    g.add_argument("surah", type=int)
+    g.add_argument("ayah", type=int)
+    g.add_argument("--offline", action="store_true", help="deterministic path, no network")
+    g.add_argument("--question", default=None)
+    cv = sub.add_parser("coverage", help="57-layer coverage report from qmath/output/COVERAGE.json")
+    cv.add_argument("--json", action="store_true", help="print COVERAGE.json verbatim")
+    rb = sub.add_parser("rebuild", help="rebuild one sūra's verse records (dev; requires --force)")
+    rb.add_argument("surah", type=int)
+    rb.add_argument("start", type=int)
+    rb.add_argument("end", type=int)
+    rb.add_argument("--force", action="store_true", help="confirm the rewrite of one sūra receipt")
     a = ap.parse_args(argv)
 
-    if not layers.DB.is_file():
+    # Admin/read-only commands that do not need the tafsir store.
+    _no_db = ("catalog", "check", "coverage", "agent", "rebuild")
+    if a.cmd not in _no_db and not layers.DB.is_file():
         print(f"cqrf: the local store is missing ({layers.DB}).\n"
               "The stores are not part of the distribution: install from a repository "
               "checkout with `pip install -e research/cqrf`.", file=sys.stderr)
@@ -158,6 +182,70 @@ def main(argv: Optional[List[str]] = None) -> int:
     elif a.cmd == "serve":
         from research.cqrf.interface.api import serve
         serve(a.host, a.port)
+    elif a.cmd == "catalog":
+        from . import catalogue
+        if a.check:
+            r = catalogue.check()
+            _out(r)
+            return 0 if r["ok"] else 1
+        doc = catalogue.write() if a.update else catalogue.scan()
+        _out({"schemaVersion": doc["schemaVersion"], "digest": doc["digest"],
+              "written": a.update,
+              "inputs": len(doc["inputs"]), "receipts": len(doc["receipts"]),
+              "stray": [e["path"] for e in doc["stray"]],
+              "unclassified": [e["path"] for e in doc["unclassified"]],
+              "missing": [e["path"] for e in doc["missing"]]})
+    elif a.cmd == "check":
+        from . import catalogue
+        r = catalogue.fix() if a.fix else catalogue.check()
+        _out(r)
+        return 0 if r["ok"] else 1
+    elif a.cmd == "agent":
+        from research.cqrf.agent.autonomy import run as _autonomy_run
+        r = _autonomy_run(a.surah, a.ayah, online=not a.offline, question=a.question)
+        _out(r)
+        return 0 if r.get("guardrailsOk") else 1
+    elif a.cmd == "coverage":
+        cov_path = _ROOT / "research" / "cqrf" / "qmath" / "output" / "COVERAGE.json"
+        if not cov_path.is_file():
+            print("cqrf coverage: COVERAGE.json missing; run "
+                  "`python3.14 -m research.cqrf.qmath.coverage`", file=sys.stderr)
+            return 1
+        cov = json.loads(cov_path.read_text("utf-8"))
+        if a.json:
+            _out(cov)
+        else:
+            tot: dict = {}
+            att_layers = []
+            for layer, counts in cov.items():
+                for k_, n_ in counts.items():
+                    tot[k_] = tot.get(k_, 0) + n_
+                if counts.get("attested"):
+                    att_layers.append(layer)
+            cells = sum(tot.values())
+            _out({"layers": len(cov), "cells": cells, "totals": dict(sorted(tot.items())),
+                  "attestedCells": tot.get("attested", 0),
+                  "attestedShare": round(tot.get("attested", 0) / cells, 4) if cells else 0.0,
+                  "layersWithAttested": sorted(att_layers, key=lambda x: int(x[1:]))})
+    elif a.cmd == "rebuild":
+        if not a.force:
+            print("cqrf rebuild: pass --force to confirm rewriting one sūra receipt", file=sys.stderr)
+            return 2
+        if not (1 <= a.surah <= 114):
+            print("cqrf rebuild: surah must be 1..114", file=sys.stderr)
+            return 2
+        from . import build_corpus
+        doc = build_corpus.build(a.surah, a.start, a.end)
+        build_corpus.assert_epistemologically_safe(doc["records"])
+        out = build_corpus._OUT / f"surah_{a.surah:03d}_{a.start}_{a.end}_cqrf.json"
+        out.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+        from . import catalogue
+        refreshed = catalogue.write() if catalogue.CATALOG_JSON.exists() else None
+        _out({"built": str(out.relative_to(_ROOT)),
+              "records": doc["manifest"]["recordCount"],
+              "datasetSha256": doc["manifest"]["datasetSha256"],
+              "catalogueRefreshed": refreshed is not None,
+              "catalogueIssues": catalogue._issues(refreshed) if refreshed else []})
     return 0
 
 

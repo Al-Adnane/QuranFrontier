@@ -51,5 +51,6 @@ status is recorded in the ledger, not turned into a proof.
 
 - No formal statement (needs ℂ and ζ in Lean).
 - No verification receipt for the announcement; status stays `CLAIMED_UNVERIFIED`.
+- **Replay progress (rohanarun/alpoge-rh-replay)**: 109,719/175,187 modules of the original release have recorded module evidence; the short grh-lean edition builds at Lean v4.35.0 with only `propext`, `Classical.choice`, `Quot.sound` (0 `sorry`); full Main end-to-end checks are still pending.
 - The number-theory folder also carries the other number-theory ledger problems; RH is its
   head.
