@@ -162,6 +162,34 @@ def riwayat(surah: int, ayah: int) -> Dict[Riwaya, Dict[str, Any]]:
     return out
 
 
+_FEATURES = {
+    "imala": re.compile(r"(?:إمال|امال|ممال|تقليل)"),
+    "tashil": re.compile(r"(?:تسهيل|سهيل)"),
+    "naql": re.compile(r"(?<!\S)[وفبل]{0,2}(?:ال)?نقل(?!\w)|(?<!\S)و?بنقل(?!\w)"),
+}
+_NEGATED = re.compile(r"(?:ترك|عدم|بلا|دون|بغير|من غير)\s+(?:ال|ب)?$")
+
+
+def _features_in(reading: str) -> List[str]:
+    """Features a reading affirms; a mention right after ترك / عدم / دون is not one."""
+    text = _DIAC.sub("", reading)
+    return [name for name, rx in _FEATURES.items()
+            if any(not _NEGATED.search(text[:m.start()]) for m in rx.finditer(text))]
+
+
+def qiraat_features(surah: int, ayah: int) -> Dict[str, List[Dict[str, Any]]]:
+    """Imāla (incl. taqlīl), tashīl and naql at this verse, with word and readers as stored."""
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    for word, content in _qiraat_rows().get(f"{surah}:{ayah}", []):
+        for label, sec in zip(("waqf-or-both", "wasl"), re.split(r"\n?---\{عند الوصل\}---\n?", content)):
+            for part in sec.split("@")[1:]:
+                who, _, reading = part.partition("/")
+                for name in _features_in(reading):
+                    out.setdefault(name, []).append(
+                        {"word": word, "readers": who.strip(), "section": label})
+    return out
+
+
 # ── discipline evidence ──────────────────────────────────────────────────────────────
 @lru_cache(maxsize=1)
 def _ayah_tables() -> Dict[str, Set[str]]:
@@ -613,6 +641,7 @@ def layers_block(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str,
         "waqfMarks": waqf_marks_data,
         "waqfTiers": waqf_tier_rows,
         "divisions": divisions,
+        "qiraatFeatures": _safe_call(qiraat_features, surah, ayah, default={}),
         "mutashabihLafzi": {
             "pairs": [{"with": p["b"] if p["a"] == v else p["a"], "ratio": p["ratio"],
                        "types": sorted({d["type"] for d in p["differences"]})}

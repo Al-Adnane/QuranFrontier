@@ -75,6 +75,7 @@ def _direct(rec: Mapping[str, Any]) -> Dict[str, Tuple[bool, str]]:
         "Ḍabṭ wa al-Shakl": (bool(_DIACRITIC.search(text)),
                              "level1_textualFoundation.textUthmani"),
         "Takhzīb: Juzʾ, Ḥizb, Rubʿ, Rukūʿ": (bool(div.get("juz")), "layers.divisions"),
+        "Imālah, Tashīl, Naql": (bool(ly.get("qiraatFeatures")), "layers.qiraatFeatures"),
         "Waqf wa al-Ibtidāʾ": (bool(ly.get("waqfPositions") or ly.get("waqfMarks")
                                     or ly.get("waqfTiers")), "layers.waqf"),
         "Tawjīh al-Qirāʾāt": (bool((ly.get("tawjih") or {}).get("notes")), "layers.tawjih"),
