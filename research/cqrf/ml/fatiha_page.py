@@ -27,9 +27,9 @@ from .fatiha_master import READINGS, Syllable
 OUT = Path(__file__).resolve().parents[3] / "docs" / "fatiha_master.html"
 T, F = "⊤", "⊥"
 SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
-SORT = {"B": "𝔹", "D": "𝔻", "P": "ℙ", "M": "𝕄"}
+SORT = {"B": "𝔹", "D": "𝔻", "P": "ℙ", "M": "𝕄", "O": "𝕆"}
 
-DOMAIN = {"B": ["b1", "b2", "b3", "b4", "b5"], "D": ["d1"], "P": ["p1"], "M": ["m1"]}
+DOMAIN = {"B": ["b1", "b2", "b3", "b4", "b5"], "D": ["d1"], "P": ["p1"], "M": ["m1"], "O": ["o1", "o2", "truth"]}
 _REST = DOMAIN["B"][1:]
 WORLD: Dict[str, set] = {
     "eta": {("b2", "b1")}, "e1": {("b1",)}, "e2": {("b1",)}, "chi": {("b1",)},
@@ -40,6 +40,10 @@ WORLD: Dict[str, set] = {
     "ze": {("b2",)}, "om1": {("m1", "b2", "b1")}, "om2": {("m1", "b2", "b1")},
     "Pi": {("p1",)}, "ga": {("b1", "b2", "p1")}, "pi": {("b3", "p1")}, "de": {("b1", "b3")},
     "al": {("b1", u, "d1") for u in _REST}, "si": {(u,) for u in _REST}, "th1": {("b4",)}, "th2": {("b5",)}, "ka1": {("b3",), ("b4",)}, "ka2": {("b3",)},
+    # the basic symbols: the defined ones above must come out of these (check_world)
+    "does": {(u, "o1") for u in DOMAIN["B"]}, "gives": {("b1", "o2", u) for u in _REST}, "good": {("o2",)},
+    "for": {("o2", "o1")}, "on_day": {("o2", "d1")}, "knows": {("b3", "truth"), ("b4", "truth")},
+    "keeps": {("b3", "truth")}, "anger": {("b1", "b4")},
 }
 
 
@@ -73,14 +77,14 @@ def holds(f: Any, world: Dict[str, set] = WORLD, env: Optional[Dict[str, str]] =
 
 # -- small pieces of the page ------------------------------------------------
 
-_GLYPH = re.compile(r"[bdpmΔ][₀-₉]|[αεθκρωμβγδζηξπχτισΞΣΠ][₀-₉]?")
+_GLYPH = re.compile(r"[𝔊𝔄ℨ𝔎𝔖𝔇𝔉ℑ𝔥]|[bdpmΔ][₀-₉]|[αεθκρωμβγδζηξπχτισΞΣΠ][₀-₉]?")
 
 
 def sym(text: str) -> str:
     """Escape a formula and mark each named symbol, so that equal symbols can light up together."""
     def mark(m: "re.Match[str]") -> str:
         g = m.group()
-        return f'<b class="{"c" if g[0] in "bdpm" else "p"}" data-g="{g}">{g}</b>'
+        return f'<b class="{"c" if g[0] in "bdpm𝔥" else "p"}" data-g="{g}">{g}</b>'
     return _GLYPH.sub(mark, escape(text, quote=False))
 
 
@@ -258,7 +262,8 @@ def picture(lines: List[Dict[str, Any]]) -> str:
     if ask:
         edges.append(_edge(AT["b2"], AT["b1"], "⇡", -34).replace('class="e"', 'class="e ask"'))
     nodes = "".join(_node(*AT[k], glyph[k], k in seen, k[0] != "b", " ".join(marks.get(k, []))) for k in AT)
-    return f'<svg viewBox="0 0 380 226" class="w"><defs>{_HEAD}</defs>{"".join(edges)}{nodes}</svg>'
+    whose = f'<text class="who" x="14" y="18">{_number("saadi")}</text>'    # the premises WORLD satisfies
+    return f'<svg viewBox="0 0 380 226" class="w"><defs>{_HEAD}</defs>{"".join(edges)}{nodes}{whose}</svg>'
 
 
 # -- sound -------------------------------------------------------------------
@@ -279,6 +284,24 @@ def bars(v: Dict[str, Any]) -> str:
     return f'<div class="sound">{"".join(out)}<div class="rest">{rests}</div></div>'
 
 
+def _numbering(m: Dict[str, Any]) -> List[Tuple[str, List[str]]]:
+    """Each verse key and the numbers the second counting gives its sound. No key is changed."""
+    parts = [p["joined"] for p in m["endings"]["anamta"]]
+    out, at = [], 0
+    for v in m["verses"]:
+        sura = v["verseKey"].split(":")[0]
+        heard: List[str] = []
+        take = next((n for n in range(1, len(parts) - at + 1)
+                     if [x for p in parts[at:at + n] for x in p] == v["sound"]["joined"]), 0)
+        for _ in range(take):
+            at += 1
+            heard.append(f"({sura},{at})")
+        out.append((f"({v['verseKey'].replace(':', ',')})", heard))
+    if at != len(parts):
+        raise ValueError("the second counting does not fit the verses")
+    return out
+
+
 def countings(m: Dict[str, Any]) -> str:
     out = []
     first = len(m["endings"]["basmala"][0]["joined"])
@@ -287,6 +310,9 @@ def countings(m: Dict[str, Any]) -> str:
         skip = f'<span class="void" style="flex:{first}"></span>' if k == "anamta" else ""
         out.append(f'<div class="cut"><b>|N{str(i).translate(SUB)}| = {len(e)}</b><div>{skip}' + "".join(
             f'<span style="flex:{len(x["joined"])}">{RHYME[x["coda"]]}</span>' for x in e) + "</div></div>")
+    if m["reading"] == READINGS[1]:       # the Medinan readers hold the second counting, and Nāfiʿ is theirs
+        out += [f'<p class="m"><em>N₂</em><span>{key} ↦ {", ".join(heard) or "∅"}</span></p>'
+                for key, heard in _numbering(m)]
     return "".join(out) + line("N₁ ∨ N₂") + line("N₁ = ?") + line("N₂ = ?")
 
 
@@ -300,11 +326,16 @@ def _grammar(key: str) -> str:
     return f'<p class="m gram"><span>{sym(one.record(key)["grammarFormula"]["formula"])}</span></p>'
 
 
+def _number(source: Optional[str]) -> str:
+    """The one number a source has everywhere on the page."""
+    order = sorted({c.source for c in qmodel.load(1, qmodel.signature()).claims if c.source})
+    return SOURCES[order.index(source)] if source in order else "?"
+
+
 def _commentary(key: str, reading: str) -> str:
     """What the commentators say, each formula under its source's number."""
     rows = qverse.meaning(key, reading)["commentary"]
-    order = sorted({c.source for c in qmodel.load(1, qmodel.signature()).claims if c.source})
-    return "".join(f'<p class="m from"><em>{SOURCES[order.index(x["source"])] if x["source"] in order else "?"}</em>'
+    return "".join(f'<p class="m from"><em>{_number(x["source"])}</em>'
                    f'<span>{x["mark"]} {sym(x["formula"])}</span></p>' for x in rows)
 
 
@@ -318,30 +349,48 @@ def _verse(v: Dict[str, Any], reading: str) -> str:
             f'{picture(v["math"]["lines"])}</div>{_commentary(v["verseKey"], reading)}</article>')
 
 
+#: One letter for each family of premise names.
+FAMILY = {"A": "A", "BG": "B", "IK": "I", "E": "E"}
+
+
 def _name(k: str) -> str:
     if ":" in k:
         v, i = k.split(".")
         return f"({v.replace(':', ',')}){i.translate(SUB)}"
-    return "A" + k[1:].translate(SUB) if k[0] == "A" else "B" + k[2:].translate(SUB)
+    family, rest = re.fullmatch(r"([A-Z]+)(.*)", k).groups()
+    return FAMILY[family] + rest.translate(SUB)
 
 
 def _proofs(m: Dict[str, Any]) -> str:
+    """Each source apart: its own premises, its own S, its own verdict on every conclusion."""
     sig = fatiha_master.signature()
     claims = {c.id: c for c in qmodel.load(1, qmodel.signature()).claims}
-    used = [k for k in theory(claims.values(), m["reading"], ["saadi"])]
-    said = [f"{v['verseKey']}.{i}" for v in m["verses"] for i, l in enumerate(v["math"]["lines"], 1) if l["force"] == "⊦"]
-    whole = line("S = {" + ", ".join(map(_name, said + used)) + "}")
-    doubt = lambda c: "" if all(k not in claims or claims[k].source for k in c) else "<i class=q>?</i>"
-    prem = "".join(f'<p class="m"><em>{_name(k)}</em><span>{sym(show(claims[k].formula, sig))}</span>'
-                   f'{"" if claims[k].source else "<i class=q>?</i>"}</p>' for k in used)
+    lines = {v["verseKey"]: v["math"]["lines"] for v in m["verses"]}
+    sources = sorted(fatiha_master.COMMENTATORS, key=_number)
+    named = {src: "S" + str(SOURCES.index(_number(src)) + 1).translate(SUB) for src in sources}
+    unsourced = lambda k: k in claims and not claims[k].source
+    premises = ""
+    for src in sources:
+        keys = list(fatiha_master._premises(lines, m["reading"], src))      # exactly what the prover used
+        rows = "".join(f'<p class="m"><em>{_name(k)}</em><span>{sym(show(claims[k].formula, sig))}</span>'
+                       f'{"<i class=q>?</i>" if unsourced(k) else ""}</p>' for k in keys if k in claims)
+        whole = line(f"{named[src]} = {{" + ", ".join(map(_name, keys)) + "}")
+        premises += card(f'<p class="m from"><em>{_number(src)}</em></p>{rows}{whole}', "wide")
     concl = ""
     for x in m["conclusions"]:
-        by = x["by"]["saadi"]
-        rows = [f'{{{", ".join(map(_name, c))}}}  ⊢</span>{doubt(c)}' for c in by["from"]] or ["S  ⊬</span>"]
-        concl += card("".join(f'<p class="m from"><span>{r}</p>' for r in rows)
-                      + f'<p class="m big"><span>{sym(x["formula"])}</span></p>',
-                      "" if by["from"] else "no")
-    return f'{card(prem + whole, "wide")}<div class="grid">{concl}</div>'
+        rows = []
+        for src in sources:
+            by, head = x["by"][src], f'<p class="m from"><em>{_number(src)}</em><span>'
+            if by["verdict"] == "open":
+                rows.append(f"{head}{named[src]}  ⊬</span></p>")
+                continue
+            # a refuted conclusion's premises prove its negation, so the negation is written out
+            no = " " + sym(show(["~", x["tree"]], sig)) if by["verdict"] == "refuted" else ""
+            rows += [f'{head}{{{", ".join(map(_name, c))}}}  ⊢{no}</span>'
+                     f'{"<i class=q>?</i>" if any(map(unsourced, c)) else ""}</p>' for c in by["from"]]
+        proved = any(x["by"][src]["verdict"] == "proved" for src in sources)
+        concl += card("".join(rows) + f'<p class="m big"><span>{sym(x["formula"])}</span></p>', "" if proved else "no")
+    return f'{premises}<div class="grid">{concl}</div>'
 
 
 def rulings(r: Dict[str, Any]) -> str:
@@ -379,10 +428,31 @@ def _layers(m: Dict[str, Any]) -> str:
     return f'<div class="lay"><div class="scroll">{out}</table></div>{card(key)}</div>'
 
 
+def definition(name: str, d: Dict[str, Any]) -> list:
+    """A definition as a formula the primer already teaches: for all arguments, head if and only if body."""
+    return ["all", d["vars"], ["<->", [name, *(v for v, _ in d["vars"])], d["body"]]]
+
+
+def _definitions(shown: set) -> Tuple[str, set, set]:
+    """Every symbol on the page that is built from basic ones: its lines, their heads, what they use."""
+    raw, sig = fatiha_master._raw(), fatiha_master.signature()
+    glyph = {k: x["glyph"] for part in ("consts", "preds") for k, x in raw[part].items()}
+    lines, heads, used = [], set(), set()
+    for name, d in raw["definitions"].items():
+        if glyph[name] not in shown:
+            continue
+        lines.append(line(show(definition(name, d), sig)))
+        heads.add(glyph[name])
+        used |= {g for g in glyph.values() if g in show(d["body"], sig) and _GLYPH.fullmatch(g)}
+    return "".join(lines), heads, used
+
+
 def _unknown(above: str) -> str:
     """Types are given; what each symbol refers to is not, and the page says so."""
     raw = fatiha_master._raw()
     shown = set(re.findall(r'<b class="[cp]" data-g="([^"]+)"', above))
+    built, heads, used = _definitions(shown)
+    shown = (shown | used) - heads
     a = "".join(line(f"⟦{c['glyph']}⟧ = ?   {c['glyph']} ∈ {SORT[c['sort']]}")
                 for c in raw["consts"].values() if c["glyph"] in shown)
     b = "".join(line(f"⟦{p['glyph']}⟧ = ?   {p['glyph']} : {' × '.join(SORT[s] for s in p['args'])} → {{⊤,⊥}}")
@@ -390,7 +460,7 @@ def _unknown(above: str) -> str:
     grammar = sorted(set(re.findall(r"(𝑔[₀-₉]+|√[₀-₉]+)", above)),
                      key=lambda g: (g[0] != "𝑔", int(g[1:].translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")))))
     c = "".join(line(f"⟦{g}⟧ = ?   {g} : ℕ → {{⊤,⊥}}") for g in grammar)
-    return f'<div class="grid">{card(a, "un")}{card(b, "un")}{card(c, "un")}</div>'
+    return f'{card(built, "wide")}<div class="grid">{card(a, "un")}{card(b, "un")}{card(c, "un")}</div>'
 
 
 def check_world(m: Dict[str, Any]) -> None:
@@ -398,6 +468,12 @@ def check_world(m: Dict[str, Any]) -> None:
     trees = {f"{v['verseKey']}.{i}": l["tree"] for v in m["verses"] for i, l in enumerate(v["math"]["lines"], 1)}
     trees.update(theory(qmodel.load(1, qmodel.signature()).claims, m["reading"], ["saadi"]))
     bad = [k for k, t in trees.items() if not holds(t)]
+    for name, d in fatiha_master._raw()["definitions"].items():
+        for row in product(*(DOMAIN[s] for _, s in d["vars"])):
+            env = {v: x for (v, _), x in zip(d["vars"], row)}
+            if (row in WORLD[name]) != holds(d["body"], env=env):
+                bad.append(name)
+                break
     if bad:
         raise ValueError("the example world breaks " + ", ".join(bad))
 
@@ -444,7 +520,7 @@ u{text-decoration:none;display:inline-block}.d{display:inline-flex;flex-wrap:wra
 article{padding:22px 0;border-top:1px solid var(--line)}article:first-of-type{border:0;padding-top:0}h2{font-size:18px;color:var(--dim);font-weight:400;margin:0 0 8px}
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 svg.w{width:100%;max-width:440px;display:block;margin:auto}svg text{text-anchor:middle;font-size:15px;fill:var(--fg)}svg circle,svg rect{fill:var(--card);stroke:var(--c);stroke-width:1.6}
-svg .off{opacity:.28}svg .k{fill:var(--p)}svg .l{fill:var(--p);paint-order:stroke;stroke:var(--bg);stroke-width:6px}.card svg .l{stroke:var(--card)}.e{fill:none;stroke:var(--dim);stroke-width:1.4}marker path{fill:var(--dim)}
+svg .off{opacity:.28}svg .k{fill:var(--p)}svg .who{fill:var(--dim)}svg .l{fill:var(--p);paint-order:stroke;stroke:var(--bg);stroke-width:6px}.card svg .l{stroke:var(--card)}.e{fill:none;stroke:var(--dim);stroke-width:1.4}marker path{fill:var(--dim)}
 svg.wave{max-width:640px}svg.ring{max-width:150px}svg .orbit{fill:none;stroke-dasharray:3 4}svg .full{fill:var(--c)}.primes{margin-top:18px}
 g.lit circle,g.lit rect{fill:var(--hi)}svg text.lit{stroke:var(--hi)!important}
 .sound{margin-top:16px;color:var(--dim)}.bars{display:flex;align-items:flex-end;gap:3px;height:34px;margin-bottom:6px}.bars u{flex:0 1 13px;height:calc(var(--h)*10px);background:var(--dim);opacity:.65;border-radius:2px}.bars s{text-decoration:none;line-height:1;margin-left:4px;color:var(--p)}.bars b{margin-left:8px;line-height:1}

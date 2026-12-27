@@ -186,3 +186,27 @@ class Z3Context:
         if op == "!=":
             return t(args[0]) != t(args[1])
         return self.preds[op](*[t(a) for a in args])
+
+
+def substitute(f: Any, env: Mapping[str, str]) -> Any:
+    """``f`` with each free term named in ``env`` replaced."""
+    if isinstance(f, str):
+        return env.get(f, f)
+    if f[0] in ("all", "ex"):
+        bound = {n for n, _ in f[1]}
+        if bound & set(env.values()):
+            raise FormulaError(f"a definition's variable would capture a term: {sorted(bound & set(env.values()))}")
+        return [f[0], f[1], substitute(f[2], {k: v for k, v in env.items() if k not in bound})]
+    return [f[0], *(substitute(x, env) for x in f[1:])]
+
+
+def unfold(f: Any, definitions: Mapping[str, Any]) -> Any:
+    """``f`` written out in basic symbols only: every defined predicate is replaced by its definition."""
+    if isinstance(f, str):
+        return f
+    if f[0] in ("all", "ex"):
+        return [f[0], f[1], unfold(f[2], definitions)]
+    if f[0] in definitions:
+        d = definitions[f[0]]
+        return unfold(substitute(d["body"], {name: arg for (name, _), arg in zip(d["vars"], f[1:])}), definitions)
+    return [f[0], *(unfold(x, definitions) for x in f[1:])]
