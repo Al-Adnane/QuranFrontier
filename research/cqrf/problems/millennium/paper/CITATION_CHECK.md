@@ -27,3 +27,8 @@ Build (after final edits): `tectonic sha3_family_note.tex` exited 0 with 12 page
 ## Follow-up applied by the main session (2026-12-27)
 - Real-place sentence of `lem:schaefer` (line 122): now cites \cite[Lemma~3.10]{Schaefer1996}. I checked the number by counting the shared thm/prop/cor/lemma counter in Section 3 of the arXiv:1507.08324 source. Lemma 3.8 is `\label{size}` and Lemma 3.10 is `\label{le:arch}`, which states the real odd-degree case. Both numbers follow the revised arXiv version; the 1996 journal numbering was not checked.
 - Line 93: "from their abstract and introduction" now reads "from their arXiv text", because the citation agent read the full source.
+
+## Added 2026-12-27 (rank-2 and Cassels-Tate sections; appended)
+- vanBeekFisher2017: authors and title read from the arXiv:1711.02432 text (fetched 2026-12-27); cited as an arXiv preprint only, year 2017 from the arXiv stamp (7 Nov 2017). A journal reference was not looked up.
+- Creutz--Miller, Lemma 2.3 and Remark 2.4 (radical of the pairing equals phi of Sha(E)[3]): taken from the pairing-literature check (evidence/sha3_pairing_literature_2026-12-27/RESULT.md), not re-read in the main session.
+- The statement that the matrix of the van Beek--Fisher Example 4.2 is reproduced up to the overall sign rests on the pairing agent's comparison (raw/24060f_vs_paper_local_and_global.out); the main session did not re-run it.

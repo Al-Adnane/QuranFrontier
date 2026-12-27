@@ -91,3 +91,23 @@ Abbreviations: FAM = `evidence/sha3_family_2026-12-27/`; RES = FAM `results.json
 
 ## Supersession note (2026-12-27, after the audit correction above)
 The 3,625 figure applied while the direct Selmer check covered 202 curves. A later run covers all 3,827 curves of the family (evidence/sha3_direct_selmer_full_2026-12-27/: 0 mismatches, 0 errors, 0 incomplete; recounted from results.jsonl by the main session: 3,827 distinct labels, 0 incomplete, 0 with nonzero direct excess, label set equal to family_list.tsv). The paper's Limitations item was updated accordingly. The direct check still assumes PARI/GP and the tabulated ranks and generators.
+
+## Audit of the figures added in the rank-2 and Cassels-Tate sections (2026-12-27, appended; earlier text unchanged)
+Each figure below was recomputed from the raw files, not copied from an agent report. Paths relative to evidence/.
+
+| figure in the note | source and check | result |
+|---|---|---|
+| 402,000 pairs screened; 16,476 kept; 16,472 certified rank 2; 4 excluded | sha3_rank2_controls_2026-12-27/RESULT.md (generation log) | as stated; not recounted from the screening log |
+| 5,400 + 11,072 = 16,472 curves | line counts of candidates.tsv in the two folders (5400, 11072); labels of oracle.jsonl and results.jsonl equal in each part | MATCH |
+| 17 positive controls (10 + 7), all excess 2 | oracle.jsonl pari_positive, results.jsonl excess | MATCH |
+| 0 missed, 0 false positives | every non-positive has excess 0 (5390 and 11065 rows) | MATCH |
+| true negatives 5,384 + 11,054 = 16,438; unresolved 6 + 11 = 17 | oracle class counts | MATCH |
+| 13 controls with (Sha_an(E), Sha_an(E')) = (1, 9) and 4 with (9, 1) | oracle.jsonl, rounded values; 8 + 5 and 2 + 2 | MATCH |
+| conductors between 5*10^5 and 10^8 | min N 500,310; max N 99,994,986 | MATCH |
+| oracle hash recorded before the blind descent | ORACLE_SHA256 mtime 17:39:12 against results.jsonl 18:01:03 (part 2); 13:35:57 against 13:52:16 for part 1 (agent report; part 1 timestamps not re-read) | MATCH for part 2; part 1 as reported |
+| frozen code prefixes 6d8b48e0 and 775ba9ba | shasum of frozen_code (part 2) | MATCH |
+| rank proof for 15 of 17 by mwrank, 2 by PARI bounds only | part-1 RESULT.md (7 full, 2 fast bound, 1 PARI only) and part-2 report (6 full, 1 PARI only) | as stated by the agents; not rerun |
+| 17 unresolved: ratio of the two analytic values is exactly 3 in the 11 cases of part 2 | agent report; not recomputed | NOT VERIFIED by this audit; the sentence says "we did not investigate" |
+| N = 3,292,590 for r2_11_630 | 2*3*5*7*15679 | MATCH |
+| matrix of the pairing, rank 2, point classes in the kernel, block on 7 and 5 | recomputed mod 3 in the main session from the matrix in cassels_tate_pairing RESULT.md | MATCH |
+| 51 tests and 4 mutants on 24060f; 7 excess-0 curves with zero matrix; 8 of 8 | cassels_tate_pairing RESULT.md and raw/ outputs; counts read, test runs not repeated | as stated |

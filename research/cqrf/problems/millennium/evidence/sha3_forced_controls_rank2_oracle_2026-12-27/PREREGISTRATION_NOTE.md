@@ -1,0 +1,4 @@
+# Rank-2 forced arm: oracle rerun (2026-12-27), NOT blind
+
+The descent for these 43 curves was run earlier by another session (`../sha3_forced_controls_spec_probe_2026-12-27/run/results.jsonl`, excess 2 on all 43). Its oracle step failed on every curve with e_DOMAIN. Cause found here: its oracle input (`run/work/oracle/in_*.gp`) passes [label, [a3, N], gens] instead of [label, [a1, a3], gens], so PARI was given nonsense curves; the failure was an input-column error, not a conductor limit.
+This rerun uses the correct (a1, a3) from `run/candidates.tsv` and the unchanged `oracle_worker.gp` of the rank-2 queue (copied to `scripts/`). Because the descent results already existed, this comparison is post hoc, not blind. The forced prediction (e >= |t| - (r+1) = 2) was fixed in the approved spec before the descent. Oracle: BSD-conditional. BSD stays OPEN.

@@ -1,0 +1,2 @@
+INFILE="/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_forced_controls_spec_probe_2026-12-27/run/work/gen/pairs_1.gp"; OUTFILE="/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_forced_controls_spec_probe_2026-12-27/run/work/gen/out_1.tsv";
+read("/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_forced_controls_spec_probe_2026-12-27/run/scripts/gen_worker.gp");

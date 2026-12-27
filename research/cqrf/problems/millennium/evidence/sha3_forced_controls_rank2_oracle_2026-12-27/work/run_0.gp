@@ -1,0 +1,1 @@
+INFILE="sha3_forced_controls_rank2_oracle_2026-12-27/work/in_0.gp";OUTFILE="sha3_forced_controls_rank2_oracle_2026-12-27/work/out_0.tsv";read("sha3_forced_controls_rank2_oracle_2026-12-27/scripts/oracle_worker.gp");

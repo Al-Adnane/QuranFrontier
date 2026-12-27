@@ -135,6 +135,17 @@ DYNAMIC = [
     ('Lean socle and parity result', 'research/cqrf/problems/millennium/evidence/sha3_lean_certificate_2026-12-27/SOCLE_PARITY_RESULT.md'),
     ('Lean socle and parity source', 'research/cqrf/problems/millennium/lean_mathlib/E5SocleParity.lean'),
     ('OpenAI claim check impact', 'research/cqrf/problems/millennium/evidence/openai_bsd_claim_check_2026-12-27/IMPACT.md'),
+    ("local action plan", "research/cqrf/problems/millennium/evidence/ACTION_PLAN_2026-12-27.md"),
+    ('forced controls rank-0 result', 'research/cqrf/problems/millennium/evidence/sha3_forced_controls_rank0_2026-12-27/RESULT.md'),
+    ('forced controls rank-0 preregistration', 'research/cqrf/problems/millennium/evidence/sha3_forced_controls_rank0_2026-12-27/PREREGISTRATION.md'),
+    ('forced controls rank-0 oracle', 'research/cqrf/problems/millennium/evidence/sha3_forced_controls_rank0_2026-12-27/oracle.jsonl'),
+    ('forced controls rank-0 oracle hash', 'research/cqrf/problems/millennium/evidence/sha3_forced_controls_rank0_2026-12-27/ORACLE_SHA256'),
+    ('forced controls rank-0 descent results', 'research/cqrf/problems/millennium/evidence/sha3_forced_controls_rank0_2026-12-27/results.jsonl'),
+    ('forced controls rank-0 comparison', 'research/cqrf/problems/millennium/evidence/sha3_forced_controls_rank0_2026-12-27/comparison.json'),
+    ('forced controls rank-2 oracle rerun', 'research/cqrf/problems/millennium/evidence/sha3_forced_controls_rank2_oracle_2026-12-27/comparison.json'),
+    ('forced controls rank-2 oracle note', 'research/cqrf/problems/millennium/evidence/sha3_forced_controls_rank2_oracle_2026-12-27/PREREGISTRATION_NOTE.md'),
+    ('forced controls spec', 'research/cqrf/problems/millennium/specs/SHA3_FORCED_CONTROLS_SPEC_2026-12-27.md'),
+    ('forced controls probe result', 'research/cqrf/problems/millennium/evidence/sha3_forced_controls_spec_probe_2026-12-27/RESULT.md'),
     ("five pending elements update", "research/cqrf/problems/millennium/evidence/PENDING_ELEMENTS_UPDATE_2026-12-27.md"),
 ]
 

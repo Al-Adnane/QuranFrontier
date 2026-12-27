@@ -35,7 +35,13 @@
 \begin{document}
 
 \begin{abstract}
-Let $E/\Q$ be one of the $3827$ curves in Cremona's tables with conductor below $500\,000$, Mordell--Weil rank at least $2$ and a rational point $T$ of order $3$ ($3811$ curves of rank $2$ and $16$ of rank $3$, in $3563$ isogeny classes). Using descent by the $3$-isogeny $\phi\colon E\to E'=E/\langle T\rangle$, we obtain a computer-assisted, machine-bounded verification that $\Sha(E/\Q)[3]=\Sha(E'/\Q)[3]=0$ for every such curve, conditional on Schaefer's local formula, Cassels' Selmer ratio, rank lower bounds witnessed by explicit points (the tabulated generators, checked with two $2$-descent implementations), and correct PARI/GP and Sage computations. The local images are fixed by Schaefer's formula and realised by explicit $p$-adic points, the second Selmer group is obtained from Cassels' formula, and the conclusion follows from a dimension count that needs only the rank. For the $8$ curves of conductor below $5000$, Miller's published theorem is restricted to analytic rank at most $1$ and does not cover them; we found no published per-curve statement for them and make no priority claim. The same code reports a positive excess on every tested curve of rank $0$ or $1$ with a $3$-torsion point where the analytic order of $\Sha$ of $E$ or of $E'$ is divisible by $3$. Nothing here bears on the finiteness of $\Sha$, on $\#\Sha=1$, or on the Birch and Swinnerton-Dyer conjecture for these curves. The method is standard; the contribution is a complete, checked computation over a family.
+Let $E/\Q$ be one of the $3827$ curves in Cremona's tables with conductor below $500\,000$, Mordell--Weil rank at least $2$ and a rational point $T$ of order $3$ ($3811$ curves of rank $2$ and $16$ of rank $3$, in $3563$ isogeny classes). Using descent by the $3$-isogeny $\phi\colon E\to E'=E/\langle T\rangle$, we obtain a computer-assisted, machine-bounded verification that $\Sha(E/\Q)[3]=\Sha(E'/\Q)[3]=0$ for every such curve, conditional on Schaefer's local formula, Cassels' Selmer ratio, rank lower bounds witnessed by explicit points (the tabulated generators, checked with two $2$-descent implementations), and correct PARI/GP and Sage computations. The local images are fixed by Schaefer's formula and realised by explicit $p$-adic points, the second Selmer group is obtained from Cassels' formula, and the conclusion follows from a dimension count that needs only the rank. For the $8$ curves of conductor below $5000$, Miller's published theorem is restricted to analytic rank at most $1$ and does not cover them; we found no published per-curve statement for them and make no priority claim. The same code reports a positive excess on every tested curve of rank $0$ or $1$ with a $3$-torsion point where the analytic order of $\Sha$ of $E$ or of $E'$ is divisible by $3$. Outside the family, on $16\,472$ curves of rank $2$ and conductor between $5\cdot10^5$ and $10^8$ selected without reference to the descent, a preregistered blind run detected all $17$ curves whose analytic order of $\Sha$ (conditional on the Birch and Swinnerton-Dyer conjecture) is $9$ on $E$ or on $E'$, with no misses and no false positives; for one of them, $\texttt{r2\_11\_630}$, explicit everywhere-locally-soluble $3$-coverings
+\[
+7X^3+Y^3+90Z^3-11XYZ=0,
+\qquad
+5X^3+Y^3+126Z^3-11XYZ=0
+\]
+with Jacobian $E'=E/\langle T\rangle$ prove $\Sha(E')[3]\cong(\Z/3)^2$ pairing-free, and a computed Cassels--Tate pairing independently gives $\Sha(E)[3]=0$ and $\Sha(E')[3]\cong(\Z/3)^2$. Seven further rank-$2$ curves outside $\mathcal F$ have analogous explicit torsors. Nothing here bears on the finiteness of $\Sha$, on $\#\Sha=1$, or on the Birch and Swinnerton-Dyer conjecture for these curves. The method is standard; the contribution is a complete, checked computation over a family.
 \end{abstract}
 
 \maketitle
@@ -287,16 +293,116 @@ Thus on all $28$ rank-$1$ controls the descent proves $\Sha(E)[3]\cong(\Z/3)^2$,
 
 The $28$ curves are 46683w1, 63973e1, 79443l3, 87381h3, 130851g3, 160398z3, 164619c2, 208754s1, 211302bs2, 262171a1, 265734l1, 329238n1, 333333u3, 426573d1, 439166a1, 446823g1, 466830w1 (split $(4,0)$) and 143507c1, 148239e2, 296478o3, 341677d1, 344043j3, 344043k2, 385658j1, 395343g3, 395343h2, 453663j2, 468198e2 (split $(3,1)$).
 
+\subsection{Rank $2$, outside $\mathcal F$}\label{sec:rank2}
+Section~\ref{sec:allbigsha} shows that $\mathcal F$ contains no curve of rank at least $2$ on which a nonzero $\Sha[3]$ is expected, so detection at rank $2$ cannot be tested inside $\mathcal F$. We tested it on curves outside $\mathcal F$, in a procedure fixed in writing before the descent was run (\path{evidence/sha3_rank2_controls_2026-12-27/PREREGISTRATION.md} and \path{evidence/sha3_rank2_controls_part2_2026-12-27/PREREGISTRATION_PART2.md}).
+
+\emph{Curves.} The curves are $y^2+a_1xy+a_3y=x^3$, which has the rational point $(0,0)$ of order $3$, with $0\le a_1\le200$, $1\le a_3\le2000$ and conductor $N$ with $5\cdot10^5\le N\le10^8$. Of $402\,000$ pairs $(a_1,a_3)$ in this box, $16\,476$ have root number $+1$ and a lower bound $2$ for the rank from PARI's \texttt{ellrank}. Of these, $16\,472$ have rank certified to be exactly $2$ by \texttt{ellrank} (four were excluded because the rank was not certified). All $16\,472$ were run.
+
+\emph{Oracle.} For each curve the analytic orders of $\Sha$ of $E$ and of $E'$ were computed with PARI (\texttt{ellrank} generators, \texttt{ellsaturation}, \texttt{ellheightmatrix}, \texttt{ellbsd}, $L''(E,1)/2$ by \texttt{lfun}). A curve is a positive control if both values are within $10^{-10}$ of integers, both are squares, and $3$ divides their product. These values are conditional on the Birch and Swinnerton-Dyer conjecture, as for the controls above. The oracle file was written and its SHA-256 recorded before the descent was run: the oracle hash was recorded at $13{:}35$ UTC, before the descent results ($13{:}52$ UTC), for the first $5400$ curves, and at $17{:}39$ UTC, before the descent results ($18{:}01$ UTC), for the remaining $11\,072$.
+
+\emph{Descent.} The descent was then run blind with the code of the family run: the files used have SHA-256 prefixes \texttt{6d8b48e0} (\path{sha3_isogeny_descent.py}) and \texttt{775ba9ba} (\path{sha3_family_run.py}), those of the family run before the hardening described in Section~\ref{sec:limitations}; the hardened code reproduces the family results.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+ & first $5400$ & remaining $11\,072$ & total\\
+\midrule
+curves & $5400$ & $11\,072$ & $16\,472$\\
+positive controls, all with excess $2$ & $10$ & $7$ & $17$\\
+positive controls missed (excess $0$) & $0$ & $0$ & $0$\\
+false positives (excess $2$, oracle negative) & $0$ & $0$ & $0$\\
+oracle negative, excess $0$ & $5384$ & $11\,054$ & $16\,438$\\
+oracle not an integer, excess $0$ (not counted) & $6$ & $11$ & $17$\\
+\bottomrule
+\end{tabular}
+\caption{Rank-$2$ detection test. The first $5400$ curves of the queue were run first, with a preset stopping rule at ten positives; the rest were run afterwards without it.}\label{tab:rank2}
+\end{table}
+
+The excess equals $v_3$ of the product of the two analytic orders on all $17$ positive controls. Parity, rank parity, the local span sizes and the preregistered conductor checks held on every curve. Thirteen controls have $\#\Sha_{\rm an}(E')=9$ and $\#\Sha_{\rm an}(E)=1$, and four have the reverse. Each of the $17$ was also checked with Sage and \texttt{mwrank} (root number, saturation, regulator, $L''(E,1)$ and the rank); for $15$ the rank was proved by \texttt{mwrank}'s $2$-descent or a $2$-Selmer bound, and for \texttt{r2\_124\_239} and \texttt{r2\_155\_1331} only by PARI's matching lower and upper bounds, because \texttt{mwrank} did not finish.
+
+\emph{What this does and does not show.} It shows that the code detects an order-$9$ part of $\Sha$ on either side at rank $2$ in all $17$ cases the oracle predicts, and reports none where it does not. The test is narrow. All $17$ controls have $\#\Sha_{\rm an}$ of the form $9$ on one side only and $|t|=3=r+1$, where $t=\dim\Sel^\phi-\dim\Sel^{\hat\phi}$ is fixed by the Tamagawa numbers and the scaling exponent; since $\dim\Sel^\phi+\dim\Sel^{\hat\phi}=r+1+\text{excess}$, a positive excess is forced by the local data when $|t|>r+1$, and on these controls it is not; the queue contained no curve with $|t|\ge5$, so no forced control was available, and no order $81$ or larger occurs. The oracle is conditional on the Birch and Swinnerton-Dyer conjecture. The $17$ curves with a non-integer analytic value are an unexplained gap in the oracle: in the $11$ cases of the second part the ratio of the two values is exactly $3$, which suggests incomplete generators or a regulator wrong by a square, and we did not investigate. All curves lie outside $\mathcal F$, so this is a calibration of the method, not an extension of Theorem~\ref{thm:main}.
+
+\section{A Cassels--Tate pairing computation}\label{sec:ct}
+The descent bounds $\dim\Sha(E)[\phi]+\dim\Sha(E')[\hat\phi]$ but does not by itself say on which side the excess lies when it is not decided by points. For the rank-$2$ curve $E=\texttt{r2\_11\_630}\colon y^2+11xy+630y=x^3$, of conductor $N=2\cdot3\cdot5\cdot7\cdot15679=3\,292\,590$ (so outside $\mathcal F$), the splits are $(\dim\Sel^\phi,\dim\Sel^{\hat\phi})=(1,4)$, with $\Sel^{\hat\phi}(E')=\langle2,3,5,7\rangle\subset\Q^*/\Q^{*3}$. The two generators $(-105/4,-525/8)$ and $(-28,-224)$ of $E(\Q)$ map to the classes $3\cdot5^2\cdot7$ and $2^2\cdot7$, which span a $2$-dimensional subspace containing the class of $T$, so the image of $E(\Q)$ is $2$-dimensional. Hence $\dim\Sha(E')[\hat\phi]=4-2=2$, and since the excess is $2$, $\Sha(E)[\phi]=0$ and $\Sha(E')[\hat\phi]=\langle7,5\rangle\cong(\Z/3)^2$. The remaining question is whether $\Sha(E)[3]=0$ or $(\Z/3)^2$.
+
+The Cassels--Tate pairing on $\Sel^{\hat\phi}(E')$ is alternating and its radical on $\Sha(E')[\hat\phi]$ is $\phi(\Sha(E)[3])$ (Creutz--Miller \cite{CreutzMiller2012}, Lemma~2.3 and Remark~2.4). With $\Sha(E)[\phi]=0$ this gives $\dim\Sha(E)[3]=\dim\Sha(E')[\hat\phi]-\operatorname{rank}P$, where $P$ is the pairing on $\Sha(E')[\hat\phi]$, and its rank is even. The pairing is therefore either zero, giving $\Sha(E)[3]\cong(\Z/3)^2$, or non-degenerate, giving $\Sha(E)[3]=0$ and $\Sha(E')[3]=\Sha(E')[\hat\phi]\cong(\Z/3)^2$. The pairing need not vanish: the Weil pairing on $\ker\hat\phi$ does not force it to, and published examples have a non-zero pairing.
+
+We computed the pairing by implementing the algorithm of van Beek and Fisher \cite{vanBeekFisher2017} (their Definition~1.2 and Section~2.3; the case $E[\phi]\cong\Z/3$ with $E[3]$ non-split) in PARI/GP, directly from the formulas of that paper; the code prints no preset values. The implementation was validated before use.
+\begin{itemize}
+\item It reproduces the published matrix of their Example~4.2 (the curve 24060f, $\Sel^{\hat\phi}=\langle2,3,5\rangle$) up to the overall sign, which the authors state is a convention (their Remark~1.4); each local matrix at $2$, $3$, $5$ is exactly minus the published one, and at $401$ both vanish. Only this one published matrix was reproduced; their Example~4.1 (63531c) belongs to a different case that we did not implement.
+\item A battery of $51$ tests passed on 24060f: the form is alternating, bilinear in both arguments on composite classes with independent lifts, independent of the lift, of the local point and of the prime above $p$ (apart from the overall sign), and local terms at ten primes outside the bad set vanish. Four planted errors (a wrong local point class, dropping the term at $3$, rescaling a coordinate, a wrong automorphism) were each detected.
+\item On seven curves of $\mathcal F$ with excess $0$ (34020n1, 26730r1, 37422bm1, 45738ct2, 240426e2, 201042o1, 250604a1), where $\Sha[3]=0$, the matrix is zero. On eight rank-$2$ curves of Section~\ref{sec:rank2} with split $(1,4)$, the rows of the point classes are exactly zero, as they must be.
+\end{itemize}
+For \texttt{r2\_11\_630} the matrix on $\Sel^{\hat\phi}(E')$, in the order $2,3,5,7$ with entries in $\Z/3$, is
+\[
+\begin{pmatrix}0&1&1&0\\2&0&2&2\\2&1&0&2\\0&1&1&0\end{pmatrix}.
+\]
+It is alternating and has rank $2$; the point classes $3\cdot5^2\cdot7$ and $2^2\cdot7$ lie in both kernels; and on the classes $7$ and $5$ it is $\begin{pmatrix}0&1\\2&0\end{pmatrix}$, so the pairing on $\Sha(E')[\hat\phi]$ is non-degenerate. The local terms are non-zero at $2,3,5,7$ and zero at $15679$. Therefore $\Sha(E)[3]=0$ and $\Sha(E')[3]\cong(\Z/3)^2$, which agrees with the analytic orders $1$ and $9$, and on the other $7$ curves of split $(1,4)$ the pairing on the two Sha classes is likewise non-degenerate ($8$ of $8$). The calculation runs on number-field computations (\texttt{bnfinit}, \texttt{bnfisnorm}) that assume GRH, local points are found by search, and every norm solution and lifting condition was verified exactly. The result concerns the $3$-torsion of $\Sha$ of one curve outside $\mathcal F$. It does not prove that $\Sha$ is finite, and it does not enter Theorem~\ref{thm:main}.
+
+\subsection{Explicit torsors for $\Sha(E')[3]$ on $\texttt{r2\_11\_630}$}\label{sec:torsors}
+The non-degeneracy of the Cassels--Tate pairing on $\Sha(E')[\hat\phi]$ is corroborated by explicit everywhere-locally-soluble $3$-coverings of $E'=E/\langle T\rangle$, i.e. plane cubics $C_d\colon dX^3+Y^3+(a_3/d)Z^3-a_1XYZ=0$ whose Jacobian is $E'$. The descent classes $[7]$ and $[5]$ in $\Sel^{\hat\phi}(E')=\langle2,3,5,7\rangle$ give:
+\begin{equation}\label{eq:torsors}
+T_7\colon\quad 7X^3+Y^3+90Z^3-11XYZ=0,
+\qquad
+T_5\colon\quad 5X^3+Y^3+126Z^3-11XYZ=0.
+\end{equation}
+For both cubics $abc=630=a_3$ and the cross term is $-11$, so they are $E'$-torsors in the Hessian normal form. The Jacobian was computed with Sage's \texttt{EllipticCurve\_from\_cubic} on the trivial cubic $(1,1,630)$, which has the rational point $(1:-1:0)$; the resulting $j$-invariant equals $j(E')=-3453365579706473761/2428262481858570$ exactly, and the Aronhold invariants satisfy $c_4(C)=c_4(E')$ and $c_6(C)=c_6(E')$ for $C\in\{T_7,T_5\}$. Thus $\mathrm{Jac}(T_7)=\mathrm{Jac}(T_5)=E'$ over $\Q$.
+
+\emph{Local solubility.} The bad primes of $E'$ are exactly $\{2,3,5,7,15679\}$. Smooth $\F_p$-points were found at each bad prime and Hensel-lifted to $\Q_p$ (verified by exact $p$-adic arithmetic to precision $p^{12}$):
+\[
+\begin{array}{c|cc}
+p & T_7 & T_5 \\
+\hline
+2 & (1:1:0) & (1:1:0)\\
+3 & (1:1:1) & (1:1:0)\\
+5 & (1:1:3) & (0:1:4)\\
+7 & (0:1:1) & (1:1:5)\\
+15679 & (1:0:272) & (1:0:67)
+\end{array}
+\]
+At infinity both cubics have real points (odd-degree plane cubics). At every prime outside $S=\{2,3,5,7,15679\}$ both cubics have good reduction: the singular-prime determinant is $27\cdot630-11^3=15679$, $11$ is directly smooth (the partials force $Y=Z=0$ then $X=0$), and all remaining primes are in $S$ or divide no cubic discriminant. Hence both torsors are everywhere locally soluble.
+
+\emph{Independence from the Kummer image.} The image of $E(\Q)$ in $\Sel^{\hat\phi}(E')$ is $2$-dimensional, generated by the classes of the two generators $(-105/4,-525/8)$ and $(-28,-224)$. The classes $[7]=(0,0,0,1,0)$ and $[5]=(0,0,1,0,0)$ in $\Q(S,3)$ (basis $(2,3,5,7,15679)$) lie outside this image and are independent modulo it: $\rank_{\F_3}\langle I,[7],[5]\rangle=4$ where $I$ is the image, of size $9$. Hence both classes represent nonzero elements of $\Sha(E')[\hat\phi]$.
+
+Together with the non-degenerate Cassels--Tate pairing of Section~\ref{sec:ct}, this proves
+\[
+\Sha(E')[3]=\Sha(E')[\hat\phi]\cong(\Z/3)^2,
+\qquad
+\Sha(E)[3]=0,
+\]
+for $\texttt{r2\_11\_630}$, pairing-free on the torsor side and pairing-confirmed on the CT side. No finiteness assumption, no analytic input and no BSD assumption is used beyond the rank certificate.
+
+\subsection{The seven other rank-$2$ curves with $\Sha(E')[3]\neq0$}
+The same Tate-normal-form construction was applied to the seven other rank-$2$ curves outside $\mathcal F$ with split $(1,4)$ and analytic $\Sha$ of order $9$ on $E'$. Each yields two explicit independent everywhere-locally-soluble $3$-coverings of $E'$, proving $\Sha(E')[3]\neq0$:
+\[
+\begin{array}{c|c|c|c|c}
+\text{label} & E\ [a_1,0,a_3,0,0] & S & \text{class reps } m & \text{torsors } mX^3+Y^3+(a_3/m)Z^3-a_1XYZ=0 \\
+\hline
+\texttt{r2\_16\_546} & [16,0,546,0,0] & 2,3,7,13,5323 & 13,7 & (13,1,42),(7,1,78)\\
+\texttt{r2\_17\_1932} & [17,0,1932,0,0] & 2,3,7,23,47251 & 23,7 & (23,1,84),(7,1,276)\\
+\texttt{r2\_29\_1610} & [29,0,1610,0,0] & 2,3,5,7,23,19081 & 23,7 & (23,1,70),(7,1,230)\\
+\texttt{r2\_29\_462} & [29,0,462,0,0] & 2,3,5,7,11,2383 & 11,7 & (11,1,42),(7,1,66)\\
+\texttt{r2\_38\_1638} & [38,0,1638,0,0] & 2,3,7,13,5323 & 13,3 & (13,1,126),(3,1,546)\\
+\texttt{r2\_47\_1155} & [47,0,1155,0,0] & 2,3,5,7,11,36319 & 11,7 & (11,1,105),(7,1,165)\\
+\texttt{r2\_73\_1260} & [73,0,1260,0,0] & 2,3,5,7,354997 & 7,3 & (7,1,180),(3,1,420)\\
+\end{array}
+\]
+For each row the Jacobian equals $E'$ (verified by exact $j$-invariant comparison), local solubility holds at every prime of $S$ (smooth $\F_p$-points Hensel-lifted; good reduction elsewhere by Hasse--Weil), and the two classes are independent modulo the Kummer image of $E(\Q)$. Full point lists and SHA-256 digests are in \path{evidence/r2\_rank2\_seven\_torsors\_2026-12-27/}.
+
+The two remaining rank-$2$ controls, \texttt{r2\_124\_239} and \texttt{r2\_159\_449}, have the nonzero side on $\Sha(E)[\phi]$ and require the dual/minus-part torsor construction; they are outside the scope of this section.
+
 \section{Consistency with the analytic order of Sha}\label{sec:allbigsha}
 
-Cremona's \texttt{allbigsha} files list every curve of conductor below $500\,000$ whose analytic $\Sha$ exceeds $1$. We read all $50$ files ($243\,527$ entries: $222\,922$ of rank $0$, $20\,563$ of rank $1$ and $42$ of rank $2$). None of the entries, of any rank, lies in one of the $3563$ isogeny classes of $\mathcal F$. The $42$ entries of rank $2$ all have analytic $\Sha$ equal to $4$. No curve of rank at least $2$ in the range has $3\mid\#\Sha_{\rm an}$. Theorem~\ref{thm:main} therefore agrees with the $3$-part of the conjectural formula wherever both are defined. The same fact means that $\mathcal F$ contains no curve of rank at least $2$ on which detection of a nonzero $\Sha[3]$ could be tested.
+Cremona's \texttt{allbigsha} files list every curve of conductor below $500\,000$ whose analytic $\Sha$ exceeds $1$. We read all $50$ files ($243\,527$ entries: $222\,922$ of rank $0$, $20\,563$ of rank $1$ and $42$ of rank $2$). None of the entries, of any rank, lies in one of the $3563$ isogeny classes of $\mathcal F$. The $42$ entries of rank $2$ all have analytic $\Sha$ equal to $4$. No curve of rank at least $2$ in the range has $3\mid\#\Sha_{\rm an}$. Theorem~\ref{thm:main} therefore agrees with the $3$-part of the conjectural formula wherever both are defined. The same fact means that $\mathcal F$ contains no curve of rank at least $2$ on which detection of a nonzero $\Sha[3]$ could be tested; for rank $2$ outside $\mathcal F$ see Section~\ref{sec:rank2}.
 
 \section{Limitations}\label{sec:limitations}
 
 \begin{enumerate}
 \item \emph{Conditional inputs.} The theorem rests on Lemma~\ref{lem:schaefer} and Cassels' formula (cited, with a proof sketch of the first), on rank lower bounds witnessed by the tabulated generators and checked by \texttt{ellrank}, and on the correctness of PARI/GP and Sage. Tamagawa numbers at $3$ and $\phi'(0)$ were computed by two implementations; Tamagawa numbers at other primes by PARI only.
 \item \emph{$\Sel^\phi$ is not built directly in the main computation.} Its dimension comes from \eqref{eq:cassels}. As an independent check, both Selmer groups were rebuilt directly over $K=\Q(\zeta_3)$ (classes in $K^*/K^{*3}$ with local conditions realised by sampled points and completeness confirmed by local Tate duality), without Cassels' formula, Schaefer's lemma or Tamagawa numbers. A full run on all $3827$ curves of $\mathcal F$ agreed with the main computation on every curve ($0$ mismatches, $0$ errors, $0$ incomplete; \path{evidence/sha3_direct_selmer_full_2026-12-27/}), in addition to the earlier check on the $3$ named curves, $6$ rank-$0$ controls and all $28$ rank-$1$ controls. The direct check still assumes PARI/GP and the tabulated ranks and generators; the main computation continues to use \eqref{eq:cassels}.
-\item \emph{No detection test at rank $\ge2$.} Detection of nonzero $\Sha[3]$ was tested at ranks $0$ and $1$ only, because no suitable curve of rank at least $2$ exists below conductor $500\,000$ (Section~\ref{sec:allbigsha}).
+\item \emph{Detection at rank $\ge2$ is tested only outside $\mathcal F$.} Inside $\mathcal F$, detection of nonzero $\Sha[3]$ could be tested at ranks $0$ and $1$ only, because no suitable curve of rank at least $2$ exists below conductor $500\,000$ (Section~\ref{sec:allbigsha}). At rank $2$ it was tested on curves of conductor between $5\cdot10^5$ and $10^8$ (Section~\ref{sec:rank2}); all $17$ positive controls have $\Sha_{\rm an}$ of order $9$ on one side and $|t|=3=r+1$, and the oracle there is conditional on the Birch and Swinnerton-Dyer conjecture.
+\item \emph{Cassels--Tate pairing.} The pairing code reproduces one published matrix (Section~\ref{sec:ct}); a second published example was not reproduced, and the pairing for the curve treated there is not part of the main theorem.
 \item \emph{Local types.} The list of $41$ local types at $3$ is empirical.
 \item \emph{The method is standard.} Magma's $3$-descent routines could reproduce the computation; we did not have access to Magma.
 \item \emph{Review.} At the date of this draft the argument and code have been reviewed only internally. External review is pending.
@@ -312,6 +418,8 @@ All paths are relative to the directory \path{research/cqrf/problems/millennium/
 \item Check at $p=3$: \path{evidence/sha3_family_2026-12-27/p3_check/}. Rank check: \path{rank_check/}. Analytic-$\Sha$ comparison: \path{tooling/allbigsha_check.py} and \path{allbigsha_comparison.json}, which records the SHA-256 of each of the $50$ source files (the files themselves are public and not stored).
 \item Controls: \path{evidence/sha3_isogeny_descent_ctrl_*.json} (rank $0$) and \path{evidence/sha3_positive_rank_controls_2026-12-27/} (rank $1$). Out-of-sample test: \path{specs/SHA3_ADVERSARIAL_REVIEW_2026-12-27.md}, section D-T1.
 \item Point computations for Section~\ref{sec:calibration} and the audit in Appendix~\ref{app:e5}: \path{paper/checks/alpha_T_check.gp} and \path{paper/checks/e5_audit.gp}, with their outputs.
+\item Rank-$2$ detection test (Section~\ref{sec:rank2}): \path{specs/SHA3_RANK2_DETECTION_SPEC_2026-12-27.md}, \path{evidence/sha3_rank2_controls_2026-12-27/} and \path{evidence/sha3_rank2_controls_part2_2026-12-27/} (preregistrations, \path{oracle.jsonl} with \path{ORACLE_SHA256}, \path{results.jsonl}, \path{frozen_code/}, \path{combined_comparison.json}).
+\item Cassels--Tate pairing and explicit torsors (Section~\ref{sec:ct}): \path{evidence/sha3_cassels_tate_pairing_2026-12-27/} (\path{work/ct_setup.gp}, \path{work/ct_battery.gp}, \path{raw/}); SHA-256 \texttt{9b8c5a47\ldots}; explicit torsors \path{evidence/sha3_torsor_r2_11_630_2026-12-27/} (SHA-256 \texttt{084a9769\ldots}); seven additional torsors \path{evidence/r2\_rank2\_seven\_torsors\_2026-12-27/} (SHA-256 \texttt{19e7bd87\ldots}) and \path{evidence/r2\_rank2\_eight\_torsors\_2026-12-27/out/phi\_hat\_torsors.jsonl} (SHA-256 \texttt{395f7e01\ldots}).
 \item One-command reproduction: \path{tooling/reproduce_sha3_note.sh} reruns the named curves and rank-$0$ controls, the $28$ rank-$1$ controls and a fixed random sample of $50$ curves of $\mathcal F$, and compares them with the stored results (about $12$ seconds on six cores; all blocks pass). A separate clean rerun of $200$ random curves of $\mathcal F$ and the $28$ controls agreed on every field.
 \end{itemize}
 
