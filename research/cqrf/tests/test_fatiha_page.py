@@ -66,3 +66,32 @@ def test_both_readings_are_on_the_page(m):
     assert len(one) == len(two) == 1                      # only 1:4 differs among the verses
     assert 'data-g="Ξ"' in one[0] and 'data-g="Σ"' in two[0]
     assert ">11</b>" in one[0] and ">10</b>" in two[0]    # the sound changes with the word
+
+
+def test_the_page_shows_what_the_one_model_holds(m):
+    """Locks the page to the model: all 57 layers, and every verse's grammar and commentary formulas."""
+    s = fp.page(m)
+    flat = re.sub(r"\s", "", html.unescape(re.sub(r"<[^>]+>", "", s)))
+    assert all(f">λ{str(n).translate(fp.SUB)}</th>" in s for n in range(1, 58))
+    for v in m["verses"]:
+        record = fp.one.record(v["verseKey"])
+        assert len(record["fieldLayer"]) == 57
+        wanted = [record["grammarFormula"]["formula"]]
+        wanted += [x["formula"] for x in fp.qverse.meaning(v["verseKey"], m["reading"])["commentary"]]
+        for f in wanted:
+            assert re.sub(r"\s", "", f) in flat
+
+
+def test_no_symbol_is_left_off_the_unknown_list(m):
+    flat = re.sub(r"<[^>]+>", "", fp.page(m))
+    raw = fm._raw()
+    said = " ".join(x["formula"] for v in m["verses"]
+                    for x in [*v["math"]["lines"], *fp.qverse.meaning(v["verseKey"], m["reading"])["commentary"]])
+    for part in ("consts", "preds"):
+        for x in raw[part].values():
+            if re.search(re.escape(x["glyph"]) + "(?![₀-₉])", said):
+                assert f"⟦{x['glyph']}⟧ = ?" in flat, x["glyph"]
+
+
+def test_the_stored_page_is_the_page_the_model_writes(m):
+    assert fp.OUT.read_text(encoding="utf-8") == fp.page(m)

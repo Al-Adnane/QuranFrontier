@@ -16,7 +16,8 @@ from itertools import product
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from research.cqrf.qmath import model as qmodel, store
+from research.cqrf.ml import one
+from research.cqrf.qmath import model as qmodel, store, verse as qverse
 from research.cqrf.qmath.formula import show
 from research.cqrf.qmath.kernel import theory
 
@@ -291,14 +292,30 @@ def countings(m: Dict[str, Any]) -> str:
 
 # -- the page ----------------------------------------------------------------
 
-def _verse(v: Dict[str, Any]) -> str:
+SOURCES = "①②③④⑤⑥⑦⑧"
+
+
+def _grammar(key: str) -> str:
+    """The function of each word, as the one model holds it."""
+    return f'<p class="m gram"><span>{sym(one.record(key)["grammarFormula"]["formula"])}</span></p>'
+
+
+def _commentary(key: str, reading: str) -> str:
+    """What the commentators say, each formula under its source's number."""
+    rows = qverse.meaning(key, reading)["commentary"]
+    order = sorted({c.source for c in qmodel.load(1, qmodel.signature()).claims if c.source})
+    return "".join(f'<p class="m from"><em>{SOURCES[order.index(x["source"])] if x["source"] in order else "?"}</em>'
+                   f'<span>{x["mark"]} {sym(x["formula"])}</span></p>' for x in rows)
+
+
+def _verse(v: Dict[str, Any], reading: str) -> str:
     key = v["verseKey"].replace(":", ",")
     rows = "".join(
         f'<p class="m big {"ask" if l["force"] == "⇡" else ""}"><em>{str(i).translate(SUB)}</em>'
         f'<span><i class="force">{l["force"]}</i> {sym(l["formula"])}</span></p>'
         for i, l in enumerate(v["math"]["lines"], 1))
-    return (f'<article><h2>({key})</h2><div class="two"><div>{rows}{bars(v)}</div>'
-            f'{picture(v["math"]["lines"])}</div></article>')
+    return (f'<article><h2>({key})</h2><div class="two"><div>{rows}{_grammar(v["verseKey"])}{bars(v)}</div>'
+            f'{picture(v["math"]["lines"])}</div>{_commentary(v["verseKey"], reading)}</article>')
 
 
 def _name(k: str) -> str:
@@ -346,17 +363,18 @@ def _links(m: Dict[str, Any]) -> str:
 
 
 CELL = {"⊤": "■", "·": "□"}
+MARK = {"attested": "⊤", "structural": "⊤", "base": "·", "source silent": "∅", "unmodeled": "?",
+        "not representable": "Ω"}
 
 
 def _layers(m: Dict[str, Any]) -> str:
-    out = '<table><tr><td></td>' + "".join(f"<th>{i}</th>" for i in range(1, 8)) + "</tr>"
-    n = 0
-    for sub, dom in enumerate((fatiha_master.LOGIC, fatiha_master.LINKS, fatiha_master.FORM, fatiha_master.OPEN), 1):
-        for lay in (x[0] for x in fatiha_master.LAYERS if x[1] == dom):
-            n += 1
-            cells = [next(c for c in v["layers"] if c["layer"] == lay)["glyph"] for v in m["verses"]]
-            out += (f'<tr class="g{sub}"><th>λ{str(n).translate(SUB)}</th>'
-                    + "".join(f'<td class="x{"⊤·∅?Ω".index(g)}">{CELL.get(g, g)}</td>' for g in cells) + "</tr>")
+    """The 57 layers of the one model, a row each, a column per verse."""
+    columns = [one.record(v["verseKey"])["fieldLayer"] for v in m["verses"]]
+    out = '<table><tr><td></td>' + "".join(f"<th>{i}</th>" for i in range(1, len(columns) + 1)) + "</tr>"
+    for n, row in enumerate(zip(*columns), 1):
+        cells = [MARK[c["status"]] for c in row]
+        out += (f'<tr class="g{row[0]["layer"]}"><th>λ{str(n).translate(SUB)}</th>'
+                + "".join(f'<td class="x{"⊤·∅?Ω".index(g)}">{CELL.get(g, g)}</td>' for g in cells) + "</tr>")
     key = "".join(map(line, ("■ : |E| > 0", "□ : |Δ| = 0", "∅ : |E| = 0", "? : |E| = ?", "Ω ∉ {⊤,⊥}")))
     return f'<div class="lay"><div class="scroll">{out}</table></div>{card(key)}</div>'
 
@@ -369,7 +387,10 @@ def _unknown(above: str) -> str:
                 for c in raw["consts"].values() if c["glyph"] in shown)
     b = "".join(line(f"⟦{p['glyph']}⟧ = ?   {p['glyph']} : {' × '.join(SORT[s] for s in p['args'])} → {{⊤,⊥}}")
                 for p in raw["preds"].values() if p["glyph"] in shown)
-    return f'<div class="grid">{card(a, "un")}{card(b, "un")}</div>'
+    grammar = sorted(set(re.findall(r"(𝑔[₀-₉]+|√[₀-₉]+)", above)),
+                     key=lambda g: (g[0] != "𝑔", int(g[1:].translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")))))
+    c = "".join(line(f"⟦{g}⟧ = ?   {g} : ℕ → {{⊤,⊥}}") for g in grammar)
+    return f'<div class="grid">{card(a, "un")}{card(b, "un")}{card(c, "un")}</div>'
 
 
 def check_world(m: Dict[str, Any]) -> None:
@@ -386,7 +407,7 @@ def check_world(m: Dict[str, Any]) -> None:
 
 def _sections(m: Dict[str, Any]) -> List[List[str]]:
     check_world(m)
-    out = [[primer()], [anchor(m["protocol"])], list(map(_verse, m["verses"])), [protocol(m["protocol"])],
+    out = [[primer()], [anchor(m["protocol"])], [_verse(v, m["reading"]) for v in m["verses"]], [protocol(m["protocol"])],
            [_proofs(m)], [_links(m)], [_layers(m)]]
     out.insert(2, [_unknown("".join(map("".join, out)))])
     return out
@@ -414,7 +435,7 @@ main{max-width:1080px;margin:auto;padding:28px 18px 80px}section{padding:34px 0;
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}section:first-child .grid{align-items:start}.e.ask{stroke-dasharray:5 5;stroke:var(--ask)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}.wide{margin-bottom:14px}.card.no{margin:0;border-style:dashed}
 .m{margin:0;padding:3px 0;display:flex;gap:12px;align-items:baseline;justify-content:space-between;white-space:pre-wrap;overflow-wrap:anywhere}.m>span{flex:1;min-width:0}.m em{font-style:normal;color:var(--dim);min-width:26px}
-.big{font-size:20px}.from{color:var(--dim);font-size:15px}.ask .force{color:var(--ask)}.force{font-style:normal;font-weight:700}
+.big{font-size:20px}.gram{font-size:14px;color:var(--dim)}.from{color:var(--dim);font-size:15px}.ask .force{color:var(--ask)}.force{font-style:normal;font-weight:700}
 b{font-weight:600}b.c,b.p{cursor:pointer;border-radius:3px}b.c{color:var(--c)}b.p{color:var(--p)}.lit{background:var(--hi)}
 i.t,i.f,i.q{font-style:normal;font-weight:700}i.t{color:var(--t)}i.f{color:var(--f)}i.q{color:var(--ask)}
 u{text-decoration:none;display:inline-block}.d{display:inline-flex;flex-wrap:wrap;gap:3px;min-height:8px;justify-content:center}.d u{width:8px;height:8px;border-radius:50%;background:var(--c)}

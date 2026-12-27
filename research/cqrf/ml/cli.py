@@ -1,10 +1,12 @@
 """quran-model: the proof model on the command line. It works offline and learns nothing.
 
+    quran-model page [OUT.html]
     quran-model info
     quran-model verse 112:1 [--reading asim.hafs] [--json]
     quran-model translate 2:255 [--all] [--json]
     quran-model layers 112:1 [--all]
     quran-model fatiha [--math] [--reading nafi.warsh]
+    quran-model auto 112:1 [--json]          # autonomous QuranML: all stages + refusal + receipt
     quran-model prove "A u:B. un(u) -> u = b1" --sources saadi
     quran-model symbols [TEXT]
     quran-model selftest
@@ -142,6 +144,40 @@ def fatiha(a: argparse.Namespace) -> int:
     return fatiha_master.main(["--reading", a.reading] + (["--math"] if a.math else []))
 
 
+def auto(a: argparse.Namespace) -> int:
+    """Autonomous QuranML: one call returns the whole answer, with refusals and a receipt."""
+    from research.cqrf.ml import autonomous
+    try:
+        out = autonomous.run(a.verse)
+    except KeyError:
+        print(f"{a.verse}: no such verse")
+        return 1
+    if a.json:
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0
+    aut = out["autonomy"]
+    f = out.get("formalLayer") or {}
+    print(f"{a.verse}  reading {aut['reading']}")
+    print(f"formal : ell={f.get('ell')} alpha={f.get('alpha')} words={f.get('wordCount')}")
+    print(f"grammar: {(out.get('grammarFormula') or {}).get('formula') or '?'}")
+    fm = out.get("formulas") or {}
+    if fm.get("status") == "computed":
+        print(f"formulas: {aut['formulaCounts']['wording']} wording, "
+              f"{aut['formulaCounts']['commentary']} commentary")
+    else:
+        print("formulas: none entered for this verse (refused)")
+    ls = aut["layersSummary"]
+    print("layers : " + "  ".join(f"{k}={v}" for k, v in ls["statusCounts"].items())
+          + f"  (fields {ls['fieldCount']})")
+    print(f"ml     : abstained={aut['mlTop']['abstained']}  "
+          f"top domains={', '.join(aut['mlTop']['domains'])}")
+    print(f"autonomy: stages {sum(aut['stages'].values())}/{len(aut['stages'])}  "
+          f"refusals {len(aut['refusals'])}  guardrails={'ok' if aut['guardrailsOk'] else 'VIOLATION'}")
+    print(f"receipt: {aut['receipt']['digest']}")
+    print("\n" + WARNING)
+    return 0
+
+
 def prove(a: argparse.Namespace) -> int:
     from research.cqrf.tools.draft_to_sura import parse
     formula = parse(a.formula)
@@ -176,6 +212,20 @@ def symbols(a: argparse.Namespace) -> int:
             line = f"{name:10} {v.get('glyph', ''):6} {v.get('means', '')}"
             if a.text.lower() in line.lower():
                 print(line)
+    return 0
+
+
+def page(a: argparse.Namespace) -> int:
+    """al-Fatiha as one page in symbols only, for a reader who knows mathematics."""
+    built = store.RECORDS / "fatiha_master.html"
+    if not built.is_file():                              # in the repository
+        built = store.RECORDS.parents[2] / "docs" / "fatiha_master.html"
+    if a.out:
+        with open(a.out, "w", encoding="utf-8") as f:
+            f.write(built.read_text(encoding="utf-8"))
+        print(a.out)
+    else:
+        print(built)
     return 0
 
 
@@ -222,6 +272,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     fa.add_argument("--reading", default="asim.hafs", choices=["asim.hafs", "nafi.warsh"])
     fa.add_argument("--math", action="store_true", help="symbols only")
     fa.set_defaults(run=fatiha)
+    au = sub.add_parser("auto", help="autonomous QuranML: one call, all stages, refusals and a receipt")
+    au.add_argument("verse")
+    au.add_argument("--json", action="store_true")
+    au.set_defaults(run=auto)
     ly = sub.add_parser("layers")
     ly.add_argument("verse")
     ly.add_argument("--all", action="store_true", help="also list the layers with nothing on file")
@@ -234,6 +288,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     s = sub.add_parser("symbols")
     s.add_argument("text", nargs="?", default="")
     s.set_defaults(run=symbols)
+    pg = sub.add_parser("page")
+    pg.add_argument("out", nargs="?", help="save a copy here")
+    pg.set_defaults(run=page)
     sub.add_parser("selftest").set_defaults(run=selftest)
     a = ap.parse_args(argv)
     try:
