@@ -1,0 +1,81 @@
+{
+  "curve": "y^2 = x^3 + 14x + 1",
+  "A": 14,
+  "B": 1,
+  "conductor": 88024,
+  "root_number": -1,
+  "script": "research/cqrf/problems/millennium/tooling/certified_lderiv.py",
+  "script_sha256": "243feb72ecead33944e1fa6b0e64509055e4af7a0e730ba368d714ac4242405c",
+  "exit_code": 0,
+  "arb_version": "python-flint 0.9.0 / FLINT 3.6.0",
+  "pari_version": "2.19.1",
+  "smoke": false,
+  "outcome": "G3_BALL_EXCLUDES_ZERO_PENDING_G4",
+  "gates_passed": [
+    "G0",
+    "G1",
+    "G2",
+    "G3_cauchy_contains_pari",
+    "G3"
+  ],
+  "gates_failed": [],
+  "coefficient_checks": {
+    "n_checked": 10000,
+    "primes_checked": 1229,
+    "mismatches_vs_ellan": 0,
+    "hasse_violations": 0,
+    "bound_violations_d_n_sqrt_n": 0,
+    "max_ratio_abs_an_over_d_sqrt_n": 1.0,
+    "bad_primes": [
+      2,
+      11003
+    ]
+  },
+  "M": 8076,
+  "tail_T_M": "[9.30613346190881134329205513432779901612607407090663380954974430219257e-71 +/- 8.69e-140]",
+  "tail_target_exp": 70,
+  "G1_afe_vs_lfun": {
+    "points": [
+      {
+        "s": "1.3+0.4i",
+        "afe_value_ball": "[-0.016586887652212924948559699410000155142695332718640975935757528021 +/- 9.37e-67] + [0.335617738849391903892712013036378405784086815438358331693621555151 +/- 7.09e-67]j",
+        "pari_value": "-0.0165868876522129249485596994100001551426953327186409759357575280214743749831153432663849629 + 0.335617738849391903892712013036378405784086815438358331693621555150750272891248021243634024i",
+        "abs_difference_upper_bound": "[6.5098762598116779233792602101256406854197180355540163923692108182812828e-67 +/- 2.40e-139]",
+        "passed": true
+      },
+      {
+        "s": "0.6-0.7i",
+        "afe_value_ball": "[-14.7814659180381795828751975779063574941914688193568898711126478182 +/- 3.48e-65] + [5.7003800280394169741042823924457124283694765563413079746849984063 +/- 4.62e-65]j",
+        "pari_value": "-14.7814659180381795828751975779063574941914688193568898711126478181780053709136225579464925 + 5.70038002803941697410428239244571242836947655634130797468499840633338567319048093971398851i",
+        "abs_difference_upper_bound": "[1.8073880168573308335879946524115327534167608442180652773837385536436322e-65 +/- 1.51e-136]",
+        "passed": true
+      }
+    ]
+  },
+  "M_R_disk_bound": "408532047697334017813123485549313303619691301186459971718706364416.00000",
+  "G3": {
+    "r": "0.25",
+    "R": "0.9",
+    "N_nodes": 320,
+    "prec_bits": 240,
+    "nominal_digits": 60,
+    "aliasing_bound_abs": "[3.23481618509614161688231675062199885614544088739103127512998431821830e-112 +/- 3.89e-181]",
+    "aliasing_q": "[9.62054675280609636927391681514525565664168936494087297707137121907424e-179 +/- 7.36e-248]",
+    "aliasing_formula": "6 * M_R * R^-3 * q/(1-q), q=(r/R)^N_nodes (general r; spec formula is the r=1 case)",
+    "imag_part_of_L3": "[+/- 4.20e-64]",
+    "L3_ball": {
+      "lower": "[45.876136439476836810212156614894550249907366219003484094203484259527118 +/- 2.71e-70]",
+      "upper": "[45.876136439476836810212156614894550249907366219003484094203484260384959 +/- 1.61e-70]",
+      "midpoint": "[45.876136439476836810212156614894550249907366219003484094203484259956038 +/- 3.39e-70]",
+      "radius": "[4.289205e-64 +/- 7.34e-71]"
+    }
+  },
+  "pari_cross_check": {
+    "D3_lfun_1_3": "45.8761364394768368102121566148945502499073662190034840942034842599561600397742862007193911",
+    "ball_contains_pari": true
+  },
+  "wall_seconds": 561.8,
+  "G2_statement": "|a_n| <= d(n) sqrt(n): checked for n<=10^4, theorem beyond (Hecke + Hasse). Gamma(a,x) <= 2 x^(a-1) e^-x for a in [0,2], x>=1. Tail of Lambda: sum over n>M of 8 (sqrt N/2pi) e^(-c n), c=2pi/sqrt N, using d(n) <= 2 sqrt(n).",
+  "convention": "L'''(E,1) raw third derivative (= PARI ellanalyticrank 2nd output). NOT divided by 3!.",
+  "G4": "not run by this script; CERTIFIED_NONVANISHING is not emitted here"
+}

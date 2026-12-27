@@ -1,0 +1,515 @@
+{
+ "schemaVersion": "BSD-AUTO-1.0",
+ "generatedAt": "2026-12-27T03:26:59.560104+00:00",
+ "curve": {
+  "model": [
+   0,
+   0,
+   0,
+   -16,
+   1
+  ],
+  "equation": "y^2 = x^3 + (-16)x + (1)",
+  "shortWeierstrass": true,
+  "inputSource": "positional <a> <b> (short Weierstrass)",
+  "outFileName": "09_auto_-16_1.json"
+ },
+ "environment": {
+  "gpBinary": "/opt/homebrew/bin/gp",
+  "gpVersion": "2.19.1",
+  "parisizemax": 1000000000,
+  "realprecision": 80,
+  "timeoutPerGpCallSec": 300,
+  "python": "3.14.8",
+  "machine": "shared 8.6 GB, 9 agents; gp calls sequential, one at a time; stack pinned to 1 GB per call",
+  "scriptSha256": "e4441fc22cfda4153f71cd1e4e3e6ef71851251f9dd5790ae6114f8073f4a281"
+ },
+ "stages": [
+  {
+   "name": "init_nonsingular",
+   "pariCall": "exact disc via b2/b4/b6/c4/c6 (singular-safe); ellidentify; factor(disc)",
+   "gpScript": "default(parisizemax,1000000000);\ndefault(realprecision,80);\n{my(a1,a2,a3,a4,a6,b2,b4,b6,c4,c6,disc,id,idlab);\na1=0;a2=0;a3=0;a4=-16;a6=1;\nb2=a1^2+4*a2;b4=2*a4+a1*a3;b6=a3^2+4*a6;\nc4=b2^2-24*b4;c6=-b2^3+36*b2*b4-216*b6;\ndisc=(c4^3-c6^2)/1728;id=0;idlab=\"\";\nif(disc!=0,id=iferr(ellidentify(ellinit([a1,a2,a3,a4,a6])),E,0));\nif(type(id)==\"t_VEC\",if(#id>0,idlab=id[1][1],idlab=\"\"),idlab=\"\");\nprintf(\"S1\\t%s\\t%d\\t%s\\t%s\\n\",Str(disc),disc!=0,\nif(disc!=0,Str(factor(disc)),\"[]\"),Str(idlab));}\n",
+   "parisizemax": 1000000000,
+   "realprecision": 80,
+   "gpExitCode": 0,
+   "timedOut": false,
+   "elapsedSec": 0.321,
+   "ok": true,
+   "rawLines": [
+    "S1\t261712\t1\t[2, 4; 11, 1; 1487, 1]\t65428d1"
+   ],
+   "parsed": {
+    "disc": 261712,
+    "nonsingular": true,
+    "factorDisc": [
+     [
+      2,
+      4
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      1487,
+      1
+     ]
+    ],
+    "cremonaLabel": "65428d1"
+   }
+  },
+  {
+   "name": "globalred",
+   "pariCall": "ellglobalred",
+   "gpScript": "default(parisizemax,1000000000);\ndefault(realprecision,80);\n{my(E,g);E=ellinit([0,0,0,-16,1]);g=ellglobalred(E);printf(\"S2\\t%d\\t%d\\t%s\\n\",g[1],g[3],Str(g[4]));}\n",
+   "parisizemax": 1000000000,
+   "realprecision": 80,
+   "gpExitCode": 0,
+   "timedOut": false,
+   "elapsedSec": 0.12,
+   "ok": true,
+   "rawLines": [
+    "S2\t65428\t3\t[2, 2; 11, 1; 1487, 1]"
+   ],
+   "parsed": {
+    "conductor": 65428,
+    "tamagawaProduct": 3,
+    "factorN": [
+     [
+      2,
+      2
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      1487,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "localred",
+   "pariCall": "elllocalred(E,p) per bad prime of factor(N); product cross-check",
+   "gpScript": "default(parisizemax,1000000000);\ndefault(realprecision,80);\n{my(E,g,faN,i,loc,prod_cp);E=ellinit([0,0,0,-16,1]);g=ellglobalred(E);faN=g[4];prod_cp=1;\nfor(i=1,#faN~,loc=elllocalred(E,faN[i,1]);prod_cp=prod_cp*loc[4];printf(\"S3\\t%d\\t%d\\t%d\\t%d\\t%s\\n\",faN[i,1],loc[1],loc[2],loc[4],Str(loc)));\nprintf(\"S3P\\t%d\\t%d\\n\",prod_cp,g[3]);}\n",
+   "parisizemax": 1000000000,
+   "realprecision": 80,
+   "gpExitCode": 0,
+   "timedOut": false,
+   "elapsedSec": 0.14,
+   "ok": true,
+   "rawLines": [
+    "S3\t2\t2\t4\t3\t[2, 4, [1, 0, 0, 0], 3]",
+    "S3\t11\t1\t5\t1\t[1, 5, [1, 0, 0, 0], 1]",
+    "S3\t1487\t1\t5\t1\t[1, 5, [1, 0, 0, 0], 1]",
+    "S3P\t3\t3"
+   ],
+   "parsed": {
+    "localData": [
+     {
+      "p": 2,
+      "f": 2,
+      "kod": 4,
+      "c": 3,
+      "raw": "[2, 4, [1, 0, 0, 0], 3]"
+     },
+     {
+      "p": 11,
+      "f": 1,
+      "kod": 5,
+      "c": 1,
+      "raw": "[1, 5, [1, 0, 0, 0], 1]"
+     },
+     {
+      "p": 1487,
+      "f": 1,
+      "kod": 5,
+      "c": 1,
+      "raw": "[1, 5, [1, 0, 0, 0], 1]"
+     }
+    ],
+    "productCp": 3
+   }
+  },
+  {
+   "name": "rootno",
+   "pariCall": "ellrootno",
+   "gpScript": "default(parisizemax,1000000000);\ndefault(realprecision,80);\n{my(E);E=ellinit([0,0,0,-16,1]);printf(\"S4\\t%d\\n\",ellrootno(E));}\n",
+   "parisizemax": 1000000000,
+   "realprecision": 80,
+   "gpExitCode": 0,
+   "timedOut": false,
+   "elapsedSec": 0.104,
+   "ok": true,
+   "rawLines": [
+    "S4\t-1"
+   ],
+   "parsed": {
+    "rootNumber": -1
+   }
+  },
+  {
+   "name": "rank",
+   "pariCall": "ellrank",
+   "gpScript": "default(parisizemax,1000000000);\ndefault(realprecision,80);\n{my(E,rk,L,i);E=ellinit([0,0,0,-16,1]);rk=ellrank(E);L=rk[4];\nprintf(\"S5\\t%d\\t%d\\t%d\\n\",rk[1],rk[2],rk[3]);\nfor(i=1,#L~,printf(\"S5P\\t%d\\t%d\\t%d\\t%d\\n\",numerator(L[i][1]),denominator(L[i][1]),numerator(L[i][2]),denominator(L[i][2])));}\n",
+   "parisizemax": 1000000000,
+   "realprecision": 80,
+   "gpExitCode": 0,
+   "timedOut": false,
+   "elapsedSec": 0.185,
+   "ok": true,
+   "rawLines": [
+    "S5\t3\t3\t0",
+    "S5P\t-4\t1\t1\t1",
+    "S5P\t-2\t1\t5\t1",
+    "S5P\t0\t1\t1\t1"
+   ],
+   "parsed": {
+    "r1": 3,
+    "r2": 3,
+    "s": 0,
+    "points": [
+     [
+      "-4",
+      "1"
+     ],
+     [
+      "-2",
+      "5"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "saturation",
+   "pariCall": "ellsaturation(E,L,100) + regulator ratio",
+   "gpScript": "default(parisizemax,1000000000);\ndefault(realprecision,80);\n{my(E,L,S,H1,H2,ratio);E=ellinit([0,0,0,-16,1]);L=[[-4,1],[-2,5],[0,1]];\nS=ellsaturation(E,L,100);\nH1=matrix(#L,#L,i,j,ellheight(E,L[i],L[j]));\nH2=matrix(#S,#S,i,j,ellheight(E,S[i],S[j]));\nratio=matdet(H2)/matdet(H1);\nprintf(\"S6\\t%d\\t%d\\t%s\\t%d\\n\",#L,#S,Str(ratio),ratio==1);}\n",
+   "parisizemax": 1000000000,
+   "realprecision": 80,
+   "gpExitCode": 0,
+   "timedOut": false,
+   "elapsedSec": 0.15,
+   "ok": true,
+   "rawLines": [
+    "S6\t3\t3\t1.0000000000000000000000000000000000000000000000000000000000000000000000000000000\t1"
+   ],
+   "parsed": {
+    "nL": 3,
+    "nS": 3,
+    "ratio": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "indexOne": true
+   }
+  },
+  {
+   "name": "torsion",
+   "pariCall": "elltors",
+   "gpScript": "default(parisizemax,1000000000);\ndefault(realprecision,80);\n{my(E,T);E=ellinit([0,0,0,-16,1]);T=elltors(E);printf(\"S7\\t%d\\t%s\\n\",T[1],Str(T));}\n",
+   "parisizemax": 1000000000,
+   "realprecision": 80,
+   "gpExitCode": 0,
+   "timedOut": false,
+   "elapsedSec": 0.184,
+   "ok": true,
+   "rawLines": [
+    "S7\t1\t[1, [], []]"
+   ],
+   "parsed": {
+    "torsionOrder": 1,
+    "torsionRaw": "[1, [], []]"
+   }
+  },
+  {
+   "name": "analytic",
+   "pariCall": "ellanalyticrank + lfun(E,1,r) cross-check",
+   "gpScript": "default(parisizemax,1000000000);\ndefault(realprecision,80);\n{my(E,an,r,lv);E=ellinit([0,0,0,-16,1]);an=ellanalyticrank(E);r=an[1];lv=lfun(E,1,r);\nprintf(\"S8\\t%d\\t%s\\t%s\\t%d\\n\",r,Str(an[2]),Str(lv),Str(an[2])==Str(lv));}\n",
+   "parisizemax": 1000000000,
+   "realprecision": 80,
+   "gpExitCode": 0,
+   "timedOut": false,
+   "elapsedSec": 0.394,
+   "ok": true,
+   "rawLines": [
+    "S8\t3\t44.178861742581283663011262423768116167653966333915248250481576314230196808052298\t44.178861742581283663011262423768116167653966333915248250481576314230196808052298\t1"
+   ],
+   "parsed": {
+    "analyticRank": 3,
+    "lDerivRaw": "44.178861742581283663011262423768116167653966333915248250481576314230196808052298",
+    "lfunRaw": "44.178861742581283663011262423768116167653966333915248250481576314230196808052298",
+    "lfunStringEqual": true
+   }
+  },
+  {
+   "name": "isogeny3",
+   "pariCall": "ellisomat(E,3,1)",
+   "gpScript": "default(parisizemax,1000000000);\ndefault(realprecision,80);\n{my(E,iso,M);E=ellinit([0,0,0,-16,1]);iso=ellisomat(E,3,1);M=iso[2];\nprintf(\"S9\\t%d\\t%s\\t%s\\n\",#iso[1],Str(iso[1]),Str(M));}\n",
+   "parisizemax": 1000000000,
+   "realprecision": 80,
+   "gpExitCode": 0,
+   "timedOut": false,
+   "elapsedSec": 0.089,
+   "ok": true,
+   "rawLines": [
+    "S9\t1\t[[768, -864, 28311552/16357]]\tMat(1)"
+   ],
+   "parsed": {
+    "nClasses": 1,
+    "repsRaw": "[[768, -864, 28311552/16357]]",
+    "degreeMatrixRaw": "Mat(1)",
+    "degreeMatrixParsed": [
+     [
+      1
+     ]
+    ],
+    "threeIsogenyPresent": false
+   }
+  }
+ ],
+ "obligations": [
+  {
+   "id": "auto.nonsingular",
+   "stratum": "single curve (auto)",
+   "obligation": "curve is an elliptic curve",
+   "status": "PROVED",
+   "claim": "E is non-singular: disc != 0 (disc recorded in stages).",
+   "source": "PARI/GP 2.19.1 (stage S1: ellinit, E.disc, factor(E.disc), ellidentify).",
+   "provenance": "machine_bounded",
+   "blocked_by": [],
+   "derivedFrom": null,
+   "note": "Precondition cell. Guardrail R1 refuses a singular input outright; this cell records the positive check (exact integer arithmetic, no floating point)."
+  },
+  {
+   "id": "auto.conductor",
+   "stratum": "single curve (auto)",
+   "obligation": "conductor N",
+   "status": "PROVED",
+   "claim": "conductor N = 65428.",
+   "source": "PARI/GP 2.19.1 (stage S2: ellglobalred(E)[1]).",
+   "provenance": "machine_bounded",
+   "blocked_by": [],
+   "derivedFrom": null,
+   "note": "Conductor of the minimal model per PARI. Input model taken as minimal: disc exponents [1, 1, 4] all < 12 (necessary condition; p=2,3 need a finer criterion), Cremona label 65428d1 recorded by ellidentify."
+  },
+  {
+   "id": "auto.tamagawa",
+   "stratum": "single curve (auto)",
+   "obligation": "Tamagawa product prod_p c_p",
+   "status": "PROVED",
+   "claim": "Tamagawa product prod_p c_p = 3 (c_2=3, c_11=1, c_1487=1).",
+   "source": "PARI/GP 2.19.1 (stage S3: elllocalred(E,p)[4] per bad prime; cross-checked against ellglobalred(E)[3] and factor(N)).",
+   "provenance": "machine_bounded",
+   "blocked_by": [],
+   "derivedFrom": null,
+   "note": "kod is PARI's internal Kodaira type code, not decoded here; the verifiable invariants are the conductor exponent f per prime (matches factor(N)) and the product cross-check prod c_p == ellglobalred[3]."
+  },
+  {
+   "id": "auto.torsion",
+   "stratum": "single curve (auto)",
+   "obligation": "torsion E(Q)_tors",
+   "status": "PROVED",
+   "claim": "E(Q)_tors = [1, [], []] (order 1).",
+   "source": "PARI/GP 2.19.1 (stage S7: elltors).",
+   "provenance": "machine_bounded",
+   "blocked_by": [],
+   "derivedFrom": null,
+   "note": "PARI elltors returns the torsion structure with explicit generator points; exact computation, no floating point."
+  },
+  {
+   "id": "auto.root_number",
+   "stratum": "single curve (auto)",
+   "obligation": "root number W(E) = epsilon(E)",
+   "status": "PROVED",
+   "claim": "W(E) = -1.",
+   "source": "PARI/GP 2.19.1 (stage S4: ellrootno(E)).",
+   "provenance": "machine_bounded",
+   "blocked_by": [],
+   "derivedFrom": null,
+   "note": "PARI computation, not a derivation: the sign is taken from PARI's ellrootno implementation, not from a local-root-number calculation done here (grid caveat)."
+  },
+  {
+   "id": "auto.rank",
+   "stratum": "single curve (auto)",
+   "obligation": "rank E(Q)",
+   "status": "PROVED",
+   "claim": "rank E(Q) = 3.",
+   "source": "PARI/GP 2.19.1 (stage S5: ellrank(E) = [3,3,0,L], r1 = r2).",
+   "provenance": "machine_bounded",
+   "blocked_by": [],
+   "derivedFrom": null,
+   "note": "ellrank [r1,r2,s] with r1 = r2; relies on PARI's ellrank implementation (2-descent), not an independent Lean/second-descent cross-check (grid caveat)."
+  },
+  {
+   "id": "auto.selmer2",
+   "stratum": "single curve (auto)",
+   "obligation": "Sha(E)[2]",
+   "status": "PROVED",
+   "claim": "Sha(E)[2] = 0 (s = 0 from ellrank; unconditional 2-descent quantity).",
+   "source": "PARI/GP 2.19.1 (stage S5: ellrank s = 0).",
+   "provenance": "machine_bounded",
+   "blocked_by": [],
+   "derivedFrom": null,
+   "note": "s is ellrank's Sha[2]/2Sha[4] diagnostic; the grid's fuller Sel_2 derivation (C = r2 + T + s) is not repeated here. Vanishing claim, not an order claim: guardrail R3 refuses #Sha cardinality/prediction claims."
+  },
+  {
+   "id": "auto.sha_2inf",
+   "stratum": "single curve (auto)",
+   "obligation": "Sha(E)[2^inf]",
+   "status": "DERIVED",
+   "claim": "Sha(E)[2^inf] = 0.",
+   "source": "derived: any nontrivial 2-primary torsion group has a nonzero 2-torsion subgroup; Sha[2] = 0 => Sha[2^inf] = 0 (grid derivation)",
+   "provenance": "machine_bounded",
+   "blocked_by": [],
+   "derivedFrom": "auto.selmer2",
+   "note": ""
+  },
+  {
+   "id": "auto.saturation",
+   "stratum": "single curve (auto)",
+   "obligation": "index of the returned points",
+   "status": "PROVED",
+   "claim": "[E(Q):L] of the ellrank basis has no prime factor < 100 (regulator ratio 1.0000000000000000000000000000000000000000000000000000000000000000000000000000000 to 80 digits; ellsaturation(E,L,100)).",
+   "source": "PARI/GP 2.19.1 (stage S6: ellsaturation(E,L,100) + regulator ratio).",
+   "provenance": "machine_bounded",
+   "blocked_by": [],
+   "derivedFrom": null,
+   "note": "What this buys: the index is not off by a small prime on L; it is NOT a proof of global saturation against arbitrary-height points. Method: regulator ratio matdet(H_S)/matdet(H_L) = 1; ellsaturation returns a reordered basis, so list equality is the wrong invariant (grid note)."
+  },
+  {
+   "id": "auto.analytic_rank",
+   "stratum": "single curve (auto)",
+   "obligation": "ord_{s=1} L(E,s)",
+   "status": "NUMERICAL",
+   "claim": "ord_(s=1) L(E,s) = 3 (numerical): L^(3)(E,1) = 44.178861742581283663011... != 0 at 80-digit precision -- a numerical reading, not a proof.",
+   "source": "PARI/GP 2.19.1 (stage S8: ellanalyticrank(E); lfun(E,1,3) string-equal: True).",
+   "provenance": "numerical",
+   "blocked_by": [
+    "floating-point L-value: PROVED refused by guardrail R2; certified (Arb) non-vanishing receipts (G1-G4) are separate artifacts, absent in this auto run"
+   ],
+   "derivedFrom": null,
+   "note": ""
+  },
+  {
+   "id": "auto.leading_coefficient",
+   "stratum": "single curve (auto)",
+   "obligation": "raw leading L-derivative L^(r)(E,1)",
+   "status": "NUMERICAL",
+   "claim": "raw L^(3)(E,1) = 44.178861742581283663011262423768116167653966333915248250481576314230196808052298 (80 digits; lfun(E,1,3) string-equal: True).",
+   "source": "PARI/GP 2.19.1 (stage S8: ellanalyticrank + lfun(E,1,3)).",
+   "provenance": "numerical",
+   "blocked_by": [
+    "floating-point L-value: PROVED refused by guardrail R2; certified (Arb) non-vanishing receipts (G1-G4) are separate artifacts, absent in this auto run"
+   ],
+   "derivedFrom": null,
+   "note": "Never PROVED from a floating-point L-value (R2). Division by r! happens only in the BSD leading-coefficient formula (bsd_leading_coefficient.py), not here; this is the raw derivative, matching the grid's certified-ball convention."
+  },
+  {
+   "id": "auto.rank_equality",
+   "stratum": "single curve (auto)",
+   "obligation": "analytic rank = algebraic rank",
+   "status": "OPEN",
+   "claim": "analytic rank = algebraic rank = 3: not established here.",
+   "source": "Track T ledger (general.rank_eq_an_ge2)",
+   "provenance": "theoretical",
+   "blocked_by": [
+    "theoretical boundary: analytic rank equality for rank >= 2 is open; no general Gross-Zagier/Kolyvagin analogue; not a compute ticket"
+   ],
+   "derivedFrom": null,
+   "note": ""
+  },
+  {
+   "id": "auto.sha_3",
+   "stratum": "single curve (auto)",
+   "obligation": "Sha(E)[3]",
+   "status": "UNMODELED",
+   "claim": "Sha(E)[3]: not computed; no cardinality claim is made by this pipeline.",
+   "source": "PARI/GP 2.19.1 (stage S9: ellisomat(E,3,1); raw output recorded verbatim in stages).",
+   "provenance": "numerical",
+   "blocked_by": [
+    "no rational 3-isogeny: ellisomat(E,3,1) degree matrix = [1] (single isogeny class) -- the phi / dual-phi 3-isogeny descent shortcut is unavailable; general 3-descent via cubic etale algebras / 3-coverings not implemented in this pipeline",
+    "PARI ellrank is 2-descent only; Sage/Magma absent"
+   ],
+   "derivedFrom": null,
+   "note": "negative 3-isogeny check recorded in this run; do not fake a 3-descent (grid note)."
+  },
+  {
+   "id": "auto.sha_finiteness",
+   "stratum": "single curve (auto)",
+   "obligation": "Sha(E/Q) finite",
+   "status": "OPEN",
+   "claim": "Sha(E/Q) finite: open boundary for this curve.",
+   "source": "Track T ledger (general.sha_finite_ge2)",
+   "provenance": "theoretical",
+   "blocked_by": [
+    "theoretical boundary: Sha finiteness for analytic rank >= 2 (or unestablished rank) is open; no #Sha claim"
+   ],
+   "derivedFrom": null,
+   "note": ""
+  },
+  {
+   "id": "auto.bsd",
+   "stratum": "single curve (auto)",
+   "obligation": "BSD order formula for this curve",
+   "status": "OPEN",
+   "claim": "BSD for this curve: not established; this pipeline makes no BSD claim.",
+   "source": "Track T ledger (BSD_PROOF_PROGRAM.md); bsd_obligation_grid",
+   "provenance": "theoretical",
+   "blocked_by": [
+    "theoretical boundary: BSD open in general; rank equality for analytic rank >= 2 open; no certified non-vanishing in this auto run; no #Sha claim"
+   ],
+   "derivedFrom": null,
+   "note": "machine_bounded cells here never lift a general cell (R5)."
+  }
+ ],
+ "refusals": [
+  {
+   "rule": "R1_singular_refusal",
+   "fired": false,
+   "detail": "non-singular input y^2 = x^3 + (-16)x + (1): pipeline proceeded"
+  },
+  {
+   "rule": "R2_floating_L_never_PROVED",
+   "fired": true,
+   "detail": "no PROVED assigned to a cell whose evidence includes a floating-point L-value: auto.analytic_rank and auto.leading_coefficient are NUMERICAL, blocked by the missing certified (Arb) non-vanishing receipts"
+  },
+  {
+   "rule": "R3_sha_claim_refused",
+   "fired": true,
+   "detail": "no #Sha cardinality or prediction cell emitted; sha_3 is UNMODELED, sha_finiteness UNMODELED/OPEN; Sha[2] = 0 (s = 0) is a vanishing claim, not an order claim"
+  },
+  {
+   "rule": "R4_saturation_bound_pinned_100",
+   "fired": false,
+   "boundUsed": 100,
+   "detail": "ellsaturation(E,L,100) index 1 (regulator ratio 1.0000000000000000000000000000000000000000000000000000000000000000000000000000000 to 80 digits); PROVED allowed; bound pinned -- any other bound would have refused PROVED (R4)"
+  },
+  {
+   "rule": "R5_machine_bounded_never_lifts_general",
+   "fired": false,
+   "detail": "every cell sits in stratum 'single curve (auto)'; validated: no machine_bounded cell in a general stratum"
+  },
+  {
+   "rule": "R6_bsd_stays_open",
+   "fired": false,
+   "detail": "auto.bsd = OPEN; this receipt establishes nothing about BSD"
+  },
+  {
+   "rule": "R7_gp_call_failures",
+   "fired": false,
+   "detail": "all gp stages exited 0 within the 300 s timeout"
+  }
+ ],
+ "exitCodePolicy": {
+  "0": "receipt built, validation clean",
+  "1": "validation errors",
+  "2": "refused: singular input (or argparse usage error)",
+  "3": "gp binary missing"
+ },
+ "note": "BSD-model auto pipeline receipt. Machine-bounded cells are bound to this curve, this PARI/GP version and this script; they never lift a general cell. BSD remains OPEN. No #Sha claim. Floating-point L-values are NUMERICAL, never PROVED.",
+ "validation": [],
+ "digest": "ebf8319b6cbab49c8c2fe480181c0779904b349161b39b0c3c1dd11c43dd7da2"
+}

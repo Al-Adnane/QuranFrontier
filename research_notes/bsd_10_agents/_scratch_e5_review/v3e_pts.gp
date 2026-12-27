@@ -1,0 +1,10 @@
+default(parisizemax,1000000000);
+E=ellinit([-7,0,7,0,0]);
+print("== affine points on singular reduction (cubic y^2-7xy+7y-x^3) ==");
+for(p=[2,3,7,19], n=0; for(x=0,p-1, for(y=0,p-1, if((y^2-7*x*y+7*y-x^3)%p==0, n++))); print("p=",p," affine pts=",n," ellap=",ellap(E,p)));
+print("== non-cube y-values among affine points with y!=0 (p=7,19) ==");
+for(p=[7,19], bad=[]; for(x=0,p-1, for(y=1,p-1, if((y^2-7*x*y+7*y-x^3)%p==0, if(y^((p-1)/3)%p!=1, bad=concat(bad,[x,y]))))); print("p=",p," non-cube-y points: ",bad));
+print("== singular point checks ==");
+print("p=19: F(3,7)=", (7^2-7*3*7+7*7-27)%19, " fx=",(-7*7-3*9)%19, " fy=", (2*7-7*3+7)%19);
+print("p=2: F(1,1)=", (1-7*1*1+7*1-1)%2, " fx=",(-7*1-3*1)%2, " fy=", (2*1-7*1+7)%2);
+print("7 cube in F_19*:", 7^6%19==1);

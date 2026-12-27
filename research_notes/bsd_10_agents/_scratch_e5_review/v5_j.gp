@@ -1,0 +1,16 @@
+default(parisizemax,1000000000);
+E=ellinit([-7,0,7,0,0]);
+Ep=ellinit([-7,0,7,245,2058]);
+E2=ellinit([0,0,0,8183/48,1128421/864]);
+print("j(E5)  = ",E[13]);
+print("j(E')  = ",Ep[13]);
+print("j(E2)  = ",E2[13]);
+print("j(E')==j(E2): ", Ep[13]==E2[13]);
+print("c4(E')=",Ep[10]," c4(E2)=",E2[10]," c6(E')=",Ep[11]," c6(E2)=",E2[11]);
+print("disc(E')=",Ep[12]," disc(E2)=",E2[12]);
+print("global root number W(E)=",ellrootno(E));
+print("local root numbers: w2=",ellrootno(E,2,1)," w3=",ellrootno(E,3,1)," w7=",ellrootno(E,7,1)," w19=",ellrootno(E,19,1));
+print("real cubic D=4x^3+49x^2-98x+49 roots:");
+print(polroots(4*x^3+49*x^2-98*x+49));
+print("D(-15)=",4*(-15)^3+49*225-98*(-15)+49," D(-9)=",4*(-729)+49*81+882+49," D(0)=",49," D(1)=",4+49-98+49);
+print("isogeny degree check: Ellrank of E' via iso already done; T order:", ellointersectionnum);

@@ -1,0 +1,22 @@
+{
+  "task": "H1",
+  "curve": "y^2 = x^3 + 14x + 1",
+  "A": 14,
+  "B": 1,
+  "N": 88024,
+  "r": "0.3",
+  "R": "0.95",
+  "N_nodes": 260,
+  "prec_bits": 288,
+  "tail_target_exp": 72,
+  "gamma_bound_method": "rgamma: Arb rigorous enclosure of |1/Gamma| (acb.rgamma, entire) over each grid cell of the box [0.05,1.95]x[-0.95,0.95] (cell size 0.02, cells whose enclosure is not finite are quartered and retried, depth 8); m_G = 1/(sup over cells of the upper endpoint of |1/Gamma|), no float factor, no 0.99 factor. This is the only lower bound on |Gamma| used for m_G, the tail and the ball.",
+  "cover": "box [0.05,1.95]x[-0.95,0.95], cell size 0.02 (9025 cells), contains the closed disk |z-1|<=0.95",
+  "method_name": "H1 rgamma cover (captured-log rerun of curve 2)",
+  "disk_for_M_R_and_G": "closed disk |z-1|<=R; box [0.05,1.95]x[-0.95,0.95] contains it",
+  "M_R_method": "unchanged from G4: M_R = (sum_n |a_n| sup_sigma[(cn)^-sigma Gamma(sigma,cn) + (cn)^(sigma-2) Gamma(2-sigma,cn)] + T_Lambda) / m_G",
+  "M_rule": "M is not set by hand. Smallest M with T(M)/m_G < 10^-72, where T(M) = (8/c) e^{-c(M+1)} / (1-e^{-c}), c = 2 pi / sqrt(N), m_G = (1/U) N^{0.025} (2 pi)^{-1.95}, U = sup over cells of the rgamma upper endpoint of |1/Gamma|. Unchanged from G4.",
+  "pass_criteria": "ball excludes zero AND overlaps G4 ball (research/cqrf/problems/millennium/evidence/certified_lderiv/g4/receipt_curve2_N88024.json); PARI lfun value contained in ball; coefficient checks pass",
+  "argv": "2",
+  "deviation_from_h1_curve0": "only curve parameters (A, B, N), labels, paths and argv guard (index 2 instead of 0); numerical parameters identical",
+  "no_parameter_change_after_run": true
+}

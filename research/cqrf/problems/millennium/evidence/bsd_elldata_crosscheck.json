@@ -1,0 +1,159 @@
+{
+ "schemaVersion": "BSD-ELLDATA-XCHECK-1.0",
+ "generatedAt": "2026-12-26T23:59:16.337361+00:00",
+ "scope": {
+  "family": "y^2 = x^3 + a x + b, a,b in [-10,10], non-singular",
+  "radius": 10,
+  "whatThisIs": "cross-check of the BSD instrument against local Cremona elldata",
+  "doesNotEstablish": [
+   "BSD",
+   "any proof of Sha order or rank equality"
+  ]
+ },
+ "tooling": {
+  "gpBinary": "/opt/homebrew/bin/gp",
+  "gpVersion": "2.19.1",
+  "elldataPath": "/opt/homebrew/Cellar/pari-elldata/20210301/share/pari/elldata",
+  "elldataGzFileCount": 500
+ },
+ "coverage": {
+  "radius": 10,
+  "pairs_in_family": 438,
+  "matched_in_table": 438,
+  "unmatched_in_table": 0,
+  "all_family_curves_found": true,
+  "min_conductor": 32,
+  "max_conductor": 107200,
+  "note": "Every R=10 family pair is checked; coverage is limited to the local elldata 20210301 database, which contains all 438 curves."
+ },
+ "tableFieldAvailability": {
+  "exposed_by_elldata": [
+   "name",
+   "minimal_model [a1,a2,a3,a4,a6]",
+   "mw_free_basis G"
+  ],
+  "derivable_from_record": [
+   "conductor (from name and from minimal model)",
+   "rank (= number of generators in G)"
+  ],
+  "not_exposed_by_elldata": [
+   "torsion_order",
+   "tamagawa_product",
+   "sha_order"
+  ],
+  "help": "PARI/GP 2.19.1 ?ellsearch: [N, [a1,a2,a3,a4,a6], G]; ?ellidentify: [[N, M, G], C]; G is a Z-basis of the free part of E(Q)."
+ },
+ "comparisonBasis": {
+  "conductor": "script ellglobalred(E)[1] vs conductor from table name and ellglobalred(M)[1]",
+  "rank": "script ellrank(E)[1] vs number of generators in table G",
+  "torsion": "script elltors(E)[1] vs PARI elltors on the table's minimal model M (elldata does not record torsion)",
+  "tamagawa_product": "script ellglobalred(E)[3] vs PARI ellglobalred on the table's minimal model M[3] (elldata does not record Tamagawa product)",
+  "sha_order": "not compared: compact elldata records no Sha order"
+ },
+ "counts": {
+  "curves_in_family": 438,
+  "matched_in_table": 438,
+  "matched_by_conductor": 438,
+  "unmatched_in_table": 0,
+  "conductor_matches": 438,
+  "conductor_mismatches": 0,
+  "rank_matches": 438,
+  "rank_mismatches": 0,
+  "torsion_matches": 438,
+  "torsion_mismatches": 0,
+  "tamagawa_matches": 438,
+  "tamagawa_mismatches": 0,
+  "sha_order_records_in_table": 0
+ },
+ "mismatches": [],
+ "unmatched": [],
+ "specialCurves": {
+  "571b1": {
+   "table_record": {
+    "name": "571b1",
+    "minimal_model_raw": "[0, 1, 1, -4, 2]",
+    "minimal_model": [
+     0,
+     1,
+     1,
+     -4,
+     2
+    ],
+    "mw_free_basis_raw": "[[1, 0], [0, 1]]",
+    "mw_free_basis": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "conductor_from_name": 571,
+    "rank_from_generator_count": 2,
+    "absent_fields": [
+     "torsion_order",
+     "tamagawa_product",
+     "sha_order"
+    ]
+   },
+   "derived_from_table_model": {
+    "basis": "PARI computations on the table's minimal model equation; not recorded by elldata",
+    "conductor": 571,
+    "torsion_order": 1,
+    "tamagawa_product": 1,
+    "rank_lower": 2,
+    "rank_upper": 2,
+    "torsion_raw": "[1, [], []]",
+    "globalred_raw": "[571, [1, 0, 0, 0], 1, Mat([571, 1]), [[1, 5, 0, 1]]]"
+   },
+   "note": "The plan says Sha = 4 for 571b1. The local Cremona elldata record for 571b1 records only name, minimal model [0,1,1,-4,2] and the free-part basis G = [[1,0],[0,1]]: rank 2, and no Sha order, torsion order or Tamagawa product. The Sha = 4 claim is therefore not present in the table and cannot be confirmed from elldata; torsion 1 and Tamagawa product 1 appear under derived_from_table_model only because PARI computes them from the table model."
+  },
+  "389a1": {
+   "table_record": {
+    "name": "389a1",
+    "minimal_model_raw": "[0, 1, 1, -2, 0]",
+    "minimal_model": [
+     0,
+     1,
+     1,
+     -2,
+     0
+    ],
+    "mw_free_basis_raw": "[[0, 0], [1, 0]]",
+    "mw_free_basis": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "conductor_from_name": 389,
+    "rank_from_generator_count": 2,
+    "absent_fields": [
+     "torsion_order",
+     "tamagawa_product",
+     "sha_order"
+    ]
+   },
+   "derived_from_table_model": {
+    "basis": "PARI computations on the table's minimal model equation; not recorded by elldata",
+    "conductor": 389,
+    "torsion_order": 1,
+    "tamagawa_product": 1,
+    "rank_lower": 2,
+    "rank_upper": 2,
+    "torsion_raw": "[1, [], []]",
+    "globalred_raw": "[389, [1, 0, 0, 0], 1, Mat([389, 1]), [[1, 5, 0, 1]]]"
+   },
+   "note": "Known index-3 regulator example (bsd_leading_coefficient docstring: ellrank points generate an index-3 sublattice). The table gives rank 2 with free-part generators [[0,0],[1,0]]. Torsion is not recorded by elldata; PARI's elltors on the table model gives order 1, and ellglobalred gives conductor 389 and Tamagawa product 1. Those derived values are labelled separately from the table record."
+  }
+ },
+ "note": "This checks the computational instrument against a third-party table (local Cremona elldata shipped with PARI/GP 2.19.1). It does not establish BSD, does not prove rank equality, and does not compute Sha. Torsion and Tamagawa product are not recorded in elldata; they are compared against PARI values computed from the table's minimal model, not read from a table column.",
+ "validation": [],
+ "digest": "a859b61a6b230a942f836b41629b78594e122025e01d88e84000364c689abda3"
+}

@@ -1,0 +1,119 @@
+{
+  "task": "H1",
+  "gate": "H1 (rigorous |Gamma| bound replacing G4's 0.99 float factor)",
+  "curve": "y^2 = x^3 - 13x + 4",
+  "A": -13,
+  "B": 4,
+  "conductor": 66848,
+  "root_number_pari": -1,
+  "script": "research/cqrf/problems/millennium/evidence/certified_lderiv/h1_rgamma_captured/curve1_N66848/h1_gamma_rigorous.py",
+  "script_sha256": "5026d5ff0deec00a0057d72efbf77ffd345789216e685b498792dd5ff08d2b39",
+  "params_file": "research/cqrf/problems/millennium/evidence/certified_lderiv/h1_rgamma_captured/curve1_N66848/h1_params.json",
+  "params_file_sha256": "40cf39de2389e77b64af7fdfc43292afebfa7edc84f1264844abd71b389a5e92",
+  "exit_code": 0,
+  "exit_code_note": "value returned by the script's main(); the process exit status is in the run log",
+  "library_versions": {
+    "python": "3.14.8",
+    "python_flint": "0.9.0",
+    "pari": "[2, 19, 1]"
+  },
+  "parameters": {
+    "r": "0.3",
+    "R": "0.95",
+    "N_nodes": 260,
+    "prec_bits": 288,
+    "tail_target_exp": 72,
+    "disk_for_M_R_and_G": "closed disk |z-1|<=R; box [0.05,1.95]x[-0.95,0.95] (cell size 0.02) covers it; |1/Gamma| enclosed per cell with acb.rgamma (rigorous, no 0.99 factor)",
+    "M_R_method": "M_R = (sum_n |a_n| sup_sigma[(cn)^-sigma Gamma(sigma,cn) + (cn)^(sigma-2) Gamma(2-sigma,cn)] + T_Lambda) / m_G",
+    "M_rule": "smallest M with (8/c) e^{-c(M+1)} / (1-e^{-c}) / m_G < 10^-tail_target_exp",
+    "M": 7379,
+    "params_file_pre_run": {
+      "task": "H1 rgamma rerun, captured log",
+      "curve": "y^2 = x^3 - 13x + 4",
+      "idx": 1,
+      "A": -13,
+      "B": 4,
+      "N": 66848,
+      "r": "0.3",
+      "R": "0.95",
+      "N_nodes": 260,
+      "prec_bits": 288,
+      "tail_target_exp": 72,
+      "cover": "box [0.05,1.95] x [-0.95,0.95], cell size 0.02 (K=95 cells per axis, 9025 cells), closed disk |z-1|<=0.95 lies inside",
+      "method": "rgamma: rigorous Arb enclosure of |1/Gamma| via acb.rgamma (entire) on each cell; sup over cells = U; m_G = (1/U) * N^0.025 * (2pi)^(-1.95); no 0.99 factor; no quartering expected (quartering count recorded)",
+      "M_rule": "M = smallest integer M (starting at 100) with T(M)/m_G < 10^-72, T(M) = (8/c) e^{-c(M+1)} / (1 - e^{-c}), c = 2pi/sqrt(N). M is not set by hand.",
+      "origin": "copied from h1/curve0_N65428/h1_gamma_rigorous.py; changes limited to curve parameters, labels, paths, argv guard (0 -> 1), and receipt output name (script_receipt.json); see diff_vs_original.txt",
+      "G4_ball_source": "research/cqrf/problems/millennium/evidence/certified_lderiv/g4/receipt_curve1_N66848.json",
+      "run_command": "python3.14 h1_gamma_rigorous.py 1 > curve1_rgamma_captured.log 2>&1; echo EXIT=$? >> curve1_rgamma_captured.log"
+    }
+  },
+  "gamma_bound": {
+    "method": "rigorous Arb enclosure of |1/Gamma| (acb.rgamma, entire) on each cell of the grid covering box [0.05,1.95]x[-0.95,0.95], cell size 0.02, union of cell upper bounds; m_G = 1/sup|1/Gamma|; no 0.99 factor; cells with non-finite enclosure quartered (depth 8)",
+    "sup_abs_inv_gamma_upper": "[2.0677513531535898939450987136201144933074950400895715171152325694662120725354572319488 +/- 2.91e-87]",
+    "inf_abs_gamma_lower": "[0.48361714210698973457944375637117173632031714154391810530529511993045302762700653619310 +/- 5.25e-87]",
+    "cells": 9025,
+    "quarterings": 0,
+    "m_G_lower": "[0.01772875153296564199044417831242214979671120027401311743926025666717218974565135468099 +/- 3.19e-87]"
+  },
+  "convention": "raw L'''(E,1) (not divided by 3!); PARI lfun(L,1,3) is the raw third derivative",
+  "coefficient_checks": {
+    "n_checked": 7379,
+    "mismatches_vs_pari_ellan": 0,
+    "d_n_sqrt_n_violations": 0,
+    "hasse_violations_good_and_bad_primes": 0,
+    "bad_primes_from_pari": [
+      2,
+      2089
+    ]
+  },
+  "G1_afe_vs_pari_lfun": [
+    {
+      "s": "lfun_s1",
+      "afe_ball_real": "[-0.023720591428444075057269242620710245751669255630052262497663546661471870898 +/- 5.31e-76]",
+      "afe_ball_imag": "[0.357575511713259948035795328540399953199291333747849433344499850646950503086 +/- 2.06e-76]",
+      "pari_real": "[-0.023720591428444075057269242620710245751669255630052262497663546661471870898336801961486 +/- 1.65e-88]",
+      "pari_imag": "[0.35757551171325994803579532854039995319929133374784943334449985064695050308598792468944 +/- 1.65e-87]",
+      "ball_contains_pari": true,
+      "abs_diff_upper": "[2.7416136070875552764912086513753073883433583261934773352183900681980485256930056144813e-76 +/- 4.29e-162]"
+    },
+    {
+      "s": "lfun_s2",
+      "afe_ball_real": "[-13.25155569981859967797203926843365014094557590422835470823153952777496869933 +/- 7.77e-75]",
+      "afe_ball_imag": "[8.46491499336835506262892408339372586322940244461077070177861329873903705399 +/- 7.97e-75]",
+      "pari_real": "[-13.251555699818599677972039268433650140945575904228354708231539527774968699325227536738 +/- 3.08e-85]",
+      "pari_imag": "[8.4649149933683550626289240833937258632294024446107707017786132987390370539949748032519 +/- 2.69e-86]",
+      "ball_contains_pari": true,
+      "abs_diff_upper": "[4.2311188373297297186103993435346454448022922614420899835477783050225602990931231136000e-75 +/- 3.28e-161]"
+    }
+  ],
+  "G1_pass": true,
+  "M_R_box_bound": "[473889991670.95051819511501759957473961143093811740740721566922540011672464160225335 +/- 5.40e-72]",
+  "aliasing_q": "[6.97250528320650223676667180308000955960823350615770293803743973843185034474294791045e-131 +/- 9.67e-215]",
+  "aliasing_bound": "[2.3123140776796998949176856131570860815514693928558236592947243066589996675994916194e-118 +/- 4.94e-201]",
+  "tail_T_L_upper": "[9.9855094865048071527947597560853773200955127673545388016824727759170268153647470917712e-73 +/- 1.63e-159]",
+  "ball": {
+    "real_part_lower": "[46.595827025034489317849361218013423018965618219997979177651035017492422609014379890567 +/- 4.67e-85]",
+    "real_part_upper": "[46.595827025034489317849361218013423018965618219997979177651035017492422609406754467349 +/- 2.41e-85]",
+    "midpoint": "[46.595827025034489317849361218013423018965618219997979177651035017492422609210567178958 +/- 1.14e-85]",
+    "radius": "[1.9618728839135332469472171879324203922629570108417353355457515890509330869797640138629e-73 +/- 2.12e-159]",
+    "as_ball": "[46.595827025034489317849361218013423018965618219997979177651035017492422609 +/- 4.07e-73]"
+  },
+  "ball_excludes_zero": true,
+  "g4_ball": {
+    "source": "research/cqrf/problems/millennium/evidence/certified_lderiv/g4/receipt_curve1_N66848.json",
+    "midpoint": "[46.595827025034489317849361218013423018965618219997979177651035017492422609000000000000 +/- 3.64e-86]",
+    "radius": "[3.4700000000000000000000000000000000000000000000000000000000000000000000000000000000000e-73 +/- 8.92e-160]",
+    "lower_endpoint": "[46.595827025034489317849361218013423018965618219997979177651035017492422608652999997761 +/- 3.69e-86]",
+    "upper_endpoint": "[46.595827025034489317849361218013423018965618219997979177651035017492422609347000002239 +/- 5.9e-88]",
+    "g4_ball_excludes_zero": true
+  },
+  "overlap_with_g4": true,
+  "pari_cross_check": {
+    "lfun_1_3": "[46.595827025034489317849361218013423018965618219997979177651035017492422609210567163379 +/- 4.67e-85]",
+    "ball_contains_pari": true,
+    "pari_raw": "46.5958270250344893178493612180134230189656182199979791776510350174924226092105671633785591897811423791199367269091959338"
+  },
+  "h1_outcome": "H1_PASS",
+  "CERTIFIED_NONVANISHING": "not emitted by H1; the owner decides after reading the receipts",
+  "wall_seconds": 880.3
+}

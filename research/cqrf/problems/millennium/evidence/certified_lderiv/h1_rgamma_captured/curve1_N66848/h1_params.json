@@ -1,0 +1,19 @@
+{
+  "task": "H1 rgamma rerun, captured log",
+  "curve": "y^2 = x^3 - 13x + 4",
+  "idx": 1,
+  "A": -13,
+  "B": 4,
+  "N": 66848,
+  "r": "0.3",
+  "R": "0.95",
+  "N_nodes": 260,
+  "prec_bits": 288,
+  "tail_target_exp": 72,
+  "cover": "box [0.05,1.95] x [-0.95,0.95], cell size 0.02 (K=95 cells per axis, 9025 cells), closed disk |z-1|<=0.95 lies inside",
+  "method": "rgamma: rigorous Arb enclosure of |1/Gamma| via acb.rgamma (entire) on each cell; sup over cells = U; m_G = (1/U) * N^0.025 * (2pi)^(-1.95); no 0.99 factor; no quartering expected (quartering count recorded)",
+  "M_rule": "M = smallest integer M (starting at 100) with T(M)/m_G < 10^-72, T(M) = (8/c) e^{-c(M+1)} / (1 - e^{-c}), c = 2pi/sqrt(N). M is not set by hand.",
+  "origin": "copied from h1/curve0_N65428/h1_gamma_rigorous.py; changes limited to curve parameters, labels, paths, argv guard (0 -> 1), and receipt output name (script_receipt.json); see diff_vs_original.txt",
+  "G4_ball_source": "research/cqrf/problems/millennium/evidence/certified_lderiv/g4/receipt_curve1_N66848.json",
+  "run_command": "python3.14 h1_gamma_rigorous.py 1 > curve1_rgamma_captured.log 2>&1; echo EXIT=$? >> curve1_rgamma_captured.log"
+}

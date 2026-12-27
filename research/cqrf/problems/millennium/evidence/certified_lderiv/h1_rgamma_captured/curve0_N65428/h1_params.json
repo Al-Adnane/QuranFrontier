@@ -1,0 +1,22 @@
+{
+  "task": "H1",
+  "curve": "y^2 = x^3 - 16x + 1",
+  "A": -16,
+  "B": 1,
+  "N": 65428,
+  "r": "0.3",
+  "R": "0.95",
+  "N_nodes": 260,
+  "prec_bits": 288,
+  "tail_target_exp": 72,
+  "method_name": "rgamma_cover_rigorous_|1/Gamma|",
+  "gamma_bound_method": "Arb rigorous enclosure of |1/Gamma| via acb.rgamma (entire) on each cell of the cover of the box [0.05,1.95]x[-0.95,0.95], cell size 0.02 (9025 cells); cells whose enclosure is not finite are quartered and retried (depth 8); m_G = 1/(sup over cells of the upper endpoint of |1/Gamma|); no float factor, no 0.99 factor, no quartering of the cover as a whole",
+  "cover": "box [0.05,1.95]x[-0.95,0.95], cell size h=0.02, K=95 cells per axis, contains closed disk |z-1|<=0.95",
+  "M_rule": "M is not set by hand: M = smallest integer M (starting at 100) with T(M)/m_G < 10^-72, where T(M) = (8/c) e^{-c(M+1)} / (1-e^{-c}), c = 2*pi/sqrt(N), and m_G from the rgamma cover",
+  "disk_for_M_R_and_G": "closed disk |z-1|<=R; box [0.05,1.95]x[-0.95,0.95] contains it",
+  "M_R_method": "unchanged from G4: M_R = (sum_n |a_n| sup_sigma[(cn)^-sigma Gamma(sigma,cn) + (cn)^(sigma-2) Gamma(2-sigma,cn)] + T_Lambda) / m_G",
+  "pass_criteria": "ball excludes zero AND overlaps G4 ball (research/cqrf/problems/millennium/evidence/certified_lderiv/g4/receipt_curve0_N65428.json); PARI lfun(L,1,3) contained in ball",
+  "argv_convention": "python3.14 h1_gamma_rigorous.py 0",
+  "run_protocol": "run once as a script from inside this folder, stdout/stderr captured to curve0_rgamma_captured.log, EXIT line appended by the shell; no rerun on failure",
+  "no_parameter_change_after_run": true
+}

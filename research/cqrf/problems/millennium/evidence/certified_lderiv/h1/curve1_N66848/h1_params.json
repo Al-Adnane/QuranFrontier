@@ -1,0 +1,18 @@
+{
+  "gate": "H1",
+  "curve": {"A": -13, "B": 4, "N": 66848, "label": "y^2 = x^3 - 13x + 4"},
+  "r": "0.3",
+  "R": "0.95",
+  "N_nodes": 260,
+  "prec_bits": 288,
+  "tail_target_exp": 72,
+  "gamma_bound_method": "RIGOROUS (replaces G4 0.99 float factor): 1/Gamma is entire (Arb acb.rgamma). Box [0.05,1.95]x[-0.95,0.95] (contains closed disk |z-1|<=0.95) covered by cells of size 0.02 (95x95 acb balls). For each cell, abs_upper of rgamma(cell) is an upper bound of |1/Gamma| on that cell; sup_upper = max over cells of its upper endpoint. Then |Gamma| >= 1/sup_upper on the box. Cells whose Arb enclosure is non-finite are quartered and retried (max depth 8); quartering count recorded.",
+  "box": "[0.05,1.95] x [-0.95,0.95]",
+  "cell_size": "0.02",
+  "quarter_max_depth": 8,
+  "m_G_formula": "m_G = (1 / sup_upper) * N^{0.025} * (2 pi)^{-1.95}; valid because |G(s)| = N^{sigma/2}(2pi)^{-sigma}|Gamma(s)| and sigma in [0.05,1.95], N>1, 2pi>1",
+  "M_R_method": "M_R = (sum_n |a_n| sup_sigma[(cn)^-sigma Gamma(sigma,cn) + (cn)^(sigma-2) Gamma(2-sigma,cn)] + T_Lambda) / m_G",
+  "M_rule": "smallest M with (8/c) e^{-c(M+1)} / (1-e^{-c}) / m_G < 10^-tail_target_exp",
+  "G4_ball_reference": "46.595827025034489317849361218013423018965618219997979177651035017492338 +/- 4.222041e-64 (agent1 receipt); G4 receipt ball mid 46.595827025034489317849361218013423018965618219997979177651035017492422609 +/- 1.3625769796762807e-73",
+  "pre_registered": "parameters fixed before first run; no tuning after a run"
+}

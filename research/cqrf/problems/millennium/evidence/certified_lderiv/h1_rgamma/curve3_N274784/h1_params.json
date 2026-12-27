@@ -1,0 +1,20 @@
+{
+  "task": "H1",
+  "variant": "rgamma cover (acb.rgamma per cell), replaces the acb(1)/acb.gamma() cell bound of the primary curve-3 run",
+  "curve": "y^2 = x^3 + 19x + 16",
+  "A": 19,
+  "B": 16,
+  "N": 274784,
+  "r": "0.3",
+  "R": "0.95",
+  "N_nodes": 260,
+  "prec_bits": 288,
+  "tail_target_exp": 72,
+  "gamma_bound_method": "acb.rgamma per cell: Arb enclosure of |1/Gamma| (acb.rgamma, entire) over each cell of the grid covering box [0.05,1.95]x[-0.95,0.95] (cell size 0.02; cells whose enclosure is not finite are quartered, depth 8); m_G = 1/(sup over cells of the upper endpoint of |1/Gamma|); no float factor, no 0.99 factor",
+  "disk_for_M_R_and_G": "closed disk |z-1|<=R; box [0.05,1.95]x[-0.95,0.95] contains it",
+  "M_R_method": "unchanged from G4: M_R = (sum_n |a_n| sup_sigma[(cn)^-sigma Gamma(sigma,cn) + (cn)^(sigma-2) Gamma(2-sigma,cn)] + T_Lambda) / m_G",
+  "M_rule": "smallest M with (8/c) e^{-c(M+1)} / (1-e^{-c}) / m_G < 10^-tail_target_exp, with c = 2pi/sqrt(N)",
+  "pass_criteria": "ball excludes zero AND overlaps G4 ball (research/cqrf/problems/millennium/evidence/certified_lderiv/g4/receipt_curve3_N274784.json)",
+  "M_fixed_by_hand": false,
+  "no_parameter_change_after_run": true
+}

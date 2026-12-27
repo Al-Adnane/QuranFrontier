@@ -1,0 +1,62 @@
+--- /Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/certified_lderiv/h1/curve0_N65428/h1_gamma_rigorous.py	2026-12-27 02:14:58
++++ /Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/certified_lderiv/h1_rgamma_captured/curve1_N66848/h1_gamma_rigorous.py	2026-12-27 04:28:27
+@@ -9,7 +9,7 @@
+        and m_G = 1 / sup|1/Gamma|.  No float arithmetic, no 0.99 factor.
+ A cell whose rgamma enclosure is not finite is quartered and retried (quartering count recorded).
+ 
+-Usage:  python3.14 h1_gamma_rigorous.py 0
++Usage:  python3.14 h1_gamma_rigorous.py 1
+ """
+ import sys
+ import os
+@@ -26,7 +26,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ ROOT = "/Users/mac/Desktop/QuranFrontier"
+ EVID = ROOT + "/research/cqrf/problems/millennium/evidence/certified_lderiv"
+-OUT = EVID + "/h1/curve0_N65428"
++OUT = EVID + "/h1_rgamma_captured/curve1_N66848"
+ GP = "/opt/homebrew/bin/gp"
+ 
+ # ---- parameters: identical to G4 (r, R, N_nodes, prec, tail). Loaded from the params file and checked. ----
+@@ -41,10 +41,10 @@
+     "M_rule": "smallest M with (8/c) e^{-c(M+1)} / (1-e^{-c}) / m_G < 10^-tail_target_exp",
+ }
+ 
+-CURVE = {"idx": 0, "A": -16, "B": 1, "N": 65428, "agent1": "receipt_curve0_N65428.json"}
+-G4_RECEIPT = EVID + "/g4/receipt_curve0_N65428.json"
++CURVE = {"idx": 1, "A": -13, "B": 4, "N": 66848, "agent1": "receipt_curve1_N66848.json"}
++G4_RECEIPT = EVID + "/g4/receipt_curve1_N66848.json"
+ PARAMS_FILE = OUT + "/h1_params.json"
+-RECEIPT_FILE = OUT + "/receipt.json"
++RECEIPT_FILE = OUT + "/script_receipt.json"  # changed: receipt.json is written by hand from the captured log EXIT line
+ 
+ 
+ def sha256_file(path):
+@@ -440,9 +440,9 @@
+         "B": B,
+         "conductor": N,
+         "root_number_pari": eps,
+-        "script": "research/cqrf/problems/millennium/evidence/certified_lderiv/h1/curve0_N65428/h1_gamma_rigorous.py",
++        "script": "research/cqrf/problems/millennium/evidence/certified_lderiv/h1_rgamma_captured/curve1_N66848/h1_gamma_rigorous.py",
+         "script_sha256": sha256_file(os.path.abspath(__file__)),
+-        "params_file": "research/cqrf/problems/millennium/evidence/certified_lderiv/h1/curve0_N65428/h1_params.json",
++        "params_file": "research/cqrf/problems/millennium/evidence/certified_lderiv/h1_rgamma_captured/curve1_N66848/h1_params.json",
+         "params_file_sha256": sha256_file(PARAMS_FILE),
+         "exit_code": 0,
+         "exit_code_note": "value returned by the script's main(); the process exit status is in the run log",
+@@ -484,7 +484,7 @@
+         },
+         "ball_excludes_zero": mine_excl,
+         "g4_ball": {
+-            "source": "research/cqrf/problems/millennium/evidence/certified_lderiv/g4/receipt_curve0_N65428.json",
++            "source": "research/cqrf/problems/millennium/evidence/certified_lderiv/g4/receipt_curve1_N66848.json",
+             "midpoint": str(g4_mid),
+             "radius": str(g4_rad),
+             "lower_endpoint": str(g4_ball_arb.mid() - g4_ball_arb.rad()),
+@@ -512,5 +512,5 @@
+     if len(sys.argv) == 2 and sys.argv[1] == "--selftest":
+         selftest()
+         sys.exit(0)
+-    assert len(sys.argv) == 2 and sys.argv[1] == "0", "usage: h1_gamma_rigorous.py 0"
++    assert len(sys.argv) == 2 and sys.argv[1] == "1", "usage: h1_gamma_rigorous.py 1"
+     sys.exit(main())

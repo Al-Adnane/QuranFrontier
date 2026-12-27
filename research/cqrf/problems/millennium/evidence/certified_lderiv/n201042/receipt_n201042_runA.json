@@ -1,0 +1,131 @@
+{
+  "task": "certify L'''(E,1) != 0 for N=201042 (G4/H1-style)",
+  "run": "A",
+  "run_label": "H1-style primary certification (comparable with cycle-1 h1/g4 receipts)",
+  "curve": "y^2 + x*y = x^3 - x^2 - 3516x + 81116, a-invariants [1,-1,0,-3516,81116]",
+  "a_invariants": [
+    1,
+    -1,
+    0,
+    -3516,
+    81116
+  ],
+  "conductor": 201042,
+  "conductor_factorization": "2 * 3^4 * 17 * 73 (PARI factor, verified)",
+  "root_number_pari": -1,
+  "grade": "machine_bounded",
+  "bsd_status": "OPEN",
+  "sha_claim": "none",
+  "script": "research/cqrf/problems/millennium/tooling/certify_n201042.py",
+  "script_sha256": "da03e6647a9484a78bbab4fb7df912aeb4a992ffd0895c72e1d54075930d637e",
+  "exit_code": 0,
+  "exit_code_note": "receipt written on the success path; process exits 0 after writing; a failure path writes outcome CERT_FAIL with the traceback and exits 1",
+  "library_versions": {
+    "python": "3.14.8",
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "pari": "[2, 19, 1]",
+    "pari_invocation": "/opt/homebrew/bin/gp -q, default(parisizemax,1000000000), timeout 300/call"
+  },
+  "parameters_fixed_before_run": {
+    "r": "0.3",
+    "R": "0.95",
+    "N_nodes": 260,
+    "prec_bits": 288,
+    "tail_target_exp": 72,
+    "gamma_grid_cell": "0.02",
+    "label": "H1-style primary certification (comparable with cycle-1 h1/g4 receipts)",
+    "M": 12874,
+    "gamma_box": "[0.05,1.95] x [-0.95,0.95] (closed box containing the disks |z-1|<=0.95 and |z-1|<=0.9)"
+  },
+  "gamma_bound": {
+    "method": "rigorous Arb enclosure of |1/Gamma| (acb.rgamma; 1/Gamma is entire) on each grid cell of the box, cell size per run; sup|1/Gamma| = union of cell upper endpoints; m_G = N^{0.025} (2pi)^{-1.95} / sup|1/Gamma|; no float factor, no 0.99 factor, no float fallback; non-finite cells quartered (depth 8, count recorded)",
+    "sup_abs_inv_gamma": "[2.0677513531535898939450987136201144933074950400895715171152325694662120725354572319488 +/- 2.91e-87]",
+    "inf_abs_gamma_lower": "[0.48361714210698973457944375637117173632031714154391810530529511993045302762700653619310 +/- 5.25e-87]",
+    "cells": 9025,
+    "quarterings": 0,
+    "m_G_lower": "[0.018223555463592830708958827698535467602683894589229288895333159000955120862993076810371 +/- 8.48e-88]",
+    "float_factor_used": false
+  },
+  "convention": "raw L'''(E,1) (not divided by 3!); PARI lfun(L,1,3) is the raw third derivative",
+  "coefficient_checks": {
+    "n_checked": 12874,
+    "mismatches_vs_pari_ellan": 0,
+    "d_n_sqrt_n_violations": 0,
+    "hasse_violations_good_primes": 0,
+    "bad_primes_from_pari": [
+      2,
+      3,
+      17,
+      73
+    ],
+    "good_primes_self_counted": 1528,
+    "own_count_method": "a_p = -sum_x chi((a1 x + a3)^2 + 4 f(x)) over F_p, own Legendre counts"
+  },
+  "G1_afe_vs_pari_lfun": [
+    {
+      "s": "lfun_s1",
+      "afe_ball_real": "[0.033400738415356093264308268831719300292160088570964161976331294701275222232 +/- 4.49e-76]",
+      "afe_ball_imag": "[0.413667496729680048437103052585168019760755712618538769091288360756400254612 +/- 4.52e-76]",
+      "pari_real": "[0.033400738415356093264308268831719300292160088570964161976331294701275222231643818983384 +/- 9.45e-89]",
+      "pari_imag": "[0.41366749672968004843710305258516801976075571261853876909128836075640025461235880037000 +/- 2.88e-87]",
+      "ball_contains_pari": true,
+      "abs_diff_upper": "[1.3079625582587684971510935578382173343464920722636156318838480913613543494231383935045e-76 +/- 3.60e-162]"
+    },
+    {
+      "s": "lfun_s2",
+      "afe_ball_real": "[-25.18738012531153817422562269261209902496092185786692376497937261618282619954 +/- 7.47e-75]",
+      "afe_ball_imag": "[-0.14974561638800797089575765176312100762537036657958470500445453630832151346 +/- 3.30e-75]",
+      "pari_real": "[-25.187380125311538174225622692612099024960921857866923764979372616182826199544987658238 +/- 3.58e-85]",
+      "pari_imag": "[-0.14974561638800797089575765176312100762537036657958470500445453630832151346081136901995 +/- 3.79e-87]",
+      "ball_contains_pari": true,
+      "abs_diff_upper": "[3.5071394526130485145591407970983786036133003286162202960909019165530061452053016820399e-75 +/- 3.84e-161]"
+    }
+  ],
+  "G1_pass": true,
+  "M_R_box_bound": "[817917408973.5953410165147318106222580580165344290009169576222395231794217551292122 +/- 5.25e-71]",
+  "M_R_method": "M_R = (sum_n |a_n| sup_sigma[(cn)^-sigma Gamma(sigma,cn) + (cn)^(sigma-2) Gamma(2-sigma,cn)] + T_Lambda) / m_G",
+  "aliasing_q": "[6.97250528320650223676667180308000955960823350615770293803743973843185034474294791045e-131 +/- 9.67e-215]",
+  "aliasing_bound": "[3.9909725303128504310379591255058525751626716989516890215054417409027517671862930836e-118 +/- 8.45e-201]",
+  "aliasing_formula": "6 * M_R * R^-3 * q/(1-q), q=(r/R)^N_nodes",
+  "tail_T_L_upper": "[9.9354596104009372439398410363091063701140652201834502172170740817548363604896209724430e-73 +/- 1.55e-159]",
+  "M_rule": "smallest M with (8/c) e^{-c(M+1)} / (1-e^{-c}) / m_G < 10^-tail_target_exp, c = 2pi/sqrt(N)",
+  "ball": {
+    "real_part_lower": "[64.758294996577757071122749816509950045783327778558356086293944164708722092056031403776 +/- 3.11e-86]",
+    "real_part_upper": "[64.758294996577757071122749816509950045783327778558356086293944164708722092304829347569 +/- 1.69e-85]",
+    "midpoint": "[64.758294996577757071122749816509950045783327778558356086293944164708722092180430375672 +/- 4.32e-85]",
+    "radius": "[1.2439897189640051931736458696545828849297076460477775863560343196440943295017516187880e-73 +/- 3.53e-160]",
+    "as_ball": "[64.758294996577757071122749816509950045783327778558356086293944164708722092 +/- 3.05e-73]",
+    "imag_part": "[+/- 1.25e-73]"
+  },
+  "ball_excludes_zero": true,
+  "pari_cross_check": {
+    "lfun_1_3": "[64.758294996577757071122749816509950045783327778558356086293944164708722092180430385220 +/- 2.54e-85]",
+    "ball_contains_pari": true,
+    "pari_raw": "64.7582949965777570711227498165099500457833277785583560862939441647087220921804303852197474173712977712334044288826262215"
+  },
+  "phase_times_seconds": {
+    "gamma_grid_s": 0.1,
+    "pari_data_s": 0.1,
+    "coeff_build_s": 10.0,
+    "g1_s": 16.0,
+    "mr_s": 1.7,
+    "trapezoid_s": 1976.3,
+    "total_s": 2004.2
+  },
+  "cert_outcome": "CERT_BALL_EXCLUDES_ZERO",
+  "pass_criteria_met": {
+    "coefficient_checks": true,
+    "G1": true,
+    "excludes_zero": true,
+    "pari_lfun_contained": true
+  },
+  "chain_context": [
+    "w = ellrootno(E) = -1 (exact, PARI): functional equation => analytic order at s=1 is odd.",
+    "Certified L'''(E,1) != 0 (Arb ball excludes zero): analytic order <= 3; with oddness, order in {1,3}.",
+    "Algebraic rank 3 (PARI ellrank, machine_bounded) + three independent points.",
+    "Gross-Zagier-Kolyvagin: analytic order 1 => algebraic rank 1; contrapositive with the previous line excludes order 1.",
+    "Hence analytic order = 3 = algebraic rank (grade machine_bounded). BSD remains OPEN; no #Sha claim."
+  ],
+  "wall_seconds": 2004.2
+}

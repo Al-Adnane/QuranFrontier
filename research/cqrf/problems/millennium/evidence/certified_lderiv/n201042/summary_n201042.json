@@ -1,0 +1,81 @@
+{
+  "task": "certified L'''(E,1) != 0 for E: y^2+xy = x^3-x^2-3516x+81116, N=201042",
+  "curve": "y^2 + x*y = x^3 - x^2 - 3516x + 81116, a-invariants [1,-1,0,-3516,81116]",
+  "a_invariants": [
+    1,
+    -1,
+    0,
+    -3516,
+    81116
+  ],
+  "conductor": 201042,
+  "root_number": -1,
+  "grade": "machine_bounded",
+  "bsd_status": "OPEN",
+  "sha_claim": "none",
+  "script": "research/cqrf/problems/millennium/tooling/certify_n201042.py",
+  "script_sha256": "da03e6647a9484a78bbab4fb7df912aeb4a992ffd0895c72e1d54075930d637e",
+  "receipts": {
+    "runA": "receipt_n201042_runA.json",
+    "runB": "receipt_n201042_runB.json"
+  },
+  "runA": {
+    "parameters": {
+      "r": "0.3",
+      "R": "0.95",
+      "N_nodes": 260,
+      "prec_bits": 288,
+      "tail_target_exp": 72,
+      "gamma_grid_cell": "0.02",
+      "label": "H1-style primary certification (comparable with cycle-1 h1/g4 receipts)",
+      "M": 12874,
+      "gamma_box": "[0.05,1.95] x [-0.95,0.95] (closed box containing the disks |z-1|<=0.95 and |z-1|<=0.9)"
+    },
+    "ball_as_ball": "[64.758294996577757071122749816509950045783327778558356086293944164708722092 +/- 3.05e-73]",
+    "excludes_zero": true,
+    "contains_pari_lfun_1_3": true,
+    "exit_code": 0,
+    "script_sha256": "da03e6647a9484a78bbab4fb7df912aeb4a992ffd0895c72e1d54075930d637e",
+    "wall_seconds": 2004.2
+  },
+  "runB": {
+    "parameters": {
+      "r": "0.25",
+      "R": "0.9",
+      "N_nodes": 200,
+      "prec_bits": 256,
+      "tail_target_exp": 70,
+      "gamma_grid_cell": "0.025",
+      "label": "G4-style independent reproduction at different r, R, N_nodes, precision, M",
+      "M": 12548,
+      "gamma_box": "[0.05,1.95] x [-0.95,0.95] (closed box containing the disks |z-1|<=0.95 and |z-1|<=0.9)"
+    },
+    "ball_as_ball": "[64.7582949965777570711227498165099500457833277785583560862939441647087221 +/- 2.70e-71]",
+    "excludes_zero": true,
+    "contains_pari_lfun_1_3": true,
+    "exit_code": 0,
+    "script_sha256": "da03e6647a9484a78bbab4fb7df912aeb4a992ffd0895c72e1d54075930d637e",
+    "wall_seconds": 1952.8
+  },
+  "cross_checks": {
+    "balls_overlap": true,
+    "overlap_margin": {
+      "centre_distance_upper": "0",
+      "radius_sum": "[6.13398223752377e-15 +/- 5.13e-31]"
+    },
+    "both_exclude_zero": true,
+    "both_contain_pari_lfun_1_3": true,
+    "pari_lfun_1_3": "[64.758294996577757071122749816509950045783327778558356086293944164708722092180430385220 +/- 2.54e-85]",
+    "same_pari_reference": true,
+    "independence_note": "run B differs from run A in r, R, N_nodes, precision, tail target, M and gamma grid cell (all fixed before the runs); both share the verified H1 rigorous |1/Gamma| box-bound machinery and the same coefficient pipeline, so the reproduction is parameter-independent, not implementation-independent"
+  },
+  "certified_statement": "L'''(E,1) != 0 with two certified Arb balls (machine_bounded grade), tail and aliasing bounds recorded in the run receipts; together with w=-1 and the Gross-Zagier-Kolyvagin argument this gives analytic order 3 = algebraic rank 3. BSD remains OPEN. No #Sha claim.",
+  "chain": [
+    "w = ellrootno(E) = -1 (exact, PARI): functional equation => analytic order at s=1 is odd.",
+    "Certified L'''(E,1) != 0 (Arb ball excludes zero): analytic order <= 3; with oddness, order in {1,3}.",
+    "Algebraic rank 3 (PARI ellrank, machine_bounded) + three independent points.",
+    "Gross-Zagier-Kolyvagin: analytic order 1 => algebraic rank 1; contrapositive with the previous line excludes order 1.",
+    "Hence analytic order = 3 = algebraic rank (grade machine_bounded). BSD remains OPEN; no #Sha claim."
+  ],
+  "wall_seconds": 0.0
+}
