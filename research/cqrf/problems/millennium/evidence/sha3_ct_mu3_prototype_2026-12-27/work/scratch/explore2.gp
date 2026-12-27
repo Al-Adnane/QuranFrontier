@@ -1,0 +1,14 @@
+E = ellinit([124,0,239,0,0]);
+r = ellisogeny(E, [0,0]);
+print("type: ", type(r), " len ", #r);
+Ep = ellinit(r[1]);
+print("Ep = ", Ep[1..5]);
+print("Ep j = ", ellj(Ep));
+print("E j = ", ellj(E));
+psi3E = elldivpol(E,3);
+psi3Ep = elldivpol(Ep,3);
+print("psi3Ep factored: ", factor(psi3Ep));
+print("psi3E factored: ", factor(psi3E));
+print("elltors Ep: ", elltors(Ep));
+print("disc E factors: ", factor(E.disc));
+print("disc Ep factors: ", factor(Ep.disc));

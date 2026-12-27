@@ -57,10 +57,9 @@ Evidence: `sha_side.jsonl`.
 - For the 2 `Sha(E)[3]` curves, `phi_side_classes.jsonl` gives explicit minus-part
   `K(S,3)` classes (K=Q(zeta_3)) outside the image of `E'(Q)`, representing nonzero
   classes in `Sha(E)[phi]`.
-- These are explicit Selmer/cohomology classes. For `r2_11_630`, explicit locally
-  soluble genus-1 torsors are now constructed in `sha3_cassels_tate_2026-12-27`
-  and consolidated in `r2_11_630_WITNESS_NOTE_2026-12-27.md`; for the other nine
-  curves, explicit torsor equations remain open.
+- These are explicit Selmer/cohomology classes. Explicit locally soluble torsors are
+  now constructed for all ten part-1 controls (and all 17 rank-2 positives including
+  part 2); see `TORSOR_CONSOLIDATION_2026-12-27.md` and the `sha3_torsor_*` folders.
 
 ## Caveats
 

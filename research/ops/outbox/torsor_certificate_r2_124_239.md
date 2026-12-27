@@ -1,3 +1,13 @@
+> **⚠ WITHDRAWAL NOTICE (2026-12-27, coordinator lane):** This document is **NOT a valid
+> torsor certificate** and must not be used, cited, or forwarded as one. Audit found three
+> disqualifying defects: (1) the "local solubility" points are false (checked against the
+> equation); (2) the Cassels–Fisher/Hesse-map recipe is unsourced and does not follow from any
+> reached reference; (3) the claimed class [-5/7 + (3/7)w] does not match the Selmer class
+> record for r2_124_239 on disk. It is retained here unaltered (no deletion, per record-keeping
+> policy) as a logged retraction. **Withdrawal authorized by the owner's "implement them all
+> safely" instruction.** A replacement certificate, if any, must come from the A1/A2 torsor
+> re-derivation (fresh dispatch, memo-42 lineage) — not from this file. BSD remains OPEN.
+
 # Torsor Conversion Certificate: r2_124_239 (Sha(E)[3])
 
 **Date:** 2026-12-27

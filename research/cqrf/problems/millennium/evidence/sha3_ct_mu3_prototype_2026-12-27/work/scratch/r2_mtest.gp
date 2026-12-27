@@ -1,0 +1,11 @@
+read("r2_fields_only.gp");
+print("primes M over 3: ", idealprimedec(M,3));
+print("primes M over 7: ", idealprimedec(M,7));
+print("primes M over 239: ", idealprimedec(M,239));
+W3 = idealprimedec(M,3)[1];
+W239 = idealprimedec(M,239)[1];
+print("W3 e,f = ", W3.e, " ", W3.f, " W239 e,f = ", W239.e, " ", W239.f);
+W3e=W3.e; kk3=2*W3e+2; t=getwalltime(); bid3 = idealstar(M, idealpow(M,W3, kk3), 1); print("bid3 ms=", getwalltime()-t, " cyc=", bid3.cyc);
+t=getwalltime(); bid239 = idealstar(M, idealpow(M,W239, 1), 1); print("bid239 ms=", getwalltime()-t, " cyc=", bid239.cyc);
+print("ideallog 1 at 3: ", ideallog(M, Mod(1,M.pol), bid3));
+print("ideallog 1 at 239: ", ideallog(M, Mod(1,M.pol), bid239));

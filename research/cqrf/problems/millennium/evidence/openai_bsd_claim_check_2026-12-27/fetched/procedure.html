@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifying a Lean proof on two isolated machines</title>
+<style>
+  :root { --bg:#eef4fa; --fg:#18202a; --muted:#56616e; --line:#c9d7e6; --card:#ffffff; --accent:#1c4f8f; --ok:#1f6b3a; --wait:#8a5a00; --no:#9b2c2c; --code:#dfe9f4; --band:#1c4f8f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f161e; --fg:#e3e9f0; --muted:#98a5b3; --line:#2a3a4c; --card:#17212c; --accent:#8fbcf0; --ok:#7fd09a; --wait:#e3b55c; --no:#f08f8f; --code:#1d2a38; --band:#3d77bd; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font: 17px/1.55 Georgia, "Times New Roman", serif; border-top: 8px solid var(--band); }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p { margin: 10px 0; }
+  .sub { color: var(--muted); margin: 0 0 4px; }
+  .stamp { font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--muted); }
+  a { color: var(--accent); }
+  code, pre, .hash { font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 3px; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 6px; overflow-x: auto; margin: 10px 0; }
+  .hash { word-break: break-all; color: var(--muted); }
+  code { overflow-wrap: anywhere; }
+  code.name { font-size: 12.5px; }
+  table.thm td:first-child { width: 40%; } table.thm td { width: 30%; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font: 15px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  td:first-child { width: 30%; }
+  .ok { color: var(--ok); font-weight: 600; white-space: nowrap; }
+  .wait { color: var(--wait); font-weight: 600; white-space: nowrap; }
+  .no { color: var(--no); font-weight: 600; white-space: nowrap; }
+  pre.elab { font-size: 12px; line-height: 1.4; }
+  details { margin: 4px 0 18px; }
+  summary { cursor: pointer; color: var(--accent); font: 15px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  ul { padding-left: 22px; } li { margin: 5px 0; }
+  @media (max-width: 640px) {
+    .wrap table, .wrap tbody, .wrap tr, .wrap td { display: block; width: auto !important; }
+    .wrap tr:first-child { display: none; }
+    .wrap tr { border-bottom: 2px solid var(--line); padding: 6px 0; }
+    .wrap td { border-bottom: none; padding: 4px 2px; }
+    .wrap td:first-child { font-weight: 600; }
+    .wrap td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .ok, .wait, .no { white-space: normal; }
+  }
+</style>
+
+</head><body><main>
+<h1>Verifying a Lean proof on two isolated machines</h1>
+<p>The rule: <strong>the machine that judges a proof never runs the proof's code, and the proof is built on a separate machine with no outbound network access that is wiped clean once the proof has been exported.</strong> Everything the build of the proof produces is untrusted. The verdict comes from rechecking the exported declarations on a second, clean machine that never builds or runs the proof and does not receive its source.</p>
+<p>Tested with Lean v4.36.0, whose toolchain provides <code>leanexport</code>, <code>lake comparator</code> and the kernels used below; v4.35.0 has the same tools and options, but the procedure has not been run with it. The <code>--compare</code> mode of con-leche and con-ron is in the toolchain from v4.37.0-rc2, and reads exports made with v4.36.0.</p>
+<h2>What is checked</h2>
+<ul><li>
+<strong>The challenge</strong> says what is claimed. It is a Lean project with a <code>lean-toolchain</code> naming the Lean release, a lakefile (best a <code>lakefile.toml</code>, which contains no code) and a <code>lake-manifest.json</code> that pins every dependency, whose module <code>Challenge</code> states each theorem with <code>sorry</code>, and whose <code>comparator.json</code> names the theorems and the axioms they may use.
+</li><li>
+<strong>The solution</strong> is a module <code>Solution</code>, built with the same Lean and the same dependencies, that proves theorems with the same names and statements.
+</li><li>
+**<code>names.txt</code>** lists, one per line, the names that the exports must contain: the theorem names (and any <code>definition_names</code> of <code>comparator.json</code>), the permitted axioms, and the constants built into Lean that comparator looks up. With Lean v4.36.0 these are <code>Quot</code>, <code>Quot.mk</code>, <code>Quot.lift</code> and <code>Quot.ind</code> when <code>Quot.sound</code> is permitted, and <code>Nat.add</code>, <code>Nat.sub</code>, <code>Nat.mul</code>, <code>Nat.pow</code>, <code>Nat.gcd</code>, <code>Nat.div</code>, <code>Nat.mod</code>, <code>Nat.beq</code>, <code>Nat.ble</code>, <code>Nat.land</code>, <code>Nat.lor</code>, <code>Nat.xor</code>, <code>Nat.shiftLeft</code>, <code>Nat.shiftRight</code>, <code>String.ofList</code>, <code>Char.ofNat</code>, <code>List</code>, <code>eagerReduce</code>, <code>Nat</code>, <code>String</code>, <code>String.mk</code>, <code>Char</code>, <code>optParam</code>, <code>autoParam</code>, <code>semiOutParam</code> and <code>outParam</code>; comparator prints the whole list it uses when it builds a challenge (<code>Exporting #[...] from Challenge</code>). If a name is missing, comparator stops with <code>Const not found in solution</code>: a wrong list makes comparator fail, never pass. The <code>--compare</code> checks below see only what was exported, so check the list against <code>comparator.json</code> as well.
+</li></ul>
+<p>Whether the challenge says what is claimed is a question for a human reader, and so are three more questions about it (see what has to be trusted, below). Everything else is checked by machine.</p>
+<h2>The machines</h2>
+<p>Each machine is a fresh virtual machine from a stock image, on a network of its own, reachable only by ssh from the operator. The two machines never exist at the same time, and they are in different places: the check machine is created only after the build machine has been destroyed, and in a different data centre (see below). In between, the export waits on the operator machine. Set <code>LEAN_ABORT_ON_PANIC=1</code> on both: otherwise a Lean panic (<code>leanexport</code> not finding a name, say) prints a message and carries on, and the exit code can be 0.</p>
+<ol><li>
+<strong>The build machine</strong> has no cloud credentials.
+<ul><li>
+With the network on, it fetches the Lean toolchain, the solution's repository at a fixed commit, and its dependencies. A build cache (Mathlib's, for example) may be used, since nothing from this machine is trusted. Lake runs the project's <code>lakefile.lean</code>, if it has one, as soon as it resolves the dependencies, so the proof's own code may already run here, with the network on.
+</li><li>
+The network is then cut from outside the machine, where nothing running on it can undo the cut, in a way that also breaks the connections that were open before it (see below). The machine removes its own passwordless <code>sudo</code>, so that nothing it runs from then on runs as root, and checks from inside that new connections fail.
+</li><li>
+It runs
+<pre>lake build Solution
+lake env leanexport Solution -- $(cat names.txt) &gt; solution.ndjson
+sha256sum solution.ndjson</pre>
+The export holds the named declarations and every declaration they depend on, proofs included.
+</li><li>
+The export and its hash are copied off by name, as data: with a plain <code>cat</code> over ssh, say, rather than a tool such as rsync, which lets the far end send links and whose client has had bugs that a hostile far end could use. The machine is then destroyed together with its disk, before the check machine is created.
+</li></ul>
+</li><li>
+<strong>The check machine</strong> is created after the build machine has been destroyed, in a different data centre. It is independent of the first: they share no network, disk or credentials, and it never receives the solution's sources.
+<ul><li>
+With the network on, it fetches the toolchains, <strong>only the challenge files</strong>, and the sources of the dependencies. When the repository also holds the proof, use a clone without file contents and a sparse checkout (<code>git clone --filter=blob:none --no-checkout</code>, then <code>git sparse-checkout set</code> and <code>git checkout</code>), so that it receives the contents of the challenge files only (file names and commit messages still arrive). Check that <code>lean-toolchain</code> names the expected release. <code>lake resolve-deps</code> clones the dependencies at the revisions of the manifest without compiling anything.
+</li><li>
+Its network is cut in the same way, and it removes its <code>sudo</code>. Only then does it compile anything: the challenge, with its dependencies built from source, so that the meaning of the statements does not rest on a cache. Without <code>--no-cache</code> (or <code>LAKE_NO_CACHE=1</code>), Lake v4.36.0 downloads a prebuilt build from Reservoir for any dependency from the leanprover or leanprover-community organizations that has one, and says so only in verbose mode. The challenge files, which the challenge's authors wrote, are compiled outside any sandbox, so they must have been read first (see what has to be trusted, below).
+</li><li>
+The export is copied in, checked against the hash recorded on the build machine, and decompressed (if it was compressed) in a sandbox.
+</li><li>
+It runs
+<pre>lake build --no-cache Challenge
+lake env leanexport Challenge -- $(cat names.txt) &gt; challenge.ndjson
+lake comparator --paranoid --solution-from-export solution.ndjson
+con-leche --compare challenge.ndjson solution.ndjson
+con-ron --compare challenge.ndjson solution.ndjson</pre>
+The proof is accepted when every one of these commands succeeds, and the challenge's export writes nothing to its standard error.
+</li><li>
+Comparator runs its build, its export and its kernels in a sandbox of its own; it parses and compares the two exports in its own process. The two <code>--compare</code> checks should run in a sandbox too: with bubblewrap, say, a read-only file system except for an output directory, no network, and <code>/run</code> hidden, since the sockets there (the DNS resolver's, D-Bus's, the user's systemd's) reach outside a network namespace. Comparator's own sandbox (v4.36.0) hides <code>/run/user</code> but not the rest of <code>/run</code>.
+</li><li>
+Comparator's help (from Lean v4.37) asks for a clean build, with no <code>.lake</code> directory, so that the meaning of the challenge does not rest on build products of unknown origin. Here <code>.lake</code> is built on this machine from source, in the first command, which serves the same purpose, and it is needed: with the network cut, comparator cannot fetch the dependencies itself. Never copy in a <code>.lake</code> built elsewhere, or fill one from a cache.
+</li><li>
+Comparator is the strictest of these checks: every constant that the challenge statements depend on must be identical in the solution, each theorem may use only the permitted axioms, and with <code>--paranoid</code> the export is rechecked by several independent kernels (with Lean v4.36.0: Lean's own kernel in default and paranoid mode, lean4lean, nanoda, con-leche and con-ron). The <code>--compare</code> checks match each theorem of the challenge to a theorem of the solution with the same statement, and recheck both exports.
+</li><li>
+Its logs are copied off by name, as the record of the check.
+</li></ul>
+</li><li>
+<strong>The operator machine</strong> starts and stops the two machines, cuts their network and copies files between them. It never builds or runs the proof. Best make it a fresh machine as well, with only the cloud permissions it needs (on AWS, an instance with an IAM role limited to EC2 and to the instances of the run), so that nothing on it comes from earlier work.
+</li></ol>
+<h2>Cutting the network</h2>
+<p>From outside the machine, four things must be closed: new connections to the outside world, the connections that were already open, the cloud's own DNS resolver and the instance metadata service (cloud firewalls usually filter neither of the last two; DHCP and the cloud's time service stay on, and talk only to the cloud itself). On AWS, for example:</p>
+<ul><li>
+Each machine is in a VPC of its own, with no IPv6 range, in a security group whose only inbound rule is ssh from the operator's address, and has no IAM role.
+</li><li>
+To cut the network:
+<ul><li>
+in the subnet's network ACL, allow only the operator's ssh (inbound TCP port 22 from the operator's address, outbound TCP ports 1024–65535 to it) and deny everything else (<code>aws ec2 create-network-acl-entry</code> and <code>replace-network-acl-entry</code>);
+</li><li>
+revoke every outbound rule of the security group (<code>aws ec2 revoke-security-group-egress</code>);
+</li><li>
+turn off the VPC's DNS resolver (<code>aws ec2 modify-vpc-attribute --enable-dns-support &#x27;{&quot;Value&quot;:false}&#x27;</code>);
+</li><li>
+disable the metadata service (<code>aws ec2 modify-instance-metadata-options --http-endpoint disabled</code>).
+</li></ul>
+</li><li>
+The network ACL is what breaks the connections that were open before the cut. A security group tracks connections and keeps them: in <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html">AWS's words</a>, "when you change a security group rule, its tracked connections are not immediately interrupted", whereas "adding a network ACL that blocks traffic in either direction breaks existing connections". In a test, HTTP connections opened before the cut went on answering for two minutes after the security group's outbound rules were revoked, and stopped as soon as the network ACL was in place, while the operator's ssh kept working. This matters whenever code that is not trusted ran before the cut, such as a project's <code>lakefile.lean</code>.
+</li><li>
+Read the settings back from the API, check them, and keep them with the logs. On the machine, check that a connection to a public host name, to a public IP address and to the metadata service, and a DNS lookup, all fail, judging by exit codes alone, and run the same probes before the cut, where they must succeed, to show that they can tell the difference. The probes see only new connections; the network ACL takes care of the old ones.
+</li><li>
+Launch each machine with <code>--instance-initiated-shutdown-behavior terminate</code> and with <code>DeleteOnTermination</code> set on its volume, and start a dead-man timer (<code>sudo shutdown -h +480</code>, renewed before a long step), so that a forgotten machine destroys itself. After terminating a machine, check that its volume is gone.
+</li></ul>
+<h2>Keeping the two machines apart in time and place</h2>
+<p>The network cut and the separate networks are enforced by the cloud's own software, and two virtual machines that run at the same time may share a physical host. So the two machines are also kept apart in two ways that do not rest on that software:</p>
+<ul><li>
+<strong>In time.</strong> The check machine is created only after the build machine has been terminated and its disk deleted, so nothing that ran on the build machine is still running when the check machine starts. The price is elapsed time: the check machine's preparation (its fetch, and building the challenge from source) can no longer overlap the build.
+</li><li>
+<strong>In place.</strong> The check machine runs in a different data centre from every build machine of the run, counting any build machine that was replaced along the way. On AWS this means a different availability zone (a zone is one or more data centres, physically separate from those of the other zones) or a different region. AWS does not say which physical host an instance ran on, so "a different host in the same zone" cannot be checked, whereas the zone of every launch is on record.
+</li><li>
+On AWS: start the check machine only once <code>aws ec2 wait instance-terminated</code> has returned for the build machine and <code>aws ec2 describe-instances</code> shows no build machine of the run in any state but <code>terminated</code>, and create its subnet with <code>--availability-zone</code> set to a zone in which no build machine was started. Write each machine's zone and its start and termination times to the operator's log. The account's CloudTrail event history holds the same facts independently of the operator, for 90 days (the <code>RunInstances</code> and <code>TerminateInstances</code> events).
+</li><li>
+A check that is repeated later from a published export is later by construction; choose its zone to differ from the zones of the build machines.
+</li></ul>
+<h2>What has to be trusted, and what does not</h2>
+<p>Trusted:</p>
+<ul><li>
+the challenge files, which a human reader checks for four things:
+<ul><li>
+that they say what is claimed;
+</li><li>
+that they contain no code that runs when they are compiled: for example no <code>#eval</code> or other <code>#</code> command, no <code>run_cmd</code>, <code>run_elab</code>, <code>run_meta</code> or <code>initialize</code>, no <code>elab</code>, <code>macro</code>, <code>syntax</code>, <code>notation</code>, <code>macro_rules</code>, <code>elab_rules</code> or tactic definitions of their own, no <code>native_decide</code>, <code>implemented_by</code> or <code>extern</code>, and nothing that uses the network; and that the configuration runs none either: a <code>lakefile.lean</code> is Lean code, and a <code>lakefile.toml</code>, though it holds none, can load plugins or libraries into Lean and pass options to it (<code>plugins</code>, <code>dynlibs</code>, <code>moreLeanArgs</code>, <code>leanOptions</code>) or add dependencies;
+</li><li>
+that the manifest points at the official repositories of the dependencies, at published revisions: for Mathlib a release tag, and the packages it depends on at the revisions of Mathlib's own manifest. A doctored dependency would change what the statements mean, in the challenge and the solution alike, and every check would still pass;
+</li><li>
+that <code>lean-toolchain</code> names an official Lean release, and that <code>comparator.json</code> names every claimed theorem, permits only the intended axioms, and names no extra kernels to run (<code>external_kernels</code>, which comparator runs);
+</li></ul>
+</li><li>
+on the check machine: the Lean toolchain as released (and elan, which installs it: pin its version and hash), and the challenge's dependencies as built there from source, which give the statements their meaning; <code>leanexport</code>, which turns the challenge into the export that is compared; comparator; and at least one of the kernels;
+</li><li>
+the check machine itself (a fresh machine from a stock image, and the cloud it runs on);
+</li><li>
+the operator and the operator machine, which set up the check machine and report its results. Anyone who repeats the check from the published export (below) replaces them by their own machine.
+</li></ul>
+<p>Not trusted: the solution's sources, its build, the build machine and everything on it (any build cache, its <code>leanexport</code>), and the copying of the export. A wrong or tampered export can make a check fail; it cannot make one pass, because each kernel rechecks every declaration in it from scratch, the axioms are checked, and each theorem must have exactly the statement of the challenge as built on the check machine. The export is untrusted data read by the checkers; the sandboxes and the cut network limit what a crafted export could do if it exploited a bug in a checker.</p>
+<h2>What to publish</h2>
+<ul><li>
+the export and its sha256;
+</li><li>
+the sha256 of the challenge files as checked out on the check machine, and what the reader's four checks of them found;
+</li><li>
+the scripts that were run, the logs and timelines of the machines, the operator's log, and the network settings as read back from the cloud;
+</li><li>
+each machine's zone and its start and termination times, which show that the check machine was created after the build machine was destroyed, and elsewhere.
+</li></ul>
+<p>With these, anyone can repeat the verdict without building or running anything of the solution: in a checkout of the challenge files alone, run <code>lake comparator --paranoid --solution-from-export solution.ndjson</code>, and the <code>--compare</code> checks.</p>
+<h2>Optional additions</h2>
+<ul><li>
+<strong>Every declaration.</strong> <code>lake env leanexport Solution &gt; solution-full.ndjson</code>, without names, exports every declaration of the environment of <code>Solution</code>, proofs included. Rechecking it on the check machine (<code>leanchecker --from-export</code>, <code>leanchecker-paranoid --from-export</code>, <code>lean4lean --import</code>, <code>con-leche</code>, <code>con-ron</code>) also shows that the lemmas the theorems do not need type-check (not which axioms they use), and gives a verified reference against which to test tools that read the proof, such as a proof explorer, whose data otherwise come from the untrusted build.
+</li><li>
+<strong>Statements published elsewhere.</strong> To prove statements that someone else has published, make the challenge their files, fetched by the check machine from where they were published, at a pinned commit, and checked against the sha256 of the files the reader checked; and make the solution a module that derives them from the verified theorems.
+</li><li>
+<strong>Other versions.</strong> If the statements were first published for another version of Lean or its libraries, the check proves them as they compile with this one. Whether the two versions say the same thing is a separate judgment, made by reading both.
+</li></ul>
+<h2>Practical notes</h2>
+<ul><li>
+On machines with many cores, raise the open-file limit (<code>ulimit -n 65536</code>) before <code>lake exe cache get</code>, and the stack limit (<code>ulimit -s unlimited</code>) for Lean and the kernels.
+</li><li>
+On Ubuntu 24.04, bubblewrap (and so comparator) needs unprivileged user namespaces: <code>sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0</code>.
+</li><li>
+Write the self-test of the cut so that it reads only exit codes: an error message captured by mistake can make an unreachable network look reachable, or the reverse.
+</li><li>
+Once the cloud's DNS resolver is off, <code>sudo</code> waits for name lookups that time out: allow it half a minute.
+</li></ul>
+<h2>Example</h2>
+<p><a href="../index.html">The Lean verification of lsernau/abc-lean</a> followed this procedure on AWS. <a href="README.html">Its scripts</a> carry out every step (<code>build-vm.sh</code> and <code>check-vm.sh</code> for the two machines, <code>aws.sh</code> for the instances, the network cut, and the order and the zones of the two machines, <code>operate.sh</code> for the operator's steps in order, <code>operator-vm.sh</code> for the operator machine), together with two of the optional additions above (every declaration, and statements published elsewhere), and can serve as a starting point for another project. The tests of the network ACL described above are there too.</p>
+</main></body></html>

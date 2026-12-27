@@ -1,3 +1,9 @@
+> **SUPERSEDED (2026-12-27):** This file records the early torsor/local-solubility
+> and CT-not-computed status. The Cassels-Tate pairing was subsequently computed in
+> `sha3_cassels_tate_pairing_2026-12-27/RESULT.md` (rank 2 on `<7,5>`), and explicit
+> torsors are complete for all 17 rank-2 positives. Use that folder and
+> `TORSOR_CONSOLIDATION_2026-12-27.md` as current.
+
 # Cassels-Tate pairing on r2_11_630 (2026-12-27): NOT COMPUTED
 
 Status: no Cassels-Tate value was computed. No pairing code exists in this folder, so there is nothing to test for alternation or bilinearity, and no control case was run. BSD remains OPEN; analytic Sha is BSD-conditional.

@@ -36,10 +36,27 @@ L²(E,1)/2! · tors² / (Ω·R·∏c_p)
 
 2.143462906495838028714535939849319543313526957417638289952457037275858500739091611173209017819152564
 
-**Discrepancy:** ellbsd(E) returns 2.1434... vs hand computation 1.0000...
-The difference is the real period convention. For E5 with one real root, PARI's
-ellbsd uses a different Ω normalization. The hand computation is the standard
-BSD formula and gives exactly 1.0000..., consistent with BSD (Sha=1 under BSD).
+**ellbsd note (corrected 2026-12-27):** PARI's `ellbsd(E)` does NOT return the BSD
+quotient. Per `??ellbsd` (PARI 2.19.1), it returns the constant `c` in the BSD-predicted
+identity L^(r)(E,1)/r! = c · R · Sha. For E5: ellbsd(E) = 2.143462906495838…, and
+indeed ellbsd(E) · R = 1.8268078524344907… = L²(E,1)/2! to 80+ digits (with Sha = 1
+assumed on the arithmetic side); equivalently, since the hand quotient below equals 1,
+ellbsd(E) = Ω · ∏c_p / tors² = 3.215194359743757 · 6 / 9 = 2.143462906495838… . **There
+is no discrepancy and no period-convention issue** — the earlier note here calling it a
+"real period convention" difference was wrong; the two numbers are different quantities
+(L-value constant vs full quotient). **The rigorous-Arb confirmation previously asserted
+here is WITHDRAWN (2026-12-27, memo 48):** the stored `evidence/e5_rigorous_bbound.json`
+ball is [1 − 9.3005e-18 ± 8.7e-46], which **excludes 1**; its `one_in_ball: true` flag
+was a precision-collapse artifact (`ball.rad()` returns a 30-bit value; `c + r` rounds
+the center to exactly 1.0), and its three input balls (Ω, R, L″(1)) each carry an
+untracked float64-scale error (+2.92e-16, −2.01e-17, +2.12e-16 vs PARI at 100 digits)
+under ~1e-46 claimed radii — those three errors reproduce the stored −9.3e-18 quotient
+deviation to 4 significant figures. See
+`evidence/e5_rigorous_bbound_CORRECTION_2026-12-27.md`. **What still holds:** the
+quotient = 1 to ~100 digits as a PARI numerical computation — this session verified
+`ellL1(E,2)/2 = ellbsd · reg` to all 100 printed digits at `realprecision = 100` — but
+this is a high-precision cross-check, **not interval-certified**; a genuine rigorous
+enclosure needs certified-error recomputation of Ω, R, L″(1) (owner flag).
 
 ## What this does NOT establish
 

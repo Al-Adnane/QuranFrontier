@@ -61,9 +61,13 @@ Script `tooling/sha3_isogeny_descent.py` (PARI/GP 2.19.1, Python 3.14); JSON cer
 
 ## 7. Prior work (added after the wider novelty search, 2026-12-27)
 
-- Miller (LMS J. Comput. Math. 14, 2011): the published Theorem 8.2 (p. 342) states BSD(E,3) for N < 5000 and ran(E) <= 1; the arXiv v3 Theorem 7.2 omitted the rank clause. The published result does not cover rank-2 curves, including the 8 family curves below 5000. The family result is the contribution; see section 8 and memo 22 (`research_notes/bsd_10_agents/22_miller_2011_resolution.md`).
-- Creutz–Miller (2012) and Miller–Stoll do not cover these curves (rank <= 1, or l > 3). Stein–Wuthrich's Iwasawa bound does not apply at p = 3 here (rank > 0; additive reduction at 3 for the rank-3 curves).
-- Details: `evidence/m0_novelty_check_2026-12-27.md`.
+Prior work. Miller (LMS J. Comput. Math. 14 (2011) 327–350, arXiv:1010.2431) proves BSD(E, p) for curves of conductor N < 5000 of analytic rank at most 1. The published Theorem 8.2 (p. 342) carries the rank clause explicitly ("If E/Q has conductor N < 5000 and ran(E) ⩽ 1, then BSD(E, 3) is true"); the arXiv v3 statement of the same theorem (Thm 7.2) omits it; and the published scope sentence ("Throughout, E will denote an elliptic curve defined over Q of analytic rank zero or one.", p. 329), the achievement count 16714/16725 (= 7914 rank-0 + 8811 rank-1 isogeny classes, p. 342), and the paper's own statement that #X(Q, E)an "is not even known to be a rational number for a single curve such that ran(E/Q) > 1" (p. 328) together confirm that nothing is proved at rank 2 — the paper records only the approximate observation "Every rank-two curve in this range has #X(Q, E)an ≈ 1.000000" (p. 342). The label "1862" occurs nowhere in either version (text search of the fetched arXiv v3 and published PDFs, 2026-12-27), 1862a1 is not among the 31 curves of published Table 2 (all of rank 0, independently verified with PARI 2.19.1 + Cremona elldata), and 1862a1 has rank 2; consequently our conditional result is not anticipated by Miller 2011.
+
+Cremona–Mazur (Experiment. Math. 9 (2000) 13–28) list 1862A (= 1862a1, the Γ₀(N)-optimal curve of class 1862a), 2366E (= 2366e1), 4396C (= 4396c1) and 4655C (= 4655c1) as rank-2 "explanatory" congruent curves F with trivial analytic Š ("trivial X but Mordell-Weil rank 2", p. 14); that data is explicitly conditional on BSD (p. 13: "Let us therefore officially assume the truth of the Birch and Swinnerton-Dyer conjecture for the rest of this article") and based on an unchecked saturation assumption (p. 14: "We have only checked this in some cases"). It is therefore BSD-conditional analytic-order data for four family curves, not a proof or certified computation of Ш[3] = 0.
+
+Search honesty: these searches are limited — paywalled journals beyond the fetched items were not searched, MathSciNet was accessed only via web search, and the full texts of Miller–Stoll, Creutz–Miller, Creutz's thesis, Schaefer–Stoll (published), Groen–Top and the 2026 rank-2 papers were not read (abstracts/snippets only); absence of evidence from these searches is not proof of novelty.
+
+Details: `evidence/m0_novelty_check_2026-12-27.md`.
 
 ## 8. Family extension (2026-12-27)
 
@@ -75,7 +79,6 @@ The same descent was run on all 3827 curves in Cremona's tables with conductor <
 - Ranks rechecked with PARI `ellrank` on all 3827 curves: lower = upper = table rank everywhere. The result is conditional on these 2-descents, on cited local formulas, and on software correctness; it is not "unconditional".
 - Parity check cited correctly: 3-parity theorem for all E/Q (Dokchitser–Dokchitser, Annals 2010) plus the Cassels–Fisher product formula. It checks only the parity of the product of local factors.
 - Correction: the v3(N) = 4 contrast (IV, IV*; c3 3/3 vs 3/1) is due to the Tamagawa ratio, not the scaling term.
-- Miller 2011: the published version (Theorem 8.2, p. 342) states N < 5000 and ran(E) <= 1; the arXiv v3 Theorem 7.2 omitted the rank clause. Published result does not cover rank 2; see memo 22 (`research_notes/bsd_10_agents/22_miller_2011_resolution.md`).
 - Still open: external review.
 
 ## 10. Status update (2026-12-27, later)

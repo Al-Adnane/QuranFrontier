@@ -1,0 +1,36 @@
+B = ellinit([0,-48,0,-1248,-8112]);
+comp = polcompositum(x^3-181, x^2+x+1);
+pb = polredbest(subst(comp[1], x, z), 1);
+pM = pb[1]; M = nfinit(pM);
+zM = nfroots(M, x^2+x+1)[1];
+th = nfroots(M, x^3-181)[1];
+yS = 52*(1+2*zM); xS = 0;
+xT = 156/(th-4); yT = 156*th/(th-4);
+BM = ellinit([0,-48,0,-1248,-8112], M);
+S = [Mod(xS,M.pol), yS]; TT = [xT, yT];
+gal = nfgaloisconj(M);
+\\ identify sigma, tau
+gsig=0; gtau=0;
+for(i=1,#gal, g=gal[i]; if(nfgaloisapply(M,g,zM)==zM && nfgaloisapply(M,g,TT)==elladd(BM,TT,S), gsig=g); if(nfgaloisapply(M,g,zM)==zM^2 && nfgaloisapply(M,g,TT)==TT, gtau=g));
+print("gsig index? ", [i | i<-vector(#gal,k,k), gal[i]==gsig], " gtau? ", [i | i<-vector(#gal,k,k), gal[i]==gtau]);
+L1 = nfinit(w^2+w+1); polL1 = w^2+w+1;
+a1 = Mod(w, polL1); a2 = Mod(39*w+52, polL1);
+Trel = rnfisnorminit(polL1, y^3-181, 1);
+rnf = rnfinit(L1, y^3-181);
+toM(e) = subst(subst(lift(e), w, zM), y, th);
+\\ j=1
+r = rnfisnorm(Trel, a1);
+print("j1 q=",r[2]," norm=", rnfeltnorm(rnf,r[1]));
+xi = toM(r[1]);
+print("xi in M? ", xi);
+sxi = nfgaloisapply(M, gsig, xi);
+s2xi = nfgaloisapply(M, gsig, nfgaloisapply(M, gsig, xi));
+x0 = sxi * s2xi^2;
+b1 = x0 * nfgaloisapply(M, gtau, x0);
+print("b1 = ", b1);
+print("tau fixes b1: ", nfgaloisapply(M, gtau, b1)==b1);
+bp1 = 7*th^2+40*th+217;
+rat1 = b1/bp1;
+print("b1/bp1 = ", rat1);
+print("cube in M? ", #nfroots(M, x^3 - rat1));
+print("norm L2/Q b1 = ", nfeltnorm(nfinit(y^3-181), subst(lift(b1), z, 0)));

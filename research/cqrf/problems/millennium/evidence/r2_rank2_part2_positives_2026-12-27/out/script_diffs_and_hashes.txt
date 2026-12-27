@@ -1,0 +1,127 @@
+=== diffs of verification copies vs originals ===
+--- scripts/rank2_sha_side_verify.py vs research/ops/rank2_sha_side.py
+--- /Users/mac/Desktop/QuranFrontier/research/ops/rank2_sha_side.py	2026-12-27 14:07:21
++++ r2_rank2_part2_positives_2026-12-27/scripts/rank2_sha_side_verify.py	2026-12-27 22:22:52
+@@ -17,9 +17,9 @@
+ from math import isqrt
+ from pathlib import Path
+ 
+-ROOT = Path(__file__).resolve().parents[2]
++ROOT = Path("/Users/mac/Desktop/QuranFrontier")  # part-2 copy: absolute root
+ EVID = ROOT / "research/cqrf/problems/millennium/evidence"
+-CTRL = EVID / "sha3_rank2_controls_2026-12-27"
++CTRL = EVID / "r2_rank2_part2_positives_2026-12-27"  # verification copy: writes only inside the new folder
+ REPRO = EVID / "sha3_repro_2026-12-27"
+ sys.path.insert(0, str(REPRO))
+ import sel_phi_direct as D  # noqa: E402
+@@ -69,6 +69,7 @@
+ iso=ellisogeny(E0,[0,0]); Ep=ellinit(iso[1]);
+ r=ellrank(Ep,12); print("RP\\t",[r[1],r[2]]); print("Gp\\t",ellsaturation(Ep,r[4],10000));
+ print("TOR\\t",[elltors(E0)[1],elltors(Ep)[1]]);
++TPp=elltors(Ep)[3]; print("TP\\t",if(#TPp==0,"[]",TPp));
+ """
+     d = {}
+     for ln in D.gp(s):
+@@ -105,8 +106,8 @@
+     n = len(vals)
+     if n == 0:
+         return 0, []
+-    if n > 2:
+-        raise RuntimeError("class_rank_K handles at most two generators")
++    if n > 3:  # DEVIATION (part-2 copy): was n > 2
++        raise RuntimeError("class_rank_K handles at most three generators")
+     rel = []
+     # exponent vectors in F3^n, excluding zero
+     import itertools
+@@ -151,6 +152,8 @@
+         gd = gp_points(a, gens)
+         G0 = D._parse_points(gd["G0"])
+         Gp = D._parse_points(gd["Gp"])
++        # DEVIATION (part-2 copy): include the generator of E'(Q)[3] (needed when E'(Q) has a rational 3-torsion point)
++        TPp = D._parse_points(gd["TP"]) if "TP" in gd else []
+         # phihat side image: y coordinates on the Tate model (E0 is already Tate) + alpha(T)=1/a3
+         vecs_hat = []
+         for (x, y) in G0:
+@@ -161,7 +164,7 @@
+         dim_img_hat = rank_mod3(vecs_hat, len(S))
+         # phi side image: alpha'(Gp) classes in K*/K*3
+         alpha, EP, _ = alpha_prime_data(a, T, gens)
+-        als = [alpha(x, y) for (x, y) in Gp]
++        als = [alpha(x, y) for (x, y) in Gp + TPp]
+         dim_img_phi, rel = class_rank_K(als)
+         r = direct[lab]["rank"]
+         assert dim_img_phi + dim_img_hat == r + 1, (lab, dim_img_phi, dim_img_hat, r)
+--- scripts/rank2_sha_side_verify.py vs sha3_rank2_part2_direct_2026-12-27/scripts/rank2_sha_side.py
+--- sha3_rank2_part2_direct_2026-12-27/scripts/rank2_sha_side.py	2026-12-27 22:04:52
++++ r2_rank2_part2_positives_2026-12-27/scripts/rank2_sha_side_verify.py	2026-12-27 22:22:52
+@@ -19,7 +19,7 @@
+ 
+ ROOT = Path("/Users/mac/Desktop/QuranFrontier")  # part-2 copy: absolute root
+ EVID = ROOT / "research/cqrf/problems/millennium/evidence"
+-CTRL = EVID / "sha3_rank2_part2_direct_2026-12-27"  # part-2 copy: new folder
++CTRL = EVID / "r2_rank2_part2_positives_2026-12-27"  # verification copy: writes only inside the new folder
+ REPRO = EVID / "sha3_repro_2026-12-27"
+ sys.path.insert(0, str(REPRO))
+ import sel_phi_direct as D  # noqa: E402
+--- scripts/extract_rank2_selmer_classes_verify.py vs research/ops/extract_rank2_selmer_classes.py
+--- /Users/mac/Desktop/QuranFrontier/research/ops/extract_rank2_selmer_classes.py	2026-12-27 14:10:34
++++ r2_rank2_part2_positives_2026-12-27/scripts/extract_rank2_selmer_classes_verify.py	2026-12-27 22:09:49
+@@ -16,9 +16,9 @@
+ from fractions import Fraction as F
+ from pathlib import Path
+ 
+-ROOT = Path(__file__).resolve().parents[2]
++ROOT = Path("/Users/mac/Desktop/QuranFrontier")  # part-2 copy: absolute root
+ EVID = ROOT / "research/cqrf/problems/millennium/evidence"
+-CTRL = EVID / "sha3_rank2_controls_2026-12-27"
++CTRL = EVID / "r2_rank2_part2_positives_2026-12-27"  # verification copy: writes only inside the new folder
+ sys.path.insert(0, str(ROOT / "research/ops"))
+ sys.path.insert(0, str(EVID / "sha3_repro_2026-12-27"))
+ import rank2_sha_side as SIDE  # noqa: E402
+--- scripts/extract_rank2_selmer_classes_verify.py vs sha3_rank2_part2_direct_2026-12-27/scripts/extract_rank2_selmer_classes.py
+--- sha3_rank2_part2_direct_2026-12-27/scripts/extract_rank2_selmer_classes.py	2026-12-27 22:01:37
++++ r2_rank2_part2_positives_2026-12-27/scripts/extract_rank2_selmer_classes_verify.py	2026-12-27 22:09:49
+@@ -18,7 +18,7 @@
+ 
+ ROOT = Path("/Users/mac/Desktop/QuranFrontier")  # part-2 copy: absolute root
+ EVID = ROOT / "research/cqrf/problems/millennium/evidence"
+-CTRL = EVID / "sha3_rank2_part2_direct_2026-12-27"  # part-2 copy: new folder
++CTRL = EVID / "r2_rank2_part2_positives_2026-12-27"  # verification copy: writes only inside the new folder
+ sys.path.insert(0, str(ROOT / "research/ops"))
+ sys.path.insert(0, str(EVID / "sha3_repro_2026-12-27"))
+ import rank2_sha_side as SIDE  # noqa: E402
+--- scripts/extract_rank2_phi_classes_verify.py vs research/ops/extract_rank2_phi_classes.py
+--- /Users/mac/Desktop/QuranFrontier/research/ops/extract_rank2_phi_classes.py	2026-12-27 14:11:46
++++ r2_rank2_part2_positives_2026-12-27/scripts/extract_rank2_phi_classes_verify.py	2026-12-27 22:11:57
+@@ -13,9 +13,9 @@
+ from math import isqrt
+ from pathlib import Path
+ 
+-ROOT = Path(__file__).resolve().parents[2]
++ROOT = Path("/Users/mac/Desktop/QuranFrontier")  # part-2 copy: absolute root
+ EVID = ROOT / "research/cqrf/problems/millennium/evidence"
+-CTRL = EVID / "sha3_rank2_controls_2026-12-27"
++CTRL = EVID / "r2_rank2_part2_positives_2026-12-27"  # verification copy: writes only inside the new folder
+ sys.path.insert(0, str(ROOT / "research/ops"))
+ sys.path.insert(0, str(EVID / "sha3_repro_2026-12-27"))
+ import rank2_sha_side as SIDE  # noqa: E402
+--- scripts/extract_rank2_phi_classes_verify.py vs sha3_rank2_part2_direct_2026-12-27/scripts/extract_rank2_phi_classes.py
+--- sha3_rank2_part2_direct_2026-12-27/scripts/extract_rank2_phi_classes.py	2026-12-27 22:01:37
++++ r2_rank2_part2_positives_2026-12-27/scripts/extract_rank2_phi_classes_verify.py	2026-12-27 22:11:57
+@@ -15,7 +15,7 @@
+ 
+ ROOT = Path("/Users/mac/Desktop/QuranFrontier")  # part-2 copy: absolute root
+ EVID = ROOT / "research/cqrf/problems/millennium/evidence"
+-CTRL = EVID / "sha3_rank2_part2_direct_2026-12-27"  # part-2 copy: new folder
++CTRL = EVID / "r2_rank2_part2_positives_2026-12-27"  # verification copy: writes only inside the new folder
+ sys.path.insert(0, str(ROOT / "research/ops"))
+ sys.path.insert(0, str(EVID / "sha3_repro_2026-12-27"))
+ import rank2_sha_side as SIDE  # noqa: E402
+=== sha256 of scripts in this folder ===
+0aa6f1df770fa74a38ab8b7863830c27bca99bad1cdfe2f8c8c6cc589a03c22d  r2_rank2_part2_positives_2026-12-27/scripts/build_unified.py
+416b10f7a7127be85fbd5434000a1672eb9fd17afc000205f913a8480cda7ef5  r2_rank2_part2_positives_2026-12-27/scripts/extract_rank2_phi_classes_verify.py
+3a428c23eb2cb062f4c5b0e2ccf08f71304776760222ffec7a635c29f394a962  r2_rank2_part2_positives_2026-12-27/scripts/extract_rank2_selmer_classes_verify.py
+0d4620764ccb9f74906fc8eda4bda88717442d01b5dcebb4f8201c19f6b2283a  r2_rank2_part2_positives_2026-12-27/scripts/rank2_sha_side_verify.py
+aef9565686cc4aa92bcac1af4d992a211ac78b6d820406fc76efe68f95b4ba71  r2_rank2_part2_positives_2026-12-27/scripts/verify_part1_classes.py
+9f06e33e59d94b2b34ac8ba73036c5dad1475dfde73186633fd38a3c3acf3e74  r2_rank2_part2_positives_2026-12-27/scripts/verify_phi_classes.py
+33d3e8a84ca20fe774862c9ef1bb4f4110d3e6bd0a45c8231ceb2b2b3251d3d4  r2_rank2_part2_positives_2026-12-27/scripts/verify_selmer_classes.py

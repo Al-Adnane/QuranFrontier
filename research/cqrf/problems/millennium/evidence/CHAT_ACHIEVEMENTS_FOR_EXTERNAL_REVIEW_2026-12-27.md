@@ -333,3 +333,13 @@ python3.14 -m pytest -q research/cqrf/tests/test_sha3_isogeny_descent.py \
   decision about adding the calibration follow-up.
 - External review is still pending. No claim in this dossier has been externally
   verified.
+
+## UPDATE 2026-12-27 (post-dossier workstreams)
+
+- Cassels-Tate pairing for `r2_11_630` was computed in `sha3_cassels_tate_pairing_2026-12-27/` (vBF Section 2.3, valid for E[phi]=Z/3 rational): rank 2, nondegenerate on `<7,5>`, giving Sha(E)[3]=0, Sha(E')[3]=(Z/3)^2. Earlier statement in this dossier that the pairing is not computed is superseded.
+- All 17 rank-2 positives now have explicit torsors and direct Selmer/side/class data (see `r2_rank2_part2_positives_2026-12-27/` and `TORSOR_CONSOLIDATION_2026-12-27.md`).
+- vBF 2.2 mu3-nonsplit prototype `sha3_ct_mu3_prototype_2026-12-27/` reproduces Example 4.1 and computes a rank-2 E-side matrix for r2_124_239 (machine-bounded prototype).
+- 17 oracle-unresolved rank-2 rows were diagnosed as single-generator/regulator artifacts; corrected values are 1/1 (15) and 4/4 (2), all true negatives.
+- Forced controls: rank0 75/75 (Sha_an E'=81, excess 4), rank2 43/43 corrected-input oracle (1/9, excess2, post hoc).
+- F2 p=3 basis conversion/annihilator and Arb Omega intervals done in `e5_f2_p3_open_2026-12-27/`.
+- See `ACTION_PLAN_2026-12-27.md` and `INFLIGHT_SUBAGENTS_2026-12-27.md`.

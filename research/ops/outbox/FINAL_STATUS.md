@@ -1,9 +1,9 @@
-> **SUPERSEDED IN PART.** The claims that a Cassels–Tate pairing was computed for
-> `r2_11_630`, and that the local Hilbert-symbol product is a CT value, are incorrect.
-> The full CT value is **not computed**; nontriviality follows from direct Selmer plus
-> explicit locally soluble torsors. See
+> **SUPERSEDED IN PART.** The local Hilbert-symbol product is not a CT value. The
+> full CT pairing for `r2_11_630` was computed later (vBF 2.3) in
+> `evidence/sha3_cassels_tate_pairing_2026-12-27/RESULT.md` and is nonzero rank 2;
+> torsors are complete for all 17 rank-2 positives. See
 > `evidence/r2_11_630_WITNESS_NOTE_2026-12-27.md`,
-> `evidence/sha3_cassels_tate_2026-12-27/RESULT.md`, and
+> `evidence/TORSOR_CONSOLIDATION_2026-12-27.md`, and
 > `evidence/sha3_pairing_conflict_2026-12-27/RESULT.md`.
 >
 > # BSD Research Pipeline — Final Status

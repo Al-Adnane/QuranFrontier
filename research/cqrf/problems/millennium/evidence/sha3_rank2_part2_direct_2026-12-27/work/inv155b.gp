@@ -1,0 +1,10 @@
+default(realprecision,50);
+E=ellinit([155,0,1331,0,0]); G0=[[-1452,209088],[-33/4,-121/8]];
+iso=ellisogeny(E,[0,0]); Ep=ellinit(iso[1]);
+r=ellrank(Ep,12); print("ellrank(Ep,12): ",[r[1],r[2]]," gens ",r[4]);
+phiG=apply(P->ellisogenyapply(iso[2],P),G0); phiG=select(P->P!=[0],phiG); print("phi(G0): ",phiG);
+S=ellsaturation(Ep,phiG,1000); print("sat of phi(G0) at 1000: ",#S," ",S);
+print("regulator Ep from phi(G0): ",matdet(ellheightmatrix(Ep,phiG)));
+print("regulator Ep sat: ",matdet(ellheightmatrix(Ep,S)));
+print("regulator E: ",matdet(ellheightmatrix(E,G0)));
+quit;

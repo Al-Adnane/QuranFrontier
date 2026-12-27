@@ -1,3 +1,13 @@
+> **CORRECTION (2026-12-27, coordinator lane):** the line below claiming
+> `excess = 2·dim Sha(E)[φ]` "since dim Sha(E)[φ] = dim Sha(E')[φ̂] by Cassels–Tate"
+> is WRONG as stated: it assumes the very CT nondegeneracy/finiteness that this lane
+> does not have, and it conflicts with the rank-2 table where (a,b) = (0,2) with
+> a+b = 2 while 2a = 0. The correct general relation is **excess = a + b** with
+> a = dim Sha(E)[φ], b = dim Sha(E')[φ̂] (no CT needed). The audit's own verdicts
+> (sign of the ratio, falsification controls) are unaffected — only this identity line
+> is wrong. Source: `evidence/sha3_cassels_tate_2026-12-27/RESULT.md`,
+> "Corrections to earlier material".
+
 # Test C — Cassels Ratio Audit: `cassels_ratio_exp` in `sha3_isogeny_descent.py`
 
 **Scope:** `run()` lines 330-455, especially the Cassels-ratio assembly at lines 409-420, in

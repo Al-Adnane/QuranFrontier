@@ -92,3 +92,11 @@ torsor. Full F3 remains a Mathlib Galois-cohomology project.
 
 ## Supersession note, 2026-12-27 (appended; earlier text unchanged)
 Statements above that the Cassels-Tate pairing for r2_11_630 is "not computed", "unproven" or "NOT DONE" describe the state before the van Beek-Fisher implementation. The pairing has since been computed: see cqrf/problems/millennium/evidence/sha3_cassels_tate_pairing_2026-12-27/RESULT.md (matrix alternating of rank 2, point classes in the kernel, non-zero on the classes 7 and 5, giving Sha(E)[3] = 0 and Sha(E')[3] = (Z/3)^2; 3-torsion only, BSD stays OPEN; one published example reproduced, the second not). The claim that the pairing is necessarily zero is refuted by that computation.
+
+## Update 2026-12-27 (post-subagent run)
+
+- The 10 rank-2 part-1 controls all have explicit torsors; all 17 rank-2 positives (10 part-1 + 7 part-2) now have explicit locally soluble torsor coverage.
+- `r2_124_239` torsor was corrected in `sha3_torsor_r2_124_239_2026-12-27/`; old outbox certificate stays withdrawn.
+- `r2_11_630` Cassels-Tate pairing was computed in `sha3_cassels_tate_pairing_2026-12-27/` (vBF 2.3; rank 2). E-side vBF 2.2 prototype reproduces Example 4.1 and computes a rank-2 matrix for `r2_124_239`.
+- F2 p=3 wild basis conversion/annihilator verified in `e5_f2_p3_open_2026-12-27/`.
+- See `ACTION_PLAN_2026-12-27.md` and `INFLIGHT_SUBAGENTS_2026-12-27.md` for current state.

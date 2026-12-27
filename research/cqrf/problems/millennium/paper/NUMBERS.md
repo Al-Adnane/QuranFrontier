@@ -18,7 +18,7 @@ Abbreviations: FAM = `evidence/sha3_family_2026-12-27/`; RES = FAM `results.json
 | 499999 | elldata bound | FAM `FAMILY_RESULT.md` "Inputs" | read |
 | #S <= 7 | largest S | RES field `S` (sizes 2..7) | verified |
 | six workers, ~4900 s | run | `FAMILY_RESULT.md` (6 workers); RES field `seconds` summed = 4903.2 | verified |
-| 6d8b48e0..., 775ba9ba... (stored run); 5b2814fb..., b645e218... (hardened) | script hashes | FAM `INPUT_SHA256SUMS`; hardening `final_code_hash_at_run.txt` and `full_family_comparison.json` | verified; hardened code reproduces all 3,827 rows (80,367 field comparisons, 0 mismatches) |
+| 6d8b48e0..., 775ba9ba... (stored run); 64ff9cfe... current, b645e218... runner; 5b2814fb... at full hardened rerun (comment-only diff from 64ff9cfe) | script hashes | FAM `INPUT_SHA256SUMS`; hardening `final_code_hash_at_run.txt` and `full_family_comparison.json` | verified; hardened code reproduces all 3,827 rows (80,367 field comparisons, 0 mismatches) |
 | 37fa86bf... | results.jsonl hash | FAM `OUTPUT_SHA256SUMS`; shasum | verified (match) |
 | 3105 / 722 | phi'(0)_N = 1 / 3 | RES field `u` (Ep = 1 / 3); FAM `p3_check/p3_comparison.json` field `phi0_neron_values` | verified |
 | 0, 0, 0 mismatches (p = 3 check) | Tamagawa at 3, scaling, dimension | `p3_comparison.json` fields `n_tamagawa_mismatch`, `n_scaling_mismatch`, `n_dim_mismatch` | verified |
@@ -49,7 +49,7 @@ Abbreviations: FAM = `evidence/sha3_family_2026-12-27/`; RES = FAM `results.json
 | 28 rank-1 controls, all Sha_an = 9, torsion Z/3 | CTRL `CONTROLS_RESULT.md`; CTRL `results.jsonl` | verified (28 records, torsion [3]) |
 | 17 split (4,0), 11 split (3,1) | CTRL `results.jsonl` | verified (CONTROLS_RESULT.md prints (phihat, phi) = (0,4), (1,3)) |
 | 8 of 11 with A3 not a cube; 3 (296478o3, 344043j3, 395343g3) via generator | `paper/checks/alpha_T_check.out` | computed by agent C |
-| 995 curves, N <= 2500; 942 excess 0; 564 rank 0; 53 excess 2 = 3 + 49 + 1; 2310t4 | REV section D-T1 | read only; intermediate files are in the reviewer's scratch, not archived |
+| 995 curves, N <= 2500; 942 excess 0; 564 rank 0; 53 excess 2 = 3 + 49 + 1; 2310t4 | REV section D-T1; `paper/audit/dt1_*` | rerun and archived; all 378 rank-1 curves have Sha_an(E')=1 |
 
 ## Analytic Sha (Section 7)
 | number | source field in FAM `allbigsha_comparison.json` |
@@ -69,7 +69,7 @@ Abbreviations: FAM = `evidence/sha3_family_2026-12-27/`; RES = FAM `results.json
 | Sage p_primary_bound refusals | `evidence/m0_novelty_check_2026-12-27.md` table, row Stein-Wuthrich |
 
 ## Not sourced / to confirm
-- None of the prose numbers lacks a source. The D-T1 numbers rest on REV only; their scratch files should be archived before submission.
+- None of the prose numbers lacks a source. D-T1 has been rerun and archived in `paper/audit/dt1_*` (995 curves; all 378 rank-1 curves have Sha_an(E')=1).
 
 ## Added 2026-12-27 (Limitations and Reproducibility updates)
 | number | source |
@@ -107,7 +107,23 @@ Each figure below was recomputed from the raw files, not copied from an agent re
 | oracle hash recorded before the blind descent | ORACLE_SHA256 mtime 17:39:12 against results.jsonl 18:01:03 (part 2); 13:35:57 against 13:52:16 for part 1 (agent report; part 1 timestamps not re-read) | MATCH for part 2; part 1 as reported |
 | frozen code prefixes 6d8b48e0 and 775ba9ba | shasum of frozen_code (part 2) | MATCH |
 | rank proof for 15 of 17 by mwrank, 2 by PARI bounds only | part-1 RESULT.md (7 full, 2 fast bound, 1 PARI only) and part-2 report (6 full, 1 PARI only) | as stated by the agents; not rerun |
-| 17 unresolved: ratio of the two analytic values is exactly 3 in the 11 cases of part 2 | agent report; not recomputed | NOT VERIFIED by this audit; the sentence says "we did not investigate" |
+| 17 unresolved: ratio of the two analytic values is 3 in stored digits in all 17, and all 17 are single-generator/regulator artifact; corrected 15x1/1 + 2x4/4 | `evidence/sha3_oracle_unresolved_audit_2026-12-27/RESULT.md`, `audit.json` | verified; all 17 reclassified true_negative (frozen comparison labels unchanged) |
 | N = 3,292,590 for r2_11_630 | 2*3*5*7*15679 | MATCH |
 | matrix of the pairing, rank 2, point classes in the kernel, block on 7 and 5 | recomputed mod 3 in the main session from the matrix in cassels_tate_pairing RESULT.md | MATCH |
-| 51 tests and 4 mutants on 24060f; 7 excess-0 curves with zero matrix; 8 of 8 | cassels_tate_pairing RESULT.md and raw/ outputs; counts read, test runs not repeated | as stated |
+| 51 tests on 24060f; separate 4-mutant sensitivity test on r2_11_630; 7 excess-0 curves with zero matrix; 8 of 8 first-block split-(1,4) controls | cassels_tate_pairing RESULT.md and raw/ (24060f_battery, r2_11_630_battery, mutation_sensitivity); counts read, test runs not repeated | as stated; part-2 split-(1,4) controls not tested by pairing code |
+
+## Final freeze update (2026-12-27)
+
+This section records the claims added or corrected in the final pass; it supersedes the stale rows above where they conflict.
+
+| figure in final tex | source | status |
+|---|---|---|
+| 17 positive controls: 13 E' side, 4 E side | `evidence/r2_rank2_part2_positives_2026-12-27/verification.json`, `out/unified_table.md` | MATCH; 34 class reps |
+| 17/17 explicit torsor models; 13 standard Tate-normal-form E' side + 4 minus-part E side | `evidence/TORSOR_CONSOLIDATION_2026-12-27.md`; four `sha3_torsor_r2_*` folders; `r2_rank2_eight_torsors_2026-12-27/out/phi_hat_torsors.jsonl` | MATCH; E-side dictionary caveat stated in tex |
+| 3 more rank-0 controls in Table 4: 2709b3 and 5859e1 split (3,0), excess 2 | `paper/audit/ctrl0_extra_results.jsonl` | MATCH |
+| 17 oracle-unresolved rows reclassified: 15x 1/1, 2x 4/4, all true_negative | `evidence/sha3_oracle_unresolved_audit_2026-12-27/RESULT.md` | MATCH; frozen files unchanged |
+| forced rank-0 arm 75/75: t=-5, split (0,5), excess 4, Sha_an(E)=1, Sha_an(E')=81 | `evidence/sha3_forced_controls_rank0_2026-12-27/RESULT.md` | MATCH; separate calibration section only |
+| forced rank-2 arm 43/43: t=-5, excess 2, corrected-input oracle 1/9 resolved 43/43 post hoc | `evidence/sha3_forced_controls_rank2_oracle_2026-12-27/comparison.json` | MATCH; initial e_DOMAIN column-order error recorded, repair labeled post hoc |
+| mu3-nonsplit prototype r2_124_239 matrix alternating rank 2, radical image(E'(Q)), Example 4.1 reproduced | `evidence/sha3_ct_mu3_prototype_2026-12-27/RESULT.md` | MATCH; strictly prototype, not used in theorem |
+| E5 Omega Arb intervals only; p=3 basis/annihilator closed | `evidence/e5_f2_p3_open_2026-12-27/` | MATCH; full BSD constant package still open |
+| D-T1 995/942/564/53 = 3+49+1 archived | `paper/audit/dt1_*` | MATCH |

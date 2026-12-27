@@ -1,0 +1,23 @@
+20c20
+< ROOT = Path(__file__).resolve().parents[2]
+---
+> ROOT = Path("/Users/mac/Desktop/QuranFrontier")  # part-2 copy: absolute root
+22c22
+< CTRL = EVID / "sha3_rank2_controls_2026-12-27"
+---
+> CTRL = EVID / "sha3_rank2_part2_direct_2026-12-27"  # part-2 copy: new folder
+71a72
+> TPp=elltors(Ep)[3]; print("TP\\t",if(#TPp==0,"[]",TPp));
+108,109c109,110
+<     if n > 2:
+<         raise RuntimeError("class_rank_K handles at most two generators")
+---
+>     if n > 3:  # DEVIATION (part-2 copy): was n > 2
+>         raise RuntimeError("class_rank_K handles at most three generators")
+153a155,156
+>         # DEVIATION (part-2 copy): include the generator of E'(Q)[3] (needed when E'(Q) has a rational 3-torsion point)
+>         TPp = D._parse_points(gd["TP"]) if "TP" in gd else []
+164c167
+<         als = [alpha(x, y) for (x, y) in Gp]
+---
+>         als = [alpha(x, y) for (x, y) in Gp + TPp]

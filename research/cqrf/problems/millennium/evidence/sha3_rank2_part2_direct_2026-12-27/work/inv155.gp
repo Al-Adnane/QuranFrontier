@@ -1,0 +1,10 @@
+default(realprecision,50);
+E=ellinit([155,0,1331,0,0]); G=[[-1452,209088],[-33/4,-121/8]];
+print("on curve: ",apply(P->ellisoncurve(E,P),G));
+print("torsion: ",elltors(E));
+print("ellrank: ",ellrank(E));
+H=ellheightmatrix(E,G); print("height matrix det: ",matdet(H)," H=",H);
+print("sat3: ",ellsaturation(E,G,3));
+print("sat100 count: ",#ellsaturation(E,G,100));
+print("ellrootno ",ellrootno(E), " N=",ellglobalred(E)[1]);
+quit;

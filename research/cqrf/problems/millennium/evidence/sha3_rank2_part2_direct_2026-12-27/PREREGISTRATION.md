@@ -1,0 +1,3 @@
+# Preregistration: direct Selmer, Sha side and classes for the 7 part-2 rank-2 controls (2026-12-27)
+Written before any computation for this folder. Authority: the owner approved `specs/SHA3_RANK2_PART2_DIRECT_SPEC_2026-12-27.md` in chat on 2026-12-27 ("yes, approve the part-2 spec and run it"). BSD stays OPEN; the oracle that selected the curves is BSD-conditional.
+Predictions (derived from the part-2 oracle and the sign of t, same pattern as the 10 part-1 controls) are in `PREDICTIONS.json`; its sha256 and that of `work/controls_part2.tsv` are in `HASHES.txt`. Criteria D1 to D5 are those of the spec, section 4. A mismatch stops the run and is reported as a conflict between sources.

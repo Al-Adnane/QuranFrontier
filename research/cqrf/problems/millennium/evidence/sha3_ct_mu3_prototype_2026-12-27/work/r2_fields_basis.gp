@@ -1,0 +1,38 @@
+\\ r2_124_239: base curve E, dual B=E'=E/<(0,0)>, autonomous 3-division fields and mu3-basis.
+E = ellinit([124,0,239,0,0]);
+iso = ellisogeny(E, [0,0]);
+B = ellinit(iso[1]);
+A = iso[1];
+print("E = y^2 + 124xy + 239y = x^3");
+print("B = E' = ", A, "  (y^2 + ", A[1], "xy + ", A[3], "y = x^3 + ", A[4], "x + ", A[5], ")");
+print("disc(E) factors = ", factor(E.disc));
+print("disc(B) factors = ", factor(B.disc));
+psi3E = elldivpol(E,3); psi3B = elldivpol(B,3);
+fE = (psi3E/x)/content(psi3E/x);
+fB = psi3B/(3*x+15376); fB = fB/content(fB);
+print("psi3(E) = x * (", fE, ")");
+print("psi3(B) = (3x+15376) * (", fB, ")");
+print("fE polredabs: ", polredabs(fE,1));
+print("fB polredabs: ", polredabs(fB,1));
+cE = polcompositum(fE, x^2+x+1); pE = polredbest(subst(cE[1],x,z),1)[1]; ME = nfinit(pE);
+cB = polcompositum(fB, x^2+x+1); pB = polredbest(subst(cB[1],x,z),1)[1]; MB = nfinit(pB);
+print("ME_Q = Q(zeta3, cuberoot(1900171)): poly = ", pE, " disc = ", ME.disc, " factors = ", factor(ME.disc));
+print("MB_Q = Q(zeta3, cuberoot(239)): poly = ", pB, " disc = ", MB.disc, " factors = ", factor(MB.disc));
+print("nfisisom(ME,MB)= ", nfisisom(ME.pol, MB.pol));
+\\ explicit S,T on B in M=Q(zeta3,theta)
+M = MB; zM = nfroots(M, x^2+x+1)[1]; th = nfroots(M, x^3-239)[1];
+print("zeta3 = ", zM, " theta = ", th);
+xS = -15376/3; yS = (1908775 - 1900171*zM)/9; xT = 3*th^2 + 124*th; yT = 956;
+BM = ellinit(A, M); S=[Mod(xS,M.pol),yS]; T=[xT,Mod(yT,M.pol)];
+print("S = (", xS, ", ", yS, ") = (", xS, ", (1908775 - 1900171*zeta3)/9 )");
+print("T = (3*theta^2 + 124*theta, 956)");
+print("S,T on B: ", yS^2+(A[1]*xS+A[3])*yS-(xS^3+A[4]*xS+A[5])==0, " ", yT^2+(A[1]*xT+A[3])*yT-(xT^3+A[4]*xT+A[5])==0);
+print("3S=O, 3T=O: ", ellmul(BM,S,3)==[0], " ", ellmul(BM,T,3)==[0]);
+gal=nfgaloisconj(M); gsig=0; gtau=0;
+for(i=1,#gal, g=gal[i]; if(nfgaloisapply(M,g,zM)==zM && nfgaloisapply(M,g,T)==elladd(BM,T,S), gsig=g); if(nfgaloisapply(M,g,zM)==zM^2 && nfgaloisapply(M,g,T)==T && nfgaloisapply(M,g,S)==ellneg(BM,S), gtau=g));
+print("sigma exists: ", gsig!=0, " tau exists: ", gtau!=0);
+print("sigma(zeta3)=zeta3: ", nfgaloisapply(M,gsig,zM)==zM, " sigma(theta)=? zeta3*theta: ", nfgaloisapply(M,gsig,th)==zM*th);
+print("sigma(S)=S: ", nfgaloisapply(M,gsig,S)==S, " sigma(T)=T+S: ", nfgaloisapply(M,gsig,T)==elladd(BM,T,S));
+print("tau(zeta3)=zeta3^2: ", nfgaloisapply(M,gtau,zM)==zM^2, " tau(theta)=theta: ", nfgaloisapply(M,gtau,th)==th);
+print("tau(S)=-S: ", nfgaloisapply(M,gtau,S)==ellneg(BM,S), " tau(T)=T: ", nfgaloisapply(M,gtau,T)==T);
+print("tau*sigma=sigma^2*tau (on T): ", nfgaloisapply(M,gtau,nfgaloisapply(M,gsig,T))==nfgaloisapply(M,gsig,nfgaloisapply(M,gsig,nfgaloisapply(M,gtau,T))));
