@@ -15,7 +15,7 @@ from collections import deque
 import numpy as np
 
 INF = 10**9
-PMAX_TREE = 20000   # level-1 exhaustive enumeration via root finding
+PMAX_TREE = 200000   # v3: level-1 exhaustive enumeration via root finding (was 20000)
 PMAX_CHILD = 500    # expansion of singular residue discs (p^2 children)
 NODE_CAP = 400000
 DEPTH_CAP = 40

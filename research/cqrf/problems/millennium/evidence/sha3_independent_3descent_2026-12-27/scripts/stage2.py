@@ -13,7 +13,8 @@ sys.path.insert(0, "scripts")
 import indep3 as I
 
 D_HAT = -3
-PMAX_CHILD2 = 4000   # v2: was indep3.PMAX_CHILD = 500 (only affects classes that were UNDECIDED)
+import os
+PMAX_CHILD2 = int(os.environ.get('S2_PMAX_CHILD', 4000))   # v2: was indep3.PMAX_CHILD = 500 (only affects classes that were UNDECIDED)
 INF = I.INF
 
 # ---------------- generic homogeneous cubic as dict {(i,j,k): c}

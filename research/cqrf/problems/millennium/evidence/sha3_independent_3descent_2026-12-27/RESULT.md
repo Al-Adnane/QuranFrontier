@@ -29,3 +29,6 @@ Expected values: D from the published sources (24060f1: Sel^phihat = <2,3,5>, di
 
 ## Files
 PREREGISTRATION.md, SOURCES.md, HASHES.txt, comparison.json, work/ (input sets, frozen engine hashes, v1 engine), scripts/, logs/ (all run outputs including mutation and no-cache runs), SHA256SUMS.
+
+## Update 2026-12-27 (later): set C and engine v3
+Set C (298 random curves) was run: Stage 1 matches the first implementation on 298 of 298 after the exhaustive-prime limit was raised from 20,000 to 200,000 (two curves had been undecided at a prime near 30,000; v2 engine kept in work/indep3.v2_final_2237.py; sets D, A, B, F rerun with identical results). Stage 2 and the combined check are in RESULT_STAGE2_AND_SETC.md. The statement above that set C was not run is superseded.
