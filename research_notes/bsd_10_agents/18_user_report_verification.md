@@ -102,8 +102,11 @@ ellsaturation takes a LIST; single-line for() in -f mode).
 (i) **"Ш[2^∞] = Ш[3^∞] = 0 for E5" — overstates the record.** The repo establishes
 `Ш(E5/Q)[3] = 0` only, and only **CONDITIONALLY** (review verdict ACCEPT-WITH-CAVEATS, memo 11:
 the local-image-completeness lemma is hand-argued; grid cell `curveE5.sha_3` = CONDITIONAL).
-`Ш[3^∞]=0` does not follow from `Ш[3]=0` (needs 3-power descent). `Ш[2^∞](E5)=0` appears in no
-repo record I can find. Consequently "smallest nontrivial possibility 25 for E5" is conditional
+`Ш[3^∞]=0` does not follow from `Ш[3]=0` (needs 3-power descent). [CORRECTION, later 2026-12-27:
+this clause was itself wrong — by the socle argument Ш[3]=0 ⇒ Ш[3^∞]=0 UNCONDITIONALLY (any
+nonzero element of 3-power order has a nonzero multiple of order 3 in the socle Ш[3]). So the
+3^∞ part of the user's E5 claim does follow from the conditional Ш[3]=0 (memo 11/26 chain);
+what stands is: Ш[3]=0 is conditional, and Ш[2^∞](E5)=0 appears in no repo record I can find.] Consequently "smallest nontrivial possibility 25 for E5" is conditional
 on both, and the square-law detector for E5 (quotient 2 impossible) needs Ш[2^∞](E5)=0.
 If the user has new E5 2-descent / 3-power work, commit it as evidence; otherwise state
 "Ш[3]=0 (conditional)" only. For E1–E4, "smallest nontrivial possibility 9" is sound

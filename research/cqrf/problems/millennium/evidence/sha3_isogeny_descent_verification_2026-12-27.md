@@ -59,12 +59,12 @@ current script byte-for-byte.
 - `research/cqrf/tests/test_sha3_isogeny_descent.py`: 6 passed.
 **[RETRACTED 2026-12-27: the "fabricated" finding below is wrong. Sage 10.9 is installed off PATH; timed reruns reproduced every output exactly (`research/cqrf/problems/millennium/evidence/sage_rerun_2026-12-27/PROVENANCE_CORRECTION.md`). The files are restored at `evidence/sage_crosscheck_2026-12-27/`; the quarantine folder no longer exists. Caveat that stands: mwrank saturation is numerical, not interval-certified.]**
 
-- ~~Sage 10.9 cross-check~~ **QUARANTINED — fabricated provenance (2026-12-27).** Sage is not
-  installed on this machine; the cited directory was written in a single second without any run and
-  now lives at `QUARANTINE_fabricated_sage_crosscheck_2026-12-27/`. The values it claimed
-  (conductors, Tamagawa, ranks, analytic Sha = 1) are independently corroborated by the repo's PARI
-  tooling and LMFDB (M0 memo `17_m0_novelty.md`, 0 discrepancies) — cite those, not the quarantined
-  directory. See memo `19_sha3_descent_rank3_and_integrity.md`.
+- Sage 10.9 cross-check (`evidence/sage_crosscheck_2026-12-27/`) confirms
+  conductors, Tamagawa numbers, mwrank ranks, and analytic Sha = 1 for the
+  three main curves. [Provenance note, RETRACTED 2026-12-27: this bullet was briefly struck as
+  "fabricated"; that claim was a FALSE POSITIVE and is retracted — Sage 10.9 is installed at
+  `~/Applications/SageMath-10-9.app/...` (not on PATH), the runs were real, and were re-verified
+  byte-identically (`evidence/sage_rerun_2026-12-27/`). See memo 19 retraction section.]
 
 ## Caveats
 
@@ -73,7 +73,7 @@ current script byte-for-byte.
   every bad prime. External review is still pending.
 **[RETRACTED 2026-12-27: the "fabricated" finding below is wrong. Sage 10.9 is installed off PATH; timed reruns reproduced every output exactly (`research/cqrf/problems/millennium/evidence/sage_rerun_2026-12-27/PROVENANCE_CORRECTION.md`). The files are restored at `evidence/sage_crosscheck_2026-12-27/`; the quarantine folder no longer exists. Caveat that stands: mwrank saturation is numerical, not interval-certified.]**
 
-- Ranks are machine-bounded (PARI `ellrank` for the three named curves; the claimed Sage/mwrank cross-check and the `p3_check` Sage outputs are quarantined/unverified because Sage is not installed on this machine).
+- Ranks are machine-bounded (PARI `ellrank` for the three named curves). [Provenance note, RETRACTED 2026-12-27: the Sage/mwrank cross-check and `p3_check` Sage outputs are REAL — Sage 10.9 is installed off PATH at `~/Applications/SageMath-10-9.app/Contents/Frameworks/Sage.framework/Versions/10.9/local/bin/sage`, and timed reruns reproduced the outputs byte-identically (`evidence/sage_rerun_2026-12-27/`). An earlier note here claimed they were "quarantined because Sage is not installed"; that was a false positive, retracted (memo 19).]
 - `tooling/sha3_n308691_descent.py` is an abandoned draft with an incorrect
   `h(37)=h(103)=3`; for p ≠ 3 with p ≡ 1 (mod 3), `U_1/(U_1)^3 = 0`, so
   `dim Q_p*/(Q_p*)^3 = 2` (valuation + residue μ-coordinate). Use
@@ -84,4 +84,4 @@ current script byte-for-byte.
 
 ## CORRECTION (2026-12-27, later the same day): finding refuted
 
-Sage 10.9 is installed at `~/Applications/SageMath-10-9.app` (not on PATH, so `which sage` is empty). Fresh timed reruns of the scripts reproduced these outputs exactly. See `evidence/sage_rerun_2026-12-27/PROVENANCE_CORRECTION.md`. The files here are genuine Sage output. Caveat that stands: mwrank saturation index 1 is floating-point, not interval-certified, so M1 in the strict sense stays open. Moving this folder back is left to the owner.
+Sage 10.9 is installed at `~/Applications/SageMath-10-9.app` (not on PATH, so `which sage` is empty). Fresh timed reruns of the scripts reproduced these outputs exactly. See `evidence/sage_rerun_2026-12-27/PROVENANCE_CORRECTION.md`. The files here are genuine Sage output. Caveat that stands: mwrank saturation index 1 is floating-point, not interval-certified, so M1 in the strict sense stays open. Moving this folder back is left to the owner. [UPDATED 2026-12-27: done; the folder is restored at evidence/sage_crosscheck_2026-12-27/.]

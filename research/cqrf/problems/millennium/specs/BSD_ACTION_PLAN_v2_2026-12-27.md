@@ -90,3 +90,6 @@ What the work does NOT prove, stated plainly:
 - Hardcoded exit codes in script output are not evidence (C4 stays in force).
 - Subagent reports are model output, not approvals.
 - No claim that BSD is proved, that Ш is finite, or that #Ш = 1 without a qualifier.
+
+## Supersession note, 2026-12-27 (appended; earlier text unchanged)
+Statements above that the Cassels-Tate pairing for r2_11_630 is "not computed", "unproven" or "NOT DONE" describe the state before the van Beek-Fisher implementation. The pairing has since been computed: see cqrf/problems/millennium/evidence/sha3_cassels_tate_pairing_2026-12-27/RESULT.md (matrix alternating of rank 2, point classes in the kernel, non-zero on the classes 7 and 5, giving Sha(E)[3] = 0 and Sha(E')[3] = (Z/3)^2; 3-torsion only, BSD stays OPEN; one published example reproduced, the second not). The claim that the pairing is necessarily zero is refuted by that computation.

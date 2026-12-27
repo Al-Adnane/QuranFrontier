@@ -25,6 +25,28 @@ Method (all arithmetic in PARI/GP 2.19.1, F_3 linear algebra here):
      Sha(E)[3] = 0 and Sha(E')[3] = 0. If larger, the excess is
      dim Sha(E)[phi] + dim Sha(E')[phihat] > 0 and is reported.
 
+Hardening (2026-12-27, review specs/SHA3_ADVERSARIAL_REVIEW_2026-12-27.md, items D-M2/3/5/6):
+  * D-M3: every sampled p-adic y used for a local image must have relative precision
+    padicprec(y,p) - v_p(y) >= 2 at p = 3 (the unit class is read mod 9) and >= 1 at every
+    other prime. A sample below this raises PrecisionError. Limitation: y-values equal to 0 at
+    working precision (no significant digit, e.g. O(2^22)) are skipped by the pre-existing
+    filter ys[i]!=0, as before. So every sample reaching the check has relative precision >= 1:
+    the condition at p != 3 holds by construction and the assertion has force only at p = 3.
+    Skipping a sample can only shrink the sampled span, which must still equal the formula.
+  * D-M5: the Mordell-Weil generators used (Cremona tables in family mode, ellrank output
+    otherwise) must lie on the curve, be as many as the rank used, and have a clearly nonzero
+    regulator. This is a NUMERICAL check (ellheightmatrix at \\p 60; normalised determinant
+    det(H)/prod(H_ii) > REG_NORM_TOL), not an exact one. Failure raises IndependenceError.
+  * D-M2: the output key "ratio_from_local_dims" is NOT an independent duality cross-check.
+    For every input it equals "cassels_ratio_exp" by algebra (see the comment in run()), so
+    the comparison in "conclusion" can never fail. The key is kept so stored certificates and
+    digests stay comparable; it is a consistency identity only.
+  * D-M6: no parity test is done in this file. The family runner's root-number test
+    (sha3_family_run.py, key "parity_ok") checks only the parity of the product of the local
+    factors, not their direction; see that file.
+  The new data is stored under res["hardening"], which is added AFTER the digest is computed,
+  so the digest and every pre-existing field are unchanged.
+
 Usage: python3.14 sha3_isogeny_descent.py LABEL [--write]
 """
 from __future__ import annotations
@@ -43,6 +65,36 @@ EVID = Path(__file__).resolve().parents[1] / "evidence"
 SCHEMA = "SHA3-ISOGENY-DESCENT-1.0"
 GP = "/opt/homebrew/bin/gp"
 PADIC_DIGITS = 24
+# D-M3: minimum relative p-adic precision of each sampled y (3 -> unit class mod 9).
+MIN_RELPREC_AT_3 = 2
+MIN_RELPREC_OTHER = 1
+# D-M5: normalised regulator det(H)/prod(H_ii) (in (0, 1] by Hadamard) must exceed this.
+# Dependent points give about 1e-70 at \p 60; genuine Cremona bases give far above 1e-20.
+REG_NORM_TOL = 1e-20
+HEIGHT_TOL = 1e-20
+
+
+class PrecisionError(RuntimeError):
+    """A sampled p-adic value has too little relative precision for its local class."""
+
+
+class IndependenceError(RuntimeError):
+    """The Mordell-Weil generators used are not (numerically) independent, or miscounted."""
+
+
+def min_relprec_required(p: int) -> int:
+    return MIN_RELPREC_AT_3 if p == 3 else MIN_RELPREC_OTHER
+
+
+def check_relprec(p: int, relprec, context: str = "") -> None:
+    """D-M3: raise PrecisionError unless relprec >= the requirement at p.
+    relprec None means an exact value (infinite precision) and passes."""
+    if relprec is None:
+        return
+    need = min_relprec_required(p)
+    if int(relprec) < need:
+        raise PrecisionError(f"{context} p={p}: sampled y has relative p-adic precision "
+                             f"{relprec} < {need} required (PADIC_DIGITS={PADIC_DIGITS})")
 
 CURVES = {
     "1862a1_E5": {"a": [-7, 0, 7, 0, 0], "T": [0, 0]},
@@ -201,19 +253,61 @@ def sample_local(ET: list, p: int) -> list[tuple]:
             L.append(
                 f"for(a=0,{maxa}, x={sgn}*a/{den}+O({p}^{PADIC_DIGITS}); ys=ellordinate(E,x);"
                 f" for(i=1,#ys, if(ys[i]!=0, vv=valuation(ys[i],{p}); uu=lift(ys[i]/{p}^vv);"
-                f' print("P\\t",vv,"\\t",uu))));')
+                f' print("P\\t",vv,"\\t",uu,"\\t",padicprec(ys[i],{p})-vv))));')
     for j in (1, 2, 3):
         L.append(
             f"for(a=1,{min(maxa, 80)}, x=a*{p}^{j}+O({p}^{PADIC_DIGITS}); ys=ellordinate(E,x);"
             f" for(i=1,#ys, if(ys[i]!=0, vv=valuation(ys[i],{p}); uu=lift(ys[i]/{p}^vv);"
-            f' print("P\\t",vv,"\\t",uu))));')
+            f' print("P\\t",vv,"\\t",uu,"\\t",padicprec(ys[i],{p})-vv))));')
     L.append("}")
     out = []
     for ln in gp("\n".join(L)):
         parts = ln.split("\t")
-        if len(parts) == 3 and parts[0].strip() == "P":
-            out.append((int(parts[1]), int(parts[2])))
+        if len(parts) == 4 and parts[0].strip() == "P":
+            rp = parts[3].strip()
+            rp = None if rp in ("+oo", "oo") else int(rp)
+            out.append((int(parts[1]), int(parts[2]), rp))
+        elif parts[0].strip() == "P":
+            raise RuntimeError(f"unparsed sample line at p={p}: {ln!r}")
     return out
+
+
+def mw_independence(a0: list, gens: str, rank: int) -> dict:
+    """D-M5: numerical independence check of the generators used, on the input model E0.
+    Requires: every point on E0, #gens == rank, each canonical height > HEIGHT_TOL, and
+    det(H)/prod(H_ii) > REG_NORM_TOL for the height matrix H. Raises IndependenceError."""
+    s = f"""
+\\p 60
+E0=ellinit({a0}); G={gens};
+print("NG\\t", #G);
+print("ON\\t", vector(#G,i,ellisoncurve(E0,G[i])));
+{{if(#G, H=ellheightmatrix(E0,G); printf("DIAG\\t%s\\n", vector(#G,i,strprintf("%.6e",H[i,i])));
+  printf("DET\\t%.12e\\n", matdet(H)); pd=prod(i=1,#G,H[i,i]);
+  printf("NORM\\t%.12e\\n", if(pd > 10^-40, matdet(H)/pd, 0.)),
+  print("DET\\t1"); print("NORM\\t1"); print("DIAG\\t[]"));}}
+"""
+    d = kv(gp(s))
+    missing = [k for k in ("NG", "ON", "DIAG", "DET", "NORM") if k not in d]
+    if missing:
+        raise IndependenceError(f"independence check incomplete (GP output lacks {missing}): {d}")
+    ng = int(d["NG"])
+    on = d["ON"].strip("[]").replace(" ", "")
+    on_all = all(x == "1" for x in on.split(",")) if on else True
+    diag = [float(x.strip().strip('"').replace(" ", "")) for x in d["DIAG"].strip("[]").split(",")
+            if x.strip()]
+    reg = float(d["DET"].replace(" ", ""))
+    norm = float(d["NORM"].replace(" ", ""))
+    res = {"n_generators": ng, "rank_used": rank, "all_on_curve": on_all,
+           "min_height": min(diag) if diag else None, "height_matrix_det": reg,
+           "normalised_regulator": norm,
+           "method": ("numerical: PARI ellheightmatrix (PARI height normalisation) at \\p 60, "
+                      "det/prod(diag) > %g" % REG_NORM_TOL)}
+    ok = (ng == rank and on_all and (not diag or min(diag) > HEIGHT_TOL)
+          and (ng == 0 or norm > REG_NORM_TOL))
+    res["independent"] = ok
+    if not ok:
+        raise IndependenceError(f"Mordell-Weil generators fail the independence check: {res}")
+    return res
 
 
 def global_alpha_classes(ET: list, gens_E0: str, a0: list, T: list) -> list[Fraction]:
@@ -271,11 +365,19 @@ def run(label: str, a0=None, T=None, given=None) -> dict:
                     "mu3_in_Qp": mu == 3, "h": hdim(p), "dim_alpha_formula": dim_hat,
                     "dim_phi_side": hdim(p) - dim_hat}
 
+    # D-M5: the generators used must be independent and as many as the rank
+    mw = mw_independence(a0, d["GENS"], r)
+
     # sampling
     gys = global_alpha_classes(ET, d["GENS"], a0, T)
+    relprec_min = {}
     for p in S:
         samp = sample_local(ET, p)
-        classes = {class_vec(p, v, u) for v, u in samp}
+        for _v, _u, rp in samp:  # D-M3: abort loudly on any low-precision sample
+            check_relprec(p, rp, label)
+        finite = [rp for _v, _u, rp in samp if rp is not None]
+        relprec_min[str(p)] = min(finite) if finite else None
+        classes = {class_vec(p, v, u) for v, u, _rp in samp}
         gcls = {rational_class(p, y) for y in gys if y != 0}
         sp = span(classes | gcls, hdim(p))
         need = 3 ** local[p]["dim_alpha_formula"]
@@ -309,7 +411,11 @@ def run(label: str, a0=None, T=None, given=None) -> dict:
     ratio_exp = 1 - 1 + sum_c + (v3(uP) - v3(uE))
     local_cassels_exp = ratio_exp - 1  # product of local factors incl. infinity, without torsion
     dim_phi = dim_hat + ratio_exp
-    # duality cross-check of the ratio: sum over p of (dim_phi_side - dim E(Q_p)[phi]) - 1 + 1
+    # D-M2: NOT an independent check. This is a consistency identity: for every p in S,
+    # dim_phi_side - 1 = h_p - dim_alpha_formula - 1 = v3(c_p(E')/c_p(E)) (+ v3(u_E') - v3(u_E)
+    # at p = 3), using the same Tamagawa numbers and scalings as cassels_ratio_exp. So
+    # ratio_from_local == ratio_exp for every input and the comparison below cannot fail.
+    # The key name is kept for comparability with stored certificates (it is in the digest).
     ratio_from_local = sum(local[p]["dim_phi_side"] - 1 for p in S) - 1 + 1
     excess = dim_phi + dim_hat - (r + 1)
     all_spans = all(local[p]["span_meets_formula"] for p in S)
@@ -337,6 +443,15 @@ def run(label: str, a0=None, T=None, given=None) -> dict:
     }
     blob = json.dumps(res, sort_keys=True).encode()
     res["digest"] = hashlib.sha256(blob).hexdigest()
+    # Added after the digest on purpose: the digest and all fields above are unchanged.
+    res["hardening"] = {
+        "note": "added 2026-12-27 (review D-M2/3/5/6); not covered by digest",
+        "relprec_required": {"p=3": MIN_RELPREC_AT_3, "other p": MIN_RELPREC_OTHER},
+        "min_relprec_by_prime": relprec_min,
+        "mw_independence": mw,
+        "ratio_from_local_dims_status": ("consistency identity, equal to cassels_ratio_exp by "
+                                         "algebra; not an independent duality check"),
+    }
     return res
 
 
@@ -350,6 +465,9 @@ def main() -> int:
                                           "r_plus_1", "excess", "all_local_spans_meet_formula",
                                           "cassels_ratio_exp", "ratio_from_local_dims",
                                           "conclusion")}, indent=1))
+    print("note: ratio_from_local_dims is a consistency identity (equal to cassels_ratio_exp "
+          "by algebra), not an independent check")
+    print("hardening:", json.dumps(res["hardening"], sort_keys=True))
     for p, v in res["local"].items():
         print(p, {k: v[k] for k in ("c_E", "c_Ep", "dim_alpha_formula", "sampled_span_size",
                                      "span_meets_formula", "global_generator_classes_in_image")})

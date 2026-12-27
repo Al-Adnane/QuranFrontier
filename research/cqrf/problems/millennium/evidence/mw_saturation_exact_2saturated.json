@@ -1,0 +1,53 @@
+{
+  "schema_version": "MW-SATURATION-EXACT-2SAT-1.0",
+  "status": "MACHINE_BOUNDED_VERIFICATION",
+  "note": "Exact rational-root 2-descent via tooling/mw_saturation/two_exact.gp for E1-E4. All seven nonzero generator combinations are outside 2E(Q). Corroborated by evidence/mw_saturation/m1_certificate.json (rigorous Arb interval certificates from tooling/mw_saturation/m1_arb_cert.py): B<3 for all four curves, index=1 for all four curves, two_sat=true for all four curves. Combined with exact 2-saturation, this establishes index 1; what remains for M1 is the written M_p/Mueller-Stumpe hypothesis check and independent review, not a missing Arb enclosure.",
+  "source_script": "research/cqrf/problems/millennium/tooling/mw_saturation/two_exact.gp",
+  "source_log": "research/cqrf/problems/millennium/evidence/mw_saturation/m1_two_exact.log",
+  "audited_candidate": "research/cqrf/problems/millennium/evidence/mw_saturation_candidate.json",
+  "arb_certificate": "research/cqrf/problems/millennium/evidence/mw_saturation/m1_certificate.json",
+  "arb_script": "research/cqrf/problems/millennium/evidence/mw_saturation/m1_arb_cert.py",
+  "curves": {
+    "curve0_N65428": {
+      "model": [-16, 1],
+      "generators": [[-4, 1], [-2, 5], [0, 1]],
+      "all_seven_nonzero_combos_not_in_2E": true,
+      "two_saturated_exact": true
+    },
+    "curve1_N66848": {
+      "model": [-13, 4],
+      "generators": [[-3, 4], [-1, 4], [0, 2]],
+      "all_seven_nonzero_combos_not_in_2E": true,
+      "two_saturated_exact": true
+    },
+    "curve2_N88024": {
+      "model": [14, 1],
+      "generators": [[0, 1], [1, 4], [4, 11]],
+      "all_seven_nonzero_combos_not_in_2E": true,
+      "two_saturated_exact": true
+    },
+    "curve3_N274784": {
+      "model": [19, 16],
+      "generators": [[1, 6], [3, 10], [28, 150]],
+      "all_seven_nonzero_combos_not_in_2E": true,
+      "two_saturated_exact": true
+    }
+  },
+  "audit_findings": {
+    "floating_point_fields_in_candidate": ["Reg", "C", "c_lb", "B"],
+    "floating_point_source": "run_certify.gp at 38-digit GP precision",
+    "exact_rational_test": "two_exact.gp (polynomial factorization + issquare, exact rational arithmetic)",
+    "arb_certificate_present": true,
+    "arb_certificate_path": "evidence/mw_saturation/m1_certificate.json",
+    "bounds": {
+      "curve0_N65428": {"B_lt_2": false, "B_lt_3": true, "index": 1},
+      "curve1_N66848": {"B_lt_2": true, "B_lt_3": true, "index": 1},
+      "curve2_N88024": {"B_lt_2": false, "B_lt_3": true, "index": 1},
+      "curve3_N274784": {"B_lt_2": false, "B_lt_3": true, "index": 1}
+    },
+    "narrow_margin_note": "curve1_N66848 has rigorous B<2; curves E1/E3/E4 have rigorous B<3 (not B<2). Combined with exact 2-saturation, index=1 for all four curves.",
+    "remaining_for_m1": "Written M_p / Mueller-Stumpe hypothesis check and independent review.",
+    "gap": "No remaining computational gap for exact 2-saturation + index bound. Remaining: written M_p/Mueller-Stumpe hypothesis argument and independent review."
+  },
+  "conclusion": "All 28 nonzero combinations across E1-E4 are outside 2E(Q). two_saturated_exact = true for all four curves. Rigorous Arb certificates (m1_certificate.json) give B<3 for all, B<2 for curve1_N66848, index=1 for all. What remains for M1: written M_p/Mueller-Stumpe hypothesis check and independent review."
+}

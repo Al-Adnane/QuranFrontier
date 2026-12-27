@@ -1,0 +1,21 @@
+default(realprecision, 100);
+/* Certify rank 2 for r2_11_630 and r2_124_239 */
+E = ellinit([11, 0, 630, 0, 0]);
+print("r2_11_630: y^2 + 11xy + 630y = x^3");
+print("  conductor = ", ellglobalred(E)[1]);
+print("  rank = ", ellrank(E, 12));
+print("  torsion = ", elltors(E));
+G = ellrank(E, 12)[4];
+print("  free generators = ", G);
+print("  height matrix = ", ellheightmatrix(E, G));
+print("  determinant = ", matdet(ellheightmatrix(E, G)));
+print();
+E2 = ellinit([124, 0, 239, 0, 0]);
+print("r2_124_239: y^2 + 124xy + 239y = x^3");
+print("  conductor = ", ellglobalred(E2)[1]);
+print("  rank = ", ellrank(E2, 12));
+print("  torsion = ", elltors(E2));
+G2 = ellrank(E2, 12)[4];
+print("  free generators = ", G2);
+print("  height matrix = ", ellheightmatrix(E2, G2));
+print("  determinant = ", matdet(ellheightmatrix(E2, G2)));

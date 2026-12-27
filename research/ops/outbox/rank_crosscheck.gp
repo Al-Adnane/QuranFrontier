@@ -1,0 +1,21 @@
+default(realprecision, 100);
+E1 = ellinit([-16, 1]);
+E2 = ellinit([-13, 4]);
+E3 = ellinit([14, 1]);
+E4 = ellinit([19, 16]);
+
+print("=== N=65428: y^2 = x^3 - 16x + 1 ===");
+print("  rootno = ", ellrootno(E1));
+print("  analyticrank = ", ellanalyticrank(E1));
+print();
+print("=== N=66848: y^2 = x^3 - 13x + 4 ===");
+print("  rootno = ", ellrootno(E2));
+print("  analyticrank = ", ellanalyticrank(E2));
+print();
+print("=== N=88024: y^2 = x^3 + 14x + 1 ===");
+print("  rootno = ", ellrootno(E3));
+print("  analyticrank = ", ellanalyticrank(E3));
+print();
+print("=== N=274784: y^2 = x^3 + 19x + 16 ===");
+print("  rootno = ", ellrootno(E4));
+print("  analyticrank = ", ellanalyticrank(E4));

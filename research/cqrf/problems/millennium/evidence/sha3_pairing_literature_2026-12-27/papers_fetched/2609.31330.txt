@@ -1,0 +1,1712 @@
+                                             EXPERIMENTS ON 3-ISOGENY SELMER GROUPS OF ELLIPTIC CURVES
+                                                               WITH A 3-TORSION POINT
+
+                                                                                ARIEL WEISS AND DONGCHEN ZOU
+
+
+
+
+                                                   Abstract. Let EA,B : y 2 + Axy + By = x3 be an elliptic curve over Q. The 3-torsion point (0, 0)
+
+
+
+
+arXiv:2609.31330v1 [math.NT] 25 Sep 2026
+                                                                                        ′
+                                                   induces a 3-isogeny ϕ : EA,B → EA,B     . Assuming EA,B has good reduction at 3, we construct an
+                                                                                     ′
+                                                   explicit (m + t) × m matrix MA,B over F3 , whose kernel encodes the dual isogeny Selmer group
+                                                           ′
+                                                   Selϕ̂ (EA,B ) modulo the image of the torsion point (0, 0). Here, m = ω(B) − 1, and t encodes the
+                                                   global Selmer ratio 3t−2 .
+                                                                      ′
+                                                      We compute MA,B     in various regimes for billions of elliptic curves EA,B . Based on our data, and
+                                                   motivated by prevalence of random linear algebraic models throughout number theory, we conjecture
+                                                                                                ′
+                                                   that, for fixed m and t, the matrices MA,B       become uniformly distributed, and we formulate a
+                                                   corresponding conjecture for the distribution of Selϕ (EA,B ). Our model predicts that, for fixed t,
+                                                   the average size of Selϕ (EA,B ) is 1 + 3t .
+
+
+                                                                                          1. Introduction
+                                           Let E be a family of elliptic curves. A fundamental problem in arithmetic statistics is to understand
+                                           the average behaviour of curves in E. How are their ranks and Selmer ranks distributed? What
+                                           can be said about their Tate–Shafarevich groups and other arithmetic invariants? For the family
+                                           of all elliptic curves over Q, the conjectural answers to these questions are expressed through
+                                           random linear algebra [Del01, Del07, PR12, BKL+ 15, PPVW19]. Random linear algebra plays a
+                                           similar role elsewhere in number theory. For example, the Cohen–Lenstra heuristics [CL84] model
+                                           class groups by random finite abelian groups, and the Friedman–Washington model [FW89] realises
+                                           closely related distributions as cokernels of random p-adic matrices. The recurring principle is
+                                           that once the visible arithmetic constraints have been imposed, the remaining statistics should be
+                                           governed by a natural random linear-algebraic object.
+                                           This paper asks what that principle should mean when every curve in the family E carries an isogeny.
+                                           If ϕ : E → E ′ is an isogeny and ϕb its dual, then the Selmer groups Selϕ (E) and Selϕ̂ (E ′ ) are linked
+                                           by global duality. Indeed, by a formula of Cassels [Cas65], we have
+                                                                                  # Selϕ (E)     #E[ϕ](Q)
+                                           (1.1)                                            ′
+                                                                                               =             c(ϕ, E)
+                                                                                  # Selϕ̂ (E )   #E ′ [ϕ](Q)
+                                                                                                       b
+                                                                                                                              Q
+                                           where c(ϕ, E) denotes the (global) Selmer ratio, a product c(ϕ, E) =                   v≤∞ cv (ϕ, E), where
+                                                                                                                   ϕ
+                                                                                                           → E ′ (Qv ))
+                                                                                            # coker(E(Qv ) −
+                                                                              cv (ϕ, E) =                      ϕ
+                                                                                                           → E ′ (Qv ))
+                                                                                              # ker(E(Qv ) −
+                                           is the local Selmer ratio. Thus, the two groups Selϕ (E) and Selϕ̂ (E ′ ) cannot be modelled indepen-
+                                           dently. The distribution of the global Selmer ratio can have a decisive impact on the distributions
+                                           of Selϕ (E) and Selϕ̂ (E ′ ). In many natural families, its variation can force one of the two isogeny
+
+                                             2020 Mathematics Subject Classification. Primary 11G05; Secondary 15B52, 11Y40.
+                                             Key words and phrases. Elliptic curves, arithmetic statistics, isogeny Selmer groups,global Selmer ratios.
+                                                                                                     1
+Selmer groups to become typically large and make its average size and higher moments infinite
+[KLO14, KLO16, CHL19, ABS24, Cha24, CV25, Phi25]. Koymans–Smith [KS26] conjecture more
+generally that all unbounded Selmer moments arise from constraints imposed by global duality.
+These results suggest that the global Selmer ratio should be treated as one of the visible arith-
+metic constraints in the principle above: in order for the distribution of Selϕ (E) and Selϕ̂ (E ′ ) to be
+governed by linear algebra, we should first control for the global Selmer ratio.
+We investigate this principle experimentally in the family E of elliptic curves over Q with a rational
+point of order 3. Every curve in E has a unique normalised model
+                                      EA,B : y 2 + Axy + By = x3
+with A, B ∈ Z, B > 0 and p3 ∤ B whenever p | A (see Section 2.1). The 3-torsion point (0, 0)
+                                ′
+induces a 3-isogeny ϕ : EA,B → EA,B . We let H(EA,B ) = max |A|3 , B be the height of EA,B .
+This family is a particularly revealing test case: Bhargava–Ho prove that its average rank is bounded
+[BH22], while recent work of Chan–Verzobio, Phillips, and Koymans–Smith shows that variation
+in the global Selmer ratio leads to arbitrarily large Selmer groups and infinite Selmer moments
+[CV25, Phi25, KS26]. We conjecture that, after controlling for the visible arithmetic constraints—
+torsion, and the global Selmer ratio—the remaining Selmer distribution is governed by random linear
+algebra. The particular random-matrix model comes from an explicit 3-descent: after removing the
+class forced by rational torsion, we show that the 3-isogeny Selmer groups are described by the
+kernels of an explicit matrix and its transpose.
+
+Conjecture 1.1. Fix an integer t, and let Et denote the set of elliptic curves E ∈ E with global
+Selmer ratio c(ϕ, E) = 3t−2 . Let Et (X) denote the set of elliptic curves E ∈ Et with height at most
+X. Then for every integer d ≥ max(0, −t)
+                               n                                    o
+                             # E ∈ Et (X) : dim Selϕ̂ (E ′ ) = d + 1
+                       lim                                             = Pt (d),
+                      X→∞                   #Et (X)
+where Pt (d) is the limit, as m → ∞ of the probability that a random (m + t) × m matrix over F3
+has nullity d.
+
+The indexing in the conjecture incorporates the two constraints we are controlling for. Indeed, we
+have #E[ϕ](Q) = 3 and #E ′ [ϕ](Q)
+                             b      = 1, so (1.1) gives
+(1.2)                          dimF3 Selϕ (E) − dimF3 Selϕ̂ (E ′ ) = t − 1
+for every E ∈ Et . When B is not a cube, the 3-torsion point (0, 0) ∈ EA,B (Q) maps to a non-
+                      ′
+zero class in Selϕ̂ (EA,B                                                             ′
+                          ). Therefore, accounting for this class, if d = dim Selϕ̂ (EA,B ) − 1, then
+d ≥ max(0, −t), which is also the minimum nullity of an (m + t) × m matrix.
+Conjecture 1.1 asserts that the distribution of Selϕ̂ (E ′ ) for E ∈ Et matches a random matrix
+distribution. In fact, our experiments support the more refined conjecture that the distribution
+of Selϕ̂ (E ′ ) is actually determined by random matrices. We begin with the explicit 3-descent of
+Cohen–Pazuki [CP09] and the local descriptions used by Chan [Cha24]. Our construction relies
+on the identification H 1 (Q, EA,B′   b ≃ H 1 (Q, µ3 ) ≃ Q× /Q×3 , which allows us to identify every
+                                     [ϕ])
+Selϕ̂ (EA,B ) as a subgroup of Q /Q×3 . Under this identification, the Kummer map maps the torsion
+        ′                         ×
+
+point (0, 0) to [B]−1 ∈ Q× /Q×3 . Suppose that EA,B ∈ Et has good reduction at 3 and that neither
+B nor A3 − 27B is a rational cube. In Section 3, we construct an explicit matrix MA,B over F3 with
+                                                    2
+dimensions (m + t) × (m + 1), where m = ω(B) − 1, and prove in Theorems 3.9 and 3.10 that
+                                                               
+                                                           ′
+                              nullity MA,B = dimF3 Selϕ̂ (EA,B ) ,
+and that
+                                           T
+                                  nullity MA,B = dimF3 Selϕ (EA,B ).
+The columns of MA,B are indexed by the primes dividing B, and its rows are indexed by the primes
+p | (A3 − 27B) such that p ≡ 1 (mod 3). The torsion class (0, 0) gives a known vector in the kernel
+and deleting a column on which this vector is non-zero gives a (m + t) × m matrix MA,B   ′   whose
+                          ′                            ′
+nullspace encodes Selϕ̂ (EA,B )/⟨[B]⟩. The entries of MA,B are determined by cubic residue symbols
+in terms of the primes that index the rows and columns.
+
+For fixed m and t, we conjecture that the matrices MA,B    ′   are equidistributed in Mat(m+t)×m (F3 )
+as the height of EA,B goes to infinity (see Conjecture 4.1). This conjecture is more refined than
+Conjecture 1.1, which records only the resulting distribution of nullities. Since m = ω(B) − 1 tends
+to infinity with the height of a typical curve, a sufficiently uniform form of this fixed m conjecture
+would imply Conjecture 1.1 on the subfamily where MA,B     ′   is defined. We explain in Section 4 why
+we expect the same limiting distribution for the whole of Et .
+                                                                               ′
+Our experiments test this conjecture directly: for fixed m and t, we compute MA,B  for large collec-
+tions of curves, and compare the frequency of each matrix with the uniform distribution. Thus, our
+experiments test the underlying principle that, once the visible arithmetic constraints have been
+accounted for, the remaining variation is governed by random linear algebra.
+
+Conjecture 1.1 has several natural consequences. First, via (1.2), Conjecture 1.1 also determines
+the distribution of Selϕ (E): for every integer d ≥ max(0, t)
+                            # {E ∈ Et (X) : dim Selϕ (E) = d}
+                         lim                                  = Pt (d − t).
+                        X→∞             #Et (X)
+
+The probabilities Pt (d) are well-studied and admit explicit formulae [FG15, Sec. 3]. The corre-
+sponding first-moment prediction is particularly simple:
+
+Corollary 1.2. Assume that the convergence in Conjecture 1.1 is sufficiently uniform to pass to
+first moments. Then                                 
+                           lim avgE∈Et (X) # Selϕ (E) = 1 + 3t .
+                               X→∞
+
+
+Analogues of this first moment prediction have been proven for several twist families of elliptic curves
+and abelian varieties [BKLOS19, BES20, SW25] using Bhargava’s geometry-of-numbers techniques.
+Other closely related results in the isogeny-Selmer setting include the work of Kane–Thorne [KT17]
+and Smith [Smi25]. Our viewpoint is closer to that of Kane–Klagsbrun [KK17], and builds on the
+residue-symbol matrix methods of Heath-Brown and Swinnerton-Dyer [HB93, HB94, SD08].
+
+1.1. Our experiments. Our computations test the prediction that the matrices MA,B ′   are equidis-
+                                                ′
+tributed. We compute the reduced matrices MA,B for large collections of curves EA,B : y 2 + Axy +
+                                                                                              ′
+By = x3 with good reduction at 3, and then group the curves according to the dimensions of MA,B  .
+                                                                                          ′
+For each fixed pair of dimensions, we compare the observed frequencies of the matrices MA,B with
+the uniform distribution on matrices of that size.
+                                                   3
+The most natural first approach is to compute MA,B    ′   for all elliptic curves EA,B ∈ E of bounded
+                                          3
+height, i.e. with H(EA,B ) = max(|A| , |B|) less than some fixed parameter X. This approach
+yielded matrices that were not uniformly distributed. In hindsight, this was to be expected. The
+dimensions of MA,B ′    are controlled by the number of distinct prime factors of B and A3 − 27B.
+For example, the number of columns is exactly ω(B) − 1. By the Erdős–Kac theorem, a generic
+integer of size roughly X has about log log X prime factors. Therefore, to naturally see matrices of
+moderately large dimension, one would have to take X to be astronomically large. For example,
+                 ′
+for a generic MA,B   to have just 4 columns, one would already have to take X on the order of 1064 .
+At computationally accessible heights, matrices of moderate size therefore arise disproportionately
+from values of B with many small prime factors. Since these small primes occur in the cubic residue
+symbols defining MA,B ′   , there is no reason for the resulting matrices to be uniformly distributed.
+Such values of B should not affect the limiting distribution: the set of integers B < X that are
+supported on primes p < X o(1) has density 0. Similarly slow convergence also appears in the
+work of Kane–Klagsbrun on 2-isogeny Selmer groups in quadratic twist families: they prove a
+distribution analogous to that of Conjecture 1.1, but with error terms that decay only as powers of
+log log X [KK17]. Hence, even when the limiting random-matrix model is correct, convergence may
+be extremely slow.
+We therefore use two different sampling methods in order to model the effect of choosing X to be
+very large.
+1.1.1. Sifted height experiments. Our first experiment stays as close as possible to the usual height
+ordering, while removing the small primes that dominate the matrices at computationally accessible
+heights. We exhaust all elliptic curves EA,B whose heights lie in a short interval
+                                        h0 ≤ H(EA,B ) ≤ h1 ,
+subject to the condition that B(A3 − 27B) has no prime factor below a chosen cutoff. Restricting
+to a short interval allows us to work at substantially larger heights without first enumerating all
+smaller curves, while the sieve suppresses the small-prime effects that obstruct equidistribution.
+This method has the advantage that it remains close to the height ordering, and gives an exhaustive
+search rather than a random sample.
+For example, in experiment H-3250 (see Table 2), we compute MA,B  ′  for every EA,B with H(EA,B ) ∈
+      3       3         3
+[3250 , 3260 ] and B(A − 27B) not divisible by any prime < 1000. The three largest non-trivial
+blocks contain approximately 4.4 billion 1×1 matrices, 1.3 billion 2×1 matrices, and 204 million 1×2
+matrices. Every individual matrix in these blocks occurs within 0.21% of its uniform prediction,
+and the maximum difference between the observed and uniform probability of any given nullity
+is 6 · 10−4 . On the other hand, the observed standard deviations are much larger, which shows
+that these counts do not yet behave like independent uniform draws. The observed distribution is
+nevertheless consistent with uniformity at a slow rate of convergence.
+These experiments also give evidence for the role of small primes in affecting the distribution. In
+four different experiments, we compute MA,B ′  for all EA,B with H(EA,B ) ∈ [10003 , 10103 ], but with
+four different prime cutoffs (see Table 4). The experiments show that as the smallest prime divisor
+pmin of B(A3 − 27B) increases through the ranges [100, 300), [300, 500), and [500, 800), there is a
+clear, rapid improvement in the uniformity of MA,B′  . This improvement doesn’t persist at the same
+rate as pmin increases beyond these ranges, which suggests that it is small primes that have the
+largest influence. As H(EA,B ) → ∞, the influence of these small primes will become more and
+more diluted.
+                                                  4
+The main limitation of the sifted height method is that the sieve makes large matrices rare. To
+probe matrix spaces of substantially higher dimension, we therefore use a second experiment in
+which the number of prime factors of B is fixed in advance.
+
+1.1.2. Prime factor experiments. Fix integers N and n. We choose n distinct primes p1 , . . . , pn from
+the first N primes greater than 3, choose their exponents ei according to the distribution of the
+positive pi -adic valuation of a random integer, and set
+                                                  Yn
+                                             B=      pei i .
+                                                  i=1
+
+We then choose A randomly on the natural scale |A| ≍ B 1/3 such that 3 ∤ A3 − 27B. In this way,
+the number of columns of MA,B ′    is fixed to be n − 1, while the primes governing its cubic residue
+symbols are allowed to vary through a large range. We discard matrices with more than 12 entries,
+since beyond this point there are too many possible matrices for our sample sizes to meaningfully
+test their individual frequencies.
+This sampling procedure is modelled on the ordering introduced by Swinnerton-Dyer in his study of
+2-Selmer groups in quadratic twist families [SD08]. Rather than ordering twists by size, Swinnerton-
+Dyer fixes the number of prime factors of the twisting parameter and lets those primes vary. Kane
+later showed how to pass from such a fixed-prime-factor ordering to the natural ordering by height,
+and Kane–Klagsbrun use a closely related strategy for isogeny Selmer groups [Kan13, KK17]. Our
+factor experiment is designed to test the corresponding fixed-factor prediction in the present cubic
+setting.
+The resulting agreement with the uniform matrix model is striking. In experiment F10k-7, for
+example, we take n = 7 and choose the prime factors of B from a pool of 10,000 primes (see
+Table 3). The experiment produced 52,656,296 2 × 6 matrices, distributed among all 312 = 531,441
+possible matrices. The data is extremely close to what one would expect from independent uniform
+draws: every matrix occurs; the observed standard deviation is 9.97 compared to the uniform
+standard deviation of 9.95; the maximum difference between the observed and uniform probability
+of any given nullity is 2.283 · 10−5 ; and the discrepancies between the observed counts and the mean,
+while large, are consistent with uniform draws over 312 matrices. The same behaviour persists across
+the other factor experiments, and uniformity improves as the size of the prime pool increases.
+We give a detailed description of both experiments and an analysis of the results in Section 5. We
+give additional tables in Section A. Our SageMath code and raw data are available at our Github
+repository.
+
+                 2. The family of elliptic curves with a 3-torsion point
+2.1. Elliptic curves with a 3-torsion point. Let E denote the set of elliptic curves over Q with
+a rational 3-torsion point. Then, after a change of variables, every E ∈ E is isomorphic to a curve
+                                     EA,B : y 2 + Axy + By = x3
+for some integers A, B, such that the discriminant ∆A,B = B 3 (A3 − 27B) is non-zero. Since EpA,p3 B
+and EA,B are isomorphic, we normalise our curves so that B > 0 and whenever a prime p divides
+A, p3 ∤ B.
+
+Definition 2.1. We define the height of EA,B to be max(|A|3 , |B|).
+                                                   5
+The elliptic curve EA,B has a 3-torsion point (0, 0). Quotienting out by this point gives a 3-isogeny
+                                                      ′
+                                          ϕ : EA,B → EA,B ,
+where                                                                  2
+                            ′                        A    1
+                           EA,B : Y 2 = X3 − 3         X − (A3 − 27B)        .
+                                                     2    18
+The rational map ϕ is given, away from its kernel, by
+                                2
+                                                                                      !
+                         x3 + A3 x2 + ABx + B 2 (2y + Ax + B)(x3 − ABx − 2B 2 )
+             ϕ(x, y) =                         ,                                          ,
+                                    x2                       2x3
+
+and ϕ sends O, (0, 0), and (0, −B) to b
+                                      O. For the dual map, set
+                                                 A3 − 27B
+                                           C=             .
+                                                     9
+              ′
+If (X, Y ) ∈ EA,B and X ̸= 0, define
+                     X 3 − A2 X 2 + 3ACX − 3C 2               Y (X 3 − 3ACX + 6C 2 )
+               x0 =                               ,    Y 0 =                         .
+                                  9X 2                                 27X 3
+Then                                                            
+                                                       Ax0 + B
+                                  ϕ(X, Y ) = x0 , Y0 −
+                                  b                                 ,
+                                                            2
+                       b sent to O.
+with the points in ker(ϕ)
+The elliptic curve EA,B has discriminant B 3 (A3 − 27B).
+
+Lemma 2.2. The elliptic curve EA,B has good reduction at the prime p = 3 if and only if 3 ∤ AB.
+
+Proof. An elliptic curve given by a minimal Weierstrass equation has good reduction at a prime p
+if and only if its discriminant is not divisible by p. Our assumption that 27 ∤ B if 3 | A ensures that
+the equation is minimal at 3. Note that B 3 (A3 − 27B) ≡ (AB)3 (mod 3) and by Fermat’s Little
+Theorem, (AB)3 ≡ AB (mod 3). Thus EA,B has good reduction at 3 if and only if 3 ∤ AB.                □
+
+Depending on A and B, the elliptic curve EA,B may admit a second 3-isogeny, or ϕ could extend to
+a 9-isogeny. Analogously to the cases considered in [KK17, Smi25] for 2-isogenies, we expect that
+the statistics of these curves will be different to those of a generic curve E ∈ E. The following
+lemma shows that elliptic curves E ∈ E with additional isogenies are both rare and easy to detect.
+
+Lemma 2.3. The following are equivalent:
+                                                                      ′
+  (i) The 3-power isogeny class of EA,B consists of exactly EA,B and EA,B .
+  (ii) Neither B nor A3 − 27B is a rational cube.
+
+Proof. The 3-power isogeny class of EA,B consists of additional curves only if EA,B admits a second
+3-isogeny, or if ϕ extends to a 9-isogeny.
+In the former case, the quadratic twist (EA,B )−3 must have a 3-torsion point. The elliptic curve
+                                                  2
+(EA,B )−3 is isomorphic to y 2 = x3 − 3 A2 x − 3B
+                                                2    . By [CP09, Lem. 2.1], it follows that (EA,B )−3
+                                      3
+has a 3-torsion point if and only if A − 27B is a cube.
+                                                     6
+                      ′
+In the latter case, EA,B  must have a 3-torsion point. But by [CP09, Lem. 2.1], EA,B   ′  : Y2 =
+                1             2
+X 3 − 3 A2 X − 18 (A3 − 27B) has a rational 3-torsion point if and only if 27B is a cube.
+                            
+                                                                                               □
+
+The exceptional curves are thin in the full family E. Indeed, #E(X) ≍ X 4/3 , while there are
+O(X 2/3 ) pairs (A, B) with max |A|3 , B < X and either B or A3 − 27B a cube. Thus, we expect
+that these families will not affect the distribution in Conjecture 1.1. We remove these families from
+our matrix experiments, since their additional isogenies introduce further structure.
+
+2.2. The isogeny Selmer group. Let ϕ : E → E ′ be an isogeny of elliptic curves over Q, and let
+GQ = Gal(Q/Q). For any place v of Q, let Qv be the corresponding local field. The short exact
+sequence of GQ -modules
+                                                         ϕ
+                                               → E′ → 0
+                                  0 → E[ϕ] → E −
+induces a local Kummer map for every place v:
+                               δv : E ′ (Qv )/ϕ(E(Qv )) ,→ H 1 (Qv , E[ϕ]).
+Similarly, for the dual isogeny ϕ,
+                                b the short exact sequence
+                                                       ϕ
+                                       0 → E ′ [ϕ]
+                                                b → E′ −
+                                                             b
+                                                       →E→0
+induces a local Kummer map
+                                       ϕ(E ′ (Qv )) ,→ H 1 (Qv , E ′ [ b
+                          δbv : E(Qv )/ b                             ϕ]).
+
+Definition 2.4. The ϕ-Selmer group, Selϕ (E), is defined as the subgroup of classes in the global
+cohomology group H 1 (Q, E[ϕ]) that locally restrict to the image of the Kummer map at every place
+v. Formally,
+                  Selϕ (E) = ξ ∈ H 1 (Q, E[ϕ]) resv (ξ) ∈ Im(δv ) for all v .
+                              
+
+
+Similarly, the ϕ-Selmer
+                b           group, Selϕb(E ′ ), is defined as the subgroup of classes in H 1 (Q, E ′ [ϕ])
+                                                                                                      b re-
+stricting to the local Kummer images:
+                                   n                                                   o
+                     Selϕ̂ (Ed′ ) = ξ ∈ H 1 (Q, E ′ [ b
+                                                      ϕ]) resv (ξ) ∈ Im(δ̂v ) for all v .
+
+                                                                          ′
+We now consider the case that E = EA,B and ϕ is the 3-isogeny ϕ : EA,B → EA,B from the previous
+section.
+
+                                     ′
+               ϕ-Selmer group Selϕb(EA,B
+Lemma 2.5. The b                         ) embeds into Q× /Q×3 .
+
+                                                              ′
+Proof. By definition, the kernel of the isogeny ϕ : EA,B → EA,B    is E[ϕ] = {O, P, −P }, where
+P = (0, 0). Because the points in E[ϕ] are defined over Q, the Galois group GQ acts trivially on
+E[ϕ]. Hence, as a GQ -module, E[ϕ] ∼ = Z/3Z. The dual isogeny ϕb : E ′ → E has kernel E ′ [ b
+                                                                                           ϕ]. The
+Weil pairing provides a perfect GQ -equivariant pairing
+                                         eϕ : E[ϕ] × E ′ [ϕ]
+                                                          b → µ3 ,
+where µ3 is the group of third roots of unity. Because GQ acts trivially on the first argument E[ϕ],
+                  b ∼
+we must have E ′ [ϕ] = µ3 . By definition, the ϕ-Selmer
+                                                b        group Selϕb(E ′ /Q) is the subgroup of the
+global cohomology group H 1 (Q, E ′ [ϕ])
+                                     b consisting of classes that satisfy local solubility conditions
+                                                     7
+                          b ∼
+at all places. Since E ′ [ϕ] = µ3 , the Selmer group sits inside H 1 (Q, µ3 ). To identify H 1 (Q, µ3 )
+explicitly, consider the short exact sequence of GQ -modules:
+                                                   × x7→x3         ×
+                                    1 → µ3 → Q −−−→ Q → 1
+Taking Galois cohomology yields the associated long exact sequence:
+                                 x7→x3        δ                            ×
+                             Q× −−−→ Q× −
+                                        → H 1 (Q, µ3 ) −→ H 1 (Q, Q ).
+                                                                       ×
+By Hilbert’s Theorem 90, the cohomology group H 1 (Q, Q ) is trivial. Therefore, the connecting
+homomorphism δ is surjective, and its kernel is precisely the image of the cubing map, yielding an
+isomorphism
+                                    H 1 (Q, µ3 ) ∼
+                                                 = Q× /(Q× )3 .
+This completes the proof.                                                                        □
+
+Thus, for every A, B, we may view the ϕ-Selmer
+                                             b          group as a subgroup of Q× /Q×3 . The same
+argument identifies
+                                               ′
+                                    H 1 (Qv , EA,B  b ∼
+                                                   [ϕ]) = Q×    ×3
+                                                            v /Qv .
+With this identification, we can define the local Kummer map δbv : EA,B (Qv ) → Q× /Q×3 explicitly:
+                                                                                    v    v
+for any point Q = (x, y) ∈ EA,B (Qv ), we have
+                                     
+                                                 ×3    if Q = O
+                                     1 (mod Qv )
+                                     
+                            δv (Q) = B
+                            b            −1         ×3
+                                             (mod Qv ) if Q = (0, 0)
+                                     
+                                       y (mod Q×3v )   if otherwise
+                                     
+
+Similarly, the global Kummer map
+                                         δb: EA,B (Q) → Q× /Q×3
+is given by                         
+                                              ×3    if Q = O
+                                    1 (mod Q )
+                                    
+                              δ(Q) = B
+                              b        −1        ×3
+                                          (mod Q ) if Q = (0, 0)
+                                    
+                                     y (mod Q×3 )   if otherwise
+                                    
+
+                                                         ′
+Lemma 2.6. The class of B is guaranteed to be in Selϕ̂ (EA,B ).
+
+Proof. Let Q = (0, 0). Then B = δ(−Q).
+                                b                                                                    □
+
+                                                                                            ′
+In particular, under our running assumption that B is not a cube, we always have dim Selϕb EA,B ≥ 1.
+
+2.3. The global Selmer ratio. Let ϕ : E → E ′ be an isogeny of elliptic curves over Q.
+
+Definition 2.7. For each place v, the local Selmer ratio is
+                                                                   ϕ
+                                                            → E ′ (Qv ))
+                                             # coker(E(Qv ) −
+                               cv (ϕ, E) =                     ϕ
+                                                                           .
+                                                           → E ′ (Qv ))
+                                              # ker(E(Qv ) −
+The global Selmer ratio is                           Y
+                                         c(ϕ, E) =        cv (ϕ, E).
+                                                      v
+                                                     8
+Note that if E has good reduction at v and if v does not divide ∞ or the degree of ϕ, then
+cv (ϕ, E) = 1. Thus, the product defining c(ϕ, E) is finite. If ϕ is a p-isogeny, then c(ϕ, E) is a power
+of p.
+The relation between the Selmer ratio and Selmer groups goes back to Cassels [Cas65]. We use it
+in the form of the Greenberg Wiles theorem (see [NSW08, 8.7.9]):
+
+Theorem 2.8 (Greenberg–Wiles). We have
+                                              # Selϕ (E) #E ′ [ϕ](Q)
+                                                                b
+                                  c(ϕ, E) =                 ·         .
+                                              # Selϕ̂ (E ′ ) #E[ϕ](Q)
+
+Remark 2.9. There are several different conventions for the Selmer ratio. In [KK17], the authors
+refer instead to the Tamagawa ratio, which they define as
+                                           # Selϕ (E)
+                                                          .
+                                           # Selϕ̂ (E ′ )
+
+In their specific setting, #E[ϕ](Q) = #E ′ [ϕ](Q)
+                                             b     = 2, so their definition agrees with ours. Several
+other authors keep this definition for the general case ([Phi25, KS26]). Our convention follows that
+of [BKLOS19], which ensures that the global Selmer ratio is a product of local factors.
+
+For our isogeny, the two rational kernel sizes are
+                                                            ′
+                              #EA,B [ϕ](Q) = 3,           #EA,B [ϕ](Q)
+                                                                 b     = 1,
+                                                                          ′
+so the torsion factor in Theorem 2.8 is 13 . Indeed, as a Galois module, EA,B [b
+                                                                               ϕ] is isomorphic to µ3 .
+When EA,B has good reduction at 3, the local Selmer ratios can be read off from B and A3 − 27B.
+
+Proposition 2.10. Assume that 3 ∤ AB. Then the local Selmer ratio cp (ϕ, EA,B ) is given by the
+following table:
+
+                                  Case                          cp (ϕ, EA,B )
+
+                         p ̸= 3, p ∤ B(A3 − 27B)                     1
+
+                                                          3     if p ≡ 1 (mod 3)
+                        p ̸= 3, p ∤ B, p | A3 − 27B
+                                                          1     if p ≡ 2 (mod 3)
+
+                       p ̸= 3, p | B, p ∤ A3 − 27B                  1/3
+
+                                                          1     if p ≡ 1 (mod 3)
+                       p ̸= 3, p | B, p | A3 − 27B
+                                                          1/3   if p ≡ 2 (mod 3)
+                                  p=3                                1
+                                    ∞                               1/3
+
+
+Proof. At a prime of good reduction away from 3, the local Selmer ratio is always 1. Cases 2 and 3
+follow from [SW23, Lem. 5.10] with d = 1. The case p = ∞ is [SW23, Lem. 5.9] and the case p = 3
+is [SW23, Lem. 5.8].
+                                                      9
+It remains to consider the case that p | B and p | A3 − 27B. By our normalisation of (A, B), we
+must have vp (B) = 1 or 2. Tate’s algorithm [Sil94, Chap. IV] shows that EA,B has Kodaira type
+IV if vp (B) = 1 and type IV ∗ if vp (B) = 2.
+Since p ̸= 3, by [Sch96, Lem. 3.8], the local Selmer ratio is the quotient of the local Tamagawa
+              ′
+numbers of EA,B   and EA,B . The IV /IV ∗ row of [DD15, Table 1] therefore shows that cp (ϕ, EA,B )
+is 1 if µ3 ⊆ Qp and 13 otherwise, which gives the fourth row.                                   □
+
+For a non-zero integer n, let ω(n) be the number of its distinct prime factors, and let ω1 (n) be the
+number of its distinct prime factors that are 1 (mod 3). We deduce the following corollary.
+
+Corollary 2.11. Assume that 3 ∤ AB. Write c(ϕ, EA,B ) = 3tA,B . Then
+                                tA,B = −1 − ω(B) + ω1 (A3 − 27B).
+
+Remark 2.12. It follows from Corollary 2.11 and Theorem 2.8 that
+                                                   ′
+                 dimF3 Selϕ (EA,B ) − dimF3 Selϕb(EA,B ) = −ω(B) + ω1 (A3 − 27B).
+
+Note that for a typical EA,B of height X, both B and A3 − 27B will have size ≍ X. By the Erdős–
+Kac theorem, ω(B) will be normally distributed with mean and variance log log X, while ω1 (A3 −
+27B) will be normally distributed with mean and variance 12 log log X. Assuming independence, we
+therefore expect
+                                                                 ′
+                               dimF3 Selϕ (EA,B ) − dimF3 Selϕb(EA,B )
+to have mean − 12 log log X and variance 32 log log X. Thus, for E ∈ E(X), we expect the Selmer
+ratio to be biased towards the dual isogeny.
+This heuristic argument has been made precise by [CV25], who show, for example, that the random
+variable
+                                                         ′
+                       dimF3 Selϕ (EA,B ) − dimF3 Selϕb(EA,B ) + 21 log log X
+                                           q
+                                             3
+                                             2 log log X
+for E ∈ E(X) converges to a standard Gaussian distribution as X → ∞. They also show that the
+average size of Selϕ̂ (E ′ ) is infinite. Thus, in this example, the global Selmer ratio dominates any
+other subtler phenomena.
+The goal of this paper is to investigate what happens to the distributions of dimF3 Selϕ (E) and
+dimF3 Selϕ̂ (E ′ ) when we control for the contribution of the Selmer ratio.
+
+                                  3. The cubic residue matrix
+                                                                                        ′
+The goal of this section is to construct a matrix MA,B over F3 , whose kernel is Selϕb(EA,B ), viewed
+                     ×    ×3
+as a subspace of Q /Q . A similar matrix was constructed in [Cha24] for the elliptic curves
+y 2 = x3 + n2 , by adapting results of [CP09], and our approach is similar. Throughout this section,
+we assume that 3 ∤ AB, or equivalently that EA,B has good reduction at 3.
+
+3.1. Local descent conditions. Each class in Q× /Q×3 has a unique cubefree integer representa-
+tive u = u21 u2 , where u1 , u2 are positive, squarefree, and coprime.
+
+                                                  10
+Theorem 3.1 ([CP09, Thm. 3.1]). The class [u21 u2 ] ∈ Q× /Q×3 belongs to Selϕb(EA,B
+                                                                                ′   ) if and only
+if u1 u2 | B and the plane cubic
+                                                   B
+(3.1)                           u1 X 3 + u2 Y 3 +       Z 3 − AXY Z = 0
+                                                  u1 u2
+is everywhere locally solvable.
+
+Proof. Over a local field, [CP09, Thm. 3.1] identifies the image of the Kummer map with the classes
+in which the corresponding plane cubic has a rational point. Applying this result at every place of
+Q gives the stated Selmer condition. Note that their model y 2 = x3 + (ax + b)2 is obtained from
+EA,B by completing the square, with A = 2a and B = 2b.                                           □
+
+Set u3 = u1Bu2 . Permuting the three coefficients of (3.1) does not change the relevant Selmer
+condition. Indeed, we have
+                                [u21 u2 ][B] = [u22 u3 ],        [u21 u2 ]2 = [u1 u22 ]
+in Q× /Q×3 . Now assume that (w1 , w2 , w3 ) is a permutation of (u1 , u2 , u3 ). Since [B], by Lemma 2.6,
+already lies in the Selmer group, it follows that [u21 u2 ] ∈ Selϕb(EA,B   ′   ) if and only if [w12 w2 ] ∈
+       ′
+Selϕb(EA,B ).
+
+With our normalisation assumption that p3 ∤ B whenever p | A, the local criteria in [CP09, Sec. 5]
+reduce to conditions only at primes dividing A3 − 27B.
+
+Theorem 3.2 ([CP09, Sec.5]). Suppose that u1 u2 | B, that 3 ∤ AB. Then [u21 u2 ] is an element of
+       ′
+Selϕb(EA,B ) if and only if the following conditions hold:
+
+   (i) If p | A3 − 27B and p ∤ B, then u1 /u2 is a cube in F×
+                                                            p.
+
+  (ii) If p | A3 − 27B and p | B, let (w1 , w2 , w3 ) be a permutation of (u1 , u2 , u3 ) with vp (w1 ) ≤
+       vp (w2 ) ≤ vp (w3 ). Then either
+       (a) vp (w1 ) = vp (w2 ) = 0 and w1 /w2 is a cube in F×
+                                                            p ; or
+
+       (b) vp (w2 ) = vp (w3 ) = 1 and w2 /w3 is a cube in F×
+                                                            p.
+
+
+                                          ′
+Proof. By Theorem 3.1, [u21 u2 ] ∈ Selϕb(EA,B ) if and only if the plane cubic
+                                  u1 X 3 + u2 Y 3 + u3 Z 3 − AXY Z = 0
+is everywhere locally soluble. By [CP09, Lemma 5.3], a prime p ̸= 3 with p ∤ B(A3 − 27B) gives no
+local condition. If p | B but p ∤ A3 − 27B, then p ∤ A, so [CP09, Lemma 5.4(1)] again gives no local
+condition. Since 3 ∤ A, [CP09, Lemma 5.6] gives no condition at p = 3.
+It remains to consider primes p | A3 − 27B. If p ∤ B, then [CP09, Lemma 5.5] gives the condition
+that u1 /u2 is a cube in F×
+                          p . If p | B, then necessarily p | A, and the stated criterion is exactly [CP09,
+Lemma 5.4], after permuting the three coefficients so that their p-adic valuations are ordered. □
+
+3.2. The restricted cubic residue symbol. In Theorem 3.2, we need to determine whether a
+value is a cube modulo p. One way to detect this would be to use the standard cubic residue symbol,
+however, this has the computational disadvantage of requiring us to work in Q(ζ3 ). Instead, we
+                                                            11
+observe that we are only interested in determining when an integer a is a cube modulo p. We can
+therefore define the following restricted symbol.
+                                                                                             
+Definition 3.3. Let p ̸= 3 be a prime and a ∈ Z such that p ∤ a. The cubic residue symbol ap
+                                                                                                3
+is defined in Fp as follows:
+                               
+    (i) If p ≡ 2 (mod 3), then ap = 1.
+                                  3
+                                     p−1
+   (ii) If p ≡ 1 (mod 3), then ap ≡ a 3 (mod p). This value lies in the set {1, ω, ω 2 }, where ω
+                                  3
+      is a primitive cube root of unity in F×
+                                            p.
+
+
+Remark 3.4. The choice of ω, ω 2 ∈ F×    p is non-canonical. Indeed, in the usual definition of the
+cubic residue, this choice corresponds to choosing a prime ideal above p in Z[ζ3 ]. For consistency,
+we impose the convention that, viewed as elements of {1, . . . , p − 1}, we have ω < ω 2 .
+If we normalise the standard cubic residue symbol with respect to this choice, our restricted cubic
+residue agrees with the standard residue when a ∈ Z.
+                                                                                 
+                                                                                  a
+Lemma 3.5. An integer a with p ∤ a is a cubic residue modulo p if and only if     p 3 = 1.
+
+
+Proof. First of all, if p ≡ 2 (mod 3), then gcd(3, p − 1) = 1 and by Bézout’s Identity, there exist
+integers u, v such that 3u + (p − 1)v = 1. For any a ∈ F×p , we can write:
+
+                                 a = a3u+(p−1)v = (au )3 · (ap−1 )v
+By Fermat’s little theorem, ap−1 ≡ 1 (mod p), so
+                                       a ≡ (au )3        (mod p)
+This proves that every element in F×
+                                   p is a cube.
+
+Let’s now turn to the case where p ≡ 1 (mod 3). The multiplicative group F× p is cyclic of order
+                                                           k
+p − 1. Let g be a primitive root modulo p and suppose a ≡ g (mod p) for some power k. We claim
+that a is a cubic residue if and only if 3 | k.
+                                            p−1           p−1
+      • ( =⇒ ) If a ≡ x3 (mod p), then a 3 ≡ (x3 ) 3 ≡ xp−1 ≡ 1 (mod p).
+                    p−1
+      • ( ⇐= ) If a 3 ≡ 1 (mod p), we have
+                                      p−1       k(p−1)
+                                 (g k ) 3 ≡ g      3     ≡1     (mod p)
+         Since g is a primitive root, the exponent must be a multiple of the order p − 1. That is,
+         p − 1 divides k(p−1)
+                           3  , which in turn implies that 3 | k.
+                                                        p−1
+                                                                                              
+The roots of X 3 − 1 in Fp are {1, ω, ω 2 }. If 3 ∤ k, a 3 must take value in {ω, ω 2 } Thus, ap = 1
+                                                                                                 3
+if and only if a is a cube modulo p.                                                               □
+
+3.3. The matrix MA,B . We fix the following notation:
+• Let p1 < p2 < · · · < ps be the primes congruent to 1 (mod 3) that divide both B and A3 − 27B.
+• Let ps+1 < · · · < pn be the remaining primes dividing B.
+                                                   12
+• Set vj = vpj (B). For j ≤ s, we have vj ∈ {1, 2}.
+• Put qi = pi for 1 ≤ i ≤ s, and let qs+1 < · · · < qℓ be the primes congruent to 1 (mod 3) that
+  divide A3 − 27B but not B.
+
+Definition 3.6. The cubic-residue matrix MA,B is the ℓ × n matrix over F3 given by
+                                     B/pi vi
+                                            
+                          
+                           2 logω                            if i ≤ s and i = j
+                                         pi
+                          
+                          
+                                              3
+                                   pj vi              pj vi
+                          
+                                                         
+               (MA,B )ij = logω              = logω           if i ≤ s and i ̸= j
+                          
+                                 qi 3               pi 3
+                          
+                                  pj
+                          logω                               if s < i ≤ l
+                          
+                          
+                                   qi 3
+
+Here logω : {1, ω, ω 2 } → F3 maps ω j 7→ j.
+
+Theorem 3.7. The coordinate map
+                                                            Fn3 → Q× /Q×3
+                                                                            
+                                                                      n
+                                                                         e
+                                                                      Y
+                                              (e1 , . . . , en ) 7→    pj j 
+                                                                       j=1
+
+restricts to an isomorphism
+                                                           ∼     ′
+                                              ker MA,B −
+                                                       → Selϕ̂ (EA,B ).
+
+Proof. By Theorem 3.1, every element Selϕb(EA,B′  ) ⊆ Q× /Q×3 has a unique cubefree representative
+u = u21 u2 with u1 u2 | B. We can therefore write
+                                                            n
+                                                                      e
+                                                            Y
+                                                      u=             pj j
+                                                            j=1
+
+for some vector e = (e1 , e2 , . . . , en ) ∈ Fn3 .
+                              ′
+We will show that u ∈ Selϕb(EA,B ) if and only if the corresponding vector e is in ker(M ). We start
+by describing the vectors in ker(M ).
+When 1 ≤ i ≤ s, the i-th entry of M e is
+             
+                 n                                    Qn            !
+                                                              pj ej
+                                vi                                               
+              X                p  j                    j=1                         u
+                    ej · logω           = vi logω                       = vi logω            if ei = 0
+             
+             
+                                  pi 3                     pi                      pi 3
+             
+             
+             
+              j=1
+                                                                     3
+               j̸=i
+   (M e)i =      n             ej 
+                                                      B/pi vi
+                                                                             ei vi  
+              X               pj                                               B /u
+                    v   log            + 2e   log                   = 2 log                  if ei ̸= 0
+             
+                     i     ω               i     ω                         ω
+                                p                      p                           pi
+             
+                                  i                      i
+             
+             
+              j=1
+                                    3                           3                      3
+                    j̸=i
+
+Let’s see the implications of (M e)i = 0 in terms of u1 , u2 , and u3 .
+                                                
+  (i) When ei = 0, (M e)i = 0 if and only if pui      = 1, which is equivalent to u being cube mod
+                                                                 3
+       pi . Since u = u21 u2 , u being a cube is equivalent to u1 /u2 being a cube.
+  (ii) When ei = 1, (M e)i = 0 if and only if B/uvi is a cube. If vi = 1, since u = u21 u2 , this is
+       equivalent to u3 /u1 being a cube. If vi = 2, this is equivalent to u3 /u2 being a cube.
+                                                            13
+ (iii) When ei = 2, (M e)i = 0 if and only if B 2 /uvi is a cube. If vi = 1, this is equivalent to u2 /u3
+       being a cube. If vi = 2, this is equivalent to u1 /u3 being a cube.
+In summary, if 1 ≤ i ≤ s, then
+                            
+                            
+                            u1 /u2 is a cube mod pi                           if ei = 0
+                            
+                            u3 /u1 is a cube mod pi                           if ei = 1 and vi = 1
+                            
+                            
+                            
+               (M e)i = 0 ⇐⇒ u3 /u2 is a cube mod pi                           if ei = 1 and vi = 2
+                            
+                             u2 /u3 is a cube mod pi                           if ei = 2 and vi = 1
+                            
+                            
+                            
+                            
+                            
+                             u1 /u3 is a cube mod pi                           if ei = 2 and vi = 2
+                            
+
+When s + 1 ≤ i ≤ ℓ, we have
+                                         n                                     
+                                         X                     pj                u
+                              (M e)i =         ej · logω                = logω
+                                                               qi                qi 3
+                                         j=1
+
+Thus (M e)i = 0 if and only if u and hence u1 /u2 is a cube mod qi .
+It remains to compare these conditions to Theorem 3.2. If s + 1 ≤ i ≤ ℓ, then qi | A3 − 27B but
+qi ∤ B, and the local condition at qi is satisfied if and only if u1 /u2 is a cube mod qi , which matches
+the condition (M e)i = 0.
+So suppose that 1 ≤ i ≤ s. Then qi = pi divides both B and A3 − 27B. Since u = u21 u2 is cubefree,
+the integers u1 and u2 are squarefree and coprime. Hence vpi (u1 ) and vpi (u2 ) are in {0, 1} and at
+most one of them is nonzero. Recall also that vi = vpi (B) ∈ {1, 2}. If vi = 1, then the requirements
+in Theorem 3.2 are:
+
+               vp (u1 )   vp (u2 )   vp (u3 )        Requirement                        vp (u)
+               0          0          1               u1 /u2 is a cube mod p             0 (ei = 0)
+               0          1          0               u3 /u1 is a cube mod p             1 (ei = 1)
+               1          0          0               u2 /u3 is a cube mod p             2 (ei = 2)
+
+If vi = 2, then the requirements in Theorem 3.2 are:
+
+               vp (u1 )   vp (u2 )   vp (u3 )        Requirement                        vp (u)
+               0          0          2               u1 /u2 is a cube mod p             0 (ei = 0)
+               0          1          1               u3 /u2 is a cube mod p             1 (ei = 1)
+               1          0          1               u1 /u3 is a cube mod p             2 (ei = 2)
+
+These tables match the previous summary: the local condition at pi in Theorem 3.2 is satisfied if
+and only if (M e)i = 0.
+Thus all the conditions in Theorem 3.2 are satisfied if and only if M e = 0, as required.              □
+
+                         ′
+3.4. The reduced matrix MA,B . Write
+                                                           n
+                                                                    v
+                                                           Y
+                                                  B=             pj j
+                                                           j=1
+                                                           14
+By Lemma 2.6 and Theorem 3.7, the vector (v1 , . . . , vn ) lies in ker MA,B and represents [B]. Recall
+that we have assumed that B is not a rational cube, so this vector is non-zero. Let
+                                     k = max{j : vj ̸≡ 0    (mod 3)}.
+
+                                                  ′
+Definition 3.8. The reduced cubic-residue matrix MA,B is the matrix obtained from MA,B by
+deleting its kth column.
+
+Theorem 3.9. There is an isomorphism
+                                           ′             ′
+                                      ker MA,B ≃ Selϕ̂ (EA,B )/⟨[B]⟩.
+
+Proof. Since the k-th coordinate of the kernel vector (v1 , . . . , vn ) is nonzero, deleting the k-th column
+does not change the rank of MA,B . It follows from Theorem 3.7 that
+                                                                 ′
+                                   nullity(MA,B ) = dimF3 Selϕb(EA,B )
+and that                                                                         
+                         ′                    ′                        ′
+                nullity(MA,B ) = dimF3 Selϕb(EA,B ) − 1 = dimF3 Selϕb(EA,B )/⟨[B]⟩ .
+                                                                                                           □
+
+3.5. The Selmer ratio and the dimension of Selϕ (EA,B ). Recall from Corollary 2.11 that the
+global Selmer ratio of EA,B is 3tA,B , where
+                                  tA,B = −1 − ω(B) + ω1 (A3 − 27B).
+
+                            ′
+Theorem 3.10. Suppose that MA,B has dimensions ℓ × m. Then
+                            ℓ − m = 1 − ω(B) + ω1 (A3 − 27B) = tA,B + 2.
+
+Proof. By construction, the columns of MA,B are indexed by the distinct prime factors of B, and
+  ′
+MA,B  has one column removed, so m = ω(B) − 1. The rows are indexed by the primes dividing
+A − 27B that are 1 (mod 3), so ℓ = ω1 (A3 − 27B). Thus
+ 3
+
+                                  ℓ − m = 1 − ω(B) + ω1 (A3 − 27B).
+The equality with tA,B + 2 follows from Corollary 2.11.                                                    □
+
+Corollary 3.11.
+                                           ′
+                                 nullity((MA,B )T ) = dimF3 Selϕ (EA,B )
+
+                       ′
+Proof. Let r = rank(MA,B                                         ′
+                         ). By Theorem 3.10, we may assume that MA,B has dimensions (m +
+tA,B + 2) × m for some m. By Theorem 3.7, we have
+                             ′                                 ′
+                dimF3 Selϕb(EA,B ) = nullity(MA,B ) = nullity(MA,B ) + 1 = m + 1 − r.
+                          ′
+On the other hand, rank((MA,B )T ) = r, so
+                                           ′
+                                 nullity((MA,B )T ) = m + tA,B + 2 − r.
+By Theorem 2.8 and Corollary 2.11,
+                                                             ′
+                           dimF3 Selϕ (EA,B ) − dimF3 Selϕb(EA,B ) = 1 + tA,B
+                                                     15
+Hence,
+                                                           ′
+                         dimF3 Selϕ (EA,B ) = dimF3 Selϕb(EA,B ) + 1 + tA,B
+                                           = (m + 1 − r) + 1 + tA,B
+                                           = m + tA,B + 2 − r
+                                                       ′
+                                           = nullity((MA,B )T ).
+                                                                                                   □
+
+                                 4. The random matrix model
+Fix an elliptic curve EA,B , and suppose that c(ϕ, EA,B ) = 3t−2 . Set m = ω(B) − 1. The results of
+Section 3 give a (m + t) × m matrix MA,B ′   over F3 whose nullspace encodes Selϕ̂ (Ed′ )/⟨[B]⟩. Let
+ mat
+Et                                         ′
+     denote the subset of Et on which MA,B is defined: we require that
+
+                  / Q×3 ;
+  (i) B, A3 − 27B ∈
+  (ii) 3 ∤ AB.
+     mat be the subset of E mat consisting of curves E                                mat
+Let Et,m                   t                          A,B with ω(B) − 1 = m, and let Et,m (X) be
+               mat with height at most X.
+the curves in Et,m
+                                    mat , these matrices are random. More precisely, we propose the
+We posit that, as EA,B varies over Et,m
+following conjecture:
+
+Conjecture 4.1. Fix integers t and m with m ≥ 0 and m + t ≥ 0. Then for every matrix
+M ∈ Mat(m+t)×m (F3 ),
+                           n                           o
+                                    mat (X) : M ′
+                          # EA,B ∈ Et,m            = M
+                                               A,B
+                      lim              mat (X)           = 3−m(m+t) .
+                     X→∞            #Et,m
+
+                   ′
+The definition of MA,B requires fixed conventions for the orderings of the primes that index its rows
+and columns. Thus, a priori, the distribution of the matrices should depend on these conventions.
+However, since the uniform measure on a matrix space is preserved by any change-of-basis matrix,
+we therefore expect Conjecture 4.1 should hold with any natural choice of these conventions.
+Nullity, on the other hand, is intrinsically basis-independent, and summing over all matrices of
+nullity d gives            n                                       o
+                         # EA,B ∈ Et,m mat (X) : nullity(M ′  ) = d
+                                                          A,B
+                    lim                      mat                     = Pt,m (d),
+                   X→∞                    #Et,m (X)
+where max(0, −t) ≤ d ≤ m and
+                                               m−d−1
+                                                Y      (3m+t − 3i )(3m − 3i )
+                         Pt,m (d) = 3−m(m+t)
+                                                            3m−d − 3i
+                                                i=0
+is the probability that a matrix M ∈ Mat(m+t)×m (F3 ) has nullity d [FG15, Sec. 3].
+Conjecture 4.1 suggests an explicit random matrix model that matches the philosophy of the in-
+troduction: after controlling for the visible arithmetic constraints within the family, the remaining
+distribution should be governed by linear algebra.
+                                                 16
+Assuming that the convergence in Conjecture 4.1 is sufficiently uniform, the conjecture leads nat-
+urally to the height-ordered prediction of Conjecture 1.1, at least within Etmat . Indeed, for every
+d ≥ max(0, −t), we have
+                    n                                    o
+                                                 ′
+                 # EA,B ∈ Etmat (X) : nullity(MA,B  )=d
+                            #Etmat (X)
+                                     n                                 o
+                                           mat (X) : nullity(M ′
+                         mat (X) # EA,B ∈ Et,m                    ) = d
+                    X #Et,m                                   A,B
+                  =              ·                                       .
+                      #Etmat (X)                 mat (X)
+                                               #Et,m
+                      m≥0
+                     m+t≥0
+
+For each fixed m, Conjecture 4.1 predicts that the second factor tends to Pt,m (d). On the other
+hand, one expects m = ω(B) − 1 to tend to infinity in probability in the height-ordered family, even
+after conditioning on the global Selmer ratio. Since limm→∞ Pt,m (d) = Pt (d), uniformity over the
+values of m carrying most of the height-ordered mass would give
+                             n                                      o
+                                                          ′
+                           # EA,B ∈ Etmat (X) : nullity(MA,B )=d
+                      lim                                             = Pt (d).
+                     X→∞                  #Etmat (X)
+Since
+                                          ′
+                                 nullity(MA,B ) = dimF3 Selϕ̂ (E ′ ) − 1,
+this is precisely the distribution asserted in Conjecture 1.1, restricted to Etmat .
+
+It remains to compare Etmat with the full family Et . There are two kinds of curves omitted from
+Etmat . First, we remove the curves for which B or A3 − 27B is a rational cube. These are the
+thin subfamilies with additional 3-power isogenies considered in Lemma 2.3, and as discussed there,
+we expect them to be negligible in Et . Their additional isogenies introduce genuinely different
+arithmetic structure, so they should be regarded as exceptional subfamilies in the same way that E
+is an exceptional subfamily of the family of all elliptic curves over Q.
+
+The second restriction, 3 ∤ AB, is different: we expect that curves with bad reduction at 3 form
+a positive proportion of curves in Et . The reason we nevertheless expect them to have the same
+limiting distribution is that the obstruction is confined to the local condition at one fixed prime.
+Indeed, the local Selmer condition at 3 lies in a cohomology group of bounded dimension, and
+thus should contribute a fixed small number of rows and columns to the matrix. Moreover, it is
+reasonable to expect that, after conditioning on the Selmer ratio, the image of the 3-adic local
+Kummer map into H 1 (Q3 , µ3 ) ∼  = Q×3 /Q3
+                                           ×3
+                                              is asymptotically independent of the residue-symbol
+conditions coming from the other primes. The difference between the numbers of additional rows
+and columns is already encoded by the Selmer ratio. Thus, under this independence heuristic,
+the local condition at 3 should amount to adjoining only a bounded number of random rows and
+columns to the matrix. Since the number of prime factors of B and A3 − 27B, and therefore the
+dimensions of MA,B , typically grow with the height of EA,B , the columns and rows coming from
+the bad reduction at 3 should not change the limiting distribution.
+
+
+                                 5. Computational Experiments
+                                                                                    ′
+5.1. The Experiment Setup. Our experiments test the distributions of the matrices MA,B of
+                                                     ′
+fixed dimensions, as proposed in Conjecture 4.1. If MA,B has dimensions a × b, then
+                                      b = ω(B) − 1       a = b + t,
+                                                    17
+                             ′
+so fixing the dimensions of MA,B is equivalent to fixing the parameter t and the number of prime
+factors of B.
+Our first experiment was to compute the matrices MA,B    ′   for all elliptic curves EA,B up to some
+given height X. However, this approach yielded matrices that were not equidistributed, a fact that,
+as we explained in the introduction, was to be expected in hindsight. Indeed, at the heights we can
+reach computationally, fixing the matrix dimensions selects values of B with unusually many small
+prime factors. We instead use two different sampling methods to model the behaviour for large
+heights. The first retains a height ordering, but sieves out elliptic curves whose discriminants have
+small prime factors. The second models the Swinnerton-Dyer ordering [SD08] by fixing ω(B) and
+drawing primes from a large pool.
+
+                                                                                        ′
+5.1.1. Sifted height method. Fix integers h0 < h1 and a prime cutoff K > 3. We compute MA,B for
+every normalised pair (A, B) satisfying:
+       • h0 ≤ H(EA,B ) ≤ h1 ;
+       • no prime p < K divides B(A3 − 27B);
+       • neither B nor A3 − 27B is a cube.
+The sieve removes the small primes most likely to dominate the cubic residue symbols, while the
+restriction to a height interval allows us to work at larger heights without first enumerating every
+smaller curve. This method exhausts all elliptic curves satisfying the given restrictions. However,
+due to the sieve, it is rare for B and A3 − 27B to have many prime factors, so these experiments
+produce mostly small matrices.
+
+5.1.2. Prime factor method. To study larger matrices, we use a second method inspired by the prime
+factor ordering of Swinnerton-Dyer in quadratic twist families [SD08]. Rather than ordering the
+twisting parameter by its size, Swinnerton-Dyer instead fixes its number of prime factors and allows
+those primes to vary. In Swinnerton-Dyer’s setting, the twisting parameter determines the local
+Selmer conditions in the family. In our setting, that role is played by the integers B and A3 − 27B.
+In our experiment, we follow a similar idea by fixing ω(B) and choosing the prime divisors of B
+from a large finite pool.
+Fix positive integers N and n, and let PN be the set of the first N primes greater than 3. We choose
+n distinct primes p1 , . . . , pn ∈ PN uniformly without replacement. For each pi , independently, we
+choose a positive exponent ei with probability
+                                                         1      1
+                                        Prob(ei = k) = k−1 − k
+                                                       pi      pi
+for each k ≥ 1, i.e. the probability that a random integer d is divisible by pki but not pk+1
+                                                                                          i   given
+that it is divisible by pi . We then set
+                                                 n
+                                                 Y
+                                            B=     pei i .
+                                                  i=1
+If B is a cube, we discard it and restart.
+Next, we select |A| uniformly so that it is not divisible by 3 and its height is approximately that of
+B, i.e.                                   √                √
+                                           3                3
+                                      0.9 B ≤ |A| < 1.1 B,
+                                                  18
+and we choose the sign of A at random. If the resulting pair (A, B) would not be normalised, we
+choose a new A. If A3 − 27B is a cube, we discard the pair and restart.
+                                           √      √
+Remark 5.1. When n = 2, the interval (0.9 3 B, 1.1 3 B) frequently contains √
+                                                                            no integers
+                                                                                   √    that are
+                                                                            3       3
+coprime to 3. Thus, when n = 2, we instead used the entire range A ∈ (−1.1 B, 1.1 B). These
+experiments are marked with an asterisk.
+
+Since ω(B) = n, the reduced matrix MA,B  ′  has n − 1 columns, while its number of rows can vary.
+We only retain matrices with at most 12 entries. This cutoff is computational: there are 3ab possible
+a × b matrices over F3 , so gathering enough data to test equidistribution is impractical when ab is
+too large.
+
+5.2. Statistical tests. For each experiment, we organise our results into blocks according to the
+                       ′
+dimensions a × b of MA,B  . Within a fixed block, let Count(M ) be the number of occurrences of
+M ∈ Mata×b (F3 ), and let                  X
+                                  T =               Count(M )
+                                          M ∈Mata×b (F3 )
+
+be the total number of matrices in the block. There are 3ab possible matrices and the expected
+count is T /3ab .
+We record the observed standard deviation
+                                v
+                                                                          T 2
+                                                                            
+                                u 1
+                                u         X
+                       SDobs = t ab                           Count(M ) − ab
+                                  3                                      3
+                                          M ∈Mata×b (F3 )
+
+and compare it with the standard deviation of the uniform multinomial distribution
+                                            s             
+                                                T        1
+                                  SDunif =           1 − ab .
+                                               3ab      3
+          SDobs
+We call SD  unif
+                 the standard deviation ratio. For independent uniform draws, its square has expec-
+tation 1.
+We also record the mean squared error of the observed probabilities
+                                                                  1 2
+                                                                   
+                                 1       X         Count(M )
+                        MSE = ab                              − ab ,
+                                3                      T         3
+                                        M ∈Mata×b (F3 )
+
+the minimum and maximum counts, and their relative deviations from T /3ab .
+
+Remark 5.2. We have
+                                                          SD2obs
+                                             MSE =               .
+                                                           T2
+and
+                                     SDobs 2      T 32ab
+                                           
+                                               = ab      MSE .
+                                     SDunif      3 −1
+The mean squared error measures the deviation in probability, while the standard deviation error
+also depends on T and 3ab . Therefore the standard deviation ratio cannot be used to compare
+experiments with very different values of T and 3ab .
+                                                     19
+Finally, we record the maximal entry discrepancy,
+                                                                                    1
+                                                max Probobs (Mij = u) −               ,
+                                                i,j,u                               3
+the largest bias visible in any single matrix entry; and the maximal rank discrepancy
+                                   max |Probobs (rk M = r) − Probunif (rk M = r)| ,
+                                      r
+which measures the extent to which any deviation from uniformity affects the rank distribution.
+Complete statistics for each experiment are given in Section A. The raw data is available at our at
+our Github repository.
+
+Remark 5.3. We do not use Pearson’s χ2 test, which is the standard goodness-of-fit test for the
+exact uniform distribution. Its statistic is given by
+                                          X        (Count(M ) − 3Tab )2
+                              χ2 =                        T
+                                                                        .
+                                                 M ∈Mata×b (F3 )              3ab
+
+Set
+                                                                        ′
+                                          pM (X) = ProbEA,B ∈Et,m
+                                                              mat (X) (MA,B = M )
+
+and let
+                                    ε(X) =              max             pM (X) − 3−m(m+t) .
+                                               M ∈Mat(m+t)×m (F3 )
+
+Conjecture 4.1 asserts only that ε(X) → 0 as X → ∞. Now suppose that T matrices are drawn
+independently from a distribution satisfying ε(X) → 0. Then
+                                                                        
+                                                      p   (X) − 3−m(m+t) 2
+                                            X           M
+  E[χ2 ] = (3m(m+t) − 1) + (T − 1)                                         ≍m,t 1 + T ε(X)2 .
+                                                            3−m(m+t)
+                                                  M ∈Mat(m+t)×m (F3 )
+
+Hence, if T ε(X)2 → ∞, then the χ2 statistic will diverge even though ε(X) → 0. In the setting of
+Conjecture 4.1, there is no reason to expect that ε(X) = O(T −1/2 ). As noted in the introduction,
+the analogous work of Kane–Klagsbrun contains error terms that decay only as powers of log log X
+[KK17]. The same objection applies to other goodness-of-fit tests. We therefore report the sizes of
+the observed discrepancies rather than formal p-values.
+
+5.3. Analysis of Results.
+5.3.1. Sifted height experiments. The parameters and total numbers of curves in the sifted height
+experiments are given in Table 1. A matrix MA,B′   is trivial if one of its rows or columns is zero-
+dimensional.
+                           Table 1. Parameters and sample sizes for the sifted height experiments.
+
+ ID           Parameters                                                            Total generated          Trivial     Non-trivial
+
+ H-1000-100   10003 ≤ H(E   A,B   ) ≤ 10103 , good reduction at all primes < 100      1,244,605,158     743,432,900     501,172,258
+ H-1000-300   10003 ≤ H(EA,B ) ≤ 10103 , good reduction at all primes < 300             816,536,769     552,408,952     264,127,817
+ H-1000-500   10003 ≤ H(EA,B ) ≤ 10103 , good reduction at all primes < 500             690,451,279     491,069,894     199,381,385
+ H-1000-800   10003 ≤ H(EA,B ) ≤ 10103 , good reduction at all primes < 800             603,045,814     445,919,536     157,126,278
+ H-1200       12003 ≤ H(EA,B ) ≤ 13003 , good reduction at all primes < 500          12,638,762,546    8,816,993,327   3,821,769,219
+ H-2250       22503 ≤ H(EA,B ) ≤ 22603 , good reduction at all primes < 2000          5,267,460,247    3,928,485,994   1,338,974,253
+ H-3250       32503 ≤ H(EA,B ) ≤ 32603 , good reduction at all primes < 1000         19,442,965,506   13,390,100,389   6,052,865,117
+
+                                                                   20
+Experiment H-3250 is representative of the sifted height data as a whole. It exhausts all elliptic
+curves EA,B such that
+                                   32503 ≤ H(EA,B ) ≤ 32603
+for which no prime below 1000 divides B(A3 − 27B).
+
+                                                            Table 2. Statistics for the H-3250 experiment.
+                                                                       Observed     Uniform       SD                                                                          Max. entry     Max. rank
+Dimensions   Total generated    Possible matrices     Mean count                                           Minimum       % dev.     Maximum        % dev.         MSE
+                                                                       std. dev.    std. dev.    ratio                                                                        discrepancy    discrepancy
+
+  1×1          4,427,036,888                   3    1,475,678,962.67   575,557.64   31,365.36   18.350   1,474,865,895   −0.06%    1,476,118,521   +0.03%      1.69 · 10−8     1.84 · 10−4    1.84 · 10−4
+  2×1          1,292,105,782                   9      143,567,309.11   194,822.13   11,296.70   17.246     143,283,441   −0.20%      143,716,189   +0.10%      2.27 · 10−8     6.39 · 10−4    2.17 · 10−4
+  3×1             66,615,066                  27        2,467,224.67     8,144.83    1,541.38    5.284       2,450,982   −0.66%        2,480,888   +0.55%      1.49 · 10−8     1.12 · 10−3    1.51 · 10−4
+  1×2            203,960,440                   9       22,662,271.11    26,159.53    4,488.23    5.828      22,615,982   −0.20%       22,704,317   +0.19%      1.65 · 10−8     3.61 · 10−4    2.27 · 10−4
+  2×2             59,973,424                  81          740,412.64     3,300.93      855.14    3.860         731,360   −1.22%          746,325   +0.80%      3.03 · 10−9    1.295 · 10−3    5.85 · 10−4
+  3×2              3,173,517                 729            4,353.25        82.17       65.93    1.246           4,074   −6.41%            4,597   +5.60%     6.70 · 10−10    3.062 · 10−3    5.86 · 10−4
+
+
+
+
+In terms of observed probabilities, the data is extremely close to uniform. In the three largest
+blocks, every individual matrix occurs within 0.21% of its uniform prediction, and the maximum
+rank discrepancies are all within 6 × 10−4 . At the same time, the large standard deviation ratios
+are much larger than 1, so the counts do not have the same fluctuations as independent uniform
+draws. With hundreds of millions of matrices, a very small departure from uniformity is still easy
+to detect. Experiment H-3250 is consistent with convergence to the uniform distribution, but the
+heights we can reach are not yet large enough for the matrices to behave truly independently.
+The data also supports the claim made in the introduction that, at the heights we can reach
+computationally, small primes have a disproportionate influence on the distribution. Because the
+four H-1000 experiments use the same height interval, they form a nested sequence, and thus allow
+us to analyse which curves contribute most to the failure of equidistribution. For example, by
+subtracting the counts of experiment H-1000-300 from the counts of experiment H-1000-100, we can
+compare the curves with bad reduction at some prime 100 ≤ p < 300 with those with good reduction
+at all primes p < 300. After stratifying by the smallest prime of bad reduction, we summarise the
+data for these experiments in Table 4. Complete statistics for all the sifted height experiments are
+given in Table 7.
+In each of the five largest blocks, the matrices with 100 ≤ pmin < 300 are substantially less uniform
+than those with 300 ≤ pmin < 500, which are in turn less uniform than those with 500 ≤ pmin < 800.
+This improvement appears simultaneously in nearly all our metrics. In contrast, the pmin ≥ 800
+range shows no consistent further improvement in the well-populated blocks. Thus, the failure of
+equidistribution is not uniform across the entire height range: it is concentrated disproportionately
+among the curves with small primes of bad reduction.
+The results of the remaining experiments, H-1200 and H-2250, are consistent with this overall
+picture. Their complete statistics are recorded in Table 7.
+
+5.3.2. Prime factor experiments. The prime factor experiments are listed in Table 5. We call a
+matrix trivial if one of its dimensions is zero. The asterisks on the experiments with n = 2 are
+explained in Remark 5.1.
+
+                                                      Table 3. Distribution statistics for experiment F10k-7.
+                                                                       Observed     Uniform      SD                                                                          Max. entry      Max. rank
+Dimensions   Total generated      Possible matrices    Mean count                                        Minimum     % dev.       Maximum      % dev.          MSE
+                                                                       std. dev.    std. dev.   ratio                                                                        discrepancy     discrepancy
+
+   1×6             51,722,830                   729      70,950.38       291.67       266.18    1.096      70,104     −1.19%        71,706     +1.06%       3.18 · 10−11     6.133 · 10−4    6.832 · 10−6
+   2×6             52,656,296               531,441          99.08         9.97         9.95    1.002          58    −41.46%           150    +51.39%       3.59 · 10−14     1.075 · 10−3    2.283 · 10−5
+
+
+
+                                                                                                 21
+The factor method allows us to test substantially larger matrix spaces than the sifted height method.
+Experiment F10k-7 is informative. It sampled 124,800,000 elliptic curves EA,B with ω(B) = 7, and
+with the prime factors of B drawn from the first 10,000 primes > 3. There were 104,379,126
+non-trivial matrices, separated into two blocks. The data is shown in Table 3.
+The 2 × 6 block is particularly informative, since it is the largest matrix space we considered.
+Every possible matrix occurs, the maximal entry and rank discrepancies are tiny, and the observed
+standard deviation is almost exactly equal to the uniform standard deviation. The wide relative
+range between the maximum and minimum counts is compatible with uniform sampling over a large
+matrix space of size 312 . The largest count is around 5.11 standard deviations from the mean. In
+the uniform multinomial distribution, the count of any fixed matrix is approximately normal, so the
+expected number of matrices whose counts
+                2                         p exceed k standard deviations from the mean is on the
+order of 312 e−k /2 . This becomes 1 when 2 log 312 ≈ 5.13, so fluctuations of the observed size are
+expected in a matrix space this large.
+The prime factor experiments also allow us to test the convergence in Conjecture 4.1. Fixing the
+matrix dimensions (m + t) × m is equivalent to fixing n = ω(B) and the global Selmer ratio, and
+Conjecture 4.1 proposes that, with these variables fixed, the matrices MA,B ′  become uniform as
+H(EA,B ) → ∞. We can approximate the effect of increasing the height while fixing the matrix
+dimensions by fixing n and allowing N , the size of the prime pool, to vary. As N grows, the size
+of B, and therefore the height of EA,B also typically grows, and the likelihood of any fixed prime
+
+         Table 4. Distribution statistics for the H-1000 samples stratified by the smallest prime divisor pmin of
+         B(A3 − 27B). The minimum and maximum deviations are measured relative to the uniform mean T /3ab .
+
+   Condition on                    Total                                                             Max. entry       Max. rank
+                    Dimensions                 Min. % dev.   Max. % dev.    SD ratio      MSE
+      pmin                       generated                                                           discrepancy     discrepancy
+
+ 100 ≤ pmin < 300     1×1        108,239,046       −1.00%         +0.58%      52.043   5.56 · 10−6    3.319 · 10−3   3.319 · 10−3
+                      2×1         52,345,364       −2.87%         +1.58%      44.604   3.75 · 10−6    8.083 · 10−3   3.187 · 10−3
+                      3×1          8,211,532      −5.41%           +2.94%     13.623   8.06 · 10−7    9.935 · 10−3   2.005 · 10−3
+                      1×2         47,060,163      −2.02%           +1.16%     24.628   1.27 · 10−6    4.031 · 10−3   2.244 · 10−3
+                      2×2         18,229,199      −7.34%           +4.15%     14.731   1.45 · 10−7    1.205 · 10−2   5.148 · 10−3
+                      3×2          2,116,260     −18.67%          +11.89%      3.155   6.44 · 10−9    1.940 · 10−2   5.339 · 10−3
+
+ 300 ≤ pmin < 500     1×1         36,093,824      −0.61%           +0.39%     18.473   2.10 · 10−6    2.024 · 10−3   2.024 · 10−3
+                      2×1         15,663,950      −1.68%           +1.06%     15.827   1.58 · 10−6    5.281 · 10−3   1.869 · 10−3
+                      3×1          1,839,393      −3.27%           +2.27%      4.458   3.85 · 10−7    6.653 · 10−3   1.192 · 10−3
+                      1×2          8,301,120      −1.01%           +0.67%      5.578   3.70 · 10−7    2.102 · 10−3   1.122 · 10−3
+                      2×2          2,659,052      −5.93%           +3.65%      4.104   7.72 · 10−8    8.434 · 10−3   3.725 · 10−3
+                      3×2            187,620     −20.35%          +25.50%      1.229   1.10 · 10−8    1.709 · 10−2   3.046 · 10−3
+
+ 500 ≤ pmin < 800     1×1         27,133,678      −0.15%           +0.20%      5.327   2.32 · 10−7    6.502 · 10−4   5.025 · 10−4
+                      2×1         10,395,320      −0.47%           +0.67%      4.817   2.20 · 10−7    1.914 · 10−3   3.792 · 10−4
+                      3×1            940,791      −1.67%           +1.61%      1.922   1.40 · 10−7    3.113 · 10−3   3.105 · 10−4
+                      1×2          2,924,964      −0.51%           +0.52%      1.835   1.14 · 10−7    9.210 · 10−4   5.631 · 10−4
+                      2×2            823,226      −4.03%           +3.99%      1.603   3.81 · 10−8    4.064 · 10−3   2.446 · 10−3
+                      3×2             37,128     −33.24%          +59.04%      1.005   3.73 · 10−8   1.2336 · 10−2   2.819 · 10−3
+
+   pmin ≥ 800         1×1        124,309,856     −0.11%         +0.08%         6.260   7.01 · 10−8     3.64 · 10−4    3.64 · 10−4
+                      2×1         31,604,006     −0.50%         +0.41%         6.739   1.42 · 10−7    1.512 · 10−3    3.93 · 10−4
+                      3×1            825,049     −2.14%         +2.07%         1.904   1.57 · 10−7    2.678 · 10−3    3.11 · 10−4
+                      1×2            306,603     −0.96%         +1.36%         1.402   6.33 · 10−7    2.635 · 10−3    7.37 · 10−4
+                      2×2             78,666     −8.87%         +9.35%         1.113   1.92 · 10−7    7.589 · 10−3   4.565 · 10−3
+                      3×2              2,098    −100.00%       +247.47%        1.010   6.66 · 10−7   1.7795 · 10−2   7.713 · 10−3
+
+                                                             22
+dividing B decreases. In Table 6, we summarise this data from several representative, well-populated
+blocks. For every n, despite the sample sizes being comparable, the matrices become progressively
+more uniform as N grows, as the underlying heuristic of Conjecture 4.1 predicts.
+5.3.3. Summary. Taken together, our experiments give a coherent picture of the distribution of
+   ′
+MA,B   that supports Conjecture 4.1. The sifted height experiments suggest that the discrepancies
+visible at computationally accessible heights are naturally explained by the disproportionate impact
+of small primes at these scales. A modest increase in the size of the smallest prime factor of
+B(A3 − 27B) produces a distribution that is substantially more uniform. The data from the prime
+factor experiments is considerably more uniform, and for fixed matrix dimensions, that uniformity
+improves when the size of the prime pool increases. The uniformity persists both in small and large
+matrix spaces. The data therefore provides evidence for the componentwise equidistribution of
+Conjecture 4.1, and hence for the random-matrix mechanism that underlies the nullity distribution
+predicted in Conjecture 1.1.
+
+                              Statement on use of generative AI
+We used ChatGPT 5.5 and 5.6 to optimise and parallelise our code in SageMath, search the litera-
+ture, suggest statistical strategies to analyse the data, create tables from the data, check our results,
+write documentation for our code, and suggest improvements to the manuscript.
+
+                                        Acknowledgments
+We are grateful to The Ohio State University’s Cycle program, and in particular Kacey Aurum,
+for introducing us to each other and providing a framework for the early stages of this project.
+Computational resources for this project were provided by NSF ACCESS grant MTH250073. AW
+was supported by an AMS-Simons travel grant.
+
+
+
+
+                                                   23
+                            Table 5. Parameters and sample sizes for the prime factor experiments.
+
+      ID                   N                     n              Total generated                  Trivial                  Non-trivial
+
+F1k-2∗                   1,000                   2                  100,000,000                24,349,718                   75,650,282
+F10k-2∗                 10,000                   2                  100,000,000                21,522,121                   78,477,879
+F100k-2∗               100,000                   2                  100,000,000                19,558,563                   80,441,437
+
+F1k-3                    1,000                   3                  100,000,000                20,452,903                   79,547,097
+F10k-3                  10,000                   3                  100,000,000                17,982,895                   82,017,105
+F100k-3                100,000                   3                  100,000,000                16,269,254                   83,730,746
+
+F1k-4                    1,000                   4                  100,000,000                18,038,420                   81,961,580
+F10k-4                  10,000                   4                  110,000,000                17,444,654                   92,555,346
+F100k-4                100,000                   4                  100,000,000                14,382,324                   85,617,676
+
+F1k-5                    1,000                   5                  100,000,000                16,902,483                   83,097,517
+F10k-5                  10,000                   5                  100,780,000                15,170,957                   85,609,043
+F100k-5                100,000                   5                  100,000,000                13,807,435                   86,192,565
+
+F1k-6                    1,000                   6                  100,000,000                18,560,765                   81,439,235
+F10k-6                  10,000                   6                  100,000,000                17,085,873                   82,914,127
+F100k-6                100,000                   6                  100,000,000                16,067,177                   83,932,823
+
+F10k-7                  10,000                   7                  124,800,000                20,420,874                  104,379,126
+
+F1k-8                      1,000                 8                  100,000,000                28,910,930                   71,089,070
+
+F1k-9                      1,000                 9                  100,000,000                28,436,401                   71,563,599
+
+F1k-10                     1,000                10                  100,000,000                28,037,830                   71,962,170
+
+F1k-11                     1,000                11                  100,000,000                27,668,521                   72,331,479
+
+F1k-12                     1,000                12                  100,000,000                27,351,931                   72,648,069
+
+                                              Total               2,135,580,000               428,422,029                 1,707,157,971
+
+
+           Table 6. Representative blocks from the prime factor experiments with n fixed and N varying. The
+           minimum and maximum deviations are measured relative to the uniform mean.
+
+                                                                                                           Max. entry      Max. rank
+ n      Dimensions     N            Samples     Min. % dev.     Max. % dev.   SD ratio        MSE
+                                                                                                           discrepancy    discrepancy
+
+ 2∗        2×1         1,000       25,099,773         −1.99%        +1.53%        22.685    2.02 · 10−6    5.685 · 10−3   1.597 · 10−3
+                      10,000       27,317,390         −0.40%        +0.32%         4.395    6.98 · 10−8    8.991 · 10−4   6.833 · 10−5
+                     100,000       28,635,104         −0.10%        +0.10%         1.212    5.07 · 10−9    2.384 · 10−4   1.228 · 10−5
+
+ 3         2×2         1,000       28,047,255         −3.62%        +1.96%         7.454    2.42 · 10−8    4.360 · 10−3   2.693 · 10−3
+                      10,000       29,538,488         −0.64%        +0.49%         1.548   9.89 · 10−10    4.857 · 10−4   3.689 · 10−4
+                     100,000       30,339,126         −0.33%        +0.32%         0.972   3.80 · 10−10    2.266 · 10−4   3.713 · 10−5
+
+ 3         3×2         1,000        9,070,355         −10.92%       +6.32%         2.506   9.49 · 10−10    4.480 · 10−3   2.906 · 10−3
+                      10,000       11,410,675          −2.65%       +3.05%         1.080   1.40 · 10−10    7.249 · 10−4   4.430 · 10−4
+                     100,000       13,156,873          −2.18%       +2.52%         0.958   9.55 · 10−11    2.909 · 10−4   2.372 · 10−5
+
+ 4         2×3         1,000       29,630,608         −5.70%        +3.03%         2.998   4.16 · 10−10    4.856 · 10−3   1.745 · 10−3
+                      10,000       33,815,155         −1.57%        +1.88%         1.174   5.58 · 10−11    7.711 · 10−4   3.580 · 10−4
+                     100,000       31,318,687         −1.56%        +1.43%         0.991   4.29 · 10−11    1.700 · 10−4   6.354 · 10−5
+
+ 5         2×4         1,000       31,593,318         −7.52%        +6.68%         1.497   1.08 · 10−11    5.417 · 10−3   7.541 · 10−4
+                      10,000       33,141,355         −5.87%        +5.14%         1.040   4.98 · 10−12    9.651 · 10−4   1.426 · 10−4
+                     100,000       33,668,895         −5.14%        +6.16%         0.999   4.52 · 10−12    1.950 · 10−4   1.950 · 10−5
+
+ 6         2×5         1,000       38,339,437         −17.45%      +19.05%         1.098   5.33 · 10−13    5.655 · 10−3   2.789 · 10−4
+                      10,000       40,899,399         −15.83%      +15.93%         1.004   4.17 · 10−13    9.322 · 10−4   3.463 · 10−5
+                     100,000       42,714,501         −15.53%      +16.68%         0.997   3.94 · 10−13    2.365 · 10−4   1.529 · 10−5
+
+                                                                   24
+                                                                     Appendix A. Data and tables
+     We include the overview tables from the experiments not shown in the body. All raw data is available at ***github***
+                            Table 7. Distribution statistics for all sifted height experiments. The last two columns are absolute discrepancies in probability.
+                                                                    Observed    Uniform      SD                                                                   Max. entry Max. rank
+     Dimensions Total generated Possible matrices   Mean count                                      Minimum      % dev.    Maximum        % dev.        MSE
+                                                                    std. dev.   std. dev.   ratio                                                                 discrepancy discrepancy
+
+     H-1000, p < 100
+       1×1          295,776,404                3    98,592,134.67 347,673.97    8,107.29 42.884     98,100,944  −0.50%     98,856,824      +0.27%     1.38 · 10−6 1.661 · 10−3 1.661 · 10−3
+       2×1          110,008,640                9    12,223,182.22 134,890.37    3,296.22 40.923     12,010,717  −1.74%     12,338,125      +0.94%     1.50 · 10−6 5.150 · 10−3 1.931 · 10−3
+       3×1           11,816,765               27       437,657.96   8,811.23      649.19 13.573        418,454  −4.39%        448,605      +2.50%     5.56 · 10−7 8.065 · 10−3 1.625 · 10−3
+       4×1              212,101               81         2,618.53     104.93       50.85 2.063           2,301 −12.13%          2,818      +7.62%     2.45 · 10−7 1.002 · 10−2 1.497 · 10−3
+       1×2           58,592,850                9     6,510,316.67 58,499.16     2,405.61 24.318      6,393,505  −1.79%      6,576,129      +1.01%     9.97 · 10−7 3.594 · 10−3 1.994 · 10−3
+       2×2           21,790,143               81       269,014.11   7,731.24      515.45 14.999        250,466  −6.89%        278,995      +3.71%     1.26 · 10−7 1.128 · 10−2 4.870 · 10−3
+       3×2            2,343,106              729         3,214.14     182.07       56.65 3.214           2,624 −18.36%          3,588     +11.63%     6.04 · 10−9 1.892 · 10−2 5.118 · 10−3
+       4×2               41,934            6,561             6.39       2.65        2.53 1.050               0 −100.00%            20    +212.92%     4.01 · 10−9 2.595 · 10−2 3.330 · 10−3
+       1×3              417,551               27        15,464.85     341.47      122.03 2.798          14,686  −5.04%         16,239      +5.01%     6.69 · 10−7 7.268 · 10−3 1.865 · 10−3
+       2×3              155,833              729           213.76      19.48       14.61 1.333             143 −33.10%            288     +34.73%     1.56 · 10−8 1.730 · 10−2 4.897 · 10−3
+       3×3               16,631           19,683            0.845      0.926       0.919 1.007               0 −100.00%             8    +846.81%     3.10 · 10−9 3.028 · 10−2 1.381 · 10−2
+       4×3                  300          531,441          0.00056     0.0238      0.0238 1.000               0 −100.00%             1 +177,047.00%    6.27 · 10−9 8.667 · 10−2 2.127 · 10−2
+
+     H-1000, p < 300
+25     1×1          187,537,358                 3   62,512,452.67   93,819.23   6,455.62 14.533     62,380,467  −0.21%     62,590,189       +0.12%    2.50 · 10−7 7.038 · 10−4 7.038 · 10−4
+       2×1           57,663,276                 9    6,407,030.67   33,903.96   2,386.45 14.207      6,356,434  −0.79%      6,434,415       +0.43%    3.46 · 10−7 2.488 · 10−3 7.918 · 10−4
+       3×1            3,605,233                27      133,527.15    1,572.76     358.58 4.386         130,251  −2.45%        135,781       +1.69%    1.90 · 10−7 3.806 · 10−3 7.603 · 10−4
+       4×1                1,390                81           17.16        4.49       4.12 1.091               7 −59.21%             32      +86.47%    1.04 · 10−5 2.638 · 10−2 6.040 · 10−4
+       1×2           11,532,687                 9    1,281,409.67    5,928.15   1,067.25 5.555       1,270,220  −0.87%      1,289,020       +0.59%    2.64 · 10−7 1.812 · 10−3 9.703 · 10−4
+       2×2            3,560,944                81       43,962.27      863.60     208.37 4.144          41,624  −5.32%         45,275       +2.99%    5.88 · 10−8 7.390 · 10−3 3.448 · 10−3
+       3×2              226,846               729          311.17       21.44      17.63 1.216             252 −19.02%            386      +24.05%    8.94 · 10−9 1.444 · 10−2 3.052 · 10−3
+       4×2                   83             6,561          0.0127       0.113      0.112 1.006               0 −100.00%             2   +15,709.64%   1.86 · 10−6 1.004 · 10−1 2.352 · 10−2
+
+     H-1000, p < 500
+       1×1          151,443,534                3    50,481,178.00   41,689.66   5,801.22    7.186   50,422,249    −0.12%   50,512,246       +0.06%    7.58 · 10−8 3.891 · 10−4 3.891 · 10−4
+       2×1           41,999,326                9     4,666,591.78   14,454.52   2,036.68    7.097    4,643,489    −0.50%    4,678,561       +0.26%    1.18 · 10−7 1.447 · 10−3 3.899 · 10−4
+       3×1            1,765,840               27        65,401.48      595.44     250.96    2.373       64,350    −1.61%       66,409       +1.54%    1.14 · 10−7 2.910 · 10−3 3.106 · 10−4
+       1×2            3,231,567                9       359,063.00    1,102.98     564.95    1.952      357,190    −0.52%      360,821       +0.49%    1.16 · 10−7 1.065 · 10−3 5.796 · 10−4
+       2×2              901,892               81        11,134.47      173.44     104.87    1.654       10,663    −4.23%       11,525       +3.51%    3.70 · 10−8 4.312 · 10−3 2.631 · 10−3
+       3×2               39,226              729            53.81        7.57       7.33    1.033           35   −34.95%           83      +54.25%    3.73 · 10−8 1.157 · 10−2 3.080 · 10−3
+
+     H-1000, p < 800
+       1×1          124,309,856                3    41,436,618.67   32,902.34   5,255.89    6.260   41,391,323   −0.11%    41,468,490       +0.08%    7.01 · 10−8 3.644 · 10−4 3.644 · 10−4
+       2×1           31,604,006                9     3,511,556.22   11,906.36   1,766.74    6.739    3,493,872   −0.50%     3,526,017       +0.41%    1.42 · 10−7 1.512 · 10−3 3.935 · 10−4
+       3×1              825,049               27        30,557.37      326.69     171.54    1.904       29,903   −2.14%        31,190       +2.07%    1.57 · 10−7 2.678 · 10−3 3.107 · 10−4
+       1×2              306,603                9        34,067.00      244.01     174.02    1.402       33,740   −0.96%        34,529       +1.36%    6.33 · 10−7 2.635 · 10−3 7.371 · 10−4
+       2×2               78,666               81           971.19       34.48      30.97    1.113          885   −8.87%         1,062       +9.35%    1.92 · 10−7 7.589 · 10−3 4.565 · 10−3
+
+                                                                                                                                                                   Continued on next page
+                                                                                        Table 7 continued
+                                                                    Observed    Uniform      SD                                                                  Max. entry Max. rank
+     Dimensions Total generated Possible matrices   Mean count                                      Minimum       % dev.    Maximum       % dev.       MSE
+                                                                    std. dev.   std. dev.   ratio                                                                discrepancy discrepancy
+
+       3×2                2,098              729             2.88        1.71        1.70   1.010             0 −100.00%            10    +247.47%   6.66 · 10−7 1.779 · 10−2 7.713 · 10−3
+
+     H-1200, p < 500
+       1×1        2,836,897,251                3    945,632,417.00 702,321.60 25,108.20 27.972      944,640,172    −0.10%   946,166,891     +0.06%   6.13 · 10−8 3.498 · 10−4 3.498 · 10−4
+       2×1          815,027,639                9     90,558,626.56 239,007.16 8,971.99 26.639        90,212,049    −0.38%    90,749,739     +0.21%   8.60 · 10−8 1.242 · 10−3 4.252 · 10−4
+       3×1           39,739,180               27      1,471,821.48   9,565.32 1,190.51 8.035          1,453,826    −1.22%     1,486,299     +0.98%   5.79 · 10−8 2.208 · 10−3 1.894 · 10−4
+       1×2           99,775,184                9     11,086,131.56 32,730.33 3,139.16 10.426         11,027,245    −0.53%    11,134,215     +0.43%   1.08 · 10−7 1.128 · 10−3 5.902 · 10−4
+       2×2           28,884,156               81        356,594.52   3,565.56    593.46 6.008           347,083    −2.67%       362,712     +1.72%   1.52 · 10−8 3.237 · 10−3 1.417 · 10−3
+       3×2            1,445,809              729          1,983.28      67.72     44.50 1.522             1,781   −10.20%         2,176     +9.72%   2.19 · 10−9 8.403 · 10−3 1.055 · 10−3
+
+     H-2250, p < 2000
+       1×1        1,070,315,260                3    356,771,753.33 119,206.57 15,422.32     7.729   356,603,184  −0.05%     356,857,934    +0.02%    1.24 · 10−8 1.575 · 10−4 1.575 · 10−4
+       2×1          262,760,745                9     29,195,638.33 39,730.94 5,094.28       7.799    29,135,075  −0.21%      29,244,180    +0.17%    2.29 · 10−8 6.188 · 10−4 1.776 · 10−4
+       3×1            5,158,956               27        191,072.44     861.13    428.95     2.008       189,509  −0.82%         193,034    +1.03%    2.79 · 10−8 9.453 · 10−4 8.346 · 10−5
+       1×2              590,099                9         65,566.56     199.26    241.42     0.825        65,312  −0.39%          65,911    +0.53%    1.14 · 10−7 4.259 · 10−4 2.823 · 10−4
+       2×2              146,108               81          1,803.80      43.85     42.21     1.039         1,684  −6.64%           1,900    +5.33%    9.01 · 10−8 3.345 · 10−3 5.727 · 10−4
+       3×2                3,085              729              4.23       2.13      2.06     1.037             0 −100.00%             12   +183.57%   4.77 · 10−7 1.610 · 10−2 5.945 · 10−3
+
+     H-3250, p < 1000
+       1×1        4,427,036,888                3 1,475,678,962.67 575,557.64 31,365.36 18.350 1,474,865,895       −0.06% 1,476,118,521      +0.03% 1.69 · 10−8 1.837 · 10−4 1.837 · 10−4
+26     2×1        1,292,105,782                9 143,567,309.11 194,822.13 11,296.70 17.246 143,283,441           −0.20% 143,716,189        +0.10% 2.27 · 10−8 6.386 · 10−4 2.165 · 10−4
+       3×1           66,615,066               27     2,467,224.67   8,144.83 1,541.38 5.284       2,450,982       −0.66%     2,480,888      +0.55% 1.49 · 10−8 1.120 · 10−3 1.510 · 10−4
+       1×2          203,960,440                9    22,662,271.11 26,159.53 4,488.23 5.828       22,615,982       −0.20%    22,704,317      +0.19% 1.65 · 10−8 3.615 · 10−4 2.270 · 10−4
+       2×2           59,973,424               81       740,412.64   3,300.93    855.14 3.860        731,360       −1.22%       746,325      +0.80% 3.03 · 10−9 1.295 · 10−3 5.845 · 10−4
+       3×2            3,173,517              729         4,353.25      82.17     65.93 1.246          4,074       −6.41%         4,597      +5.60% 6.70 · 10−10 3.062 · 10−3 5.860 · 10−4
+                                                      Table 8. Distribution statistics for all prime factor experiments.
+                                                                 Observed Uniform     SD                                                               Max. entry Max. rank
+     Dimensions Total generated Possible matrices Mean count                                  Minimum   % dev.     Maximum      % dev.        MSE
+                                                                 std. dev. std. dev. ratio                                                             discrepancy discrepancy
+
+     F1k-2∗
+       1×1           44,111,474               3 14,703,824.67 59,419.39 3,130.90 18.978 14,625,502  −0.53% 14,769,352            +0.45%    1.81 · 10−6 1.776 · 10−3 1.776 · 10−3
+       2×1           25,099,773               9 2,788,863.67 35,717.36 1,574.48 22.685 2,733,287    −1.99% 2,831,413             +1.53%    2.02 · 10−6 5.685 · 10−3 1.597 · 10−3
+       3×1            5,872,394              27    217,496.07 5,102.51    457.65 11.149    203,001  −6.66%    224,324            +3.14%    7.55 · 10−7 5.438 · 10−3 8.435 · 10−4
+       4×1              550,537              81      6,796.75    285.00    81.93 3.478       5,763 −15.21%      7,381            +8.60%    2.68 · 10−7 6.489 · 10−3 5.517 · 10−4
+       5×1               16,056             243         66.07     12.08     8.11 1.489          40 −39.46%         98           +48.32%    5.66 · 10−7 1.158 · 10−2 1.126 · 10−3
+       6×1                   48             729        0.0658     0.303    0.256 1.181           0 −100.00%         3         +4,456.25%   3.98 · 10−5 1.458 · 10−1 1.372 · 10−3
+
+     F10k-2∗
+       1×1           41,809,445               3 13,936,481.67     6,135.77 3,048.11   2.013 13,929,503  −0.05% 13,944,437     +0.06%       2.15 · 10−8 1.903 · 10−4 1.669 · 10−4
+       2×1           27,317,390               9 3,035,265.56      7,219.15 1,642.56   4.395 3,023,159   −0.40% 3,045,020      +0.32%       6.98 · 10−8 8.991 · 10−4 6.833 · 10−5
+       3×1            8,114,492              27    300,536.74     1,387.16   537.96   2.579    296,504  −1.34%    303,109     +0.86%       2.92 · 10−8 1.259 · 10−3 4.643 · 10−5
+       4×1            1,160,774              81     14,330.54       182.89   118.97   1.537     13,692  −4.46%     14,705     +2.61%       2.48 · 10−8 2.750 · 10−3 2.089 · 10−4
+       5×1               74,144             243        305.12        17.98    17.43   1.031        258 −15.44%        353    +15.69%       5.88 · 10−8 3.961 · 10−3 5.556 · 10−5
+       6×1                1,623             729          2.23         1.51     1.49   1.015          0 −100.00%         8   +259.33%       8.69 · 10−7 2.773 · 10−2 1.395 · 10−4
+       7×1                   11           2,187       0.00503       0.0707   0.0709   0.998          0 −100.00%         1 +19,781.82%      4.14 · 10−5 3.939 · 10−1 4.572 · 10−4
+
+     F100k-2∗
+       1×1           39,933,999               3 13,311,333.00       958.07 2,978.96   0.322 13,309,979  −0.01% 13,312,053        +0.01% 5.76 · 10−10 3.391 · 10−5 1.803 · 10−5
+       2×1           28,635,104               9 3,181,678.22      2,039.06 1,681.71   1.212 3,178,406   −0.10% 3,184,812         +0.10% 5.07 · 10−9 2.384 · 10−4 1.228 · 10−5
+27
+       3×1            9,896,073              27    366,521.22       726.31   594.09   1.223    364,975  −0.42%    368,374        +0.51% 5.39 · 10−9 3.988 · 10−4 2.043 · 10−6
+       4×1            1,798,197              81     22,199.96       152.26   148.07   1.028     21,877  −1.45%     22,644        +2.00% 7.17 · 10−9 8.859 · 10−4 8.399 · 10−5
+       5×1              170,503             243        701.66        29.02    26.43   1.098        632  −9.93%        776       +10.60% 2.90 · 10−8 2.162 · 10−3 3.719 · 10−5
+       6×1                7,403             729         10.16         3.11     3.18   0.978          3 −70.46%         21      +106.79% 1.77 · 10−7 8.735 · 10−3 1.141 · 10−4
+       7×1                  158           2,187        0.0722        0.266    0.269   0.989          0 −100.00%         2     +2,668.35% 2.83 · 10−6 9.705 · 10−2 4.572 · 10−4
+
+     F1k-3
+       1×2           40,815,496               9   4,535,055.11 26,065.42 2,007.77 12.982      4,479,769  −1.22%    4,568,214     +0.73% 4.08 · 10−7 2.236 · 10−3 1.355 · 10−3
+       2×2           28,047,255              81     346,262.41 4,358.81    584.80 7.454         333,738  −3.62%      353,048     +1.96% 2.42 · 10−8 4.360 · 10−3 2.693 · 10−3
+       3×2            9,070,355             729      12,442.19    279.39   111.47 2.506          11,084 −10.92%       13,228     +6.32% 9.49 · 10−10 4.480 · 10−3 2.906 · 10−3
+       4×2            1,488,229           6,561         226.83     16.95    15.06 1.125             167 −26.38%          296    +30.49% 1.30 · 10−10 4.869 · 10−3 2.071 · 10−3
+       5×2              121,499          59,049           2.06      1.44     1.43 1.006               0 −100.00%          11   +434.60% 1.41 · 10−10 6.277 · 10−3 1.612 · 10−3
+       6×2                4,263         531,441        0.00802    0.0897   0.0896 1.001               0 −100.00%           2 +24,832.72% 4.43 · 10−10 1.689 · 10−2 1.024 · 10−3
+
+     F10k-3
+       1×2           38,286,564               9   4,254,062.67    4,569.97 1,944.58   2.350   4,244,825  −0.22%    4,259,553     +0.13% 1.42 · 10−8 4.157 · 10−4 2.413 · 10−4
+       2×2           29,538,488              81     364,672.69      929.09   600.14   1.548     362,354  −0.64%      366,449     +0.49% 9.89 · 10−10 4.857 · 10−4 3.689 · 10−4
+       3×2           11,410,675             729      15,652.50      135.04   125.02   1.080      15,237  −2.65%       16,130     +3.05% 1.40 · 10−10 7.249 · 10−4 4.430 · 10−4
+       4×2            2,458,424           6,561         374.70       19.60    19.36   1.012         309 −17.53%          444    +18.49% 6.35 · 10−11 8.272 · 10−4 3.692 · 10−4
+       5×2              302,508          59,049           5.12        2.27     2.26   1.002           0 −100.00%          17   +231.84% 5.63 · 10−11 1.927 · 10−3 2.045 · 10−5
+       6×2               20,446         531,441         0.0385       0.196    0.196   1.000           0 −100.00%           4 +10,296.97% 9.20 · 10−11 7.467 · 10−3 4.437 · 10−4
+
+                                                                                                                                                        Continued on next page
+                                                                                 Table 8 continued
+                                                                 Observed Uniform     SD                                                                Max. entry Max. rank
+     Dimensions Total generated Possible matrices Mean count                                  Minimum    % dev.    Maximum      % dev.        MSE
+                                                                 std. dev. std. dev. ratio                                                              discrepancy discrepancy
+
+     F100k-3
+       1×2           36,317,337               9   4,035,259.67    1,648.94 1,893.91   0.871   4,032,507  −0.07%    4,037,956      +0.07% 2.06 · 10−9 5.350 · 10−5 7.424 · 10−5
+       2×2           30,339,126              81     374,557.11      591.03   608.22   0.972     373,325  −0.33%      375,753      +0.32% 3.80 · 10−10 2.266 · 10−4 3.713 · 10−5
+       3×2           13,156,873             729      18,047.84      128.56   134.25   0.958      17,654  −2.18%       18,503      +2.52% 9.55 · 10−11 2.909 · 10−4 2.372 · 10−5
+       4×2            3,346,495           6,561         510.06       22.81    22.58   1.010         428 −16.09%          592     +16.07% 4.65 · 10−11 6.210 · 10−4 1.171 · 10−4
+       5×2              521,106          59,049           8.82        2.98     2.97   1.003           0 −100.00%          24    +171.96% 3.27 · 10−11 1.021 · 10−3 3.984 · 10−4
+       6×2               49,809         531,441         0.0937       0.306    0.306   0.999           0 −100.00%           3   +3,100.87% 3.77 · 10−11 7.649 · 10−3 2.023 · 10−4
+
+     F1k-4
+       1×3           38,418,717              27   1,422,915.44 10,005.40 1,170.56     8.548   1,397,782  −1.77%    1,440,616      +1.24% 6.78 · 10−8 2.593 · 10−3 6.542 · 10−4
+       2×3           29,630,608             729      40,645.55    604.06   201.47     2.998      38,330  −5.70%       41,876      +3.03% 4.16 · 10−10 4.856 · 10−3 1.745 · 10−3
+       3×3           11,445,440          19,683         581.49     27.48    24.11     1.140         465 −20.03%          683     +17.46% 5.76 · 10−12 5.171 · 10−3 2.206 · 10−3
+       4×3            2,466,815         531,441           4.64      2.16     2.15     1.002           0 −100.00%          18    +287.78% 7.65 · 10−13 5.537 · 10−3 2.488 · 10−3
+
+     F10k-4
+       1×3           39,520,641              27   1,463,727.44    2,241.27 1,187.23   1.888   1,458,336  −0.37%    1,466,584      +0.20% 3.22 · 10−9 4.455 · 10−4 1.364 · 10−4
+       2×3           33,815,155             729      46,385.67      252.68   215.23   1.174      45,659  −1.57%       47,256      +1.88% 5.58 · 10−11 7.711 · 10−4 3.580 · 10−4
+       3×3           15,178,560          19,683         771.15       27.96    27.77   1.007         652 −15.45%          892     +15.67% 3.39 · 10−12 6.591 · 10−4 2.783 · 10−4
+       4×3            4,040,990         531,441           7.60        2.76     2.76   1.001           0 −100.00%          25    +228.78% 4.67 · 10−13 9.722 · 10−4 4.555 · 10−4
+28
+     F100k-4
+       1×3           34,063,120              27   1,261,597.04    1,021.68 1,102.21   0.927   1,259,270  −0.18%    1,263,623      +0.16% 9.00 · 10−10 1.389 · 10−4 6.193 · 10−6
+       2×3           31,318,687             729      42,961.16      205.23   207.13   0.991      42,291  −1.56%       43,574      +1.43% 4.29 · 10−11 1.700 · 10−4 6.354 · 10−5
+       3×3           15,513,787          19,683         788.18       28.12    28.07   1.001         685 −13.09%          904     +14.69% 3.28 · 10−12 2.346 · 10−4 1.052 · 10−4
+       4×3            4,722,082         531,441           8.89        2.98     2.98   1.000           0 −100.00%          26    +192.61% 3.98 · 10−13 5.496 · 10−4 1.471 · 10−4
+
+     F1k-5
+       1×4           37,768,099              81    466,272.83     3,583.54   678.61   5.281    457,128    −1.96%    472,373      +1.31% 9.00 · 10−9 2.651 · 10−3 2.338 · 10−4
+       2×4           31,593,318           6,561      4,815.32       103.85    69.39   1.497      4,453    −7.52%      5,137      +6.68% 1.08 · 10−11 5.417 · 10−3 7.541 · 10−4
+       3×4           13,736,100         531,441         25.85         5.12     5.08   1.008          5   −80.66%         54     +108.92% 1.39 · 10−13 6.124 · 10−3 1.520 · 10−3
+
+     F10k-5
+       1×4           36,011,308              81    444,584.05      931.39    662.64   1.406    442,483    −0.47%    446,603       +0.45% 6.69 · 10−10 5.763 · 10−4 4.296 · 10−5
+       2×4           33,141,355           6,561      5,051.27       73.93     71.07   1.040      4,755    −5.87%      5,311       +5.14% 4.98 · 10−12 9.651 · 10−4 1.426 · 10−4
+       3×4           16,456,380         531,441         30.97        5.56      5.56   0.999          9   −70.94%         60      +93.76% 1.14 · 10−13 9.371 · 10−4 3.759 · 10−4
+
+     F100k-5
+       1×4           34,242,370              81    422,745.31      614.90    646.16   0.952    421,417    −0.31%    424,391       +0.39% 3.22 · 10−10 1.376 · 10−4 8.489 · 10−6
+       2×4           33,668,895           6,561      5,131.67       71.58     71.63   0.999      4,868    −5.14%      5,448       +6.16% 4.52 · 10−12 1.950 · 10−4 1.950 · 10−5
+       3×4           18,281,300         531,441         34.40        5.87      5.87   1.000         11   −68.02%         65      +88.96% 1.03 · 10−13 3.063 · 10−4 5.446 · 10−5
+
+     F1k-6
+       1×5           43,099,798             243    177,365.42     1,549.96   420.28   3.688    172,642   −2.66%     181,124       +2.12%    1.29 · 10−9 2.838 · 10−3 1.096 · 10−4
+
+                                                                                                                                                         Continued on next page
+                                                                                Table 8 continued
+                                                                Observed Uniform     SD                                                            Max. entry Max. rank
+     Dimensions Total generated Possible matrices Mean count                                 Minimum    % dev.    Maximum    % dev.      MSE
+                                                                std. dev. std. dev. ratio                                                          discrepancy discrepancy
+
+       2×5           38,339,437          59,049       649.28       27.98     25.48   1.098       536    −17.45%       773    +19.05% 5.33 · 10−13 5.655 · 10−3 2.789 · 10−4
+
+     F10k-6
+       1×5           42,014,728             243    172,900.12     453.95    414.96   1.094    171,727    −0.68%    173,960    +0.61% 1.17 · 10−10 4.687 · 10−4 2.792 · 10−5
+       2×5           40,899,399          59,049        692.63      26.43     26.32   1.004        583   −15.83%        803   +15.93% 4.17 · 10−13 9.322 · 10−4 3.463 · 10−5
+
+     F100k-6
+       1×5           41,218,322             243    169,622.72     417.16    411.00   1.015    168,629    −0.59%    170,741    +0.66% 1.02 · 10−10 1.894 · 10−4 6.363 · 10−6
+       2×5           42,714,501          59,049        723.37      26.83     26.90   0.997        611   −15.53%        844   +16.68% 3.94 · 10−13 2.365 · 10−4 1.529 · 10−5
+
+     F10k-7
+       1×6           51,722,830             729     70,950.38     291.67    266.18   1.096     70,104    −1.19%     71,706    +1.06% 3.18 · 10−11 6.133 · 10−4 6.832 · 10−6
+       2×6           52,656,296         531,441         99.08       9.97      9.95   1.002         58   −41.46%        150   +51.39% 3.59 · 10−14 1.075 · 10−3 2.283 · 10−5
+
+     F1k-8
+       1×7           71,089,070           2,187     32,505.29     370.55    180.25   2.056     31,096   −4.34%      33,562    +3.25% 2.72 · 10−11 3.148 · 10−3 1.982 · 10−5
+
+     F1k-9
+       1×8           71,563,599           6,561     10,907.42     156.61    104.43   1.500     10,342   −5.18%      11,463    +5.09% 4.79 · 10−12 3.243 · 10−3 6.811 · 10−6
+
+     F1k-10
+29     1×9           71,962,170          19,683      3,656.06      73.22     60.46   1.211      3,370   −7.82%       4,006    +9.57% 1.04 · 10−12 3.384 · 10−3 3.391 · 10−6
+
+     F1k-11
+       1 × 10        72,331,479          59,049      1,224.94      37.89     35.00   1.083      1,065   −13.06%      1,384   +12.99% 2.74 · 10−13 3.460 · 10−3 1.078 · 10−6
+
+     F1k-12
+       1 × 11        72,648,069         177,147       410.10       20.87     20.25   1.031       322    −21.48%       504    +22.90% 8.25 · 10−14 3.668 · 10−3 3.455 · 10−7
+                                                   References
+[ABS24]   Levent Alpöge, Manjul Bhargava, and Ari Shnidman, Integers expressible as the sum of two rational
+          cubes (2024), available at arXiv:2210.10730. ↑2
+[BES20]   Manjul Bhargava, Noam Elkies, and Ari Shnidman, The average size of the 3-isogeny Selmer groups of
+          elliptic curves y 2 = x3 + k, J. Lond. Math. Soc. (2) 101 (2020), no. 1, 299–327. MR4072495 ↑3
+[BH22]    Manjul Bhargava and Wei Ho, On average sizes of Selmer groups and ranks in families of elliptic curves
+          having marked points (2022), available at arXiv:2207.03309. ↑2
+[BKLOS19] Manjul Bhargava, Zev Klagsbrun, Robert J. Lemke Oliver, and Ari Shnidman, 3-isogeny Selmer groups
+          and ranks of abelian varieties in quadratic twist families over a number field, Duke Math. J. 168 (2019),
+          no. 15, 2951–2989. MR4017518 ↑3, 9
+[BKL+ 15] Manjul Bhargava, Daniel M. Kane, Hendrik W. Lenstra Jr., Bjorn Poonen, and Eric Rains, Modeling
+          the distribution of ranks, Selmer groups, and Shafarevich-Tate groups of elliptic curves, Camb. J. Math.
+          3 (2015), no. 3, 275–321. MR3393023 ↑1
+[Cas65]   J. W. S. Cassels, Arithmetic on curves of genus 1. VIII. On conjectures of Birch and Swinnerton-Dyer,
+          J. Reine Angew. Math. 217 (1965), 180–199. MR179169 ↑1, 9
+[Cha24]   Stephanie Chan, The 3-isogeny Selmer groups of the elliptic curves y 2 = x3 + n2 , Int. Math. Res. Not.
+          IMRN 9 (2024), 7571–7593. MR4742835 ↑2, 10
+[CHL19]   Stephanie Chan, Jeroen Hanselman, and Wanlin Li, Ranks, 2-Selmer groups, and Tamagawa numbers
+          of elliptic curves with Z/2Z × Z/8Z-torsion, Proceedings of the Thirteenth Algorithmic Number Theory
+          Symposium, 2019, pp. 173–189. MR3952011 ↑2
+[CL84]    H. Cohen and H. W. Lenstra Jr., Heuristics on class groups of number fields, Number theory, Noordwi-
+          jkerhout 1983 (Noordwijkerhout, 1983), 1984, pp. 33–62. MR756082 ↑1
+[CP09]    Henri Cohen and Fabien Pazuki, Elementary 3-descent with a 3-isogeny, Acta Arith. 140 (2009), no. 4,
+          369–404. MR2570111 ↑2, 6, 7, 10, 11
+[CV25]    Stephanie Chan and Matteo Verzobio, Selmer groups of families of elliptic curves with an ℓ-isogeny
+          (2025), available at arXiv:2508.21406. ↑2, 10
+[DD15]    Tim Dokchitser and Vladimir Dokchitser, Local invariants of isogenous elliptic curves, Trans. Amer.
+          Math. Soc. 367 (2015), no. 6, 4339–4358. MR3324930 ↑10
+[Del01]   Christophe Delaunay, Heuristics on Tate-Shafarevitch groups of elliptic curves defined over Q, Experi-
+          ment. Math. 10 (2001), no. 2, 191–196. MR1837670 ↑1
+[Del07]            , Heuristics on class groups and on Tate-Shafarevich groups: the magic of the Cohen-Lenstra
+          heuristics, Ranks of elliptic curves and random matrix theory, 2007, pp. 323–340. MR2322355 ↑1
+[FG15]    Jason Fulman and Larry Goldstein, Stein’s method and the rank distribution of random matrices over
+          finite fields, Ann. Probab. 43 (2015), no. 3, 1274–1314. MR3342663 ↑3, 16
+[FW89]    Eduardo Friedman and Lawrence C. Washington, On the distribution of divisor class groups of curves
+          over a finite field, Théorie des nombres (Quebec, PQ, 1987), 1989, pp. 227–239. MR1024565 ↑1
+[HB93]    D. R. Heath-Brown, The size of Selmer groups for the congruent number problem, Invent. Math. 111
+          (1993), no. 1, 171–195. MR1193603 ↑3
+[HB94]             , The size of Selmer groups for the congruent number problem. II, Invent. Math. 118 (1994), no. 2,
+          331–370. With an appendix by P. Monsky. MR1292115 ↑3
+[Kan13]   Daniel Kane, On the ranks of the 2-Selmer groups of twists of a given elliptic curve, Algebra Number
+          Theory 7 (2013), no. 5, 1253–1279. MR3101079 ↑5
+[KK17]    Daniel Kane and Zev Klagsbrun, On the Joint Distribution of Selϕ (E/Q) and Selϕ̂ (E ′ /Q) in Quadratic
+          Twist Families (2017), available at arXiv:1702.02687. ↑3, 4, 5, 6, 9, 20
+[KLO14]   Zev Klagsbrun and Robert J. Lemke Oliver, The distribution of the Tamagawa ratio in the family of
+          elliptic curves with a two-torsion point, Res. Math. Sci. 1 (2014), Art. 15, 10. MR3375649 ↑2
+[KLO16]            , The distribution of 2-Selmer ranks of quadratic twists of elliptic curves with partial two-torsion,
+          Mathematika 62 (2016), no. 1, 67–78. MR3430377 ↑2
+[KS26]    Peter Koymans and Alexander Smith, Tamagawa ratios and unbounded Selmer moments (2026), available
+          at arXiv:2606.31649. ↑2, 9
+[KT17]    Daniel M. Kane and Jack A. Thorne, On the ϕ-Selmer groups of the elliptic curves y 2 = x3 − Dx, Math.
+          Proc. Cambridge Philos. Soc. 163 (2017), no. 1, 71–93. MR3656349 ↑3
+
+
+
+                                                          30
+[NSW08]  Jürgen Neukirch, Alexander Schmidt, and Kay Wingberg, Cohomology of number fields, Second,
+         Grundlehren der mathematischen Wissenschaften [Fundamental Principles of Mathematical Sciences],
+         vol. 323, Springer-Verlag, Berlin, 2008. MR2392026 ↑9
+[Phi25]  Tristan Phillips, Unbounded average selmer ranks of elliptic curves in torsion families (2025), available
+         at arXiv:2512.16120. ↑2, 9
+[PPVW19] Jennifer Park, Bjorn Poonen, John Voight, and Melanie Matchett Wood, A heuristic for boundedness of
+         ranks of elliptic curves, J. Eur. Math. Soc. (JEMS) 21 (2019), no. 9, 2859–2903. MR3985613 ↑1
+[PR12]   Bjorn Poonen and Eric Rains, Random maximal isotropic subspaces and Selmer groups, J. Amer. Math.
+         Soc. 25 (2012), no. 1, 245–269. MR2833483 ↑1
+[Sch96]  Edward F. Schaefer, Class groups and Selmer groups, J. Number Theory 56 (1996), no. 1, 79–114.
+         MR1370197 ↑10
+[SD08]   Peter Swinnerton-Dyer, The effect of twisting on the 2-Selmer group, Math. Proc. Cambridge Philos.
+         Soc. 145 (2008), no. 3, 513–526. MR2464773 ↑3, 5, 18
+[Sil94]  Joseph H. Silverman, Advanced topics in the arithmetic of elliptic curves, Graduate Texts in Mathematics,
+         vol. 151, Springer-Verlag, New York, 1994. MR1312368 ↑10
+[Smi25]  Alexander Smith, The Birch and Swinnerton-Dyer conjecture implies Goldfeld’s conjecture (2025), avail-
+         able at arXiv:2503.17619. ↑3, 6
+[SW23]   Ari Shnidman and Ariel Weiss, Rank growth of elliptic curves over n-th root extensions, Trans. Amer.
+         Math. Soc. Ser. B 10 (2023), 482–506. MR4575766 ↑9
+[SW25]           , Ranks of abelian varieties in cyclotomic twist families, Algebra Number Theory 19 (2025), no. 1,
+         39–75. MR4836457 ↑3
+
+
+Ariel Weiss, Department of Mathematics, Trinity College, Hartford CT
+Email address: ariel.weiss@trincoll.edu
+
+Dongchen Zou, University of Chicago, Chicago IL
+Email address: dcz0711@uchicago.edu
+
+
+
+
+                                                        31
+

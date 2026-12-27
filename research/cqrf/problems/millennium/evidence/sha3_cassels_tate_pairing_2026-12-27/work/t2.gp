@@ -1,0 +1,11 @@
+default(parisizemax,"3G");
+read("ct_setup.gp");
+A1=2;A3=30;
+ct_init(A1,A3);
+EM=ellinit([A1,0,A3,0,0],M);
+print(elladd(EM,[xT,yT],[0,0]));
+ct_galois();
+print("sigma found; gal size ",#gal);
+print(ct_sig(zM)==zM, " ", ct_tau(zM)==zM^2);
+print("sig^3 T: ", ct_sig(ct_sig(ct_sig(xT)))==xT);
+quit;

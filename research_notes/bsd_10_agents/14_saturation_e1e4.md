@@ -299,7 +299,7 @@ What would close it, in order of practicality:
 2. **Sage + Cremona's `mwrank`** — mwrank (Cremona) computes Mordell–Weil bases and reports an
    index; whether its index is *proven* saturated at these conductors should be checked against
    its documentation/source at install time (this memo does not assert it from memory). Sage not
-   installed here (`which sage` → not found); installation is a separate owner decision.
+   installed here (`which sage` → not found); [SUPERSEDED 2026-12-27: Sage 10.9 was installed on 2026-12-27 at ~/Applications/SageMath-10-9.app, off PATH; see research/cqrf/problems/millennium/evidence/sage_rerun_2026-12-27/PROVENANCE_CORRECTION.md] installation is a separate owner decision.
 3. **From-scratch CPS/David in gp** — possible in principle (§8 lists what exists: `ellcard`,
    `ellheightmatrix`, `qflllgram`, `lfun`, the whole F_q toolkit), but requires implementing
    complex elliptic logarithms + David's explicit constants from the papers: weeks of delicate

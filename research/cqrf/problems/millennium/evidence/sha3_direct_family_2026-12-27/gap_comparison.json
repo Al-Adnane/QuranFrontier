@@ -1,0 +1,92 @@
+{
+ "certificate_size_bytes": {
+  "direct_median_per_curve": null,
+  "direct_total": 3781505,
+  "ratio_median_per_curve": null,
+  "ratio_total": 4155944
+ },
+ "direct_seconds": {
+  "max": 16.42,
+  "median": 3.52,
+  "total": 14456.3
+ },
+ "duality_ok_all_curves_all_primes": true,
+ "errors": [],
+ "excess_direct_all_zero": true,
+ "gap_delta": {
+  "added_by_direct": [
+   "local Tate duality annihilator theorem (one cited standard theorem)"
+  ],
+  "eliminated_by_direct": [
+   "Cassels ratio (paywalled original; bridged citation)",
+   "Schaefer lemma (cited)",
+   "Tamagawa numbers + u-scaling bookkeeping at p=3"
+  ],
+  "unchanged": [
+   "rank + generators from tables (machine-bounded)",
+   "PARI/GP for elliptic-curve arithmetic (ellisogeny, ellordinate, elldivpol)",
+   "Velu model construction"
+  ]
+ },
+ "incomplete_labels": [],
+ "mismatches": [],
+ "n_errors": 0,
+ "n_incomplete": 0,
+ "n_joined": 3827,
+ "n_mismatches": 0,
+ "schema": "DIRECT-VS-RATIO-GAP-1.0",
+ "trust_inventory_direct_method": [
+  {
+   "component": "local Tate duality: phi/phi-hat Kummer images are exact annihilators; dim sum = dim H^1(Q_p, Z/3)",
+   "source": "sel_phi_direct.py docstring step 5; REPRO_RESULT.md Task 2 item 5",
+   "status": "CITED \u2014 one standard theorem (source to be pinned in the data note: e.g. Milne, Arithmetic Elliptic Curves / Tate); replaces the ratio+Schaefer+Tamagawa completeness chain with a machine-checked dimension sum"
+  },
+  {
+   "component": "K=Q(w) minus-part arithmetic + Kummer map (flex tangent T')",
+   "source": "sel_phi_direct.py docstring steps 1\u20132; task2 records",
+   "status": "MACHINE-CHECKED \u2014 T' on E' and tangent multiplicity 3 asserted in code; global_alpha_norms_are_cubes check per curve"
+  },
+  {
+   "component": "local class maps at split/inert/ramified places and p=3",
+   "source": "sel_phi_direct.py step 4",
+   "status": "MACHINE \u2014 deterministic, exact rational arithmetic (no Tamagawa, no scaling bookkeeping)"
+  },
+  {
+   "component": "completeness of sampled images",
+   "source": "sel_phi_direct.py step 5; task2 duality_sum_ok fields",
+   "status": "MACHINE-CHECKED PER PRIME \u2014 duality_sum_ok: dim W_phi + dim W_phihat == dim H^1(Q_p, Z/3) forces both spans = images (lower bounds + equal dimension sum)"
+  },
+  {
+   "component": "rank + generators",
+   "source": "direct_family_input.tsv = family_list.tsv cols 1\u20135",
+   "status": "MACHINE-BOUNDED \u2014 SAME input as the ratio method (not eliminated by the direct method)"
+  }
+ ],
+ "trust_inventory_ratio_method": [
+  {
+   "component": "Cassels Selmer ratio formula",
+   "source": "memo 23 \u00a73",
+   "status": "CITED \u2014 original J. reine angew. Math. 217 (1965) paywalled/NOT REACHED; bridged via Miller\u2013Stoll arXiv:1010.3334 \u00a76 (reached)"
+  },
+  {
+   "component": "Schaefer local-image lemma (equality)",
+   "source": "memo 23 \u00a71; memo 26 item 4",
+   "status": "CITED \u2014 J. Number Theory 56 (1996) 79\u2013114 Lemma 3.8; arXiv:1507.08324 reached"
+  },
+  {
+   "component": "Tamagawa numbers + u-scaling at p=3",
+   "source": "memo 23 \u00a72",
+   "status": "CITED+MACHINE \u2014 elllocalred/ellglobalred; u-identity verified algebraically and numerically"
+  },
+  {
+   "component": "sampling completeness",
+   "source": "memo 26 item 3(c)",
+   "status": "ARGUED+AUDAITED \u2014 span \u2286 image + Schaefer equality + meets \u27f9 image = span; abort/INCOMPLETE fail-safe"
+  },
+  {
+   "component": "rank + generators",
+   "source": "FAMILY_RESULT.md rank provenance",
+   "status": "MACHINE-BOUNDED \u2014 Cremona tables (mwrank) + PARI ellrank recheck (rank_check 3827/3827)"
+  }
+ ]
+}

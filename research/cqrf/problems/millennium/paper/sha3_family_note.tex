@@ -1,0 +1,422 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,booktabs,longtable,array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% Cyrillic Sha from the wncyr fonts (OT2 encoding, slot "58).
+\DeclareFontEncoding{OT2}{}{}
+\DeclareFontSubstitution{OT2}{wncyr}{m}{n}
+\DeclareSymbolFont{cyrletters}{OT2}{wncyr}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathalpha}{cyrletters}{"58}
+
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\Sel}{\mathrm{Sel}}
+\newcommand{\phihat}{\hat\phi}
+\newcommand{\vt}{v_3}
+\emergencystretch=3em
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[{$\Sha[3]=0$ for rank $\ge 2$ curves with a $3$-torsion point}]{%
+\texorpdfstring{$\Sha[3] = 0$ for the elliptic curves of rank two and three with a rational point of order three and conductor below $500\,000$}%
+{Sha[3] = 0 for the elliptic curves of rank two and three with a rational point of order three and conductor below 500000}}
+\author{Author}
+\date{Draft, 27 December 2026. Not externally reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+Let $E/\Q$ be one of the $3827$ curves in Cremona's tables with conductor below $500\,000$, Mordell--Weil rank at least $2$ and a rational point $T$ of order $3$ ($3811$ curves of rank $2$ and $16$ of rank $3$, in $3563$ isogeny classes). Using descent by the $3$-isogeny $\phi\colon E\to E'=E/\langle T\rangle$, we obtain a computer-assisted, machine-bounded verification that $\Sha(E/\Q)[3]=\Sha(E'/\Q)[3]=0$ for every such curve, conditional on Schaefer's local formula, Cassels' Selmer ratio, rank lower bounds witnessed by explicit points (the tabulated generators, checked with two $2$-descent implementations), and correct PARI/GP and Sage computations. The local images are fixed by Schaefer's formula and realised by explicit $p$-adic points, the second Selmer group is obtained from Cassels' formula, and the conclusion follows from a dimension count that needs only the rank. For the $8$ curves of conductor below $5000$, Miller's published theorem is restricted to analytic rank at most $1$ and does not cover them; we found no published per-curve statement for them and make no priority claim. The same code reports a positive excess on every tested curve of rank $0$ or $1$ with a $3$-torsion point where the analytic order of $\Sha$ of $E$ or of $E'$ is divisible by $3$. Nothing here bears on the finiteness of $\Sha$, on $\#\Sha=1$, or on the Birch and Swinnerton-Dyer conjecture for these curves. The method is standard; the contribution is a complete, checked computation over a family.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and statement}\label{sec:intro}
+
+Let $E/\Q$ be an elliptic curve with a rational point $T$ of order $3$, let $E'=E/\langle T\rangle$, and let $\phi\colon E\to E'$ be the quotient isogeny, with dual $\phihat\colon E'\to E$, so that $\phihat\circ\phi=[3]$. As Galois modules $\ker\phi\cong\Z/3\Z$ and $\ker\phihat\cong\mu_3$. Descent by $\phi$ and $\phihat$ bounds the $3$-torsion of the Tate--Shafarevich groups of $E$ and $E'$ by two Selmer groups that are much smaller than the full $3$-Selmer group and can be computed with linear algebra over $\F_3$ in $\Q^\times/\Q^{\times3}$ \cite{CohenPazuki2009,SchaeferStoll2004}. For a curve of known rank $r$ the comparison is sharp: if $\dim\Sel^\phi(E)+\dim\Sel^{\phihat}(E')=r+1$ then $\Sha(E)[3]$ and $\Sha(E')[3]$ both vanish (Proposition~\ref{prop:squeeze}). We call
+\[
+  \mathrm{excess}(E)=\dim_{\F_3}\Sel^\phi(E/\Q)+\dim_{\F_3}\Sel^{\phihat}(E'/\Q)-(r+1)
+\]
+the excess of $E$; it equals $\dim\Sha(E)[\phi]+\dim\Sha(E')[\phihat]$, so a positive excess signals $3$-torsion in $\Sha$ of $E$ or of $E'$.
+
+Let $\mathcal F$ be the set of curves in Cremona's tables (as distributed with PARI/GP, package \texttt{elldata}) of conductor $N<500\,000$, rank $r\ge2$ and $3\mid\#E(\Q)_{\rm tors}$. It has $3827$ members: $3811$ of rank $2$ and $16$ of rank $3$, in $3563$ isogeny classes. In every case $E(\Q)[3]\cong\Z/3\Z$ (the torsion subgroup is $\Z/3$ for $3555$ curves, $\Z/6$ for $271$, and $\Z/2\times\Z/6$ for one).
+
+\begin{theorem}\label{thm:main}
+Assume that the machine computations described in Section~\ref{sec:computation} are correct; these are the ranks, Tamagawa numbers, V\'elu isogenies, minimal-model scalings and $p$-adic point computations carried out in PARI/GP~2.19.1 and checked in part with Sage~10.9. Then for every $E\in\mathcal F$, with $T$ a rational point of order $3$ and $E'=E/\langle T\rangle$,
+\[
+  \Sha(E/\Q)[3]=0\qquad\text{and}\qquad\Sha(E'/\Q)[3]=0,
+\]
+This statement concerns only the $3$-torsion; no extension to higher $3$-power torsion or to the full $3$-primary part is claimed here. The proof uses Schaefer's local formula \cite[Lemma~3.8]{Schaefer1996} and Cassels' formula for the ratio of Selmer groups \cite{Cassels1965}, both cited, and rank lower bounds witnessed by the tabulated generators, checked with \texttt{ellrank} and Cremona-table \texttt{mwrank} provenance.
+\end{theorem}
+
+In all $3827$ cases the computed excess is $0$. Since isogenies of degree prime to $3$ induce isomorphisms on $3$-primary parts of $\Sha$, the conclusion also holds for every curve linked to $E$ or $E'$ by such an isogeny; we state this as a consequence and did not compute it separately. The $3827$ curves lie in $3563$ isogeny classes: the $264$ same-class members are dependent verifications, so the effective independent content of the family is counted by classes, not by curves.
+
+\emph{Scope of the contribution.} For the $8$ curves of $\mathcal F$ with $N<5000$ we claim no priority. As explained in Section~\ref{sec:prior}, the published theorem of Miller is restricted to analytic rank at most $1$ and therefore does not cover these rank-$2$ curves; we found no published per-curve statement for them. What we have not found in the literature is the family statement for the remaining $3819$ curves, with $5000\le N<500\,000$, which include all $16$ curves of rank $3$.
+
+\subsection*{Three worked examples}
+The family contains the three curves with which this computation began. Table~\ref{tab:three} lists them; the data are taken from the family output.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lllcccc}
+\toprule
+curve & Weierstrass model & $T$ & $r$ & $S$ & $(\dim\Sel^\phi,\dim\Sel^{\phihat})$ & $r+1$\\
+\midrule
+1862a1 & $[1,0,1,-75,242]$ & $(4,1)$ & 2 & $\{2,3,7,19\}$ & $(2,1)$ & 3\\
+201042o1 & $[1,-1,0,-3516,81116]$ & $(37,7)$ & 3 & $\{2,3,17,73\}$ & $(2,2)$ & 4\\
+308691b1 & $[0,0,1,306,2135]$ & $(3,55)$ & 3 & $\{3,37,103\}$ & $(2,2)$ & 4\\
+\bottomrule
+\end{tabular}
+\caption{Three members of $\mathcal F$. $S$ is the set of primes at which local conditions are imposed.}\label{tab:three}
+\end{table}
+
+For 1862a1, whose closest prior work is \cite{Miller2011} (whose published theorem is restricted to analytic rank at most $1$), every step is written out in Appendix~\ref{app:e5}. The two rank-$3$ curves have additive reduction of type $\mathrm{IV}$ at $3$, with $E'$ of type $\mathrm{IV}^*$ and $c_3(E)=c_3(E')=3$.
+
+\subsection*{What is not claimed}
+We do not prove that $\Sha(E/\Q)$ is finite for any $E\in\mathcal F$, that $\#\Sha(E/\Q)=1$, or any case of the Birch and Swinnerton-Dyer conjecture. The theorem concerns only the $3$-primary part. The method, descent by a $3$-isogeny, is classical. The result agrees with the $3$-part of the analytic order of $\Sha$ predicted by the conjecture (Section~\ref{sec:allbigsha}), but that agreement is a consistency check, not part of the proof.
+
+\section{Prior work}\label{sec:prior}
+
+%%% MILLER-BEGIN
+\emph{Miller (2011).} In the published version of \cite{Miller2011}, Theorem~8.2 (p.~342) states: if $E/\Q$ has conductor $N<5000$ and $r_{\rm an}(E)\le1$, then BSD$(E,3)$ is true. The arXiv version's Theorem~7.2 omits the rank clause; the published statement includes it, and the paper's main Theorem~1.2 is likewise stated for analytic rank at most $1$. Here BSD$(E,3)$ is Definition~1.1, which includes the finiteness of $\Sha(E/\Q)(3)$ and the rationality of $\#\Sha(Q,E)_{\rm an}$; the paper itself notes that the latter is not known for any curve of analytic rank greater than $1$, and that it has no rank-$2$ per-curve descent result. The published text counts the $589$ rank-$2$ isogeny classes below conductor $5000$ but gives no theorem or table covering them; the string \texttt{1862} does not occur in either version. Accordingly the published result of Miller does not cover the $8$ rank-$2$ curves of our family with $N<5000$ (1862a1, 2366e1, 2666e1, 4123c1, 4123c2, 4355c1, 4396c1, 4655c1). We claim no priority for them and record that no published per-curve statement was found. The remaining $3819$ curves ($5000\le N<500\,000$) lie outside the conductor range of \cite{Miller2011}; we found no other source covering them (see below).
+%%% MILLER-END
+%%% EXTERNAL-CLAIM-BEGIN (dated note, 2026-12-27)
+\emph{External claim.} After this work was completed, an external claim of Lean-verified proofs of the rank part of the Birch and Swinnerton-Dyer conjecture and of the finiteness of $\Sha$ over $\Q$ was reported (A.~V.~Sutherland, \url{https://math.mit.edu/~drew/openai-bsd/}, page last updated 2026-12-24, describing formalizations in the repository \path{github.com/openai/math}). We have not verified this claim and nothing in the present note depends on it. Finiteness of $\Sha$ would not by itself give the vanishing of $\Sha[3]$ for the curves studied here, and the formula for the leading coefficient over $\Q$ is not part of the claim as described on that page.
+%%% EXTERNAL-CLAIM-END
+
+\emph{Isogeny descents.} Cohen and Pazuki \cite{CohenPazuki2009} give an elementary account of $3$-descent via a $3$-isogeny, with the same Kummer map $P\mapsto y(P)$ used here; their examples do not include our curves. Weiss and Zou \cite{WeissZou2026} work in the same normal form $y^2+Axy+By=x^3$ under the good-reduction-at-$3$ hypothesis $3\not\mid AB$, express the two Selmer dimensions as nullities of an explicit matrix over $\F_3$ and its transpose, and study their distribution; they make no statement about $\Sha$ or curves of known rank. No curve of $\mathcal F$ occurs in their experiments: $1345$ curves of $\mathcal F$ meet $3\not\mid AB$, but all of $\mathcal F$ has height below $1000^3$ and largest least prime factor of $B(A^3-27B)$ equal to $31$, against their sieve cutoffs of at least $100$. The remaining $2482$ curves ($980$ multiplicative and $1502$ additive at $3$) lie outside their hypothesis. Schaefer and Stoll \cite{SchaeferStoll2004} explain $p$-descent in general and the role of the local images; the local formula we use is Schaefer's \cite{Schaefer1996}. Creutz and Miller \cite{CreutzMiller2012} treat second isogeny descents for $p=5,7$ on curves of rank $0$ and $1$, and Miller and Stoll \cite{MillerStoll2013} treat isogenies of prime degree $\ell>3$; neither covers our setting. Full $n$-descent is developed by Cremona, Fisher, O'Neil, Simon and Stoll \cite{CFOSS2008} and implemented in Magma; a full $3$-descent would decide the curves of $\mathcal F$ independently, and we did not have Magma available.
+
+\emph{Iwasawa theory.} Stein and Wuthrich \cite{SteinWuthrich2013} bound $p$-primary parts of $\Sha$ using $p$-adic $L$-functions, under hypotheses on the reduction at $p$. We did not attempt their method on the family. Its implementation in Sage~10.9 (\path{E.sha().p_primary_bound(3)}) declined the three curves of Table~\ref{tab:three}: for 1862a1 it requires $p\ge5$, and for 201042o1 and 308691b1 it requires semistable reduction at $p$.
+
+\emph{Tables.} Cremona's tables \cite{Cremona1997,Cremona-ecdata} give ranks, generators (from \texttt{mwrank}) and the analytic order of $\Sha$ for all curves of conductor below $500\,000$. The LMFDB \cite{LMFDB} describes its analytic ranks as rigorous for $r_{\rm an}\le3$ and $N\le500\,000$ and its analytic $\Sha$ at positive rank as approximate and rounded; neither source records a proved statement about $\Sha[3]$ for curves of rank at least $2$. Our search (arXiv, the works citing \cite{Miller2011} listed by OpenAlex, and the LMFDB) found no source covering the curves of $\mathcal F$ above conductor $5000$; for 201042o1 and 308691b1 we also searched by label. This is a limited search, not a proof of novelty.
+
+\section{Method}\label{sec:method}
+
+Throughout, $\dim$ means $\dim_{\F_3}$, and for a finite group of $3$-power order $\dim$ means $\log_3$ of its order.
+
+\subsection{Tate normal form and the Kummer map}
+Translating $T$ to $(0,0)$ and making the tangent there horizontal gives a model
+\[
+  E_T\colon\ y^2+A_1xy+A_3y=x^3,\qquad T=(0,0),
+\]
+with $A_1,A_3\in\Z$ after scaling. The function $y$ has divisor $3(T)-3(O)$, so the map $P\mapsto y(P)\in\Q^\times/\Q^{\times3}$ (for $P\ne O,T$, extended by $\alpha(T)=y(-T)^{-1}=(-A_3)^{-1}$) is the connecting map
+\[
+  \alpha\colon E(\Q)/\phihat E'(\Q)\hookrightarrow H^1(\Q,\mu_3)=\Q^\times/\Q^{\times3}
+\]
+of $\phihat$ \cite{CohenPazuki2009}; it is the cubic analogue of the map $P\mapsto x(P)$ for a $2$-isogeny \cite[Ch.~X]{Silverman2009}. Changing the model by $x=u^2x'$, $y=u^3y'$ multiplies $y$ by a cube, so $\alpha$ does not depend on the scaling. The same formula defines local maps $\alpha_p$ into $\Q_p^\times/\Q_p^{\times3}$. The isogenous curve $E'$ and the isogeny $\phi$ are computed by V\'elu's formulas \cite{Velu1971}; on the V\'elu models $\phi^*\omega_{E'}=\omega_E$.
+
+\subsection{Local images}
+For an isogeny $\psi$ let $\psi'(0)$ denote its effect on N\'eron (minimal-model) invariant differentials. Since $\phihat\circ\phi=[3]$, $\phi'(0)\phihat'(0)=3$.
+
+\begin{lemma}[Schaefer {\cite[Lemma~3.8]{Schaefer1996}}]\label{lem:schaefer}
+Let $K$ be a finite extension of $\Q_p$ and $\psi\colon A\to B$ an isogeny of elliptic curves over $K$. Then
+\[
+  \#B(K)/\psi A(K)=\|\psi'(0)\|_K^{-1}\cdot\#A(K)[\psi]\cdot c(B)/c(A),
+\]
+where $c(\cdot)$ is the Tamagawa number. Over $\mathbf R$, an isogeny of odd degree is surjective on real points \cite[Lemma~3.10]{Schaefer1996}. % numbering as in the revised version arXiv:1507.08324
+\end{lemma}
+
+A proof sketch is in Appendix~\ref{app:proofs}. Applied to $\psi=\phihat$, with $\#E'(\Q_p)[\phihat]=\#\mu_3(\Q_p)$, it gives the dimension $d_p$ of $\alpha_p(E(\Q_p))$:
+\begin{align*}
+  d_p&=[\,p\equiv1\bmod 3\,]+\vt\bigl(c_p(E)/c_p(E')\bigr)&&(p\ne3),\\
+  d_3&=\vt\bigl(c_3(E)/c_3(E')\bigr)+1-\vt\bigl(\phi'(0)_N\bigr).
+\end{align*}
+Here $\phi'(0)_N=u_{E'}/u_E$, where $u_X$ is the scaling from the working model to a minimal model; in the code the last term appears as $1+\vt(u_E)-\vt(u_{E'})$. The ambient group $\Q_p^\times/\Q_p^{\times3}$ has dimension $2$ if $p=3$ or $p\equiv1\bmod3$ and dimension $1$ otherwise; at $p=3$ a basis is given by the valuation modulo $3$ and the class of the unit part in $(\Z/9\Z)^\times/\{\pm1\}$, since a $3$-adic unit is a cube if and only if it is $\equiv\pm1\bmod9$.
+
+The code does not rely on the formula alone. At each prime $p\in S$ it computes $\alpha_p$ on many $p$-adic points of $E_T$ (with $x=\pm a/p^{2k}$ for $0\le k\le4$ and $x=a\,p^j$ for $1\le j\le3$, at precision $O(p^{24})$) and on the global generators, and forms the $\F_3$-span of the resulting classes. These classes lie in the image, so the span is a lower bound; Lemma~\ref{lem:schaefer} supplies the matching upper bound, and the run stops with an error if the span is larger than the formula allows. The check is therefore a consistency check between explicit points and the cited formula, not an independent proof of the formula. In every case in this paper the span equals the size given by Lemma~\ref{lem:schaefer}.
+
+\subsection{Selmer groups}
+Let $S$ consist of $3$ and the primes of bad reduction of $E$; the code also adds the primes dividing $A_3$, but since $\operatorname{disc}(E_T)=A_3^3(A_1^3-27A_3)$ and $E_T$ is minimal for every curve in $\mathcal F$ ($u_E=1$ throughout), these primes are already bad. Let $\Q(S,3)\subset\Q^\times/\Q^{\times3}$ be the subgroup generated by the primes of $S$ (note that $-1$ is a cube). Then
+\[
+  \Sel^{\phihat}(E'/\Q)=\{\,x\in\Q(S,3): x\in\alpha_p(E(\Q_p))\text{ for all }p\in S\,\}.
+\]
+Outside $S$ the local image is the unramified subgroup, which elements of $\Q(S,3)$ satisfy automatically, and at the real place $H^1(\mathbf R,\mu_3)=0$. The code enumerates $\Q(S,3)$, which has $3^{\#S}$ elements with $\#S\le7$ in the family.
+
+The group $\Sel^\phi(E/\Q)$ is not built directly. Its dimension comes from Cassels' formula in the form stated for a general isogeny in \cite[(1.1)]{WeissZou2026}; % Cassels VIII itself not read; Weiss-Zou (1.1) verified directly. DD2011 Thm 5.2 was cited here until memo 31: it states the parity product formula, not this dimension formula (DD2011 contains no Selmer-dimension formula).
+\[
+  \frac{\#\Sel^\phi(E)}{\#\Sel^{\phihat}(E')}=\frac{\#E(\Q)[\phi]}{\#E'(\Q)[\phihat]}\prod_{v\le\infty}\frac{\#E'(\Q_v)/\phi E(\Q_v)}{\#E(\Q_v)[\phi]}.
+\]
+Here $E(\Q)[\phi]=\langle T\rangle$ and $E'(\Q)[\phihat]=\mu_3(\Q)=0$. At the real place the cokernel is trivial and the kernel is $\langle T\rangle$, contributing $3^{-1}$. At finite $p$, Lemma~\ref{lem:schaefer} for $\phi$ gives $\|\phi'(0)\|_p^{-1}c_p(E')/c_p(E)$. Hence
+\begin{equation}\label{eq:cassels}
+  \dim\Sel^\phi(E)-\dim\Sel^{\phihat}(E')=\sum_{p}\vt\bigl(c_p(E')/c_p(E)\bigr)+\vt\bigl(\phi'(0)_N\bigr).
+\end{equation}
+The direction of the ratio is constrained by the data: with the ratio inverted, $854$ curves of $\mathcal F$ would have negative excess, which is impossible.
+
+\subsection{The dimension count}
+
+\begin{proposition}\label{prop:squeeze}
+Let $E/\Q$ have a rational point $T$ of order $3$, with $\phi\colon E\to E'=E/\langle T\rangle$ and rank $r$. Then
+\[
+  \dim\Sel^\phi(E)+\dim\Sel^{\phihat}(E')=r+1+\dim\Sha(E)[\phi]+\dim\Sha(E')[\phihat].
+\]
+In particular, if the left side equals $r+1$, then $\Sha(E)[3]=\Sha(E')[3]=0$.
+\end{proposition}
+
+The proof, in Appendix~\ref{app:proofs}, uses the two Selmer exact sequences and the exact sequence attached to $\phihat\circ\phi=[3]$. It needs only the lower bound $\operatorname{rank}E(\Q)\ge r$ witnessed by $r$ independent points; it does not use saturation, the Cassels--Tate pairing, or finiteness of $\Sha$. The tabulated generators and \texttt{ellrank} provide this lower bound (Section~\ref{sec:computation}). Since the Selmer dimensions do not depend on $r$, an overstated rank could hide a nonzero $\Sha[3]$, while an understated one cannot.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each $E\in\mathcal F$ the code computes $\dim\Sel^{\phihat}(E')$ from the exact local images and $\dim\Sel^\phi(E)$ from \eqref{eq:cassels}, and finds excess $0$ (Section~\ref{sec:results}). Proposition~\ref{prop:squeeze} then gives the theorem.
+\end{proof}
+
+\section{Computation}\label{sec:computation}
+
+\subsection{Data}
+The family was selected from PARI's copy of Cremona's tables (\texttt{elldata}, conductor at most $499\,999$) by the conditions ``number of tabulated generators at least $2$'' and $3\mid\#E(\Q)_{\rm tors}$. This gives $3827$ curves in $3563$ isogeny classes, with conductors from $1862$ to $499\,985$. For each curve the selection script records the model, a point of order $3$, the rank, the generators and the root number.
+
+\subsection{Software}
+PARI/GP~2.19.1 \cite{PARI} for all elliptic-curve arithmetic (\texttt{ellisogeny}, \texttt{elllocalred}, \texttt{ellglobalred}, \texttt{ellordinate} over $\Q_p$, \texttt{ellrootno}, \texttt{ellrank}); Sage~10.9 \cite{Sage} for the independent check at $p=3$; Python~3.14 for the $\F_3$ linear algebra and the bookkeeping. The stored family run used \path{tooling/sha3_isogeny_descent.py} (SHA-256 \texttt{6d8b48e0\ldots}) and \path{tooling/sha3_family_run.py} (\texttt{775ba9ba\ldots}). A hardened version (\texttt{5b2814fb\ldots} and \texttt{b645e218\ldots}) adds sampled-precision and numerical generator-independence checks and reproduces all $3827$ family rows (80\,367 field comparisons, 0 mismatches). The run completed $3827$ of $3827$ curves with no errors, on six workers, with about $4900$ seconds of per-curve time in total.
+
+\subsection{Checks}
+\begin{enumerate}
+\item \emph{Local spans.} At every prime of $S$ for every curve, the sampled span equals the size given by Lemma~\ref{lem:schaefer}.
+\item \emph{Parity.} For every curve the root number $w(E)$ from \texttt{ellrootno} equals $(-1)^r$ and equals $(-1)$ raised to the $3$-adic valuation of the product of the local factors in Cassels' formula. The second identity is predicted by the $3$-parity theorem for the $3^\infty$-Selmer rank \cite[Thm.~1.4]{DD2010} together with Cassels' product formula for the local terms \cite[Thm.~5.2]{DD2011}; neither has a reduction hypothesis at $3$. The same paper proves the local root-number formula at $p=3$ \cite[Thm.~5.7]{DD2011} and the $p=3$ parity theorem for curves with a rational $p$-isogeny \cite[Cor.~5.8]{DD2011}, also without a reduction hypothesis. It checks only the parity of that product, not the individual factors or their direction: an error by $3^2$ at one prime, two compensating errors, or an inverted Tamagawa or scaling ratio would all pass. All $3827$ curves pass.
+\item \emph{Inputs at $p=3$.} A separate Sage script recomputed $c_3(E)$, $c_3(E')$ (on a minimal model of the codomain of Sage's own isogeny) and $\phi'(0)$ on N\'eron differentials (through \texttt{scaling\_factor()}) for all $3827$ curves. There were $0$ mismatches with the descent's Tamagawa numbers at $3$, $0$ mismatches in the scaling term, and $0$ mismatches between Sage's predicted $d_3$, the descent's formula value and the sampled span. Over the family $\phi'(0)_N=1$ for $3105$ curves and $\phi'(0)_N=3$ for $722$.
+\item \emph{Ranks.} The descent used the ranks from Cremona's tables (\texttt{mwrank}) as the lower bound $r$; what the argument needs is the witness of $r$ independent points. The ranks were recomputed with PARI's \texttt{ellrank} on all $3827$ curves. Its output $[r_1,r_2,s,L]$ satisfies $r_1\le r\le r_2$, where $r_1$ counts independent points actually found; in every case $r_1=r_2$ equals the table rank, with no conflicts. The two computations are implementations of the same $2$-descent method, not mathematically independent methods.
+\item \emph{The $2$-part.} \texttt{ellrank} returned $s=0$ for every curve. By the PARI documentation, $r_2=C-T_2-s$ and $C=T_2+R+S_2$, where $C$ is the $2$-Selmer rank, $T_2$ the $2$-torsion rank, $R$ the rank and $S_2$ the $2$-rank of $\Sha$. With $r_1=r_2$ this gives $S_2=s=0$, so $\Sha(E)[2]=0$ as well, and together with Theorem~\ref{thm:main}, $\Sha(E)[6]=0$ for every $E\in\mathcal F$, under the same assumption on the software.
+\end{enumerate}
+
+\section{Results}\label{sec:results}
+
+Every one of the $3827$ curves has excess $0$. Table~\ref{tab:splits} shows how the total $r+1$ splits between the two Selmer groups.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{cccc}
+\toprule
+rank $r$ & $(\dim\Sel^\phi(E),\dim\Sel^{\phihat}(E'))$ & curves & excess\\
+\midrule
+2 & $(1,2)$ & 1980 & 0\\
+2 & $(0,3)$ & 981 & 0\\
+2 & $(2,1)$ & 817 & 0\\
+2 & $(3,0)$ & 33 & 0\\
+3 & $(2,2)$ & 12 & 0\\
+3 & $(3,1)$ & 4 & 0\\
+\midrule
+ & total & 3827 & \\
+\bottomrule
+\end{tabular}
+\caption{Selmer splits over $\mathcal F$. All $3811$ rank-$2$ curves have root number $+1$ and all $16$ rank-$3$ curves have root number $-1$.}\label{tab:splits}
+\end{table}
+
+\subsection{The local picture at $3$}
+Group the curves by their local type at $3$: the value of $\vt(N)$, the Kodaira types of $E$ and $E'$ at $3$, and the pair $c_3(E)$, $c_3(E')$. Forty-one types occur; they are listed in Appendix~\ref{app:types}. Within each type the dimension $d_3$ is the same for all curves. This is an observation about the types that occur below conductor $500\,000$, not a classification. Both terms of the formula for $d_3$ matter:
+\begin{itemize}
+\item For $\vt(N)=4$ and Kodaira types $(\mathrm{IV},\mathrm{IV}^*)$, the stratum of 201042o1 and 308691b1, $c_3=3/3$ gives $d_3=1$ ($100$ curves) and $c_3=3/1$ gives $d_3=2$ ($77$ curves). Here $\phi'(0)_N=1$ in both groups, so the difference comes from the Tamagawa ratio.
+\item For $\vt(N)=3$ with $c_3=3/1$ in both groups, type $(\mathrm{IV},\mathrm{II})$ has $\phi'(0)_N=3$ and $d_3=1$ ($99$ curves), and type $(\mathrm{IV}^*,\mathrm{II}^*)$ has $\phi'(0)_N=1$ and $d_3=2$ ($157$ curves). Here the difference comes from the scaling term.
+\end{itemize}
+
+\subsection{The rank-three curves}
+Table~\ref{tab:rank3} lists the $16$ curves of rank $3$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llllc}
+\toprule
+curve & model & $T$ & $S$ & split\\
+\midrule
+201042o1 & $[1,-1,0,-3516,81116]$ & $(37,7)$ & $2,3,17,73$ & $(2,2)$\\
+216634a1 & $[1,0,0,-1282,36036]$ & $(4,174)$ & $2,3,11,43,229$ & $(2,2)$\\
+240426e2 & $[1,-1,0,-199881,34443873]$ & $(271,216)$ & $2,3,19,37$ & $(2,2)$\\
+250604a1 & $[0,1,0,-76017,8041744]$ & $(161,47)$ & $2,3,31,43,47$ & $(2,2)$\\
+282286c1 & $[1,0,0,-107717,14239681]$ & $(114,1799)$ & $2,3,29,31,157$ & $(2,2)$\\
+287014d1 & $[1,0,1,-37510,2793012]$ & $(114,-16)$ & $2,3,7,13,19,83$ & $(3,1)$\\
+290594f1 & $[1,0,0,-145188,21289744]$ & $(200,412)$ & $2,3,31,43,109$ & $(3,1)$\\
+307622b1 & $[1,0,1,-7425,1139492]$ & $(4,1051)$ & $2,3,7,43,73$ & $(2,2)$\\
+308691b1 & $[0,0,1,306,2135]$ & $(3,55)$ & $3,37,103$ & $(2,2)$\\
+310868a1 & $[0,1,0,-2873,58312]$ & $(33,23)$ & $2,3,23,31,109$ & $(2,2)$\\
+356590d1 & $[1,0,1,-2708,61518]$ & $(14,155)$ & $2,3,5,13,211$ & $(2,2)$\\
+413231b1 & $[0,1,1,-23777,1402920]$ & $(96,119)$ & $3,7,13,19,239$ & $(3,1)$\\
+447764a1 & $[0,1,0,-11517,471871]$ & $(65,46)$ & $2,3,23,31,157$ & $(2,2)$\\
+474734e1 & $[1,0,1,-19721,1064280]$ & $(80,-25)$ & $2,3,13,19,31$ & $(3,1)$\\
+479446c1 & $[1,0,1,-1599316,778417170]$ & $(690,1530)$ & $2,3,11,19,31,37$ & $(2,2)$\\
+490945j1 & $[0,1,1,-124271,16810785]$ & $(225,539)$ & $3,5,7,13,83$ & $(2,2)$\\
+\bottomrule
+\end{tabular}
+\caption{The $16$ curves of rank $3$ in $\mathcal F$; split means $(\dim\Sel^\phi,\dim\Sel^{\phihat})$. All have $E(\Q)_{\rm tors}=\Z/3$ and excess $0$.}\label{tab:rank3}
+\end{table}
+
+\section{Calibration}\label{sec:calibration}
+
+A computation that always returned excess $0$ would be worthless, so the same code was run on curves where $\Sha[3]$ of $E$ or of $E'$ is expected to be nonzero. Since the excess is $\dim\Sha(E)[\phi]+\dim\Sha(E')[\phihat]$, what is being tested is detection of $3$-torsion in $\Sha$ of $E$ or of $E'$. Throughout this section splits are written $(\dim\Sel^\phi,\dim\Sel^{\phihat})$. To decide which curve carries the excess we use the exact sequences
+\[
+  0\to\Sha(E)[\phi]\to\Sha(E)[3]\to\Sha(E')[\phihat],\qquad 0\to\Sha(E')[\phihat]\to\Sha(E')[3]\to\Sha(E)[\phi],
+\]
+and, where needed, the class under $\alpha$ of a rational point.
+
+\subsection{Rank $0$, named controls}
+Searching the tables up to conductor $6000$ for curves with torsion $\Z/3$, rank $0$ and analytic $\Sha$ of order $9$ (from PARI's $L(E,1)$ and \texttt{ellbsd}) gives seven curves: 1638j3, 1953g3, 2366d1, 2709b3, 4914n1, 5514a2 and 5859e1. The first five were run with the descent script when the controls were set up, and 2709b3 and 5859e1 during the number audit of this note. All seven give excess $2$, and the control 14a1, with analytic $\Sha$ of order $1$, gives excess $0$. Three of them, 1638j3, 1953g3 and 2709b3, have $\phi'(0)_N=3$, so they also exercise the scaling term at $3$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccl}
+\toprule
+curve & split & excess & what the descent proves\\
+\midrule
+1638j3 & $(3,0)$ & 2 & $\Sha(E)[3]\cong(\Z/3)^2$\\
+1953g3 & $(3,0)$ & 2 & $\Sha(E)[3]\cong(\Z/3)^2$\\
+4914n1 & $(3,0)$ & 2 & $\Sha(E)[3]\cong(\Z/3)^2$\\
+2366d1 & $(2,1)$ & 2 & $\Sha(E)[3]\cong(\Z/3)^2$ (using $\alpha(T)\ne0$)\\
+5514a2 & $(0,3)$ & 2 & $\Sha(E')[3]\cong(\Z/3)^2$; the excess lies in $\Sha(E')[\phihat]$\\
+14a1 & $(0,1)$ & 0 & $\Sha(E)[3]=\Sha(E')[3]=0$\\
+\bottomrule
+\end{tabular}
+\caption{Rank-$0$ named controls.}\label{tab:rank0}
+\end{table}
+
+If $\Sel^{\phihat}=0$ then $\Sha(E)[3]=\Sha(E)[\phi]$ has dimension equal to the excess. For 2366d1, $A_3=13^2$ is not a cube, so $\alpha(T)\ne0$, $E(\Q)/\phihat E'(\Q)$ fills the one-dimensional $\Sel^{\phihat}$, and $\Sha(E')[\phihat]=0$. For 5514a2, $\Sel^\phi=0$ forces $\Sha(E)[\phi]=0$, so $\Sha(E')[3]=\Sha(E')[\phihat]$ has dimension $2$; the descent alone does not decide $\Sha(E)[3]$, which only injects into $(\Z/3)^2$.
+
+\subsection{Rank $0$ and $1$, all curves of conductor at most $2500$}
+As an out-of-sample test, the unmodified descent code was run during the internal review on all $995$ curves in Cremona's tables with conductor at most $2500$, rank $0$ or $1$ and a rational point of order $3$, and its output was compared with analytic $\Sha$ computed with PARI (\texttt{lfun} and \texttt{ellbsd}). There were no errors and every local span met the formula size. Excess $0$ occurred on $942$ curves, all with $\#\Sha_{\rm an}(E)\in\{1,4\}$; for the $564$ of these of rank $0$, $\#\Sha_{\rm an}(E')$ was also computed and is never divisible by $3$. Excess $2$ occurred on $53$ curves, all of rank $0$: $3$ with $\#\Sha_{\rm an}(E)=9$ and $\#\Sha_{\rm an}(E')=1$ (1638j3, 1953g3, 2366d1); $49$ with $\#\Sha_{\rm an}(E)=1$ and $\#\Sha_{\rm an}(E')=9$, each with split $(0,3)$, so that $\Sha(E)[\phi]=0$ and $\Sha(E')[\phihat]\cong(\Z/3)^2$; and one, 2310t4, with $\#\Sha_{\rm an}(E)=4$ and $\#\Sha_{\rm an}(E')=36$. In every case the excess agrees with the $3$-part of analytic $\Sha$ on $E$ and $E'$. The intermediate files of this test are in the reviewer's scratch area and are not yet part of the archived evidence.
+
+\subsection{Rank $1$}
+From Cremona's \texttt{allbigsha} files we took every curve of rank $1$ with $3\mid\#E(\Q)_{\rm tors}$ and $3\mid\#\Sha_{\rm an}$, conductor below $500\,000$. There are exactly $28$, all with torsion $\Z/3$ and $\#\Sha_{\rm an}=9$; no curve of rank at least $2$ meets the same conditions (Section~\ref{sec:allbigsha}). The scripts were run unchanged (same SHA-256 hashes as the family run). All $28$ give excess $2$; the parity check and the span check hold for all of them.
+\begin{itemize}
+\item $17$ curves have split $(4,0)$. Then $\Sha(E')[\phihat]=0$ and $\Sha(E)[3]=\Sha(E)[\phi]\cong(\Z/3)^2$.
+\item $11$ curves have split $(3,1)$. The Selmer dimensions alone give $1\le\dim\Sha(E)[3]\le2$. To decide, we computed the class of a rational point under $\alpha$. For $8$ of the $11$, $A_3$ is not a cube, so $\alpha(T)\neq0$; for the other $3$ (296478o3, 344043j3, 395343g3), $A_3$ is a cube but the $y$-coordinate of the tabulated generator on $E_T$ is not. In all $11$ cases $\dim E(\Q)/\phihat E'(\Q)\ge1=\dim\Sel^{\phihat}$, so $\Sha(E')[\phihat]=0$ and $\Sha(E)[3]\cong(\Z/3)^2$.
+\end{itemize}
+Thus on all $28$ rank-$1$ controls the descent proves $\Sha(E)[3]\cong(\Z/3)^2$, the $3$-part predicted by $\#\Sha_{\rm an}=9$, without the Cassels--Tate pairing or a finiteness assumption. (An earlier internal summary used Cassels--Tate for the $11$ curves with split $(3,1)$; the point computation above makes that unnecessary.)
+
+The $28$ curves are 46683w1, 63973e1, 79443l3, 87381h3, 130851g3, 160398z3, 164619c2, 208754s1, 211302bs2, 262171a1, 265734l1, 329238n1, 333333u3, 426573d1, 439166a1, 446823g1, 466830w1 (split $(4,0)$) and 143507c1, 148239e2, 296478o3, 341677d1, 344043j3, 344043k2, 385658j1, 395343g3, 395343h2, 453663j2, 468198e2 (split $(3,1)$).
+
+\section{Consistency with the analytic order of Sha}\label{sec:allbigsha}
+
+Cremona's \texttt{allbigsha} files list every curve of conductor below $500\,000$ whose analytic $\Sha$ exceeds $1$. We read all $50$ files ($243\,527$ entries: $222\,922$ of rank $0$, $20\,563$ of rank $1$ and $42$ of rank $2$). None of the entries, of any rank, lies in one of the $3563$ isogeny classes of $\mathcal F$. The $42$ entries of rank $2$ all have analytic $\Sha$ equal to $4$. No curve of rank at least $2$ in the range has $3\mid\#\Sha_{\rm an}$. Theorem~\ref{thm:main} therefore agrees with the $3$-part of the conjectural formula wherever both are defined. The same fact means that $\mathcal F$ contains no curve of rank at least $2$ on which detection of a nonzero $\Sha[3]$ could be tested.
+
+\section{Limitations}\label{sec:limitations}
+
+\begin{enumerate}
+\item \emph{Conditional inputs.} The theorem rests on Lemma~\ref{lem:schaefer} and Cassels' formula (cited, with a proof sketch of the first), on rank lower bounds witnessed by the tabulated generators and checked by \texttt{ellrank}, and on the correctness of PARI/GP and Sage. Tamagawa numbers at $3$ and $\phi'(0)$ were computed by two implementations; Tamagawa numbers at other primes by PARI only.
+\item \emph{$\Sel^\phi$ is not built directly in the main computation.} Its dimension comes from \eqref{eq:cassels}. As an independent check, both Selmer groups were rebuilt directly over $K=\Q(\zeta_3)$ (classes in $K^*/K^{*3}$ with local conditions realised by sampled points and completeness confirmed by local Tate duality), without Cassels' formula, Schaefer's lemma or Tamagawa numbers. A full run on all $3827$ curves of $\mathcal F$ agreed with the main computation on every curve ($0$ mismatches, $0$ errors, $0$ incomplete; \path{evidence/sha3_direct_selmer_full_2026-12-27/}), in addition to the earlier check on the $3$ named curves, $6$ rank-$0$ controls and all $28$ rank-$1$ controls. The direct check still assumes PARI/GP and the tabulated ranks and generators; the main computation continues to use \eqref{eq:cassels}.
+\item \emph{No detection test at rank $\ge2$.} Detection of nonzero $\Sha[3]$ was tested at ranks $0$ and $1$ only, because no suitable curve of rank at least $2$ exists below conductor $500\,000$ (Section~\ref{sec:allbigsha}).
+\item \emph{Local types.} The list of $41$ local types at $3$ is empirical.
+\item \emph{The method is standard.} Magma's $3$-descent routines could reproduce the computation; we did not have access to Magma.
+\item \emph{Review.} At the date of this draft the argument and code have been reviewed only internally. External review is pending.
+\end{enumerate}
+
+\section{Reproducibility}\label{sec:repro}
+
+All paths are relative to the directory \path{research/cqrf/problems/millennium/} of the project repository.
+\begin{itemize}
+\item Family selection: \path{evidence/sha3_family_2026-12-27/family_list.gp} and \path{family_list.tsv}.
+\item Descent and runner: \path{tooling/sha3_isogeny_descent.py}, \path{tooling/sha3_family_run.py}; summary \path{tooling/sha3_family_summary.py}.
+\item Output: \path{evidence/sha3_family_2026-12-27/results.jsonl} (one record per curve; SHA-256 \texttt{37fa86bf\ldots}), \path{run.log}, \path{summary.txt}, with hashes in \path{INPUT_SHA256SUMS}, \path{OUTPUT_SHA256SUMS} and \path{CHECKS_SHA256SUMS}.
+\item Check at $p=3$: \path{evidence/sha3_family_2026-12-27/p3_check/}. Rank check: \path{rank_check/}. Analytic-$\Sha$ comparison: \path{tooling/allbigsha_check.py} and \path{allbigsha_comparison.json}, which records the SHA-256 of each of the $50$ source files (the files themselves are public and not stored).
+\item Controls: \path{evidence/sha3_isogeny_descent_ctrl_*.json} (rank $0$) and \path{evidence/sha3_positive_rank_controls_2026-12-27/} (rank $1$). Out-of-sample test: \path{specs/SHA3_ADVERSARIAL_REVIEW_2026-12-27.md}, section D-T1.
+\item Point computations for Section~\ref{sec:calibration} and the audit in Appendix~\ref{app:e5}: \path{paper/checks/alpha_T_check.gp} and \path{paper/checks/e5_audit.gp}, with their outputs.
+\item One-command reproduction: \path{tooling/reproduce_sha3_note.sh} reruns the named curves and rank-$0$ controls, the $28$ rank-$1$ controls and a fixed random sample of $50$ curves of $\mathcal F$, and compares them with the stored results (about $12$ seconds on six cores; all blocks pass). A separate clean rerun of $200$ random curves of $\mathcal F$ and the $28$ controls agreed on every field.
+\end{itemize}
+
+\section*{Acknowledgements}
+%% AI-use statement: owner to finalise
+[Acknowledgements and the statement on the use of generative AI tools, to be written by the author.]
+
+\appendix
+
+\section{Proofs}\label{app:proofs}
+
+\subsection*{Sketch of Lemma~\ref{lem:schaefer}}
+For a homomorphism $f\colon G\to H$ of abelian groups with finite kernel and cokernel put $q(f)=\#\operatorname{coker}f/\#\ker f$. If $f$ maps a finite-index subgroup $G'$ into a finite-index subgroup $H'$, the snake lemma gives $q(f)=q(f|_{G'})\cdot[H:H']/[G:G']$, and $q(f)=1$ when $G,H$ are finite of the same order. Let $A_n(K)$ be the points of $A(K)$ reducing to $O$ modulo $\pi^n$ on a N\'eron model. For $n$ large the formal logarithm identifies $A_n(K)$ and $B_n(K)$ with $\pi^n\mathcal O_K$, and $\log_B\circ\psi=\psi'(0)\log_A$; so $q(\psi|_{A_n})=\|\psi'(0)\|_K^{-1}$. The index of $A_n(K)$ in $A(K)$ is $c(A)\cdot\#\tilde A_{\rm ns}(k)\cdot\#k^{n-1}$, and similarly for $B$. Isogenous curves have $\#\tilde A_{\rm ns}(k)=\#\tilde B_{\rm ns}(k)$: for good reduction they have the same number of points over $k$; for multiplicative reduction they share the split or nonsplit type, since they have the same $a_p$; for additive reduction both groups have order $\#k$. Hence $q(\psi)=\|\psi'(0)\|_K^{-1}c(B)/c(A)$ and $\#\operatorname{coker}\psi=q(\psi)\cdot\#A(K)[\psi]$.
+
+Over $\mathbf R$, let $\psi\colon A\to B$ have odd degree $m$ with dual $\hat\psi$. The group $B(\mathbf R)$ is a circle or a circle times $\Z/2$, so multiplication by the odd integer $m$ is surjective on it. Hence $B(\mathbf R)=mB(\mathbf R)=\psi(\hat\psi(B(\mathbf R)))\subset\psi(A(\mathbf R))$, and the cokernel is trivial.
+
+\subsection*{Proof of Proposition~\ref{prop:squeeze}}
+Write $\Sha(E)[\phi]$ for the kernel of $\phi_*\colon\Sha(E)\to\Sha(E')$, and similarly for $\phihat$. The Selmer sequences
+\begin{gather*}
+  0\to E'(\Q)/\phi E(\Q)\to\Sel^\phi(E)\to\Sha(E)[\phi]\to0,\\
+  0\to E(\Q)/\phihat E'(\Q)\to\Sel^{\phihat}(E')\to\Sha(E')[\phihat]\to0
+\end{gather*}
+are exact \cite[Ch.~X]{Silverman2009}. The factorisation $[3]=\phihat\circ\phi$ gives the exact sequence
+\[
+  0\to\frac{E'(\Q)[\phihat]}{\phi(E(\Q)[3])}\to\frac{E'(\Q)}{\phi E(\Q)}\to\frac{E(\Q)}{3E(\Q)}\to\frac{E(\Q)}{\phihat E'(\Q)}\to0.
+\]
+Since $E'[\phihat]\cong\mu_3$ as a Galois module (by the Weil pairing), $E'(\Q)[\phihat]=\mu_3(\Q)=0$. Over $\Q$ the group $E(\Q)[3]$ is cyclic, because $E[3]\subset E(\Q)$ would force $\mu_3\subset\Q$; so $E(\Q)[3]=\langle T\rangle$ and $\dim E(\Q)/3E(\Q)=r+1$. Therefore $\dim E'(\Q)/\phi E(\Q)+\dim E(\Q)/\phihat E'(\Q)=r+1$, and adding the two Selmer sequences gives the displayed identity. If the excess is $0$ then $\Sha(E)[\phi]=\Sha(E')[\phihat]=0$. As $\phihat\circ\phi=[3]$, $\phi_*$ maps $\Sha(E)[3]$ into $\Sha(E')[\phihat]$ with kernel $\Sha(E)[\phi]$, so $\Sha(E)[3]=0$; symmetrically $\phihat_*$ maps $\Sha(E')[3]$ into $\Sha(E)[\phi]$ with kernel $\Sha(E')[\phihat]$, so $\Sha(E')[3]=0$. Only the $3$-torsion is concluded. \qed
+
+\section{Audit of 1862a1}\label{app:e5}
+
+The Tate model of 1862a1 is $E_T\colon y^2-7xy+7y=x^3$, that is $[a_1,a_2,a_3,a_4,a_6]=[-7,0,7,0,0]$, with $T=(0,0)$, so $A_1=-7$ and $A_3=7$; the Cremona model is $[1,0,1,-75,242]$ with $T=(4,1)$. The V\'elu quotient is $E'\colon[-7,0,7,245,2058]$, which is 1862a2. Both models are minimal ($u_E=u_{E'}=1$, so $\phi'(0)_N=1$), both curves have conductor $1862=2\cdot7^2\cdot19$, and the Tamagawa products are $6$ and $18$. Table~\ref{tab:e5} was recomputed with PARI's \texttt{elllocalred} and \texttt{ellap}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{cllrccc}
+\toprule
+$p$ & $E$: type, $c_p$ & $E'$: type, $c_p$ & $a_p$ & $\mu_3\subset\Q_p$ & $d_p$ (formula) & sampled span\\
+\midrule
+2 & $\mathrm I_2$ nonsplit, 2 & $\mathrm I_6$ nonsplit, 2 & $-1$ & no & $0+0=0$ & trivial\\
+3 & good, 1 & good, 1 & $-2$ & no & $0+1-0=1$ & 3 classes (units)\\
+7 & $\mathrm{IV}$, 3 & $\mathrm{IV}$, 3 & $0$ & yes & $1+0=1$ & 3 classes\\
+19 & $\mathrm I_1$ split, 1 & $\mathrm I_3$ split, 3 & $1$ & yes & $1-1=0$ & trivial\\
+\bottomrule
+\end{tabular}
+\caption{Local data for 1862a1 and the $\phihat$-side image dimensions.}\label{tab:e5}
+\end{table}
+
+At $p=3$, $\alpha(T)=1/7\equiv4\bmod9$ is a unit that is not a cube, so the image at $3$ is exactly the unit classes. The Selmer group $\Sel^{\phihat}(E')$ is generated by the class of $7$, so $\dim\Sel^{\phihat}=1$. By \eqref{eq:cassels}, $\dim\Sel^\phi-\dim\Sel^{\phihat}=\vt(18/6)+0=1$, so $\dim\Sel^\phi=2$. With $r=2$ the total is $3=r+1$, the excess is $0$, and $\Sha(E)[3]=\Sha(E')[3]=0$.
+
+\section{Local types at 3}\label{app:types}
+
+Each row gives $\vt(N)$, the Kodaira types of $E$ and $E'$ at $3$, $c_3(E)$, $c_3(E')$, the number of curves of $\mathcal F$ of that type, and the dimension $d_3$. Type $\mathrm I_0$ denotes good reduction.
+
+\begin{center}\small
+\begin{longtable}{cllccrc}
+\toprule
+$\vt(N)$ & $E$ & $E'$ & $c_3(E)$ & $c_3(E')$ & curves & $d_3$\\
+\midrule
+\endhead
+0 & $\mathrm I_0$ & $\mathrm I_0$ & 1 & 1 & 1345 & 1\\
+1 & $\mathrm I_6$ & $\mathrm I_2$ & 6 & 2 & 269 & 2\\
+1 & $\mathrm I_3$ & $\mathrm I_1$ & 3 & 1 & 233 & 2\\
+1 & $\mathrm I_9$ & $\mathrm I_3$ & 9 & 3 & 213 & 2\\
+1 & $\mathrm I_{12}$ & $\mathrm I_4$ & 12 & 4 & 126 & 2\\
+1 & $\mathrm I_{15}$ & $\mathrm I_5$ & 15 & 5 & 74 & 2\\
+1 & $\mathrm I_{18}$ & $\mathrm I_6$ & 18 & 6 & 38 & 2\\
+1 & $\mathrm I_{21}$ & $\mathrm I_7$ & 21 & 7 & 12 & 2\\
+1 & $\mathrm I_{24}$ & $\mathrm I_8$ & 24 & 8 & 7 & 2\\
+1 & $\mathrm I_{30}$ & $\mathrm I_{10}$ & 30 & 10 & 4 & 2\\
+1 & $\mathrm I_{27}$ & $\mathrm I_9$ & 27 & 9 & 3 & 2\\
+1 & $\mathrm I_{36}$ & $\mathrm I_{12}$ & 36 & 12 & 1 & 2\\
+2 & $\mathrm{III}$ & $\mathrm{III}^*$ & 2 & 2 & 222 & 1\\
+2 & $\mathrm I_1^*$ & $\mathrm I_3^*$ & 4 & 4 & 127 & 0\\
+2 & $\mathrm I_0^*$ & $\mathrm I_0^*$ & 2 & 2 & 113 & 0\\
+2 & $\mathrm I_2^*$ & $\mathrm I_6^*$ & 4 & 4 & 67 & 0\\
+2 & $\mathrm I_3^*$ & $\mathrm I_9^*$ & 4 & 4 & 48 & 0\\
+2 & $\mathrm I_1^*$ & $\mathrm I_3^*$ & 2 & 2 & 47 & 0\\
+2 & $\mathrm I_0^*$ & $\mathrm I_0^*$ & 1 & 1 & 22 & 0\\
+2 & $\mathrm I_2^*$ & $\mathrm I_6^*$ & 2 & 2 & 22 & 0\\
+2 & $\mathrm I_4^*$ & $\mathrm I_{12}^*$ & 4 & 4 & 18 & 0\\
+2 & $\mathrm I_5^*$ & $\mathrm I_{15}^*$ & 4 & 4 & 15 & 0\\
+2 & $\mathrm I_3^*$ & $\mathrm I_9^*$ & 2 & 2 & 10 & 0\\
+2 & $\mathrm I_6^*$ & $\mathrm I_{18}^*$ & 4 & 4 & 6 & 0\\
+2 & $\mathrm I_7^*$ & $\mathrm I_{21}^*$ & 4 & 4 & 4 & 0\\
+2 & $\mathrm I_4^*$ & $\mathrm I_{12}^*$ & 2 & 2 & 3 & 0\\
+2 & $\mathrm I_5^*$ & $\mathrm I_{15}^*$ & 2 & 2 & 2 & 0\\
+2 & $\mathrm I_7^*$ & $\mathrm I_{21}^*$ & 2 & 2 & 1 & 0\\
+2 & $\mathrm I_6^*$ & $\mathrm I_{18}^*$ & 2 & 2 & 1 & 0\\
+2 & $\mathrm I_9^*$ & $\mathrm I_{27}^*$ & 4 & 4 & 1 & 0\\
+2 & $\mathrm I_8^*$ & $\mathrm I_{24}^*$ & 4 & 4 & 1 & 0\\
+3 & $\mathrm{IV}^*$ & $\mathrm{II}^*$ & 3 & 1 & 157 & 2\\
+3 & $\mathrm{IV}$ & $\mathrm{II}$ & 3 & 1 & 99 & 1\\
+3 & $\mathrm{II}$ & $\mathrm{IV}^*$ & 1 & 3 & 98 & 0\\
+3 & $\mathrm{IV}$ & $\mathrm{II}$ & 1 & 1 & 40 & 0\\
+3 & $\mathrm{II}$ & $\mathrm{IV}^*$ & 1 & 1 & 34 & 1\\
+4 & $\mathrm{IV}$ & $\mathrm{IV}^*$ & 3 & 3 & 100 & 1\\
+4 & $\mathrm{IV}$ & $\mathrm{IV}^*$ & 3 & 1 & 77 & 2\\
+4 & $\mathrm{II}$ & $\mathrm{II}^*$ & 1 & 1 & 24 & 1\\
+5 & $\mathrm{IV}^*$ & $\mathrm{II}$ & 3 & 1 & 75 & 1\\
+5 & $\mathrm{IV}$ & $\mathrm{II}^*$ & 3 & 1 & 68 & 2\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

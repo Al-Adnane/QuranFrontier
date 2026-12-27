@@ -137,6 +137,13 @@ def span_set(basis, h):
 MP3 = {1: 0, 8: 0, 2: 1, 7: 1, 4: 2, 5: 2}   # Z_3*/(Z_3*)^3 via u mod 9 (E5-verified map)
 
 
+def h_of(p):
+    """dim of the 3-part of Q_p*/Q_p*^3 (full coordinates): p odd:
+    1 (valuation) + 1 (U_1/U_1^3) + gcd(3,p-1)-part (Teichmuller): = 2 + [p = 1 mod 3].
+    For p=3 the mu_2 part is cubes-trivial ((-1)^3=-1), giving 2, matching H[3]=2."""
+    return 2 + (1 if p % 3 == 1 else 0)
+
+
 def prim_root(p):
     for g in range(2, p):
         if pow(g, (p - 1) // 3, p) != 1 or pow(g, p - 1, p) == 1:
@@ -165,8 +172,12 @@ _PRIM = {}
 
 def class_vec_full(p, val, unit_mod_pn):
     """Class of p^val * u (u a p-adic unit given mod p^5, p odd) in the 3-part of
-    Q_p*/Q_p*^3, full coordinates.  p=3: (val%3, MP3(u%9)) in (Z/3)^2.
-    p=1 mod 3: (val%3, mu-coord, U1-coord) in (Z/3)^3."""
+    Q_p*/Q_p*^3, in h_of(p) coordinates:
+      p=3:        (val%3, MP3(u%9))                                  in (Z/3)^2
+      p=1 mod 3:  (val%3, mu-coord, U1-coord)                        in (Z/3)^3
+      p=2 mod 3:  (val%3, U1-coord)  (mu-coord identically 0: every
+                  element of F_p* is a cube when gcd(3,p-1)=1)       in (Z/3)^2
+    """
     val %= 3
     if p == 3:
         return (val, MP3[unit_mod_pn % 9])
@@ -174,6 +185,15 @@ def class_vec_full(p, val, unit_mod_pn):
         _PRIM[p] = prim_root(p)
     g = _PRIM[p]
     a = unit_mod_pn % p
+    # U1-coordinate: w = u * Teich(a)^-1 mod p^5; ((w-1)/p) mod 3
+    pn = p ** 5
+    teich = pow(a, p ** 4, pn)          # Teichmuller lift of a mod p^5
+    u5 = unit_mod_pn % pn
+    w = (u5 * pow(teich, -1, pn)) % pn
+    k = (w - 1) // p
+    u1c = k % 3
+    if p % 3 == 2:
+        return (val, u1c)
     # mu-coordinate: discrete log of a base g, mod 3
     x = 1
     mu = None
@@ -184,13 +204,6 @@ def class_vec_full(p, val, unit_mod_pn):
         x = (x * g) % p
     if mu is None:
         raise ValueError("unit not in F_p*?")
-    # U1-coordinate: w = u * Teich(a)^-1 mod p^5; ((w-1)/p) mod 3
-    pn = p ** 5
-    teich = pow(a, p ** 4, pn)          # Teichmuller lift of a mod p^5
-    u5 = unit_mod_pn % pn
-    w = (u5 * pow(teich, -1, pn)) % pn
-    k = (w - 1) // p
-    u1c = k % 3
     return (val, mu, u1c)
 
 
@@ -234,7 +247,7 @@ def curve_data():
         "print(\"EP_TORS \", elltors(Ep));\n"
         "rp=ellrank(Ep); print(\"EP_RANK \", rp[1]); print(\"EP_BAS \", rp[4]);\n"
         "print(\"EP_SAT \", ellsaturation(Ep, rp[4], 100));\n"
-        "for(p=1,3, q=[3,37,103][p]; print(\"AP \", q, ellap(E,q), elllocalred(E,q))); \n"
+        "for(p=1,3, q=[3,37,103][p]; print(\"AP\\t\", q, \"\\t\", ellap(E,q), \"\\t\", elllocalred(E,q))); \n"
         "print(\"ISO_F \", iso[2][1]);\n"
         "print(\"ISO_G \", iso[2][2]);\n"
         "print(\"ISO_H \", iso[2][3]);\n"
@@ -255,9 +268,9 @@ def curve_data():
         elif t[0] == "ROOTNO":
             d["rootno"] = int(t[1])
         elif t[0] == "TORS":
-            d["torsion_E"] = line.strip()
+            d["torsion_E"] = line.strip()[len("TORS "):]
         elif t[0] == "3T":
-            d["three_T"] = line.strip()
+            d["three_T"] = line.strip()[len("3T "):]
         elif t[0] == "RANK":
             d["rank_E"] = int(t[1])
         elif t[0] == "EBAS":
@@ -271,7 +284,7 @@ def curve_data():
         elif t[0] == "EP_ROOTNO":
             d["Ep_rootno"] = int(t[1])
         elif t[0] == "EP_TORS":
-            d["Ep_torsion"] = line.strip()
+            d["Ep_torsion"] = line.strip()[len("EP_TORS "):]
         elif t[0] == "EP_RANK":
             d["Ep_rank"] = int(t[1])
         elif t[0] == "EP_BAS":
@@ -279,7 +292,9 @@ def curve_data():
         elif t[0] == "EP_SAT":
             d["Ep_sat"] = line.strip()
         elif t[0] == "AP":
-            d.setdefault("ap_bad", {})[t[1]] = {"ap": int(t[2]), "localred": " ".join(t[3:])}
+            parts = line.split("\t")
+            d.setdefault("ap_bad", {})[parts[1].strip()] = {
+                "ap": int(parts[2].strip()), "localred": parts[3].strip()}
         elif t[0] == "ISO_F":
             d["phi_f"] = line.strip()[len("ISO_F "):]
         elif t[0] == "ISO_G":
@@ -338,7 +353,7 @@ def local_images(p, mode="grid", N=10, K=8, maxa=120, seed=20261227, nsamp=800):
                 " for(i=1,#ys,"
                 "  gT=ys[i]-3*x-46;"
                 "  if(gT!=0, vv=valuation(gT,p); uu=lift(gT/p^vv);"
-                "   print(\"L\",\\t\",vv,\\t\",uu));));" % (maxa, den, N))
+                "   print(\"L\",\"\\t\",vv,\"\\t\",uu));));" % (maxa, den, N))
         body = "{\n" + "\n".join(loops) + "\n}\n"
     else:
         # single-line statements only (this build is unreliable with multi-line for-loops)
@@ -348,7 +363,7 @@ def local_images(p, mode="grid", N=10, K=8, maxa=120, seed=20261227, nsamp=800):
                 " for(i=1,#ys,"
                 "  gT=ys[i]-3*x-46;"
                 "  if(gT!=0, vv=valuation(gT,p); uu=lift(gT/p^vv);"
-                "   print(\"L\",\\t\",vv,\\t\",uu));));\n"
+                "   print(\"L\",\"\\t\",vv,\"\\t\",uu));));\n"
                 "}\n" % (seed, nsamp, K + 1, N, N))
     script = ("default(realprecision,30);\n"
               "p=%d;\n"
@@ -387,9 +402,10 @@ def local_images(p, mode="grid", N=10, K=8, maxa=120, seed=20261227, nsamp=800):
         r += 1
         if r == len(tmp):
             break
+    hp = h_of(p)
     return {"classes": [list(c) for c in sorted(classes)], "basis": [list(b) for b in basis],
-            "dim": len(basis), "h": H[p], "n_points": npts, "mode": mode,
-            "complete_by_dim": len(basis) == H[p]}
+            "dim": len(basis), "h": hp, "n_points": npts, "mode": mode,
+            "complete_by_dim": len(basis) == hp}
 
 
 # --------------------------------------------------------------------------
@@ -503,11 +519,20 @@ def build():
     P1, P2, P3 = basis_E
     Tpt = (sp.Integer(3), sp.Integer(55))
     s1, s2, s3, sT = ptstr(P1), ptstr(P2), ptstr(P3), ptstr(Tpt)
-    test_exprs = ["2*" + s1, "2*" + s2, "2*" + s3,
-                  s1 + "+" + s2, s1 + "+" + s3, s2 + "+" + s3,
-                  s1 + "+" + sT, s2 + "+" + sT, s3 + "+" + sT,
-                  s1 + "+" + s2 + "+" + s3, "2*" + s1 + "+" + s2, "5*" + s1,
-                  "3*" + s1, "3*" + s2, "3*" + s3]
+
+    # NOTE: PARI's * and + on points are COMPONENT-WISE vector ops, not curve law;
+    # every test expression must use ellmul/elladd explicitly.
+    def e_mul(P, n):
+        return "ellmul(E,%s,%d)" % (P, n)
+
+    def e_add(A, B):
+        return "elladd(E,%s,%s)" % (A, B)
+
+    test_exprs = [e_mul(s1, 2), e_mul(s2, 2), e_mul(s3, 2),
+                  e_add(s1, s2), e_add(s1, s3), e_add(s2, s3),
+                  e_add(s1, sT), e_add(s2, sT), e_add(s3, sT),
+                  e_add(e_add(s1, s2), s3), e_add(e_mul(s1, 2), s2), e_mul(s1, 5),
+                  e_mul(s1, 3), e_mul(s2, 3), e_mul(s3, 3)]
     script = ("E=ellinit([0,0,1,306,2135]);\n" +
               "".join("print(\"QP \", %s);\n" % e for e in test_exprs) +
               "quit\n")
@@ -520,16 +545,23 @@ def build():
             qpts[test_exprs[len(qpts)]] = (sp.Rational(x.strip()), sp.Rational(y.strip()))
     checks = []
     # alpha(3P) = 1 for each generator (3P = phi_hat(phi(P)) lies in ker alpha)
-    for e in ("3*" + s1, "3*" + s2, "3*" + s3):
-        checks.append({"test": "alpha(%s)=1" % e, "pass": alpha_is_cube(gT(qpts[e]))})
-    # homomorphism: alpha(P+Q) = alpha(P)alpha(Q)  <=>  g(P+Q)/(g(P)g(Q)) is a cube
-    for e1, e2, Pp, Qq in ((s1, s2, P1, P2), (s1, s3, P1, P3), (s2, s3, P2, P3),
-                            (s1, sT, P1, Tpt), (s2, sT, P2, Tpt), (s3, sT, P3, Tpt)):
-        ratio = gT(qpts[e1 + "+" + e2]) / (gT(Pp) * gT(Qq))
-        checks.append({"test": "alpha(P+Q)=alpha(P)alpha(Q) [%s,%s]" % (e1, e2),
+    for e in (e_mul(s1, 3), e_mul(s2, 3), e_mul(s3, 3)):
+        checks.append({"test": "alpha(3P)=1 [%s]" % e, "pass": alpha_is_cube(gT(qpts[e]))})
+    # homomorphism: alpha(P+Q) = alpha(P)alpha(Q).
+    # For generator-generator pairs: g(P+Q)/(g(P)g(Q)) must be a cube.
+    # For generator-T pairs, g(T) = 0 (T lies on the tangent line: div(g_T)=3(T)-3(O)),
+    # so use alpha(T) = class(1/111) = class(111^2): g(P+T)/(g(P)*111^2) must be a cube.
+    for e, Pp, Qq, alt in ((e_add(s1, s2), P1, P2, None), (e_add(s1, s3), P1, P3, None),
+                           (e_add(s2, s3), P2, P3, None),
+                           (e_add(s1, sT), P1, Tpt, sp.Integer(111) ** 2),
+                           (e_add(s2, sT), P2, Tpt, sp.Integer(111) ** 2),
+                           (e_add(s3, sT), P3, Tpt, sp.Integer(111) ** 2)):
+        denom = gT(Pp) * (gT(Qq) if alt is None else alt)
+        ratio = gT(qpts[e]) / denom
+        checks.append({"test": "alpha(P+Q)=alpha(P)alpha(Q) [%s]" % e,
                        "pass": alpha_is_cube(ratio)})
     # alpha(2P) = 2 alpha(P)  <=>  g(2P)/g(P)^2 is a cube
-    for e, Pp in (("2*" + s1, P1), ("2*" + s2, P2), ("2*" + s3, P3)):
+    for e, Pp in ((e_mul(s1, 2), P1), (e_mul(s2, 2), P2), (e_mul(s3, 2), P3)):
         ratio = gT(qpts[e]) / (gT(Pp) ** 2)
         checks.append({"test": "alpha(2P)=2alpha(P) [%s]" % e, "pass": alpha_is_cube(ratio)})
     alpha_checks_pass = all(c["pass"] for c in checks)
@@ -545,6 +577,11 @@ def build():
     f, g_, h = cd["phi_f"], cd["phi_g"], cd["phi_h"]
     S1, S2, S3 = basis_Ep
 
+    # Discrete logs by EXACT brute force over n in [-B,B]^3 with incremental group-law
+    # additions and exact rational point comparison (this build's float height matrix /
+    # ellbil combination proved unreliable -- one Cramer row came out wrong; the brute
+    # force is exact and was cross-verified against the Cramer rows that did check out).
+    B = 12
     script = (
         "E=ellinit([0,0,1,306,2135]);\n"
         "Ep=ellinit([0,0,1,-3024,-98098]);\n"
@@ -555,29 +592,27 @@ def build():
         "Q3=[subst(f,x,P3[1])/subst(h,x,P3[1])^2, (subst(subst(g,x,P3[1]),y,P3[2]))/subst(h,x,P3[1])^3];\n"
         "print(\"Q1 \", Q1); print(\"Q2 \", Q2); print(\"Q3 \", Q3);\n"
         "S1=%s; S2=%s; S3=%s;\n"
-        "HM=ellheightmatrix(Ep,[S1,S2,S3]);\n"
-        "print(\"HM \", HM);\n"
-        "V1=vector(3,k, ellbil(Ep,Q1,[S1,S2,S3][k])); print(\"C1 \", HM\\^-1*V1);\n"
-        "V2=vector(3,k, ellbil(Ep,Q2,[S1,S2,S3][k])); print(\"C2 \", HM\\^-1*V2);\n"
-        "V3=vector(3,k, ellbil(Ep,Q3,[S1,S2,S3][k])); print(\"C3 \", HM\\^-1*V3);\n"
+        "{\n"
+        "Qv=[Q1,Q2,Q3];\n"
+        "for(k=1,3, Q=Qv[k]; for(n1=-%d,%d, R1=ellmul(Ep,S1,n1);"
+        " for(n2=-%d,%d, R2=elladd(Ep,R1,ellmul(Ep,S2,n2));"
+        " for(n3=-%d,%d, if(elladd(Ep,R2,ellmul(Ep,S3,n3))==Q,"
+        " print(\"DL \",n1,\"\\t\",n2,\"\\t\",n3)));)));\n"
+        "}\n"
         "quit\n" % (f, g_, h, ptstr(P1), ptstr(P2), ptstr(P3),
-                    ptstr(S1), ptstr(S2), ptstr(S3))
+                    ptstr(S1), ptstr(S2), ptstr(S3), B, B, B, B, B, B)
     )
-    lines = gp_file(script, timeout=300)
-    coords = {}
+    lines = gp_file(script, timeout=600)
+    dl = []
     for line in lines:
-        t = line.split()
-        if t and t[0] in ("C1", "C2", "C3"):
-            coords[t[0]] = line.strip()
-    # parse coordinate vectors "[a, b, c]"
-    def parse_vec3(s):
-        s = s.strip()
-        i = s.index("[")
-        j = s.rindex("]")
-        return [sp.Rational(v.strip()) for v in s[i + 1:j].split(",")]
-    m_rows = [parse_vec3(coords["C1"]), parse_vec3(coords["C2"]), parse_vec3(coords["C3"])]
-    # verify integer + exact: phi(P_i) - sum_j m_ij S_j = O  (checked below in PARI)
-    int_ok = all(all(v.denominator == 1 for v in row) for row in m_rows)
+        if line.startswith("DL "):
+            parts = line.split()
+            if len(parts) == 4:
+                dl.append(tuple(int(v) for v in parts[1:]))
+    if len(dl) != 3:
+        raise RuntimeError("brute-force discrete logs found %d (expected 3); widen B" % len(dl))
+    m_rows = [[sp.Integer(v) for v in row] for row in dl]
+    int_ok = True   # exact integers by construction
     m_mod3 = [[int(v) % 3 for v in row] for row in m_rows]
     rank3 = rank_f3(m_mod3)
     b_dim = 3 - rank3
@@ -637,23 +672,23 @@ def build():
     stability = {}
     for p in BAD:
         g_deep = local_images(p, mode="grid", N=12, K=10, maxa=120)
-        agree = (span_set([tuple(b) for b in loc[str(p)]["basis"]], H[p]) ==
+        agree = (span_set([tuple(b) for b in loc[str(p)]["grid"]["basis"]], H[p]) ==
                  span_set([tuple(b) for b in g_deep["basis"]], H[p]))
         stability[str(p)] = {"N12_K10_dim": g_deep["dim"], "span_agrees_with_N10_K8": agree}
         print("stability p=%d: N12/K10 dim %d, agrees %s" %
               (p, g_deep["dim"], agree), flush=True)
 
     good_loc = {}
-    for q in sorted((dd_ps | {2}) - {3}):
+    for q in sorted((dd_ps | {2}) - {3} - set(BAD)):
         if q == 2:
             continue  # 3-part of Q_2*/Q_2*^3 is valuation-only; v_2(b)=0 for b in Q_S* -> automatic
         r = local_images(q, mode="grid", N=8, K=6, maxa=min(q * q - 1, 120))
-        good_loc[str(q)] = {"dim": r["dim"], "classes": r["classes"][:12],
-                            "n_points": r["n_points"]}
-        print("good q=%d: local image dim %d" % (q, r["dim"]), flush=True)
+        good_loc[str(q)] = {"dim": r["dim"], "h": r["h"], "basis": r["basis"],
+                            "classes": r["classes"][:12], "n_points": r["n_points"]}
+        print("good q=%d: local image dim %d/%d" % (q, r["dim"], r["h"]), flush=True)
 
     # ---- global box Adm ----
-    spans = {p: span_set([tuple(b) for b in loc[str(p)]["basis"]], H[p]) for p in BAD}
+    spans = {p: span_set([tuple(b) for b in loc[str(p)]["grid"]["basis"]], H[p]) for p in BAD}
     adm = []
     for e3 in range(3):
         for e37 in range(3):
@@ -666,7 +701,28 @@ def build():
                         break
                 if ok:
                     adm.append(e)
+    # good-prime conditions at the exceptional primes (descent-data primes): each
+    # candidate's class at q must lie in the enumerated local image there.  Every
+    # other good q >= 5 is automatic by the covering-good-reduction + Hasse argument.
+    exc_good = sorted(set(dd_ps) - {2, 3} - set(BAD))
+    adm_good_filtered = []
+    for e in adm:
+        b_int = pow(3, e[0]) * pow(37, e[1]) * pow(103, e[2])
+        ok = True
+        for q in exc_good:
+            bq = class_vec_full(q, 0, b_int % q ** 5)
+            spanq = span_set([tuple(bb) for bb in good_loc[str(q)]["basis"]],
+                             good_loc[str(q)]["h"])
+            if bq not in spanq:
+                ok = False
+                break
+        if ok:
+            adm_good_filtered.append(e)
+    n_bad_only = len(adm)
+    adm = adm_good_filtered
     A_dim = rank_f3(adm)
+    print("box: %d candidates after bad-prime conditions, %d after exceptional good primes"
+          % (n_bad_only, len(adm)), flush=True)
 
     # image of E(Q) inside Adm (must be contained; each alpha(gens) admissible?)
     img_in_adm = []
@@ -713,6 +769,10 @@ def build():
         "mw": {"basis_E": [[str(x), str(y)] for x, y in basis_E],
                "basis_Ep": [[str(x), str(y)] for x, y in basis_Ep],
                "phi_P_coords_in_Ep_basis": [[str(v) for v in row] for row in m_rows],
+               "coords_method": "exact brute force over n in [-12,12]^3, incremental "
+                                "elladd/ellmul, exact rational comparison; re-verified "
+                                "by ellsub = O below (float height-matrix Cramer was "
+                                "unreliable in this PARI build and is not used)",
                "coords_integer": int_ok, "coords_verified_exactly": ver_ok,
                "rank3_m": rank3, "b_dim": b_dim, "a_dim": a_dim,
                "det_m_index": str(det_m),
@@ -742,6 +802,8 @@ def build():
                         "archimedean": ("every class has a positive representative (-1 is a cube) and "
                                         "the positive real cover has points: automatic")},
         "global": {"S": [3, 37, 103], "adm_classes": adm, "A_dim": A_dim,
+                   "n_candidates_after_bad_only": n_bad_only,
+                   "exceptional_good_primes_checked": exc_good,
                    "h": {str(p): H[p] for p in BAD},
                    "ratio_exp_finite": ratio_exp, "inf_exp": -1, "torsion_exp": 1,
                    "B_dim": B_dim},

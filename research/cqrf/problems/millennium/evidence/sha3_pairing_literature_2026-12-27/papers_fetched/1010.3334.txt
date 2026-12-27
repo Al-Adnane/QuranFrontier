@@ -1,0 +1,921 @@
+                                          MATHEMATICS OF COMPUTATION
+                                          Volume 00, Number 0, Pages 000–000
+                                          S 0025-5718(XX)0000-0
+
+
+
+
+                                                EXPLICIT ISOGENY DESCENT ON ELLIPTIC CURVES
+
+
+
+
+arXiv:1010.3334v2 [math.NT] 21 Dec 2011
+                                                                  ROBERT L. MILLER AND MICHAEL STOLL
+
+
+                                                   Abstract. In this note, we consider an ℓ-isogeny descent on a pair of elliptic
+                                                   curves over Q. We assume that ℓ > 3 is a prime. The main result expresses
+                                                   the relevant Selmer groups as kernels of simple explicit maps between finite-
+                                                   dimensional Fℓ -vector spaces defined in terms of the splitting fields of the
+                                                   kernels of the two isogenies. We give examples of proving the ℓ-part of the
+                                                   Birch and Swinnerton-Dyer conjectural formula for certain curves of small
+                                                   conductor.
+
+
+
+
+                                                                               1. Introduction
+                                             Let E/Q be an elliptic curve. Then it is known [24] that the group E(Q) of ra-
+                                          tional points on E is a finitely generated abelian group. Its finite torsion subgroup
+                                          is easily determined, but so far there is no method known that can provably deter-
+                                          mine the rank r of E(Q) for an arbitrary given curve E. There is another abelian
+                                          group associated to E/Q, the Shafarevich-Tate group X(Q, E). It is conjectured
+                                          to be finite for all elliptic curves; however, this is only known for curves of analytic
+                                          rank 0 or 1.
+                                             The analytic rank is the order of vanishing of the L-series L(E, s) associated to E
+                                          at the point s = 1. The conjecture of Birch and Swinnerton-Dyer states that the
+                                          analytic rank equals the rank, and moreover gives a relation between the leading
+                                          term of the Taylor expansion of L(E, s) at s = 1 and various local and global data
+                                          associated to E, including the order of X(Q, E). Kolyvagin [20] has shown that
+                                          the first part of the conjecture holds when the analytic rank is at most 1, that in
+                                          this case X(Q, E) is finite, and the second part of the conjecture holds up to a
+                                          rational factor involving only primes in a certain finite set (depending on E).
+                                             The two groups E(Q) and X(Q, E) are related by objects that can (in principle)
+                                          be computed: for each ℓ ≥ 1, there is a finite computable group Sel(ℓ) (Q, E), the
+                                          ℓ-Selmer group of E, and an exact sequence of abelian groups
+                                                       0 −→ E(Q)/ℓE(Q) −→ Sel(ℓ) (Q, E) −→ X(Q, E)[ℓ] −→ 0 .
+                                          If ℓ is a prime number, then all groups involved are Fℓ -vector spaces, and we obtain
+                                          the relation
+                                                       dimFℓ Sel(ℓ) (Q, E) = r + dimFℓ E(Q)[ℓ] + dimFℓ X(Q, E)[ℓ] .
+                                          This can be used to obtain upper bounds for r on the one hand, but also leads to
+                                          information on X(Q, E) when r is known (for example when the analytic rank is
+
+                                             Received by the editor July 28, 2011.
+                                             2010 Mathematics Subject Classification. Primary 11G05, Secondary 14G05, 14G25, 14H52.
+
+                                                                                                      c XXXX American Mathematical Society
+
+                                                                                         1
+2                      ROBERT L. MILLER AND MICHAEL STOLL
+
+
+at most 1). In particular, if
+
+                      dimFℓ Sel(ℓ) (Q, E) = r + dimFℓ E(Q)[ℓ] ,
+
+then it follows that the ℓ-primary part of X(Q, E) is trivial. The computation of
+the ℓ-Selmer group is referred to as an ℓ-descent on E. How this can be done is
+discussed in some detail in [31]. The computation involves obtaining information
+on class groups and unit groups in number fields of degree up to ℓ2 − 1, so this often
+will be infeasible when ℓ ≥ 5. Even when there is a rational ℓ-isogeny φ : E → E ′ ,
+one usually has to deal with a field of degree ℓ2 − ℓ. In this case, an alternative
+approach is to compute Selmer groups associated to φ and the dual isogeny φ′ . The
+information obtained still provides upper bounds for the rank r and the ℓ-torsion
+of X(Q, E) (and X(Q, E ′ )), but the latter may fail to be sharp.
+    There is already a considerable amount of work in the literature in specific cases.
+In the following, we try to give an overview, which we do not claim to be exhaustive.
+Cremona uses 2-isogeny descents in [6] for a large number of curves, to determine the
+ranks of the Mordell-Weil groups E(Q). In addition, online notes [8] describe how
+to extend these descents to full 2-descents, in cases where the information gained
+is inconclusive. Frey [19] uses 2-isogeny descent for curves of the form y 2 = x3 ± p3
+for primes p > 3 to determine their ranks in terms of congruence conditions on p.
+The general theory of 2-isogeny descents is presented in detail in [34, Chapter X].
+    Selmer [32, 33] and later Cassels [4] studied cubic twists of the cubic Fermat
+curve
+√       and considered among other things 3-isogenies and the multiplication by
+   −3 map for these curves. Satgé [28] considers the 3-isogeny from the curve given
+by y 2 = x3 + A to its twist y 2 = x3 − 27A, for arbitrary A. He determines the
+Selmer group of this isogeny over Q by identifying it with a certain subgroup of
+Hom(GQ(√A) , Z/3Z). Jeechul Woo in his Ph.D. thesis [39] works out the theory
+and formulae for 3-isogeny descent in the presence of a rational 3-torsion point.
+Nekovář considers quadratic twists of the Fermat curve in [25] and computes the
+Selmer groups of rational 3-isogenies. Quer [27] uses the connection between 3-
+isogeny Selmer groups and class groups of quadratic fields to exhibit quadratic
+imaginary fields of 3-rank 6, based on elliptic curves of the form y 2 = x3 + k
+with rank 12. Top [36] demonstrates that the technique Quer uses applies to any
+elliptic curve admitting a rational 3-isogeny. DeLong [11] finds a formula for the
+dimension of the Selmer groups of these 3-isogenies which also relates the 3-ranks
+of the associated quadratic fields. Elkies and Rogers [14] use explicit formulas for
+3-isogeny descents to construct elliptic curves of the form x3 + y 3 = k of ranks 8
+through 11 over Q.
+    Flynn and Grattoni [17] consider isogenies coming from rational points of prime
+power order and exhibit an element of the Shafarevich-Tate group of order 13.
+Their PARI programs are available at [18].
+    Beaver computes Selmer groups for isogenies of degree 5 in [1] and uses an explicit
+formula for the Cassels-Tate pairing to find nontrivial elements of the Shafarevich-
+Tate group of order 5. Fisher gives general results regarding descents over rational
+isogenies of degree ℓ = 5 and ℓ = 7 when one of the curves has a rational ℓ-torsion
+point in [15, 16], which also include tables of many specific cases.
+    Cremona, Fisher, O’Neil, Simon and Stoll [9] work out the general theory for full
+n-descents. Schaefer relates in [29] Selmer groups for isogenies of abelian varieties
+over number fields to class groups. In [30] he realizes the connecting homomorphism
+                                     ISOGENY DESCENT                                       3
+
+
+in Galois cohomology as evaluation of a certain function called the descent map (see
+Section 2 below) on divisors. With Stoll he explains in [31] how to do a descent for
+any isogeny of odd prime power degree ℓe . One important result, which is also used
+here, is that the set of bad primes can be reduced to those above ℓ and those with
+the property that one of the corresponding Tamagawa numbers is divisible by ℓ.
+   In this note, we will expand on [31] and show how such an ℓ-isogeny descent
+can be performed with only little explicit computation. Our main result is given in
+Theorem 7.1. It expresses the relevant Selmer groups as kernels of simple explicit
+maps between finite-dimensional Fℓ vector spaces. The maps and spaces are defined
+in terms of the splitting fields of the kernels of the two isogenies involved. See
+Section 3 below for an explanation of the underlying idea. Our result makes the
+computation of the Selmer group sizes very easy and straight-forward. This can be
+used to obtain bounds on the rank and/or the size of the ℓ-torsion subgroup of the
+Shafarevich-Tate groups of the two curves involved. The result takes a particularly
+simple form when the kernel of φ is generated by a rational point, see Corollary 8.1,
+which reproduces one of the main results of Fisher’s thesis [15].
+   We have used the results to finish off the verification of the full Birch and
+Swinnerton-Dyer conjecture for a number of elliptic curves of conductor up to 5000.
+For a more precise statement of this result, see Theorem 9.1.
+   We thank the anonymous referees for some useful comments.
+
+                                     2. Generalities
+   Let ℓ > 3 be a prime, and let E be an elliptic curve over Q such that E has a
+rational ℓ-isogeny. By Mazur’s famous result [21], this implies that
+                         ℓ ∈ {5, 7, 11, 13, 17, 19, 37, 43, 67, 163} .
+We remark that everything we do in this paper still works for ℓ = 3, under the
+condition that E and E ′ have no special fibers of type IV or IV∗ . For simplicity, we
+do not discuss this case in more detail. Note that a full 3-descent as described in [9]
+is usually feasible (and an implementation is available in MAGMA, for example), so
+for practical purposes, it is of particular interest to be able to deal with the case
+ℓ > 3.
+   Let φ : E → E ′ be the isogeny, and let φ′ : E ′ → E be the dual isogeny. Vélu [37]
+gives explicit formulae for φ and E ′ in terms of E. (Note that the model given for
+E ′ may not be minimal.) Our reference for the following will be [31].
+   We have an exact sequence of Galois modules
+                                                      φ′
+(2.1)                      0 −→ E ′ [φ′ ] −→ E ′ −→ E −→ 0 .
+                            ′
+The φ′ -Selmer group Sel(φ ) (Q, E ′ ) sits in the Galois cohomology group H 1 (Q, E ′ [φ′ ]);
+it is defined to be the kernel of the diagonal map in the following diagram whose
+(exact) rows are obtained by taking Galois cohomology of (2.1) over Q and over all
+completions Qv , respectively.
+                             δ      / H 1 (Q, E ′ [φ′ ])             / H 1 (Q, E ′ )
+                  E(Q)
+                                                       ❘❘❘
+                                                          ❘❘❘
+                                                             ❘❘❘
+                                                                ❘❘❘
+                                                                  Q) 1 
+                                                                    ❘❘
+              Q              δ   / Q      1           ′ ′         /                  ′
+                v E(Qv )              v H   (Q  v , E  [φ ])           v H (Qv , E )
+4                          ROBERT L. MILLER AND MICHAEL STOLL
+
+
+The Shafarevich-Tate group X(Q, E ′ ) is the kernel of the right-most vertical map
+in the diagram. This leads to the exact sequence
+                                        δ        ′
+          0 −→ E(Q)/φ′ (E ′ (Q)) −→ Sel(φ ) (Q, E ′ ) −→ X(Q, E ′ )[φ′ ] −→ 0 .
+
+    By the usual yoga (see [31, p. 1222]), we find that
+                                                                  (1)
+                              H 1 (Q, E ′ [φ′ ]) ∼
+                                                 = K × /(K × )ℓ          ,
+
+where K is the field of definition of any nontrivial point P in the kernel E[φ], and
+the superscript (1) denotes the subgroup on which the automorphism induced by
+P 7→ aP acts as z 7→ z a (for a ∈ F×ℓ such that aP is in the same Galois orbit as P ).
+If S is a finite set of primes, we define1
+
+     K(S, ℓ) = {α(K × )ℓ : ℓ | vp (α) for all primes p of K not above some p ∈ S}
+                   K×
+              ⊂           .
+                  (K × )ℓ
+
+Then the image of the Selmer group is contained in K(S, ℓ)(1) if S contains ℓ and
+the primes p such that ℓ divides one of the Tamagawa numbers cp (E) or cp (E ′ )
+(see [31, Prop. 3.2]). Note that if E(Q)[φ] 6= 0, then we have that K = Q and
+K(S, ℓ)(1) = Q(S, ℓ).
+   We fix our notations by requiring that E[φ] ⊂ E(R) and E ′ [φ′ ] ∩ E ′ (R) = 0.
+This puts a definite order on the pair (E, E ′ ).
+   Let F ∈ K(E) be the descent map, i.e., F has a zero of order ℓ at P and a pole
+of order ℓ at the origin O of E, and is normalized such that in terms of the local
+parameter t = y/x at O (we fix a globally minimal Weierstrass equation for E), we
+have
+                                    F (t) = t−ℓ (1 + tf (t)) ,
+for some power series f (t) over K. Then the connecting homomorphism δ in the
+sequence above can be identified with
+
+                                   F : E(Q) −→ K(S, ℓ)(1) ,
+
+where we set F (O) = 1 and F (P ) = 1/F (−P ) (if P ∈ E(Q)). We let Kp = K ⊗Q Qp ,
+then there is a canonical homomorphism rp : K × /(K × )ℓ → Kp× /(Kp× )ℓ . The
+function F induces a map Fp : E(Qp ) → Kp× /(Kp× )ℓ .
+   We then have
+                   ′
+(2.2)        Sel(φ ) (Q, E ′ ) = {ξ ∈ K(S, ℓ)(1) : rp (ξ) ∈ Fp (E(Qp )) for all p ∈ S}
+
+as a subgroup of K(S, ℓ)(1) , where S is as before.
+   In the following, we want to make the expression on the right hand side of
+Equation (2.2) as explicit as possible.
+
+                                                           √
+   1There is a variant of this definition that requires K( ℓ α)/K to be unramified outside primes
+above primes in S. This does not make a difference when ℓ ∈ S. For our purposes, the definition
+given here is more convenient. Note that it will be used later with sets S possibly not containing ℓ.
+                                    ISOGENY DESCENT                                     5
+
+
+                                   3. The basic idea
+  We begin with a definition that is needed below.
+Definition 3.1. For S a finite set of primes and K a number field, let
+                                                ×
+                                             Y OK,p
+                                K(S, ℓ)∗ =           ×        ,
+                                             p∈S
+                                                   (OK,p )ℓ
+
+where OK,p = OK ⊗Z Zp is the p-adic completion of the ring of integers of K. If S
+and S ′ are finite disjoint sets of primes, then there is an obvious canonical map
+                                 K(S, ℓ) −→ K(S ′ , ℓ)∗ .
+(Note that for p ∈
+                 / S, an element of K(S, ℓ) always has a representative that is a
+p-adic unit.)
+    Let S be the set of primes p such that ℓ divides one of the Tamagawa numbers
+cp (E) or cp (E ′ ), together with the prime ℓ. According to equation (2.2) above, we
+need to find the subgroup of K(S, ℓ)(1) consisting of elements satisfying certain local
+conditions at the primes p ∈ S. This will be made fairly easy if these local conditions
+are of a simple nature. The simplest possible cases certainly occur when the ‘local
+                                                                                   (1)
+image’ Fp (E(Qp )) is either trivial or the full local group Hp = Kp× /(Kp× )           .
+Another easy situation is when the local image is exactly the part Up of the local
+group that comes from p-adic units, since in that case, we can just drop p from S.
+Lemma 3.2. We now assume that for each p ∈ S, we are in one of the three cases
+mentioned above, and we set
+       S1 = {p ∈ S : Fp (E(Qp )) = Hp }      and    S2 = {p ∈ S : Fp (E(Qp )) = 0} .
+Then
+                      ′
+                 Sel(φ ) (Q, E ′ ) = ker α : K(S1 , ℓ)(1) → K(S2 , ℓ)∗ .
+                                                                      
+
+Here α is the canonical map from Definition 3.1.
+Proof. First we show that the Selmer group is contained in K(S1 , ℓ)(1) . This means
+that for all p ∈ S \ S1 , the local image is contained in Up . But for all these primes,
+we have by assumption that the image is either trivial or equals Up , so the condition
+is satisfied.
+   Now we check that the elements in the kernel of α are exactly those that satisfy
+the local conditions at all p ∈ S. If p ∈ S \ (S1 ∪S2 ), then the local image equals Up ,
+and this condition is already taken care of since p ∈    / S1 . If p ∈ S1 , then the local
+image is all of Hp , and therefore there is no condition. Finally, if p ∈ S2 , then the
+local image is trivial, which means that the Selmer group elements are represented
+by elements of K(S1 , ℓ) that are ℓth powers in Kp . Since p ∈       / S1 , we can always
+find a representative that is a unit in Kp ; then the condition says that the image
+     ×        ×
+in OK,p  /(OK,p )ℓ is trivial. Since
+                                                         ×
+                                \                      OK,p    
+                      ker α =       ker K(S1 , ℓ)(1) →   ×        ,
+                                p∈S
+                                                       (OK,p )ℓ
+                                   2
+
+
+the claim follows.                                                                      
+6                         ROBERT L. MILLER AND MICHAEL STOLL
+
+
+  We denote by K ′ , F ′ , Fp′ , Hp′ , Up′ etc. the objects corresponding to K, F , Fp ,
+Hp , Up etc. for the dual isogeny. Then it is a fact that there is a perfect pairing
+                                              1
+                                                Z
+                                Hp × Hp′ −→ ℓ ∼   = Fℓ
+                                               Z
+(induced by cup product and the Weil pairing on H 1 ’s) such that the images of Fp
+and Fp′ are exact annihilators of each other. (See [23, Cor. I.2.3 and I.3.4]; the
+last statement follows from the compatibility of the two pairings.) In particular,
+im(Fp ) = 0 is equivalent to im(Fp′ ) = Hp′ , and im(Fp ) = Hp is equivalent to
+im(Fp′ ) = 0. In addition, we find that the Fℓ -dimensions satisfy
+                      dim Hp = dim Hp′ = dim im(Fp ) + dim im(Fp′ ) .
+If p 6= ℓ, then by Lemma 3.8 in [29], we have
+                          E(Qp )                    cp (E)
+                   #                  = # im(Fp ) =           #E ′ (Qp )[φ′ ]
+                       φ′ (E ′ (Qp ))               cp (E ′ )
+and an analogous relation for φ. If p = ℓ, then the last expression has to be
+                    ′
+multiplied by ℓvℓ (γ ) , where (φ′ )∗ (ωE ) = γ ′ ωE ′ and ωE , ωE ′ are the differentials
+associated to a minimal Weierstrass model. This prompts the following definition.
+Definition 3.3. We set w = vℓ (γ ′ ).
+  We define γ by φ∗ (ωE ′ ) = γωE , then γγ ′ = ℓ, and so we have vℓ (γ) = 1 − w. We
+obtain
+                                                                     (
+                                                                       0 if p 6= ℓ,
+   dim im(Fp ) + dim im(Fp′ ) = dim E(Qp )[φ] + dim E ′ (Qp )[φ′ ] +
+                                                                       1 if p = ℓ.
+  We will need
+           R   to determine w. This is done in the following lemma. We denote
+by Ω(E) = E(R) |ωE | the real period of E. Recall that we had fixed E to be the
+curve with E(R)[φ] 6= 0 (and therefore, we have E ′ (R)[φ′ ] = 0).
+Lemma 3.4. We have Ω(E)/Ω(E ′ ) = ℓw .
+Proof. Since E ′ (R)[φ′ ] = 0, φ′ is an isomorphism from E ′ (R) to E(R). Hence
+                     Z                   Z                 Z
+          ′      ′             ′                 ′ ∗
+        |γ |Ω(E ) =          |γ ωE | =
+                                    ′         |(φ ) ωE | =      |ωE | = Ω(E) .
+                         E ′ (R)            E ′ (R)               E(R)
+                                                                           ∗
+We know that φ ωE ′ is an integral multiple of ωE and that φ′ ωE is an integral
+                  ∗
+
+multiple of ωE ′ ; also (φ′ ◦ φ)∗ ωE = ℓωE . Therefore, |γ ′ | = 1 (and w = 0) or |γ ′ | = ℓ
+(and w = 1), and the claim follows.                                                       
+   Since we can easily compute the real periods using a system like MAGMA, Sage
+or PARI-gp, w can be determined for any given isogeny. In some cases, the periods
+are computed with respect to the given model, so it is important to use globally
+minimal models of the two curves to get correct results.
+   We will show below in Section 4 that when p ∈ S, but p 6= ℓ, then we always have
+either trivial or full local image, and that the two cases are distinguished by looking
+at the quotient cp (E)/cp (E ′ ). The only possible problem can therefore occur when
+p = ℓ. If ℓ divides one of the Tamagawa numbers cℓ (E) or cℓ (E ′ ), then the result
+is the same as for p 6= ℓ. Otherwise, we see by the above that the following holds.
+                                   ISOGENY DESCENT                                       7
+
+
+Lemma 3.5. Assume that ℓ ∤ cℓ (E)cℓ (E ′ ).
+  (1) If E ′ (Qℓ )[φ′ ] = 0 and w = 0, then im(Fℓ ) = 0 and im(Fℓ′ ) = Hℓ′ .
+   (2) If E(Qℓ )[φ] = 0 and w = 1, then im(Fℓ ) = Hℓ and im(Fℓ′ ) = 0.
+   Since Qℓ does not contain µℓ , it is not possible that both E(Qℓ )[φ] and E ′ (Qℓ )[φ′ ]
+are nontrivial. The cases that are left are therefore
+      • E ′ (Qℓ )[φ′ ] 6= 0 and w = 0 and
+      • E(Qℓ )[φ] 6= 0 and w = 1.
+Then both local images at ℓ are one-dimensional subspaces of the two-dimensional
+space Hℓ or Hℓ′ . It will turn out that im(Fℓ′ ) = Uℓ′ in the first and im(Fℓ ) = Uℓ in
+the second of the two cases, see Lemma 5.1 below. So we will be able to compute at
+                                           ′
+least one of the two Selmer groups Sel(φ ) (Q, E ′ ) and Sel(φ) (Q, E) easily. There is a
+formula due to Cassels that relates the sizes of these two groups, see Section 6 below.
+This allows us to deduce the size of the other Selmer group. Cassels’ formula may
+also be useful when both Selmer groups can be computed by our methods, since
+one of the two number fields K and K ′ may be significantly easier to deal with (for
+example because it is of lower degree). We can then compute the easier group and
+deduce the size of the other one by Cassels’ formula.
+
+                                   4. Tate Curves
+    We note that for all primes ℓ 6= p ∈ S, we have that ℓ divides cp (E) or cp (E ′ ), and
+that our assumption that ℓ > 3 implies that if ℓ | cp (E)cp (E ′ ) for any prime p, then
+both curves must have split multiplicative reduction at p. We can then use the Tate
+parametrization to obtain information on the images of Fp and Fp′ . This approach
+has also been used in some of the earlier papers mentioned in the introduction.
+    Our reference for the following is [35, § V.3], in particular Theorem V.3.1. If an
+elliptic curve E has split multiplicative reduction at p, then there is q ∈ Q×    p with
+v(q) > 0 such that E(Qp ) ∼    = Q×     Z
+                                    p /q . The subgroup of points with nonsingular
+                                                                         1 ∼
+reduction is E(Qp )0 ∼ = Z× p , and the kernel of reduction is E(Qp ) = (1 + pZp ).
+Therefore we find that
+                        E(Qp )0 /E(Qp )1 ∼= Z× /(1 + pZp ) ∼
+                                              p             = F× p
+
+(as must be the case for split multiplicative reduction) and that the component
+group is
+                       Φp = E(Qp )/E(Qp )0 ∼  = Z/vp (q)Z
+where the isomorphism is induced by the valuation on Q×           p . In particular, the
+Tamagawa number is cp (E) = vp (q). This description of E(L) carries over to all
+finite extensions L of Qp .
+   The ℓ-torsion subgroup of E is generated by µℓ and qℓ , where qℓℓ = q. So we have
+a point of order ℓ in E(Qp ) if either µℓ (Qp ) is nontrivial, which means p ≡ 1 mod ℓ,
+or if q is an ℓth power in Qp . In any case, the cyclic subgroups of order ℓ are µℓ and
+the subgroups generated by some qℓ . The first kind of subgroup is always defined
+over Qp , the second kind only if qℓ ∈ Q×     p.
+   In the first case, the corresponding isogenous curve is E ′ (Qp ) ∼= Q×    ℓ Z
+                                                                         p /(q ) , where
+                                        ℓ                    ′
+the isogeny φ is induced by z 7→ z . The dual isogeny φ is induced by the identity
+map, which implies that E(Qp )/φ′ (E ′ (Qp )) is trivial. Note that in this case we
+have cp (E ′ ) = vp (q ℓ ) = ℓvp (q) = ℓcp (E).
+8                       ROBERT L. MILLER AND MICHAEL STOLL
+
+
+   In the second case, the corresponding isogenous curve is E ′ (Qp ) ∼
+                                                                      = Q×    Z
+                                                                         p /qℓ , with
+                                                        ′                    ℓ
+isogeny φ induced by the identity. The dual isogeny φ is induced by z 7→ z , so we
+have E(Qp )/φ′ (E ′ (Qp )) ∼
+                           = Q×    × ℓ                      ′
+                              p /(Qp ) , and cp (E) = ℓcp (E ).
+   This leads to the following result.
+Lemma 4.1. Let p be a prime number.
+     (1) If cp (E ′ ) = ℓcp (E), then im(Fp ) = 0 and im(Fp′ ) = Hp′ .
+     (2) If cp (E) = ℓcp (E ′ ), then im(Fp ) = Hp and im(Fp′ ) = 0.
+If ℓ 6= p ∈ S, then we are in one of these two cases.
+Proof. We have seen in the discussion above that if the curves E and E ′ have
+split multiplicative reduction at p, then we are in one of the two cases given in the
+statement. The claims on the local images follow from im(Fp ) ∼ = E(Qp )/φ′ (E ′ (Qp ))
+           ′ ∼   ′
+and im(Fp ) = E (Qp )/φ(E(Qp )) and the discussion preceding the statement of the
+lemma. If ℓ 6= p ∈ S, then we must have split multiplicative reduction, therefore
+the first part applies.                                                              
+
+                              5. The local image at ℓ
+  As mentioned at the end of Section 3, the only cases that are left to consider are
+when ℓ ∤ cℓ (E)cℓ (E ′ ) and either
+          E ′ (Qℓ )[φ′ ] 6= 0 and w = 0 ,     or     E(Qℓ )[φ] 6= 0 and w = 1 .
+                                    ′
+Note that the case ℓ | cℓ (E)cℓ (E ) is taken care of by Lemma 4.1.
+  We now have the following result.
+Lemma 5.1. Assume that ℓ ∤ cℓ (E)cℓ (E ′ ).
+  (1) If E ′ (Qℓ )[φ′ ] 6= 0 and w = 0, then im(Fℓ′ ) = Uℓ′ and Uℓ = Hℓ .
+   (2) If E(Qℓ )[φ] 6= 0 and w = 1, then im(Fℓ ) = Uℓ and Uℓ′ = Hℓ′ .
+Proof. It suffices to prove the second assertion (say), the other one following by
+symmetry. We have E(Qℓ )[φ] 6= 0, so the kernel is generated by some P ∈ E(Qℓ ),
+and Hℓ ∼ = Q×      × ℓ
+             ℓ /(Qℓ ) . Since ℓ does not divide cℓ (E), the point P must have nonsin-
+gular reduction. In terms of a minimal integral Weierstrass equation, the descent
+map is then given by a polynomial f (x) + g(x)y ∈ Zℓ [x, y] (with deg f ≤ (ℓ − 1)/2
+and g monic of degree (ℓ − 3)/2). It follows that Fℓ (Q) is a unit for all points
+Q ∈ E(Qℓ ) that do not reduce to the same point as the origin or P . For points
+in the same residue class as P , we use that Fℓ (Q) = 1/Fℓ (−Q). For points in
+the kernel of reduction, we use that Fℓ (Q) = Fℓ (Q − P )/Fℓ (−P ). So we see that
+im(Fℓ ) ⊂ Uℓ . Since both sides are of dimension 1 (for im(Fℓ ) we use the assumption
+w = 1 here), they must be equal. The statement on Uℓ′ follows by inspection of
+Hℓ′ ∼
+    = Qℓ (µℓ )× /(Qℓ (µℓ )× )ℓ )(1) , which is generated by the images of the units ζ and
+1 + λℓ , where ζ is a primitive ℓth root of unity and λ = 1 − ζ.                        
+
+                                 6. Cassels’ formula
+    We make the following definition.
+Definition 6.1.
+          Σ1 = {p : cp (E) = ℓcp (E ′ )}    and Σ2 = {p : cp (E ′ ) = ℓcp (E)} .
+Then S = Σ1 ∪ Σ2 ∪ {ℓ}. Note that by the discussion in Section 4, Σ1 ∪ Σ2 is exactly
+the set of primes where E (or equivalently, E ′ ) has split multiplicative reduction.
+                                     ISOGENY DESCENT                                9
+
+                                                                               ′
+   Cassels [5] has established a formula relating the sizes of Sel(φ ) (Q, E ′ ) and
+Sel(φ) (Q, E). It reads as follows.
+
+                   # Sel(φ) (Q, E)              #E(Q)[φ] Ω(E ′ ) Y cq (E ′ )
+                                        =
+                  # Sel(φ ) (Q, E ′ )
+                          ′
+                                                #E ′ (Q)[φ′ ] Ω(E) q cq (E)
+
+
+If E(Q)[φ] = 0, then the right hand side is (by Lemma 3.4 and Definition 6.1)
+ℓ#Σ2 −#Σ1 −w . Otherwise it is ℓ#Σ2 −#Σ1 +1−w . (Note that E ′ (Q)[φ′ ] = 0 according
+to our convention, since the nontrivial points in this kernel are not real.) In terms
+of Fℓ -dimensions, this says the following.
+
+Lemma 6.2.
+                                                        ′
+     dim Sel(φ) (Q, E) + #Σ1 + w = dim Sel(φ ) (Q, E ′ ) + #Σ2 + dim E(Q)[φ] .
+
+  We can combine the information from both Selmer groups in the following way.
+
+Lemma 6.3. Let r denote the rank of E(Q) (and E ′ (Q)). Then we have
+
+  r + dim X(Q, E)[ℓ] ≤ r + dim X(Q, E ′ )[φ′ ] + dim X(Q, E)[φ]
+                                        ′
+                        = dim Sel(φ ) (Q, E ′ ) + dim Sel(φ) (Q, E) − dim E(Q)[φ]
+                                            ′
+                        = 2 dim Sel(φ ) (Q, E ′ ) − #Σ1 + #Σ2 − w
+                        = 2 dim Sel(φ) (Q, E) − dim E(Q)[φ] + #Σ1 − #Σ2 + w .
+                                                             
+
+
+The same bound holds for dim X(Q, E ′ )[ℓ]. In particular, we get an upper bound
+for dim X(Q, E)[ℓ] and dim X(Q, E ′ )[ℓ] if we know the rank r and the size of one
+of the two Selmer groups.
+
+Proof. Note first that we have E(Q)[φ] = E(Q)[ℓ]. The inclusion ‘⊂’ is trivial. For
+the reverse inclusion, let P be a rational ℓ-torsion point on E. Then φ(P ) is in
+E ′ [φ′ ] ∩ E ′ (R) = 0, so P ∈ E(Q)[φ].
+    We have the exact sequences
+
+                       E(Q)               ′
+            0 −→                 −→ Sel(φ ) (Q, E ′ ) −→ X(Q, E ′ )[φ′ ] −→ 0
+                    φ′ (E ′ (Q))
+                        E ′ (Q)
+              0 −→               −→ Sel(φ) (Q, E) −→ X(Q, E)[φ] −→ 0
+                      φ(E(Q))
+                                  E ′ (Q)        E(Q)         E(Q)
+           0 = E ′ (Q)[φ′ ] −→              −→          −→ ′ ′            −→ 0
+                                 φ(E(Q))        ℓE(Q)      φ (E (Q))
+               0 −→ X(Q, E)[φ] −→ X(Q, E)[ℓ] −→ X(Q, E ′ )[φ′ ] ,
+
+and we know that
+
+             dim E(Q)/ℓE(Q) = r + dim E(Q)[ℓ] = r + dim E(Q)[φ] .
+10                      ROBERT L. MILLER AND MICHAEL STOLL
+
+
+From this, we can deduce that
+     r + dim X(Q, E)[ℓ] ≤ r + dim X(Q, E ′ )[φ′ ] + dim X(Q, E)[φ]
+                                   E(Q)              E ′ (Q)
+                         = dim               + dim           − dim E(Q)[φ]
+                                φ′ (E ′ (Q))        φ(E(Q))
+                              + dim X(Q, E ′ )[φ′ ] + dim X(Q, E)[φ]
+                                     ′
+                         = dim Sel(φ ) (Q, E ′ ) + dim Sel(φ) (Q, E) − dim E(Q)[φ]
+                                         ′
+                         = 2 dim Sel(φ ) (Q, E ′ ) − #Σ1 + #Σ2 − w
+                         = 2 dim Sel(φ) (Q, E) + #Σ1 − #Σ2 + w − 2 dim E(Q)[φ] .
+For the last two equalities, we use Lemma 6.2.
+  To get the bound for dim X(Q, E ′ )[ℓ], we use the exact sequence
+                0 −→ X(Q, E ′ )[φ′ ] −→ X(Q, E ′ )[ℓ] −→ X(Q, E)[φ] .                   
+
+Remark 6.4.
+      (1) If X(Q, E) (or equivalently, X(Q, E ′ )) is finite, then the sum of the di-
+          mensions of X(Q, E ′ )[φ′ ] and X(Q, E)[φ] is even, and it follows that the
+          rank r has the same parity as #Σ1 + #Σ2 + w.
+      (2) Recall that Σ1 ∪ Σ2 is the set of primes of split multiplicative reduction. By
+          [13, Theorem 5] the root number ε(E/Q) for E is given in terms of local
+          Artin symbols and the local root number at ℓ:
+                                                     Y
+            ε(E/Q) = (−1)1+#Σ1 +#Σ2 ε(E/Qℓ )                 (−1, Qp (P )/Qp ) .
+                                                 p6=ℓ additive
+
+          Since the parity conjecture is known for Selmer groups [12, Theorem 1.4]
+          and we are assuming X(Q, E) is finite, the observation made in (1) above
+          implies that (−1)#Σ1 +#Σ2 +w = ε(E/Q). Combining this with the product
+          formula for the Artin symbol and the fact that the Artin symbol is trivial
+          for primes p 6= ℓ of semistable reduction (see [13] again) and at infinity
+          according to our normalization, this gives us a formula for the local root
+          number at ℓ:
+                         ε(E/Qℓ ) = (−1)1−w (−1, Qℓ(P )/Qℓ ) .
+          Note that since this expression only involves local data, it will be valid
+          whenever E has an ℓ-isogeny defined over Qℓ .
+
+                                 7. The main result
+     We apply Lemma 3.2 to obtain the following expressions for the Selmer groups.
+Theorem 7.1. Let φ : E → E ′ be an isogeny of prime degree ℓ > 3 of elliptic
+curves over Q, with dual isogeny φ′ : E ′ → E, and assume that E[φ] ⊂ E(R). Let
+K and K ′ be the splitting fields of E[φ] and E ′ [φ′ ], respectively, and define Σ1 , Σ2
+and w as in Definitions 6.1 and 3.3 above.
+    If ℓ ∤ cℓ (E)cℓ (E ′ ), w = 1 and E(Qℓ )[φ] = 0, then let S1 = Σ1 ∪ {ℓ}, else let
+S 1 = Σ1 .
+    If ℓ ∤ cℓ (E)cℓ (E ′ ), w = 0 and E ′ (Qℓ )[φ′ ] = 0, then let S2 = Σ2 ∪ {ℓ}, else let
+S 2 = Σ2 .
+                                     ISOGENY DESCENT                                     11
+
+
+   Let
+         α : K(S1 , ℓ)(1) −→ K(S2 , ℓ)∗     and   β : K ′ (S2 , ℓ)(1) −→ K ′ (S1 , ℓ)∗
+be the canonical maps.
+               ′
+   Then Sel(φ ) (Q, E ′ ) = ker α unless ℓ ∤ cℓ (E)cℓ (E ′ ), w = 0 and E ′ (Qℓ )[φ′ ] 6= 0,
+and Sel(φ) (Q, E) = ker β unless ℓ ∤ cℓ (E)cℓ (E ′ ), w = 1 and E(Qℓ )[φ] 6= 0.
+                                                                  ′
+   In the two excluded cases, we still have inclusions Sel(φ ) (Q, E ′ ) ⊂ ker α and
+Sel(φ) (Q, E) ⊂ ker β, respectively.
+  We see that in each case, we obtain an explicit description for at least one of the
+two Selmer groups, which we can therefore determine fairly easily. We repeat the
+observation that this is sufficient to obtain a bound on the ℓ-torsion in X, compare
+Lemma 6.3.
+
+Proof. We observe that in all relevant cases, the sets S1 and S2 correspond to those
+defined in Lemma 3.2. For primes p 6= ℓ, this follows from Lemma 4.1, which also
+covers the case p = ℓ when ℓ | cℓ (E)cℓ (E ′ ). The remaining cases for p = ℓ are dealt
+with in Lemmas 3.5 and 5.1. In the cases where we do not claim equality, we fail
+to take into account the local condition at ℓ (which is of codimension 1 in Uℓ = Hℓ
+or Uℓ′ = Hℓ′ ).                                                                      
+
+   This provides some easy bounds on the Selmer groups. To make this more
+precise, we observe the following. We denote the class number of a number field K
+by hK .
+Lemma 7.2. Let K/Q be a Galois extension with Galois group a subgroup of F×       ℓ .
+Let S be a finite set of primes, and denote by S ′ ⊂ S the subset of primes that are
+totally split in K. If ℓ ∤ hK , then
+                                 dimFℓ K(S, ℓ)(1) = #S ′ + 1
+if K is totally real but K 6= Q, or K = Q(µℓ ) with the standard action on µℓ , and
+                                  dimFℓ K(S, ℓ)(1) = #S ′
+otherwise.
+Proof. The case K = Q is clear. In general there is an exact sequence
+                    0 −→ US /USℓ −→ K(S, ℓ) −→ ClS (K)[ℓ] −→ 0
+where US is the group of S-units of K and ClS (K) is the S-class group. The
+assumption ℓ ∤ hK implies that ClS (K)[ℓ] = 0. By the Dirichlet unit theorem, the
+group US has torsion-free rank #SK + #ΣK − 1, where SK is the set of places
+of K above primes in S and ΣK is the set of infinite places of K. Let G ⊂ F×ℓ be
+the (cyclic) Galois group of K/Q. The representation of G on the Q-vector space
+US ⊗Z Q must involve all characters of G of fixed order n | #G with the same
+multiplicity mn . Let Kn be the subfield of K of degree n. Then
+                         X
+                             mk ϕ(k) = #SKn + #ΣKn − 1
+                           k|n
+
+for all n | #G. We then have dim K(S, ℓ)(1) = m#G (plus 1 if µℓ ⊂ K with the
+standard action). We solve this system of equations. Note that the right hand side
+12                         ROBERT L. MILLER AND MICHAEL STOLL
+
+
+can be written as a sum
+                                                  X
+(7.1)                           − 1 + #ΣKn +            #{p}Kn .
+                                                  p∈S
+
+Since the left hand side is linear in the mk , the solution is obtained as a sum of
+solutions corresponding to the individual summands in (7.1). Let dp be the index of
+the decomposition group of p inside G. Then we have #{p}Kn = gcd(n, dp ), and the
+solution for this right hand side is given by mk = 1 if k | dp and mk = 0 otherwise.
+An analogous statement holds for the contribution of ΣKn , with d∞ the index of
+the subgroup generated by complex conjugation. The first summand −1 in (7.1)
+contributes m1 = −1 and mk = 0 for k > 1. In total, we see that m#G counts the
+number of places in S ∪ {∞} such that the decomposition group is trivial, which
+means that they split completely in K. This gives the result when K 6= Q(µℓ ),
+since then the S-unit group has no ℓ-torsion. For K = Q(µℓ ), we get an additional
+dimension from µℓ when F×   ℓ acts on it in the standard way.                     
+     This applies to our situation in the following way.
+Corollary 7.3. In the situation of Theorem 7.1, the following assertions hold.
+   (1) If ℓ ∤ hK , then we have
+                       dim K(S1 , ℓ)(1) = #Σ1 + 1 − dim E(Q)[φ] ,
+          and therefore (writing X[ℓ] for either X(Q, E)[ℓ] or X(Q, E ′ )[ℓ])
+                r + dim X[ℓ] ≤ #Σ1 + #Σ2 + 2(1 − dim E(Q)[φ]) − w .
+      (2) If ℓ ∤ hK ′ , then we have
+                           dim K ′ (S2 , ℓ)(1) = #Σ2 + dim E(Q)[φ] ,
+          and therefore (writing X[ℓ] for either X(Q, E)[ℓ] or X(Q, E ′ )[ℓ])
+                             r + dim X[ℓ] ≤ #Σ1 + #Σ2 + w .
+Proof.
+   (1) First note that for all p ∈ Σ1 , p is totally split in K (since by the discussion
+       in Section 4, we have E(Qp )[φ] 6= 0). If S1 6= Σ1 , then E(Qℓ )[φ] = 0, and
+       so the additional element ℓ of S1 does not split completely. In the notation
+       of Lemma 7.2, we thus have S1′ = Σ1 . Also, K is totally real. The claim
+       on the dimension of K(S1 , ℓ)(1) follows. By Theorem 7.1, we have
+                                 ′
+                            Sel(φ ) (Q, E ′ ) ⊂ ker α ⊂ K(S1 , ℓ)(1) ,
+                       ′
+          so dim Sel(φ ) (Q, E ′ ) ≤ #Σ1 + 1 − dim E(Q)[φ]. Lemma 6.3 now gives the
+          estimate on r + dim X[ℓ].
+      (2) In the same way as in part (1), we find that S2′ = Σ2 . Now K ′ is not
+          totally real, so Lemma 7.2 gives the dimension of K ′ (S2 , ℓ)(1) as stated.
+          The estimate then follows using Lemma 6.3 as in part (1).                 
+Example 7.4. Let ℓ ≥ 11 be a prime, and let φ : E → E ′ be an ℓ-isogeny of elliptic
+curves of conductor ℓ2 (such that E[φ] ⊂ E(R) as usual). By work of Mazur [21] we
+have ℓ ≤ 163, and we find that in fact this applies to exactly the following curves E
+(with ℓ = 11, 19, 43, 67, 163):
+        121a2, 121b1, 121c2,         361a1,    1849a1,     4489a1        and   26569a1 .
+                                   ISOGENY DESCENT                                     13
+
+
+(We use the labeling of the Cremona database [7].)
+    By [34, Proposition VII.4.1], the points in E[φ] and E ′ [φ′ ] are defined over an
+abelian extension of Q of degree dividing ℓ − 1 and only ramified at ℓ. By the
+Kronecker-Weber theorem [26, Theorem V.1.10], all such number fields are con-
+tained in Q(µℓ ). The field K = Q(P ) for any P ∈ E[φ] \ {0} is totally real, hence
+contained in the maximal totally real subfield Q(µℓ )+ of Q(µℓ ). By [3], for example,
+it is known that ℓ does not divide the class number of Q(µℓ )+ . Since [Q(µℓ )+ : K]
+divides ℓ − 1 and hence is coprime to ℓ, this implies that ℓ ∤ hK . If ℓ is a regular
+prime, i.e., ℓ 6= 67, then ℓ ∤ hK ′ as well.
+    Since K is totally ramified at ℓ, we have that [Qℓ (P ) : Qℓ ] = [K : Q]. Again by
+work of Mazur, E has no rational ℓ-torsion, implying that K 6= Q. This implies
+P ∈ / E(Qℓ ), so E(Qℓ )[φ] = 0. In the same way, we see that E ′ (Qℓ )[φ′ ] = 0.
+    Since E has additive reduction at ℓ and good reduction everywhere else, we find
+Σ1 = Σ2 = ∅. If ℓ = 67, we verify that w = 1. Corollary 7.3 now shows that
+                              r + dimFℓ X(Q, E)[ℓ] ≤ w .
+We then verify that the rank is equal to w, and we see that
+                           X(Q, E)[ℓ] = X(Q, E ′ )[ℓ] = 0 .
+Example 7.5. Consider E = 294a1 with 7-isogenous curve E ′ = 294a2. We find
+                                                                          +
+Σ1 = ∅, Σ2 = {2}, w = 1, and the rank  √ r = 0. We have K = Q(µ7 ) (the maximal
+                                ′
+real subfield of Q(µ7 )) and K = Q( −7). Note that Corollary 7.3 gives a bound
+of 2 for the dimension of X(Q, E)[7]. So we need to look more carefully to prove
+that there is no 7-torsion in X(Q, E). According to Theorem 7.1,
+                 Sel(φ) (Q, E) = ker β : K ′ ({2}, 7)(1) → K ′ ({7}, 7)∗ .
+                                                                        
+                                                             √              √
+The group K ′ ({2}, 7) is generated by (the classes of) 1 + −7 and 1 − −7; the two
+are swapped by the nontrivial automorphism.         Therefore K ′ ({2}, 7)(1) is generated
+                                       √
+                                    1+√−7                                     √
+by their quotient. We check that 1−      −7
+                                              is not a seventh power in Q7 ( −7). This
+implies that β is injective, hence Sel(φ) (Q, E) = 0. Lemma 6.3 then gives the bound
+                        dim X(Q, E)[7] ≤ 0 + 0 − 1 + 1 = 0 .
+
+                     8. When there is rational ℓ-torsion
+   For the sake of completeness, we now consider the case that E(Q)[φ] 6= 0. From
+Theorem 7.1 and Lemma 6.2, we obtain the following, which essentially reproduces
+Theorem 1 of Tom Fisher’s thesis [15] (note that ℓ = 5 or 7 if E(Q)[φ] 6= 0).
+Our version has the slight advantage that it expresses the relevant data directly
+in terms of the curves in question, whereas Fisher uses the parameter λ ∈ X1 (ℓ)
+corresponding to a generator of E[φ].
+Corollary 8.1. Assume that we have a nontrivial point P in E(Q)[φ]. Let S1 = Σ1 ,
+and set S2 = Σ2 if w = 1 or ℓ ∈ Σ1 , S2 = Σ2 ∪ {ℓ} otherwise. Let
+                               α : Q(S1 , ℓ) −→ Q(S2 , ℓ)∗
+                                    ′
+be the canonical map. Then Sel(φ ) (Q, E ′ ) = ker α, and
+   r + dimFℓ X(Q, E)[ℓ] ≤ 2 dimFℓ ker α − #Σ1 + #Σ2 − w ≤ #Σ1 + #Σ2 − w .
+14                     ROBERT L. MILLER AND MICHAEL STOLL
+
+
+Proof. The result on the Selmer group follows from Theorem 7.1. (Note that
+E(Q)[φ] 6= 0 implies E(Qℓ )[φ] 6= 0 and therefore E ′ (Qℓ )[φ′ ] = 0. Recall that
+for p ∈ Σ2 , we have E[φ] ∼= µℓ as Qp -Galois modules. Since in the present sit-
+uation E[φ] consists of rational points, this is only possible if p ≡ 1 mod ℓ. In
+particular, ℓ ∈
+              / Σ2 .) The general bound of Lemma 6.3 and the trivial fact that
+dim Q(S, ℓ) = #S then give the estimates.                                      
+
+     Note that for p ∈ Σ2 (which implies that p ≡ 1 mod ℓ),
+                                  × ℓ ∼          ∼
+                            Z×
+                             p /(Zp ) = µℓ (Fp ) = Z/ℓZ ,
+
+where the first isomorphism is given by x 7→ x(p−1)/ℓ mod p. The second isomor-
+phism depends on the choice of a generator of µℓ (Fp ). Note also that
+                                       × ℓ ∼
+                                 Z×
+                                  ℓ /(Zℓ ) = Z/ℓZ
+
+via x 7→ (xℓ−1 − 1)/ℓ mod ℓ.
+   The following examples can also be found in Tables 3 and 4 in the appendix
+of [15]. They are given here to illustrate the simplicity of the computations.
+Example 8.2. Consider curve E = 50b1, with 5-isogenous curve 50b3. Note that
+E(Q)[5] 6= 0. We have Σ1 = {2}, Σ2 = ∅, and w = 1. By Corollary 8.1, we have
+         ′
+dim Sel(φ ) (Q, E ′ ) = 1. The rank is zero, so we find the bound
+                       dim X(Q, 50b1)[5] ≤ 2 − 1 + 0 − 1 = 0 .
+Example 8.3. For curve E = 174b1, which is 7-isogenous to 174b2, we have
+E(Q)[7] 6= 0 and find Σ1 = {2, 3}, Σ2 = {29}; also w = 1. The group µ7 (F29 ) is
+generated by 16; we have
+        160 = 1, 161 = 16, 162 = 24, 163 = 7, 164 = 25, 165 = 23, 166 = 20 .
+                      × 7 ∼
+If we identify Z×
+                29 /(Z29 ) = µ7 (F29 ) with Z/7Z by sending 16 to 1, then 2 is mapped
+to 1, and 3 is mapped to 5. So α is surjective and dim ker α = 1. We obtain the
+bound (the rank is again zero)
+                      dim X(Q, 174b1)[7] ≤ 2 − 2 + 1 − 1 = 0 .
+Example 8.4. We now consider E = 294b2 with E(Q)[7] 6= 0 and 7-isogenous
+curve 294b1. We find Σ1 = {2, 3}, Σ2 = ∅, and w = 0. By Corollary 8.1, we have
+                  ′
+                                                          × 7 ∼
+             Sel(φ ) (Q, E ′ ) = ker Q({2, 3}, 7) → Z×
+                                                                    
+                                                     7 /(Z7 ) = Z/7Z .
+
+The map is given by a 7→ (a6 − 1)/7 (mod 7). Since both 2 and 3 have nontrivial
+                        ′
+image, we have dim Sel(φ ) (Q, E ′ ) = 1, and (the rank is zero)
+                      dim X(Q, 294b2)[7] ≤ 2 − 2 + 0 − 0 = 0 .
+
+      9. Application to the Birch and Swinnerton-Dyer Conjecture
+   This work was motivated by a long-running project led by William Stein (and
+in whose inception the second author of this paper was involved) aiming at veri-
+fying the Birch and Swinnerton-Dyer conjecture completely for all elliptic curves
+of analytic rank 0 or 1 and of moderate conductor. The conjecture states that the
+                                  ISOGENY DESCENT                                  15
+
+
+analytic rank of an elliptic curve E/Q (which is the order of vanishing of the L-
+series L(E, s) at s = 1) equals the Mordell-Weil rank r of E, and that the following
+formula for the leading term in the Taylor expansion at s = 1 holds:
+                                             Q
+                  1 (r)          Ω(E) Reg(E) p cp (E) #X(Q, E)
+                    L (E, 1) =                                     .
+                 r!                        (#E(Q)tors )2
+Here Ω(E) is the real period of E, Reg(E) is the regulator of the height pairing
+on E(Q), cp (E) are the Tamagawa numbers, and E(Q)tors is the torsion subgroup
+of E(Q). We call
+                                 1 (r)            (#E(Q)tors )2
+               #X(Q, E)an =         L (E, 1) ·            Q
+                                 r!            Ω(E) Reg(E) p cp (E)
+the analytic order of X(Q, E). Then, assuming the rank conjecture
+                                 ords=1 L(E, s) = r,
+the second part of the conjecture asserts that #X(Q, E) = #X(Q, E)an .
+   Recall that Kolyvagin’s work [20] proves that if E is a modular elliptic curve
+over Q and if the analytic rank of E is 0 or 1, then the analytic rank equals the
+algebraic rank, X(Q, E) is finite, and its order is bounded above at all but a
+finite number of primes by an explicitly computable quantity. By [38] and [2], the
+modularity hypothesis may be removed from these results. It is also known that
+#X(Q, E)an is a rational number in this case. For such curves E and arbitrary
+primes ℓ, it then makes sense to define
+              BSD(E, ℓ) ⇐⇒ ordℓ #X(Q, E) = ordℓ #X(Q, E)an .
+The full BSD conjecture for E is then equivalent to BSD(E, ℓ) for all primes ℓ.
+   The work in [22], which makes use of various previous results by a number of peo-
+ple (see [22] for references), combines Kolyvagin’s result with explicit calculations
+involving Heegner points, Iwasawa theory and explicit descents to show that for
+such curves of conductor less than 5000, if the mod-ℓ Galois representation coming
+from E is irreducible, then BSD(E, ℓ) holds.
+   In the reducible case there is an ℓ-isogeny E → E ′ , and we have the following
+result.
+Theorem 9.1. Let ℓ be a prime (not necessarily ≥ 5), let φ : E → E ′ be an isogeny
+of degree ℓ of elliptic curves over Q, and assume that the analytic rank of E is 0
+or 1 and the conductor of E is less than 5000. If the ℓ-primary parts of X(Q, E)
+and X(Q, E ′ ) are predicted by the Birch and Swinnerton-Dyer conjecture to be
+trivial, then they are indeed trivial, and so BSD(E, ℓ) holds.
+Proof. General results collected in [22], together with results of [15, 16] show that
+the claim holds for all but nineteen isogeny classes containing a curve E such that
+E has analytic rank 0 or 1 and such that there is an ℓ-isogeny E → E ′ . For eight of
+the remaining classes, the predicted order of both Shafarevich-Tate groups is trivial
+at ℓ. They are represented by the following pairs (E, ℓ) with E[φ] ⊂ E(R):
+       (121b1, 11),   (361a1, 19),   (441d1, 7),     (784h1, 7),   (1849a1, 43),
+                 (3025a1, 11),    (3136r1, 7),     and (4489a1, 67).
+For the other eleven cases, more is needed than the techniques discussed here, see
+the discussion below.
+16                        ROBERT L. MILLER AND MICHAEL STOLL
+
+
+   Four of the eight cases above can be found in Example 7.4, which shows that
+X(Q, E)[ℓ] and X(Q, E ′ )[ℓ] are trivial in each case. This leaves the four pairs
+(441d1, 7), (784h1, 7), (3025a1, 11) and (3136r1, 7). For all four curves we have that
+Σ1 = Σ2 = ∅ and w = 1. One can verify that ℓ ∤ hK and r = 1 in each case and so
+by Corollary 7.3, we find that X(Q, E)[ℓ] = X(Q, E ′ )[ℓ] = 0.                      
+   The remaining cases where the analytic rank of E is at most 1 and the conductor
+is at most 5000 are
+       E ∈ {570l1, 870i1, 1050o1, 1938j1, 1950y1, 2370m1, 2550be1, 3270h1}
+for ℓ = 5 and E ∈ {546f1, 858k1, 1230k1} for ℓ = 7. In these cases the Birch and
+Swinnerton-Dyer conjecture implies that
+                    X(Q, E)(ℓ) = 0 but           X(Q, E ′ )(ℓ) = (Z/ℓZ)2 .
+In this situation an ℓ-isogeny descent shows that X(Q, E ′ )[ℓ] = (Z/ℓZ)2 , as found
+in [15] or using the above methods. However this shows neither that
+              X(Q, E)[ℓ] = 0         nor that     X(Q, E ′ )(ℓ) = X(Q, E ′ )[ℓ] .
+These cases require a second descent over φ′ : E ′ → E, a full ℓ-descent on E, or
+at the very least one must show that the elements of order ℓ in X(Q, E ′ ) are not
+divisible by ℓ. In a forthcoming paper of the first author with Brendan Creutz [10],
+these remaining cases are dealt with using a second descent over φ′ .
+
+                                         References
+ [1] C. Beaver: 5-torsion in the Shafarevich-Tate group of a family of elliptic curves, J. Number
+     Th. 82 (2000), 25–46.
+ [2] C. Breuil, B. Conrad, F. Diamond, R. Taylor: On the modularity of elliptic curves over Q:
+     wild 3-adic exercises, J. Amer. Math. Soc. 14 (2001), no. 4, 843–939.
+ [3] J. Buhler, R. Crandall, R. Ernvall, T. Metsänkylä: Irregular primes and cyclotomic invariants
+     to four million, Math. Comp. 61 (1993), 151–153.
+ [4] J.W.S. Cassels: Arithmetic on curves of genus 1. I. On a conjecture of Selmer, J. reine angew.
+     Math. 202 (1959), 52–99.
+ [5] J.W.S. Cassels: Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
+     Swinnerton-Dyer, J. reine angew. Math. 217 (1965), 180–189.
+ [6] J.E. Cremona: Algorithms for modular elliptic curves, Second edition, Cambridge University
+     Press, Cambridge, 2007.
+ [7] J.E. Cremona: Elliptic curves database, available online at
+     http://www.warwick.ac.uk/staff/J.E.Cremona/ftp/data/INDEX.html
+ [8] J.E. Cremona: Online notes, available as item 26 at
+     http://www.warwick.ac.uk/staff/J.E.Cremona/papers
+ [9] J.E. Cremona, T.A. Fisher, C. O’Neill, D. Simon, M. Stoll: Explicit n-descent on elliptic
+     curves, I. Algebra, J. reine angew. Math. 615 (2008), 121–155; II. Geometry, J. reine angew.
+     Math. 632 (2009), 63–84; III. Algorithms, preprint (2011), arXiv:1107.3516v1 [math.NT].
+[10] B. Creutz, R.L. Miller: Second isogeny descents and the Birch and Swinnerton-Dyer conjec-
+     tural formula, preprint (2011), arXiv:1105.4018v1 [math.NT].
+[11] M. DeLong: A formula for the Selmer group of a rational three-isogeny, Acta Arith. 105
+     (2002), 119–131.
+[12] T. Dokchitser, V. Dokchitser: On the Birch-Swinnerton-Dyer quotients modulo squares, Ann.
+     Math. 172 (2010), 567–596.
+[13] T. Dokchitser, V. Dokchitser: Parity of ranks for elliptic curves with a cyclic isogeny, J.
+     Number Th. 128 (2008), 662–679.
+[14] N. Elkies, N. Rogers: Elliptic curves x3 + y 3 = k of high rank, in: Algorithmic number theory,
+     Springer Lect. Notes in Comp. Sci. 3076, pp. 184–193, 2004.
+[15] T.A. Fisher: On 5 and 7 descents for elliptic curves, Ph.D. thesis, University of Cambridge
+     (2000).
+                                       ISOGENY DESCENT                                             17
+
+
+[16] T.A. Fisher: Some examples of 5 and 7 descent for elliptic curves over Q, J. Eur. Math. Soc.
+     (JEMS) 3 (2001), 169–201.
+[17] E.V. Flynn, C. Grattoni: Descent via isogeny on elliptic curves with large rational torsion
+     subgroups, J. Symb. Comp. 43 (2008), 293–303.
+[18] E.V. Flynn, C. Grattoni: PARI programs, available at
+     http://people.maths.ox.ac.uk/flynn/genus2/flynngrattoni/ .
+[19] G. Frey: Der Rang der Lösungen von Y 2 = X 3 ± p3 über Q, Manuscr. Math. 48 (1984),
+     71–101.
+[20] V.A. Kolyvagin: Finiteness of E(Q) and X(E, Q) for a subclass of Weil curves (Russian),
+     Izv. Akad. Nauk SSSR Ser. Mat. 52 (1988), no. 3, 522–540, 670–671; translation in Math.
+     USSR-Izv. 32 (1989), no. 3, 523–541.
+[21] B. Mazur: Rational isogenies of prime degree (with an appendix by D. Goldfeld), Invent.
+     Math. 44 (1978), no. 2, 129–162,.
+[22] R.L. Miller: Proving the Birch and Swinnerton-Dyer conjecture for specific elliptic curves
+     of analytic rank zero and one, to appear in the LMS J. Comput. Math., arXiv:1010.2431v2
+     [math.NT].
+[23] J.S. Milne: Arithmetic duality theorems, Perspectives in Mathematics, vol. 1, Academic Press,
+     Orlando, Florida, 1986.
+[24] L.J. Mordell: On the rational solutions of the indeterminate equations of the 3rd and 4th
+     degrees, Proc. Camb. Phil. Soc. 21 (1922), 179–192.
+[25] J. Nekovář: Class number of quadratic fields and Shimura’s correspondence, Math. Ann. 287
+     (1990), 577–594.
+[26] J. Neukirch: Algebraische Zahlentheorie, Springer-Verlag, Berlin Heidelberg, 1994.
+[27] J. Quer: Corps quadratiques de 3-rang 6 et courbes elliptiques de rang 12, C. R. Acad. Sci.
+     Paris (I) 305 (1987), 215–218.
+[28] P. Satgé: Groupes de Selmer et corps cubiques, J. Number Th. 23 (1986), 294–317.
+[29] E.F. Schaefer: Class groups and Selmer groups, J. Number Th. 56 (1996), no. 1, 79–114.
+[30] E.F. Schaefer: Computing a Selmer group of a Jacobian using functions on the curve, Math.
+     Ann. 310 (1998), 447–471.
+[31] E.F. Schaefer, M. Stoll: How to do a p-descent on an elliptic curve, Trans. Amer. Math. Soc.
+     356 (2004), 1209–1231.
+[32] E.S. Selmer: The diophantine equation ax3 + by 3 + cz 3 = 0, Acta Math. (Stockh.) 85 (1951),
+     203–362.
+[33] E.S. Selmer: The diophantine equation ax3 + by 3 + cz 3 = 0. Completion of the tables, Acta
+     Math. (Stockh.) 92 (1954), 191–197.
+[34] J.H. Silverman: The arithmetic of elliptic curves, Springer Graduate Texts in Mathematics
+     106, Springer-Verlag, New York Berlin Heidelberg Tokyo, 1986.
+[35] J.H. Silverman: Advanced topics in the arithmetic of elliptic curves, Springer Graduate Texts
+     in Mathematics 151, Springer-Verlag, New York Berlin Heidelberg, 1994.
+[36] J. Top: Descent by 3-isogeny and 3-rank of quadratic fields, Advances in number theory
+     (Kingston, ON, 1991), 303–317, Oxford Sci. Publ., Oxford Univ. Press, New York, 1993.
+[37] J. Vélu: Isogénies entre courbes elliptiques, C. R. Acad. Sci. Paris, Série A 273 (1971), 238–
+     241.
+[38] A.J. Wiles: Modular elliptic curves and Fermat’s last theorem, Ann. of Math. (2) 2 (1995),
+     no. 3, 443–551.
+[39] J. Woo: Arithmetic of elliptic curves and surfaces: descents and quadratic sections, Ph.D.
+     thesis, Harvard University (2010).
+
+   Quid, Inc., 733 Front Street, C1A, San Francisco, CA 94111, USA
+   E-mail address: rmiller@quid.com
+
+   Mathematisches Institut, Universität Bayreuth, 95440 Bayreuth, Germany
+   E-mail address: Michael.Stoll@uni-bayreuth.de
+

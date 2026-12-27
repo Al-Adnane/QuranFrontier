@@ -1,0 +1,649 @@
+{
+ "schema_version": "N201042-DESCENT-1.0",
+ "curve": {
+  "E": "y^2+xy = x^3-x^2-3516x+81116",
+  "a": [
+   1,
+   -1,
+   0,
+   -3516,
+   81116
+  ],
+  "N": 201042,
+  "N_factorization": "2 * 3^4 * 17 * 73",
+  "rootno": -1,
+  "torsion": "Z/3 via (37,7)",
+  "rank": 3,
+  "E2_min": "y^2+xy = x^3-x^2-8871x-211267",
+  "E2_min_a": [
+   1,
+   -1,
+   0,
+   -8871,
+   -211267
+  ],
+  "E2_short": "y^2 = x^3-(141939/16)x-6831513/32",
+  "E2_torsion": "trivial",
+  "E2_rank": 3
+ },
+ "local_reduction_E_raw": {
+  "2": "[1, 6, [1, 0, 0, 0], 2]",
+  "3": "[4, 4, [1, 0, 0, 0], 3]",
+  "17": "[1, 7, [1, 0, 0, 0], 3]",
+  "73": "[1, 5, [1, 0, 0, 0], 1]"
+ },
+ "isogenies": {
+  "phi": "E -> E2, ker <(37,7)>, denominator x-37; verified: maps generators to E2, homomorphism on all tested pairs, phi(T)=O (pole at T)",
+  "phihat": "E2 -> E, ker = mu_3: kernel point Q=(-441/4, sqrt(c)), c=-575532=-2^2*3^3*73^2, c/(-3)=438^2, so Q over Q(sqrt(-3))=Q(zeta_3), NOT rational; E2 torsion trivial (consistent)",
+  "alpha": "E(Q) -> Q*/Q*^3, [Y]=[y-10x+363] (normalized model Y^2+21XY+51Y=X^3 via x=X+37, y=Y+10X+7; alpha(T)=1/51 by the limit Y/X^3 -> 1/a3'); homomorphism verified on all generator pairs and with T; alpha(phi_hat(R_i))=1 for all three E2(Q) gens"
+ },
+ "alpha_checks": {
+  "homomorphism": {
+   "P1P2": true,
+   "P1P3": true,
+   "P2P3": true,
+   "P1P2P3": true,
+   "P1T_alphaT_1_51": true
+  },
+  "kernel_phihat_image": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  },
+  "phi_homomorphism": {
+   "P1P2": true,
+   "P1P3": true,
+   "P2P3": true
+  },
+  "alpha_global_classes": {
+   "alpha_B1": {
+    "class_on_S": [
+     0,
+     1,
+     2,
+     0
+    ],
+    "unit_remainder": [
+     "1",
+     "1"
+    ],
+    "remainder_is_cube": true
+   },
+   "alpha_B2": {
+    "class_on_S": [
+     0,
+     2,
+     1,
+     0
+    ],
+    "unit_remainder": [
+     "1",
+     "1"
+    ],
+    "remainder_is_cube": true
+   },
+   "alpha_B3": {
+    "class_on_S": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "unit_remainder": [
+     "1",
+     "1"
+    ],
+    "remainder_is_cube": true
+   },
+   "alpha_T_1_51": {
+    "class_on_S": [
+     0,
+     2,
+     2,
+     0
+    ],
+    "unit_remainder": [
+     "1",
+     "1"
+    ],
+    "remainder_is_cube": true
+   }
+  }
+ },
+ "alpha_analysis": {
+  "extended_pair_tests": {
+   "B1+B1": true,
+   "B1+B2": true,
+   "B1+B3": true,
+   "B1+T": true,
+   "B1+(-B1)": true,
+   "B2+B1": true,
+   "B2+B2": true,
+   "B2+B3": true,
+   "B2+T": true,
+   "B2+(-B2)": true,
+   "B3+B1": true,
+   "B3+B2": true,
+   "B3+B3": true,
+   "B3+T": true,
+   "B3+(-B3)": true,
+   "T+B1": true,
+   "T+B2": true,
+   "T+B3": true,
+   "T+T": true,
+   "T+(-T)": true
+  },
+  "pair_test_failures": [],
+  "four_term_relation": {
+   "-s2_equals_B1-B2+B3-T": true,
+   "alpha_respects_relation": true
+  },
+  "alpha_image_classes_on_S": {
+   "B1": {
+    "value": "867",
+    "class_on_S": [
+     0,
+     1,
+     2,
+     0
+    ],
+    "remainder_is_cube": true
+   },
+   "B2": {
+    "value": "1224",
+    "class_on_S": [
+     0,
+     2,
+     1,
+     0
+    ],
+    "remainder_is_cube": true
+   },
+   "B3": {
+    "value": "1088",
+    "class_on_S": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "remainder_is_cube": true
+   },
+   "T": {
+    "value": "1/51",
+    "class_on_S": [
+     0,
+     2,
+     2,
+     0
+    ],
+    "remainder_is_cube": true
+   }
+  },
+  "alpha_image_dim": 2,
+  "dim_E_over_phihat_E2": 3,
+  "alpha_is_the_descent_map": false,
+  "conclusion": "alpha=[Y] is a homomorphism (all tests pass) with alpha(T)=[1/51] and ker alpha ⊇ phi_hat(E2(Q)), but its image spans only dim 2 while the exact quotient E(Q)/phi_hat(E2(Q)) has dim 3 and the true descent map delta MUST be injective on it (exactness of 0->ker phi_hat->E2->phi_hat->E). Hence ker alpha is strictly larger than phi_hat(E2(Q)) and alpha is NOT the descent map: the E5-style shortcut computes the wrong group for this curve. (For E5 the quotient was dim 1, which forced kernel exactness by dimensions; the methodology is not validated in general.)",
+  "correct_delta": "the true delta(P) is the mu_3-torsor class of the phi_hat-fiber phi_hat^{-1}(P): structurally identified here (the fiber is cut by the cubic N_P(x2)=f2(x2)-p_x*h2(x2)^2 in x2 alone, y2 linear), but the per-point eigen-coordinate class computation b=t^3 (and its p-adic version for local images) is NOT closed in this session. phi_hat-descent: NOT CLOSED."
+ },
+ "local_images_alpha": {
+  "2": {
+   "classes": [
+    [
+     0
+    ]
+   ],
+   "basis": [],
+   "dimension": 0,
+   "sampled_alpha_values": 45
+  },
+  "3": {
+   "classes": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "basis": [
+    [
+     1,
+     0
+    ]
+   ],
+   "dimension": 1,
+   "sampled_alpha_values": 76
+  },
+  "17": {
+   "classes": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "basis": [
+    [
+     1
+    ]
+   ],
+   "dimension": 1,
+   "sampled_alpha_values": 247
+  },
+  "73": {
+   "classes": [
+    [
+     0,
+     0
+    ]
+   ],
+   "basis": [],
+   "dimension": 0,
+   "sampled_alpha_values": 237
+  }
+ },
+ "local_images_caveat": "these are the local images of ALPHA (the E5-style function [Y]), NOT of the descent map delta (alpha != delta, see alpha_analysis)",
+ "alpha_box_INVALID_for_selmer": {
+  "local_spans": {
+   "2": 1,
+   "3": 3,
+   "17": 3,
+   "73": 1
+  },
+  "admissible_count": 9,
+  "selmer_basis": [
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ]
+  ],
+  "selmer_dim": 2,
+  "admissible": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    2,
+    0
+   ]
+  ]
+ },
+ "quotients": {
+  "E2_over_phiE": {
+   "decompositions_phiB": [
+    [
+     -1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     -2,
+     0
+    ]
+   ],
+   "matrix_M": [
+    [
+     -1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     -2
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "det": -3,
+   "invariant_factors": [
+    1,
+    1,
+    3
+   ],
+   "structure": [
+    "3"
+   ],
+   "dim_F3": 1
+  },
+  "E_over_phihatE2": {
+   "decompositions_phihatR": [
+    [
+     -2,
+     2,
+     1,
+     2
+    ],
+    [
+     -1,
+     1,
+     -1,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     2
+    ]
+   ],
+   "matrix_Mhat_mod3_rows_B1B2B3T": [
+    [
+     -2,
+     -1,
+     1
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     1,
+     -1,
+     1
+    ],
+    [
+     2,
+     1,
+     2
+    ]
+   ],
+   "rank_mod3": 1,
+   "dim_F3": 3,
+   "structure": "(Z/3)^3 (quotient of E(Q)/3E(Q)=(Z/3)^4 since 3=phihat*phi)"
+  }
+ },
+ "dim_E_over_3E": 4,
+ "dim_E_over_3E_note": "rank 3 + dim E(Q)[3] = 1 (PARI ellrank/elltors, machine_bounded); E(Q) = Z^3 x Z/3 -> E/3E = (Z/3)^4",
+ "selmer_ratio_E5_formula_ON_ALPHA_INVALID": {
+  "local": {
+   "2": {
+    "h": 1,
+    "d_alpha": 0,
+    "d_phi_img": 1,
+    "c_v_exp": 0
+   },
+   "3": {
+    "h": 2,
+    "d_alpha": 1,
+    "d_phi_img": 1,
+    "c_v_exp": 0
+   },
+   "17": {
+    "h": 1,
+    "d_alpha": 1,
+    "d_phi_img": 0,
+    "c_v_exp": -1
+   },
+   "73": {
+    "h": 2,
+    "d_alpha": 0,
+    "d_phi_img": 2,
+    "c_v_exp": 1
+   }
+  },
+  "exp_sum_after_inf": -1,
+  "torsion_ratio_exp": 1,
+  "sel_phi_minus_sel_phihat_dim": 0,
+  "alpha_box_dim": 2,
+  "would_be_sel_phi": 2,
+  "invalidity": "applied to the ALPHA box, not to Sel^{phi_hat} (alpha != delta); with the rigorous lower bound dim Sel^{phi_hat} >= 3 it would force a cokernel of dim 2 - 3 = -1 < 0, an outright contradiction that confirms the alpha-box is not the Selmer group"
+ },
+ "dim_sel_phihat_lower_bound": 3,
+ "dim_sel_phi_lower_bound": 1,
+ "alpha_box_dim_invalid": 2,
+ "dim_sel3": 4,
+ "exact_sequences": {
+  "phi_hat": "0 -> E(Q)/phi_hat(E2(Q)) [(Z/3)^3, VERIFIED lattice] -> Sel^{phi_hat} -> Sha-correction -> 0: delta injective on the quotient gives dim Sel^{phi_hat} >= 3 (rigorous); no upper bound established this session",
+  "phi": "0 -> E2(Q)/phi(E(Q)) [Z/3, VERIFIED lattice] -> Sel^{phi} -> Sha-correction -> 0: dim Sel^{phi} >= 1 (rigorous)"
+ },
+ "good_prime_local_conditions": {
+  "bound": 300,
+  "primes_p_eq_1_mod_3_checked": 27,
+  "all_automatic": true,
+  "detail": {
+   "7": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 5
+   },
+   "13": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 11
+   },
+   "19": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 15
+   },
+   "31": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 20
+   },
+   "37": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 24
+   },
+   "43": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 29
+   },
+   "61": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 41
+   },
+   "67": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 41
+   },
+   "79": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 57
+   },
+   "97": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 70
+   },
+   "103": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 76
+   },
+   "109": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 70
+   },
+   "127": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 87
+   },
+   "139": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 90
+   },
+   "151": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 106
+   },
+   "157": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 103
+   },
+   "163": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 113
+   },
+   "181": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 112
+   },
+   "193": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 135
+   },
+   "199": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 124
+   },
+   "211": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 140
+   },
+   "223": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 156
+   },
+   "229": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 148
+   },
+   "241": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 153
+   },
+   "271": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 197
+   },
+   "277": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 181
+   },
+   "283": {
+    "dim_unit_span": 1,
+    "automatic": true,
+    "y_values_sampled": 195
+   }
+  },
+  "note": "for good p = 1 mod 3 <= bound, the y-values of E(F_p) points generate the unit-class coordinate Z/3 of Q_p*/Q_p*^3, so the local condition at p is automatic for every class supported on {2,3,17,73}; for p = 2 mod 3 it is automatic (units are cubes); p > bound: open caveat (see notes)"
+ },
+ "sha3_implication": {
+  "closed": false,
+  "statement": "The phi_hat-descent is NOT closed for N=201042: the E5-style shortcut map alpha=[Y] is a homomorphism but is NOT the descent map (its kernel is strictly larger than phi_hat(E2(Q)): image dim 2 vs required 3). The true delta requires the mu_3-torsor class of the phi_hat-fiber cubics (structurally identified, per-point computation not closed this session). Rigorous content: dim E(Q)/3E(Q)=4, E2(Q)/phi(E(Q))=Z/3, E(Q)/phi_hat(E2(Q))=(Z/3)^3, hence dim Sel^{phi_hat} >= 3 and dim Sel^{phi} >= 1. NO Sha[3] conclusion: separating Sha[3]=0 from (Z/3)^2 would need the Cassels-Tate pairing (absent in PARI 2.19.1, 03_phihat_descent.md); finiteness of Sha[3] at rank 3 is unknown (Kolyvagin covers rank<=1); parity/square theorems give dim mod 2 only, conditionally on finiteness.",
+  "no_sha_claim": true,
+  "no_#sha_normalization": "real-period/regulator normalization unresolved (agent 5 flag); NO #Sha cardinality asserted",
+  "e5_methodology_flag": "the E5 script's alpha=[y] IS a homomorphism (re-verified: alpha(P1+P2)=[49]=alpha(P1)alpha(P2) with the correct negation formula) and for E5 its kernel is forced exact by the dim-1 coincidence dim Sel = dim E/phi_hat(E2) = 1; E5's recorded numbers are not undermined, but the methodology is not validated in general (this curve exposes the gap)."
+ },
+ "grade": "machine_bounded",
+ "bsd_status": "OPEN",
+ "params": {
+  "N_pad": 10,
+  "maxa_rule": "maxa = {2:15, 3:26}.get(p, min(p*p-1, 120))  (E5 script's rule)",
+  "support": [
+   2,
+   3,
+   17,
+   73
+  ],
+  "decomp_range": 14,
+  "good_bound": 300
+ },
+ "library_versions": {
+  "python": "3.14.8",
+  "pari": "[2, 19, 1]",
+  "pari_invocation": "/opt/homebrew/bin/gp, default(parisizemax,1000000000), timeout 300/call"
+ },
+ "script": "research/cqrf/problems/millennium/tooling/sha3_n201042_descent.py",
+ "script_sha256": "3384fd9654c5c0b3cd69c82d1442dfd52eb41bdc6f3e1002e2d52bc1174afa0e",
+ "exit_code": 0,
+ "wall_seconds": 133.3
+}

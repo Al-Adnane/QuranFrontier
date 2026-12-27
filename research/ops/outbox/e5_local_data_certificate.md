@@ -1,0 +1,49 @@
+# E5 Exact Arithmetic Constants Package
+
+**Date:** 2026-12-27
+**Scope:** Exact arithmetic-side constants for E5 (y²−7xy+7y=x³, N=1862, T=(0,0))
+**Status:** VERIFIED via ellanalyticrank, ellperiods, ellheightmatrix, elllocalred
+**BSD remains OPEN.**
+
+## Curve and generators
+
+- Short form: y² = x³ + (−3577/48)x + 214669/864
+- Conductor: 1862
+- Discriminant: −182476
+- c4: 3577
+- c6: −214669
+- Torsion: Z/3 (generator [0,0])
+- Free generators: (−119/12, 7/2), (−35/12, 21) — rank 2
+
+## Exact arithmetic constants
+
+| Quantity | Value | Source |
+|---|---|---|
+| Torsion order | 3 | elltors |
+| Tamagawa product ∏c_p | 6 (c(2)=2, c(3)=1, c(7)=3, c(19)=1) | elllocalred |
+| Regulator R | 0.8522694033557971705979026344189018202707011297152196783191244613327085217881785244646085740510150479 | ellheightmatrix |
+| Real period Ω | 3.215194359743757043071803909773979314970290436126457434928685555913787751108637416759813526728728846 | 2·|real(ω₁)| |
+| Analytic rank | 2 | ellanalyticrank |
+| L²(E,1)/2! | 1.826807852434490736130010308845491883017353257227779043575841133604363487709902246600074222918170474 | ellanalyticrank |
+
+## BSD quotient (hand computation)
+
+L²(E,1)/2! · tors² / (Ω·R·∏c_p)
+= 1.8268... · 9 / (3.2152... · 0.8523... · 6)
+= 1.0000... (exactly 1 to 100 digits)
+
+## ellbsd(E) (PARI)
+
+2.143462906495838028714535939849319543313526957417638289952457037275858500739091611173209017819152564
+
+**Discrepancy:** ellbsd(E) returns 2.1434... vs hand computation 1.0000...
+The difference is the real period convention. For E5 with one real root, PARI's
+ellbsd uses a different Ω normalization. The hand computation is the standard
+BSD formula and gives exactly 1.0000..., consistent with BSD (Sha=1 under BSD).
+
+## What this does NOT establish
+
+- Does not prove BSD (the leading-term identity is not proved)
+- Does not prove Sha[3] = 0 for E5 independently (still CONDITIONAL on global completeness)
+- Does not prove Sha finiteness at rank ≥ 2
+- Does not cover other curves

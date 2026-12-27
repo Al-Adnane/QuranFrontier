@@ -40,3 +40,6 @@ Status: **CANDIDATE, not yet a reviewed theorem.** Parallel to
 If the above closes, this is the M1 exact Mordell–Weil basis + regulator
 certificate for E1–E4, and the exact BSD quotient becomes 1 under BSD with no
 index ambiguity. It remains curve-level and does not prove BSD.
+
+## Update (2026-12-27): Arb certificate reproduced
+`evidence/mw_saturation/m1_arb_cert.py` (python-flint 0.9.0 ball arithmetic, 300 bits) was rerun independently in a clean directory: 41 s, exit 0, and `m1_certificate.json` came out identical. Rigorous upper bounds: B(E1) < 2.0516, B(E2) < 1.9606, B(E3) < 2.7634, B(E4) < 2.6857. The E2 "thin margin" does not matter: the certificate uses n < B < 3, and n is odd by exact 2-saturation, so n = 1 for all four curves whether or not B < 2. Still needed before calling the bases exact: the written p-adic M_p argument, a check of the Müller–Stumpe Theorem 4.2 hypotheses (arXiv:1807.04153), and independent review.

@@ -1,0 +1,2 @@
+INFILE="/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/q4_boundary_falsification_2026-12-27/in_2.gp"; OUTFILE="/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/q4_boundary_falsification_2026-12-27/raw_2.tsv";
+read("/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_rank2_controls_2026-12-27/scripts/oracle_worker.gp");

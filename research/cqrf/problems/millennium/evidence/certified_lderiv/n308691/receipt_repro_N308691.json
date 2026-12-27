@@ -1,0 +1,118 @@
+{
+  "task": "certification of raw L'''(E,1) != 0, conductor N=308691, profile repro",
+  "gate": "H1-method certified Arb ball (rigorous rgamma cover) + G4-style reproduction",
+  "curve": "y^2 + y = x^3 + 306x + 2135",
+  "a_invariants": [
+    0,
+    0,
+    1,
+    306,
+    2135
+  ],
+  "conductor": 308691,
+  "conductor_factorization_pari": "[3, 4; 37, 1; 103, 1]",
+  "bad_primes": [
+    3,
+    37,
+    103
+  ],
+  "root_number_pari": -1,
+  "model_note": "the sprint prompt's equation 'y^2+xy+y = x^3+306x+2135' conflicts with its a-invariants [0,0,1,306,2135]; PARI gives conductor 308691 for the a-invariant model (used here) and 3765173059 for [1,0,1,306,2135]",
+  "profile": "repro",
+  "profile_label": "G4-style reproduction (r=0.25, R=0.9, 320 nodes, 320 bits, tail 1e-72)",
+  "script": "research/cqrf/problems/millennium/tooling/certify_n308691.py",
+  "script_sha256": "49697ef0a8d13a21caeb669fa192908cc1413dbf4a57965fee714077189f2ae9",
+  "exit_code": 0,
+  "exit_code_note": "receipt written on the success path; process exits 0 after writing; a failure path writes outcome REPRO_FAIL with the traceback and exits 1",
+  "library_versions": {
+    "python": "3.14.8",
+    "python_flint": "0.9.0",
+    "pari": "[2, 19, 1]"
+  },
+  "parameters_fixed_before_run": {
+    "r": "0.25",
+    "R": "0.9",
+    "N_nodes": 320,
+    "prec_bits": 320,
+    "tail_target_exp": 72,
+    "M_forced_by_rule": 15990,
+    "gamma_grid_cell": "0.02",
+    "gamma_box": "[0.05,1.95] x [-0.95,0.95] (closed box containing the disk |z-1|<=0.95)",
+    "gamma_bound_method": "rigorous Arb enclosure of |1/Gamma| (acb.rgamma; 1/Gamma is entire) on each grid cell of the box, cell size 0.02; sup|1/Gamma| = union of cell upper endpoints; m_G = N^{0.025} (2pi)^{-1.95} / sup|1/Gamma|; no float factor, no 0.99 factor, no float fallback; non-finite cells quartered (depth 8, count recorded)",
+    "M_R_method": "M_R = (sum_n |a_n| sup_sigma[(cn)^-sigma Gamma(sigma,cn) + (cn)^(sigma-2) Gamma(2-sigma,cn)] + T_Lambda) / m_G",
+    "M_rule": "smallest M with (8/c) e^{-c(M+1)} / (1-e^{-c}) / m_G < 10^-tail_target_exp; identical M for both profiles (same box, same N, same tail target)"
+  },
+  "convention": "raw L'''(E,1) (not divided by 3!); PARI lfun(L,1,3) is the raw third derivative",
+  "coefficient_checks": {
+    "n_checked": 15990,
+    "a_p_source": "OWN point counts for every prime p <= M, good AND bad (G4 caveat removed)",
+    "mismatches_vs_pari_ellan": 0,
+    "d_n_sqrt_n_violations": 0,
+    "hasse_violations_good_and_bad_primes": 0,
+    "bad_prime_a_p_own": {
+      "3": 0,
+      "37": 1,
+      "103": 1
+    },
+    "bad_prime_a_p_pari_ellan": {
+      "3": 0,
+      "37": 1,
+      "103": 1
+    },
+    "a_2_own": 0
+  },
+  "G1_afe_vs_pari_lfun": [
+    {
+      "s": "lfun_s1",
+      "afe_ball_real": "[0.0723324051637941041042363436785252599920523505956966558012776146912785631585 +/- 9.47e-77]",
+      "afe_ball_imag": "[0.510157185931134847477714004213941322752336901626705894138729426069676500250 +/- 2.14e-76]",
+      "pari_real": "[0.072332405163794104104236343678525259992052350595696655801277614691278563158480697863968944268673 +/- 1.74e-97]",
+      "pari_imag": "[0.51015718593113484747771400421394132275233690162670589413872942606967650025013812700407875354784 +/- 1.52e-96]",
+      "ball_contains_pari": true,
+      "abs_diff_upper": "[1.0661578827771732716349505713077978350845483616505693497632941135513304898673399265551001458924e-76 +/- 3.67e-171]"
+    },
+    {
+      "s": "lfun_s2",
+      "afe_ball_real": "[-34.77131556544704706856301557395124745914147909488368336214769271550065727714 +/- 3.56e-75]",
+      "afe_ball_imag": "[-7.88807463465725840253294734050187227017413312199870870597947368611673904076 +/- 4.48e-75]",
+      "pari_real": "[-34.771315565447047068563015573951247459141479094883683362147692715500657277138651517382741205529 +/- 1.34e-94]",
+      "pari_imag": "[-7.8880746346572584025329473405018722701741331219987087059794736861167390407577309626866932100551 +/- 3.60e-95]",
+      "ball_contains_pari": true,
+      "abs_diff_upper": "[3.1212069982291410162701447058019037902712858980548550799454475025262896215413666028044450179569e-75 +/- 2.14e-170]"
+    }
+  ],
+  "G1_pass": true,
+  "M_R_box_bound": "[331369987984.32047719723484705034491541513469062188007954055578170229680118171010285503 +/- 3.76e-75]",
+  "aliasing_q": "[9.62054675280609636927391681514525565664168936494087297707137121907424518465276583940e-179 +/- 5.70e-263]",
+  "aliasing_bound": "[2.62383577109460867327362135680315848870246918346443521825656734423047439563084873662e-166 +/- 2.38e-250]",
+  "aliasing_formula": "6 * M_R * R^-3 * q/(1-q), q=(r/R)^N_nodes",
+  "tail_T_L_upper": "[9.9034362176029569240801083756101165989583293549022588029805584942071022188996074771177571697036e-73 +/- 2.42e-168]",
+  "gamma_bound": {
+    "sup_abs_inv_gamma": "[2.0677624995476501923680351322172569884780043832635840448236382544503285629901103353190176153822 +/- 4.49e-95]",
+    "inf_abs_gamma_lower": "[0.48361453514064741087958310972580317366580412977588286041699423807662077529078138168258355942732 +/- 3.03e-96]",
+    "cells": 9025,
+    "quarterings": 0,
+    "m_G_lower": "[0.018419875950454942153423345788428789869599953685191159967928845694637478579749122911412 +/- 5.47e-88]",
+    "float_factor_used": false
+  },
+  "ball": {
+    "real_part_lower": "[86.221300699853478651102267498693374017641817306040512790643417257220102725015526150191150932248 +/- 4.39e-94]",
+    "real_part_upper": "[86.221300699853478651102267498693374017641817306040512790643417257220102725346911053580645673610 +/- 2.39e-94]",
+    "midpoint": "[86.221300699853478651102267498693374017641817306040512790643417257220102725181218601885898302929 +/- 3.39e-94]",
+    "radius": "[1.6569245169474737068089977658927737253023756945577411291395509057544120940001696660207904555448e-73 +/- 1.70e-168]",
+    "as_ball": "[86.221300699853478651102267498693374017641817306040512790643417257220102725 +/- 3.47e-73]",
+    "imag_part": "[+/- 1.66e-73]"
+  },
+  "ball_excludes_zero": true,
+  "pari_cross_check": {
+    "lfun_1_3": "[86.221300699853478651102267498693374017641817306040512790643417257220102725181218594388386357577 +/- 4.95e-94]",
+    "ball_contains_pari": true,
+    "pari_raw": "86.2213006998534786511022674986933740176418173060405127906434172572201027251812185943883863575765060837292775414625105533"
+  },
+  "outcome": "REPRO_PASS_PENDING_REPRO",
+  "grading": "machine_bounded (Arb ball arithmetic; PARI cross-checks; not Lean-verified)",
+  "BSD_OPEN": true,
+  "no_sha_claim": "no #Sha, no order-formula, no BSD claim is made by this receipt",
+  "chain_note": "w=-1 odd => analytic order odd; certified L'''(1)!=0 => order <= 3 => {1,3}; algebraic rank 3 (machine-bounded ellrank) + Gross-Zagier-Kolyvagin excludes 1 => analytic rank 3 = algebraic rank. Steps after this receipt are the owner's.",
+  "wall_seconds": 3615.8
+}

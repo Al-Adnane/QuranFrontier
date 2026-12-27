@@ -1,0 +1,2 @@
+INFILE="/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_rank2_controls_part2_2026-12-27/work/oracle/in_1_4.gp"; OUTFILE="/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_rank2_controls_part2_2026-12-27/work/oracle/raw_1_4.tsv";
+read("/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_rank2_controls_part2_2026-12-27/scripts/oracle_worker.gp");

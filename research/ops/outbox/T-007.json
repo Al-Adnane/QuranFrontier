@@ -1,0 +1,161 @@
+{
+  "task_id": "T-007",
+  "title": "Independent rerun of the three named 3-isogeny descents",
+  "completed_at_utc": "2026-12-27T07:44:15Z",
+  "repo_root": "/Users/mac/Desktop/QuranFrontier",
+  "environment": {
+    "python": "Python 3.14.8 at /opt/homebrew/bin/python3.14",
+    "pari_gp": "GP/PARI CALCULATOR 2.19.1 (arm64 darwin, GMP-6.3.0) at /opt/homebrew/bin/gp",
+    "script": "research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py (read, not modified)"
+  },
+  "method": {
+    "description": "Ran the exact commands from the task, from the repo root, without --write (so the script performs no evidence writes). Captured stdout, stderr, and exit codes to log files inside research/ops/outbox/. Parsed the fresh stdout JSON summary and per-prime lines, then compared field-by-field against the stored evidence JSONs.",
+    "runs_executed_in_parallel": true,
+    "raw_logs": [
+      "research/ops/outbox/T-007_1862a1_E5.stdout.log",
+      "research/ops/outbox/T-007_1862a1_E5.stderr.log",
+      "research/ops/outbox/T-007_1862a1_E5.exitcode",
+      "research/ops/outbox/T-007_201042o1.stdout.log",
+      "research/ops/outbox/T-007_201042o1.stderr.log",
+      "research/ops/outbox/T-007_201042o1.exitcode",
+      "research/ops/outbox/T-007_308691b1.stdout.log",
+      "research/ops/outbox/T-007_308691b1.stderr.log",
+      "research/ops/outbox/T-007_308691b1.exitcode"
+    ]
+  },
+  "curves": [
+    {
+      "label": "1862a1_E5",
+      "command": "python3.14 research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py 1862a1_E5",
+      "exit_code": 0,
+      "stderr_empty": true,
+      "error_or_timeout": null,
+      "fresh_stdout": {
+        "S": [2, 3, 7, 19],
+        "rank": 2,
+        "dim_sel_phi": 2,
+        "dim_sel_phihat": 1,
+        "r_plus_1": 3,
+        "excess": 0,
+        "all_local_spans_meet_formula": true,
+        "cassels_ratio_exp": 1,
+        "ratio_from_local_dims": 1,
+        "conclusion": "Sha(E)[3]=0 and Sha(E')[3]=0",
+        "local": {
+          "2": {"c_E": 2, "c_Ep": 2, "dim_alpha_formula": 0, "sampled_span_size": 1, "span_meets_formula": true, "global_generator_classes_in_image": true},
+          "3": {"c_E": 1, "c_Ep": 1, "dim_alpha_formula": 1, "sampled_span_size": 3, "span_meets_formula": true, "global_generator_classes_in_image": true},
+          "7": {"c_E": 3, "c_Ep": 3, "dim_alpha_formula": 1, "sampled_span_size": 3, "span_meets_formula": true, "global_generator_classes_in_image": true},
+          "19": {"c_E": 1, "c_Ep": 3, "dim_alpha_formula": 0, "sampled_span_size": 1, "span_meets_formula": true, "global_generator_classes_in_image": true}
+        }
+      },
+      "local_cassels_exp": {
+        "value": 0,
+        "source": "derived, not directly observed",
+        "derivation": "local_cassels_exp = cassels_ratio_exp - 1 per line 310 of sha3_isogeny_descent.py; fresh cassels_ratio_exp = 1, so 1 - 1 = 0. The script's stdout summary does not print local_cassels_exp (it is only in the full result dict written with --write, which was not used)."
+      },
+      "stored_evidence_file": "research/cqrf/problems/millennium/evidence/sha3_isogeny_descent_1862a1_E5.json",
+      "comparison": {
+        "matches_stored": true,
+        "fields_compared": ["S", "rank", "dim_sel_phi", "dim_sel_phihat", "r_plus_1", "excess", "all_local_spans_meet_formula", "cassels_ratio_exp", "ratio_from_local_dims", "conclusion", "local.2.{c_E,c_Ep,dim_alpha_formula,sampled_span_size,span_meets_formula,global_generator_classes_in_image}", "local.3.{same}", "local.7.{same}", "local.19.{same}"],
+        "mismatches": [],
+        "stored_file_lacks_local_cassels_exp": true,
+        "notes": "Every field emitted by fresh stdout matches the stored JSON exactly, including all per-prime local rows. Stored fields not emitted by stdout (e.g. sampled_points, image_classes, generators_input_model, torsion, conductors, digest) could not be compared against this run; no claim is made about them."
+      }
+    },
+    {
+      "label": "201042o1",
+      "command": "python3.14 research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py 201042o1",
+      "exit_code": 0,
+      "stderr_empty": true,
+      "error_or_timeout": null,
+      "fresh_stdout": {
+        "S": [2, 3, 17, 73],
+        "rank": 3,
+        "dim_sel_phi": 2,
+        "dim_sel_phihat": 2,
+        "r_plus_1": 4,
+        "excess": 0,
+        "all_local_spans_meet_formula": true,
+        "cassels_ratio_exp": 0,
+        "ratio_from_local_dims": 0,
+        "conclusion": "Sha(E)[3]=0 and Sha(E')[3]=0",
+        "local": {
+          "2": {"c_E": 2, "c_Ep": 2, "dim_alpha_formula": 0, "sampled_span_size": 1, "span_meets_formula": true, "global_generator_classes_in_image": true},
+          "3": {"c_E": 3, "c_Ep": 3, "dim_alpha_formula": 1, "sampled_span_size": 3, "span_meets_formula": true, "global_generator_classes_in_image": true},
+          "17": {"c_E": 3, "c_Ep": 1, "dim_alpha_formula": 1, "sampled_span_size": 3, "span_meets_formula": true, "global_generator_classes_in_image": true},
+          "73": {"c_E": 1, "c_Ep": 3, "dim_alpha_formula": 0, "sampled_span_size": 1, "span_meets_formula": true, "global_generator_classes_in_image": true}
+        }
+      },
+      "local_cassels_exp": {
+        "value": -1,
+        "source": "derived, not directly observed",
+        "derivation": "local_cassels_exp = cassels_ratio_exp - 1 per line 310 of sha3_isogeny_descent.py; fresh cassels_ratio_exp = 0, so 0 - 1 = -1. Not printed by the stdout summary; stored JSON also lacks the field."
+      },
+      "stored_evidence_file": "research/cqrf/problems/millennium/evidence/sha3_isogeny_descent_201042o1.json",
+      "comparison": {
+        "matches_stored": true,
+        "fields_compared": ["S", "rank", "dim_sel_phi", "dim_sel_phihat", "r_plus_1", "excess", "all_local_spans_meet_formula", "cassels_ratio_exp", "ratio_from_local_dims", "conclusion", "local.2.{c_E,c_Ep,dim_alpha_formula,sampled_span_size,span_meets_formula,global_generator_classes_in_image}", "local.3.{same}", "local.17.{same}", "local.73.{same}"],
+        "mismatches": [],
+        "stored_file_lacks_local_cassels_exp": true,
+        "notes": "Every field emitted by fresh stdout matches the stored JSON exactly, including all per-prime local rows. Stored fields not emitted by stdout (e.g. sampled_points, image_classes, generators_input_model, torsion, conductors, digest) could not be compared against this run; no claim is made about them."
+      }
+    },
+    {
+      "label": "308691b1",
+      "command": "python3.14 research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py 308691b1",
+      "exit_code": 0,
+      "stderr_empty": true,
+      "error_or_timeout": null,
+      "fresh_stdout": {
+        "S": [3, 37, 103],
+        "rank": 3,
+        "dim_sel_phi": 2,
+        "dim_sel_phihat": 2,
+        "r_plus_1": 4,
+        "excess": 0,
+        "all_local_spans_meet_formula": true,
+        "cassels_ratio_exp": 0,
+        "ratio_from_local_dims": 0,
+        "conclusion": "Sha(E)[3]=0 and Sha(E')[3]=0",
+        "local": {
+          "3": {"c_E": 3, "c_Ep": 3, "dim_alpha_formula": 1, "sampled_span_size": 3, "span_meets_formula": true, "global_generator_classes_in_image": true},
+          "37": {"c_E": 3, "c_Ep": 1, "dim_alpha_formula": 2, "sampled_span_size": 9, "span_meets_formula": true, "global_generator_classes_in_image": true},
+          "103": {"c_E": 1, "c_Ep": 3, "dim_alpha_formula": 0, "sampled_span_size": 1, "span_meets_formula": true, "global_generator_classes_in_image": true}
+        }
+      },
+      "local_cassels_exp": {
+        "value": -1,
+        "source": "derived, not directly observed",
+        "derivation": "local_cassels_exp = cassels_ratio_exp - 1 per line 310 of sha3_isogeny_descent.py; fresh cassels_ratio_exp = 0, so 0 - 1 = -1. Not printed by the stdout summary; stored JSON also lacks the field."
+      },
+      "stored_evidence_file": "research/cqrf/problems/millennium/evidence/sha3_isogeny_descent_308691b1.json",
+      "comparison": {
+        "matches_stored": true,
+        "fields_compared": ["S", "rank", "dim_sel_phi", "dim_sel_phihat", "r_plus_1", "excess", "all_local_spans_meet_formula", "cassels_ratio_exp", "ratio_from_local_dims", "conclusion", "local.3.{c_E,c_Ep,dim_alpha_formula,sampled_span_size,span_meets_formula,global_generator_classes_in_image}", "local.37.{same}", "local.103.{same}"],
+        "mismatches": [],
+        "stored_file_lacks_local_cassels_exp": true,
+        "notes": "Every field emitted by fresh stdout matches the stored JSON exactly, including all per-prime local rows. Stored fields not emitted by stdout (e.g. sampled_points, image_classes, generators_input_model, torsion, conductors, digest) could not be compared against this run; no claim is made about them."
+      }
+    }
+  ],
+  "summary": {
+    "all_three_reruns_succeeded": true,
+    "all_exit_codes_zero": true,
+    "any_error_or_timeout": false,
+    "any_discrepancy_vs_stored": false,
+    "fresh_results": {
+      "1862a1_E5": {"rank": 2, "dim_sel_phi": 2, "dim_sel_phihat": 1, "r_plus_1": 3, "excess": 0, "local_cassels_exp_derived": 0, "conclusion": "Sha(E)[3]=0 and Sha(E')[3]=0"},
+      "201042o1": {"rank": 3, "dim_sel_phi": 2, "dim_sel_phihat": 2, "r_plus_1": 4, "excess": 0, "local_cassels_exp_derived": -1, "conclusion": "Sha(E)[3]=0 and Sha(E')[3]=0"},
+      "308691b1": {"rank": 3, "dim_sel_phi": 2, "dim_sel_phihat": 2, "r_plus_1": 4, "excess": 0, "local_cassels_exp_derived": -1, "conclusion": "Sha(E)[3]=0 and Sha(E')[3]=0"}
+    }
+  },
+  "caveats_and_uncertainty": [
+    "local_cassels_exp is NOT emitted by the script's stdout summary (main() prints only a subset of the result dict). The values reported here (0, -1, -1) are derived from the freshly observed cassels_ratio_exp via the script's own line-310 formula local_cassels_exp = ratio_exp - 1; they were not directly observed in stdout, and no --write run was performed to observe the full dict.",
+    "All three stored evidence JSONs lack the local_cassels_exp field, as the task anticipated; there is therefore no stored value to compare it against.",
+    "Comparison covers only fields present in fresh stdout. Stored-only fields (sampled_points, image_classes, selmer_phihat_basis_exponents_over_S, generators_input_model, tate_model_E, isogenous_Ep, conductors, minimal_scaling_u, disc_signs, torsion, rank_Ep_bounds, digest, caveats, schema_version) were not re-verified by this rerun.",
+    "The digest in each stored JSON was not recomputed or checked; a fresh digest would require the full result dict (--write path or import), which was not exercised.",
+    "This rerun reproduces the script's machine-bounded computation (PARI/GP 2.19.1 p-adics at O(p^24), rank from ellrank 2-descent, local sizes via Schaefer's lemma as implemented). It confirms reproducibility of the stored numbers, not an independent proof of the underlying mathematics; the script's own caveats (BSD open, nothing here proves Sha finite or #Sha = 1) still apply.",
+    "Wall-clock durations were not recorded; no timing claims are made. No run hit the script's internal 900 s per-GP-call timeout.",
+    "Write scope respected: only files under research/ops/outbox/ were created (this JSON plus the nine raw log/exitcode files). The runs used no --write flag, and git status confirms the three evidence JSONs and the descent script are unmodified. The working tree contains many pre-existing modifications from other work; none were made by this task."
+  ]
+}

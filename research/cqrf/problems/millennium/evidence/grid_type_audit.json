@@ -1,0 +1,284 @@
+{
+ "schemaVersion": "BSD-GRID-1.0",
+ "gridGeneratedAt": "2026-12-27T05:38:10.449499+00:00",
+ "gridDigest": "c10011f5f383f5622c2b21402f8193c2d6126f59b65fa0ebf0b128cc029c0b43",
+ "totalCells": 55,
+ "statusCounts": {
+  "PROVED": 30,
+  "OPEN": 3,
+  "CONDITIONAL": 6,
+  "DERIVED": 4,
+  "UNMODELED": 8,
+  "NUMERICAL": 4
+ },
+ "provedCellsTotal": 30,
+ "flaggedCount": 26,
+ "notFlaggedCount": 4,
+ "flaggedCells": [
+  {
+   "id": "curve(-16,1).rank",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "rank E(Q)",
+   "claim": "rank E(Q) = 3 for y^2 = x^3 + (-16)x + (1), N=65428.",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellrank(E,4)=[3,3,0,L]: r1=r2=3, three independent points from ellrank(E,4)=[3,3,0,L], torsion 1",
+   "note": "no BSD assumption; relies on PARI's ellrank implementation (not an independent Lean/second-descent cross-check)",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-16,1).selmer2",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "dim_F2 Sel_2(E)",
+   "claim": "dim_F2 Sel_2 = 3 and Sha(E)[2] = 0 for N=65428.",
+   "provenance": "machine_bounded",
+   "source": "ellrank unconditional quantities: C (2-Selmer rank)=3, T (2-torsion rank)=0, s=rank Sha[2]/2Sha[4]=0; r2=C-T-s=3; R=3; S=C-T-R=0",
+   "note": "0 -> E(Q)/2E(Q) -> Sel_2 -> Sha[2] -> 0; machine-bounded, PARI 2-descent",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-16,1).root_number",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "root number W(E) = epsilon(E)",
+   "claim": "W(E) = -1 for y^2 = x^3 + (-16)x + (1), N=65428.",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellrootno(E) = -1 for y^2 = x^3 + (-16)x + (1) (gp script in scratchpad, 2026-12-27)",
+   "note": "PARI computation, not a derivation: the sign is taken from PARI's ellrootno implementation, not from a local-root-number calculation done here. Feeds curve(-16,1).analytic_rank (odd order).",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-16,1).analytic_rank",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "ord_{s=1} L(E,s)",
+   "claim": "ord_(s=1) L(E,s) = 3 for N=65428: L'''(E,1) != 0 certified; root number -1 (cell curve(-16,1).root_number) gives odd order; algebraic rank 3 (cell .rank) with Gross-Zagier-Kolyvagin excludes order 1.",
+   "provenance": "machine_bounded",
+   "source": "Certified L'''(E,1) != 0: research/cqrf/problems/millennium/evidence/certified_lderiv/receipt_curve*.json (G1-G3, builder) and evidence/certified_lderiv/g4/receipt_curve*.json (G4, independent reproduction, G4_CONFIRMED). Root number -1 from cell curve(-16,1).root_number (PARI ellrootno). GZK: Gross-Zagier + Kolyvagin (order 1 implies algebraic rank 1).",
+   "note": "Arb ball for raw L'''(E,1) excludes zero (radius ~1e-64 and ~1e-73, overlapping). Caveats: the tail bound is a hand derivation (checked by hand and numerically, not machine-proved); |a_n| <= d(n)sqrt(n) checked for n <= M (~7k-15k) and rests on Hecke/Deligne beyond; bad-prime a_p come from PARI; root number from PARI; the builder changed its radius after a smoke run (disclosed); one |Gamma| lower bound uses a 0.99 factor on float endpoints. Not Lean. This is nonvanishing of the third derivative; it does not give the BSD order formula or Sha. See curve(-16,1).rank_equality for the owner-approved CERTIFIED_NONVANISHING record and the six attached caveats.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-16,1).rank_equality",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "analytic rank = algebraic rank = 3 (CERTIFIED_NONVANISHING)",
+   "claim": "CERTIFIED_NONVANISHING (owner-approved 2026-12-27): ord_(s=1) L(E,s) = 3 = rank E(Q) for y^2 = x^3 + (-16)x + (1), N=65428.",
+   "provenance": "machine_bounded",
+   "source": "Chain: (G0) PARI ellrootno(E) = -1 => analytic order odd; (certified L''') G1-G3 builder receipt evidence/certified_lderiv/receipt_curve0_N65428.json and independent G4 receipt evidence/certified_lderiv/g4/receipt_curve0_N65428.json (file sha256 f74093de9d5b0c8b911c5d121b0124d7b9ef52e6ce704e74ed4de05e33e2c344; G4 script sha256 46f55029a04f5f48e7a759b02988bd40468b0548eff2dea5e0a3d9e2ca73eef9; outcome G4_CONFIRMED) give an Arb ball for the RAW third derivative L'''(E,1) excluding zero (not divided by 3!); certified order therefore <= 3 and odd => in {1,3}; (rank cell) PARI ellrank(E,4) 2-Selmer rank 3 with three independent points; (Gross-Zagier 1986 + Kolyvagin 1988) order 1 implies algebraic rank 1, so order 3. BSD itself remains OPEN; no #Sha claim.",
+   "note": "Bound to this curve and to the named receipts/tools. Convention: the certified ball is for RAW L'''(E,1), matching PARI ellanalyticrank's second output; division by 3! happens only in the BSD leading-coefficient formula (bsd_leading_coefficient.py:395,397,594). Caveats (6): (1) the G4 run's |Gamma| lower bound takes the minimum of float cell endpoints times 0.99 — a judgement, not a pure Arb ball bound; this is SUPERSEDED by the independent H1 rigorous Arb bound (evidence/certified_lderiv/h1/curve*/receipt.json, agent 7, 2026-12-27), which encloses |1/Gamma| with acb.rgamma and has no float factor — all four H1 balls exclude zero and overlap G4; the curve-274784 rgamma rerun (M=15076, sup|1/Gamma|≈2.068, min|Gamma| >= 0.4836) supersedes the old looser Gamma-division bound (0.0045), still rigorous; (2) the root number eps=-1 comes from PARI ellrootno, not derived here; (3) the tail bound is checked by hand and numerically, not machine-proved; (4) |a_n| <= d(n)sqrt(n) is a theorem (Hecke multiplicativity + Deligne) but checked computationally only up to M (7314-15106); (5) a_p at bad primes come from PARI (good-prime a_p cross-checked against ellan and by point counts); (6) G1-G3 and G4 share the PARI/Arb toolchain and the AFE method; G4's general-r aliasing bound and |Gamma| cover were re-derived by hand, not in Lean. Does not establish BSD, #Sha, Sha finiteness for rank >= 2, or anything for curves outside the four-curve list.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-16,1).saturation",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "index of returned points",
+   "claim": "[E(Q):L] has no prime factor < 100000 (three independent points from ellrank(E,4)=[3,3,0,L]).",
+   "provenance": "machine_bounded",
+   "source": "ellsaturation(E,L,100000) leaves the regulator unchanged: matdet(ellheightmatrix(E,s))/matdet(ellheightmatrix(E,L)) = 1.000... to 38 digits (index^2 = 1), PARI/GP 2.19.1, gp script 2026-12-27. All four curves confirmed to B=10000; (-16,1) and (-13,4) also confirmed to B=100000 (~150 s each).",
+   "note": "what this buys: the regulator used in #Sha_pred is not off by a p-power on L; it is NOT a proof of global saturation against arbitrary-height points. Method note: ellsaturation returns a reordered/re-signed basis, so list equality (s==L) is the wrong invariant; the index is read off the regulator ratio, which is 1.000... here. An earlier 'saturated=0' flag for (-16,1),(-13,4) was this reordering artifact, not a hidden index.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-13,4).rank",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "rank E(Q)",
+   "claim": "rank E(Q) = 3 for y^2 = x^3 + (-13)x + (4), N=66848.",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellrank(E,4)=[3,3,0,L]: r1=r2=3, three independent points from ellrank(E,4)=[3,3,0,L], torsion 1",
+   "note": "no BSD assumption; relies on PARI's ellrank implementation (not an independent Lean/second-descent cross-check)",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-13,4).selmer2",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "dim_F2 Sel_2(E)",
+   "claim": "dim_F2 Sel_2 = 3 and Sha(E)[2] = 0 for N=66848.",
+   "provenance": "machine_bounded",
+   "source": "ellrank unconditional quantities: C (2-Selmer rank)=3, T (2-torsion rank)=0, s=rank Sha[2]/2Sha[4]=0; r2=C-T-s=3; R=3; S=C-T-R=0",
+   "note": "0 -> E(Q)/2E(Q) -> Sel_2 -> Sha[2] -> 0; machine-bounded, PARI 2-descent",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-13,4).root_number",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "root number W(E) = epsilon(E)",
+   "claim": "W(E) = -1 for y^2 = x^3 + (-13)x + (4), N=66848.",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellrootno(E) = -1 for y^2 = x^3 + (-13)x + (4) (gp script in scratchpad, 2026-12-27)",
+   "note": "PARI computation, not a derivation: the sign is taken from PARI's ellrootno implementation, not from a local-root-number calculation done here. Feeds curve(-13,4).analytic_rank (odd order).",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-13,4).analytic_rank",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "ord_{s=1} L(E,s)",
+   "claim": "ord_(s=1) L(E,s) = 3 for N=66848: L'''(E,1) != 0 certified; root number -1 (cell curve(-13,4).root_number) gives odd order; algebraic rank 3 (cell .rank) with Gross-Zagier-Kolyvagin excludes order 1.",
+   "provenance": "machine_bounded",
+   "source": "Certified L'''(E,1) != 0: research/cqrf/problems/millennium/evidence/certified_lderiv/receipt_curve*.json (G1-G3, builder) and evidence/certified_lderiv/g4/receipt_curve*.json (G4, independent reproduction, G4_CONFIRMED). Root number -1 from cell curve(-13,4).root_number (PARI ellrootno). GZK: Gross-Zagier + Kolyvagin (order 1 implies algebraic rank 1).",
+   "note": "Arb ball for raw L'''(E,1) excludes zero (radius ~1e-64 and ~1e-73, overlapping). Caveats: the tail bound is a hand derivation (checked by hand and numerically, not machine-proved); |a_n| <= d(n)sqrt(n) checked for n <= M (~7k-15k) and rests on Hecke/Deligne beyond; bad-prime a_p come from PARI; root number from PARI; the builder changed its radius after a smoke run (disclosed); one |Gamma| lower bound uses a 0.99 factor on float endpoints. Not Lean. This is nonvanishing of the third derivative; it does not give the BSD order formula or Sha. See curve(-13,4).rank_equality for the owner-approved CERTIFIED_NONVANISHING record and the six attached caveats.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-13,4).rank_equality",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "analytic rank = algebraic rank = 3 (CERTIFIED_NONVANISHING)",
+   "claim": "CERTIFIED_NONVANISHING (owner-approved 2026-12-27): ord_(s=1) L(E,s) = 3 = rank E(Q) for y^2 = x^3 + (-13)x + (4), N=66848.",
+   "provenance": "machine_bounded",
+   "source": "Chain: (G0) PARI ellrootno(E) = -1 => analytic order odd; (certified L''') G1-G3 builder receipt evidence/certified_lderiv/receipt_curve1_N66848.json and independent G4 receipt evidence/certified_lderiv/g4/receipt_curve1_N66848.json (file sha256 155a6e4c1baea57e35a2e987703c3a62c22c94fddcb0521dcebd1746de421287; G4 script sha256 46f55029a04f5f48e7a759b02988bd40468b0548eff2dea5e0a3d9e2ca73eef9; outcome G4_CONFIRMED) give an Arb ball for the RAW third derivative L'''(E,1) excluding zero (not divided by 3!); certified order therefore <= 3 and odd => in {1,3}; (rank cell) PARI ellrank(E,4) 2-Selmer rank 3 with three independent points; (Gross-Zagier 1986 + Kolyvagin 1988) order 1 implies algebraic rank 1, so order 3. BSD itself remains OPEN; no #Sha claim.",
+   "note": "Bound to this curve and to the named receipts/tools. Convention: the certified ball is for RAW L'''(E,1), matching PARI ellanalyticrank's second output; division by 3! happens only in the BSD leading-coefficient formula (bsd_leading_coefficient.py:395,397,594). Caveats (6): (1) the G4 run's |Gamma| lower bound takes the minimum of float cell endpoints times 0.99 — a judgement, not a pure Arb ball bound; this is SUPERSEDED by the independent H1 rigorous Arb bound (evidence/certified_lderiv/h1/curve*/receipt.json, agent 7, 2026-12-27), which encloses |1/Gamma| with acb.rgamma and has no float factor — all four H1 balls exclude zero and overlap G4; the curve-274784 rgamma rerun (M=15076, sup|1/Gamma|≈2.068, min|Gamma| >= 0.4836) supersedes the old looser Gamma-division bound (0.0045), still rigorous; (2) the root number eps=-1 comes from PARI ellrootno, not derived here; (3) the tail bound is checked by hand and numerically, not machine-proved; (4) |a_n| <= d(n)sqrt(n) is a theorem (Hecke multiplicativity + Deligne) but checked computationally only up to M (7314-15106); (5) a_p at bad primes come from PARI (good-prime a_p cross-checked against ellan and by point counts); (6) G1-G3 and G4 share the PARI/Arb toolchain and the AFE method; G4's general-r aliasing bound and |Gamma| cover were re-derived by hand, not in Lean. Does not establish BSD, #Sha, Sha finiteness for rank >= 2, or anything for curves outside the four-curve list.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(-13,4).saturation",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "index of returned points",
+   "claim": "[E(Q):L] has no prime factor < 100000 (three independent points from ellrank(E,4)=[3,3,0,L]).",
+   "provenance": "machine_bounded",
+   "source": "ellsaturation(E,L,100000) leaves the regulator unchanged: matdet(ellheightmatrix(E,s))/matdet(ellheightmatrix(E,L)) = 1.000... to 38 digits (index^2 = 1), PARI/GP 2.19.1, gp script 2026-12-27. All four curves confirmed to B=10000; (-16,1) and (-13,4) also confirmed to B=100000 (~150 s each).",
+   "note": "what this buys: the regulator used in #Sha_pred is not off by a p-power on L; it is NOT a proof of global saturation against arbitrary-height points. Method note: ellsaturation returns a reordered/re-signed basis, so list equality (s==L) is the wrong invariant; the index is read off the regulator ratio, which is 1.000... here. An earlier 'saturated=0' flag for (-16,1),(-13,4) was this reordering artifact, not a hidden index.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(14,1).rank",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "rank E(Q)",
+   "claim": "rank E(Q) = 3 for y^2 = x^3 + (14)x + (1), N=88024.",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellrank(E,4)=[3,3,0,L]: r1=r2=3, three independent points from ellrank(E,4)=[3,3,0,L], torsion 1",
+   "note": "no BSD assumption; relies on PARI's ellrank implementation (not an independent Lean/second-descent cross-check)",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(14,1).selmer2",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "dim_F2 Sel_2(E)",
+   "claim": "dim_F2 Sel_2 = 3 and Sha(E)[2] = 0 for N=88024.",
+   "provenance": "machine_bounded",
+   "source": "ellrank unconditional quantities: C (2-Selmer rank)=3, T (2-torsion rank)=0, s=rank Sha[2]/2Sha[4]=0; r2=C-T-s=3; R=3; S=C-T-R=0",
+   "note": "0 -> E(Q)/2E(Q) -> Sel_2 -> Sha[2] -> 0; machine-bounded, PARI 2-descent",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(14,1).root_number",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "root number W(E) = epsilon(E)",
+   "claim": "W(E) = -1 for y^2 = x^3 + (14)x + (1), N=88024.",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellrootno(E) = -1 for y^2 = x^3 + (14)x + (1) (gp script in scratchpad, 2026-12-27)",
+   "note": "PARI computation, not a derivation: the sign is taken from PARI's ellrootno implementation, not from a local-root-number calculation done here. Feeds curve(14,1).analytic_rank (odd order).",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(14,1).analytic_rank",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "ord_{s=1} L(E,s)",
+   "claim": "ord_(s=1) L(E,s) = 3 for N=88024: L'''(E,1) != 0 certified; root number -1 (cell curve(14,1).root_number) gives odd order; algebraic rank 3 (cell .rank) with Gross-Zagier-Kolyvagin excludes order 1.",
+   "provenance": "machine_bounded",
+   "source": "Certified L'''(E,1) != 0: research/cqrf/problems/millennium/evidence/certified_lderiv/receipt_curve*.json (G1-G3, builder) and evidence/certified_lderiv/g4/receipt_curve*.json (G4, independent reproduction, G4_CONFIRMED). Root number -1 from cell curve(14,1).root_number (PARI ellrootno). GZK: Gross-Zagier + Kolyvagin (order 1 implies algebraic rank 1).",
+   "note": "Arb ball for raw L'''(E,1) excludes zero (radius ~1e-64 and ~1e-73, overlapping). Caveats: the tail bound is a hand derivation (checked by hand and numerically, not machine-proved); |a_n| <= d(n)sqrt(n) checked for n <= M (~7k-15k) and rests on Hecke/Deligne beyond; bad-prime a_p come from PARI; root number from PARI; the builder changed its radius after a smoke run (disclosed); one |Gamma| lower bound uses a 0.99 factor on float endpoints. Not Lean. This is nonvanishing of the third derivative; it does not give the BSD order formula or Sha. See curve(14,1).rank_equality for the owner-approved CERTIFIED_NONVANISHING record and the six attached caveats.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(14,1).rank_equality",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "analytic rank = algebraic rank = 3 (CERTIFIED_NONVANISHING)",
+   "claim": "CERTIFIED_NONVANISHING (owner-approved 2026-12-27): ord_(s=1) L(E,s) = 3 = rank E(Q) for y^2 = x^3 + (14)x + (1), N=88024.",
+   "provenance": "machine_bounded",
+   "source": "Chain: (G0) PARI ellrootno(E) = -1 => analytic order odd; (certified L''') G1-G3 builder receipt evidence/certified_lderiv/receipt_curve2_N88024.json and independent G4 receipt evidence/certified_lderiv/g4/receipt_curve2_N88024.json (file sha256 93009e5db91bb07cc7a287797de1100da6aa2a5f07ad497097028065c01acee9; G4 script sha256 46f55029a04f5f48e7a759b02988bd40468b0548eff2dea5e0a3d9e2ca73eef9; outcome G4_CONFIRMED) give an Arb ball for the RAW third derivative L'''(E,1) excluding zero (not divided by 3!); certified order therefore <= 3 and odd => in {1,3}; (rank cell) PARI ellrank(E,4) 2-Selmer rank 3 with three independent points; (Gross-Zagier 1986 + Kolyvagin 1988) order 1 implies algebraic rank 1, so order 3. BSD itself remains OPEN; no #Sha claim.",
+   "note": "Bound to this curve and to the named receipts/tools. Convention: the certified ball is for RAW L'''(E,1), matching PARI ellanalyticrank's second output; division by 3! happens only in the BSD leading-coefficient formula (bsd_leading_coefficient.py:395,397,594). Caveats (6): (1) the G4 run's |Gamma| lower bound takes the minimum of float cell endpoints times 0.99 — a judgement, not a pure Arb ball bound; this is SUPERSEDED by the independent H1 rigorous Arb bound (evidence/certified_lderiv/h1/curve*/receipt.json, agent 7, 2026-12-27), which encloses |1/Gamma| with acb.rgamma and has no float factor — all four H1 balls exclude zero and overlap G4; the curve-274784 rgamma rerun (M=15076, sup|1/Gamma|≈2.068, min|Gamma| >= 0.4836) supersedes the old looser Gamma-division bound (0.0045), still rigorous; (2) the root number eps=-1 comes from PARI ellrootno, not derived here; (3) the tail bound is checked by hand and numerically, not machine-proved; (4) |a_n| <= d(n)sqrt(n) is a theorem (Hecke multiplicativity + Deligne) but checked computationally only up to M (7314-15106); (5) a_p at bad primes come from PARI (good-prime a_p cross-checked against ellan and by point counts); (6) G1-G3 and G4 share the PARI/Arb toolchain and the AFE method; G4's general-r aliasing bound and |Gamma| cover were re-derived by hand, not in Lean. Does not establish BSD, #Sha, Sha finiteness for rank >= 2, or anything for curves outside the four-curve list.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(14,1).saturation",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "index of returned points",
+   "claim": "[E(Q):L] has no prime factor < 10000 (three independent points from ellrank(E,4)=[3,3,0,L]).",
+   "provenance": "machine_bounded",
+   "source": "ellsaturation(E,L,10000) leaves the regulator unchanged: matdet(ellheightmatrix(E,s))/matdet(ellheightmatrix(E,L)) = 1.000... to 38 digits (index^2 = 1), PARI/GP 2.19.1, gp script 2026-12-27. All four curves confirmed to B=10000; (-16,1) and (-13,4) also confirmed to B=100000 (~150 s each).",
+   "note": "what this buys: the regulator used in #Sha_pred is not off by a p-power on L; it is NOT a proof of global saturation against arbitrary-height points. Method note: ellsaturation returns a reordered/re-signed basis, so list equality (s==L) is the wrong invariant; the index is read off the regulator ratio, which is 1.000... here. An earlier 'saturated=0' flag for (-16,1),(-13,4) was this reordering artifact, not a hidden index.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(19,16).rank",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "rank E(Q)",
+   "claim": "rank E(Q) = 3 for y^2 = x^3 + (19)x + (16), N=274784.",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellrank(E,4)=[3,3,0,L]: r1=r2=3, three independent points from ellrank(E,4)=[3,3,0,L], torsion 1",
+   "note": "no BSD assumption; relies on PARI's ellrank implementation (not an independent Lean/second-descent cross-check)",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(19,16).selmer2",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "dim_F2 Sel_2(E)",
+   "claim": "dim_F2 Sel_2 = 3 and Sha(E)[2] = 0 for N=274784.",
+   "provenance": "machine_bounded",
+   "source": "ellrank unconditional quantities: C (2-Selmer rank)=3, T (2-torsion rank)=0, s=rank Sha[2]/2Sha[4]=0; r2=C-T-s=3; R=3; S=C-T-R=0",
+   "note": "0 -> E(Q)/2E(Q) -> Sel_2 -> Sha[2] -> 0; machine-bounded, PARI 2-descent",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(19,16).root_number",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "root number W(E) = epsilon(E)",
+   "claim": "W(E) = -1 for y^2 = x^3 + (19)x + (16), N=274784.",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellrootno(E) = -1 for y^2 = x^3 + (19)x + (16) (gp script in scratchpad, 2026-12-27)",
+   "note": "PARI computation, not a derivation: the sign is taken from PARI's ellrootno implementation, not from a local-root-number calculation done here. Feeds curve(19,16).analytic_rank (odd order).",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(19,16).analytic_rank",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "ord_{s=1} L(E,s)",
+   "claim": "ord_(s=1) L(E,s) = 3 for N=274784: L'''(E,1) != 0 certified; root number -1 (cell curve(19,16).root_number) gives odd order; algebraic rank 3 (cell .rank) with Gross-Zagier-Kolyvagin excludes order 1.",
+   "provenance": "machine_bounded",
+   "source": "Certified L'''(E,1) != 0: research/cqrf/problems/millennium/evidence/certified_lderiv/receipt_curve*.json (G1-G3, builder) and evidence/certified_lderiv/g4/receipt_curve*.json (G4, independent reproduction, G4_CONFIRMED). Root number -1 from cell curve(19,16).root_number (PARI ellrootno). GZK: Gross-Zagier + Kolyvagin (order 1 implies algebraic rank 1).",
+   "note": "Arb ball for raw L'''(E,1) excludes zero (radius ~1e-64 and ~1e-73, overlapping). Caveats: the tail bound is a hand derivation (checked by hand and numerically, not machine-proved); |a_n| <= d(n)sqrt(n) checked for n <= M (~7k-15k) and rests on Hecke/Deligne beyond; bad-prime a_p come from PARI; root number from PARI; the builder changed its radius after a smoke run (disclosed); one |Gamma| lower bound uses a 0.99 factor on float endpoints. Not Lean. This is nonvanishing of the third derivative; it does not give the BSD order formula or Sha. See curve(19,16).rank_equality for the owner-approved CERTIFIED_NONVANISHING record and the six attached caveats.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(19,16).rank_equality",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "analytic rank = algebraic rank = 3 (CERTIFIED_NONVANISHING)",
+   "claim": "CERTIFIED_NONVANISHING (owner-approved 2026-12-27): ord_(s=1) L(E,s) = 3 = rank E(Q) for y^2 = x^3 + (19)x + (16), N=274784.",
+   "provenance": "machine_bounded",
+   "source": "Chain: (G0) PARI ellrootno(E) = -1 => analytic order odd; (certified L''') G1-G3 builder receipt evidence/certified_lderiv/receipt_curve3_N274784.json and independent G4 receipt evidence/certified_lderiv/g4/receipt_curve3_N274784.json (file sha256 322af49100f0aa790f4d7c3014b6964791e3952913f7fcbede02e5cee47a75b9; G4 script sha256 46f55029a04f5f48e7a759b02988bd40468b0548eff2dea5e0a3d9e2ca73eef9; outcome G4_CONFIRMED) give an Arb ball for the RAW third derivative L'''(E,1) excluding zero (not divided by 3!); certified order therefore <= 3 and odd => in {1,3}; (rank cell) PARI ellrank(E,4) 2-Selmer rank 3 with three independent points; (Gross-Zagier 1986 + Kolyvagin 1988) order 1 implies algebraic rank 1, so order 3. BSD itself remains OPEN; no #Sha claim.",
+   "note": "Bound to this curve and to the named receipts/tools. Convention: the certified ball is for RAW L'''(E,1), matching PARI ellanalyticrank's second output; division by 3! happens only in the BSD leading-coefficient formula (bsd_leading_coefficient.py:395,397,594). Caveats (6): (1) the G4 run's |Gamma| lower bound takes the minimum of float cell endpoints times 0.99 — a judgement, not a pure Arb ball bound; this is SUPERSEDED by the independent H1 rigorous Arb bound (evidence/certified_lderiv/h1/curve*/receipt.json, agent 7, 2026-12-27), which encloses |1/Gamma| with acb.rgamma and has no float factor — all four H1 balls exclude zero and overlap G4; the curve-274784 rgamma rerun (M=15076, sup|1/Gamma|≈2.068, min|Gamma| >= 0.4836) supersedes the old looser Gamma-division bound (0.0045), still rigorous; (2) the root number eps=-1 comes from PARI ellrootno, not derived here; (3) the tail bound is checked by hand and numerically, not machine-proved; (4) |a_n| <= d(n)sqrt(n) is a theorem (Hecke multiplicativity + Deligne) but checked computationally only up to M (7314-15106); (5) a_p at bad primes come from PARI (good-prime a_p cross-checked against ellan and by point counts); (6) G1-G3 and G4 share the PARI/Arb toolchain and the AFE method; G4's general-r aliasing bound and |Gamma| cover were re-derived by hand, not in Lean. Does not establish BSD, #Sha, Sha finiteness for rank >= 2, or anything for curves outside the four-curve list.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curve(19,16).saturation",
+   "stratum": "rank-3 curve (cycle 1)",
+   "obligation": "index of returned points",
+   "claim": "[E(Q):L] has no prime factor < 10000 (three independent points from ellrank(E,4)=[3,3,0,L]).",
+   "provenance": "machine_bounded",
+   "source": "ellsaturation(E,L,10000) leaves the regulator unchanged: matdet(ellheightmatrix(E,s))/matdet(ellheightmatrix(E,L)) = 1.000... to 38 digits (index^2 = 1), PARI/GP 2.19.1, gp script 2026-12-27. All four curves confirmed to B=10000; (-16,1) and (-13,4) also confirmed to B=100000 (~150 s each).",
+   "note": "what this buys: the regulator used in #Sha_pred is not off by a p-power on L; it is NOT a proof of global saturation against arbitrary-height points. Method note: ellsaturation returns a reordered/re-signed basis, so list equality (s==L) is the wrong invariant; the index is read off the regulator ratio, which is 1.000... here. An earlier 'saturated=0' flag for (-16,1),(-13,4) was this reordering artifact, not a hidden index.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curveE5.rank",
+   "stratum": "E5 (cycle 1)",
+   "obligation": "rank E(Q)",
+   "claim": "E5(Q) ≅ Z² × Z/3, rank 2 from PARI ellrank; torsion Z/3 generated by T=(0,0).",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellrank(E,10)=[2,2,0,L]: r1=r2=2, points (-14,-49), (-7,-7), T=(0,0).",
+   "note": "PARI/GP 2.19.1 ellrank(E,10)=[2,2,0,...]; no BSD assumption.",
+   "derivedFrom": null
+  },
+  {
+   "id": "curveE5.saturation",
+   "stratum": "E5",
+   "obligation": "index of returned points [E(Q):L] has no prime factor < 10000.",
+   "claim": "checked via ellsaturation (B=10000); regulator unchanged to 38 digits.",
+   "provenance": "machine_bounded",
+   "source": "PARI/GP 2.19.1 ellsaturation(E,L,10000)",
+   "note": "same method as cycle-1 curves; confirms regulator accuracy for #Sha_pred.",
+   "derivedFrom": null
+  }
+ ],
+ "c1_gridParsesValidJson": true,
+ "c2_everyProvedHasProvenance": true,
+ "c3_machineBoundedProvedFlagged": 26,
+ "c4_reportListsFlaggedIds": true,
+ "digest": "8150f8051e491936f0904b4de98e472c89af01ef90cbf99e692143d4c0b3af2a"
+}

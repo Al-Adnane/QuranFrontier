@@ -1,0 +1,65 @@
+{
+  "task_id": "T-004",
+  "review_type": "focused mathematical desk check",
+  "overall_verdict": "CORRECTION_REQUIRED_FOR_DRAFT_CASSELS_FORMULA",
+  "items": {
+    "1_schaefer_orientation_and_hypotheses": {
+      "verdict": "PASS",
+      "finding": "The orientation is correct. Apply Schaefer's local isogeny formula with A = E', B = E, and psi = phihat. The cokernel is E(Q_p)/phihat(E'(Q_p)), the torsion factor is #E'(Q_p)[phihat] = #mu_3(Q_p), and the Tamagawa ratio is c_p(E)/c_p(E'). This is the orientation used by the script and the p=3 note. At p=3, #mu_3(Q_3)=1. The argument does not require good reduction or an etale kernel; it does require the standard Neron-model/Tamagawa and invariant-differential normalization.",
+      "evidence": [
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py:10-14 defines phi:E->E', phihat:E'->E with kernel mu_3 and gives #alpha(E(Q_p)) = #mu_3(Q_p) * c_p(E)/c_p(E') times the differential factor.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py:258-272 implements that orientation, including mu=1 at p=3.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/P3_FORMULA_CHECK.md:8-17 states the same formula explicitly for phihat and specifies Neron/minimal-model invariant differentials.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/specs/SHA3_DATA_NOTE_DRAFT_2026-12-27.md:21-22 identifies alpha with the dual-isogeny descent map and uses the same cokernel and Tamagawa orientation."
+      ],
+      "missing_hypothesis": "No mathematical hypothesis is missing from the application as documented across the reviewed files. A drafting omission remains: section 2.2 of the data note should explicitly define c_p as the local Tamagawa number and say that phihat'(0) is computed on Neron invariant differentials at every p, not only rely on the p=3 companion note for that normalization.",
+      "recommended_wording": "For each finite prime p, Schaefer's formula applied to phihat:E'->E over Q_p gives # [E(Q_p)/phihat(E'(Q_p))] = #E'(Q_p)[phihat] * (c_p(E)/c_p(E')) * ||phihat'(0)_N||_p^(-1), where c_p denotes the local Tamagawa number and the derivative is pullback on Neron invariant differentials. Since ker(phihat) is mu_3, #E'(Q_p)[phihat] = #mu_3(Q_p); in particular this factor is 1 at p=3. No good-reduction hypothesis is imposed."
+    },
+    "2_p3_formula_and_u_scaling": {
+      "verdict": "PASS",
+      "finding": "The formula and the signs of the u_E,u_E' terms are correct, conditional on the stated Velu normalization phi'(0)=1 on the working models. If u_X is PARI's coordinate-change parameter from the working model to a minimal model, then omega_work = u_X^(-1) omega_N. Consequently phi'(0)_N = (u_E'/u_E) phi'(0)_model = u_E'/u_E. Since phi'(0)_N phihat'(0)_N = 3 and normalized p-adic valuation gives ||phihat'(0)_N||_3^(-1) = 3^(1-v_3(phi'(0)_N)), Schaefer's formula yields dim alpha(E(Q_3)) = v_3(c_3(E)/c_3(E')) + 1 - v_3(phi'(0)_N) = v_3(c_3(E)/c_3(E')) + 1 + v_3(u_E) - v_3(u_E'). Thus u_E and u_E' are not themselves the Neron derivative; their quotient supplies its scaling.",
+      "evidence": [
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py:94-99 obtains u_E and u_E' from ellglobalred on the working Tate and Velu-quotient models.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py:263-266 multiplies the p=3 factor by 3^(1+v_3(u_E)-v_3(u_E')), with the sign derived above.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/P3_FORMULA_CHECK.md:12-18 derives the same formula and explicitly gives phi'(0)_N = phi'(0)_model * u_E'/u_E.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/P3_FORMULA_CHECK.md:24-28 describes a direct Sage scaling_factor cross-check; lines 34-37 report zero mismatches and identify 722 curves with Neron derivative 3. These numerical claims were not rerun in this review."
+      ],
+      "missing_hypothesis": "None beyond the explicitly stated working-model normalization phi'(0)=1 and the use of PARI's u in the working-to-minimal direction. Those conditions should remain explicit; replacing u by its reciprocal would reverse the scaling sign.",
+      "recommended_wording": "On the working Velu models, phi'(0)_model=1. If u_E and u_E' are the PARI coordinate-change parameters from the working models to minimal models, then phi'(0)_N=u_E'/u_E on Neron invariant differentials. Because phi'(0)_N phihat'(0)_N=3 and #mu_3(Q_3)=1, Schaefer's formula gives dim alpha(E(Q_3)) = v_3(c_3(E)/c_3(E')) + 1 - v_3(phi'(0)_N) = v_3(c_3(E)/c_3(E')) + 1 + v_3(u_E) - v_3(u_E')."
+    },
+    "3_cassels_ratio_and_dimension_squeeze": {
+      "verdict": "FAIL",
+      "finding": "There are two distinct conclusions. First, the script's Cassels ratio has the correct orientation: it computes dim Sel^phi - dim Sel^phihat as sum_p v_3(c_p(E')/c_p(E)) + v_3(u_E') - v_3(u_E), with the global torsion contribution +1 and archimedean contribution -1 cancelling. However, draft section 2.3 omits the final 3-adic differential-scaling term, so its displayed general formula is incomplete. Second, the dimension squeeze itself is valid, but it uses the two isogeny-descent exact sequences, not the single multiplication-by-3 sequence alone. Zero excess forces both nonnegative Sha-kernel dimensions to vanish, after which the factorization [3]=phihat phi (and its reverse on E') gives Sha(E)[3]=Sha(E')[3]=0 without invoking finiteness of all of Sha or the Cassels-Tate pairing.",
+      "evidence": [
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py:20-26 states the torsion and archimedean terms, the Tamagawa ratio, the u_E'-u_E scaling term, and the Sha-kernel interpretation of excess.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py:307-315 implements ratio_exp = 1-1 + sum_c + (v_3(u_E')-v_3(u_E)), then excess = dim_phi + dim_hat - (r+1).",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py:327-331 makes the zero-excess conclusion only when the local spans and ratio cross-check also succeed.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/specs/SHA3_DATA_NOTE_DRAFT_2026-12-27.md:23 displays only the Tamagawa sum and therefore omits the scaling term; line 24 gives the otherwise valid quotient-dimension and zero-excess argument.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/P3_FORMULA_CHECK.md:36-37 reports that the scaling comparison is nontrivial on the family and that phi'(0)_N=3 for 722 curves; lines 46-50 report derivative valuation zero for the three named curves."
+      ],
+      "missing_hypothesis": "To retain the draft's displayed formula without an added scaling term, one must explicitly assume v_3(phi'(0)_N)=0, equivalently v_3(u_E')=v_3(u_E). That hypothesis is reported for the three named curves but is false for part of the 3827-curve family. For the squeeze, the two isogeny exact sequences and E'(Q)[phihat]=0 must be included; the single sequence 0 -> E(Q)/3E(Q) -> Sel_3(E) -> Sha(E)[3] -> 0 by itself does not identify the sum of the two isogeny-Selmer dimensions.",
+      "recommended_wording": "Cassels' formula, with the present Neron-differential normalization, gives dim Sel^phi - dim Sel^phihat = sum_p v_3(c_p(E')/c_p(E)) + v_3(u_E') - v_3(u_E); the global torsion and archimedean contributions are +1 and -1 and cancel. The last term is also v_3(phi'(0)_N), and it vanishes for the three named curves. For the squeeze, use 0 -> E'(Q)/phi E(Q) -> Sel^phi(E) -> Sha(E)[phi] -> 0 and 0 -> E(Q)/phihat E'(Q) -> Sel^phihat(E') -> Sha(E')[phihat] -> 0. Since E'(Q)[phihat]=0, the two Mordell-Weil quotient dimensions sum to dim E(Q)/3E(Q)=r+1. Hence the Selmer-dimension sum minus (r+1) equals dim Sha(E)[phi] + dim Sha(E')[phihat]. If the excess is zero, both summands vanish, and the two factorizations of multiplication by 3 imply Sha(E)[3]=Sha(E')[3]=0.",
+      "component_verdicts": {
+        "script_ratio_sign_and_orientation": "PASS",
+        "draft_general_ratio_formula": "FAIL",
+        "exact_sequence_dimension_squeeze": "PASS"
+      }
+    },
+    "4_3_parity_statement": {
+      "verdict": "PASS",
+      "finding": "The citation is scoped correctly in the reviewed text: the 3-parity theorem together with the global product formula supplies a parity constraint on the full global product of the relevant normalized local factors. It does not prove a parity statement for each local factor separately, and it should be described as a consistency check rather than independent verification of individual local images. The underlying numerical parity checks were not reproduced here.",
+      "evidence": [
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/specs/SHA3_DATA_NOTE_DRAFT_2026-12-27.md:72 explicitly names the 3-parity theorem for all E/Q and the Cassels-Fisher product formula and says that only the parity of the product of local factors is checked.",
+        "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/specs/SHA3_DATA_NOTE_DRAFT_2026-12-27.md:66 uses the phrase 'p-parity holds' in the family summary; line 72's narrower product-parity wording should accompany or replace any broader reading of that phrase."
+      ],
+      "missing_hypothesis": "None for the limited citation being checked. An actual parity computation must additionally identify the global parity input and the normalization of every factor in the product, including archimedean and 3-adic factors; those computations are not displayed in the reviewed excerpts and were not independently checked.",
+      "recommended_wording": "As a consistency check, the 3-parity theorem for E/Q, combined with the Cassels-Fisher global product formula, constrains the parity of the complete product of the normalized local factors (with the archimedean and 3-adic normalizations included). It does not assert or verify the parity of any individual local factor, and agreement of this product is not an independent proof of the separate local-image computations."
+    }
+  },
+  "verification_limits": [
+    "This was a static mathematical review of the specified files. No PARI/GP, Sage, or Python computations were run.",
+    "The reported 3827/3827 agreements, sampled-span sizes, named-curve table values, and family parity results are cited as claims in the files, not as computations independently reproduced by this review.",
+    "No external bibliographic text was fetched; the check addresses the formulas, orientation, normalization, and logical scope stated in the reviewed files.",
+    "This is not a review of the full data note or of any other part of the repository."
+  ]
+}

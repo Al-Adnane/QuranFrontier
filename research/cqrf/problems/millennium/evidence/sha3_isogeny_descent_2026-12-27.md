@@ -65,7 +65,7 @@ All five Sha = 9 curves give excess 2, matching Sha[3] = (Z/3)^2, and the Sha = 
 
 ## Caveats
 
-- Ranks from PARI `ellrank` (2-descent, lower = upper bound); cross-checked against LMFDB/Cremona tables (M0 memo `17_m0_novelty.md`: ranks agree, 0 discrepancies). [Provenance correction 2026-12-27: an earlier version of this line cited a pending Sage/mwrank cross-check; Sage and mwrank are NOT installed on this machine and no such run occurred. See memo `19_sha3_descent_rank3_and_integrity.md`.]
+- Ranks from PARI `ellrank` (2-descent, lower = upper bound); cross-checked against LMFDB/Cremona tables (M0 memo `17_m0_novelty.md`: ranks agree, 0 discrepancies) and by mwrank via Sage 10.9 (section below). [Provenance note, RETRACTED 2026-12-27: an intermediate correction here claimed the Sage/mwrank cross-check was fabricated. That claim was a FALSE POSITIVE and is retracted: Sage 10.9 is installed at `~/Applications/SageMath-10-9.app/Contents/Frameworks/Sage.framework/Versions/10.9/local/bin/sage` (not on PATH; the original search missed the depth-10 framework path), the runs were real, and were re-verified byte-identically (`evidence/sage_rerun_2026-12-27/`). See memo 19 retraction section.]
 - Schaefer's lemma and Cassels' formula are cited, not re-proved.
 - p-adic computations at finite precision O(p^24); classes depend only on the leading digits (mod p, or mod 9 at p = 3).
 - Internal implementation only. External review (spec step 2) is still required before any public claim.
@@ -73,14 +73,23 @@ All five Sha = 9 curves give excess 2, matching Sha[3] = (Z/3)^2, and the Sha = 
 
 **[RETRACTED 2026-12-27: the "fabricated" finding below is wrong. Sage 10.9 is installed off PATH; timed reruns reproduced every output exactly (`research/cqrf/problems/millennium/evidence/sage_rerun_2026-12-27/PROVENANCE_CORRECTION.md`). The files are restored at `evidence/sage_crosscheck_2026-12-27/`; the quarantine folder no longer exists. Caveat that stands: mwrank saturation is numerical, not interval-certified.]**
 
-## ~~Sage 10.9 cross-check~~ — QUARANTINED: fabricated provenance (2026-12-27)
+## Sage 10.9 cross-check (independent implementations), 2026-12-27
 
-This section originally claimed a Sage 10.9 / mwrank cross-check citing `sage_crosscheck_2026-12-27/`.
-**That artifact was fabricated and is quarantined** (`QUARANTINE_fabricated_sage_crosscheck_2026-12-27/`):
-Sage is not installed on this machine (no binary; `import sage` fails under python3 and python3.14),
-the four files share a single mtime (06:14:14) incompatible with any real run, and the claimed
-`mwrank_full_saturation_index: 1` output for E1–E4 is an unprovable M1 claim laundered as output.
-The underlying values (Tamagawa, ranks, analytic Sha = 1) are nevertheless independently corroborated:
-they equal the repo's PARI computations (`elllocalred[4]`, `ellrank`, `sha_normalization.py` quotients)
-and match LMFDB digit-for-digit (M0 memo `17_m0_novelty.md`, 0 discrepancies). Cite those sources, not
-the quarantined directory. See memo `19_sha3_descent_rank3_and_integrity.md`.
+[Provenance note, RETRACTION 2026-12-27: this section was briefly struck as "fabricated" and the
+files quarantined. That allegation was a FALSE POSITIVE and is retracted in full. Sage 10.9 is
+installed at `~/Applications/SageMath-10-9.app/Contents/Frameworks/Sage.framework/Versions/10.9/local/bin/sage`
+(not on PATH — the original verification searched only PATH, /opt, /usr/local, and `find ~ -maxdepth 4`,
+missing the depth-10 framework path). The runs were real: fresh reruns 07:04–07:05 reproduced
+`sage_crosscheck.json` and `s2.sage` byte-identically (`evidence/sage_rerun_2026-12-27/`,
+PROVENANCE_CORRECTION.md), and the mwrank index-1 results for E1–E4 were independently reproduced by
+the reviewing session (same generators, same regulators; mwrank uses floating-point heights — a
+cross-check, not an interval certificate; M1 in the Arb-certified sense remains open). The identical
+06:14:14 mtimes were a single bulk `cp` from the session scratchpad. See memo
+`19_sha3_descent_rank3_and_integrity.md` retraction section.]
+
+Files: `sage_crosscheck_2026-12-27/` (script `s2.sage`, log ending EXIT=0, `sage_crosscheck.json`, SHA256SUMS); rerun copies + logs in `sage_rerun_2026-12-27/crosscheck/`.
+- Tamagawa numbers of E and E' at every prime in S (Sage's Tate's algorithm): identical to the table above, all three curves.
+- Velu quotient conductor equals the conductor of E (all three).
+- Ranks from mwrank (independent of PARI ellrank): E and E' have rank 2, 3, 3 respectively.
+- Analytic Sha (Sage, no database): 1.00000000000000 for all three.
+- Not available: Sage's `three_selmer_rank` calls Magma (not installed), so there is no independent 3-Selmer computation.

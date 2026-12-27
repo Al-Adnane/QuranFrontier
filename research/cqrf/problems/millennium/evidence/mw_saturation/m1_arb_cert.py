@@ -415,7 +415,7 @@ def two_saturation(A, B, gens):
     return out
 
 # ---------------------------------------------------------------- main per-curve routine
-def run_curve(cur, n_gram=8, n_box=8):
+def run_curve(cur, n_gram=9, n_box=8):
     key, A, B = cur["key"], cur["A"], cur["B"]
     ref = GP_REF[key]
     log(f"===== {key}: y^2 = x^3 + ({A})x + ({B})   N = {cur['N']} =====")
@@ -538,11 +538,21 @@ def run_curve(cur, n_gram=8, n_box=8):
         H[P] = (lo, hi)
         return H[P]
     t0 = time.time()
-    Gram_lo = arb_mat(3,3); Gram_hi = arb_mat(3,3)
+    # Rigorous BOX determinant: build an interval matrix whose entries are covering
+    # balls of the rigorous entry intervals [lo.lower(), hi.upper()], then det() in
+    # ball arithmetic encloses det over the whole box (hence det of the true Gram).
+    # (Corner determinants alone would NOT be rigorous: det is not monotone in the
+    #  off-diagonal entries.)
+    SAFE = arb(10)**(-50)     # absorbs all 300-bit ball rounding (<< entry width ~1e-4)
+    def cover_ball(lo, hi):
+        c = ((lo.lower() + hi.upper())/2).mid()
+        r = ((hi.upper() - lo.lower())/2).upper() + SAFE
+        return arb(c, r)
+    Gin = arb_mat(3,3)
     para_ok = True
     for i in range(3):
         lo, hi = hhat_int(gens[i])
-        Gram_lo[i,i] = lo; Gram_hi[i,i] = hi
+        Gin[i,i] = cover_ball(lo, hi)
         for j in range(i+1, 3):
             loj, hij = hhat_int(gens[j])
             S_ = ell_add(gens[i], gens[j], A, B)
@@ -551,14 +561,14 @@ def run_curve(cur, n_gram=8, n_box=8):
             loD, hiD = hhat_int(Dm)
             loI = (loS - hi - hij) / 2
             hiI = (hiS - lo - loj) / 2
-            Gram_lo[i,j] = Gram_lo[j,i] = loI
-            Gram_hi[i,j] = Gram_hi[j,i] = hiI
+            Gin[i,j] = Gin[j,i] = cover_ball(loI, hiI)
             # parallelogram cross-check: h(S) + h(D) = 2h(Gi) + 2h(Gj)
             lhs_lo, lhs_hi = loS + loD, hiS + hiD
             rhs_lo, rhs_hi = 2*lo + 2*loj, 2*hi + 2*hij
             if lhs_hi < rhs_lo or rhs_hi < lhs_lo: para_ok = False
-    Reg_lo = Gram_lo.det(); Reg_hi = Gram_hi.det()
-    log(f"  Gram/Reg intervals computed (n={n_gram}, {time.time()-t0:.1f}s); parallelogram check: {'OK' if para_ok else 'FAIL'}")
+    Reg_enc = Gin.det()
+    Reg_lo = Reg_enc.lower(); Reg_hi = Reg_enc.upper()
+    log(f"  Gram/Reg box-determinant computed (n={n_gram}, {time.time()-t0:.1f}s); parallelogram check: {'OK' if para_ok else 'FAIL'}")
     assert para_ok
     assert gp_inside(ref["Reg"], Reg_lo, Reg_hi), "gp Reg outside rigorous enclosure"
     log(f"  Reg rigorous: [{Reg_lo}, {Reg_hi}]  (width {float(Reg_hi - Reg_lo):.3e})")

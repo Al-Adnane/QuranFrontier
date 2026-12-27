@@ -1,0 +1,2072 @@
+ 
+ 
+ 
+ Explicit Isogeny Descent on Elliptic Curves 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Skip to main content 
+ 
+ 
+ 
+ Report GitHub Issue 
+ × 
+ 
+
+ 
+ Title: 
+ 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+ 
+ 
+
+ 
+ Submit without GitHub 
+ Submit in GitHub 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Why HTML? 
+ 
+ Report Issue 
+ 
+ Back to Abstract 
+ 
+ 
+ Download PDF 
+ 
+ Contents 
+ 
+ 
+ Reading mode 
+ 
+ 
+ Colour theme 
+ 
+ 
+ 
+ 
+ 
+ Abstract. 
+ 1 Introduction 
+ 2 Generalities 
+ 3 The basic idea 
+ 4 Tate Curves 
+ 5 The local image at ℓ \ell 
+ 6 Cassels’ formula 
+ 7 The main result 
+ 8 When there is rational ℓ \ell -torsion 
+ 9 Application to the Birch and Swinnerton-Dyer Conjecture 
+ References 
+ 
+ 
+ 
+ 
+ 
+ License: arXiv.org perpetual non-exclusive license
+ 
+ 
+arXiv:1010.3334v2 [math.NT] 21 Dec 2011 
+ 
+ 
+ Explicit Isogeny Descent on Elliptic Curves 
+ 
+ 
+ Robert L. Miller
+ 
+ Address:  Quid, Inc., 733 Front Street, C1A, San Francisco, CA 94111, USA
+ 
+ Email:  rmiller@quid.com 
+ 
+ and 
+ Michael Stoll
+ 
+ Address:  Mathematisches Institut, Universität Bayreuth, 95440
+Bayreuth, Germany
+ 
+ Email:  Michael.Stoll@uni-bayreuth.de 
+ 
+ Date: July 28, 2011 
+
+ Abstract. 
+ 
+ In this note, we consider an ℓ \ell -isogeny descent on a pair of elliptic
+curves over  ℚ {\mathbb{Q}} . We assume that ℓ > 3 \ell>3 is a prime. The main result
+expresses the relevant Selmer groups as kernels of simple explicit maps
+between finite-dimensional 𝔽 ℓ {\mathbb{F}}_{\ell} -vector spaces defined in terms of
+the splitting fields of the kernels of the two isogenies.
+We give examples of proving the ℓ \ell -part of the Birch and
+Swinnerton-Dyer conjectural formula for certain curves of small
+conductor. 
+ 
+ 
+ 2010 Mathematics Subject Classification Primary 11G05, Secondary 14G05, 14G25, 14H52
+ 
+ 
+ 1. Introduction 
+
+ 
+ Let E / ℚ E/{\mathbb{Q}} be an elliptic curve. Then it is known  [ 25 ] that
+the group E ⁡ ( ℚ ) E({\mathbb{Q}}) of rational points on  E E is a finitely generated
+abelian group. Its finite torsion subgroup is easily determined, but so
+far there is no method known that can provably determine the rank  r r 
+of  E ⁡ ( ℚ ) E({\mathbb{Q}}) for an arbitrary given curve  E E .
+There is another abelian group associated to  E / ℚ E/{\mathbb{Q}} , the
+ Shafarevich-Tate group Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) . It is conjectured to be
+finite for all elliptic curves; however, this is only known for curves
+of analytic rank 0 or 1. 
+ 
+ 
+ The analytic rank is the order of vanishing of
+the L L -series L ⁡ ( E , s ) L(E,s) associated to  E E at the point s = 1 s=1 . The
+conjecture of Birch and Swinnerton-Dyer states that the analytic rank
+equals the rank, and moreover gives a relation between the leading term
+of the Taylor expansion of  L ⁡ ( E , s ) L(E,s) at  s = 1 s=1 and various local and global
+data associated to  E E , including the order of  Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) .
+Kolyvagin  [ 21 ] has shown that the first part of the conjecture
+holds when the analytic rank is at most 1, that in this case Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) 
+is finite, and the second part of the conjecture holds up to a rational
+factor involving only primes in a certain finite set (depending on  E E ). 
+ 
+ 
+ The two groups E ⁡ ( ℚ ) E({\mathbb{Q}}) and Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) are related by objects that can
+(in principle) be computed: for each ℓ ≥ 1 \ell\geq 1 , there is a finite
+computable group Sel ( ℓ ) ⁡ ( ℚ , E ) \operatorname{Sel}^{(\ell)}({\mathbb{Q}},E) , the ℓ \ell -Selmer group 
+of  E E , and an exact sequence of abelian groups 
+ 
+
+ 
+ 
+ 0 ⟶ E ⁡ ( ℚ ) / ℓ ​ E ​ ( ℚ ) ⟶ Sel ( ℓ ) ⁡ ( ℚ , E ) ⟶ Sh ​ ( ℚ , E ) ​ [ ℓ ] ⟶ 0 . 0\longrightarrow E({\mathbb{Q}})/\ell E({\mathbb{Q}})\longrightarrow\operatorname{Sel}^{(\ell)}({\mathbb{Q}},E)\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E)[\ell]\longrightarrow 0\,. 
+ 
+ 
+ If ℓ \ell is a prime number, then all groups involved are 𝔽 ℓ {\mathbb{F}}_{\ell} -vector
+spaces, and we obtain the relation 
+ 
+
+ 
+ 
+ dim 𝔽 ℓ Sel ( ℓ ) ⁡ ( ℚ , E ) = r + dim 𝔽 ℓ E ⁡ ( ℚ ) ​ [ ℓ ] + dim 𝔽 ℓ Sh ​ ( ℚ , E ) ​ [ ℓ ] . \dim_{{\mathbb{F}}_{\ell}}\operatorname{Sel}^{(\ell)}({\mathbb{Q}},E)=r+\dim_{{\mathbb{F}}_{\ell}}E({\mathbb{Q}})[\ell]+\dim_{{\mathbb{F}}_{\ell}}{\mbox{{Sh}}}({\mathbb{Q}},E)[\ell]\,. 
+ 
+ 
+ This can be used to obtain upper bounds for  r r on the one hand, but
+also leads to information on  Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) when r r is known (for example
+when the analytic rank is at most  1 1 ). In particular, if 
+ 
+
+ 
+ 
+ dim 𝔽 ℓ Sel ( ℓ ) ⁡ ( ℚ , E ) = r + dim 𝔽 ℓ E ⁡ ( ℚ ) ​ [ ℓ ] , \dim_{{\mathbb{F}}_{\ell}}\operatorname{Sel}^{(\ell)}({\mathbb{Q}},E)=r+\dim_{{\mathbb{F}}_{\ell}}E({\mathbb{Q}})[\ell]\,, 
+ 
+ 
+ then it follows that the ℓ \ell -primary part of  Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) is trivial.
+The computation of the ℓ \ell -Selmer group is referred to as an
+ ℓ \ell -descent on  E E . How this can be done is discussed in some
+detail in  [ 32 ] . The computation involves obtaining information
+on class groups and unit groups in number fields of degree up to  ℓ 2 − 1 \ell^{2}-1 ,
+so this often will be infeasible when ℓ ≥ 5 \ell\geq 5 . Even when there is
+a rational ℓ \ell -isogeny ϕ : E → E ′ \phi:E\to E^{\prime} , one usually has to deal with a field
+of degree  ℓ 2 − ℓ \ell^{2}-\ell . In this case, an alternative approach is to
+compute Selmer groups associated to  ϕ \phi and the dual isogeny  ϕ ′ \phi^{\prime} .
+The information obtained still provides upper bounds for the rank  r r 
+and the ℓ \ell -torsion of  Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) (and Sh ​ ( ℚ , E ′ ) {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime}) ), but the
+latter may fail to be sharp. 
+ 
+ 
+ There is already a considerable amount of work in the literature in
+specific cases. In the following, we try to give an overview, which we
+do not claim to be exhaustive.
+Cremona uses 2-isogeny descents in [ 7 ] for a
+large number of curves, to determine the ranks of the Mordell-Weil
+groups E ⁡ ( ℚ ) E({\mathbb{Q}}) . In addition, online notes  [ 9 ] 
+describe how to extend these descents to full 2-descents, in cases where
+the information gained is inconclusive. Frey  [ 20 ] uses
+2-isogeny descent for curves of the form y 2 = x 3 ± p 3 y^{2}=x^{3}\pm p^{3} for primes
+ p > 3 p>3 to determine their ranks in terms of congruence conditions on p p .
+The general theory of 2-isogeny descents is presented in detail in
+ [ 35 , Chapter X] . 
+ 
+ 
+ Selmer  [ 33 , 34 ] and later Cassels  [ 5 ] 
+studied cubic twists of the cubic Fermat curve
+and considered among other things
+3-isogenies and the multiplication by − 3 \sqrt{-3} map for these curves.
+Satgé  [ 29 ] considers the 3-isogeny
+from the curve given by y 2 = x 3 + A y^{2}=x^{3}+A to its twist y 2 = x 3 − 27 ​ A y^{2}=x^{3}-27A ,
+for arbitrary A A . He determines the Selmer group of this isogeny over ℚ {\mathbb{Q}} 
+by identifying it with a certain subgroup of
+ Hom ⁡ ( G ℚ ⁡ ( A ) , ℤ / 3 ​ ℤ ) \operatorname{Hom}(G_{{\mathbb{Q}}\left(\sqrt{A}\right)},{\mathbb{Z}}/3{\mathbb{Z}}) . Jeechul Woo in his Ph.D. thesis
+ [ 40 ] works out the theory and formulae for 3-isogeny descent in the
+presence of a rational 3-torsion point. Nekovář considers quadratic
+twists of the Fermat curve in [ 26 ] and computes the Selmer groups
+of rational 3-isogenies. Quer  [ 28 ] uses the connection between
+3-isogeny Selmer groups and class groups of quadratic fields to exhibit
+quadratic imaginary fields of 3-rank 6, based on
+elliptic curves of the form y 2 = x 3 + k y^{2}=x^{3}+k with rank 12. Top  [ 37 ] 
+demonstrates that the technique Quer uses applies to any elliptic curve
+admitting a rational 3-isogeny. DeLong  [ 12 ] finds a formula for
+the dimension of the Selmer groups of these 3-isogenies which also relates
+the 3-ranks of the associated quadratic fields. Elkies and Rogers
+ [ 15 ] use explicit formulas for 3-isogeny descents to construct
+elliptic curves of the form x 3 + y 3 = k x^{3}+y^{3}=k of ranks 8 through 11
+over ℚ {\mathbb{Q}} . 
+ 
+ 
+ Flynn and Grattoni  [ 18 ] consider
+isogenies coming from rational points of prime power order and exhibit an
+element of the Shafarevich-Tate group of order 13. Their PARI programs are
+available at  [ 19 ] . 
+ 
+ 
+ Beaver computes Selmer groups for isogenies of degree 5 in  [ 2 ] 
+and uses an explicit formula for the Cassels-Tate pairing to find nontrivial
+elements of the Shafarevich-Tate group of order 5. Fisher gives general results
+regarding descents over rational isogenies of degree ℓ = 5 \ell=5 and ℓ = 7 \ell=7 
+when one of the curves has a rational ℓ \ell -torsion point
+in  [ 16 , 17 ] , which also include tables of many specific cases. 
+ 
+ 
+ Cremona, Fisher, O’Neil, Simon and Stoll  [ 10 ] 
+work out the general theory for full n n -descents. Schaefer relates in
+ [ 30 ] Selmer groups for isogenies of abelian varieties over number
+fields to class groups.
+In  [ 31 ] he realizes the connecting homomorphism in
+Galois cohomology as evaluation of a certain function called the descent map
+(see Section  2 below) on divisors.
+With Stoll he explains in  [ 32 ] how to do a descent
+for any isogeny of odd prime power degree  ℓ e \ell^{e} . One important result, which is also
+used here, is that the set of bad primes can be reduced to those
+above ℓ \ell and those with the property that one of the corresponding
+Tamagawa numbers is divisible by  ℓ \ell . 
+ 
+ 
+ In this note, we will expand on  [ 32 ] and show how such an
+ ℓ \ell -isogeny descent can be performed with only little explicit
+computation. Our main result is given in Theorem  7.1 . It expresses
+the relevant Selmer groups as kernels of simple explicit maps between
+finite-dimensional 𝔽 ℓ {\mathbb{F}}_{\ell} vector spaces. The maps and spaces are
+defined in terms of the splitting fields of the kernels of the two
+isogenies involved. See Section  3 below for an explanation of
+the underlying idea. Our result makes the computation of the Selmer group
+sizes very easy and straight-forward. This can be used to obtain bounds
+on the rank and/or the size of the ℓ \ell -torsion subgroup of the
+Shafarevich-Tate groups of the two curves involved. The result takes
+a particularly simple form when the kernel of  ϕ \phi is generated
+by a rational point, see Corollary  8.1 , which reproduces one of
+the main results of Fisher’s thesis  [ 16 ] . 
+ 
+ 
+ We have used the results to finish off the verification of the full
+Birch and Swinnerton-Dyer conjecture for a number of elliptic curves
+of conductor up to 5000. For a more precise statement of this result, see
+Theorem  9.1 . 
+ 
+ 
+ We thank the anonymous referees for some useful comments. 
+ 
+ 
+ 
+ 2. Generalities 
+
+ 
+ Let ℓ > 3 \ell>3 be a prime, and let E E be an elliptic curve over  ℚ {\mathbb{Q}} such
+that E E has a rational ℓ \ell -isogeny. By Mazur’s famous result  [ 22 ] ,
+this implies that 
+ 
+
+ 
+ 
+ ℓ ∈ { 5 , 7 , 11 , 13 , 17 , 19 , 37 , 43 , 67 , 163 } . \ell\in\{5,7,11,13,17,19,37,43,67,163\}\,. 
+ 
+ 
+ We remark that everything we do in
+this paper still works for ℓ = 3 \ell=3 , under the condition that
+ E E and  E ′ E^{\prime} have no special fibers of type IV or  IV ∗ \text{IV}^{*} . For simplicity,
+we do not discuss this case in more detail. Note that a full 3-descent
+as described in  [ 10 ] is usually feasible (and an implementation
+is available in MAGMA , for example), so for practical purposes,
+it is of particular interest to be able to deal with the case ℓ > 3 \ell>3 . 
+ 
+ 
+ Let ϕ : E → E ′ \phi:E\to E^{\prime} be
+the isogeny, and let ϕ ′ : E ′ → E \phi^{\prime}:E^{\prime}\to E be the dual isogeny. Vélu  [ 38 ] 
+gives explicit formulae for ϕ \phi and E ′ E^{\prime} in terms of E E . (Note that the model
+given for E ′ E^{\prime} may not be minimal.) Our reference for the following will
+be  [ 32 ] . 
+ 
+ 
+ We have an exact sequence of Galois modules 
+ 
+
+ 
+ 
+ 0 ⟶ E ′ ​ [ ϕ ′ ] ⟶ E ′ ⟶ ϕ ′ E ⟶ 0 . 0\longrightarrow E^{\prime}[\phi^{\prime}]\longrightarrow E^{\prime}\stackrel{{\scriptstyle\phi^{\prime}}}{{\longrightarrow}}E\longrightarrow 0\,. 
+ 
+ (2.1) 
+ 
+ The ϕ ′ \phi^{\prime} -Selmer group Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime}) sits in
+the Galois cohomology group H 1 ​ ( ℚ , E ′ ​ [ ϕ ′ ] ) H^{1}({\mathbb{Q}},E^{\prime}[\phi^{\prime}]) ; it is defined to be
+the kernel of the diagonal map in the following diagram whose (exact)
+rows are obtained by taking Galois cohomology of ( 2.1 ) over  ℚ {\mathbb{Q}} 
+and over all completions  ℚ v {\mathbb{Q}}_{v} , respectively. 
+ 
+
+ 
+ 
+ E ⁡ ( ℚ ) \textstyle{E({\mathbb{Q}})\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces} δ \scriptstyle{\delta} H 1 ​ ( ℚ , E ′ ​ [ ϕ ′ ] ) \textstyle{H^{1}({\mathbb{Q}},E^{\prime}[\phi^{\prime}])\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces\ignorespaces} H 1 ​ ( ℚ , E ′ ) \textstyle{H^{1}({\mathbb{Q}},E^{\prime})\ignorespaces\ignorespaces\ignorespaces\ignorespaces} ∏ v E ⁡ ( ℚ v ) \textstyle{\prod_{v}E({\mathbb{Q}}_{v})\ignorespaces\ignorespaces\ignorespaces\ignorespaces} δ \scriptstyle{\delta} ∏ v H 1 ​ ( ℚ v , E ′ ​ [ ϕ ′ ] ) \textstyle{\prod_{v}H^{1}({\mathbb{Q}}_{v},E^{\prime}[\phi^{\prime}])\ignorespaces\ignorespaces\ignorespaces\ignorespaces} ∏ v H 1 ​ ( ℚ v , E ′ ) \textstyle{\prod_{v}H^{1}({\mathbb{Q}}_{v},E^{\prime})} 
+ 
+ 
+ The Shafarevich-Tate group Sh ​ ( ℚ , E ′ ) {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime}) is the kernel of the
+right-most vertical map in the diagram. This leads to the exact sequence 
+ 
+
+ 
+ 
+ 0 ⟶ E ⁡ ( ℚ ) / ϕ ′ ​ ( E ′ ​ ( ℚ ) ) ⟶ δ Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) ⟶ Sh ​ ( ℚ , E ′ ) ​ [ ϕ ′ ] ⟶ 0 . 0\longrightarrow E({\mathbb{Q}})/\phi^{\prime}(E^{\prime}({\mathbb{Q}}))\stackrel{{\scriptstyle\delta}}{{\longrightarrow}}\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\phi^{\prime}]\longrightarrow 0\,. 
+ 
+ 
+ 
+ 
+ By the usual yoga (see  [ 32 , p. 1222] ), we find that 
+ 
+
+ 
+ 
+ H 1 ​ ( ℚ , E ′ ​ [ ϕ ′ ] ) ≅ ( K × / ( K × ) ℓ ) ( 1 ) , H^{1}({\mathbb{Q}},E^{\prime}[\phi^{\prime}])\cong\left(K^{\times}/(K^{\times})^{\ell}\right)^{(1)}\,, 
+ 
+ 
+ where K K is the field of definition of any nontrivial point  P P in
+the kernel  E ⁡ [ ϕ ] E[\phi] , and the superscript  ( 1 ) (1) denotes the subgroup
+on which the automorphism induced by P ↦ a ​ P P\mapsto aP acts as z ↦ z a z\mapsto z^{a} 
+(for a ∈ 𝔽 ℓ × a\in{\mathbb{F}}_{\ell}^{\times} such that a ​ P aP is in the same Galois orbit
+as  P P ). If S S is a finite set of primes, we define 1 1 
+ 1 
+ 
+ 
+ There is a
+variant of this definition that
+requires K ⁡ ( α ℓ ) / K K(\sqrt[\ell]{\alpha})/K to be unramified outside primes above
+primes in  S S . This does not make a difference when ℓ ∈ S \ell\in S . For our
+purposes, the definition given here is more convenient. Note that it will
+be used later with sets  S S possibly not containing  ℓ \ell . 
+ 
+
+ 
+ 
+ K ⁡ ( S , ℓ ) \displaystyle K(S,\ell) 
+ = { α ( K × ) ℓ : ℓ | v 𝔭 ​ ( α )  for all primes  𝔭  of  K  not above some  p ∈ S } \displaystyle=\{\alpha(K^{\times})^{\ell}:\text{$\ell\mid v_{{\mathfrak{p}}}(\alpha)$ for all primes ${\mathfrak{p}}$
+of~$K$ not above some $p\in S$}\} 
+ 
+ 
+ 
+ 
+ ⊂ K × ( K × ) ℓ . \displaystyle\subset\frac{K^{\times}}{(K^{\times})^{\ell}}\,. 
+ 
+ 
+ Then the image of the Selmer group is contained in K ​ ( S , ℓ ) ( 1 ) K(S,\ell)^{(1)} 
+if S S contains ℓ \ell and the primes  p p 
+such that ℓ \ell divides one of the Tamagawa numbers c p ​ ( E ) c_{p}(E) or  c p ​ ( E ′ ) c_{p}(E^{\prime}) 
+(see  [ 32 , Prop. 3.2] ).
+Note that if E ​ ( ℚ ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}})[\phi]\neq 0 , then we have that
+ K = ℚ K={\mathbb{Q}} and K ​ ( S , ℓ ) ( 1 ) = ℚ ⁡ ( S , ℓ ) K(S,\ell)^{(1)}={\mathbb{Q}}(S,\ell) . 
+ 
+ 
+ We fix our notations by requiring that E ⁡ [ ϕ ] ⊂ E ⁡ ( ℝ ) E[\phi]\subset E({\mathbb{R}}) and
+ E ′ ​ [ ϕ ′ ] ∩ E ′ ​ ( ℝ ) = 0 E^{\prime}[\phi^{\prime}]\cap E^{\prime}({\mathbb{R}})=0 . This puts a definite order on the pair ( E , E ′ ) (E,E^{\prime}) . 
+ 
+ 
+ Let F ∈ K ⁡ ( E ) F\in K(E) be the descent map , i.e., F F has a zero of order  ℓ \ell 
+at  P P and a pole of order  ℓ \ell at the origin  O O of  E E , and is normalized
+such that in terms of the local parameter t = y / x t=y/x at  O O (we fix
+a globally minimal Weierstrass equation for  E E ), we have 
+ 
+
+ 
+ 
+ F ⁡ ( t ) = t − ℓ ​ ( 1 + t ​ f ​ ( t ) ) , F(t)=t^{-\ell}(1+tf(t))\,, 
+ 
+ 
+ for some power series f ⁡ ( t ) f(t) over K K . Then the connecting homomorphism  δ \delta 
+in the sequence above can be identified with 
+ 
+
+ 
+ 
+ F : E ⁡ ( ℚ ) ⟶ K ​ ( S , ℓ ) ( 1 ) , F:E({\mathbb{Q}})\longrightarrow K(S,\ell)^{(1)}\,, 
+ 
+ 
+ where we set F ⁡ ( O ) = 1 F(O)=1 and F ⁡ ( P ) = 1 / F ⁡ ( − P ) F(P)=1/F(-P) (if P ∈ E ⁡ ( ℚ ) P\in E({\mathbb{Q}}) ).
+We let K p = K ⊗ ℚ ℚ p K_{p}=K\otimes_{{\mathbb{Q}}}{\mathbb{Q}}_{p} , then there is a canonical homomorphism
+ r p : K × / ( K × ) ℓ → K p × / ( K p × ) ℓ r_{p}:K^{\times}/(K^{\times})^{\ell}\to K_{p}^{\times}/(K_{p}^{\times})^{\ell} .
+The function  F F induces a map F p : E ⁡ ( ℚ p ) → K p × / ( K p × ) ℓ F_{p}:E({\mathbb{Q}}_{p})\to K_{p}^{\times}/(K_{p}^{\times})^{\ell} . 
+ 
+ 
+ We then have 
+ 
+
+ 
+ 
+ Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) = { ξ ∈ K ​ ( S , ℓ ) ( 1 ) : r p ​ ( ξ ) ∈ F p ​ ( E ⁡ ( ℚ p ) ) ​  for all  p ∈ S } \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})=\{\xi\in K(S,\ell)^{(1)}:r_{p}(\xi)\in F_{p}(E({\mathbb{Q}}_{p}))\text{\ for all $p\in S$}\} 
+ 
+ (2.2) 
+ 
+ as a subgroup of  K ​ ( S , ℓ ) ( 1 ) K(S,\ell)^{(1)} , where S S is as before. 
+ 
+ 
+ In the following, we want to make the expression on the right hand side
+of Equation ( 2.2 ) as explicit as possible. 
+ 
+ 
+ 
+ 3. The basic idea 
+
+ 
+ We begin with a definition that is needed below. 
+ 
+ 
+ Definition 3.1 . 
+ 
+ For S S a finite set of primes and K K a number field, let 
+ 
+
+ 
+ 
+ K ​ ( S , ℓ ) ∗ = ∏ p ∈ S 𝒪 K , p × ( 𝒪 K , p × ) ℓ , K(S,\ell)^{*}=\prod_{p\in S}\frac{{\mathcal{O}}_{K,p}^{\times}}{({\mathcal{O}}_{K,p}^{\times})^{\ell}}\,, 
+ 
+ 
+ where 𝒪 K , p = 𝒪 K ⊗ ℤ ℤ p {\mathcal{O}}_{K,p}={\mathcal{O}}_{K}\otimes_{{\mathbb{Z}}}{\mathbb{Z}}_{p} is the p p -adic completion
+of the ring of integers of  K K . If S S and  S ′ S^{\prime} are finite disjoint sets of primes,
+then there is an obvious canonical map 
+ 
+
+ 
+ 
+ K ⁡ ( S , ℓ ) ⟶ K ​ ( S ′ , ℓ ) ∗ . K(S,\ell)\longrightarrow K(S^{\prime},\ell)^{*}\,. 
+ 
+ 
+ (Note that for p ∉ S p\notin S , an element of K ⁡ ( S , ℓ ) K(S,\ell) always has a
+representative that is a p p -adic unit.) 
+ 
+ 
+ 
+ Let S S be the set of primes  p p such that ℓ \ell divides one of the
+Tamagawa numbers c p ​ ( E ) c_{p}(E) or  c p ​ ( E ′ ) c_{p}(E^{\prime}) , together with the prime  ℓ \ell .
+According to equation ( 2.2 ) above, we need to find the subgroup
+of K ​ ( S , ℓ ) ( 1 ) K(S,\ell)^{(1)} consisting of elements satisfying certain local
+conditions at the primes p ∈ S p\in S . This will be made fairly easy if these
+local conditions are of a simple nature. The simplest possible cases
+certainly occur when the ‘local image’ F p ​ ( E ​ ( ℚ p ) ) F_{p}(E({\mathbb{Q}}_{p})) is either trivial
+or the full local group H p = ( K p × / ( K p × ) ) ( 1 ) H_{p}=\bigl(K_{p}^{\times}/(K_{p}^{\times})\bigr)^{(1)} .
+Another easy situation is when the local image is exactly the part  U p U_{p} of the
+local group that comes from p p -adic units, since in that case, we can
+just drop  p p from  S S . 
+ 
+ 
+ Lemma 3.2 
+ 
+ We now assume that for each p ∈ S p\in S , we are in one of the three cases
+mentioned above, and we set 
+ 
+
+ 
+ 
+ S 1 = { p ∈ S : F p ​ ( E ⁡ ( ℚ p ) ) = H p } and S 2 = { p ∈ S : F p ​ ( E ⁡ ( ℚ p ) ) = 0 } . S_{1}=\{p\in S:F_{p}(E({\mathbb{Q}}_{p}))=H_{p}\}\quad\text{and}\quad S_{2}=\{p\in S:F_{p}(E({\mathbb{Q}}_{p}))=0\}\,. 
+ 
+ 
+ Then 
+ 
+
+ 
+ 
+ Sel ( ϕ ′ ) ( ℚ , E ′ ) = ker ( α : K ( S 1 , ℓ ) ( 1 ) → K ( S 2 , ℓ ) ∗ ) . \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})=\ker\bigl(\alpha:K(S_{1},\ell)^{(1)}\to K(S_{2},\ell)^{*}\bigr)\,. 
+ 
+ 
+ Here α \alpha is the canonical map from Definition  3.1 . 
+ 
+ 
+ 
+ Proof. 
+ 
+ First we show that the Selmer group is contained in K ​ ( S 1 , ℓ ) ( 1 ) K(S_{1},\ell)^{(1)} .
+This means that for all p ∈ S ∖ S 1 p\in S\setminus S_{1} , the local image is
+contained in  U p U_{p} . But for all these primes, we have by assumption
+that the image is either trivial or equals  U p U_{p} , so the condition
+is satisfied. 
+ 
+ 
+ Now we check that the elements in the kernel of  α \alpha are exactly
+those that satisfy the local conditions at all p ∈ S p\in S . If
+ p ∈ S ∖ ( S 1 ∪ S 2 ) p\in S\setminus(S_{1}\cup S_{2}) , then the local image equals  U p U_{p} ,
+and this condition is already taken care of since p ∉ S 1 p\notin S_{1} .
+If p ∈ S 1 p\in S_{1} , then the local image is all of  H p H_{p} , and therefore
+there is no condition. Finally, if p ∈ S 2 p\in S_{2} , then the local
+image is trivial, which means that the Selmer group
+elements are represented by elements of  K ⁡ ( S 1 , ℓ ) K(S_{1},\ell) that are
+ ℓ \ell th powers in K p K_{p} . Since p ∉ S 1 p\notin S_{1} , we can always find
+a representative that is a unit in  K p K_{p} ; then the condition says
+that the image in 𝒪 K , p × / ( 𝒪 K , p × ) ℓ {\mathcal{O}}_{K,p}^{\times}/({\mathcal{O}}_{K,p}^{\times})^{\ell} is trivial.
+Since 
+ 
+
+ 
+ 
+ ker ⁡ α = ⋂ p ∈ S 2 ker ⁡ ( K ​ ( S 1 , ℓ ) ( 1 ) → 𝒪 K , p × ( 𝒪 K , p × ) ℓ ) , \ker\alpha=\bigcap_{p\in S_{2}}\ker\Bigl(K(S_{1},\ell)^{(1)}\to\frac{{\mathcal{O}}_{K,p}^{\times}}{({\mathcal{O}}_{K,p}^{\times})^{\ell}}\Bigr)\,, 
+ 
+ 
+ the claim follows.
+∎ 
+ 
+ 
+ 
+ We denote by K ′ K^{\prime} , F ′ F^{\prime} , F p ′ F^{\prime}_{p} , H p ′ H^{\prime}_{p} , U p ′ U^{\prime}_{p} etc. the objects corresponding
+to K K , F F , F p F_{p} , H p H_{p} , U p U_{p} etc. for the dual isogeny. Then it is a fact
+that there is a perfect pairing 
+ 
+
+ 
+ 
+ H p × H p ′ ⟶ 1 ℓ ​ ℤ ℤ ≅ 𝔽 ℓ H_{p}\times H^{\prime}_{p}\longrightarrow\frac{\frac{1}{\ell}{\mathbb{Z}}}{{\mathbb{Z}}}\cong{\mathbb{F}}_{\ell} 
+ 
+ 
+ (induced by cup product and the Weil pairing on H 1 H^{1} ’s) such that
+the images of  F p F_{p} and  F p ′ F^{\prime}_{p} are exact annihilators of each other.
+(See  [ 24 , Cor. I.2.3 and I.3.4] ; the last statement follows from the
+compatibility of the two pairings.)
+In particular, im ⁡ ( F p ) = 0 \operatorname{im}(F_{p})=0 is equivalent to im ⁡ ( F p ′ ) = H p ′ \operatorname{im}(F^{\prime}_{p})=H^{\prime}_{p} ,
+and im ⁡ ( F p ) = H p \operatorname{im}(F_{p})=H_{p} is equivalent to im ⁡ ( F p ′ ) = 0 \operatorname{im}(F^{\prime}_{p})=0 .
+In addition, we find that the 𝔽 ℓ {\mathbb{F}}_{\ell} -dimensions satisfy 
+ 
+
+ 
+ 
+ dim H p = dim H p ′ = dim im ⁡ ( F p ) + dim im ⁡ ( F p ′ ) . \dim H_{p}=\dim H^{\prime}_{p}=\dim\operatorname{im}(F_{p})+\dim\operatorname{im}(F^{\prime}_{p})\,. 
+ 
+ 
+ If p ≠ ℓ p\neq\ell , then by Lemma 3.8 in  [ 30 ] , we have 
+ 
+
+ 
+ 
+ # ​ E ⁡ ( ℚ p ) ϕ ′ ​ ( E ′ ​ ( ℚ p ) ) = # ​ im ⁡ ( F p ) = c p ​ ( E ) c p ​ ( E ′ ) ​ # ​ E ′ ​ ( ℚ p ) ​ [ ϕ ′ ] \#\frac{E({\mathbb{Q}}_{p})}{\phi^{\prime}(E^{\prime}({\mathbb{Q}}_{p}))}=\#\operatorname{im}(F_{p})=\frac{c_{p}(E)}{c_{p}(E^{\prime})}\#E^{\prime}({\mathbb{Q}}_{p})[\phi^{\prime}] 
+ 
+ 
+ and an analogous relation for  ϕ \phi . If p = ℓ p=\ell , then the last
+expression has to be multiplied by ℓ v ℓ ​ ( γ ′ ) \ell^{v_{\ell}(\gamma^{\prime})} , where
+ ( ϕ ′ ) ∗ ​ ( ω E ) = γ ′ ​ ω E ′ (\phi^{\prime})^{*}(\omega_{E})=\gamma^{\prime}\omega_{E^{\prime}} and ω E \omega_{E} , ω E ′ \omega_{E^{\prime}} 
+are the differentials associated to a minimal Weierstrass model.
+This prompts the following definition. 
+ 
+ 
+ Definition 3.3 . 
+ 
+ We set w = v ℓ ​ ( γ ′ ) w=v_{\ell}(\gamma^{\prime}) . 
+ 
+ 
+ 
+ We define γ \gamma by ϕ ∗ ​ ( ω E ′ ) = γ ​ ω E \phi^{*}(\omega_{E^{\prime}})=\gamma\omega_{E} , then
+ γ ​ γ ′ = ℓ \gamma\gamma^{\prime}=\ell , and so we have v ℓ ​ ( γ ) = 1 − w v_{\ell}(\gamma)=1-w .
+We obtain 
+ 
+
+ 
+ 
+ dim im ⁡ ( F p ) + dim im ⁡ ( F p ′ ) = dim E ⁡ ( ℚ p ) ​ [ ϕ ] + dim E ′ ​ ( ℚ p ) ​ [ ϕ ′ ] + { 0 if  p ≠ ℓ , 1 if  p = ℓ . \dim\operatorname{im}(F_{p})+\dim\operatorname{im}(F^{\prime}_{p})=\dim E({\mathbb{Q}}_{p})[\phi]+\dim E^{\prime}({\mathbb{Q}}_{p})[\phi^{\prime}]+\begin{cases}0&\text{if $p\neq\ell$,}\\
+1&\text{if $p=\ell$.}\end{cases} 
+ 
+ 
+ 
+ 
+ We will need to determine  w w . This is done in the following lemma.
+We denote by Ω ⁡ ( E ) = ∫ E ⁡ ( ℝ ) | ω E | \Omega(E)=\int_{E({\mathbb{R}})}|\omega_{E}| the real period
+of  E E . Recall that we had fixed E E to be the curve with E ​ ( ℝ ) ​ [ ϕ ] ≠ 0 E({\mathbb{R}})[\phi]\neq 0 
+(and therefore, we have E ′ ​ ( ℝ ) ​ [ ϕ ′ ] = 0 E^{\prime}({\mathbb{R}})[\phi^{\prime}]=0 ). 
+ 
+ 
+ Lemma 3.4 
+ 
+ We have Ω ⁡ ( E ) / Ω ⁡ ( E ′ ) = ℓ w \Omega(E)/\Omega(E^{\prime})=\ell^{w} . 
+ 
+ 
+ 
+ Proof. 
+ 
+ Since E ′ ​ ( ℝ ) ​ [ ϕ ′ ] = 0 E^{\prime}({\mathbb{R}})[\phi^{\prime}]=0 ,
+ ϕ ′ \phi^{\prime} is an isomorphism from E ′ ​ ( ℝ ) E^{\prime}({\mathbb{R}}) to  E ⁡ ( ℝ ) E({\mathbb{R}}) . Hence 
+ 
+
+ 
+ 
+ | γ ′ | ​ Ω ​ ( E ′ ) = ∫ E ′ ​ ( ℝ ) | γ ′ ​ ω E ′ | = ∫ E ′ ​ ( ℝ ) | ( ϕ ′ ) ∗ ​ ω E | = ∫ E ⁡ ( ℝ ) | ω E | = Ω ⁡ ( E ) . |\gamma^{\prime}|\Omega(E^{\prime})=\int_{E^{\prime}({\mathbb{R}})}|\gamma^{\prime}\omega_{E^{\prime}}|=\int_{E^{\prime}({\mathbb{R}})}|(\phi^{\prime})^{*}\omega_{E}|=\int_{E({\mathbb{R}})}|\omega_{E}|=\Omega(E)\,. 
+ 
+ 
+ We know that ϕ ∗ ​ ω E ′ \phi^{*}\omega_{E^{\prime}} is an integral multiple of  ω E \omega_{E} 
+and that ϕ ′ ∗ ​ ω E {\phi^{\prime}}^{*}\omega_{E} is an integral multiple of  ω E ′ \omega_{E^{\prime}} ;
+also ( ϕ ′ ∘ ϕ ) ∗ ​ ω E = ℓ ​ ω E (\phi^{\prime}\circ\phi)^{*}\omega_{E}=\ell\omega_{E} . Therefore, | γ ′ | = 1 |\gamma^{\prime}|=1 
+(and w = 0 w=0 ) or | γ ′ | = ℓ |\gamma^{\prime}|=\ell (and w = 1 w=1 ), and the claim follows.
+∎ 
+ 
+ 
+ 
+ Since we can easily compute the real periods using a system like MAGMA ,
+Sage or PARI-gp, w w can be determined for any given isogeny. In some cases,
+the periods are computed with respect to the given model, so it is important
+to use globally minimal models of the two curves to get correct results. 
+ 
+ 
+ We will show below in Section  4 
+that when p ∈ S p\in S , but p ≠ ℓ p\neq\ell , then we always
+have either trivial or full local image, and that the two cases are
+distinguished by looking at the quotient c p ​ ( E ) / c p ​ ( E ′ ) c_{p}(E)/c_{p}(E^{\prime}) .
+The only possible problem can therefore occur when p = ℓ p=\ell . If ℓ \ell 
+divides one of the Tamagawa numbers c ℓ ​ ( E ) c_{\ell}(E) or c ℓ ​ ( E ′ ) c_{\ell}(E^{\prime}) , then
+the result is the same as for p ≠ ℓ p\neq\ell . Otherwise, we see
+by the above that the following holds. 
+ 
+ 
+ Lemma 3.5 
+ 
+ Assume that ℓ ∤ c ℓ ​ ( E ) ​ c ℓ ​ ( E ′ ) \ell\nmid c_{\ell}(E)c_{\ell}(E^{\prime}) . 
+ 
+ (1) 
+ 
+ If E ′ ​ ( ℚ ℓ ) ​ [ ϕ ′ ] = 0 E^{\prime}({\mathbb{Q}}_{\ell})[\phi^{\prime}]=0 and w = 0 w=0 , then
+ im ⁡ ( F ℓ ) = 0 \operatorname{im}(F_{\ell})=0 and im ⁡ ( F ℓ ′ ) = H ℓ ′ \operatorname{im}(F^{\prime}_{\ell})=H^{\prime}_{\ell} . 
+ 
+ (2) 
+ 
+ If E ​ ( ℚ ℓ ) ​ [ ϕ ] = 0 E({\mathbb{Q}}_{\ell})[\phi]=0 and w = 1 w=1 , then
+ im ⁡ ( F ℓ ) = H ℓ \operatorname{im}(F_{\ell})=H_{\ell} and im ⁡ ( F ℓ ′ ) = 0 \operatorname{im}(F^{\prime}_{\ell})=0 . 
+ 
+ 
+ 
+ 
+ 
+ Since ℚ ℓ {\mathbb{Q}}_{\ell} does not contain  μ ℓ \mu_{\ell} , it is not possible that
+both E ​ ( ℚ ℓ ) ​ [ ϕ ] E({\mathbb{Q}}_{\ell})[\phi] and  E ′ ​ ( ℚ ℓ ) ​ [ ϕ ′ ] E^{\prime}({\mathbb{Q}}_{\ell})[\phi^{\prime}] are nontrivial. The
+cases that are left are therefore 
+ 
+ • 
+ 
+ E ′ ​ ( ℚ ℓ ) ​ [ ϕ ′ ] ≠ 0 E^{\prime}({\mathbb{Q}}_{\ell})[\phi^{\prime}]\neq 0 and w = 0 w=0  and 
+ 
+ • 
+ 
+ E ​ ( ℚ ℓ ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}}_{\ell})[\phi]\neq 0 and w = 1 w=1 . 
+ 
+ 
+ Then both local images at  ℓ \ell are one-dimensional subspaces of the
+two-dimensional space H ℓ H_{\ell} or  H ℓ ′ H^{\prime}_{\ell} . It will turn out that
+ im ⁡ ( F ℓ ′ ) = U ℓ ′ \operatorname{im}(F^{\prime}_{\ell})=U^{\prime}_{\ell} in the first and im ⁡ ( F ℓ ) = U ℓ \operatorname{im}(F_{\ell})=U_{\ell} in
+the second of the two cases, see Lemma  5.1 below.
+So we will be able to compute at least
+one of the two Selmer groups Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime}) and Sel ( ϕ ) ⁡ ( ℚ , E ) \operatorname{Sel}^{(\phi)}({\mathbb{Q}},E) 
+easily. There is a formula due to Cassels that relates the sizes of
+these two groups, see Section  6 below. This allows us
+to deduce the size of the other Selmer group. Cassels’ formula may also
+be useful when both Selmer groups can be computed by our methods,
+since one of the two number fields K K and  K ′ K^{\prime} may be significantly
+easier to deal with (for example because it is of lower degree). We
+can then compute the easier group and deduce the size of the other one
+by Cassels’ formula. 
+ 
+ 
+ 
+ 4. Tate Curves 
+
+ 
+ We note that for all primes ℓ ≠ p ∈ S \ell\neq p\in S , we have that ℓ \ell 
+divides c p ​ ( E ) c_{p}(E) or  c p ​ ( E ′ ) c_{p}(E^{\prime}) , and that our assumption that ℓ > 3 \ell>3 implies that
+if ℓ | c p ​ ( E ) ​ c p ​ ( E ′ ) \ell\mid c_{p}(E)c_{p}(E^{\prime}) for any prime  p p , then
+both curves must have split multiplicative reduction at  p p .
+We can then use the Tate parametrization to obtain information on the
+images of F p F_{p} and  F p ′ F^{\prime}_{p} . This approach has also been used in some of
+the earlier papers mentioned in the introduction. 
+ 
+ 
+ Our reference for the following is  [ 36 , § V.3] , in
+particular Theorem V.3.1.
+If an elliptic curve  E E has split multiplicative reduction at  p p , then
+there is q ∈ ℚ p × q\in{\mathbb{Q}}_{p}^{\times} with v ⁡ ( q ) > 0 v(q)>0 such that
+ E ⁡ ( ℚ p ) ≅ ℚ p × / q ℤ E({\mathbb{Q}}_{p})\cong{\mathbb{Q}}_{p}^{\times}/q^{{\mathbb{Z}}} . The subgroup of points with nonsingular
+reduction is E ​ ( ℚ p ) 0 ≅ ℤ p × E({\mathbb{Q}}_{p})^{0}\cong{\mathbb{Z}}_{p}^{\times} , and the kernel of reduction
+is E ​ ( ℚ p ) 1 ≅ ( 1 + p ​ ℤ p ) E({\mathbb{Q}}_{p})^{1}\cong(1+p{\mathbb{Z}}_{p}) . Therefore we find that 
+ 
+
+ 
+ 
+ E ​ ( ℚ p ) 0 / E ​ ( ℚ p ) 1 ≅ ℤ p × / ( 1 + p ​ ℤ p ) ≅ 𝔽 p × E({\mathbb{Q}}_{p})^{0}/E({\mathbb{Q}}_{p})^{1}\cong{\mathbb{Z}}_{p}^{\times}/(1+p{\mathbb{Z}}_{p})\cong{\mathbb{F}}_{p}^{\times} 
+ 
+ 
+ (as must be the case for split multiplicative reduction) and that the
+component group is 
+ 
+
+ 
+ 
+ Φ p = E ⁡ ( ℚ p ) / E ​ ( ℚ p ) 0 ≅ ℤ / v p ​ ( q ) ​ ℤ \Phi_{p}=E({\mathbb{Q}}_{p})/E({\mathbb{Q}}_{p})^{0}\cong{\mathbb{Z}}/v_{p}(q){\mathbb{Z}} 
+ 
+ 
+ where the isomorphism is induced by the valuation on  ℚ p × {\mathbb{Q}}_{p}^{\times} .
+In particular, the Tamagawa number is c p ​ ( E ) = v p ​ ( q ) c_{p}(E)=v_{p}(q) .
+This description of  E ⁡ ( L ) E(L) carries over to all finite extensions  L L 
+of  ℚ p {\mathbb{Q}}_{p} . 
+ 
+ 
+ The ℓ \ell -torsion subgroup of  E E 
+is generated by μ ℓ \mu_{\ell} and q ℓ q_{\ell} , where q ℓ ℓ = q q_{\ell}^{\ell}=q .
+So we have a point of order  ℓ \ell in  E ⁡ ( ℚ p ) E({\mathbb{Q}}_{p}) if either μ ℓ ​ ( ℚ p ) \mu_{\ell}({\mathbb{Q}}_{p}) 
+is nontrivial, which means p ≡ 1 mod ℓ p\equiv 1\bmod\ell , or if q q is an
+ ℓ \ell th power in  ℚ p {\mathbb{Q}}_{p} . In any case, the cyclic subgroups of order  ℓ \ell 
+are μ ℓ \mu_{\ell} and the subgroups generated by some  q ℓ q_{\ell} . The first
+kind of subgroup is always defined over  ℚ p {\mathbb{Q}}_{p} , the second kind only
+if q ℓ ∈ ℚ p × q_{\ell}\in{\mathbb{Q}}_{p}^{\times} . 
+ 
+ 
+ In the first case, the corresponding isogenous curve is
+ E ′ ​ ( ℚ p ) ≅ ℚ p × / ( q ℓ ) ℤ E^{\prime}({\mathbb{Q}}_{p})\cong{\mathbb{Q}}_{p}^{\times}/(q^{\ell})^{{\mathbb{Z}}} , where the isogeny  ϕ \phi is induced
+by z ↦ z ℓ z\mapsto z^{\ell} . The dual isogeny  ϕ ′ \phi^{\prime} is induced by the identity map,
+which implies that E ⁡ ( ℚ p ) / ϕ ′ ​ ( E ′ ​ ( ℚ p ) ) E({\mathbb{Q}}_{p})/\phi^{\prime}(E^{\prime}({\mathbb{Q}}_{p})) is trivial. Note that in this case we
+have c p ​ ( E ′ ) = v p ​ ( q ℓ ) = ℓ ​ v p ​ ( q ) = ℓ ​ c p ​ ( E ) c_{p}(E^{\prime})=v_{p}(q^{\ell})=\ell v_{p}(q)=\ell c_{p}(E) . 
+ 
+ 
+ In the second case, the corresponding isogenous curve is
+ E ′ ​ ( ℚ p ) ≅ ℚ p × / q ℓ ℤ E^{\prime}({\mathbb{Q}}_{p})\cong{\mathbb{Q}}_{p}^{\times}/q_{\ell}^{{\mathbb{Z}}} , with isogeny  ϕ \phi induced by the
+identity. The dual isogeny  ϕ ′ \phi^{\prime} is induced by z ↦ z ℓ z\mapsto z^{\ell} , so
+we have E ⁡ ( ℚ p ) / ϕ ′ ​ ( E ′ ​ ( ℚ p ) ) ≅ ℚ p × / ( ℚ p × ) ℓ E({\mathbb{Q}}_{p})/\phi^{\prime}(E^{\prime}({\mathbb{Q}}_{p}))\cong{\mathbb{Q}}_{p}^{\times}/({\mathbb{Q}}_{p}^{\times})^{\ell} ,
+and c p ​ ( E ) = ℓ ​ c p ​ ( E ′ ) c_{p}(E)=\ell c_{p}(E^{\prime}) . 
+ 
+ 
+ This leads to the following result. 
+ 
+ 
+ Lemma 4.1 
+ 
+ Let p p be a prime number. 
+ 
+ (1) 
+ 
+ If c p ​ ( E ′ ) = ℓ ​ c p ​ ( E ) c_{p}(E^{\prime})=\ell c_{p}(E) , then im ⁡ ( F p ) = 0 \operatorname{im}(F_{p})=0 and im ⁡ ( F p ′ ) = H p ′ \operatorname{im}(F^{\prime}_{p})=H^{\prime}_{p} . 
+ 
+ (2) 
+ 
+ If c p ​ ( E ) = ℓ ​ c p ​ ( E ′ ) c_{p}(E)=\ell c_{p}(E^{\prime}) , then im ⁡ ( F p ) = H p \operatorname{im}(F_{p})=H_{p} and im ⁡ ( F p ′ ) = 0 \operatorname{im}(F^{\prime}_{p})=0 . 
+ 
+ 
+ If ℓ ≠ p ∈ S \ell\neq p\in S , then we are in one of these two cases. 
+ 
+ 
+ 
+ Proof. 
+ 
+ We have seen in the discussion above that if the curves E E and  E ′ E^{\prime} 
+have split multiplicative reduction at  p p , then we are in one of the
+two cases given in the statement. The claims on the local images follow from
+ im ⁡ ( F p ) ≅ E ⁡ ( ℚ p ) / ϕ ′ ​ ( E ′ ​ ( ℚ p ) ) \operatorname{im}(F_{p})\cong E({\mathbb{Q}}_{p})/\phi^{\prime}(E^{\prime}({\mathbb{Q}}_{p})) and im ⁡ ( F p ′ ) ≅ E ′ ​ ( ℚ p ) / ϕ ⁡ ( E ⁡ ( ℚ p ) ) \operatorname{im}(F^{\prime}_{p})\cong E^{\prime}({\mathbb{Q}}_{p})/\phi(E({\mathbb{Q}}_{p})) 
+and the discussion preceding the statement of the lemma.
+If ℓ ≠ p ∈ S \ell\neq p\in S , then we must have split multiplicative reduction,
+therefore the first part applies.
+∎ 
+ 
+ 
+ 
+ 
+ 5. The local image at ℓ \ell 
+
+ 
+ As mentioned at the end of Section  3 , the only cases that are
+left to consider are when ℓ ∤ c ℓ ​ ( E ) ​ c ℓ ​ ( E ′ ) \ell\nmid c_{\ell}(E)c_{\ell}(E^{\prime}) and either 
+ 
+
+ 
+ 
+ E ′ ​ ( ℚ ℓ ) ​ [ ϕ ′ ] ≠ 0 ​  and  ​ w = 0 , or E ⁡ ( ℚ ℓ ) ​ [ ϕ ] ≠ 0 ​  and  ​ w = 1 . E^{\prime}({\mathbb{Q}}_{\ell})[\phi^{\prime}]\neq 0\text{\ and\ }w=0\,,\qquad\text{or}\qquad E({\mathbb{Q}}_{\ell})[\phi]\neq 0\text{\ and\ }w=1\,. 
+ 
+ 
+ Note that the case ℓ | c ℓ ​ ( E ) ​ c ℓ ​ ( E ′ ) \ell\mid c_{\ell}(E)c_{\ell}(E^{\prime}) is taken care of
+by Lemma  4.1 . 
+ 
+ 
+ We now have the following result. 
+ 
+ 
+ Lemma 5.1 
+ 
+ Assume that ℓ ∤ c ℓ ​ ( E ) ​ c ℓ ​ ( E ′ ) \ell\nmid c_{\ell}(E)c_{\ell}(E^{\prime}) . 
+ 
+ (1) 
+ 
+ If E ′ ​ ( ℚ ℓ ) ​ [ ϕ ′ ] ≠ 0 E^{\prime}({\mathbb{Q}}_{\ell})[\phi^{\prime}]\neq 0 and w = 0 w=0 , then im ⁡ ( F ℓ ′ ) = U ℓ ′ \operatorname{im}(F^{\prime}_{\ell})=U^{\prime}_{\ell} 
+and U ℓ = H ℓ U_{\ell}=H_{\ell} . 
+ 
+ (2) 
+ 
+ If E ​ ( ℚ ℓ ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}}_{\ell})[\phi]\neq 0 and w = 1 w=1 , then im ⁡ ( F ℓ ) = U ℓ \operatorname{im}(F_{\ell})=U_{\ell} 
+and U ℓ ′ = H ℓ ′ U^{\prime}_{\ell}=H^{\prime}_{\ell} . 
+ 
+ 
+ 
+ 
+ 
+ Proof. 
+ 
+ It suffices to prove the second assertion (say), the other one following
+by symmetry. We have E ​ ( ℚ ℓ ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}}_{\ell})[\phi]\neq 0 , so the kernel
+is generated by some P ∈ E ⁡ ( ℚ ℓ ) P\in E({\mathbb{Q}}_{\ell}) , and
+ H ℓ ≅ ℚ ℓ × / ( ℚ ℓ × ) ℓ H_{\ell}\cong{\mathbb{Q}}_{\ell}^{\times}/({\mathbb{Q}}_{\ell}^{\times})^{\ell} . Since ℓ \ell does
+not divide c ℓ ​ ( E ) c_{\ell}(E) , the point  P P must have nonsingular reduction.
+In terms of a minimal integral Weierstrass equation, the descent map
+is then given by a polynomial f ⁡ ( x ) + g ⁡ ( x ) ​ y ∈ ℤ ℓ ​ [ x , y ] f(x)+g(x)y\in{\mathbb{Z}}_{\ell}[x,y] (with
+ deg ⁡ f ≤ ( ℓ − 1 ) / 2 \deg f\leq(\ell-1)/2 and g g monic of degree ( ℓ − 3 ) / 2 (\ell-3)/2 ). It follows
+that F ℓ ​ ( Q ) F_{\ell}(Q) is a unit for all points Q ∈ E ⁡ ( ℚ ℓ ) Q\in E({\mathbb{Q}}_{\ell}) that do not
+reduce to the same point as the origin or  P P . For points in the same
+residue class as  P P , we use that F ℓ ​ ( Q ) = 1 / F ℓ ​ ( − Q ) F_{\ell}(Q)=1/F_{\ell}(-Q) . For points
+in the kernel of reduction, we use that F ℓ ​ ( Q ) = F ℓ ​ ( Q − P ) / F ℓ ​ ( − P ) F_{\ell}(Q)=F_{\ell}(Q-P)/F_{\ell}(-P) .
+So we see that im ⁡ ( F ℓ ) ⊂ U ℓ \operatorname{im}(F_{\ell})\subset U_{\ell} . Since both sides are
+of dimension  1 1 (for im ⁡ ( F ℓ ) \operatorname{im}(F_{\ell}) we use the assumption w = 1 w=1 here),
+they must be equal. The statement on U ℓ ′ U^{\prime}_{\ell} follows by inspection of
+ H ℓ ′ ≅ ( ℚ ℓ ​ ( μ ℓ ) × / ( ℚ ℓ ​ ( μ ℓ ) × ) ℓ ) ( 1 ) H^{\prime}_{\ell}\cong\bigl({\mathbb{Q}}_{\ell}(\mu_{\ell})^{\times}/({\mathbb{Q}}_{\ell}(\mu_{\ell})^{\times})^{\ell})^{(1)} ,
+which is generated by the images of the units ζ \zeta and 1 + λ ℓ 1+\lambda^{\ell} ,
+where ζ \zeta is a primitive ℓ \ell th root of unity and λ = 1 − ζ \lambda=1-\zeta .
+∎ 
+ 
+ 
+ 
+ 
+ 6. Cassels’ formula 
+
+ 
+ We make the following definition. 
+ 
+ 
+ Definition 6.1 . 
+ 
+ 
+
+ 
+ 
+ Σ 1 = { p : c p ​ ( E ) = ℓ ​ c p ​ ( E ′ ) } and Σ 2 = { p : c p ​ ( E ′ ) = ℓ ​ c p ​ ( E ) } . \Sigma_{1}=\{p:c_{p}(E)=\ell c_{p}(E^{\prime})\}\quad\text{and}\quad\Sigma_{2}=\{p:c_{p}(E^{\prime})=\ell c_{p}(E)\}\,. 
+ 
+ 
+ Then S = Σ 1 ∪ Σ 2 ∪ { ℓ } S=\Sigma_{1}\cup\Sigma_{2}\cup\{\ell\} . Note that by the discussion
+in Section  4 , Σ 1 ∪ Σ 2 \Sigma_{1}\cup\Sigma_{2} is exactly the set of
+primes where E E (or equivalently, E ′ E^{\prime} ) has split multiplicative reduction. 
+ 
+ 
+ 
+ Cassels  [ 6 ] has established a formula relating the sizes of
+ Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime}) and Sel ( ϕ ) ⁡ ( ℚ , E ) \operatorname{Sel}^{(\phi)}({\mathbb{Q}},E) . It reads as follows. 
+ 
+
+ 
+ 
+ # ​ Sel ( ϕ ) ​ ( ℚ , E ) # ​ Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) = # ​ E ​ ( ℚ ) ​ [ ϕ ] # ​ E ′ ​ ( ℚ ) ​ [ ϕ ′ ] ​ Ω ⁡ ( E ′ ) Ω ⁡ ( E ) ​ ∏ q c q ​ ( E ′ ) c q ​ ( E ) \frac{\#\operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)}{\#\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})}=\frac{\#E({\mathbb{Q}})[\phi]}{\#E^{\prime}({\mathbb{Q}})[\phi^{\prime}]}\,\frac{\Omega(E^{\prime})}{\Omega(E)}\,\prod_{q}\frac{c_{q}(E^{\prime})}{c_{q}(E)} 
+ 
+ 
+ If E ​ ( ℚ ) ​ [ ϕ ] = 0 E({\mathbb{Q}})[\phi]=0 , then the right hand side is (by Lemma  3.4 and
+Definition  6.1 ) ℓ # ​ Σ 2 − # ​ Σ 1 − w \ell^{\#\Sigma_{2}-\#\Sigma_{1}-w} . Otherwise it is
+ ℓ # ​ Σ 2 − # ​ Σ 1 + 1 − w \ell^{\#\Sigma_{2}-\#\Sigma_{1}+1-w} . (Note that E ′ ​ ( ℚ ) ​ [ ϕ ′ ] = 0 E^{\prime}({\mathbb{Q}})[\phi^{\prime}]=0 according to
+our convention, since the nontrivial points in this kernel are not real.)
+In terms of 𝔽 ℓ {\mathbb{F}}_{\ell} -dimensions, this says the following. 
+ 
+ 
+ Lemma 6.2 
+ 
+ 
+
+ 
+ 
+ dim Sel ( ϕ ) ⁡ ( ℚ , E ) + # ​ Σ 1 + w = dim Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) + # ​ Σ 2 + dim E ⁡ ( ℚ ) ​ [ ϕ ] . \dim\operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)+\#\Sigma_{1}+w=\dim\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})+\#\Sigma_{2}+\dim E({\mathbb{Q}})[\phi]\,. 
+ 
+ 
+ 
+ 
+ 
+ We can combine the information from both Selmer groups in the following way. 
+ 
+ 
+ Lemma 6.3 
+ 
+ Let r r denote the rank of  E ⁡ ( ℚ ) E({\mathbb{Q}}) (and  E ′ ​ ( ℚ ) E^{\prime}({\mathbb{Q}}) ). Then we have 
+ 
+
+ 
+ 
+ r + dim Sh ​ ( ℚ , E ) ​ [ ℓ ] \displaystyle r+\dim{\mbox{{Sh}}}({\mathbb{Q}},E)[\ell] 
+ ≤ r + dim Sh ​ ( ℚ , E ′ ) ​ [ ϕ ′ ] + dim Sh ​ ( ℚ , E ) ​ [ ϕ ] \displaystyle\leq r+\dim{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\phi^{\prime}]+\dim{\mbox{{Sh}}}({\mathbb{Q}},E)[\phi] 
+ 
+ 
+ 
+ 
+ = dim Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) + dim Sel ( ϕ ) ⁡ ( ℚ , E ) − dim E ⁡ ( ℚ ) ​ [ ϕ ] \displaystyle=\dim\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})+\dim\operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)-\dim E({\mathbb{Q}})[\phi] 
+ 
+ 
+ 
+ 
+ = 2 ​ dim Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) − # ​ Σ 1 + # ​ Σ 2 − w \displaystyle=2\dim\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})-\#\Sigma_{1}+\#\Sigma_{2}-w 
+ 
+ 
+ 
+ 
+ = 2 ​ ( dim Sel ( ϕ ) ⁡ ( ℚ , E ) − dim E ⁡ ( ℚ ) ​ [ ϕ ] ) + # ​ Σ 1 − # ​ Σ 2 + w . \displaystyle=2\bigl(\dim\operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)-\dim E({\mathbb{Q}})[\phi]\bigr)+\#\Sigma_{1}-\#\Sigma_{2}+w\,. 
+ 
+ 
+ The same bound holds for dim Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] \dim{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell] .
+In particular, we get an upper bound for dim Sh ​ ( ℚ , E ) ​ [ ℓ ] \dim{\mbox{{Sh}}}({\mathbb{Q}},E)[\ell] 
+and dim Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] \dim{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell] if
+we know the rank  r r and the size of one of the two Selmer groups. 
+ 
+ 
+ 
+ Proof. 
+ 
+ Note first that we have E ​ ( ℚ ) ​ [ ϕ ] = E ​ ( ℚ ) ​ [ ℓ ] E({\mathbb{Q}})[\phi]=E({\mathbb{Q}})[\ell] . The inclusion ‘ ⊂ \subset ’
+is trivial. For the reverse inclusion, let P P be a rational ℓ \ell -torsion point
+on  E E . Then ϕ ⁡ ( P ) \phi(P) is in E ′ ​ [ ϕ ′ ] ∩ E ′ ​ ( ℝ ) = 0 E^{\prime}[\phi^{\prime}]\cap E^{\prime}({\mathbb{R}})=0 , so P ∈ E ​ ( ℚ ) ​ [ ϕ ] P\in E({\mathbb{Q}})[\phi] . 
+ 
+ 
+ We have the exact sequences 
+ 
+
+ 
+ 
+ 0 ⟶ E ⁡ ( ℚ ) ϕ ′ ​ ( E ′ ​ ( ℚ ) ) ⟶ Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) ⟶ Sh ​ ( ℚ , E ′ ) ​ [ ϕ ′ ] ⟶ 0 \displaystyle 0\longrightarrow\frac{E({\mathbb{Q}})}{\phi^{\prime}(E^{\prime}({\mathbb{Q}}))}\longrightarrow\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\phi^{\prime}]\longrightarrow 0 
+ 
+ 
+ 
+ 0 ⟶ E ′ ​ ( ℚ ) ϕ ⁡ ( E ⁡ ( ℚ ) ) ⟶ Sel ( ϕ ) ⁡ ( ℚ , E ) ⟶ Sh ​ ( ℚ , E ) ​ [ ϕ ] ⟶ 0 \displaystyle 0\longrightarrow\frac{E^{\prime}({\mathbb{Q}})}{\phi(E({\mathbb{Q}}))}\longrightarrow\operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E)[\phi]\longrightarrow 0 
+ 
+ 
+ 
+ 0 = E ′ ​ ( ℚ ) ​ [ ϕ ′ ] ⟶ E ′ ​ ( ℚ ) ϕ ⁡ ( E ⁡ ( ℚ ) ) ⟶ E ⁡ ( ℚ ) ℓ ​ E ​ ( ℚ ) ⟶ E ⁡ ( ℚ ) ϕ ′ ​ ( E ′ ​ ( ℚ ) ) ⟶ 0 \displaystyle 0=E^{\prime}({\mathbb{Q}})[\phi^{\prime}]\longrightarrow\frac{E^{\prime}({\mathbb{Q}})}{\phi(E({\mathbb{Q}}))}\longrightarrow\frac{E({\mathbb{Q}})}{\ell E({\mathbb{Q}})}\longrightarrow\frac{E({\mathbb{Q}})}{\phi^{\prime}(E^{\prime}({\mathbb{Q}}))}\longrightarrow 0 
+ 
+ 
+ 
+ 0 ⟶ Sh ​ ( ℚ , E ) ​ [ ϕ ] ⟶ Sh ​ ( ℚ , E ) ​ [ ℓ ] ⟶ Sh ​ ( ℚ , E ′ ) ​ [ ϕ ′ ] , \displaystyle 0\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E)[\phi]\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E)[\ell]\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\phi^{\prime}]\,, 
+ 
+ 
+ and we know that 
+ 
+
+ 
+ 
+ dim E ⁡ ( ℚ ) / ℓ ​ E ​ ( ℚ ) = r + dim E ⁡ ( ℚ ) ​ [ ℓ ] = r + dim E ⁡ ( ℚ ) ​ [ ϕ ] . \dim E({\mathbb{Q}})/\ell E({\mathbb{Q}})=r+\dim E({\mathbb{Q}})[\ell]=r+\dim E({\mathbb{Q}})[\phi]\,. 
+ 
+ 
+ From this, we can deduce that 
+ 
+
+ 
+ 
+ r + dim Sh ​ ( ℚ , E ) ​ [ ℓ ] \displaystyle r+\dim{\mbox{{Sh}}}({\mathbb{Q}},E)[\ell] 
+ ≤ r + dim Sh ​ ( ℚ , E ′ ) ​ [ ϕ ′ ] + dim Sh ​ ( ℚ , E ) ​ [ ϕ ] \displaystyle\leq r+\dim{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\phi^{\prime}]+\dim{\mbox{{Sh}}}({\mathbb{Q}},E)[\phi] 
+ 
+ 
+ 
+ 
+ = dim E ⁡ ( ℚ ) ϕ ′ ​ ( E ′ ​ ( ℚ ) ) + dim E ′ ​ ( ℚ ) ϕ ⁡ ( E ⁡ ( ℚ ) ) − dim E ⁡ ( ℚ ) ​ [ ϕ ] \displaystyle=\dim\frac{E({\mathbb{Q}})}{\phi^{\prime}(E^{\prime}({\mathbb{Q}}))}+\dim\frac{E^{\prime}({\mathbb{Q}})}{\phi(E({\mathbb{Q}}))}-\dim E({\mathbb{Q}})[\phi] 
+ 
+ 
+ 
+ 
+ + dim Sh ( ℚ , E ′ ) [ ϕ ′ ] + dim Sh ( ℚ , E ) [ ϕ ] \displaystyle\qquad{}+\dim{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\phi^{\prime}]+\dim{\mbox{{Sh}}}({\mathbb{Q}},E)[\phi] 
+ 
+ 
+ 
+ 
+ = dim Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) + dim Sel ( ϕ ) ⁡ ( ℚ , E ) − dim E ⁡ ( ℚ ) ​ [ ϕ ] \displaystyle=\dim\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})+\dim\operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)-\dim E({\mathbb{Q}})[\phi] 
+ 
+ 
+ 
+ 
+ = 2 ​ dim Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) − # ​ Σ 1 + # ​ Σ 2 − w \displaystyle=2\dim\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})-\#\Sigma_{1}+\#\Sigma_{2}-w 
+ 
+ 
+ 
+ 
+ = 2 ​ dim Sel ( ϕ ) ⁡ ( ℚ , E ) + # ​ Σ 1 − # ​ Σ 2 + w − 2 ​ dim E ⁡ ( ℚ ) ​ [ ϕ ] . \displaystyle=2\dim\operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)+\#\Sigma_{1}-\#\Sigma_{2}+w-2\dim E({\mathbb{Q}})[\phi]\,. 
+ 
+ 
+ For the last two equalities, we use Lemma  6.2 . 
+ 
+ 
+ To get the bound for dim Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] \dim{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell] , we use the exact sequence 
+ 
+
+ 
+ 
+ 0 ⟶ Sh ​ ( ℚ , E ′ ) ​ [ ϕ ′ ] ⟶ Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] ⟶ Sh ​ ( ℚ , E ) ​ [ ϕ ] . ∎ 0\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\phi^{\prime}]\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell]\longrightarrow{\mbox{{Sh}}}({\mathbb{Q}},E)[\phi]\,.\qed 
+ 
+ 
+ 
+ 
+ 
+ Remark 6.4 . 
+ 
+ 
+ (1) 
+ 
+ If Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) (or equivalently, Sh ​ ( ℚ , E ′ ) {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime}) ) is finite, then the sum of the
+dimensions of Sh ​ ( ℚ , E ′ ) ​ [ ϕ ′ ] {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\phi^{\prime}] and Sh ​ ( ℚ , E ) ​ [ ϕ ] {\mbox{{Sh}}}({\mathbb{Q}},E)[\phi] is even, and it
+follows that the rank  r r has the same parity as # ​ Σ 1 + # ​ Σ 2 + w \#\Sigma_{1}+\#\Sigma_{2}+w . 
+ 
+ (2) 
+ 
+ Recall that Σ 1 ∪ Σ 2 \Sigma_{1}\cup\Sigma_{2} is the set of primes of split
+multiplicative reduction. By [ 14 , Theorem 5] the root number
+ ε ⁡ ( E / ℚ ) \varepsilon(E/{\mathbb{Q}}) for E E is given in terms of local Artin symbols and the local root
+number at ℓ \ell : 
+ 
+
+ 
+ 
+ ε ⁡ ( E / ℚ ) = ( − 1 ) 1 + # ​ Σ 1 + # ​ Σ 2 ​ ε ​ ( E / ℚ ℓ ) ​ ∏ p ≠ ℓ ​  additive ( − 1 , ℚ p ​ ( P ) / ℚ p ) . \varepsilon(E/{\mathbb{Q}})=(-1)^{1+\#\Sigma_{1}+\#\Sigma_{2}}\varepsilon(E/{\mathbb{Q}}_{\ell})\prod_{p\neq\ell\text{ additive}}(-1,{\mathbb{Q}}_{p}(P)/{\mathbb{Q}}_{p})\,\,. 
+ 
+ 
+ Since the parity conjecture is known
+for Selmer groups  [ 13 , Theorem 1.4] 
+and we are assuming Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) is finite,
+the observation made in ( 1 ) above implies that
+ ( − 1 ) # ​ Σ 1 + # ​ Σ 2 + w = ε ⁡ ( E / ℚ ) (-1)^{\#\Sigma_{1}+\#\Sigma_{2}+w}=\varepsilon(E/{\mathbb{Q}}) . Combining this with the
+product formula for the Artin symbol and the fact that the Artin symbol
+is trivial for primes p ≠ ℓ p\neq\ell of semistable reduction
+(see  [ 14 ] again) and at infinity according to our normalization,
+this gives us a formula for the local root number at  ℓ \ell : 
+ 
+
+ 
+ 
+ ε ⁡ ( E / ℚ ℓ ) = ( − 1 ) 1 − w ​ ( − 1 , ℚ ℓ ​ ( P ) / ℚ ℓ ) . \varepsilon(E/{\mathbb{Q}}_{\ell})=(-1)^{1-w}(-1,{\mathbb{Q}}_{\ell}(P)/{\mathbb{Q}}_{\ell})\,. 
+ 
+ 
+ Note that since this expression only involves local data, it will
+be valid whenever E E has an ℓ \ell -isogeny defined over  ℚ ℓ {\mathbb{Q}}_{\ell} . 
+ 
+ 
+ 
+ 
+ 
+ 
+ 7. The main result 
+
+ 
+ We apply Lemma  3.2 to
+obtain the following expressions for the Selmer groups. 
+ 
+ 
+ Theorem 7.1 
+ 
+ Let ϕ : E → E ′ \phi:E\to E^{\prime} be an isogeny of prime degree  ℓ > 3 \ell>3 of elliptic
+curves over  ℚ {\mathbb{Q}} , with dual isogeny ϕ ′ : E ′ → E \phi^{\prime}:E^{\prime}\to E , and assume that
+ E ⁡ [ ϕ ] ⊂ E ⁡ ( ℝ ) E[\phi]\subset E({\mathbb{R}}) . Let K K and  K ′ K^{\prime} be the splitting fields
+of  E ⁡ [ ϕ ] E[\phi] and  E ′ ​ [ ϕ ′ ] E^{\prime}[\phi^{\prime}] , respectively, and define Σ 1 \Sigma_{1} , Σ 2 \Sigma_{2} 
+and  w w as in Definitions 6.1 and  3.3 above. 
+ 
+ 
+ If ℓ ∤ c ℓ ​ ( E ) ​ c ℓ ​ ( E ′ ) \ell\nmid c_{\ell}(E)c_{\ell}(E^{\prime}) , w = 1 w=1 and E ​ ( ℚ ℓ ) ​ [ ϕ ] = 0 E({\mathbb{Q}}_{\ell})[\phi]=0 ,
+then let S 1 = Σ 1 ∪ { ℓ } S_{1}=\Sigma_{1}\cup\{\ell\} , else let S 1 = Σ 1 S_{1}=\Sigma_{1} . 
+ 
+ 
+ If ℓ ∤ c ℓ ​ ( E ) ​ c ℓ ​ ( E ′ ) \ell\nmid c_{\ell}(E)c_{\ell}(E^{\prime}) , w = 0 w=0 and E ′ ​ ( ℚ ℓ ) ​ [ ϕ ′ ] = 0 E^{\prime}({\mathbb{Q}}_{\ell})[\phi^{\prime}]=0 ,
+then let S 2 = Σ 2 ∪ { ℓ } S_{2}=\Sigma_{2}\cup\{\ell\} , else let S 2 = Σ 2 S_{2}=\Sigma_{2} . 
+ 
+ 
+ Let 
+ 
+
+ 
+ 
+ α : K ​ ( S 1 , ℓ ) ( 1 ) ⟶ K ​ ( S 2 , ℓ ) ∗ and β : K ′ ​ ( S 2 , ℓ ) ( 1 ) ⟶ K ′ ​ ( S 1 , ℓ ) ∗ \alpha:K(S_{1},\ell)^{(1)}\longrightarrow K(S_{2},\ell)^{*}\quad\text{and}\quad\beta:K^{\prime}(S_{2},\ell)^{(1)}\longrightarrow K^{\prime}(S_{1},\ell)^{*} 
+ 
+ 
+ be the canonical maps. 
+ 
+ 
+ Then Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) = ker ⁡ α \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})=\ker\alpha unless
+ ℓ ∤ c ℓ ​ ( E ) ​ c ℓ ​ ( E ′ ) \ell\nmid c_{\ell}(E)c_{\ell}(E^{\prime}) , w = 0 w=0 and E ′ ​ ( ℚ ℓ ) ​ [ ϕ ′ ] ≠ 0 E^{\prime}({\mathbb{Q}}_{\ell})[\phi^{\prime}]\neq 0 ,
+and Sel ( ϕ ) ⁡ ( ℚ , E ) = ker ⁡ β \operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)=\ker\beta unless
+ ℓ ∤ c ℓ ​ ( E ) ​ c ℓ ​ ( E ′ ) \ell\nmid c_{\ell}(E)c_{\ell}(E^{\prime}) , w = 1 w=1 and E ​ ( ℚ ℓ ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}}_{\ell})[\phi]\neq 0 . 
+ 
+ 
+ In the two excluded cases, we still have inclusions
+ Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) ⊂ ker ⁡ α \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})\subset\ker\alpha and
+ Sel ( ϕ ) ⁡ ( ℚ , E ) ⊂ ker ⁡ β \operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)\subset\ker\beta , respectively. 
+ 
+ 
+ 
+ We see that in each case, we obtain an explicit description for at least one
+of the two Selmer groups, which we can therefore determine fairly easily.
+We repeat the observation that this is sufficient to obtain a bound on the
+ ℓ \ell -torsion in  Sh , compare Lemma  6.3 . 
+ 
+ 
+ Proof. 
+ 
+ We observe that in all relevant cases, the sets S 1 S_{1} and  S 2 S_{2} 
+correspond to those defined in Lemma  3.2 . For primes p ≠ ℓ p\neq\ell ,
+this follows from Lemma  4.1 , which also covers the case p = ℓ p=\ell 
+when ℓ | c ℓ ​ ( E ) ​ c ℓ ​ ( E ′ ) \ell\mid c_{\ell}(E)c_{\ell}(E^{\prime}) . The remaining cases for p = ℓ p=\ell 
+are dealt with in Lemmas 3.5 and  5.1 . In the cases
+where we do not claim equality, we fail to take into account the local
+condition at  ℓ \ell (which is of codimension 1 in  U ℓ = H ℓ U_{\ell}=H_{\ell} or
+ U ℓ ′ = H ℓ ′ U^{\prime}_{\ell}=H^{\prime}_{\ell} ).
+∎ 
+ 
+ 
+ 
+ This provides some easy bounds on the
+Selmer groups. To make this more precise, we observe the following.
+We denote the class number of a number field  K K by  h K h_{K} . 
+ 
+ 
+ Lemma 7.2 
+ 
+ Let K / ℚ K/{\mathbb{Q}} be a Galois extension with Galois group a subgroup of  𝔽 ℓ × {\mathbb{F}}_{\ell}^{\times} .
+Let S S be a finite set of primes, and denote by S ′ ⊂ S S^{\prime}\subset S the subset
+of primes that are totally split in  K K . If ℓ ∤ h K \ell\nmid h_{K} , then 
+ 
+
+ 
+ 
+ dim 𝔽 ℓ K ​ ( S , ℓ ) ( 1 ) = # ​ S ′ + 1 \dim_{{\mathbb{F}}_{\ell}}K(S,\ell)^{(1)}=\#S^{\prime}+1 
+ 
+ 
+ if K K is totally real but K ≠ ℚ K\neq{\mathbb{Q}} , or K = ℚ ⁡ ( μ ℓ ) K={\mathbb{Q}}(\mu_{\ell}) with the
+standard action on  μ ℓ \mu_{\ell} , and 
+ 
+
+ 
+ 
+ dim 𝔽 ℓ K ​ ( S , ℓ ) ( 1 ) = # ​ S ′ \dim_{{\mathbb{F}}_{\ell}}K(S,\ell)^{(1)}=\#S^{\prime} 
+ 
+ 
+ otherwise. 
+ 
+ 
+ 
+ Proof. 
+ 
+ The case K = ℚ K={\mathbb{Q}} is clear. In general there is an exact sequence 
+ 
+
+ 
+ 
+ 0 ⟶ U S / U S ℓ ⟶ K ⁡ ( S , ℓ ) ⟶ Cl S ⁡ ( K ) ​ [ ℓ ] ⟶ 0 0\longrightarrow U_{S}/U_{S}^{\ell}\longrightarrow K(S,\ell)\longrightarrow\operatorname{Cl}_{S}(K)[\ell]\longrightarrow 0 
+ 
+ 
+ where U S U_{S} is the group of S S -units of  K K and Cl S ⁡ ( K ) \operatorname{Cl}_{S}(K) is the
+ S S -class group. The assumption ℓ ∤ h K \ell\nmid h_{K} implies that
+ Cl S ⁡ ( K ) ​ [ ℓ ] = 0 \operatorname{Cl}_{S}(K)[\ell]=0 . By the Dirichlet unit theorem, the group U S U_{S} 
+has torsion-free rank # ​ S K + # ​ Σ K − 1 \#S_{K}+\#\Sigma_{K}-1 , where S K S_{K} is the
+set of places of  K K above primes in  S S and Σ K \Sigma_{K} is the
+set of infinite places of  K K .
+Let G ⊂ 𝔽 ℓ × G\subset{\mathbb{F}}_{\ell}^{\times} be the (cyclic) Galois group
+of  K / ℚ K/{\mathbb{Q}} . The representation of  G G on the ℚ {\mathbb{Q}} -vector space
+ U S ⊗ ℤ ℚ U_{S}\otimes_{{\mathbb{Z}}}{\mathbb{Q}} must involve all characters of  G G of fixed
+order  n | # ​ G n\mid\#G with the same multiplicity  m n m_{n} . Let K n K_{n} be
+the subfield of  K K of degree  n n . Then 
+ 
+
+ 
+ 
+ ∑ k | n m k ​ φ ​ ( k ) = # ​ S K n + # ​ Σ K n − 1 \sum_{k\mid n}m_{k}\varphi(k)=\#S_{K_{n}}+\#\Sigma_{K_{n}}-1 
+ 
+ 
+ for all n | # ​ G n\mid\#G . We then have dim K ​ ( S , ℓ ) ( 1 ) = m # ​ G \dim K(S,\ell)^{(1)}=m_{\#G} 
+(plus 1 if μ ℓ ⊂ K \mu_{\ell}\subset K with the standard action).
+We solve this system of equations. Note that the right hand side can
+be written as a sum 
+ 
+
+ 
+ 
+ − 1 + # ​ Σ K n + ∑ p ∈ S # ​ { p } K n . -1+\#\Sigma_{K_{n}}+\sum_{p\in S}\#\{p\}_{K_{n}}\,. 
+ 
+ (7.1) 
+ 
+ Since the left hand side is linear in the  m k m_{k} , the solution is obtained
+as a sum of solutions corresponding to the individual summands in ( 7.1 ).
+Let d p d_{p} be the index of the decomposition group of  p p inside  G G .
+Then we have # ​ { p } K n = gcd ⁡ ( n , d p ) \#\{p\}_{K_{n}}=\gcd(n,d_{p}) , and the solution for this
+right hand side is given by m k = 1 m_{k}=1 if k | d p k\mid d_{p} and m k = 0 m_{k}=0 otherwise.
+An analogous statement holds for the contribution of  Σ K n \Sigma_{K_{n}} ,
+with d ∞ d_{\infty} the index of the subgroup generated by complex conjugation.
+The first summand  − 1 -1 in ( 7.1 ) contributes m 1 = − 1 m_{1}=-1 and m k = 0 m_{k}=0 
+for k > 1 k>1 . In total, we see that m # ​ G m_{\#G} counts the number of places
+in  S ∪ { ∞ } S\cup\{\infty\} such that the decomposition group is trivial,
+which means that they split completely in  K K . This gives the result when
+ K ≠ ℚ ⁡ ( μ ℓ ) K\neq{\mathbb{Q}}(\mu_{\ell}) , since then the S S -unit group has no ℓ \ell -torsion.
+For K = ℚ ⁡ ( μ ℓ ) K={\mathbb{Q}}(\mu_{\ell}) , we get an additional dimension from  μ ℓ \mu_{\ell} 
+when 𝔽 ℓ × {\mathbb{F}}_{\ell}^{\times} acts on it in the standard way.
+∎ 
+ 
+ 
+ 
+ This applies to our situation in the following way. 
+ 
+ 
+ Corollary 7.3 
+ 
+ In the situation of Theorem  7.1 , the following assertions hold. 
+ 
+ (1) 
+ 
+ If ℓ ∤ h K \ell\nmid h_{K} , then we have 
+ 
+
+ 
+ 
+ dim K ​ ( S 1 , ℓ ) ( 1 ) = # ​ Σ 1 + 1 − dim E ⁡ ( ℚ ) ​ [ ϕ ] , \dim K(S_{1},\ell)^{(1)}=\#\Sigma_{1}+1-\dim E({\mathbb{Q}})[\phi]\,, 
+ 
+ 
+ and therefore (writing Sh ​ [ ℓ ] {\mbox{{Sh}}}[\ell] for either Sh ​ ( ℚ , E ) ​ [ ℓ ] {\mbox{{Sh}}}({\mathbb{Q}},E)[\ell] 
+or Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell] ) 
+ 
+
+ 
+ 
+ r + dim Sh ​ [ ℓ ] ≤ # ​ Σ 1 + # ​ Σ 2 + 2 ​ ( 1 − dim E ⁡ ( ℚ ) ​ [ ϕ ] ) − w . r+\dim{\mbox{{Sh}}}[\ell]\leq\#\Sigma_{1}+\#\Sigma_{2}+2(1-\dim E({\mathbb{Q}})[\phi])-w\,. 
+ 
+ 
+ 
+ (2) 
+ 
+ If ℓ ∤ h K ′ \ell\nmid h_{K^{\prime}} , then we have 
+ 
+
+ 
+ 
+ dim K ′ ​ ( S 2 , ℓ ) ( 1 ) = # ​ Σ 2 + dim E ⁡ ( ℚ ) ​ [ ϕ ] , \dim K^{\prime}(S_{2},\ell)^{(1)}=\#\Sigma_{2}+\dim E({\mathbb{Q}})[\phi]\,, 
+ 
+ 
+ and therefore (writing Sh ​ [ ℓ ] {\mbox{{Sh}}}[\ell] for either Sh ​ ( ℚ , E ) ​ [ ℓ ] {\mbox{{Sh}}}({\mathbb{Q}},E)[\ell] 
+or Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell] ) 
+ 
+
+ 
+ 
+ r + dim Sh ​ [ ℓ ] ≤ # ​ Σ 1 + # ​ Σ 2 + w . r+\dim{\mbox{{Sh}}}[\ell]\leq\#\Sigma_{1}+\#\Sigma_{2}+w\,. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Proof. 
+ 
+ 
+ (1) 
+ 
+ First note that for all p ∈ Σ 1 p\in\Sigma_{1} , p p is totally split
+in  K K (since by the discussion in Section  4 , we have
+ E ​ ( ℚ p ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}}_{p})[\phi]\neq 0 ). If S 1 ≠ Σ 1 S_{1}\neq\Sigma_{1} , then
+ E ​ ( ℚ ℓ ) ​ [ ϕ ] = 0 E({\mathbb{Q}}_{\ell})[\phi]=0 , and so the additional element  ℓ \ell 
+of  S 1 S_{1} does not split completely. In the notation of Lemma  7.2 ,
+we thus have S 1 ′ = Σ 1 S^{\prime}_{1}=\Sigma_{1} . Also, K K is totally real.
+The claim on the dimension of  K ​ ( S 1 , ℓ ) ( 1 ) K(S_{1},\ell)^{(1)} follows.
+By Theorem  7.1 , we have 
+ 
+
+ 
+ 
+ Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) ⊂ ker ⁡ α ⊂ K ​ ( S 1 , ℓ ) ( 1 ) , \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})\subset\ker\alpha\subset K(S_{1},\ell)^{(1)}\,, 
+ 
+ 
+ so dim Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) ≤ # ​ Σ 1 + 1 − dim E ⁡ ( ℚ ) ​ [ ϕ ] \dim\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})\leq\#\Sigma_{1}+1-\dim E({\mathbb{Q}})[\phi] .
+Lemma  6.3 now gives the estimate on r + dim Sh ​ [ ℓ ] r+\dim{\mbox{{Sh}}}[\ell] . 
+ 
+ (2) 
+ 
+ In the same way as in part (1), we find that S 2 ′ = Σ 2 S^{\prime}_{2}=\Sigma_{2} .
+Now K ′ K^{\prime} is not totally real, so Lemma  7.2 gives the
+dimension of  K ′ ​ ( S 2 , ℓ ) ( 1 ) K^{\prime}(S_{2},\ell)^{(1)} as stated. The estimate
+then follows using Lemma  6.3 as in part (1). ∎ 
+ 
+ 
+ 
+ 
+ 
+ Example 7.4 . 
+ 
+ Let ℓ ≥ 11 \ell\geq 11 be a prime, and let ϕ : E → E ′ \phi:E\to E^{\prime} be an ℓ \ell -isogeny
+of elliptic curves of conductor  ℓ 2 \ell^{2} (such that E ⁡ [ ϕ ] ⊂ E ⁡ ( ℝ ) E[\phi]\subset E({\mathbb{R}}) 
+as usual). By work of Mazur  [ 22 ] we have ℓ ≤ 163 \ell\leq 163 , and we find
+that in fact this applies to exactly the following curves  E E (with
+ ℓ = 11 , 19 , 43 , 67 , 163 \ell=11,19,43,67,163 ): 
+ 
+
+ 
+ 
+ 121a2, 121b1, 121c2,  361a1,  1849a1,  4489a1
+ and  26569a1 . \displaystyle\text{121a2, 121b1, 121c2, \quad 361a1, \quad 1849a1, \quad 4489a1
+\quad and \quad 26569a1}\,. 
+ 
+ 
+ (We use the labeling of the Cremona database  [ 8 ] .) 
+ 
+ 
+ By [ 35 , Proposition VII.4.1] , the points in E ⁡ [ ϕ ] E[\phi] 
+and  E ′ ​ [ ϕ ′ ] E^{\prime}[\phi^{\prime}] are defined over an abelian extension of  ℚ {\mathbb{Q}} of degree
+dividing  ℓ − 1 \ell-1 and only ramified at  ℓ \ell . By the Kronecker-Weber theorem
+ [ 27 , Theorem V.1.10] , all such number fields are contained
+in  ℚ ⁡ ( μ ℓ ) {\mathbb{Q}}(\mu_{\ell}) . The field K = ℚ ⁡ ( P ) K={\mathbb{Q}}(P) for any
+ P ∈ E ⁡ [ ϕ ] ∖ { 0 } P\in E[\phi]\setminus\{0\} is totally real, hence contained in the maximal
+totally real subfield  ℚ ​ ( μ ℓ ) + {\mathbb{Q}}(\mu_{\ell})^{+} of  ℚ ⁡ ( μ ℓ ) {\mathbb{Q}}(\mu_{\ell}) . By [ 4 ] ,
+for example, it is known that ℓ \ell does not divide the class number
+of  ℚ ​ ( μ ℓ ) + {\mathbb{Q}}(\mu_{\ell})^{+} . Since [ ℚ ( μ ℓ ) + : K ] [{\mathbb{Q}}(\mu_{\ell})^{+}:K] divides ℓ − 1 \ell-1 and hence
+is coprime to  ℓ \ell , this implies that ℓ ∤ h K \ell\nmid h_{K} . If ℓ \ell is a
+regular prime, i.e.,   ℓ ≠ 67 \ell\neq 67 , then ℓ ∤ h K ′ \ell\nmid h_{K^{\prime}} as well. 
+ 
+ 
+ Since K K is totally ramified at  ℓ \ell , we have that
+ [ ℚ ℓ ( P ) : ℚ ℓ ] = [ K : ℚ ] [{\mathbb{Q}}_{\ell}(P):{\mathbb{Q}}_{\ell}]=[K:{\mathbb{Q}}] . Again by work of Mazur, E E has
+no rational ℓ \ell -torsion, implying that K ≠ ℚ K\neq{\mathbb{Q}} . This implies
+ P ∉ E ⁡ ( ℚ ℓ ) P\notin E({\mathbb{Q}}_{\ell}) , so E ​ ( ℚ ℓ ) ​ [ ϕ ] = 0 E({\mathbb{Q}}_{\ell})[\phi]=0 . In the same way,
+we see that E ′ ​ ( ℚ ℓ ) ​ [ ϕ ′ ] = 0 E^{\prime}({\mathbb{Q}}_{\ell})[\phi^{\prime}]=0 . 
+ 
+ 
+ Since E E has additive reduction at  ℓ \ell and good reduction everywhere
+else, we find Σ 1 = Σ 2 = ∅ \Sigma_{1}=\Sigma_{2}=\emptyset . If ℓ = 67 \ell=67 , we verify
+that w = 1 w=1 . Corollary  7.3 now shows that 
+ 
+
+ 
+ 
+ r + dim 𝔽 ℓ Sh ​ ( ℚ , E ) ​ [ ℓ ] ≤ w . r+\dim_{{\mathbb{F}}_{\ell}}{\mbox{{Sh}}}({\mathbb{Q}},E)[\ell]\leq w\,. 
+ 
+ 
+ We then verify that the rank is equal to  w w , and we see that 
+ 
+
+ 
+ 
+ Sh ​ ( ℚ , E ) ​ [ ℓ ] = Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] = 0 . {\mbox{{Sh}}}({\mathbb{Q}},E)[\ell]={\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell]=0\,. 
+ 
+ 
+ 
+ 
+ 
+ Example 7.5 . 
+ 
+ Consider E = 294a1 E=\text{294a1} with 7 7 -isogenous curve E ′ = 294a2 E^{\prime}=\text{294a2} .
+We find Σ 1 = ∅ \Sigma_{1}=\emptyset , Σ 2 = { 2 } \Sigma_{2}=\{2\} , w = 1 w=1 , and the rank r = 0 r=0 .
+We have K = ℚ ​ ( μ 7 ) + K={\mathbb{Q}}(\mu_{7})^{+} (the maximal real subfield of  ℚ ⁡ ( μ 7 ) {\mathbb{Q}}(\mu_{7}) )
+and K ′ = ℚ ⁡ ( − 7 ) K^{\prime}={\mathbb{Q}}(\sqrt{-7}) . Note that Corollary  7.3 gives a bound
+of  2 2 for the dimension
+of Sh ​ ( ℚ , E ) ​ [ 7 ] {\mbox{{Sh}}}({\mathbb{Q}},E)[7] . So we need to look more carefully to prove that there
+is no 7-torsion in  Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) . According to Theorem  7.1 , 
+ 
+
+ 
+ 
+ Sel ( ϕ ) ( ℚ , E ) = ker ( β : K ′ ( { 2 } , 7 ) ( 1 ) → K ′ ( { 7 } , 7 ) ∗ ) . \operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)=\ker\bigl(\beta:K^{\prime}(\{2\},7)^{(1)}\to K^{\prime}(\{7\},7)^{*}\bigr)\,. 
+ 
+ 
+ The group K ′ ​ ( { 2 } , 7 ) K^{\prime}(\{2\},7) is generated by (the classes of) 1 + − 7 1+\sqrt{-7} 
+and 1 − − 7 1-\sqrt{-7} ; the two are swapped by the nontrivial automorphism.
+Therefore K ′ ​ ( { 2 } , 7 ) ( 1 ) K^{\prime}(\{2\},7)^{(1)} is generated by their quotient. We check
+that 1 + − 7 1 − − 7 \frac{1+\sqrt{-7}}{1-\sqrt{-7}} is not a seventh power
+in  ℚ 7 ​ ( − 7 ) {\mathbb{Q}}_{7}(\sqrt{-7}) . This implies that β \beta is injective, hence
+ Sel ( ϕ ) ⁡ ( ℚ , E ) = 0 \operatorname{Sel}^{(\phi)}({\mathbb{Q}},E)=0 . Lemma  6.3 then gives the bound 
+ 
+
+ 
+ 
+ dim Sh ​ ( ℚ , E ) ​ [ 7 ] ≤ 0 + 0 − 1 + 1 = 0 . \dim{\mbox{{Sh}}}({\mathbb{Q}},E)[7]\leq 0+0-1+1=0\,. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 8. When there is rational ℓ \ell -torsion 
+
+ 
+ For the sake of completeness, we now consider the case that E ​ ( ℚ ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}})[\phi]\neq 0 .
+From Theorem  7.1 and Lemma  6.2 , we obtain the following,
+which essentially reproduces Theorem 1 of Tom Fisher’s thesis  [ 16 ] 
+(note that ℓ = 5 \ell=5 or  7 7 if E ​ ( ℚ ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}})[\phi]\neq 0 ). Our version has
+the slight advantage that it expresses the relevant data directly in terms of
+the curves in question, whereas Fisher uses the parameter λ ∈ X 1 ​ ( ℓ ) \lambda\in X_{1}(\ell) 
+corresponding to a generator of  E ⁡ [ ϕ ] E[\phi] . 
+ 
+ 
+ Corollary 8.1 
+ 
+ Assume that we have a nontrivial point P P in E ​ ( ℚ ) ​ [ ϕ ] E({\mathbb{Q}})[\phi] .
+Let S 1 = Σ 1 S_{1}=\Sigma_{1} , and set S 2 = Σ 2 S_{2}=\Sigma_{2} if w = 1 w=1 or ℓ ∈ Σ 1 \ell\in\Sigma_{1} ,
+ S 2 = Σ 2 ∪ { ℓ } S_{2}=\Sigma_{2}\cup\{\ell\} otherwise. Let 
+ 
+
+ 
+ 
+ α : ℚ ⁡ ( S 1 , ℓ ) ⟶ ℚ ​ ( S 2 , ℓ ) ∗ \alpha:{\mathbb{Q}}(S_{1},\ell)\longrightarrow{\mathbb{Q}}(S_{2},\ell)^{*} 
+ 
+ 
+ be the canonical map.
+Then Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) = ker ⁡ α \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})=\ker\alpha , and 
+ 
+
+ 
+ 
+ r + dim 𝔽 ℓ Sh ​ ( ℚ , E ) ​ [ ℓ ] ≤ 2 ​ dim 𝔽 ℓ ker ⁡ α − # ​ Σ 1 + # ​ Σ 2 − w ≤ # ​ Σ 1 + # ​ Σ 2 − w . r+\dim_{{\mathbb{F}}_{\ell}}{\mbox{{Sh}}}({\mathbb{Q}},E)[\ell]\leq 2\dim_{{\mathbb{F}}_{\ell}}\ker\alpha-\#\Sigma_{1}+\#\Sigma_{2}-w\leq\#\Sigma_{1}+\#\Sigma_{2}-w\,. 
+ 
+ 
+ 
+ 
+ 
+ Proof. 
+ 
+ The result on the Selmer group follows from Theorem  7.1 .
+(Note that E ​ ( ℚ ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}})[\phi]\neq 0 implies E ​ ( ℚ ℓ ) ​ [ ϕ ] ≠ 0 E({\mathbb{Q}}_{\ell})[\phi]\neq 0 
+and therefore E ′ ​ ( ℚ ℓ ) ​ [ ϕ ′ ] = 0 E^{\prime}({\mathbb{Q}}_{\ell})[\phi^{\prime}]=0 . Recall that for p ∈ Σ 2 p\in\Sigma_{2} ,
+we have E ⁡ [ ϕ ] ≅ μ ℓ E[\phi]\cong\mu_{\ell} as ℚ p {\mathbb{Q}}_{p} -Galois modules. Since
+in the present situation E ⁡ [ ϕ ] E[\phi] consists of rational points, this
+is only possible if p ≡ 1 mod ℓ p\equiv 1\bmod\ell . In particular, ℓ ∉ Σ 2 \ell\notin\Sigma_{2} .)
+The general bound of Lemma  6.3 and the trivial fact
+that dim ℚ ⁡ ( S , ℓ ) = # ​ S \dim{\mathbb{Q}}(S,\ell)=\#S then give the estimates.
+∎ 
+ 
+ 
+ 
+ Note that for p ∈ Σ 2 p\in\Sigma_{2} (which implies that p ≡ 1 mod ℓ p\equiv 1\bmod\ell ), 
+ 
+
+ 
+ 
+ ℤ p × / ( ℤ p × ) ℓ ≅ μ ℓ ​ ( 𝔽 p ) ≅ ℤ / ℓ ​ ℤ , {\mathbb{Z}}_{p}^{\times}/({\mathbb{Z}}_{p}^{\times})^{\ell}\cong\mu_{\ell}({\mathbb{F}}_{p})\cong{\mathbb{Z}}/\ell{\mathbb{Z}}\,, 
+ 
+ 
+ where the first isomorphism is given by x ↦ x ( p − 1 ) / ℓ mod p x\mapsto x^{(p-1)/\ell}\bmod p .
+The second isomorphism depends on the choice of a generator of μ ℓ ​ ( 𝔽 p ) \mu_{\ell}({\mathbb{F}}_{p}) .
+Note also that 
+ 
+
+ 
+ 
+ ℤ ℓ × / ( ℤ ℓ × ) ℓ ≅ ℤ / ℓ ​ ℤ {\mathbb{Z}}_{\ell}^{\times}/({\mathbb{Z}}_{\ell}^{\times})^{\ell}\cong{\mathbb{Z}}/\ell{\mathbb{Z}} 
+ 
+ 
+ via x ↦ ( x ℓ − 1 − 1 ) / ℓ mod ℓ x\mapsto(x^{\ell-1}-1)/\ell\bmod\ell . 
+ 
+ 
+ The following examples can also be found in Tables 3 and 4 in the appendix
+of  [ 16 ] . They are given here to illustrate the simplicity of the
+computations. 
+ 
+ 
+ Example 8.2 . 
+ 
+ Consider curve E = 50b1 E=\text{50b1} , with 5 5 -isogenous curve 50b3.
+Note that E ​ ( ℚ ) ​ [ 5 ] ≠ 0 E({\mathbb{Q}})[5]\neq 0 . We have
+ Σ 1 = { 2 } \Sigma_{1}=\{2\} , Σ 2 = ∅ \Sigma_{2}=\emptyset , and w = 1 w=1 . By
+Corollary  8.1 , we have dim Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) = 1 \dim\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})=1 .
+The rank is zero, so we find the bound 
+ 
+
+ 
+ 
+ dim Sh ​ ( ℚ , 50b1 ) ​ [ 5 ] ≤ 2 − 1 + 0 − 1 = 0 . \dim{\mbox{{Sh}}}({\mathbb{Q}},\text{50b1})[5]\leq 2-1+0-1=0\,. 
+ 
+ 
+ 
+ 
+ 
+ Example 8.3 . 
+ 
+ For curve E = 174b1 E=\text{174b1} , which is 7 7 -isogenous to 174b2, we have
+ E ​ ( ℚ ) ​ [ 7 ] ≠ 0 E({\mathbb{Q}})[7]\neq 0 and find
+ Σ 1 = { 2 , 3 } \Sigma_{1}=\{2,3\} , Σ 2 = { 29 } \Sigma_{2}=\{29\} ; also w = 1 w=1 . The group μ 7 ​ ( 𝔽 29 ) \mu_{7}({\mathbb{F}}_{29}) 
+is generated by  16 16 ; we have 
+ 
+
+ 
+ 
+ 16 0 = 1 ,  16 1 = 16 ,  16 2 = 24 ,  16 3 = 7 ,  16 4 = 25 ,  16 5 = 23 ,  16 6 = 20 . 16^{0}=1,\;16^{1}=16,\;16^{2}=24,\;16^{3}=7,\;16^{4}=25,\;16^{5}=23,\;16^{6}=20\,. 
+ 
+ 
+ If we identify ℤ 29 × / ( ℤ 29 × ) 7 ≅ μ 7 ​ ( 𝔽 29 ) {\mathbb{Z}}_{29}^{\times}/({\mathbb{Z}}_{29}^{\times})^{7}\cong\mu_{7}({\mathbb{F}}_{29}) 
+with ℤ / 7 ​ ℤ {\mathbb{Z}}/7{\mathbb{Z}} by sending 16 16 to  1 1 , then
+ 2 2 is mapped to  1 1 , and 3 3 is mapped to  5 5 . So α \alpha is
+surjective and dim ker ⁡ α = 1 \dim\ker\alpha=1 .
+We obtain the bound (the rank is again zero) 
+ 
+
+ 
+ 
+ dim Sh ​ ( ℚ , 174b1 ) ​ [ 7 ] ≤ 2 − 2 + 1 − 1 = 0 . \dim{\mbox{{Sh}}}({\mathbb{Q}},\text{174b1})[7]\leq 2-2+1-1=0\,. 
+ 
+ 
+ 
+ 
+ 
+ Example 8.4 . 
+ 
+ We now consider E = 294b2 E=\text{294b2} with E ​ ( ℚ ) ​ [ 7 ] ≠ 0 E({\mathbb{Q}})[7]\neq 0 and
+ 7 7 -isogenous curve 294b1. We find Σ 1 = { 2 , 3 } \Sigma_{1}=\{2,3\} , Σ 2 = ∅ \Sigma_{2}=\emptyset ,
+and w = 0 w=0 . By Corollary  8.1 , we have 
+ 
+
+ 
+ 
+ Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) = ker ⁡ ( ℚ ⁡ ( { 2 , 3 } , 7 ) → ℤ 7 × / ( ℤ 7 × ) 7 ≅ ℤ / 7 ​ ℤ ) . \operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})=\ker\bigl({\mathbb{Q}}(\{2,3\},7)\to{\mathbb{Z}}_{7}^{\times}/({\mathbb{Z}}_{7}^{\times})^{7}\cong{\mathbb{Z}}/7{\mathbb{Z}}\bigr)\,. 
+ 
+ 
+ The map is given by a ↦ ( a 6 − 1 ) / 7 a\mapsto(a^{6}-1)/7 (mod 7). Since both 2 2 and  3 3 
+have nontrivial image, we have dim Sel ( ϕ ′ ) ⁡ ( ℚ , E ′ ) = 1 \dim\operatorname{Sel}^{(\phi^{\prime})}({\mathbb{Q}},E^{\prime})=1 , and
+(the rank is zero) 
+ 
+
+ 
+ 
+ dim Sh ​ ( ℚ , 294b2 ) ​ [ 7 ] ≤ 2 − 2 + 0 − 0 = 0 . \dim{\mbox{{Sh}}}({\mathbb{Q}},\text{294b2})[7]\leq 2-2+0-0=0\,. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 9. Application to the Birch and Swinnerton-Dyer Conjecture 
+
+ 
+ This work was motivated by a long-running project led by William Stein
+(and in whose inception the second author of this paper was involved)
+aiming at verifying the Birch and Swinnerton-Dyer conjecture completely
+for all elliptic curves of analytic rank 0 or 1 and of moderate conductor.
+The conjecture states that the analytic rank of an elliptic curve E / ℚ E/{\mathbb{Q}} 
+(which is the order of vanishing of the L L -series L ⁡ ( E , s ) L(E,s) at s = 1 s=1 )
+equals the Mordell-Weil rank  r r of  E E , and that the following formula
+for the leading term in the Taylor expansion at  s = 1 s=1 holds: 
+ 
+
+ 
+ 
+ 1 r ! ​ L ( r ) ​ ( E , 1 ) = Ω ⁡ ( E ) ​ Reg ⁡ ( E ) ​ ∏ p c p ​ ( E ) ​ # ​ Sh ​ ( ℚ , E ) ( # ​ E ​ ( ℚ ) tors ) 2 . \frac{1}{r!}L^{(r)}(E,1)=\frac{\Omega(E)\operatorname{Reg}(E)\prod_{p}c_{p}(E)\,\#{\mbox{{Sh}}}({\mathbb{Q}},E)}{(\#E({\mathbb{Q}})_{\operatorname{tors}})^{2}}. 
+ 
+ 
+ Here Ω ⁡ ( E ) \Omega(E) is the real period of  E E , Reg ⁡ ( E ) \operatorname{Reg}(E) is the regulator of
+the height pairing on  E ⁡ ( ℚ ) E({\mathbb{Q}}) , c p ​ ( E ) c_{p}(E) are the Tamagawa numbers, and
+ E ​ ( ℚ ) tors E({\mathbb{Q}})_{\operatorname{tors}} is the torsion subgroup of  E ⁡ ( ℚ ) E({\mathbb{Q}}) . We call 
+ 
+
+ 
+ 
+ # ​ Sh ​ ( ℚ , E ) an = 1 r ! ​ L ( r ) ​ ( E , 1 ) ⋅ ( # ​ E ​ ( ℚ ) tors ) 2 Ω ⁡ ( E ) ​ Reg ⁡ ( E ) ​ ∏ p c p ​ ( E ) \#{\mbox{{Sh}}}({\mathbb{Q}},E)_{\operatorname{an}}=\frac{1}{r!}L^{(r)}(E,1)\cdot\frac{(\#E({\mathbb{Q}})_{\operatorname{tors}})^{2}}{\Omega(E)\operatorname{Reg}(E)\prod_{p}c_{p}(E)} 
+ 
+ 
+ the analytic order of Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) . Then, assuming the rank conjecture 
+ 
+
+ 
+ 
+ ord s = 1 ⁡ L ⁡ ( E , s ) = r , \operatorname{ord}_{s=1}L(E,s)=r, 
+ 
+ 
+ the second part of the conjecture asserts that # ​ Sh ​ ( ℚ , E ) = # ​ Sh ​ ( ℚ , E ) an \#{\mbox{{Sh}}}({\mathbb{Q}},E)=\#{\mbox{{Sh}}}({\mathbb{Q}},E)_{\operatorname{an}} . 
+ 
+ 
+ Recall that Kolyvagin’s work  [ 21 ] proves that if  E E is a
+modular elliptic curve over  ℚ {\mathbb{Q}} and if the analytic rank of  E E is 0 or 1,
+then the analytic rank equals the algebraic rank, Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) is finite,
+and its order is bounded above at all but a finite number of primes by
+an explicitly computable quantity. By [ 39 ] and [ 3 ] ,
+the modularity hypothesis may be removed from these results. It is also
+known that # ​ Sh ​ ( ℚ , E ) an \#{\mbox{{Sh}}}({\mathbb{Q}},E)_{\operatorname{an}} is a rational number in this case.
+For such curves  E E and arbitrary primes  ℓ \ell , it then makes sense to define 
+ 
+
+ 
+ 
+ BSD ⁡ ( E , ℓ ) ⇔ ord ℓ ⁡ # ​ Sh ​ ( ℚ , E ) = ord ℓ ⁡ # ​ Sh ​ ( ℚ , E ) an . \operatorname{BSD}(E,\ell)\iff\operatorname{ord}_{\ell}\#{\mbox{{Sh}}}({\mathbb{Q}},E)=\operatorname{ord}_{\ell}\#{\mbox{{Sh}}}({\mathbb{Q}},E)_{\operatorname{an}}. 
+ 
+ 
+ The full BSD conjecture for  E E is then equivalent to BSD ⁡ ( E , ℓ ) \operatorname{BSD}(E,\ell) for
+all primes  ℓ \ell . 
+ 
+ 
+ The work in  [ 23 ] , which makes use of various previous results
+by a number of people (see  [ 23 ] for references), combines
+Kolyvagin’s result with explicit calculations involving Heegner points,
+Iwasawa theory and explicit descents to show that for such curves of
+conductor less than 5000, if the mod- ℓ \ell Galois representation coming from  E E 
+is irreducible, then BSD ⁡ ( E , ℓ ) \operatorname{BSD}(E,\ell) holds. 
+ 
+ 
+ In the reducible case there is an ℓ \ell -isogeny E → E ′ E\to E^{\prime} , and we have
+the following result. 
+ 
+ 
+ Theorem 9.1 
+ 
+ Let ℓ \ell be a prime (not necessarily ≥ 5 \geq 5 ),
+let ϕ : E → E ′ \phi:E\to E^{\prime} be an isogeny of degree  ℓ \ell of elliptic curves
+over  ℚ {\mathbb{Q}} , and assume that the analytic rank of E E is 0 or 1 and the
+conductor of  E E is less than 5000. If the ℓ \ell -primary parts
+of  Sh ​ ( ℚ , E ) {\mbox{{Sh}}}({\mathbb{Q}},E) and  Sh ​ ( ℚ , E ′ ) {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime}) are predicted by the Birch and
+Swinnerton-Dyer conjecture to be trivial, then they are indeed trivial,
+and so BSD ⁡ ( E , ℓ ) \operatorname{BSD}(E,\ell) holds. 
+ 
+ 
+ 
+ Proof. 
+ 
+ General results collected in  [ 23 ] , together with results of
+ [ 16 , 17 ] show that the claim holds for all but nineteen
+isogeny classes containing a curve  E E such that E E has analytic rank 0 or 1
+and such that there is an ℓ \ell -isogeny E → E ′ E\to E^{\prime} .
+For eight of the remaining classes, the predicted order of both
+Shafarevich-Tate groups is trivial at  ℓ \ell . They are represented by the
+following pairs ( E , ℓ ) (E,\ell) with E ⁡ [ ϕ ] ⊂ E ⁡ ( ℝ ) E[\phi]\subset E({\mathbb{R}}) : 
+ 
+
+ 
+ 
+ ( 121b1 , 11 ) , ( 361a1 , 19 ) , ( 441d1 , 7 ) , ( 784h1 , 7 ) , ( 1849a1 , 43 ) , \displaystyle(\text{121b1},11),\quad(\text{361a1},19),\quad(\text{441d1},7),\quad(\text{784h1},7),\quad(\text{1849a1},43), 
+ 
+ 
+ 
+ ( 3025a1 , 11 ) , ( 3136r1 , 7 ) , and ( 4489a1 , 67 ) . \displaystyle(\text{3025a1},11),\quad(\text{3136r1},7),\quad\text{and}\quad(\text{4489a1},67). 
+ 
+ 
+ For the other eleven cases, more
+is needed than the techniques discussed here, see the discussion below. 
+ 
+ 
+ Four of the eight cases above can be found in Example  7.4 ,
+which shows that Sh ​ ( ℚ , E ) ​ [ ℓ ] {\mbox{{Sh}}}({\mathbb{Q}},E)[\ell] and Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell] are trivial
+in each case. This leaves
+the four pairs ( 441d1 , 7 ) , (\text{441d1},7), ( 784h1 , 7 ) , (\text{784h1},7), 
+ ( 3025a1 , 11 ) (\text{3025a1},11) and ( 3136r1 , 7 ) . (\text{3136r1},7). For all four curves
+we have that Σ 1 = Σ 2 = ∅ \Sigma_{1}=\Sigma_{2}=\emptyset and w = 1 w=1 . One can verify that
+ ℓ ∤ h K \ell\nmid h_{K} and r = 1 r=1 in each case and so by Corollary  7.3 ,
+we find that Sh ​ ( ℚ , E ) ​ [ ℓ ] = Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] = 0 {\mbox{{Sh}}}({\mathbb{Q}},E)[\ell]={\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell]=0 .
+∎ 
+ 
+ 
+ 
+ The remaining cases where the analytic rank of E E is at most 1 and the
+conductor is at most 5000 are 
+ 
+
+ 
+ 
+ E ∈ { 570l1 , 870i1 , 1050o1 , 1938j1 , 1950y1 , 2370m1 , 2550be1 , 3270h1 } E\in\{\text{570l1},\,\text{870i1},\,\text{1050o1},\,\text{1938j1},\,\text{1950y1},\,\text{2370m1},\,\text{2550be1},\,\text{3270h1}\} 
+ 
+ 
+ for ℓ = 5 \ell=5 and E ∈ { 546f1 , 858k1 , 1230k1 } E\in\{\text{546f1},\,\text{858k1},\,\text{1230k1}\} for
+ ℓ = 7 \ell=7 . In these cases the Birch and Swinnerton-Dyer conjecture implies
+that 
+ 
+
+ 
+ 
+ Sh ​ ( ℚ , E ) ​ ( ℓ ) = 0 but Sh ​ ( ℚ , E ′ ) ​ ( ℓ ) = ( ℤ / ℓ ​ ℤ ) 2 . {\mbox{{Sh}}}({\mathbb{Q}},E)(\ell)=0\quad\text{but}\quad{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})(\ell)=({\mathbb{Z}}/\ell{\mathbb{Z}})^{2}\,. 
+ 
+ 
+ In this situation an ℓ \ell -isogeny descent shows that
+ Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] = ( ℤ / ℓ ​ ℤ ) 2 {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell]=({\mathbb{Z}}/\ell{\mathbb{Z}})^{2} ,
+as found in  [ 16 ] or using the above methods. However this shows neither that 
+ 
+
+ 
+ 
+ Sh ​ ( ℚ , E ) ​ [ ℓ ] = 0  nor that  Sh ​ ( ℚ , E ′ ) ​ ( ℓ ) = Sh ​ ( ℚ , E ′ ) ​ [ ℓ ] . {\mbox{{Sh}}}({\mathbb{Q}},E)[\ell]=0\quad\text{ nor that }\quad{\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})(\ell)={\mbox{{Sh}}}({\mathbb{Q}},E^{\prime})[\ell]\,. 
+ 
+ 
+ These cases require a second descent over ϕ ′ : E ′ → E \phi^{\prime}:E^{\prime}\rightarrow E , a full
+ ℓ \ell -descent on  E E , or at the very least one must show that the elements
+of order  ℓ \ell in Sh ​ ( ℚ , E ′ ) {\mbox{{Sh}}}({\mathbb{Q}},E^{\prime}) are not divisible by  ℓ \ell .
+In a forthcoming paper of the first author with Brendan Creutz  [ 11 ] ,
+these remaining cases are dealt with using a second descent over  ϕ ′ \phi^{\prime} . 
+ 
+ 
+ 
+ References 
+
+ 
+ 
+ [2] 
+ 
+C. Beaver:
+ 5 5 -torsion in the Shafarevich-Tate group of a family of elliptic curves, 
+J. Number Th. 82 (2000), 25–46.
+
+ 
+ 
+ [3] 
+ 
+C. Breuil, B. Conrad, F. Diamond, R. Taylor: On the modularity of
+elliptic curves over ℚ {\mathbb{Q}} : wild 3 3 -adic exercises, J. Amer. Math. Soc.
+ 14 (2001), no. 4, 843–939.
+
+ 
+ 
+ [4] 
+ 
+J. Buhler, R. Crandall, R. Ernvall, T. Metsänkylä:
+ Irregular primes and cyclotomic invariants to four million, 
+Math. Comp. 61 (1993), 151–153.
+
+ 
+ 
+ [5] 
+ 
+J.W.S. Cassels: Arithmetic on curves of genus 1. I. On a conjecture of Selmer, 
+J. reine angew. Math. 202 (1959), 52–99.
+
+ 
+ 
+ [6] 
+ 
+J.W.S. Cassels: Arithmetic on curves of genus 1. VIII. On conjectures
+of Birch and Swinnerton-Dyer , J. reine angew. Math. 217 (1965), 180–189.
+
+ 
+ 
+ [7] 
+ 
+J.E. Cremona: Algorithms for modular elliptic curves, 
+Second edition, Cambridge University Press, Cambridge, 2007.
+
+ 
+ 
+ [8] 
+ 
+J.E. Cremona: Elliptic curves database, available online at 
+ http://www.warwick.ac.uk/staff/J.E.Cremona/ftp/data/INDEX.html 
+
+ 
+ 
+ [9] 
+ 
+J.E. Cremona: Online notes, available as item 26 at 
+ http://www.warwick.ac.uk/staff/J.E.Cremona/papers 
+
+ 
+ 
+ [10] 
+ 
+J.E. Cremona, T.A. Fisher, C. O’Neill, D. Simon, M. Stoll:
+ Explicit n n -descent on elliptic curves, I. Algebra, 
+J. reine angew. Math. 615 (2008), 121–155;
+ II. Geometry, J. reine angew. Math. 632 (2009), 63–84;
+ III. Algorithms, preprint (2011), arXiv:1107.3516v1 [math.NT].
+
+ 
+ 
+ [11] 
+ 
+B. Creutz, R.L. Miller:
+ Second isogeny descents and the Birch and Swinnerton-Dyer conjectural formula ,
+preprint (2011), arXiv:1105.4018v1 [math.NT].
+
+ 
+ 
+ [12] 
+ 
+M. DeLong: A formula for the Selmer group of a rational three-isogeny, 
+Acta Arith. 105 (2002), 119–131.
+
+ 
+ 
+ [13] 
+ 
+T. Dokchitser, V. Dokchitser: On the Birch-Swinnerton-Dyer quotients
+modulo squares, Ann. Math. 172 (2010), 567–596.
+
+ 
+ 
+ [14] 
+ 
+T. Dokchitser, V. Dokchitser: Parity of ranks for elliptic curves with a
+cyclic isogeny, J. Number Th. 128 (2008), 662–679.
+
+ 
+ 
+ [15] 
+ 
+N. Elkies, N. Rogers: Elliptic curves x 3 + y 3 = k x^{3}+y^{3}=k of high rank, 
+in: Algorithmic number theory,
+Springer Lect. Notes in Comp. Sci. 3076 , pp. 184–193, 2004.
+
+ 
+ 
+ [16] 
+ 
+T.A. Fisher: On 5 5 and 7 7 descents for elliptic curves, 
+Ph.D. thesis, University of Cambridge (2000).
+
+ 
+ 
+ [17] 
+ 
+T.A. Fisher: Some examples of 5 5 and 7 7 descent for elliptic curves over ℚ {\mathbb{Q}} , 
+J. Eur. Math. Soc. (JEMS) 3 (2001), 169–201.
+
+ 
+ 
+ [18] 
+ 
+E.V. Flynn, C. Grattoni:
+ Descent via isogeny on elliptic curves with large rational torsion subgroups, 
+J. Symb. Comp. 43 (2008), 293–303.
+
+ 
+ 
+ [19] 
+ 
+E.V. Flynn, C. Grattoni: PARI programs, available at 
+ http://people.maths.ox.ac.uk/flynn/genus2/flynngrattoni/ .
+
+ 
+ 
+ [20] 
+ 
+G. Frey: Der Rang der Lösungen von Y 2 = X 3 ± p 3 Y^{2}=X^{3}\pm p^{3} über ℚ {\mathbb{Q}} , 
+Manuscr. Math. 48 (1984), 71–101.
+
+ 
+ 
+ [21] 
+ 
+V.A. Kolyvagin:
+ Finiteness of E ⁡ ( ℚ ) E({\mathbb{Q}}) and Sh ​ ( E , ℚ ) {\mbox{{Sh}}}(E,{\mathbb{Q}}) for a subclass of Weil curves 
+(Russian), Izv. Akad. Nauk SSSR Ser. Mat. 52 (1988), no. 3, 522–540, 670–671;
+translation in Math. USSR-Izv. 32 (1989), no. 3, 523–541.
+
+ 
+ 
+ [22] 
+ 
+B. Mazur: Rational isogenies of prime degree 
+(with an appendix by D. Goldfeld), Invent. Math. 44 (1978), no. 2, 129–162,.
+
+ 
+ 
+ [23] 
+ 
+R.L. Miller: Proving the Birch and Swinnerton-Dyer conjecture for specific
+elliptic curves of analytic rank zero and one, 
+to appear in the LMS J. Comput. Math., arXiv:1010.2431v2 [math.NT].
+
+ 
+ 
+ [24] 
+ 
+J.S. Milne: Arithmetic duality theorems, 
+Perspectives in Mathematics, vol. 1, Academic Press, Orlando, Florida, 1986.
+
+ 
+ 
+ [25] 
+ 
+L.J. Mordell: On the rational solutions of the indeterminate equations
+of the 3rd and 4th degrees , Proc. Camb. Phil. Soc. 21 (1922), 179–192.
+
+ 
+ 
+ [26] 
+ 
+J. Nekovář:
+ Class number of quadratic fields and Shimura’s correspondence, 
+Math. Ann. 287 (1990), 577–594.
+
+ 
+ 
+ [27] 
+ 
+J. Neukirch: Algebraische Zahlentheorie, 
+Springer-Verlag, Berlin Heidelberg, 1994.
+
+ 
+ 
+ [28] 
+ 
+J. Quer: Corps quadratiques de 3 3 -rang 6 6 et courbes elliptiques de rang 12 12 , 
+C. R. Acad. Sci. Paris (I) 305 (1987), 215–218.
+
+ 
+ 
+ [29] 
+ 
+P. Satgé: Groupes de Selmer et corps cubiques, 
+J. Number Th. 23 (1986), 294–317.
+
+ 
+ 
+ [30] 
+ 
+E.F. Schaefer: Class groups and Selmer groups, 
+J. Number Th. 56 (1996), no. 1, 79–114.
+
+ 
+ 
+ [31] 
+ 
+E.F. Schaefer:
+ Computing a Selmer group of a Jacobian using functions on the curve, 
+Math. Ann. 310 (1998), 447–471.
+
+ 
+ 
+ [32] 
+ 
+E.F. Schaefer, M. Stoll: How to do a p p -descent on an elliptic curve, 
+Trans. Amer. Math. Soc. 356 (2004), 1209–1231.
+
+ 
+ 
+ [33] 
+ 
+E.S. Selmer: The diophantine equation a ​ x 3 + b ​ y 3 + c ​ z 3 = 0 ax^{3}+by^{3}+cz^{3}=0 , 
+Acta Math. (Stockh.) 85 (1951), 203–362.
+
+ 
+ 
+ [34] 
+ 
+E.S. Selmer: The diophantine equation a ​ x 3 + b ​ y 3 + c ​ z 3 = 0 ax^{3}+by^{3}+cz^{3}=0 .
+Completion of the tables, 
+Acta Math. (Stockh.) 92 (1954), 191–197.
+
+ 
+ 
+ [35] 
+ 
+J.H. Silverman: The arithmetic of elliptic curves, 
+Springer Graduate Texts in Mathematics 106 , Springer-Verlag, New York Berlin
+Heidelberg Tokyo, 1986.
+
+ 
+ 
+ [36] 
+ 
+J.H. Silverman: Advanced topics in the arithmetic of elliptic curves, 
+Springer Graduate Texts in Mathematics 151 , Springer-Verlag, New York
+Berlin Heidelberg, 1994.
+
+ 
+ 
+ [37] 
+ 
+J. Top: Descent by 3 3 -isogeny and 3 3 -rank of quadratic fields, 
+Advances in number theory (Kingston, ON, 1991), 303–317,
+Oxford Sci. Publ., Oxford Univ. Press, New York, 1993.
+
+ 
+ 
+ [38] 
+ 
+J. Vélu: Isogénies entre courbes elliptiques, 
+C. R. Acad. Sci. Paris, Série A 273 (1971), 238–241.
+
+ 
+ 
+ [39] 
+ 
+A.J. Wiles: Modular elliptic curves and Fermat’s last theorem, 
+Ann. of Math. (2) 2 (1995), no. 3, 443–551.
+
+ 
+ 
+ [40] 
+ 
+J. Woo:
+ Arithmetic of elliptic curves and surfaces: descents and quadratic sections, 
+Ph.D. thesis, Harvard University (2010).
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ 
+ 
+ L
+ A 
+ T
+ E 
+ 
+ xml 
+ 
+ .
+ 
+ 
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ 
+ Click the "Report Issue" ( 
+ 
+ ) button, located in the page header. 
+ 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ 
+ 
+ 
+ 
+ 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ 
+ 
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

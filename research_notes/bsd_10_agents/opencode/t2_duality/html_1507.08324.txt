@@ -1,0 +1,3164 @@
+ 
+ 
+ 
+ 1Introduction 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Skip to main content 
+ 
+ 
+ 
+ Report GitHub Issue 
+ × 
+ 
+
+ 
+ Title: 
+ 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+ 
+ 
+
+ 
+ Submit without GitHub 
+ Submit in GitHub 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Why HTML? 
+ 
+ Report Issue 
+ 
+ Back to Abstract 
+ 
+ 
+ Download PDF 
+ 
+ Contents 
+ 
+ 
+ Reading mode 
+ 
+ 
+ Colour theme 
+ 
+ 
+ 
+ 
+ 
+ 1 Introduction 
+ 2 Selmer groups and class groups 
+ 3 Local computations 
+ 4 Global computations 
+ 5 The 2-map 
+ 
+ 5.1 The group C 2 ​ ( K , A ) C^{2}(K,A) for the Jacobians of elliptic and
+hyperelliptic curves 
+ 5.2 The group I 2 ​ ( K 𝔭 , E ) I^{2}(K_{{p}},E) 
+ 5.3 The groups S 2 ​ ( K , A ) / I 2 ​ ( K , A ) S^{2}(K,A)/I^{2}(K,A) and C 2 ​ ( K , A ) / I 2 ​ ( K , A ) C^{2}(K,A)/I^{2}(K,A) 
+ 5.4 Examples 
+ 
+ References 
+ 
+ 
+ 
+ 
+ 
+ License: arXiv.org perpetual non-exclusive license
+ 
+ 
+arXiv:1507.08324v1 [math.NT] 29 Jul 2015 
+ 
+ 
+ 
+ 
+ 
+ Class groups and Selmer groups 
+ Journal of Number Theory, (56), 1996, 79 - 114 
+ 
+ 
+ 
+ 
+ Edward F. Schaefer, Santa Clara University 1 1 
+ 1 
+ 
+ 
+ Acknowledgments: I
+thank Hendrik Lenstra for his support and guidance throughout the preparation
+of this paper and for suggesting the proofs of lemma 5.1 and theorem 5.3.
+I also thank Bas Edixhoven, Everett Howe,
+and Joseph Wetherell for their helpful advice. I also thank Kestutis Česnavičius
+for pointing out an error in the published article - it has been fixed in this version. 
+ 
+ 
+ Abstract. 
+It is often the case that a Selmer group of an abelian variety and a group
+related to an ideal class group can both be naturally embedded into the same
+cohomology group. One hopes to compute one from the other by finding how close
+each is to their intersection. In this paper we compute the two groups and
+their intersection explicitly in the local case and put together the local
+information to get sharp upper bounds in the global case.
+The techniques in this
+paper can be used for arbitrary abelian varieties,
+isogenies and number fields
+assuming a frequently occurring condition.
+Several examples are worked out for the Jacobians of elliptic and
+hyperelliptic curves. 
+ 
+ 
+ 1 Introduction 
+
+ 
+ It has been known for some time that a Selmer group
+of an abelian variety
+and a group related to an ideal class group can often be embedded
+into the same cohomology group.
+Ideally, the images of the two groups are almost the same and
+we can compute one from the other.
+In order to do this we need to
+find how close the intersection is to each of the groups.
+In the past, this has been done for special cases of
+elliptic curves and with the Jacobians of Fermat curves.
+Using techniques from Galois cohomology, we will see that we can do this
+in much greater generality. 
+ 
+ 
+ Let A A and A ′ A^{\prime} be abelian varieties of the same dimension g g ,
+defined over K K , an algebraic
+number field, and let ϕ \phi be a K K -defined isogeny from
+ A A onto A ′ A^{\prime} (see Cornell and Silverman [ 6 ] ,
+Lang [ 12 ] or Mumford [ 18 ] 
+as general references on abelian varieties and Silverman [ 27 ] 
+for elliptic
+curves).
+The field L L , which is the minimal field of definition of the points
+in A ⁡ [ ϕ ] A[\phi] , the kernel of ϕ \phi , is Galois over K K .
+If H 1 ​ ( Gal ( L / K ) , A ⁡ [ ϕ ] ) H^{1}(\mathop{\rm Gal}(L/K),A[\phi]) is trivial, then the Selmer group
+ S ϕ ​ ( K , A ) S^{\phi}(K,A) 
+can be embedded into the group Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) 
+(see section  2 for a description of these objects).
+Consider the subgroup of the homomorphism group of homomorphisms that
+factor through the Galois group of a totally unramified extension of L L ;
+call this group C ϕ ​ ( K , A ) C^{\phi}(K,A) . From
+class field theory, this group is related to the
+ideal class group of L L .
+Denote by I ϕ ​ ( K , A ) I^{\phi}(K,A) the intersection of the group
+ C ϕ ​ ( K , A ) C^{\phi}(K,A) and the Selmer group. We would like to compute
+ S ϕ ​ ( K , A ) / I ϕ ​ ( K , A ) S^{\phi}(K,A)/I^{\phi}(K,A) and C ϕ ​ ( K , A ) / I ϕ ​ ( K , A ) C^{\phi}(K,A)/I^{\phi}(K,A) as accurately
+as possible so as to relate the groups S ϕ ​ ( K , A ) S^{\phi}(K,A) and C ϕ ​ ( K , A ) C^{\phi}(K,A) .
+We do this with local computations. 
+ 
+ 
+ Let 𝔭 {p} be a prime of K K and K 𝔭 K_{{p}} be the completion of K K at
+that prime.
+Denote by S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) the group A ′ ​ ( K 𝔭 ) / ϕ ​ A ​ ( K 𝔭 ) A^{\prime}(K_{{p}})/\phi A(K_{{p}}) .
+We shall assume that H 1 ​ ( G , A ​ [ ϕ ] ) H^{1}(G,A[\phi]) is trivial for all
+ G ⊆ Gal ( L / K ) G\subseteq\mathop{\rm Gal}(L/K) .
+This condition occurs frequently and we will see some examples
+in sections 5.
+Under this assumption we can embed S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) into the
+group
+ Hom G ⁡ ( L ​ K 𝔭 / K 𝔭 ) ( Gal ( L ​ K 𝔭 ¯ / L ​ K 𝔭 ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(LK_{{p}}/K_{{p}})}(\mathop{\rm Gal}(\overline{LK_{{p}}}/LK_{{p}}),A[\phi]) .
+Let C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) be the subgroup of the
+homomorphism group of homomorphisms
+that factor through the
+Galois group of an unramified extension of L ​ K 𝔭 LK_{{p}} .
+Denote by
+ I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) the intersection of the groups
+ C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) and S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) . 
+ 
+ 
+ Under the assumptions that
+ H 1 ​ ( G , A ⁡ [ ϕ ] ) = H 2 ​ ( G , A ⁡ [ ϕ ] ) = 0 H^{1}(G,A[\phi])=H^{2}(G,A[\phi])=0 for all
+ G ⊆ Gal ( L / K ) G\subseteq\mathop{\rm Gal}(L/K) ;
+we have the following injections of groups 
+ 
+
+ 
+ 
+ S ϕ ​ ( K , A ) / I ϕ ​ ( K , A ) ↪ ∏ 𝔭 S ϕ ​ ( K 𝔭 , A ) / I ϕ ​ ( K 𝔭 , A ) S^{\phi}(K,A)/I^{\phi}(K,A)\hookrightarrow\prod_{{p}}S^{\phi}(K_{{p}},A)/I^{\phi}(K_{{p}},A) 
+ 
+ 
+ 
+
+ 
+ 
+ C ϕ ​ ( K , A ) / I ϕ ​ ( K , A ) ↪ ∏ 𝔭 C ϕ ​ ( K 𝔭 , A ) / I ϕ ​ ( K 𝔭 , A ) C^{\phi}(K,A)/I^{\phi}(K,A)\hookrightarrow\prod_{{p}}C^{\phi}(K_{{p}},A)/I^{\phi}(K_{{p}},A) 
+ 
+ 
+ where 𝔭 {p} ranges over the primes of K K . We will show in
+section  4 that
+for each finite prime 𝔭 {p} of K K that does not divide the conductor of
+ A A or the degree of ϕ \phi ,
+the groups S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) , I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) ,
+ C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) and A ​ ( K 𝔭 ) ​ [ ϕ ] A(K_{{p}})[\phi] 
+are isomorphic. 
+ 
+ 
+ We will also see along the way that the orders of the groups
+ S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) , C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) ,
+and I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) can often be easily computed.
+Computing the sizes of S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) and C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) 
+is standard. The substantial contribution here is the computation
+of I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) where 𝔭 {p} is a finite prime that divides
+the conductor of A A .
+This is the computation that has caused others trouble in the past.
+For elliptic
+curves, these computations are greatly facilitated by the algorithm of
+Tate [ 28 ] .
+These injections then give us upper bounds on the index of the
+group I ϕ ​ ( K , A ) I^{\phi}(K,A) in the Selmer group and the group related
+to the ideal class group. We are most interested
+when the intersection is close to each of the
+groups,
+because then
+we can often compute one group from the other or at least bound the size of
+one given the size of the other. 
+ 
+ 
+ Selmer groups hold key information about the group of rational points of an
+abelian variety over an algebraic number field, known as the Mordell-Weil
+group.
+Since neither Mordell-Weil groups nor class groups are well understood
+currently, any connection between them is helpful.
+On the lighter side,
+part of the lore of number theory is that
+high-rank elliptic curves can produce record-breaking class groups.
+The practicalities of this were first worked out by Mestre [ 15 ] .
+Several papers have
+appeared recently where techniques were presented for computing one of these
+groups from the other.
+Eisenbeis, Frey and Ommerborn [ 7 ] 
+studied elliptic curves of the form Y 2 = X 3 + k Y^{2}=X^{3}+k over Q with
+the multiplication by 2 map (from now on the 2-map) and the 2-rank of
+the class groups of pure cubic fields.
+The same curves have a rational 3-isogeny, and Satgé [ 22 ] 
+studied these
+and the 3-rank of the class groups of quadratic fields.
+Washington [ 30 ] studied the 2-map for curves of the
+form Y 2 = X 3 + m ​ X 2 − ( m + 3 ) ​ X + 1 Y^{2}=X^{3}+mX^{2}-(m+3)X+1 over 𝐐 {\bf Q} and the 2-rank of the
+class groups of the simplest cubic
+fields (see Cohn [ 5 ] or Shanks [ 26 ] ).
+Brumer and Kramer [ 4 ] produced techniques for computing the connection
+in a more general domain. They studied the 2-map and
+cubic extensions for elliptic curves,
+defined over number fields that are unramified over 𝐐 {\bf Q} at 2,
+at primes of good or multiplicative reduction.
+McCallum [ 14 ] has studied the Jacobians of the p p th Fermat
+curves and quotients of Fermat curves
+using p p -isogenies and the p p -part
+of the class group of 𝐐 ⁡ ( ζ p ) {\bf Q}(\zeta_{p}) . 
+ 
+ 
+ In the following we produce techniques that work in far greater
+generality. In section  2 
+we give a
+global description of the Selmer group and the group related to an
+ideal class group. In section  3 
+we present results that are useful for
+computing
+these groups and their
+intersection over local fields.
+In section  4 we put these local results together
+to prove a theorem giving upper bounds for the index of the
+global intersection in the Selmer group and in the group related to an
+ideal class group.
+In section  5 we closely analyze the
+2-map. We will first give criteria for the cohomological triviality
+of J ⁡ [ 2 ] J[2] as a Gal ( L / K ) \mathop{\rm Gal}(L/K) -module where J J is the Jacobian of a
+hyperelliptic curve. When J ⁡ [ 2 ] J[2] is cohomologically trivial we can
+relate C 2 ​ ( K , J ) C^{2}(K,J) to the 2-parts of the class groups of a collection
+of subfields of L L .
+We finish this section by presenting
+three examples. In the first example we show how to use
+a curve of Mestre’s to produce
+a non-cyclic cubic extension of the rationals whose class group has 2-rank at
+least 13. Then we look at the Jacobian of a hyperelliptic curve
+whose 2-torsion is defined over a simplest quintic field and whose
+Mordell-Weil rank over the rationals is 6 or 7. Lastly, we
+see that the group related to the ideal class group is not always
+contained in the Selmer group as it seems to be in all published
+examples. 
+ 
+ 
+ 
+ 2 Selmer groups and class groups 
+
+ 
+ Let K K be a number field; this shall always mean that
+ K K is a finite extension of 𝐐 {\bf Q} .
+Let A A and A ′ A^{\prime} be abelian varieties defined over K K 
+of the same dimension g g and let ϕ \phi 
+be a K K -defined isogeny of A A onto A ′ A^{\prime} .
+Let Gal ( K ¯ / K ) \mathop{\rm Gal}(\overline{K}/K) denote the absolute Galois group of K K .
+By taking Gal ( K ¯ / K ) \mathop{\rm Gal}(\overline{K}/K) -invariants of the groups in
+the short exact sequence 
+ 
+
+ 
+ 
+ 0 → A ⁡ [ ϕ ] → A ⁡ ( K ¯ ) → ϕ A ′ ​ ( K ¯ ) → 0 0\rightarrow A[\phi]\rightarrow A(\overline{K})\stackrel{{\scriptstyle\phi}}{{\rightarrow}}A^{\prime}(\overline{K})\rightarrow 0 
+ 
+ 
+ we obtain the following long exact sequence.
+The symbol
+ [ ϕ ] [\phi] after a group denotes
+its subgroup sent to 0 by ϕ \phi , and the expression H 1 ​ ( K , M ) H^{1}(K,M) denotes
+ H 1 ​ ( Gal ( K ¯ / K ) , M ) H^{1}(\mathop{\rm Gal}(\overline{K}/K),M) for some Gal ( K ¯ / K ) \mathop{\rm Gal}(\overline{K}/K) -module M M . 
+ 
+
+ 
+ 
+ 0 → A ⁡ ( K ) ​ [ ϕ ] → A ⁡ ( K ) → ϕ A ′ ​ ( K ) → H 1 ​ ( K , A ⁡ [ ϕ ] ) → H 1 ​ ( K , A ⁡ ( K ¯ ) ) → ϕ … 0\rightarrow A(K)[\phi]\rightarrow A(K)\stackrel{{\scriptstyle\phi}}{{\rightarrow}}A^{\prime}(K)\rightarrow H^{1}(K,A[\phi])\rightarrow H^{1}(K,A(\overline{K}))\stackrel{{\scriptstyle\phi}}{{\rightarrow}}\ldots 
+ 
+ 
+ This gives us the short exact sequence 
+ 
+
+ 
+ 
+ 0 → A ′ ​ ( K ) / ϕ ​ A ​ ( K ) → H 1 ​ ( K , A ⁡ [ ϕ ] ) → H 1 ​ ( K , A ⁡ ( K ¯ ) ) ​ [ ϕ ] → 0 . 0\rightarrow A^{\prime}(K)/\phi A(K)\rightarrow H^{1}(K,A[\phi])\rightarrow H^{1}(K,A(\overline{K}))[\phi]\rightarrow 0. 
+ 
+ 
+ See Atiyah and Wall [ 2 ] 
+as a reference on group cohomology. 
+ 
+ 
+ Let 𝔭 {p} be a prime of K K , finite or infinite, and
+ K 𝔭 K_{{p}} be the completion of K K at the prime 𝔭 {p} .
+For each prime 𝔭 {p} 
+of K K we obtain similar
+short exact sequences 
+ 
+
+ 
+ 
+ 0 → A ⁡ [ ϕ ] → A ⁡ ( K ¯ 𝔭 ) → ϕ A ′ ​ ( K ¯ 𝔭 ) → 0 0\rightarrow A[\phi]\rightarrow A(\overline{K}_{{p}})\stackrel{{\scriptstyle\phi}}{{\rightarrow}}A^{\prime}(\overline{K}_{{p}})\rightarrow 0 
+ 
+ 
+ and 
+ 
+
+ 
+ 
+ 0 → A ′ ​ ( K 𝔭 ) / ϕ ​ A ​ ( K 𝔭 ) → H 1 ​ ( K 𝔭 , A ⁡ [ ϕ ] ) → H 1 ​ ( K 𝔭 , A ⁡ ( K 𝔭 ¯ ) ) ​ [ ϕ ] → 0 . 0\rightarrow A^{\prime}(K_{{p}})/\phi A(K_{{p}})\rightarrow H^{1}(K_{{p}},A[\phi])\rightarrow H^{1}(K_{{p}},A(\overline{K_{{p}}}))[\phi]\rightarrow 0. 
+ 
+ 
+ 
+ 
+ Since the group Gal ( K 𝔭 ¯ / K 𝔭 ) \mathop{\rm Gal}(\overline{K_{{p}}}/K_{{p}}) is isomorphic to a
+decomposition group for 𝔭 {p} in Gal ( K ¯ / K ) \mathop{\rm Gal}(\overline{K}/K) , we can
+restrict cocycles in Gal ( K ¯ / K ) \mathop{\rm Gal}(\overline{K}/K) to cocycles in
+ Gal ( K 𝔭 ¯ / K 𝔭 ) \mathop{\rm Gal}(\overline{K_{{p}}}/K_{{p}}) . This induces the restriction map 
+ 
+
+ 
+ 
+ H 1 ​ ( K , A ⁡ [ ϕ ] ) → H 1 ​ ( K 𝔭 , A ⁡ [ ϕ ] ) . H^{1}(K,A[\phi])\rightarrow H^{1}(K_{{p}},A[\phi]). 
+ 
+ 
+ 
+ 
+ We present the following commutative diagram in order to define the
+ ϕ \phi -Selmer group for A A over K K 
+ 
+
+ 
+ 
+ 0 → A ′ ​ ( K ) / ϕ ​ A ​ ( K ) → H 1 ​ ( K , A ​ [ ϕ ] ) → H 1 ​ ( K , A ⁡ ( K ¯ ) ) ​ [ ϕ ] → 0 ↓ ↓ ↘ β ↓ 0 → ∏ 𝔭 A ′ ​ ( K 𝔭 ) / ϕ ​ A ​ ( K 𝔭 ) → ∏ 𝔭 H 1 ​ ( K 𝔭 , A ⁡ [ ϕ ] ) → ∏ 𝔭 H 1 ​ ( K 𝔭 , A ⁡ ( K ¯ 𝔭 ) ) ​ [ ϕ ] → 0 \begin{array}[]{rcccccccl}0&\rightarrow&A^{\prime}(K)/\phi A(K)&\rightarrow&H^{1}(K,A[\phi])&\rightarrow&H^{1}(K,A(\overline{K}))[\phi]&\rightarrow&0\\
+&&\downarrow&&\downarrow&\searrow\beta&\downarrow&&\\
+0&\rightarrow&\prod\limits_{{p}}A^{\prime}(K_{{p}})/\phi A(K_{{p}})&\rightarrow&\prod\limits_{{p}}H^{1}(K_{{p}},A[\phi])&\rightarrow&\prod\limits_{{p}}H^{1}(K_{{p}},A(\overline{K}_{{p}}))[\phi]&\rightarrow&0\end{array} 
+ 
+ 
+ where 𝔭 {p} ranges over the primes of K K .
+The ϕ \phi -Selmer group for A A over K K is the kernel of β \beta and
+is denoted S ϕ ​ ( K , A ) S^{\phi}(K,A) . The Selmer group clearly contains
+ A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) . 
+ 
+ 
+ The group of rational points A ⁡ ( K ) A(K) ,
+is often called the Mordell-Weil group; it is a finitely generated
+abelian group. Since the torsion of an abelian variety is computeable,
+one could find the free 𝐙 {\bf Z} -rank of A ⁡ ( K ) A(K) if one
+could compute the group A ⁡ ( K ) / n ​ A ​ ( K ) A(K)/nA(K) for some integer n n greater than 1.
+So one often takes ϕ \phi to be a multiplication by n n map.
+If ϕ \phi is a map from A A to A ′ A^{\prime} and ϕ ′ \phi^{\prime} is a map from A ′ A^{\prime} to A A 
+with the property that ϕ ′ ∘ ϕ = [ n ] \phi^{\prime}\circ\phi=[n] then
+the following is an exact sequence of groups 
+ 
+
+ 
+ 
+ 0 → A ′ ​ ( K ) ​ [ ϕ ′ ] ϕ ​ ( A ​ ( K ) ​ [ n ] ) → A ′ ​ ( K ) ϕ ​ A ​ ( K ) → ϕ ′ A ⁡ ( K ) n ​ A ​ ( K ) → A ⁡ ( K ) ϕ ′ ​ A ′ ​ ( K ) → 0 . 0\rightarrow\frac{A^{\prime}(K)[\phi^{\prime}]}{\phi(A(K)[n])}\rightarrow\frac{A^{\prime}(K)}{\phi A(K)}\stackrel{{\scriptstyle\phi^{\prime}}}{{\rightarrow}}\frac{A(K)}{nA(K)}\rightarrow\frac{A(K)}{\phi^{\prime}A^{\prime}(K)}\rightarrow 0. 
+ 
+ 
+ If one could compute
+ A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) 
+and A ⁡ ( K ) / ϕ ′ ​ A ′ ​ ( K ) A(K)/\phi^{\prime}A^{\prime}(K) ,
+then one could compute A ⁡ ( K ) / n ​ A ​ ( K ) A(K)/nA(K) .
+There is no known algorithm to effectively compute the group
+ A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) however.
+A Selmer group is the closest known approximation to A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) 
+that is effectively computable, which
+is why they were originally of interest. 
+ 
+ 
+ The field
+ L L , which is the minimal field of definition of the points in A ⁡ [ ϕ ] A[\phi] ,
+is Galois over
+ K K .
+Restricting cocycles in H 1 ​ ( K , A ​ [ ϕ ] ) H^{1}(K,A[\phi]) 
+to the subgroup Gal ( L ¯ / L ) \mathop{\rm Gal}(\overline{L}/L) induces the
+following exact sequence of groups, called an inflation-restriction
+sequence 
+ 
+
+ 
+ 
+ 0 → H 1 ​ ( Gal ( L / K ) , A ⁡ [ ϕ ] ) → H 1 ​ ( K , A ⁡ [ ϕ ] ) → Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) 0\rightarrow H^{1}(\mathop{\rm Gal}(L/K),A[\phi])\rightarrow H^{1}(K,A[\phi])\rightarrow\mathop{\rm Hom}\nolimits_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) 
+ 
+ 
+ where Hom G ⁡ ( L / K ) \mathop{\rm Hom}_{G(L/K)} denotes the Gal ( L / K ) \mathop{\rm Gal}(L/K) -invariant homomorphisms.
+Assuming that H 1 ​ ( Gal ( L / K ) , A ⁡ [ ϕ ] ) H^{1}(\mathop{\rm Gal}(L/K),A[\phi]) is trivial, we
+have 
+ 
+
+ 
+ 
+ H 1 ​ ( K , A ⁡ [ ϕ ] ) ↪ Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) . H^{1}(K,A[\phi])\hookrightarrow\mathop{\rm Hom}\nolimits_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]). 
+ 
+ 
+ We also assume that H 1 ​ ( G , A ​ [ ϕ ] ) H^{1}(G,A[\phi]) 
+and H 2 ​ ( G , A ​ [ ϕ ] ) H^{2}(G,A[\phi]) are trivial for all
+groups G G contained in Gal ( L / K ) \mathop{\rm Gal}(L/K) , so
+for each prime 𝔭 {p} of K K we also have 
+ 
+
+ 
+ 
+ H 1 ​ ( K 𝔭 , A ⁡ [ ϕ ] ) ↪ Hom G ⁡ ( L ​ K 𝔭 / K 𝔭 ) ( Gal ( L ​ K 𝔭 ¯ / L ​ K 𝔭 ) , A ⁡ [ ϕ ] ) . H^{1}(K_{{p}},A[\phi])\hookrightarrow\mathop{\rm Hom}\nolimits_{G(LK_{{p}}/K_{{p}})}(\mathop{\rm Gal}(\overline{LK_{{p}}}/LK_{{p}}),A[\phi]). 
+ 
+ 
+ 
+ 
+ Let m m be the exponent of A ⁡ [ ϕ ] A[\phi] and
+let Cl ⁡ ( L ) {\rm Cl}(L) denote the ideal class group of L L . From
+class field theory, the dual of
+the group Cl ⁡ ( L ) / Cl ​ ( L ) m {\rm Cl}(L)/{\rm Cl}(L)^{m} is naturally
+isomorphic to the group Hom ( Gal ( H ⁡ ( L ) / L ) , 𝐙 / m ​ 𝐙 ) \mathop{\rm Hom}(\mathop{\rm Gal}(H(L)/L),{\bf Z}/m{\bf Z}) where H ⁡ ( L ) H(L) is the maximal unramified
+abelian extension of L L , its Hilbert class field.
+The group C ϕ ​ ( K , A ) C^{\phi}(K,A) is the subgroup of
+ Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) 
+of homomorphisms that factor through the Galois group
+of a totally unramified extension of L L .
+This subgroup is isomorphic to the group
+ Hom G ⁡ ( L / K ) ( Gal ( H ⁡ ( L ) / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(L/K)}(\mathop{\rm Gal}(H(L)/L),A[\phi]) 
+and so it is related to
+the group Cl ⁡ ( L ) / Cl ​ ( L ) m {\rm Cl}(L)/{\rm Cl}(L)^{m} .
+We will describe this relation for the 2-map and the Jacobians of
+hyperelliptic curves in theorem  5.3 .
+We will call any homomorphism that
+factors through the Galois group of a totally unramified extension an
+unramified homomorphism. 
+ 
+ 
+ The group S ϕ ​ ( K , A ) S^{\phi}(K,A) 
+is the group of all elements of Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) 
+that map to the image of A ′ ​ ( K 𝔭 ) / ϕ ​ A ​ ( K 𝔭 ) A^{\prime}(K_{{p}})/\phi A(K_{{p}}) for all primes 𝔭 {p} 
+of K K .
+The group C ϕ ​ ( K , A ) C^{\phi}(K,A) 
+is the group
+of all elements that map to unramified homomorphisms in
+ Hom G ⁡ ( L ​ K 𝔭 / K 𝔭 ) ( Gal ( L ​ K 𝔭 ¯ / L ​ K 𝔭 ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(LK_{{p}}/K_{{p}})}(\mathop{\rm Gal}(\overline{LK_{{p}}}/LK_{{p}}),A[\phi]) 
+for all primes
+ 𝔭 {p} of K K since L L is normal over K K .
+These groups are the same locally for almost all primes, as we will
+see in the next section. 
+ 
+ 
+ 
+ 3 Local computations 
+
+ 
+ In this section we describe
+the group A ′ ​ ( K 𝔭 ) / ϕ ​ A ​ ( K 𝔭 ) A^{\prime}(K_{{p}})/\phi A(K_{{p}}) , the group of unramified homomorphisms in
+ Hom G ⁡ ( L ​ K 𝔭 / K 𝔭 ) ( Gal ( L ​ K 𝔭 ¯ / L ​ K 𝔭 ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(LK_{{p}}/K_{{p}})}(\mathop{\rm Gal}(\overline{LK_{{p}}}/LK_{{p}}),A[\phi]) 
+and the subgroup of A ′ ​ ( K 𝔭 ) / ϕ ​ A ​ ( K 𝔭 ) A^{\prime}(K_{{p}})/\phi A(K_{{p}}) that maps to unramified
+homomorphisms. If H 1 ​ ( G , A ⁡ [ ϕ ] ) = 0 H^{1}(G,A[\phi])=0 for all G ⊆ Gal ( L / K ) G\subseteq\mathop{\rm Gal}(L/K) then
+these are the groups
+ S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) , C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) and I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) .
+However, we will lift
+the restriction that H 1 ​ ( G , A ⁡ [ ϕ ] ) = 0 H^{1}(G,A[\phi])=0 for all G ⊆ Gal ( L / K ) G\subseteq\mathop{\rm Gal}(L/K) 
+until we discuss infinite primes.
+Since all computations will be local, and
+subscripts are annoying, we will omit them.
+We deal with finite primes first. 
+ 
+ 
+ Let A A and A ′ A^{\prime} be abelian varieties of the same dimension g g defined over
+ K K ,
+the completion of a number field at a finite prime with residue characteristic
+ p p .
+Let ϕ \phi be an isogeny from A A onto A ′ A^{\prime} that is defined over K K .
+Again define L L to be the field K ⁡ ( A ⁡ [ ϕ ] ) K(A[\phi]) . 
+ 
+ 
+ From
+the short exact sequence 
+ 
+
+ 
+ 
+ 0 → A ⁡ [ ϕ ] → A → A ′ → 0 0\rightarrow A[\phi]\rightarrow A\rightarrow A^{\prime}\rightarrow 0 
+ 
+ 
+ we obtain the following injection of groups
+by taking Gal ( K ¯ / K ) \mathop{\rm Gal}(\overline{K}/K) -invariants 
+ 
+
+ 
+ 
+ A ′ ​ ( K ) / ϕ ⁡ ( A ⁡ ( K ) ) ↪ H 1 ​ ( K , A ⁡ [ ϕ ] ) . A^{\prime}(K)/\phi(A(K))\hookrightarrow H^{1}(K,A[\phi]). 
+ 
+ 
+ From
+the restriction map from cohomology there is a homomorphism 
+ 
+
+ 
+ 
+ H 1 ​ ( K , A ⁡ [ ϕ ] ) → Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) . H^{1}(K,A[\phi])\rightarrow\mathop{\rm Hom}\nolimits_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]). 
+ 
+ 
+ We are first interested in describing the group of unramified homomorphisms
+in Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}\nolimits_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) and the subgroup
+of A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) that maps to those unramified homomorphisms. 
+ 
+ 
+ Lemma 3.1 
+ 
+ The subgroup of unramified homomorphisms in
+ Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) 
+is isomorphic to the group
+ A ​ ( K ) ​ [ ϕ ] A(K)[\phi] . 
+ 
+ 
+ 
+ Proof: 
+Let L unr L^{\rm unr} be the maximal unramified extension of L L in the
+given algebraic closure.
+The group Hom ( Gal ( L unr / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}(\mathop{\rm Gal}(L^{\rm unr}/L),A[\phi]) is isomorphic
+to the group A ⁡ [ ϕ ] A[\phi] by the map f ↦ f ⁡ ( Frob L ) f\mapsto f({\rm Frob}_{L}) .
+This map respects the Gal ( L / K ) \mathop{\rm Gal}(L/K) -action on each module.
+Taking Gal ( L / K ) \mathop{\rm Gal}(L/K) -invariants of both
+groups provides the result.
+
+   
+ 
+ 
+ Now let us consider the subgroup of A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) that maps to unramified
+homomorphisms. We still need not assume that H 1 ​ ( G , A ⁡ [ ϕ ] ) = 0 H^{1}(G,A[\phi])=0 for
+ G ⊆ Gal ( L / K ) G\subseteq\mathop{\rm Gal}(L/K) .
+The connecting homomorphism from cohomology sends
+ P ∈ A ′ ​ ( K ) P\in A^{\prime}(K) to the class of cocycles in H 1 ​ ( K , A ​ [ ϕ ] ) H^{1}(K,A[\phi]) 
+consisting of cocycles ξ \xi where
+ ξ ⁡ ( σ ) = σ ​ Q − Q \xi(\sigma)=\sigma Q-Q for σ ∈ Gal ( K ¯ / K ) \sigma\in\mathop{\rm Gal}(\overline{K}/K) and Q ∈ A Q\in A where ϕ ​ Q = P \phi Q=P .
+The point P P maps to an
+unramified homomorphism if and only if its inverse images under the
+map ϕ \phi are all defined over an unramified extension of L L .
+Since L = K ⁡ ( A ⁡ [ ϕ ] ) L=K(A[\phi]) , if one is defined over an unramified extension of
+ L L , then they all are.
+Let A ​ ( K ) ​ [ ϕ ] A(K)[\phi] have exponent m m . From the
+previous lemma, it is clear that if P P maps to an
+unramified homomorphism,
+then these preimages will be defined over the unramified extension of L L 
+of degree m m . 
+ 
+ 
+ Let L ′ L^{\prime} be the maximal unramified subextension of L L over K K .
+Let M M be
+the unramified extension of L ′ L^{\prime} of degree m m and let τ \tau generate
+ Gal ( M / K ) \mathop{\rm Gal}(M/K) . The field M ​ L ML is the unramified extension of L L of
+degree m m . 
+ 
+ 
+ 
+ K 
+ 
+ 
+ 
+ 
+ 
+ L 
+ ′ 
+ 
+ 
+ 
+ 
+ M 
+ 
+ 
+ 
+ L 
+ 
+ 
+ 
+ 
+ ⁢ 
+ M 
+ L 
+ 
+ 
+ 
+ 
+ 
+ 
+ K 
+ unr 
+ 
+ 
+ 
+ 
+ 
+ Lemma 3.2 
+ 
+ Let the group H 1 ​ ( Gal ( L / L ′ ) , A ⁡ [ ϕ ] ) H^{1}(\mathop{\rm Gal}(L/L^{\prime}),A[\phi]) be trivial.
+Let Q ∈ A ⁡ ( M ​ L ) Q\in A(ML) and assume ϕ ​ Q = P \phi Q=P , where P ∈ A ′ ​ ( K ) P\in A^{\prime}(K) .
+There exists a Q ′ ∈ A ⁡ ( M ) Q^{\prime}\in A(M) such
+that ϕ ​ Q ′ = P \phi Q^{\prime}=P . 
+ 
+ 
+ 
+ Proof: 
+Since H 1 ​ ( Gal ( L / L ′ ) , A ⁡ [ ϕ ] ) H^{1}(\mathop{\rm Gal}(L/L^{\prime}),A[\phi]) is trivial, so is
+ H 1 ​ ( Gal ( M ​ L / M ) , A ⁡ [ ϕ ] ) H^{1}(\mathop{\rm Gal}(ML/M),A[\phi]) . So
+ H 1 ​ ( M , A ​ [ ϕ ] ) H^{1}(M,A[\phi]) 
+injects into H 1 ​ ( M ​ L , A ​ [ ϕ ] ) H^{1}(ML,A[\phi]) and so A ′ ​ ( M ) / ϕ ​ A ​ ( M ) A^{\prime}(M)/\phi A(M) injects
+into A ′ ​ ( M ​ L ) / ϕ ​ A ​ ( M ​ L ) A^{\prime}(ML)/\phi A(ML) . So if P P is in ϕ ​ A ​ ( M ​ L ) \phi A(ML) then P P is
+in ϕ ​ A ​ ( M ) \phi A(M) .
+
+   
+ 
+ 
+ Lemma 3.3 
+ 
+ The elements of A ​ ( M ) ​ [ ϕ ] A(M)[\phi] are in the kernel of the norm from M M to K K . 
+ 
+ 
+ 
+ Proof: 
+If
+ T ∈ A ​ ( M ) ​ [ ϕ ] T\in A(M)[\phi] 
+then T ∈ A ​ ( L ′ ) ​ [ ϕ ] T\in A(L^{\prime})[\phi] . Since N L ′ / K ​ ( A ⁡ ( L ′ ) ​ [ ϕ ] ) ⊆ A ⁡ ( K ) ​ [ ϕ ] N_{L^{\prime}/K}(A(L^{\prime})[\phi])\subseteq A(K)[\phi] ,
+it is clear that N M / K = m ⋅ N L ′ / K N_{M/K}=m\cdot N_{L^{\prime}/K} on A ​ ( M ) ​ [ ϕ ] A(M)[\phi] .
+Since m m is the exponent of A ​ ( K ) ​ [ ϕ ] A(K)[\phi] ,
+all of A ​ ( M ) ​ [ ϕ ] A(M)[\phi] is in the kernel of N M / K N_{M/K} .
+
+   
+ 
+ 
+ Theorem 3.4 
+ 
+ Let K K be the completion of a number field at a finite prime and let
+ ϕ \phi be a K K -defined isogeny from A A to A ′ A^{\prime} , which are
+ K K -defined abelian varieties.
+Let L = K ⁡ ( A ⁡ [ ϕ ] ) L=K(A[\phi]) and let L ′ L^{\prime} be the maximal unramified
+extension of K K contained in L L . Let m m be the exponent of
+ A ​ ( K ) ​ [ ϕ ] A(K)[\phi] , and M M be the unramified extension of L ′ L^{\prime} of degree m m 
+and τ \tau generate Gal ( M / K ) \mathop{\rm Gal}(M/K) .
+Assume that the group H 1 ​ ( Gal ( L / L ′ ) , A ⁡ [ ϕ ] ) H^{1}(\mathop{\rm Gal}(L/L^{\prime}),A[\phi]) is trivial.
+The subgroup of A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) that maps to unramified
+homomorphisms in Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) 
+is isomorphic to the following group 
+ 
+
+ 
+ 
+ A ⁡ ( M ) ​ [ ϕ ] ∩ ( τ − 1 ) ​ A ​ ( M ) ( τ − 1 ) ​ ( A ​ ( M ) ​ [ ϕ ] ) \frac{A(M)[\phi]\cap(\tau-1)A(M)}{(\tau-1)(A(M)[\phi])} 
+ 
+ 
+ by the map P ↦ τ ​ Q − Q P\mapsto\tau Q-Q where P ∈ A ′ ​ ( K ) P\in A^{\prime}(K) , Q ∈ A ⁡ ( M ) Q\in A(M) and
+ ϕ ​ Q = P \phi Q=P . 
+ 
+ 
+ 
+ Proof: 
+We chose M M to have degree m m over L ′ L^{\prime} so that M ​ L ML is the unramified
+extension of L L of degree m m .
+A point P P in A ′ ​ ( K ) A^{\prime}(K) maps to the homomorphism σ ↦ σ ⁡ ( ϕ − 1 ​ ( P ) ) − ϕ − 1 ​ ( P ) \sigma\mapsto\sigma(\phi^{-1}(P))-\phi^{-1}(P) in Hom ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) .
+A point P P maps to an unramified homomorphism if the preimages, ϕ − 1 ​ ( P ) \phi^{-1}(P) , are defined over M ​ L ML .
+From
+lemma  3.2 ,
+such a point has
+a preimage defined over M M .
+Therefore the subgroup of A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) that maps to unramified
+homomorphisms is ( ϕ ​ A ​ ( M ) ∩ A ′ ​ ( K ) ) / ϕ ​ A ​ ( K ) (\phi A(M)\cap A^{\prime}(K))/\phi A(K) .
+From the short exact sequence 
+ 
+
+ 
+ 
+ 0 → A ⁡ ( M ) ​ [ ϕ ] → A ⁡ ( M ) → ϕ ϕ ​ A ​ ( M ) → 0 0\rightarrow A(M)[\phi]\rightarrow A(M)\stackrel{{\scriptstyle\phi}}{{\rightarrow}}\phi A(M)\rightarrow 0 
+ 
+ 
+ we obtain the following exact sequence by taking
+ Gal ( M / K ) \mathop{\rm Gal}(M/K) -invariants 
+ 
+
+ 
+ 
+ 0 → ( ϕ ​ A ​ ( M ) ∩ A ′ ​ ( K ) ) / ϕ ​ A ​ ( K ) → H 1 ​ ( Gal ( M / K ) , A ⁡ ( M ) ​ [ ϕ ] ) → γ H 1 ​ ( Gal ( M / K ) , A ⁡ ( M ) ) . 0\rightarrow(\phi A(M)\cap A^{\prime}(K))/\phi A(K)\rightarrow H^{1}(\mathop{\rm Gal}(M/K),A(M)[\phi])\stackrel{{\scriptstyle\gamma}}{{\rightarrow}}H^{1}(\mathop{\rm Gal}(M/K),A(M)). 
+ 
+ 
+ Since Gal ( M / K ) \mathop{\rm Gal}(M/K) is cyclic, generated by τ \tau , we have 
+ 
+
+ 
+ 
+ H 1 ( Gal ( M / K ) , A ( M ) [ ϕ ] ) ≅ ker ​ N τ : A ⁡ ( M ) ​ [ ϕ ] → A ⁡ ( M ) ​ [ ϕ ] ( τ − 1 ) ​ A ​ ( M ) ​ [ ϕ ] . H^{1}(\mathop{\rm Gal}(M/K),A(M)[\phi])\cong\frac{{\rm ker}\;N_{\tau}:A(M)[\phi]\rightarrow A(M)[\phi]}{(\tau-1)A(M)[\phi]}. 
+ 
+ 
+ From
+lemma  3.3 , all of A ​ ( M ) ​ [ ϕ ] A(M)[\phi] is in the kernel of the norm.
+The subgroup of A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) that maps to unramified homomorphisms
+is isomorphic to the kernel of γ \gamma by the map
+ P ↦ τ ​ Q − Q P\mapsto\tau Q-Q where P ∈ ϕ ​ A ​ ( M ) ∩ A ′ ​ ( K ) P\in\phi A(M)\cap A^{\prime}(K) , Q ∈ A ⁡ ( M ) Q\in A(M) and
+ ϕ ​ Q = P \phi Q=P .
+The kernel of γ \gamma is the group of elements that map to
+coboundaries in H 1 ​ ( Gal ( M / K ) , A ⁡ ( M ) ) H^{1}(\mathop{\rm Gal}(M/K),A(M)) . So the kernel of γ \gamma is
+isomorphic to 
+ 
+
+ 
+ 
+ A ⁡ ( M ) ​ [ ϕ ] ∩ ( τ − 1 ) ​ A ​ ( M ) ( τ − 1 ) ​ ( A ​ ( M ) ​ [ ϕ ] ) . \frac{A(M)[\phi]\cap(\tau-1)A(M)}{(\tau-1)(A(M)[\phi])}. 
+ 
+ 
+   
+ 
+ 
+ Let us refer to this group as the intersection quotient.
+Because of the proof, the theorem holds when replacing M M by
+any unramified extension of M M .
+Notice that if all of
+ A ​ ( M ) ​ [ ϕ ] A(M)[\phi] is contained in
+ ( τ − 1 ) ​ ( A ​ ( M ) ) (\tau-1)(A(M)) , then
+the intersection quotient
+has the same order as A ​ ( K ) ​ [ ϕ ] A(K)[\phi] 
+and so has the same order as the group of unramified homomorphisms. 
+ 
+ 
+ Let us discuss the computation of
+the intersection quotient. The group A ​ ( M ) ​ [ ϕ ] A(M)[\phi] and the
+action of τ \tau on it should be easy to find.
+So we need to find which elements of A ​ ( M ) ​ [ ϕ ] A(M)[\phi] are in
+ ( τ − 1 ) ​ ( A ​ ( M ) ) (\tau-1)(A(M)) .
+The following
+two lemmas brings this problem from the infinite to the finite as the
+group A ​ ( M ) / A 0 ​ ( M ) A(M)/A_{0}(M) is finite.
+Let N ​ A NA be the Néron model of A A over 𝒪 \cal O , the ring of integers in M M . Define N ​ A 0 NA^{0} to be the open
+subgroup scheme of N ​ A NA whose generic fiber is isomorphic to A A over
+ M M and whose special fiber is the identity component of the
+closed fiber of N ​ A NA . The group N ​ A 0 ​ ( 𝒪 ) NA^{0}({\cal O}) is isomorphic to a
+subgroup of A ⁡ ( M ) A(M) which we are denoting by A 0 ​ ( M ) A_{0}(M) ; 
+ 
+ 
+ Lemma 3.5 
+ 
+ The groups H i ​ ( Gal ( M / K ) , A 0 ​ ( M ) ) H^{i}(\mathop{\rm Gal}(M/K),A_{0}(M)) are trivial for all i i . 
+ 
+ 
+ 
+ Proof: 
+In [ 17 ] ,
+Milne shows that if W W is the completion of a number field at a finite
+prime, then
+ H i ​ ( Gal ( W unr / W ) , A 0 ​ ( W unr ) ) H^{i}(\mathop{\rm Gal}(W^{\rm unr}/W),A_{0}(W^{\rm unr})) is
+trivial for all i ≥ 1 i\geq 1 where
+ W unr W^{\rm unr} is the maximal unramified
+extension of W W in a given algebriac closure of W W .
+Since the Néron model is stable under unramified base extensions
+(see [ 1 ] , p. 214), we know that since M M is an unramified
+extension of K K , that the set of
+ Gal ( K unr / M ) \mathop{\rm Gal}(K^{\rm unr}/M) -invariants of
+ A 0 ​ ( K unr ) A_{0}(K^{\rm unr}) is A 0 ​ ( M ) A_{0}(M) . This is not
+necessarily the case otherwise.
+Since M unr = K unr M^{\rm unr}=K^{\rm unr} , we have
+ H i ​ ( Gal ( K unr / M ) , A 0 ​ ( K unr ) ) = 0 H^{i}(\mathop{\rm Gal}(K^{\rm unr}/M),A_{0}(K^{\rm unr}))=0 for all i ≥ 1 i\geq 1 . From
+ [ 2 ] , proposition 5, it follows that the sequence 
+ 
+
+ 
+ 
+ 0 → H i ​ ( Gal ( M / K ) , A 0 ​ ( M ) ) → inf H i ​ ( Gal ( K unr / K ) , A 0 ​ ( K unr ) ) → res H i ​ ( Gal ( K unr / M ) , A 0 ​ ( K unr ) ) 0\rightarrow H^{i}(\mathop{\rm Gal}(M/K),A_{0}(M))\stackrel{{\scriptstyle\rm inf}}{{\rightarrow}}H^{i}(\mathop{\rm Gal}(K^{\rm unr}/K),A_{0}(K^{\rm unr}))\stackrel{{\scriptstyle\rm res}}{{\rightarrow}}H^{i}(\mathop{\rm Gal}(K^{\rm unr}/M),A_{0}(K^{\rm unr})) 
+ 
+ 
+ is exact and we are done.
+
+   
+ 
+ 
+ Lemma 3.6 
+ 
+ A point T T of A ​ ( M ) ​ [ ϕ ] A(M)[\phi] 
+is in
+ ( τ − 1 ) ​ ( A ​ ( M ) ) (\tau-1)(A(M)) if and only if the image of T T in
+ A ​ ( M ) / A 0 ​ ( M ) A(M)/A_{0}(M) is
+in
+ ( τ − 1 ) ​ ( A ⁡ ( M ) / A 0 ​ ( M ) ) (\tau-1)(A(M)/A_{0}(M)) . 
+ 
+ 
+ 
+ Proof: 
+We have the following short exact sequence of Gal ( M / K ) \mathop{\rm Gal}(M/K) -modules 
+ 
+
+ 
+ 
+ 0 → A 0 ​ ( M ) → A ⁡ ( M ) → A ⁡ ( M ) / A 0 ​ ( M ) → 0 . 0\rightarrow A_{0}(M)\rightarrow A(M)\rightarrow A(M)/A_{0}(M)\rightarrow 0. 
+ 
+ 
+ By taking Gal ( M / K ) \mathop{\rm Gal}(M/K) -invariants, we see
+from
+lemma  3.5 that H i ​ ( Gal ( M / K ) , A 0 ​ ( M ) ) H^{i}(\mathop{\rm Gal}(M/K),A_{0}(M)) is trivial
+for all i i . So we have 
+ 
+
+ 
+ 
+ H 1 ​ ( Gal ( M / K ) , A ⁡ ( M ) ) ≅ H 1 ​ ( Gal ( M / K ) , A ⁡ ( M ) / A 0 ​ ( M ) ) . H^{1}(\mathop{\rm Gal}(M/K),A(M))\cong H^{1}(\mathop{\rm Gal}(M/K),A(M)/A_{0}(M)). 
+ 
+ 
+ Since Gal ( M / K ) \mathop{\rm Gal}(M/K) is cyclic, each of these groups is isomorphic to the
+kernel of the norm modulo the image of ( τ − 1 ) (\tau-1) on the appropriate
+Galois-module.
+From
+lemma  3.3 , the elements
+of A ​ ( M ) ​ [ ϕ ] A(M)[\phi] are in the kernel of the norm from M M to K K .
+The result follows from the fact that the image of
+ T T is trivial in one group if and only if it is trivial in the other.
+
+   
+ 
+ 
+ We see that points in A ​ ( M ) ​ [ ϕ ] A(M)[\phi] (which equals A ​ ( L ′ ) ​ [ ϕ ] A(L^{\prime})[\phi] )
+that are in A 0 ​ ( M ) A_{0}(M) are
+automatically in ( τ − 1 ) ​ ( A ​ ( M ) ) (\tau-1)(A(M)) . For points of A ​ ( M ) ​ [ ϕ ] A(M)[\phi] that
+are not in A 0 ​ ( M ) A_{0}(M) one must determine which have images that are in
+ ( τ − 1 ) ​ ( A ⁡ ( M ) / A 0 ​ ( M ) ) (\tau-1)(A(M)/A_{0}(M)) . 
+ 
+ 
+ For elliptic curves,
+the possible groups E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) have been completely determined
+by the classification of Kodaira [ 11 ] and Néron [ 19 ] .
+If we take for E E a minimal Weierstrass model, then
+the group E 0 ​ ( M ) E_{0}(M) is the subgroup of points of E ⁡ ( M ) E(M) with non-singular
+reduction. In the following theorem we present an algorithm
+for determining if a point P P in E ​ ( M ) ​ [ ϕ ] E(M)[\phi] with
+singular reduction
+is in ( τ − 1 ) ​ ( E ​ ( M ) ) (\tau-1)(E(M)) . This is accomplished
+in conjunction with
+Tate’s algorithm [ 28 ] .
+We must first determine whether or not τ \tau acts non-trivially
+on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) .
+If it does, then in most cases it is simply a matter of determining
+whether or not 2 | # ​ Gal ( L ′ / K ) 2|\#\mathop{\rm Gal}(L^{\prime}/K) or
+if the image of P P in E ⁡ ( M ) / E 0 ​ ( M ) ≅ 𝐙 / n ​ 𝐙 E(M)/E_{0}(M)\cong{\bf Z}/n{\bf Z} is even. 
+ 
+ 
+ Theorem 3.7 
+ 
+ Let E E be defined by a minimal Weierstrass equation over K K and let
+ ϕ \phi be a K K -defined isogeny from E E onto E ′ E^{\prime} . Let L ′ = K ⁡ ( E ⁡ [ ϕ ] ) ∩ K unr L^{\prime}=K(E[\phi])\cap K^{\rm unr} , let M M be a finite
+unramified extension of L ′ L^{\prime} and τ \tau generate
+ Gal ( M / K ) \mathop{\rm Gal}(M/K) .
+A point P P in E ​ ( L ′ ) ​ [ ϕ ] E(L^{\prime})[\phi] 
+with singular reduction will be in ( τ − 1 ) ​ ( E ​ ( M ) ) (\tau-1)(E(M)) in exactly the
+following cases. Otherwise it will not be in ( τ − 1 ) ​ ( E ​ ( M ) ) (\tau-1)(E(M)) . 
+ 
+ 1. 
+ 
+ E E has type I ν I_{\nu} reduction (multiplicative) with ν \nu odd,
+ τ \tau acts as − 1 -1 on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) and
+ 2 | # ​ Gal ( L ′ / K ) 2|\#\mathop{\rm Gal}(L^{\prime}/K) . 
+ 
+ 2. 
+ 
+ E E has type I ν I_{\nu} reduction with ν \nu even,
+ τ \tau acts as − 1 -1 
+on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) 
+and the image of P P in
+ E ⁡ ( M ) / E 0 ​ ( M ) ≅ 𝐙 / ν ​ 𝐙 E(M)/E_{0}(M)\cong{\bf Z}/\nu{\bf Z} 
+is even. 
+ 
+ 3. 
+ 
+ E E has type I ​ V IV or I ​ V ∗ IV^{\ast} reduction,
+ τ \tau acts as − 1 -1 
+on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) and 2 | # ​ Gal ( L ′ / K ) 2|\#\mathop{\rm Gal}(L^{\prime}/K) . 
+ 
+ 4. 
+ 
+ E E has type I ν ∗ I_{\nu}^{\ast} reduction with ν \nu odd, τ \tau acts
+as − 1 -1 on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) and the image of P P in E ⁡ ( M ) / E 0 ​ ( M ) ≅ 𝐙 / 4 ​ 𝐙 E(M)/E_{0}(M)\cong{\bf Z}/4{\bf Z} is 2. 
+ 
+ 5. 
+ 
+ E E has type I ν ∗ I_{\nu}^{\ast} reduction with ν \nu even (including ν = 0 \nu=0 ),
+and either the action of τ \tau on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) has order 2 and
+fixes P P modulo E 0 ​ ( M ) E_{0}(M) or the action of τ \tau on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) 
+has order 3. 
+ 
+ 
+ 
+ 
+ 
+ Proof: 
+See Néron [ 19 ] 
+or Tate [ 28 ] as a reference on the reduction types.
+Since E E is given by a minimal Weierstrass equation, the points of
+non-singular reduction are the same as the points of E 0 E_{0} .
+Let E E have type I ν I_{\nu} reduction (multiplicative) over K K .
+The group
+ E ⁡ ( K unr ) / E 0 ​ ( K unr ) E(K^{\rm{unr}})/E_{0}(K^{\rm{unr}}) is isomorphic to the cyclic group of
+ ν \nu components
+of the special fiber of the minimal regular projective 2-dimensional
+scheme ℰ \cal E whose generic fiber is isomorphic over K K to E E .
+The scheme ℰ \cal E is the minimal model for E E as a curve, not as
+a group variety. The minimal model for E E as a group variety is the
+Néron minimal model (see [ 27 ] , p. 358).
+The components
+form a loop with each component crossing the two adjacent components.
+The group Gal ( K unr / K ) \mathop{\rm Gal}(K^{\rm{unr}}/K) acts on the
+group of components and preserves
+its structure. Therefore, the group Gal ( K unr / K ) \mathop{\rm Gal}(K^{\rm{unr}}/K) must act as
+ ± 1 \pm 1 .
+When Gal ( K unr / K ) \mathop{\rm Gal}(K^{\rm unr}/K) acts as + 1 +1 , then E E is said to have split
+multiplicative reduction over K K and E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / ν ​ 𝐙 E(K)/E_{0}(K)\cong{\bf Z}/\nu{\bf Z} .
+When Gal ( K unr / K ) \mathop{\rm Gal}(K^{\rm unr}/K) acts as − 1 -1 , then E E is said to have non-split
+multiplicative reduction over K K and E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / 2 ​ 𝐙 E(K)/E_{0}(K)\cong{\bf Z}/2{\bf Z} 
+when ν \nu is even and E ​ ( K ) / E 0 ​ ( K ) E(K)/E_{0}(K) is trivial when ν \nu is odd.
+If ν \nu is odd and
+ E ⁡ ( K ) / E 0 ​ ( K ) ≠ 0 E(K)/E_{0}(K)\neq 0 then E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / ν ​ 𝐙 ≅ E ⁡ ( M ) / E 0 ​ ( M ) E(K)/E_{0}(K)\cong{\bf Z}/\nu{\bf Z}\cong E(M)/E_{0}(M) 
+and so τ \tau acts trivially on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) . Therefore P P cannot
+be in the image of τ − 1 = 0 \tau-1=0 . If ν \nu is odd and E ⁡ ( K ) / E 0 ​ ( K ) = 0 E(K)/E_{0}(K)=0 but 2 does not divide # ​ Gal ( L ′ / K ) \#\mathop{\rm Gal}(L^{\prime}/K) , then E ⁡ ( L ′ ) / E 0 ​ ( L ′ ) = 0 E(L^{\prime})/E_{0}(L^{\prime})=0 and
+so there is no P P . When ν \nu is odd and E ⁡ ( K ) / E 0 ​ ( K ) = 0 E(K)/E_{0}(K)=0 and
+ 2 2 divides # ​ Gal ( L ′ / K ) \#\mathop{\rm Gal}(L^{\prime}/K) ,
+we have E ⁡ ( L ′ ) / E 0 ​ ( L ′ ) ≅ 𝐙 / ν ​ 𝐙 E(L^{\prime})/E_{0}(L^{\prime})\cong{\bf Z}/\nu{\bf Z} .
+Since
+ τ \tau acts as − 1 -1 , τ − 1 \tau-1 acts as multiplication by − 2 -2 and so
+all points of E ⁡ ( L ′ ) E(L^{\prime}) are in the image of τ − 1 \tau-1 . 
+ 
+ 
+ If ν \nu is even and
+ E ⁡ ( K ) / E 0 ​ ( K ) ≇ 𝐙 / 2 ​ 𝐙 E(K)/E_{0}(K)\not\cong{\bf Z}/2{\bf Z} then
+ E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / ν ​ 𝐙 ≅ E ⁡ ( M ) / E 0 ​ ( M ) E(K)/E_{0}(K)\cong{\bf Z}/\nu{\bf Z}\cong E(M)/E_{0}(M) and so τ \tau acts trivially on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) .
+If ν ≡ 2 ​ ( mod ​  4 ) \nu\equiv 2({\rm mod}\,4) ,
+ E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / 2 ​ 𝐙 E(K)/E_{0}(K)\cong{\bf Z}/2{\bf Z} 
+and 2 2 does not divide # ​ Gal ( L ′ / K ) \#\mathop{\rm Gal}(L^{\prime}/K) ,
+then E ⁡ ( L ′ ) / E 0 ​ ( L ′ ) ≅ 𝐙 / 2 ​ 𝐙 E(L^{\prime})/E_{0}(L^{\prime})\cong{\bf Z}/2{\bf Z} .
+If 2 does not divide # ​ Gal ( M / L ′ ) \#\mathop{\rm Gal}(M/L^{\prime}) either then
+ E ⁡ ( M ) / E 0 ​ ( M ) ≅ 𝐙 / 2 ​ 𝐙 E(M)/E_{0}(M)\cong{\bf Z}/2{\bf Z} and τ \tau acts trivially. Even if
+ 2 2 divides # ​ Gal ( M / L ′ ) \#\mathop{\rm Gal}(M/L^{\prime}) 
+then the image of τ − 1 \tau-1 will be points whose image in
+ E ⁡ ( M ) / E 0 ​ ( M ) ≅ 𝐙 / ν ​ 𝐙 E(M)/E_{0}(M)\cong{\bf Z}/\nu{\bf Z} are even. The point P P ,
+being in E ⁡ ( L ′ ) / E 0 ​ ( L ′ ) ≅ 𝐙 / 2 ​ 𝐙 E(L^{\prime})/E_{0}(L^{\prime})\cong{\bf Z}/2{\bf Z} ,
+will have image 1 2 ​ ν \frac{1}{2}\nu in 𝐙 / ν ​ 𝐙 {\bf Z}/\nu{\bf Z} 
+which is odd so it is not in the image of τ − 1 \tau-1 .
+When
+ 2 2 divides
+ # ​ Gal ( L ′ / K ) \#\mathop{\rm Gal}(L^{\prime}/K) , we have E ⁡ ( L ′ ) / E 0 ​ ( L ′ ) ≅ 𝐙 / ν ​ 𝐙 E(L^{\prime})/E_{0}(L^{\prime})\cong{\bf Z}/\nu{\bf Z} .
+Since
+ τ \tau acts as − 1 -1 , the points whose images in
+ E ⁡ ( L ′ ) / E 0 ​ ( L ′ ) ≅ 𝐙 / ν ​ 𝐙 E(L^{\prime})/E_{0}(L^{\prime})\cong{\bf Z}/\nu{\bf Z} are even are in the image of τ − 1 \tau-1 .
+If ν ≡ 0 ​ ( mod ​  4 ) \nu\equiv 0({\rm mod}\,4) , E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / 2 ​ 𝐙 E(K)/E_{0}(K)\cong{\bf Z}/2{\bf Z} , and
+2 does not divide # ​ Gal ( M / K ) \#\mathop{\rm Gal}(M/K) ,
+then E ⁡ ( M ) / E 0 ​ ( M ) ≅ 𝐙 / 2 ​ 𝐙 E(M)/E_{0}(M)\cong{\bf Z}/2{\bf Z} and τ \tau acts trivially. If
+ 2 2 divides # ​ Gal ( M / K ) \#\mathop{\rm Gal}(M/K) , but 2 does not divide # ​ Gal ( L ′ / K ) \#\mathop{\rm Gal}(L^{\prime}/K) ,
+then E ⁡ ( L ′ ) / E 0 ​ ( L ′ ) ≅ 𝐙 / 2 ​ 𝐙 E(L^{\prime})/E_{0}(L^{\prime})\cong{\bf Z}/2{\bf Z} 
+and so 2 ​ P 2P has non-singular reduction.
+Notice that since τ − 1 \tau-1 acts as multiplication by − 2 -2 , that
+ P P is in the image of τ − 1 \tau-1 . When
+ 2 2 divides # ​ Gal ( L ′ / K ) \#\mathop{\rm Gal}(L^{\prime}/K) ,
+we have E ⁡ ( L ′ ) / E 0 ​ ( L ′ ) ≅ 𝐙 / ν ​ 𝐙 E(L^{\prime})/E_{0}(L^{\prime})\cong{\bf Z}/\nu{\bf Z} .
+Thus the elements of E ​ ( L ′ ) ​ [ ϕ ] E(L^{\prime})[\phi] whose
+images in
+ E ⁡ ( M ) / E 0 ​ ( M ) ≅ 𝐙 / ν ​ 𝐙 E(M)/E_{0}(M)\cong{\bf Z}/\nu{\bf Z} are even are in the image of τ − 1 \tau-1 . 
+ 
+ 
+ Let E E have type I ​ I II or I ​ I ∗ II^{\ast} reduction.
+The group E ⁡ ( K unr ) / E 0 ​ ( K unr ) E(K^{\rm unr})/E_{0}(K^{\rm unr}) is trivial so E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) is also
+and so there could not be a P P . Let E E have type I ​ I ​ I III or I ​ I ​ I ∗ III^{\ast} 
+reduction.
+The group E ⁡ ( K unr ) / E 0 ​ ( K unr ) E(K^{\rm unr})/E_{0}(K^{\rm unr}) is isomorphic to 𝐙 / 2 ​ 𝐙 {\bf Z}/2{\bf Z} .
+Since the
+automorphism group of 𝐙 / 2 ​ 𝐙 {\bf Z}/2{\bf Z} is trivial, we see that
+the action of τ \tau is
+trivial. 
+ 
+ 
+ Let E E have type I ​ V IV or I ​ V ∗ IV^{\ast} reduction.
+The group E ⁡ ( K unr ) / E 0 ​ ( K unr ) E(K^{\rm unr})/E_{0}(K^{\rm unr}) is isomorphic to 𝐙 / 3 ​ 𝐙 {\bf Z}/3{\bf Z} . The
+automorphism group of
+ 𝐙 / 3 ​ 𝐙 {\bf Z}/3{\bf Z} is isomorphic to 𝐙 / 3 ​ 𝐙 ∗ {\bf Z}/3{\bf Z}^{\ast} .
+If
+ E ⁡ ( K ) / E 0 ​ ( K ) ≠ 0 E(K)/E_{0}(K)\neq 0 
+then E ⁡ ( K ) / E 0 ​ ( K ) ≅ E ⁡ ( M ) / E 0 ​ ( M ) E(K)/E_{0}(K)\cong E(M)/E_{0}(M) and so
+ τ \tau acts trivially.
+If E ⁡ ( K ) / E 0 ​ ( K ) = 0 E(K)/E_{0}(K)=0 
+and 2 does not divide # ​ Gal ( L ′ / K ) \#\mathop{\rm Gal}(L^{\prime}/K) then there is no P P .
+When
+ E ⁡ ( K ) / E 0 ​ ( K ) = 0 E(K)/E_{0}(K)=0 and 2 2 divides # ​ Gal ( L ′ / K ) \#\mathop{\rm Gal}(L^{\prime}/K) we have a P P defined
+over L ′ L^{\prime} and τ − 1 \tau-1 acts as an automorphism on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) 
+and so P P is in the image of τ − 1 \tau-1 . 
+ 
+ 
+ Let E E have type I ν ∗ I_{\nu}^{\ast} reduction. If ν \nu is odd then
+we have E ⁡ ( K unr ) / E 0 ​ ( K unr ) ≅ 𝐙 / 4 ​ 𝐙 E(K^{\rm unr})/E_{0}(K^{\rm unr})\cong{\bf Z}/4{\bf Z} . The automorphism group of
+ 𝐙 / 4 ​ 𝐙 {\bf Z}/4{\bf Z} is isomorphic to
+ 𝐙 / 4 ​ 𝐙 ∗ {\bf Z}/4{\bf Z}^{\ast} . Therefore E ​ ( K ) / E 0 ​ ( K ) E(K)/E_{0}(K) 
+has 2 or 4 elements. If E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / 4 ​ 𝐙 E(K)/E_{0}(K)\cong{\bf Z}/4{\bf Z} , then
+ E ⁡ ( K ) / E 0 ​ ( K ) ≅ E ⁡ ( M ) / E 0 ​ ( M ) E(K)/E_{0}(K)\cong E(M)/E_{0}(M) and so
+ τ \tau acts trivially. If E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / 2 ​ 𝐙 E(K)/E_{0}(K)\cong{\bf Z}/2{\bf Z} , then
+ P ∈ E ​ ( L ′ ) ​ [ ϕ ] P\in E(L^{\prime})[\phi] is in the image of τ − 1 \tau-1 if 2 ​ P 2P has non-singular
+reduction and 2 2 divides # ​ Gal ( M / K ) \#\mathop{\rm Gal}(M/K) . 
+ 
+ 
+ If ν \nu is even, then
+we have E ⁡ ( K unr ) / E 0 ​ ( K unr ) ≅ 𝐙 / 2 ​ 𝐙 × 𝐙 / 2 ​ 𝐙 E(K^{\rm unr})/E_{0}(K^{\rm unr})\cong{\bf Z}/2{\bf Z}\times{\bf Z}/2{\bf Z} .
+When E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / 2 ​ 𝐙 × 𝐙 / 2 ​ 𝐙 E(K)/E_{0}(K)\cong{\bf Z}/2{\bf Z}\times{\bf Z}/2{\bf Z} , we have
+ E ⁡ ( K ) / E 0 ​ ( K ) ≅ E ⁡ ( M ) / E 0 ​ ( M ) E(K)/E_{0}(K)\cong E(M)/E_{0}(M) and so
+ τ \tau acts trivially. When E ⁡ ( K ) / E 0 ​ ( K ) ≅ 𝐙 / 2 ​ 𝐙 E(K)/E_{0}(K)\cong{\bf Z}/2{\bf Z} 
+the action of Gal ( K unr / K ) \mathop{\rm Gal}(K^{\rm unr}/K) on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) has order 2.
+Therefore, P P could only be in the image of τ − 1 \tau-1 if τ \tau fixes
+ P P modulo E 0 ​ ( M ) E_{0}(M) and 2 2 divides # ​ Gal ( M / K ) \#\mathop{\rm Gal}(M/K) .
+When E ⁡ ( K ) / E 0 ​ ( K ) = 0 E(K)/E_{0}(K)=0 ,
+the action of Gal ( K unr / K ) \mathop{\rm Gal}(K^{\rm unr}/K) on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) has order 3.
+There will be no P P unless 3 3 divides # ​ Gal ( L ′ / K ) \#\mathop{\rm Gal}(L^{\prime}/K) .
+If that is the case, then τ − 1 \tau-1 is
+an automorphism on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) and so all points P P 
+of E ⁡ ( L ′ ) E(L^{\prime}) will be in the
+image of the map τ − 1 \tau-1 .
+
+   
+ 
+ 
+ Using the algorithm of Tate, one can quickly determine the
+reduction type of E E over K K and compute
+the group E ​ ( K ) / E 0 ​ ( K ) E(K)/E_{0}(K) . As we will see in examples in
+section  5.2 , it is easy to determine the action of τ \tau 
+on E ​ ( M ) / E 0 ​ ( M ) E(M)/E_{0}(M) .
+So in practice, it is easy to determine
+which elements of E ​ ( M ) ​ [ ϕ ] E(M)[\phi] are in the image of the map τ − 1 \tau-1 
+on E ⁡ ( M ) E(M) . So for elliptic curves, we have an algorithm for computing
+the size of the intersection quotient. 
+ 
+ 
+ Let us now compute the order of the group A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) .
+Let 𝒪 \cal O be the ring of integers in K K .
+For i ≥ 1 i\geq 1 there is a natural homomorphism 
+ 
+
+ 
+ 
+ N ​ A 0 ​ ( 𝒪 ) → N ​ A 0 ​ ( 𝒪 / 𝔭 i ) NA^{0}({\cal O})\rightarrow NA^{0}({\cal O}/{p}^{i}) 
+ 
+ 
+ where we use 𝔭 {p} to denote the maximal ideal in 𝒪 \cal O . The
+kernel of this homomorphism is often denoted N ​ A i ​ ( 𝒪 ) NA^{i}({\cal O}) and
+it is isomorphic to a subgroup of the group A 0 ​ ( K ) A_{0}(K) which we shall
+denote by A i ​ ( K ) A_{i}(K) . If p p is the characteristic of the residue
+class field of K K , then the group A 1 ​ ( K ) A_{1}(K) is a pro- p p -group
+which is isomorphic to the underlying group of a formal group (see
+ [ 17 ] , p. 56). 
+ 
+ 
+ There is some m m such that for all n ≥ m n\geq m ,
+the groups A n ​ ( K ) A_{n}(K) and A n ′ ​ ( K ) A^{\prime}_{n}(K) are isomorphic, as the
+underlying groups of formal groups, to the product of g g copies of
+the additive group of 𝒪 \cal O where
+ g g is the dimension of A A and of A ′ A^{\prime} (see [ 13 ] ). As ϕ \phi 
+is a K K -defined isogeny of algebraic groups we can write ϕ \phi as a
+ g g -tuple of power series in g g -variables in some neighborhoods
+ A l ​ ( K ) A_{l}(K) and A l ′ ​ ( K ) A^{\prime}_{l}(K) of the 0 0 -points for some l ≥ m l\geq m . If
+ k k is in K K , then let | k | |k| be its normalized absolute value, by
+which if π \pi is a prime element of K K and q q is the order of the
+residue class field we have | π | = q − 1 |\pi|=q^{-1} . Let | ϕ ′ ​ ( 0 ) | |\phi^{\prime}(0)| be
+the normalized absolute value of the determinant of the Jacobian
+matrix of partials of ϕ \phi evaluated at the 0-point. The value of
+ | ϕ ′ ​ ( 0 ) | |\phi^{\prime}(0)| does not depend on the choice of parameters. 
+ 
+ 
+ Lemma 3.8 
+ 
+ The order of the group A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) is 
+ 
+
+ 
+ 
+ | ϕ ′ ​ ( 0 ) | − 1 ⋅ # ​ A ​ ( K ) ​ [ ϕ ] ⋅ # ​ A ′ ​ ( K ) / A 0 ′ ​ ( K ) # ​ A ​ ( K ) / A 0 ​ ( K ) . \frac{|\phi^{\prime}(0)|^{-1}\cdot\#A(K)[\phi]\cdot\#A^{\prime}(K)/A^{\prime}_{0}(K)}{\#A(K)/A_{0}(K)}. 
+ 
+ 
+ 
+ 
+ 
+ Proof: 
+From the snake lemma, we have the following commutative diagram 
+ 
+
+ 
+ 
+ 0 → A ​ ( K ) ​ [ ϕ ] → H 1 → ↓ ↓ ↓ 0 → A l ​ ( K ) → A ⁡ ( K ) → A ​ ( K ) / A l ​ ( K ) → 0 ↓ ϕ ↓ ϕ ↓ ϕ 0 → A l ′ ​ ( K ) → A ′ ​ ( K ) → A ′ ​ ( K ) / A l ′ ​ ( K ) → 0 ↓ ↓ ↓ → A l ′ ​ ( K ) / ϕ ​ A l ​ ( K ) → A ′ ​ ( K ) / ϕ ​ A ​ ( K ) → H 2 → 0 \begin{array}[]{rcccccccl}&&0&\rightarrow&A(K)[\phi]&\rightarrow&H_{1}&\rightarrow&\\
+&&\downarrow&&\downarrow&&\downarrow&&\\
+0&\rightarrow&A_{l}(K)&\rightarrow&A(K)&\rightarrow&A(K)/A_{l}(K)&\rightarrow&0\\
+&&\;\;\;\downarrow\phi&&\;\;\;\downarrow\phi&&\;\;\;\downarrow\phi&&\\
+0&\rightarrow&A^{\prime}_{l}(K)&\rightarrow&A^{\prime}(K)&\rightarrow&A^{\prime}(K)/A^{\prime}_{l}(K)&\rightarrow&0\\
+&&\downarrow&&\downarrow&&\downarrow&&\\
+&\rightarrow&A^{\prime}_{l}(K)/\phi A_{l}(K)&\rightarrow&A^{\prime}(K)/\phi A(K)&\rightarrow&H_{2}&\rightarrow&0\end{array} 
+ 
+ 
+ with l l as above.
+So we have 
+ 
+
+ 
+ 
+ # ​ A ′ ​ ( K ) / ϕ ​ A ​ ( K ) = # ​ A ​ ( K ) ​ [ ϕ ] ⋅ # ​ A l ′ ​ ( K ) / ϕ ​ A l ​ ( K ) ⋅ # ​ H 2 # ​ H 1 \#A^{\prime}(K)/\phi A(K)=\#A(K)[\phi]\cdot\#A^{\prime}_{l}(K)/\phi A_{l}(K)\cdot\frac{\#H_{2}}{\#H_{1}} 
+ 
+ 
+ 
+
+ 
+ 
+ = # ​ A ​ ( K ) ​ [ ϕ ] ⋅ # ​ A l ′ ​ ( K ) / ϕ ​ A l ​ ( K ) ⋅ # ​ A ′ ​ ( K ) / A l ′ ​ ( K ) # ​ A ​ ( K ) / A l ​ ( K ) =\#A(K)[\phi]\cdot\#A^{\prime}_{l}(K)/\phi A_{l}(K)\cdot\frac{\#A^{\prime}(K)/A^{\prime}_{l}(K)}{\#A(K)/A_{l}(K)} 
+ 
+ 
+ 
+ 
+ Let us first compute # ​ A l ′ ​ ( K ) / ϕ ​ A l ​ ( K ) \#A^{\prime}_{l}(K)/\phi A_{l}(K) .
+Fix isomorphisms of A l ​ ( K ) A_{l}(K) 
+and A l ′ ​ ( K ) A^{\prime}_{l}(K) with 𝒪 g {\cal O}^{g} .
+Let μ A \mu_{A} be the Haar
+measure on A m ​ ( K ) A_{m}(K) which is induced by the product
+of the Haar measures on 𝒪 \cal O which have the property that
+ μ ⁡ ( 𝒪 ) = 1 \mu({\cal O})=1 and μ ⁡ ( 𝔭 i ) = | π i | \mu({p}^{i})=|\pi^{i}| for i ≥ 0 i\geq 0 .
+Define μ A ′ \mu_{A^{\prime}} similarly.
+The isogeny ϕ \phi extends to a morphism of the Neron models which respects
+the maps from N ​ A ​ ( 𝒪 ) NA({\cal O}) to N ​ A ​ ( 𝒪 / 𝔭 n ) NA({\cal O}/{p}^{n}) 
+and also these maps for A ′ A^{\prime} .
+We have 
+ 
+
+ 
+ 
+ ∫ A l ′ ​ ( K ) d ​ μ A ′ = ∫ A l ​ ( K ) d ​ μ A = ∫ ϕ ​ A l ​ ( K ) | ϕ ′ ​ ( 0 ) | − 1 ​ d ​ μ A ′ = | ϕ ′ ​ ( 0 ) | − 1 ​ ∫ ϕ ​ A l ​ ( K ) d ​ μ A ′ . \int\limits_{A^{\prime}_{l}(K)}d\mu_{A^{\prime}}=\int\limits_{A_{l}(K)}d\mu_{A}=\int\limits_{\phi A_{l}(K)}|\phi^{\prime}(0)|^{-1}d\mu_{A^{\prime}}=|\phi^{\prime}(0)|^{-1}\int\limits_{\phi A_{l}(K)}d\mu_{A^{\prime}}. 
+ 
+ 
+ If H ⊆ G H\subseteq G are subgroups of
+ A m ′ ​ ( K ) A^{\prime}_{m}(K) then [ G : H ] = μ A ′ ( G ) / μ A ′ ( H ) [G:H]=\mu_{A^{\prime}}(G)/\mu_{A^{\prime}}(H) .
+Therefore 
+ 
+
+ 
+ 
+ # ​ A l ′ ​ ( K ) / ϕ ​ A l ​ ( K ) = | ϕ ′ ​ ( 0 ) | − 1 . \#A^{\prime}_{l}(K)/\phi A_{l}(K)=|\phi^{\prime}(0)|^{-1}. 
+ 
+ 
+ 
+ 
+ Now let us compute # ​ A ​ ( K ) / A l ​ ( K ) \#A(K)/A_{l}(K) and also for A ′ A^{\prime} . For all i ≥ 1 i\geq 1 
+the quantities # ​ A i ​ ( K ) / A i + 1 ​ ( K ) \#A_{i}(K)/A_{i+1}(K) , # ​ A i ′ ​ ( K ) / A i + 1 ′ ​ ( K ) \#A^{\prime}_{i}(K)/A^{\prime}_{i+1}(K) and
+ q g q^{g} are the same. Since A A and A ′ A^{\prime} are isogenous, we also have
+ # ​ A 0 ​ ( K ) / A 1 ​ ( K ) \#A_{0}(K)/A_{1}(K) equals # ​ A 0 ′ ​ ( K ) / A 1 ′ ​ ( K ) \#A^{\prime}_{0}(K)/A^{\prime}_{1}(K) . Therefore the
+quotient of
+ # ​ A ′ ​ ( K ) / A l ′ ​ ( K ) \#A^{\prime}(K)/A^{\prime}_{l}(K) by # ​ A ​ ( K ) / A l ​ ( K ) \#A(K)/A_{l}(K) equals the quotient of # ​ A ′ ​ ( K ) / A 0 ′ ​ ( K ) \#A^{\prime}(K)/A^{\prime}_{0}(K) by # ​ A ​ ( K ) / A 0 ​ ( K ) \#A(K)/A_{0}(K) .
+
+   
+ 
+ 
+ If A A and A ′ A^{\prime} are elliptic curves E E and E ′ E^{\prime} , then
+one can use Tate’s algorithm to compute the orders of
+ E ′ ​ ( K ) / E 0 ′ ​ ( K ) E^{\prime}(K)/E^{\prime}_{0}(K) and
+ E ​ ( K ) / E 0 ​ ( K ) E(K)/E_{0}(K) . The quantity | ϕ ′ ​ ( 0 ) | − 1 |\phi^{\prime}(0)|^{-1} is simply the leading coeffient
+of the power series representation of ϕ \phi .
+We can compute that using
+the following method. First
+write ϕ \phi explicitly as coordinate functions ϕ ⁡ ( x , y ) = ( x ′ , y ′ ) \phi(x,y)=(x^{\prime},y^{\prime}) (see [ 29 ] ).
+Then make the substitutions z = − x / y z=-x/y and z ′ = − x ′ / y ′ z^{\prime}=-x^{\prime}/y^{\prime} and start to
+write
+ z ′ z^{\prime} as a power series in z z 
+(see [ 27 ] , chapter IV). 
+ 
+ 
+ For arbitrary abelian varieties,
+if the residue characteristic p p does not divide the degree of the
+isogeny, then | ϕ ′ ​ ( 0 ) | |\phi^{\prime}(0)| is 1, since the neighborhoods of the
+0-points are pro- p p -groups.
+This follows from the last equation in the above proof.
+If A A has good reduction over K K then
+ A ​ ( K ) = A 0 ​ ( K ) A(K)=A_{0}(K) and also A ′ ​ ( K ) = A 0 ′ ​ ( K ) A^{\prime}(K)=A^{\prime}_{0}(K) . If A A does not have good
+reduction over K K 
+then it is not always the case that the size of
+ A ​ ( K ) / A 0 ​ ( K ) A(K)/A_{0}(K) is equal
+to the size of A ′ ​ ( K ) / A 0 ′ ​ ( K ) A^{\prime}(K)/A^{\prime}_{0}(K) .
+As an example, let E E be the elliptic curve defined by the equation
+ Y 2 = X 3 − 189 ​ X + 1269 Y^{2}=X^{3}-189X+1269 over 𝐐 31 {\bf Q}_{31} 
+and let ϕ \phi be the rational 3-isogeny
+gotten by dividing out by the 0-point and
+the points ( 3 , ± 27 ) (3,\pm 27) .
+The discriminant of E E is Δ E = − 2 4 ⋅ 3 12 ⋅ 31 \Delta_{E}=-2^{4}\cdot 3^{12}\cdot 31 . This curve
+has split multiplicative reduction over 𝐐 31 {\bf Q}_{31} .
+Recall that the
+order of the group E ⁡ ( 𝐐 31 ) / E 0 ​ ( 𝐐 31 ) E({\bf Q}_{31})/E_{0}({\bf Q}_{31}) is the same as
+the valuation of the discriminant for curves of split multiplicative
+reduction.
+So the order
+of the
+group E ⁡ ( 𝐐 31 ) / E 0 ​ ( 𝐐 31 ) E({\bf Q}_{31})/E_{0}({\bf Q}_{31}) is 1.
+The curve E ′ = E / E ⁡ [ ϕ ] E^{\prime}=E/E[\phi] has Weierstrass equation
+ Y 2 = X 3 + 1431 ​ X − 12339 Y^{2}=X^{3}+1431X-12339 . This curve has discriminant
+ Δ E ′ = − 2 4 ⋅ 3 12 ⋅ 31 3 \Delta_{E^{\prime}}=-2^{4}\cdot 3^{12}\cdot 31^{3} 
+and also has split multiplicative reduction over 𝐐 31 {\bf Q}_{31} .
+Thus the order of the group E ′ ​ ( 𝐐 31 ) / E 0 ′ ​ ( 𝐐 31 ) E^{\prime}({\bf Q}_{31})/E^{\prime}_{0}({\bf Q}_{31}) is 3. 
+ 
+ 
+ The size of the group A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) is much easier to compute if
+ ϕ \phi is a multiplication by n n map because then we can take
+ A = A ′ A=A^{\prime} . 
+ 
+ 
+ Proposition 3.9 
+ 
+ If K K is a finite extension of 𝐐 p {\bf Q}_{p} and A A has dimension g g and
+if r = ord p ​ ( n ) r={\rm ord}_{p}(n) then
+ # A ( K ) / n A ( K ) = p g r [ K : 𝐐 p ] ⋅ # A ( K ) [ n ] \#A(K)/nA(K)=p^{gr[K:{\bf Q}_{p}]}\cdot\#A(K)[n] . 
+ 
+ 
+ 
+ Proof: 
+Let A m ​ ( K ) A_{m}(K) be isomorphic to 𝒪 g {\cal O}^{g} .
+Then we have 
+ 
+
+ 
+ 
+ 0 → A ​ ( K ) ​ [ n ] → H 1 → ↓ ↓ ↓ 0 → A m ​ ( K ) → A ⁡ ( K ) → A ​ ( K ) / A m ​ ( K ) → 0 ↓ [ n ] ↓ [ n ] ↓ [ n ] 0 → A m ​ ( K ) → A ⁡ ( K ) → A ​ ( K ) / A m ​ ( K ) → 0 ↓ ↓ ↓ → A m ​ ( K ) / n ​ A m ​ ( K ) → A ⁡ ( K ) / n ​ A ​ ( K ) → H 2 → 0 . \begin{array}[]{rcccccccl}&&0&\rightarrow&A(K)[n]&\rightarrow&H_{1}&\rightarrow&\\
+&&\downarrow&&\downarrow&&\downarrow&&\\
+0&\rightarrow&A_{m}(K)&\rightarrow&A(K)&\rightarrow&A(K)/A_{m}(K)&\rightarrow&0\\
+&&\;\;\;\;\;\;\downarrow[n]&&\;\;\;\;\;\;\downarrow[n]&&\;\;\;\;\;\;\downarrow[n]&&\\
+0&\rightarrow&A_{m}(K)&\rightarrow&A(K)&\rightarrow&A(K)/A_{m}(K)&\rightarrow&0\\
+&&\downarrow&&\downarrow&&\downarrow&&\\
+&\rightarrow&A_{m}(K)/nA_{m}(K)&\rightarrow&A(K)/nA(K)&\rightarrow&H_{2}&\rightarrow&0.\end{array} 
+ 
+ 
+ It is clear that H 1 H_{1} and H 2 H_{2} have the same size and that
+ # A m ( K ) / n A m ( K ) = p g r [ K : 𝐐 p ] \#A_{m}(K)/nA_{m}(K)=p^{gr[K:{\bf Q}_{p}]} .
+
+   
+ 
+ 
+ To close this section, let us discuss what happens for the completion of
+a number field at an infinite prime. 
+ 
+ 
+ Lemma 3.10 
+ 
+ Let K K be the completion of a number field at an infinite prime.
+Let ϕ \phi be a K K -defined isogeny from A A onto A ′ A^{\prime} , abelian varieties
+which are defined over K K . Let L = K ⁡ ( A ⁡ [ ϕ ] ) L=K(A[\phi]) 
+and H 1 ​ ( Gal ( L / K ) , A ⁡ [ ϕ ] ) = 0 H^{1}(\mathop{\rm Gal}(L/K),A[\phi])=0 . The group of unramified
+homomorphisms in Hom Gal ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{\mathop{\rm Gal}(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) is
+trivial.
+If K ≅ 𝐂 K\cong{\bf C} then A ′ ​ ( K ) / ϕ ​ A ​ ( K ) = 0 A^{\prime}(K)/\phi A(K)=0 .
+If K ≅ 𝐑 K\cong{\bf R} and the degree of ϕ \phi is odd, then A ′ ​ ( K ) / ϕ ​ A ​ ( K ) = 0 A^{\prime}(K)/\phi A(K)=0 .
+If K ≅ 𝐑 K\cong{\bf R} and there are points of A ⁡ [ ϕ ] A[\phi] that are not defined
+over 𝐑 {\bf R} then A ′ ​ ( K ) / ϕ ​ A ​ ( K ) = 0 A^{\prime}(K)/\phi A(K)=0 .
+Otherwise A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) has exponent 2 and
+we have
+ # ​ A ′ ​ ( K ) / ϕ ​ A ​ ( K ) ≤ 2 g \#A^{\prime}(K)/\phi A(K)\leq 2^{g} . 
+ 
+ 
+ 
+ Proof: 
+Since 𝐑 {\bf R} and 𝐂 {\bf C} have no non-trivial unramified extensions,
+the only homomorphism from Gal ( L ¯ / L ) \mathop{\rm Gal}(\overline{L}/L) 
+to A ⁡ [ ϕ ] A[\phi] which is unramified
+is the trivial homomorphism.
+If K ≅ 𝐂 K\cong{\bf C} then
+ ϕ \phi maps onto A ′ ​ ( K ) A^{\prime}(K) so A ′ ​ ( K ) / ϕ ​ A ​ ( K ) = 0 A^{\prime}(K)/\phi A(K)=0 . Let K ≅ 𝐑 K\cong{\bf R} .
+If the degree of ϕ \phi is odd, then A ′ ​ ( K ) / ϕ ​ A ​ ( K ) A^{\prime}(K)/\phi A(K) embeds into
+ H 1 ​ ( Gal ( 𝐂 / 𝐑 ) , A ⁡ [ ϕ ] ) H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),A[\phi]) which is trivial since [ 𝐂 : 𝐑 ] [{\bf C}:{\bf R}] 
+is coprime to the order of A ⁡ [ ϕ ] A[\phi] (see [ 2 ] , p. 105).
+If there are points of A ⁡ [ ϕ ] A[\phi] that are not defined over 𝐑 {\bf R} then
+ L ≅ 𝐂 L\cong{\bf C} and so H 1 ​ ( Gal ( 𝐂 / 𝐑 ) , A ⁡ [ ϕ ] ) H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),A[\phi]) is trivial
+by assumption. 
+ 
+ 
+ The only other case is that K ≅ 𝐑 K\cong{\bf R} , the degree of ϕ \phi is even
+and all of the points of A ⁡ [ ϕ ] A[\phi] are defined over 𝐑 {\bf R} .
+We would like to show that A ′ ​ ( 𝐑 ) A^{\prime}({\bf R}) has at
+most 2 g 2^{g} components.
+Let 𝐂 g {\bf C}^{g} denote the tangent space to
+ A ′ ​ ( 𝐂 ) A^{\prime}({\bf C}) at the 0-point of A ′ ​ ( 𝐂 ) A^{\prime}({\bf C}) . Since A ′ A^{\prime} is defined
+over 𝐑 {\bf R} there is a 2 ​ g 2g -dimensional lattice
+ Λ \Lambda fixed by the action of Gal ( 𝐂 / 𝐑 ) \mathop{\rm Gal}({\bf C}/{\bf R}) 
+with
+ A ′ ​ ( 𝐂 ) A^{\prime}({\bf C}) isomorphic to the quotient of 𝐂 g {\bf C}^{g} 
+by Λ \Lambda 
+(see [ 21 ] ). We can look at this as an exact sequence of Gal ( 𝐂 / 𝐑 ) \mathop{\rm Gal}({\bf C}/{\bf R}) -modules 
+ 
+
+ 
+ 
+ 0 → Λ → 𝐂 g → A ′ ​ ( 𝐂 ) → 0 . 0\rightarrow\Lambda\rightarrow{\bf C}^{g}\rightarrow A^{\prime}({\bf C})\rightarrow 0. 
+ 
+ 
+ By taking Gal ( 𝐂 / 𝐑 ) \mathop{\rm Gal}({\bf C}/{\bf R}) -invariants, we get the following exact
+sequence of groups, where 𝐑 g {\bf R}^{g} denotes the tangent space
+to A ′ ​ ( 𝐑 ) A^{\prime}({\bf R}) at its 0-element, 
+ 
+
+ 
+ 
+ 0 → Λ ∩ 𝐑 g → 𝐑 g → A ′ ​ ( 𝐑 ) → H 1 ​ ( Gal ( 𝐂 / 𝐑 ) , Λ ) → 0 . 0\rightarrow\Lambda\cap{\bf R}^{g}\rightarrow{\bf R}^{g}\rightarrow A^{\prime}({\bf R})\rightarrow H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),\Lambda)\rightarrow 0. 
+ 
+ 
+ Since H 1 ​ ( Gal ( 𝐂 / 𝐑 ) , 𝐂 g ) = 0 H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),{\bf C}^{g})=0 (see [ 25 ] , p. 152),
+we get a 0 at the right end of that exact sequence.
+Let σ \sigma generate
+ Gal ( 𝐂 / 𝐑 ) \mathop{\rm Gal}({\bf C}/{\bf R}) . We have 
+ 
+
+ 
+ 
+ H 1 ( Gal ( 𝐂 / 𝐑 ) , Λ ) ≅ ker ⁡ ( σ + 1 ) : Λ → Λ ( σ − 1 ) ​ Λ H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),\Lambda)\cong\frac{{\rm ker}(\sigma+1):\Lambda\rightarrow\Lambda}{(\sigma-1)\Lambda} 
+ 
+ 
+ Now the kernel of σ + 1 \sigma+1 on 𝐂 g {\bf C}^{g} is a g g -dimensional vector
+space over 𝐑 {\bf R} so the kernel of σ + 1 \sigma+1 on Λ \Lambda is a lattice
+of dimension g g . Since 2 annihilates the cohomology group
+(see [ 2 ] , p. 105),
+the cohomology
+group has size at most 2 g 2^{g} .
+The image of 𝐑 g {\bf R}^{g} is connected,
+so A ′ ​ ( 𝐑 ) A^{\prime}({\bf R}) has at most 2 g 2^{g} components. 
+ 
+ 
+ The isogeny ϕ \phi takes
+components onto components and so the size of the group A ′ ​ ( 𝐑 ) / ϕ ​ A ​ ( 𝐑 ) A^{\prime}({\bf R})/\phi A({\bf R}) is at most 2 g 2^{g} . The group A ′ ​ ( 𝐑 ) / ϕ ​ A ​ ( 𝐑 ) A^{\prime}({\bf R})/\phi A({\bf R}) 
+embeds into H 1 ​ ( Gal ( 𝐂 / 𝐑 ) , A ⁡ [ ϕ ] ) H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),A[\phi]) which 2 annihilates,
+so A ′ ​ ( 𝐑 ) / ϕ ​ A ​ ( 𝐑 ) A^{\prime}({\bf R})/\phi A({\bf R}) has exponent 2.
+
+   
+ 
+ 
+ If A A and A ′ A^{\prime} 
+are elliptic curves E E and E ′ E^{\prime} , then we can compute the
+size of E ′ ​ ( K ) / ϕ ​ E ​ ( K ) E^{\prime}(K)/\phi E(K) exactly.
+If K ≅ 𝐑 K\cong{\bf R} 
+we can write down a Weierstrass equation of the form
+ Y 2 = f Y^{2}=f where f ∈ 𝐑 ⁡ [ X ] f\in{\bf R}[X] .
+The discriminant of the Weierstrass equation is 16 times the discriminant
+of f f . If f f has 3 real roots then these discriminants are positive.
+If f f has 2 imaginary roots then these discriminants are negative.
+When the discriminant is positive we can write down a Weierstrass
+equation of the form
+ Y 2 = ( X − a ) ​ ( X − b ) ​ ( X − c ) Y^{2}=(X-a)(X-b)(X-c) where a , b , c a,b,c are real and a < b < c a<b<c . 
+ 
+ 
+ Proposition 3.11 
+ 
+ Let K K be the completion of a number
+field at an infinite prime.
+Let E E and E ′ E^{\prime} be elliptic curves defined over K K and let ϕ \phi 
+be a K K -defined isogeny of E E onto E ′ E^{\prime} .
+Let L = K ⁡ ( E ⁡ [ ϕ ] ) L=K(E[\phi]) 
+and H 1 ​ ( Gal ( L / K ) , E ⁡ [ ϕ ] ) = 0 H^{1}(\mathop{\rm Gal}(L/K),E[\phi])=0 .
+The group E ′ ​ ( K ) / ϕ ​ E ​ ( K ) E^{\prime}(K)/\phi E(K) is trivial
+unless K ≅ 𝐑 K\cong{\bf R} , the degree of ϕ \phi is even, all of
+the points of E ⁡ [ ϕ ] E[\phi] are defined over K K 
+and we are in one of the following cases when the group will have order 2. 
+ 
+ • 
+ 
+ The discriminant of E E is negative. 
+ 
+ • 
+ 
+ The discriminant of E E is positive
+and the 2-torsion point ( a , 0 ) (a,0) is contained in E ⁡ [ ϕ ] E[\phi] . 
+ 
+ 
+ 
+ 
+ 
+ Proof: 
+The only thing left to do after the proof of lemma  3.10 
+is show the size of the group E ′ ​ ( K ) / ϕ ​ E ​ ( K ) E^{\prime}(K)/\phi E(K) 
+in the case that K ≅ 𝐑 K\cong{\bf R} , the degree of ϕ \phi is even and all of
+the points of E ⁡ [ ϕ ] E[\phi] are defined over K K .
+To ease notation we will say that K = 𝐑 K={\bf R} . 
+ 
+ 
+ Since E E is defined over 𝐑 {\bf R} ,
+the group of points of E E over the complex numbers is isomorphic to
+the complex numbers modulo a lattice generated by 1 and α ​ i \alpha i 
+(when Δ E > 0 \Delta_{E}>0 )
+or 1 / 2 + α ​ i 1/2+\alpha i (when Δ E < 0 \Delta_{E}<0 ) where
+ α \alpha is a positive real number (see [ 27 ] , chapter VI). 
+ 
+ 
+ 
+ 
+ E 
+ 
+ 
+ 
+ ( 
+ R 
+ ) 
+ 
+ 
+ 
+ 
+ 0 1 
+ 
+ 
+ ⁢ 
+ α 
+ i 
+ 
+ 
+ 
+ 
+ 
+ In the first case, E ⁡ ( 𝐑 ) E({\bf R}) is made
+up of two components
+with imaginary parts 0 and α / 2 \alpha/2 in the given fundamental domain.
+In the second case, E ⁡ ( 𝐑 ) E({\bf R}) is the subgroup of the given fundamental
+domain with imaginary part 0.
+We have the following exact
+sequence 
+ 
+
+ 
+ 
+ 0 → E ′ ​ ( 𝐑 ) / ϕ ​ E ​ ( 𝐑 ) → H 1 ​ ( 𝐑 , E ⁡ [ ϕ ] ) → H 1 ​ ( 𝐑 , E ⁡ ( 𝐂 ) ) ​ [ ϕ ] → 0 . 0\rightarrow E^{\prime}({\bf R})/\phi E({\bf R})\rightarrow H^{1}({\bf R},E[\phi])\rightarrow H^{1}({\bf R},E({\bf C}))[\phi]\rightarrow 0. 
+ 
+ 
+ 
+ 
+ Let σ \sigma generate Gal ( 𝐂 / 𝐑 ) \mathop{\rm Gal}({\bf C}/{\bf R}) and
+let the discriminant of E E be positive.
+On E ⁡ ( 𝐂 ) E({\bf C}) ,
+the kernel of the norm, σ + 1 \sigma+1 , has two components,
+the set of points with real part 1 / 2 1/2 and the
+set of points with real part 0.
+The image of σ − 1 \sigma-1 is just the
+set of points with real part 0. Thus the group H 1 ​ ( 𝐑 , E ​ ( 𝐂 ) ) H^{1}({\bf R},E({\bf C})) has order 2 and is generated by the component with real
+part 1 / 2 1/2 .
+To determine the order of H 1 ​ ( 𝐑 , E ⁡ ( 𝐂 ) ) ​ [ ϕ ] H^{1}({\bf R},E({\bf C}))[\phi] , we just need to check whether or not an element of
+the kernel of ϕ \phi is on the component with real part 1 / 2 1/2 .
+The points in the kernel of ϕ \phi are all in E ⁡ ( 𝐑 ) E({\bf R}) and the points
+of E ⁡ ( 𝐑 ) E({\bf R}) 
+intersect the component with real part 1 / 2 1/2 only at 2-torsion points.
+Therefore if there is a 2-torsion point in E ⁡ [ ϕ ] E[\phi] 
+with real part 1 / 2 1/2 , then all of H 1 ​ ( 𝐑 , E ​ ( 𝐂 ) ) H^{1}({\bf R},E({\bf C})) is
+ ϕ \phi -torsion.
+By graphing E ⁡ ( 𝐑 ) E({\bf R}) we see that
+the 2-torsion point ( c , 0 ) (c,0) is on the component of E ⁡ ( 𝐑 ) E({\bf R}) that
+includes the identity and so
+maps to the point 1 / 2 1/2 in the fundamental domain.
+A quick computation with 2-isogenies (see [ 27 ] , p. 74)
+shows that by dividing out E E 
+by the subgroup generated by the 2-torsion point ( b , 0 ) (b,0) ,
+that the quotient curve has negative
+discriminant, and so the point ( b , 0 ) (b,0) must map to the point
+ ( 1 + α ​ i ) / 2 (1+\alpha i)/2 . Therefore the point ( a , 0 ) (a,0) must map to the point
+ α ​ i / 2 \alpha i/2 .
+If all of E ⁡ [ 2 ] E[2] is contained in E ⁡ [ ϕ ] E[\phi] then the points ( b , 0 ) (b,0) and
+ ( c , 0 ) (c,0) are in E ⁡ [ ϕ ] E[\phi] so the group H 1 ​ ( 𝐑 , E ⁡ ( 𝐂 ) ) ​ [ ϕ ] H^{1}({\bf R},E({\bf C}))[\phi] 
+has order 2. The group H 1 ​ ( 𝐑 , E ⁡ [ ϕ ] ) = Hom ( Gal ( 𝐂 / 𝐑 ) , E ⁡ [ ϕ ] ) H^{1}({\bf R},E[\phi])=\mathop{\rm Hom}(\mathop{\rm Gal}({\bf C}/{\bf R}),E[\phi]) will have order 4 so
+the group E ′ ​ ( 𝐑 ) / ϕ ​ E ​ ( 𝐑 ) E^{\prime}({\bf R})/\phi E({\bf R}) will have order 2.
+If E ⁡ [ 2 ] E[2] is not contained in E ⁡ [ ϕ ] E[\phi] then the group
+ H 1 ​ ( 𝐑 , E ​ [ ϕ ] ) H^{1}({\bf R},E[\phi]) 
+will have order 2. If the non-trivial 2-torsion
+point in E ⁡ [ ϕ ] E[\phi] is ( a , 0 ) (a,0) then
+the group H 1 ​ ( 𝐑 , E ⁡ ( 𝐂 ) ) ​ [ ϕ ] H^{1}({\bf R},E({\bf C}))[\phi] will be trivial and have
+order 2 otherwise. Therefore the group E ′ ​ ( 𝐑 ) / ϕ ​ E ​ ( 𝐑 ) E^{\prime}({\bf R})/\phi E({\bf R}) will have
+order 2 if ( a , 0 ) (a,0) is the 2-torsion point in E ⁡ [ ϕ ] E[\phi] and will be
+trivial otherwise. 
+ 
+ 
+ If the discriminant is negative, then we see that the kernel of
+ σ + 1 \sigma+1 on E ⁡ ( 𝐂 ) E({\bf C}) 
+is the same as the image of σ − 1 \sigma-1 ; it is the subgroup of the
+fundamental domain with real part equal to 1 / 2 1/2 . Thus the
+group H 1 ​ ( 𝐑 , E ⁡ ( 𝐂 ) ) ​ [ ϕ ] H^{1}({\bf R},E({\bf C}))[\phi] is trivial.
+Since the discrimimant of E E is negative, the group E ​ ( 𝐑 ) ​ [ 2 ] E({\bf R})[2] has
+order 2 so
+the group H 1 ​ ( 𝐑 , E ​ [ ϕ ] ) H^{1}({\bf R},E[\phi]) has order 2. Therefore
+ E ′ ​ ( 𝐑 ) / ϕ ​ E ​ ( 𝐑 ) E^{\prime}({\bf R})/\phi E({\bf R}) has order 2.
+
+   
+ 
+ 
+ 
+ 4 Global computations 
+
+ 
+ In this section
+we will bring together the local results from the previous section
+to prove a theorem giving upper bounds for the index of the
+global intersection in the Selmer group and in the group related to an
+ideal class group.
+Let A A and A ′ A^{\prime} be abelian varieties of the same dimension g g ,
+defined over K K , an algebraic
+number field, and let ϕ \phi be a K K -defined isogeny from
+ A A onto A ′ A^{\prime} .
+Let L L be the minimal field of definition of the points
+in A ⁡ [ ϕ ] A[\phi] and assume that H 1 ​ ( G , A ​ [ ϕ ] ) H^{1}(G,A[\phi]) is trivial
+for all G ⊆ Gal ( L / K ) G\subseteq\mathop{\rm Gal}(L/K) .
+Let S ϕ ​ ( K , A ) S^{\phi}(K,A) be the ϕ \phi -Selmer group of A A over K K .
+Let C ϕ ​ ( K , A ) C^{\phi}(K,A) be the subgroup of unramified homomorphisms in
+ Hom G ⁡ ( L / K ) ( Gal ( L ¯ / L ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(L/K)}(\mathop{\rm Gal}(\overline{L}/L),A[\phi]) and
+let I ϕ ​ ( K , A ) I^{\phi}(K,A) be the intersection of
+ C ϕ ​ ( K , A ) C^{\phi}(K,A) and S ϕ ​ ( K , A ) S^{\phi}(K,A) . 
+ 
+ 
+ Let 𝔭 {p} be a prime of K K .
+Denote by S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) the group A ′ ​ ( K 𝔭 ) / ϕ ​ A ​ ( K 𝔭 ) A^{\prime}(K_{{p}})/\phi A(K_{{p}}) .
+Let C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) be the subgroup of unramified homomorphisms in
+ Hom G ⁡ ( L ​ K 𝔭 / K 𝔭 ) ( Gal ( L ​ K 𝔭 ¯ / L ​ K 𝔭 ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(LK_{{p}}/K_{{p}})}(\mathop{\rm Gal}(\overline{LK_{{p}}}/LK_{{p}}),A[\phi]) 
+and let I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) be the intersection of S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) 
+and C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) . 
+ 
+ 
+ Fix 𝔭 {p} , a finite prime, and let m 𝔭 m_{{p}} be the exponent of the
+group A ​ ( K 𝔭 ) ​ [ ϕ ] A(K_{{p}})[\phi] . Denote by M 𝔭 M_{{p}} the intersection of
+the maximal unramified extension of K 𝔭 K_{{p}} and the unramified
+extension of L ​ K 𝔭 LK_{{p}} of degree m 𝔭 m_{{p}} .
+The extension M 𝔭 / K 𝔭 M_{{p}}/K_{{p}} is unramified and so the group
+ Gal ( M 𝔭 / K 𝔭 ) \mathop{\rm Gal}(M_{{p}}/K_{{p}}) is cyclic which we shall say is generated
+by τ 𝔭 \tau_{{p}} . 
+ 
+ 
+ Let N ​ A NA and N ​ A ′ NA^{\prime} be the Néron models of A A and A ′ A^{\prime} over 𝒪 \cal O , the ring of integers in K 𝔭 K_{{p}} . Define N ​ A 0 NA^{0} to be the open
+subgroup scheme of N ​ A NA whose generic fiber is isomorphic to A A over
+ K 𝔭 K_{{p}} and whose special fiber is the identity component of the
+closed fiber of N ​ A NA . The group N ​ A 0 ​ ( 𝒪 ) NA^{0}({\cal O}) is isomorphic to a
+subgroup of A ⁡ ( K 𝔭 ) A(K_{{p}}) which we shall denote by A 0 ​ ( K 𝔭 ) A_{0}(K_{{p}}) ;
+define A 0 ′ A^{\prime}_{0} similarly.
+If we compare at the 0-points of A A and A ′ A^{\prime} , then ϕ \phi can be written as
+a g g -tuple of power series in g g variables. Let | ϕ ′ ​ ( 0 ) | |\phi^{\prime}(0)| be the
+normalized
+absolute value of the determinant of the Jacobian matrix of partials
+for ϕ \phi evaluated at the 0-point. 
+ 
+ 
+ Theorem 4.1 
+ 
+ Let H 1 ​ ( G , A ⁡ [ ϕ ] ) = H 2 ​ ( G , A ⁡ [ ϕ ] ) = 0 H^{1}(G,A[\phi])=H^{2}(G,A[\phi])=0 for all
+ G ⊆ Gal ( L / K ) G\subseteq\mathop{\rm Gal}(L/K) .
+We have the following injections of groups 
+ 
+
+ 
+ 
+ S ϕ ​ ( K , A ) / I ϕ ​ ( K , A ) ↪ ∏ 𝔭 S ϕ ​ ( K 𝔭 , A ) / I ϕ ​ ( K 𝔭 , A ) S^{\phi}(K,A)/I^{\phi}(K,A)\hookrightarrow\prod_{{p}}S^{\phi}(K_{{p}},A)/I^{\phi}(K_{{p}},A) 
+ 
+ 
+ 
+
+ 
+ 
+ C ϕ ​ ( K , A ) / I ϕ ​ ( K , A ) ↪ ∏ 𝔭 C ϕ ​ ( K 𝔭 , A ) / I ϕ ​ ( K 𝔭 , A ) C^{\phi}(K,A)/I^{\phi}(K,A)\hookrightarrow\prod_{{p}}C^{\phi}(K_{{p}},A)/I^{\phi}(K_{{p}},A) 
+ 
+ 
+ where 𝔭 {p} ranges over the primes of K K .
+For each finite prime 𝔭 {p} of K K that does not divide the conductor of
+ A A or the degree of ϕ \phi ,
+the groups S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) , I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) ,
+ C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) and A ​ ( K 𝔭 ) ​ [ ϕ ] A(K_{{p}})[\phi] 
+are isomorphic. 
+ 
+ 
+ The group C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) is trivial if 𝔭 {p} is infinite,
+and isomorphic to A ​ ( K 𝔭 ) ​ [ ϕ ] A(K_{{p}})[\phi] otherwise.
+The group I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) is trivial if 𝔭 {p} is infinite, and
+isomorphic to 
+ 
+
+ 
+ 
+ A ⁡ ( M 𝔭 ) ​ [ ϕ ] ∩ ( τ 𝔭 − 1 ) ​ A ​ ( M 𝔭 ) ( τ 𝔭 − 1 ) ​ ( A ⁡ ( M 𝔭 ) ​ [ ϕ ] ) \frac{A(M_{{p}})[\phi]\cap(\tau_{{p}}-1)A(M_{{p}})}{(\tau_{{p}}-1)(A(M_{{p}})[\phi])} 
+ 
+ 
+ otherwise.
+The group S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) 
+is trivial if 𝔭 {p} is infinite
+unless 𝔭 {p} is a real
+prime, the degree of ϕ \phi is even, and the points in A ⁡ [ ϕ ] A[\phi] are
+defined over K 𝔭 K_{{p}} in which case the group
+has exponent 2 and has size at most
+ 2 g 2^{g} .
+The group
+ S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) has order 
+ 
+
+ 
+ 
+ | ϕ ′ ​ ( 0 ) | − 1 ⋅ # ​ A ​ ( K 𝔭 ) ​ [ ϕ ] ⋅ # ​ A ′ ​ ( K 𝔭 ) / A 0 ′ ​ ( K 𝔭 ) # ​ A ​ ( K 𝔭 ) / A 0 ​ ( K 𝔭 ) \frac{|\phi^{\prime}(0)|^{-1}\cdot\#A(K_{{p}})[\phi]\cdot\#A^{\prime}(K_{{p}})/A^{\prime}_{0}(K_{{p}})}{\#A(K_{{p}})/A_{0}(K_{{p}})} 
+ 
+ 
+ when 𝔭 {p} is finite. 
+ 
+ 
+ 
+ Proof: 
+The injections are clear from the definitions of the groups involved.
+What happens at the infinite primes follows from lemma  3.10 .
+Let 𝔭 {p} be a finite prime. From
+lemma  3.1 we see that the group C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) 
+is isomorphic to A ​ ( K 𝔭 ) ​ [ ϕ ] A(K_{{p}})[\phi] . Since H 1 ​ ( G , A ⁡ [ ϕ ] ) = 0 H^{1}(G,A[\phi])=0 for all
+ G ⊆ Gal ( L / K ) G\subseteq\mathop{\rm Gal}(L/K) ,
+the group I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) is defined and
+is isomorphic to the intersection quotient
+from
+theorem  3.4 . The order of the group S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) 
+comes from lemma  3.8 . 
+ 
+ 
+ Let 𝔭 {p} be a finite prime that does not divide the conductor of A A 
+or the degree of ϕ \phi .
+Since 𝔭 {p} does not divide the conductor
+we have A ⁡ ( M 𝔭 ) = A 0 ​ ( M 𝔭 ) A(M_{{p}})=A_{0}(M_{{p}}) .
+So
+from lemma  3.6 , all of the elements of
+ A ​ ( M 𝔭 ) ​ [ ϕ ] A(M_{{p}})[\phi] are in ( τ 𝔭 − 1 ) ​ ( A ⁡ ( M 𝔭 ) ) (\tau_{{p}}-1)(A(M_{{p}})) . Thus the
+group I ϕ ​ ( K 𝔭 , A ) I^{\phi}(K_{{p}},A) has the same order as A ​ ( K 𝔭 ) ​ [ ϕ ] A(K_{{p}})[\phi] 
+and so is equal to C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) . We also have A ⁡ ( K 𝔭 ) = A 0 ​ ( K 𝔭 ) A(K_{{p}})=A_{0}(K_{{p}}) 
+and A ′ ​ ( K 𝔭 ) = A 0 ​ ( K 𝔭 ) A^{\prime}(K_{{p}})=A_{0}(K_{{p}}) . In addition, since 𝔭 {p} does not divide the
+degree of ϕ \phi , we have | ϕ ′ ​ ( 0 ) | = 1 |\phi^{\prime}(0)|=1 . Therefore, the order of
+ S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) will be the same as the order of
+ A ​ ( K 𝔭 ) ​ [ ϕ ] A(K_{{p}})[\phi] . So the image of S ϕ ​ ( K 𝔭 , A ) S^{\phi}(K_{{p}},A) in
+ Hom G ⁡ ( L ​ K 𝔭 / K 𝔭 ) ( Gal ( L ​ K 𝔭 ¯ / L ​ K 𝔭 ) , A ⁡ [ ϕ ] ) \mathop{\rm Hom}_{G(LK_{{p}}/K_{{p}})}(\mathop{\rm Gal}(\overline{LK_{{p}}}/LK_{{p}}),A[\phi]) is the same as
+ C ϕ ​ ( K 𝔭 , A ) C^{\phi}(K_{{p}},A) , which is isomorphic to A ​ ( K 𝔭 ) ​ [ ϕ ] A(K_{{p}})[\phi] .
+
+   
+ 
+ 
+ For elliptic curves,
+all of the local groups are easy to compute.
+Use theorem  3.4 ,
+lemma  3.6 and theorem  3.7 
+to compute the order of the intersection quotient.
+Theorem  3.7 requires a minimal Weierstrass equation at
+the prime 𝔭 {p} which we may not have, but that does not matter. We
+can just replace our Weierstrass equation with a minimal one at 𝔭 {p} 
+so as to be able to apply
+theorem  3.7 since the order of the intersection does not
+depend on the embedding.
+Use Tate’s algorithm to compute the orders of
+ E ′ ​ ( K 𝔭 ) / E 0 ′ ​ ( K 𝔭 ) E^{\prime}(K_{{p}})/E^{\prime}_{0}(K_{{p}}) and E ⁡ ( K 𝔭 ) / E 0 ​ ( K 𝔭 ) E(K_{{p}})/E_{0}(K_{{p}}) .
+As noted after proving lemma  3.8 , the quantity
+ | ϕ ′ ​ ( 0 ) | − 1 |\phi^{\prime}(0)|^{-1} can be computed easily using [ 29 ] and [ 27 ] ,
+chapter IV.
+In the infinite case use proposition  3.11 to compute the size of
+ E ′ ​ ( K 𝔭 ) / ϕ ​ E ​ ( K 𝔭 ) E^{\prime}(K_{{p}})/\phi E(K_{{p}}) .
+The group E ​ ( K 𝔭 ) ​ [ ϕ ] E(K_{{p}})[\phi] is trivial to compute also. 
+ 
+ 
+ 
+ 5 The 2-map 
+
+ 
+ The 2-map has been the most studied because it is usually the easiest isogeny
+to work with that is always defined over the field of definition of
+an abelian variety. In addition, one does not have to work with two different
+abelian varieties.
+For these reasons,
+2-Selmer groups are frequently used when trying to compute
+the free 𝐙 {\bf Z} -rank of a Mordell-Weil group.
+Birch and Swinnerton-Dyer [ 3 ] 
+created an algorithm for computing 2-Selmer groups for elliptic curves
+and this has been implemented as a computer program by John Cremona.
+Recently, algorithms have been introduced for computing 2-Selmer groups
+for the Jacobians of hyperelliptic curves that work in special cases.
+For hyperelliptic curves of genus 2 there are the algorithms of Flynn
+ [ 8 ] , and of Gordon and Grant [ 9 ] ,
+and for arbitrary genus
+see [ 23 ] . The algorithms of Flynn and of Gordon and Grant have also been
+implemented as computer programs.
+As mentioned in the introduction,
+the 2-map has
+been studied in connection with its relation to the 2-rank
+of the class group of cubic extensions of 𝐐 {\bf Q} .
+We will see why in subsection  5.1 
+ 
+ 
+ In this section we first show how the group C 2 ​ ( K , A ) C^{2}(K,A) is related to
+the 2-parts of class groups when A A is the Jacobian of an elliptic
+or a hyperelliptic
+curve.
+We then present some examples of computing
+the local intersection I 2 ​ ( K 𝔭 , E ) I^{2}(K_{{p}},E) 
+for elliptic curves. Then we come
+up with simpler upper bounds for the sizes of S 2 ​ ( K , A ) / I 2 ​ ( K , A ) S^{2}(K,A)/I^{2}(K,A) 
+and C 2 ​ ( K , A ) / I 2 ​ ( K , A ) C^{2}(K,A)/I^{2}(K,A) .
+Lastly we do explicit computations for three examples of Jacobians of
+elliptic and hyperelliptic curves. 
+ 
+ 
+ 5.1 The group C 2 ​ ( K , A ) C^{2}(K,A) for the Jacobians of elliptic and
+hyperelliptic curves 
+
+ 
+ Let C C be the projective
+elliptic or hyperelliptic curve defined over K K , a
+number field, by the equation Y 2 = f Y^{2}=f where f f is a separable
+polynomial of odd degree d ≥ 3 d\geq 3 .
+Let J J be the Jacobian of the normalization
+of C C and let ∞ \infty denote the point at infinity of the normalization of
+ C C . The genus of the curve C C and the dimension of J J are both ( d − 1 ) / 2 (d-1)/2 .
+Let L = K ⁡ ( J ⁡ [ 2 ] ) L=K(J[2]) , and let G 2 G_{2} be a 2-Sylow subgroup of Gal ( L / K ) \mathop{\rm Gal}(L/K) . We will see below that when
+ H 1 ​ ( G 2 , J ⁡ [ 2 ] ) H^{1}(G_{2},J[2]) is trivial that we have 
+ 
+
+ 
+ 
+ H 1 ​ ( K , J ⁡ [ 2 ] ) ≅ Hom Gal ( L / K ) ( Gal ( L ¯ / L ) , J ⁡ [ 2 ] ) . H^{1}(K,J[2])\cong\mathop{\rm Hom}\nolimits_{\mathop{\rm Gal}(L/K)}(\mathop{\rm Gal}(\overline{L}/L),J[2]). 
+ 
+ 
+ By abuse of notation we will denote the preimage in H 1 ​ ( K , J ​ [ 2 ] ) H^{1}(K,J[2]) of
+ C 2 ​ ( K , J ) C^{2}(K,J) also by C 2 ​ ( K , J ) C^{2}(K,J) . 
+ 
+ 
+ Let F F be the algebra defined by F = K ⁡ [ T ] / f ⁡ ( T ) F=K[T]/f(T) and let F ¯ \overline{F} 
+be K ¯ ​ [ T ] / f ​ ( T ) \overline{K}[T]/f(T) . In [ 23 ] the author presented an isomorphism of
+ H 1 ​ ( K , J ​ [ 2 ] ) H^{1}(K,J[2]) and the kernel of the norm from F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} 
+to K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} .
+Any subset with d − 1 d-1 elements
+of the set of ( α i , 0 ) − ∞ (\alpha_{i},0)-\infty , where f ⁡ ( α i ) = 0 f(\alpha_{i})=0 ,
+forms a basis for J ⁡ [ 2 ] J[2] .
+Let w w be the Weil-pairing of an element of
+ J ⁡ [ 2 ] J[2] with all d d of the points ( α i , 0 ) − ∞ (\alpha_{i},0)-\infty ;
+then w w is a map from J ⁡ [ 2 ] J[2] to μ 2 ​ ( F ¯ ) \mu_{2}(\overline{F}) .
+The map w w induces an injective map from H 1 ​ ( K , J ​ [ 2 ] ) H^{1}(K,J[2]) to H 1 ​ ( K , μ 2 ​ ( F ¯ ) ) H^{1}(K,\mu_{2}(\overline{F})) . The latter cohomology group is isomorphic to
+ F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} by a Kummer map (see [ 25 ] , p. 152).
+Composing the Kummer isomorphism
+and the Weil-pairing induces the desired isomorphism. 
+ 
+ 
+ Let us define
+unramified elements in the kernel of the norm from F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} to
+ K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} .
+We can write F ≅ F 1 × … × F r F\cong F_{1}\times\ldots\times F_{r} where each
+ F i F_{i} is a field and we have 
+ 
+
+ 
+ 
+ F ∗ / F ∗ 2 ≅ F 1 ∗ / F 1 ∗ 2 × … × F r ∗ / F r ∗ 2 . F^{\ast}/F^{\ast 2}\cong F_{1}^{\ast}/F_{1}^{\ast 2}\times\ldots\times F_{r}^{\ast}/F_{r}^{\ast 2}. 
+ 
+ 
+ For an arbitrary number field W W , let us define the unramified elements
+of W ∗ / W ∗ 2 W^{\ast}/W^{\ast 2} to be those which have the property that if
+one adjoins the square root of a representative to W W , one gets
+a totally unramified extension of W W .
+We will say an element of F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} is unramified if its
+image in each F i ∗ / F i ∗ 2 F_{i}^{\ast}/F_{i}^{\ast 2} is unramified.
+The group C 2 ​ ( K , J ) C^{2}(K,J) injects into
+the kernel of the
+norm from F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} to K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} . We will show
+that its image is the same as the subgroup of unramified elements. 
+ 
+ 
+ Lemma 5.1 
+ 
+ Let f f be a separable polynomial of odd degree d ≥ 3 d\geq 3 , defined over K K 
+a field of characteristic 0. Let
+ C C be the curve defined by Y 2 = f Y^{2}=f ,
+and let J J be the Jacobian of the normalization of C C . Let L = K ⁡ ( J ⁡ [ 2 ] ) L=K(J[2]) and
+ G 2 G_{2} be a 2-Sylow subgroup of Gal ( L / K ) \mathop{\rm Gal}(L/K) .
+Then the following are
+equivalent. 
+ 
+ 1. 
+ 
+ The group H 1 ​ ( G 2 , J ⁡ [ 2 ] ) H^{1}(G_{2},J[2]) is trivial. 
+ 
+ 2. 
+ 
+ The group J ⁡ [ 2 ] J[2] is cohomologically trivial as a G 2 G_{2} -module. 
+ 
+ 3. 
+ 
+ The group J ⁡ [ 2 ] J[2] is cohomologically trivial as a Gal ( L / K ) \mathop{\rm Gal}(L/K) -module. 
+ 
+ 4. 
+ 
+ Let W W be the field
+fixed by G 2 G_{2} . In W ⁡ [ X ] W[X] , the polynomial
+ f f is the product of one linear factor and ( d − 1 ) / # ​ G 2 (d-1)/\#G_{2} irreducible
+factors, each of degree # ​ G 2 \#G_{2} . 
+ 
+ 5. 
+ 
+ Let α i \alpha_{i} for
+ 1 ≤ i ≤ d 1\leq i\leq d be the roots of f f .
+For i i not equal to j j ,
+the degree of L L over K ⁡ ( α i , α j ) K(\alpha_{i},\alpha_{j}) is odd. 
+ 
+ 
+ 
+ 
+ 
+ Proof: 
+From [ 2 ] , theorem 6, ( 1 ) (1) is equivalent to ( 2 ) (2) and from
+ [ 2 ] , proposition 8, ( 2 ) (2) 
+is equivalent to
+ ( 3 ) (3) . To prove that ( 4 ) (4) implies ( 5 ) (5) we note that ( 4 ) (4) 
+implies that if σ ∈ G 2 \sigma\in G_{2} fixes two different α i \alpha_{i} ’s
+then σ \sigma is the identity. Let i i not equal j j and let
+ G ^ = Gal ( L / K ⁡ ( α i , α j ) ) \hat{G}=\mathop{\rm Gal}(L/K(\alpha_{i},\alpha_{j})) . Let H ^ \hat{H} be a
+2-Sylow subgroup in G ^ \hat{G} . The group H ^ \hat{H} can be extended
+to a 2-Sylow subgroup of Gal ( L / K ) \mathop{\rm Gal}(L/K) , which we will call G 2 G_{2} .
+Elements of H ^ \hat{H} are in G 2 G_{2} and fix two different α i \alpha_{i} ’s
+so H ^ \hat{H} is trivial. Thus the degree of L L over K ⁡ ( α i , α j ) K(\alpha_{i},\alpha_{j}) is odd.
+To prove that ( 5 ) (5) implies ( 4 ) (4) we note that ( 5 ) (5) implies that
+ L L is of odd degree over W ⁡ ( α i , α j ) W(\alpha_{i},\alpha_{j}) when i i is not equal
+to j j . So L L equals W ⁡ ( α i , α j ) W(\alpha_{i},\alpha_{j}) . Since the degree of f f 
+is odd, one of its roots must be in W W and each of the rest
+generates L L , which
+is ( 4 ) (4) . 
+ 
+ 
+ Now let us prove that ( 1 ) (1) and ( 4 ) (4) are equivalent.
+Let X X be the G 2 G_{2} -set
+of roots
+of f f . Let G 2 G_{2} act trivally on 𝐅 2 {\bf F}_{2} and let 𝐅 2 X {\bf F}_{2}^{X} 
+be the G 2 G_{2} -maps from X X to
+ 𝐅 2 {\bf F}_{2} .
+Recall that
+any subset of the set of ( α i , 0 ) − ∞ (\alpha_{i},0)-\infty 
+with d − 1 d-1 elements forms a basis for J ⁡ [ 2 ] J[2] .
+It is easy to check that
+the kernel of the norm from 𝐅 2 X {\bf F}_{2}^{X} 
+to 𝐅 2 {\bf F}_{2} is isomorphic as a G 2 G_{2} -module to J ⁡ [ 2 ] J[2] . In addition,
+since d d is odd, the composition of
+the diagonal embedding of 𝐅 2 {\bf F}_{2} in 𝐅 2 X {\bf F}_{2}^{X} with the
+norm is the identity map so the exact sequence 
+ 
+
+ 
+ 
+ 0 → J ⁡ [ 2 ] → 𝐅 2 X → norm 𝐅 2 → 0 0\rightarrow J[2]\rightarrow{\bf F}_{2}^{X}\stackrel{{\scriptstyle\rm norm}}{{\rightarrow}}{\bf F}_{2}\rightarrow 0 
+ 
+ 
+ splits.
+Therefore the exact sequence 
+ 
+
+ 
+ 
+ 0 → H 1 ​ ( G 2 , J ⁡ [ 2 ] ) → H 1 ​ ( G 2 , 𝐅 2 X ) → H 1 ​ ( G 2 , 𝐅 2 ) → 0 0\rightarrow H^{1}(G_{2},J[2])\rightarrow H^{1}(G_{2},{\bf F}_{2}^{X})\rightarrow H^{1}(G_{2},{\bf F}_{2})\rightarrow 0 
+ 
+ 
+ also splits.
+Because these groups are finite,
+condition ( 1 ) (1) is equivalent to H 1 ​ ( G 2 , 𝐅 2 X ) ≅ H 1 ​ ( G 2 , 𝐅 2 ) H^{1}(G_{2},{\bf F}_{2}^{X})\cong H^{1}(G_{2},{\bf F}_{2}) .
+Now X X is isomorphic as a G 2 G_{2} -set to the disjoint union of its orbits
+and so to ∐ G 2 / H j \amalg G_{2}/H_{j} for some set of subgroups H j H_{j} of
+ G 2 G_{2} . Thus 
+ 
+
+ 
+ 
+ 𝐅 2 X ≅ ⨁ j 𝐅 2 G 2 / H j {\bf F}_{2}^{X}\cong\bigoplus\limits_{j}{\bf F}_{2}^{G_{2}/H_{j}} 
+ 
+ 
+ as G 2 G_{2} -modules. So we have 
+ 
+
+ 
+ 
+ H 1 ​ ( G 2 , 𝐅 2 X ) ≅ H 1 ​ ( G 2 , 𝐅 2 G 2 / H 1 ) ⊕ … ⊕ H 1 ​ ( G 2 , 𝐅 2 G 2 / H n ) H^{1}(G_{2},{\bf F}_{2}^{X})\cong H^{1}(G_{2},{\bf F}_{2}^{G_{2}/H_{1}})\oplus\ldots\oplus H^{1}(G_{2},{\bf F}_{2}^{G_{2}/H_{n}}) 
+ 
+ 
+ for some n n .
+Now from Shapiro’s lemma (see [ 2 ] , proposition 2),
+condition ( 1 ) (1) is equivalent to 
+ 
+
+ 
+ 
+ H 1 ​ ( G 2 , 𝐅 2 ) ≅ H 1 ​ ( H 1 , 𝐅 2 ) ⊕ … ⊕ H 1 ​ ( H n , 𝐅 2 ) . H^{1}(G_{2},{\bf F}_{2})\cong H^{1}(H_{1},{\bf F}_{2})\oplus\ldots\oplus H^{1}(H_{n},{\bf F}_{2}). 
+ 
+ 
+ 
+ 
+ Now X X has odd cardinality and G 2 G_{2} is a 2-Sylow subgroup, so there
+is an orbit of cardinality one. Without loss of generality we will
+let H 1 = G 2 H_{1}=G_{2} . So ( 1 ) (1) is equivalent to all of the groups
+ H 1 ​ ( H j , 𝐅 2 ) H^{1}(H_{j},{\bf F}_{2}) being trivial for
+ j > 1 j>1 .
+Since H j H_{j} acts trivially on 𝐅 2 {\bf F}_{2} we know that
+such cohomology groups are trivial only when H j H_{j} is trivial.
+So ( 1 ) (1) is true if and only if
+ X X has one orbit with a single element and otherwise consists of
+orbits with the same cardinality as G 2 G_{2} .
+In other words, f f is the product of one
+linear factor and ( d − 1 ) / # ​ G 2 (d-1)/\#G_{2} irreducible factors each of
+degree # ​ G 2 \#G_{2} , which is condition ( 4 ) (4) .
+
+   
+ 
+ 
+ Condition ( 5 ) (5) is always true for elliptic curves, and for curves of the
+form y 2 = x p + a y^{2}=x^{p}+a where p p is an odd prime. 
+ 
+ 
+ Lemma 5.2 
+ 
+ Let W W be a finite extension of K K , fields of characteristic 0.
+The norm from W ∗ / W ∗ 2 W^{\ast}/W^{\ast 2} to K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} sends
+unramified elements to unramified elements. 
+ 
+ 
+ 
+ Proof: 
+Let W 1 W_{1} be any finite extension of K K , and let
+ W i W_{i} , for i = 1 i=1 to s s , be the s s 
+conjugates of W 1 W_{1} over K K .
+Let α 1 ∈ W 1 \alpha_{1}\in W_{1} and
+let α i \alpha_{i} be the image of α 1 \alpha_{1} 
+in each W i W_{i} . Let W 1 ​ ( α 1 ) W_{1}(\sqrt{\alpha_{1}}) be a totally
+unramified extension
+of W 1 W_{1} . We will abbreviate totally unramified with unramified.
+Then W i ​ ( α i ) W_{i}(\sqrt{\alpha_{i}}) is an unramified extension of
+ W i W_{i} for all i i . Let E E be the normal closure of
+ W 1 ​ ( α 1 ) W_{1}(\sqrt{\alpha_{1}}) over K K . We want to prove that
+ K ⁡ ( N W 1 / K ​ ( α 1 ) ) K(\sqrt{N_{W_{1}/K}(\alpha_{1})}) 
+is an unramified extension of
+ K K .
+Let I ⊆ Gal ( E / K ) I\subseteq\mathop{\rm Gal}(E/K) be an inertia group and pick
+ σ ∈ I \sigma\in I .
+We want to prove that σ \sigma fixes
+ N W 1 / K ​ ( α 1 ) = α 1 ⋅ … ⋅ α s \sqrt{N_{W_{1}/K}(\alpha_{1})}=\sqrt{\alpha_{1}\cdot\ldots\cdot\alpha_{s}} . Pick an orbit of the set of α i \alpha_{i} ’s under
+the action of the group generated by σ \sigma and number them
+ α 1 , … , α j \alpha_{1},\ldots,\alpha_{j} where σ ⁡ ( α i ) = α i + 1 \sigma(\alpha_{i})=\alpha_{i+1} 
+with the subscripts computed modulo j j .
+We have σ ⁡ ( α i ) = ± α i + 1 \sigma(\sqrt{\alpha_{i}})=\pm\sqrt{\alpha_{i+1}} and if we compute these for i i from 1 to j j 
+then the
+number of minus signs must be even. If it were odd, then σ j ​ ( α 1 ) = − α 1 \sigma^{j}(\sqrt{\alpha_{1}})=-\sqrt{\alpha_{1}} and so σ j ​ ( α 1 ) = α 1 \sigma^{j}(\alpha_{1})=\alpha_{1} and so σ j \sigma^{j} would be in Gal ( E / W i ) \mathop{\rm Gal}(E/W_{i}) .
+Since W i ​ ( α i ) W_{i}(\sqrt{\alpha_{i}}) is an unramified extension of W i W_{i} we
+know that σ j ∈ I \sigma^{j}\in I would also fix α i \sqrt{\alpha_{i}} ,
+a contradiction. Thus there are an even number of minus signs and
+so σ \sigma fixes the square root of the product of the elements of each
+orbit and so
+ σ \sigma fixes α 1 ⋅ … ⋅ α s \sqrt{\alpha_{1}\cdot\ldots\cdot\alpha_{s}} .
+
+   
+ 
+ 
+ If the element a a of F F has
+image ( a 1 , … , a r ) (a_{1},\ldots,a_{r}) in ∏ F i \prod F_{i} , then N F / K ​ ( a ) N_{F/K}(a) is the same
+as the product of the N F i / K ​ ( a i ) N_{F_{i}/K}(a_{i}) .
+We see that the norm from F ∗ / F ∗ 2 = ∏ F i ∗ / F i ∗ 2 F^{\ast}/F^{\ast 2}=\prod F_{i}^{\ast}/F_{i}^{\ast 2} to K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} 
+takes unramified elements to unramified elements. 
+ 
+ 
+ Theorem 5.3 
+ 
+ Let f f be a separable polynomial of odd degree d ≥ 3 d\geq 3 , defined over K K ,
+a number field. Let
+ C C be the curve defined by Y 2 = f Y^{2}=f ,
+let J J be the Jacobian of the normalization of C C and let
+ F = K ⁡ [ T ] / f ⁡ ( T ) F=K[T]/f(T) . Let L = K ⁡ ( J ⁡ [ 2 ] ) L=K(J[2]) and
+ G 2 G_{2} be a 2-Sylow subgroup of Gal ( L / K ) \mathop{\rm Gal}(L/K) .
+If the group H 1 ​ ( G 2 , J ⁡ [ 2 ] ) H^{1}(G_{2},J[2]) is
+trivial then
+the group C 2 ​ ( K , J ) C^{2}(K,J) is isomorphic to
+the kernel of the norm from the unramified elements in F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} 
+to the unramified elements in K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} . 
+ 
+ 
+ 
+ Proof: 
+From lemma  5.1 , since H 1 ​ ( G 2 , J ⁡ [ 2 ] ) H^{1}(G_{2},J[2]) is trivial, we know J ⁡ [ 2 ] J[2] is
+cohomologically trivial as a Gal ( L / K ) \mathop{\rm Gal}(L/K) -module. So
+ H i ​ ( Gal ( L / K ) , J ⁡ [ 2 ] ) H^{i}(\mathop{\rm Gal}(L/K),J[2]) is trivial for all i i .
+From the extended inflation-restriction sequence (see [ 10 ] , p. 30)
+we then have 
+ 
+
+ 
+ 
+ H 1 ​ ( K , J ⁡ [ 2 ] ) ≅ Hom Gal ( L / K ) ( Gal ( L ¯ / L ) , J ⁡ [ 2 ] ) . H^{1}(K,J[2])\cong\mathop{\rm Hom}\nolimits_{\mathop{\rm Gal}(L/K)}(\mathop{\rm Gal}(\overline{L}/L),J[2]). 
+ 
+ 
+ By abuse of notation we will denote the preimage in H 1 ​ ( K , J ​ [ 2 ] ) H^{1}(K,J[2]) of
+ C 2 ​ ( K , J ) C^{2}(K,J) also by C 2 ​ ( K , J ) C^{2}(K,J) . Thus, C 2 ​ ( K , J ) C^{2}(K,J) is the subgroup
+of H 1 ​ ( K , J ​ [ 2 ] ) H^{1}(K,J[2]) consisting of classes of cocycles, which when restricted
+to Gal ( L ¯ / L ) \mathop{\rm Gal}(\overline{L}/L) factor through Gal ( H ⁡ ( L ) / L ) \mathop{\rm Gal}(H(L)/L) where H ⁡ ( L ) H(L) 
+is the Hilbert class field of L L . 
+ 
+ 
+ We have seen that the group H 1 ​ ( K , J ​ [ 2 ] ) H^{1}(K,J[2]) is isomorphic to the
+kernel of the norm from F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} to K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} . An element a a of the kernel of the norm from F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} to K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} is in the image of C 2 ​ ( K , J ) C^{2}(K,J) exactly
+when its image ( a 1 , … , a r ) (a_{1},\ldots,a_{r}) in ∏ F i ∗ / F i ∗ 2 \prod F_{i}^{\ast}/F_{i}^{\ast 2} has the property that for each i i , the
+field L ⁡ ( a i ) L(\sqrt{a_{i}}) is unramified over L L with the F i F_{i} ’s
+properly embedded in L L .
+That is, for each
+ K K -algebra homomorphism σ \sigma from F F to L L , the field
+ L ⁡ ( σ ⁡ ( a ) ) L(\sqrt{\sigma(a)}) is unramified over L L . An element a a in the
+kernel of the norm from F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} to K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} is in the subgroup of unramified elements exactly when for each
+ K K -algebra homomorphism σ \sigma from F F to L L , the field
+ σ ​ ( F ) ​ ( σ ⁡ ( a ) ) \sigma(F)(\sqrt{\sigma(a)}) is unramified over σ ⁡ ( F ) \sigma(F) .
+We are trying to show that these two subgroups of F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} 
+are the same.
+It is
+clear that the latter subgroup is contained in the former. 
+ 
+ 
+ Let us prove that the former subgroup is contained in the latter.
+Let a a be an element of F ∗ F^{\ast} with N F / K ​ ( a ) N_{F/K}(a) in K ∗ 2 K^{\ast 2} and
+with the property that
+for every K K -algebra homomorphism σ \sigma from F F to L L that
+ L ⁡ ( σ ⁡ ( a ) ) L(\sqrt{\sigma(a)}) is unramified over L L .
+We have assumed condition ( 1 ) (1) of lemma  5.1 
+and so we have condition ( 4 ) (4) .
+First we will assume that K = W K=W , where W W is
+the fixed field of G 2 G_{2} , a 2-Sylow
+subgroup of Gal ( L / K ) \mathop{\rm Gal}(L/K) . Under this assumption, the algebra F F is
+isomorphic to the direct product of K K and ( d − 1 ) / # Gal ( L / K ) (d-1)/\#\mathop{\rm Gal}(L/K) copies
+of L L . Let the image of a a in this direct product
+be ( a 1 , … , a r ) (a_{1},\ldots,a_{r}) .
+We need to show that K ⁡ ( a 1 ) K(\sqrt{a_{1}}) is an unramified extension of K K 
+and that L ⁡ ( a i ) L(\sqrt{a_{i}}) is an unramified extension of L L 
+for each i > 1 i>1 . The latter statement is part of the assumption.
+Now N F / K ​ ( a ) N_{F/K}(a) is equal to a 1 ​ N L / K ​ ( a 2 ) ⋅ … ⋅ N L / K ​ ( a r ) a_{1}N_{L/K}(a_{2})\cdot\ldots\cdot N_{L/K}(a_{r}) and is in K ∗ 2 K^{\ast 2} . Thus a 1 a_{1} is congruent
+to N L / K ​ ( a 2 ⋅ … ⋅ a r ) N_{L/K}(a_{2}\cdot\ldots\cdot a_{r}) modulo K ∗ 2 K^{\ast 2} . By
+hypothesis, L ⁡ ( a i ) L(\sqrt{a_{i}}) for i > 1 i>1 is an unramified extension of L L .
+By lemma  5.2 ,
+the field K ⁡ ( a 1 ) K(\sqrt{a_{1}}) must be an unramified extension
+of K K . So for every K K -algebra homomorphism σ \sigma from F F to L L 
+we have σ ​ ( F ) ​ ( σ ⁡ ( a ) ) \sigma(F)(\sqrt{\sigma(a)}) is unramified over σ ⁡ ( F ) \sigma(F) . 
+ 
+ 
+ Now we will no longer assume that K = W K=W and reduce to that case. Assume
+ a a is in F ∗ F^{\ast} with N F / K ​ ( a ) N_{F/K}(a) in K ∗ 2 K^{\ast 2} and assume
+for every K K -algebra homomorphism σ \sigma from F F to L L that
+ L ⁡ ( σ ⁡ ( a ) ) L(\sqrt{\sigma(a)}) is unramified over L L .
+Let F ⊗ K W F\otimes_{K}W be isomorphic to the product of fields ∏ E i \prod E_{i} .
+We have ∑ [ E i : F ] = [ W : K ] \sum[E_{i}:F]=[W:K] which is odd so without loss of generality,
+let the degree of E 1 E_{1} over F F be odd. There is some homomorphism γ \gamma 
+from W W to L L such that the homomorphism σ ⊗ γ \sigma\otimes\gamma from
+ F ⊗ K W F\otimes_{K}W 
+to L L factors through E 1 E_{1} and we can denote the induced map from
+ E 1 E_{1} to its image by ρ \rho . Now the map ρ \rho 
+from E 1 E_{1} to ρ ⁡ ( E 1 ) \rho(E_{1}) extends the map σ \sigma from F F to
+ σ ⁡ ( F ) \sigma(F) . 
+ 
+
+ 
+ 
+ σ ⊗ γ : F ⊗ K W → E 1 → ρ ρ ⁡ ( E 1 ) ⊂ L ∪ ∪ F → σ σ ⁡ ( F ) \begin{array}[]{ccccc}\sigma\otimes\gamma:F\otimes_{K}W\;\;\rightarrow&E_{1}&\stackrel{{\scriptstyle\rho}}{{\rightarrow}}&\rho(E_{1})&\subset\;\;L\\
+&\cup&&\cup&\\
+&F&\stackrel{{\scriptstyle\sigma}}{{\rightarrow}}&\sigma(F)&\end{array} 
+ 
+ 
+ The degree of E 1 E_{1} over F F is odd, so the degree
+of ρ ⁡ ( E 1 ) \rho(E_{1}) over σ ⁡ ( F ) \sigma(F) is odd. From above,
+since σ ⊗ γ \sigma\otimes\gamma is a homomorphism from F ⊗ K W F\otimes_{K}W to L L ,
+we know ρ ​ ( E 1 ) ​ ( ρ ⁡ ( a ⊗ 1 ) ) \rho(E_{1})(\sqrt{\rho(a\otimes 1)}) 
+over ρ ⁡ ( E 1 ) \rho(E_{1}) is unramified.
+The only elements of inertia groups we have to worry about are of 2-power
+order.
+Since the degree of ρ ⁡ ( E 1 ) \rho(E_{1}) over
+ σ ⁡ ( F ) \sigma(F) is odd and ρ \rho extends σ \sigma , we know that
+ σ ​ ( F ) ​ ( σ ⁡ ( a ) ) \sigma(F)(\sqrt{\sigma(a)}) is unramified over σ ⁡ ( F ) \sigma(F) also.
+Therefore the subgroup of the kernel of the norm from F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} 
+to K ∗ / K ∗ 2 K^{\ast}/K^{\ast 2} of unramified elements is equal to the image
+of C 2 ​ ( K , J ) C^{2}(K,J) .
+
+   
+ 
+ 
+ The group of unramified elements in F ∗ / F ∗ 2 F^{\ast}/F^{\ast 2} is
+the product of the groups of unramified elements in each
+ F i ∗ / F i ∗ 2 F_{i}^{\ast}/F_{i}^{\ast 2} .
+If W W is any field, such as K K or an F i F_{i} , then the
+group of unramified
+elements in W ∗ / W ∗ 2 W^{\ast}/W^{\ast 2} 
+is isomorphic to the dual of Cl ⁡ ( W ) / Cl ​ ( W ) 2 {\rm Cl}(W)/{\rm Cl}(W)^{2} from
+Kummer theory and class field theory. 
+ 
+ 
+ 
+ 5.2 The group I 2 ​ ( K 𝔭 , E ) I^{2}(K_{{p}},E) 
+
+ 
+ In this section we
+will see that for elliptic curves, the computation of I 2 ​ ( K 𝔭 , E ) I^{2}(K_{{p}},E) 
+is essentially a matter of finding the action of Gal ( K 𝔭 ¯ / K 𝔭 ) \mathop{\rm Gal}(\overline{K_{{p}}}/K_{{p}}) on E ⁡ [ 2 ] E[2] and
+using Tate’s algorithm over K 𝔭 K_{{p}} 
+to deduce the action
+of Gal ( M 𝔭 / K 𝔭 ) \mathop{\rm Gal}(M_{{p}}/K_{{p}}) on E ⁡ ( M 𝔭 ) / E 0 ​ ( M 𝔭 ) E(M_{{p}})/E_{0}(M_{{p}}) .
+This is facilitated by that fact that the possible
+groups E ⁡ ( M 𝔭 ) / E 0 ​ ( M 𝔭 ) E(M_{{p}})/E_{0}(M_{{p}}) and the possible Galois actions on
+them are very limited. 
+ 
+ 
+ Let E E be an elliptic curve defined over
+a number field K K .
+Condition ( 5 ) (5) of lemma  5.1 is satisfied for all elliptic curves
+so condition ( 3 ) (3) holds. That says that
+ H 1 ​ ( G , E ​ [ 2 ] ) = 0 H^{1}(G,E[2])=0 for all groups
+ G G contained in S 3 S_{3} , where S 3 S_{3} is the automorphism group of E ⁡ [ 2 ] E[2] .
+So the conditions of theorems  4.1 and  3.4 hold.
+From theorem  3.4 and lemmas  3.1 
+and  3.6 ,
+the order of the local intersection, I 2 ​ ( K 𝔭 , E ) I^{2}(K_{{p}},E) , is
+the same as the order of the local group of unramified homomorphisms,
+ C 2 ​ ( K 𝔭 , E ) C^{2}(K_{{p}},E) , if all of
+the points in E ​ ( M 𝔭 ) ​ [ 2 ] E(M_{{p}})[2] have non-singular reduction, which will happen
+if the elliptic curve has good reduction at 𝔭 {p} . So the only cases where
+something interesting can happen occur when
+ E E has bad reduction at 𝔭 {p} . 
+ 
+ 
+ From theorem  3.4 , in order to compute the size of the local
+intersection, we need to find out how many elements of E ​ ( M 𝔭 ) ​ [ 2 ] E(M_{{p}})[2] 
+are in ( τ − 1 ) ​ E ​ ( M 𝔭 ) (\tau-1)E(M_{{p}}) and divide that quantity by the size of
+ ( τ − 1 ) ​ ( E ⁡ ( M 𝔭 ) ​ [ 2 ] ) (\tau-1)(E(M_{{p}})[2]) .
+We know from lemma  3.6 that the elements of E ​ ( M 𝔭 ) ​ [ 2 ] E(M_{{p}})[2] 
+that are in ( τ − 1 ) ​ E ​ ( M 𝔭 ) (\tau-1)E(M_{{p}}) are those
+with
+non-singular reduction and those with
+singular reduction which
+have the property that their image in E ⁡ ( M 𝔭 ) / E 0 ​ ( M 𝔭 ) E(M_{{p}})/E_{0}(M_{{p}}) is in ( τ − 1 ) ​ ( E ⁡ ( M 𝔭 ) / E 0 ​ ( M 𝔭 ) ) (\tau-1)(E(M_{{p}})/E_{0}(M_{{p}})) .
+From theorem  3.7 
+we find that the only times that a
+2-torsion point with singular reduction could possibly be in the image of
+ τ − 1 \tau-1 
+are in the cases that
+ E E has type I ν I_{\nu} reduction where ∣ ν 4\!\mid\!\nu 
+or type I ν ∗ I_{\nu}^{*} 
+reduction with ν \nu odd or even.
+As we will see, in each of these three cases, a 2-torsion point with
+singular reduction, may or may not be in the group
+ ( τ − 1 ) ​ E ​ ( M 𝔭 ) (\tau-1)E(M_{{p}}) .
+In the other cases, either E ⁡ ( K 𝔭 unr ) / E 0 ​ ( K 𝔭 unr ) E(K_{{p}}^{\rm unr})/E_{0}(K_{{p}}^{\rm unr}) 
+has no
+2-torsion or a point with singular reduction generates the 2-part of
+ E / E 0 E/E_{0} and can not be in the image of τ − 1 \tau-1 .
+Computations of the groups E ⁡ ( 𝐐 p ) / E 0 ​ ( 𝐐 p ) E({\bf Q}_{p})/E_{0}({\bf Q}_{p}) 
+were accomplished
+with Tate’s algorithm [ 28 ] . 
+ 
+ 1. 
+ 
+ Examples of curves with type I ν I_{\nu} reduction with ∣ ν 4\!\mid\nu 
+and 2-torsion points of singular reduction in and
+not in the image of τ − 1 \tau-1 .
+The curves Y 2 = X 3 − 26 ​ X 2 + 135 ​ X − 567 Y^{2}=X^{3}-26X^{2}+135X-567 and
+ Y 2 = X 3 + 26 ​ X 2 + 135 ​ X + 567 Y^{2}=X^{3}+26X^{2}+135X+567 
+have discriminant
+ Δ = − 2 4 ⋅ 3 4 ⋅ 23 2 ⋅ 239 \Delta=-2^{4}\cdot 3^{4}\cdot 23^{2}\cdot 239 .
+Over 𝐐 3 {\bf Q}_{3} they each have type
+ I ν I_{\nu} reduction (multiplicative) with ν = 4 \nu=4 . Each have two 2-torsion
+points with singular reduction defined over 𝐐 3 {\bf Q}_{3} .
+They differ by a 2-torsion point with non-singular reduction and so have the
+same image in E / E 0 E/E_{0} .
+For both curves, the group
+ E ⁡ ( 𝐐 3 unr ) / E 0 ​ ( 𝐐 3 unr ) E({\bf Q}_{3}^{\rm unr})/E_{0}({\bf Q}_{3}^{\rm unr}) is isomorphic to
+ 𝐙 / 4 ​ 𝐙 {\bf Z}/4{\bf Z} .
+The first curve has
+split multiplicative reduction over 𝐐 3 {\bf Q}_{3} 
+and the second does not. Therefore
+the group E ⁡ ( 𝐐 3 ) / E 0 ​ ( 𝐐 3 ) E({\bf Q}_{3})/E_{0}({\bf Q}_{3}) is isomorphic to
+ 𝐙 / 4 ​ 𝐙 {\bf Z}/4{\bf Z} for the first curve and 𝐙 / 2 ​ 𝐙 {\bf Z}/2{\bf Z} for the second.
+The image of the 2-torsion points with singular reduction is the element
+of order 2 in both groups.
+All of the 2-torsion is defined over 𝐐 3 {\bf Q}_{3} for these curves, so
+ M 3 M_{3} 
+is the quadratic unramified extension of 𝐐 3 {\bf Q}_{3} .
+We have E ⁡ ( M 3 ) / E 0 ​ ( M 3 ) E(M_{3})/E_{0}(M_{3}) isomorphic to 𝐙 / 4 ​ 𝐙 {\bf Z}/4{\bf Z} for both
+curves. The
+automorphism τ \tau acts trivially on each element of E ⁡ ( M 3 ) / E 0 ​ ( M 3 ) E(M_{3})/E_{0}(M_{3}) 
+for the first curve and as − 1 -1 for the second.
+The 2-torsion points with singular reduction
+are in the image of the map
+ τ − 1 \tau-1 for the second curve, but not the first. 
+ 
+ 
+ For both curves the size of E ​ ( M 3 ) ​ [ 2 ] E(M_{3})[2] is 4 and τ \tau acts trivially on
+each element so ( τ − 1 ) ​ ( E ⁡ ( M 3 ) ​ [ 2 ] ) (\tau-1)(E(M_{3})[2]) is trivial.
+For both curves the size of E 0 ​ ( M 3 ) ​ [ 2 ] E_{0}(M_{3})[2] is 2
+and from lemma  3.6 , those 2 points are automatically in
+ ( τ − 1 ) ​ ( E ​ ( M 3 ) ) (\tau-1)(E(M_{3})) .
+From above, the two 2-torsion points with singular reduction on the first
+curve are not in the image of τ − 1 \tau-1 .
+Thus the size of ( τ − 1 ) ​ E ​ ( M 3 ) ∩ E ⁡ ( M 3 ) ​ [ 2 ] (\tau-1)E(M_{3})\cap E(M_{3})[2] is 2 and so the size of
+ I 2 ​ ( 𝐐 3 , E ) I^{2}({\bf Q}_{3},E) is 2.
+The two 2-torsion points with singular reduction on the second curve are in
+the image of τ − 1 \tau-1 .
+So ( τ − 1 ) ​ E ​ ( M 3 ) ∩ E ⁡ ( M 3 ) ​ [ 2 ] (\tau-1)E(M_{3})\cap E(M_{3})[2] and I 2 ​ ( 𝐐 3 , E ) I^{2}({\bf Q}_{3},E) 
+each have size 4. 
+ 
+ 2. 
+ 
+ Examples of curves with type I ν ∗ I_{\nu}^{*} reduction with ν \nu 
+odd
+and 2-torsion points of singular reduction in and
+not in the image of τ − 1 \tau-1 .
+The curves Y 2 = X 3 − 23 2 ​ X + 23 3 Y^{2}=X^{3}-23^{2}X+23^{3} and
+ Y 2 = X 3 − 23 2 ​ X − 23 3 Y^{2}=X^{3}-23^{2}X-23^{3} have discriminant Δ = − 2 4 ⋅ 23 7 \Delta=-2^{4}\cdot 23^{7} .
+Over 𝐐 23 {\bf Q}_{23} they each have type I ν ∗ I_{\nu}^{*} reduction with ν = 1 \nu=1 .
+For both curves, two 2-torsion points are defined over a quadratic ramified
+extension of 𝐐 23 {\bf Q}_{23} . Each curve has one 2-torsion point defined over
+ 𝐐 23 {\bf Q}_{23} with singular reduction. So the field M 23 M_{23} is the quadratic
+unramified extension of 𝐐 23 {\bf Q}_{23} .
+For the first curve, the groups E ⁡ ( 𝐐 23 ) / E 0 ​ ( 𝐐 23 ) E({\bf Q}_{23})/E_{0}({\bf Q}_{23}) and
+ E ⁡ ( M 23 ) / E 0 ​ ( M 23 ) E(M_{23})/E_{0}(M_{23}) are both isomorphic to 𝐙 / 4 ​ 𝐙 {\bf Z}/4{\bf Z} .
+For the second curve,
+the group E ⁡ ( 𝐐 23 ) / E 0 ​ ( 𝐐 23 ) E({\bf Q}_{23})/E_{0}({\bf Q}_{23}) is isomorphic to
+ 𝐙 / 2 ​ 𝐙 {\bf Z}/2{\bf Z} and
+ E ⁡ ( M 23 ) / E 0 ​ ( M 23 ) E(M_{23})/E_{0}(M_{23}) is isomorphic to 𝐙 / 4 ​ 𝐙 {\bf Z}/4{\bf Z} .
+For both curves, ( τ − 1 ) ​ ( E ⁡ ( M 23 ) ​ [ 2 ] ) (\tau-1)(E(M_{23})[2]) 
+is trivial and E ​ ( M 23 ) ​ [ 2 ] E(M_{23})[2] has order 2. The action of τ \tau 
+on the
+groups E ⁡ ( M 23 ) / E 0 ​ ( M 23 ) E(M_{23})/E_{0}(M_{23}) is identical to that in the last example.
+So ( τ − 1 ) ​ E ​ ( M 23 ) ∩ E ⁡ ( M 23 ) ​ [ 2 ] (\tau-1)E(M_{23})\cap E(M_{23})[2] and I 2 ​ ( 𝐐 23 , E ) I^{2}({\bf Q}_{23},E) are
+trivial for the first curve and have order 2 for the second curve. 
+ 
+ 3. 
+ 
+ Examples of curves with type I ν ∗ I_{\nu}^{*} reduction with ν \nu 
+even
+and 2-torsion points of singular reduction in and
+not in the image of τ − 1 \tau-1 .
+The curve Y 2 = X 3 + X 2 + 4 ​ X + 12 Y^{2}=X^{3}+X^{2}+4X+12 
+has discriminant Δ = − 2 8 ⋅ 3 2 ⋅ 23 \Delta=-2^{8}\cdot 3^{2}\cdot 23 . Over 𝐐 2 {\bf Q}_{2} it has type I ν ∗ I_{\nu}^{*} reduction with
+ ν = 0 \nu=0 .
+All of the 2-torsion points are defined over 𝐐 2 {\bf Q}_{2} .
+So the field M 2 M_{2} is the quadratic unramified extension of 𝐐 2 {\bf Q}_{2} .
+The group ( τ − 1 ) ​ ( E ⁡ ( M 2 ) ​ [ 2 ] ) (\tau-1)(E(M_{2})[2]) is trivial.
+Two points in E ​ ( M 2 ) ​ [ 2 ] E(M_{2})[2] 
+have non-singular reduction and so are in ( τ − 1 ) ​ E ​ ( M 2 ) (\tau-1)E(M_{2}) .
+Two of the 2-torsion points
+have singular reduction.
+They generate E ⁡ ( 𝐐 2 ) / E 0 ​ ( 𝐐 2 ) E({\bf Q}_{2})/E_{0}({\bf Q}_{2}) 
+where they have the same image; this group
+has two elements.
+The group E ⁡ ( 𝐐 2 unr ) / E 0 ​ ( 𝐐 2 unr ) E({\bf Q}_{2}^{\rm unr})/E_{0}({\bf Q}_{2}^{\rm unr}) 
+is isomorphic to 𝐙 / 2 ​ 𝐙 ⊕ 𝐙 / 2 ​ 𝐙 {\bf Z}/2{\bf Z}\oplus{\bf Z}/2{\bf Z} .
+There are only 2 automorphisms
+of 𝐙 / 2 ​ 𝐙 ⊕ 𝐙 / 2 ​ 𝐙 {\bf Z}/2{\bf Z}\oplus{\bf Z}/2{\bf Z} fixing a given
+subgroup of order 2. So the group E ⁡ ( M 2 ) / E 0 ​ ( M 2 ) E(M_{2})/E_{0}(M_{2}) 
+must be isomorphic to
+ 𝐙 / 2 ​ 𝐙 ⊕ 𝐙 / 2 ​ 𝐙 {\bf Z}/2{\bf Z}\oplus{\bf Z}/2{\bf Z} .
+The image of τ − 1 \tau-1 on an element of E ⁡ ( M 2 ) / E 0 ​ ( M 2 ) E(M_{2})/E_{0}(M_{2}) not fixed
+by τ \tau is the image of the 2 singular points in E ⁡ ( M 2 ) / E 0 ​ ( M 2 ) E(M_{2})/E_{0}(M_{2}) .
+Thus the two 2-torsion points with
+singular reduction are also in ( τ − 1 ) ​ E ​ ( M 2 ) (\tau-1)E(M_{2}) , so I 2 ​ ( 𝐐 2 , E ) I^{2}({\bf Q}_{2},E) 
+has 4 elements. 
+ 
+ 
+ The curve Y 2 = X 3 − 25 ​ X Y^{2}=X^{3}-25X has discriminant Δ = 2 6 ⋅ 5 6 \Delta=2^{6}\cdot 5^{6} .
+Over 𝐐 5 {\bf Q}_{5} it also has type I ν ∗ I_{\nu}^{*} reduction with
+ ν = 0 \nu=0 .
+All of the 2-torsion points are defined over 𝐐 5 {\bf Q}_{5} .
+This curve has three 2-torsion points with singular reduction.
+The group E ⁡ ( 𝐐 5 ) / E 0 ​ ( 𝐐 5 ) E({\bf Q}_{5})/E_{0}({\bf Q}_{5}) 
+is isomorphic to
+ 𝐙 / 2 ​ 𝐙 ⊕ 𝐙 / 2 ​ 𝐙 {\bf Z}/2{\bf Z}\oplus{\bf Z}/2{\bf Z} as it is generated by the 2-torsion points. Since
+the group
+ E ⁡ ( 𝐐 5 unr ) / E 0 ​ ( 𝐐 5 unr ) E({\bf Q}_{5}^{\rm unr})/E_{0}({\bf Q}_{5}^{\rm unr}) has been
+realized over 𝐐 5 {\bf Q}_{5} it is impossible for these 2-torsion points to
+be in the image of τ − 1 \tau-1 . So the group I 2 ​ ( 𝐐 5 , E ) I^{2}({\bf Q}_{5},E) is trivial. 
+ 
+ 
+ The curve Y 2 = X 3 − 75 ​ X + 125 Y^{2}=X^{3}-75X+125 has discriminant Δ = 2 4 ⋅ 3 4 ⋅ 5 6 \Delta=2^{4}\cdot 3^{4}\cdot 5^{6} . Over 𝐐 5 {\bf Q}_{5} it also has type I ν ∗ I_{\nu}^{*} 
+reduction with ν = 0 \nu=0 . This curve has three 2-torsion points with
+singular reduction and they are all defined over L 5 L_{5} , the cubic unramified
+extension of 𝐐 5 {\bf Q}_{5} . The group E ⁡ ( 𝐐 5 ) / E 0 ​ ( 𝐐 5 ) E({\bf Q}_{5})/E_{0}({\bf Q}_{5}) 
+is trivial. The group E ⁡ ( L 5 ) / E 0 ​ ( L 5 ) E(L_{5})/E_{0}(L_{5}) is isomorphic to
+ 𝐙 / 2 ​ 𝐙 ⊕ 𝐙 / 2 ​ 𝐙 {\bf Z}/2{\bf Z}\oplus{\bf Z}/2{\bf Z} and is generated by the 2-torsion
+points.
+The field M 5 M_{5} is the sextic unramified extension
+of 𝐐 5 {\bf Q}_{5} . The automorphism τ \tau permutes the three 2-torsion points
+with singular reduction.
+Though all of the 2-torsion points are in
+ ( τ − 1 ) ​ E ​ ( M 5 ) (\tau-1)E(M_{5}) , they are also in ( τ − 1 ) ​ E ​ ( M 5 ) ​ [ 2 ] (\tau-1)E(M_{5})[2] 
+and so the group I 2 ​ ( 𝐐 5 , E ) I^{2}({\bf Q}_{5},E) 
+is trivial. This should be clear anyway as the group E ​ ( 𝐐 5 ) ​ [ 2 ] E({\bf Q}_{5})[2] 
+is trivial, so the group of unramified homomorphisms is also. 
+ 
+ 
+ 
+ 
+ 
+ 5.3 The groups S 2 ​ ( K , A ) / I 2 ​ ( K , A ) S^{2}(K,A)/I^{2}(K,A) and C 2 ​ ( K , A ) / I 2 ​ ( K , A ) C^{2}(K,A)/I^{2}(K,A) 
+
+ 
+ Let us return to arbitrary abelian varieties and derive more elegant
+upper bounds for the sizes of the quotients of the Selmer group and
+the group related to the class group by their intersection, for the 2-map.
+We can reformulate theorem  4.1 with the following
+divisibility conditions. 
+ 
+ 
+ Proposition 5.4 
+ 
+ We have 
+ 
+
+ 
+ 
+ # ​ S 2 ​ ( K , A ) / I 2 ​ ( K , A ) | ∏ 𝔭 ∈ T # ​ A ​ ( K 𝔭 ) ​ [ 2 ] # ​ I 2 ​ ( K 𝔭 , A ) \#S^{2}(K,A)/I^{2}(K,A)\;|\;\prod\limits_{{p}\in T}\frac{\#A(K_{{p}})[2]}{\#I^{2}(K_{{p}},A)} 
+ 
+ 
+ and 
+ 
+
+ 
+ 
+ # ​ C 2 ​ ( K , A ) / I 2 ​ ( K , A ) | ∏ 𝔭 | 𝔣 # ​ A ​ ( K 𝔭 ) ​ [ 2 ] # ​ I 2 ​ ( K 𝔭 , A ) \#C^{2}(K,A)/I^{2}(K,A)\;|\;\prod\limits_{{p}|{f}}\frac{\#A(K_{{p}})[2]}{\#I^{2}(K_{{p}},A)} 
+ 
+ 
+ where T T is the set of primes of K K consisting of the
+infinite primes
+and the primes that divide 2 ​ 𝔣 2{f} , where 𝔣 {f} is the conductor of A A . 
+ 
+ 
+ 
+ Proof: 
+The second divisibility statement follows immediately from
+theorem  4.1 . Let us consider the group
+ S 2 ​ ( K , A ) / I 2 ​ ( K , A ) S^{2}(K,A)/I^{2}(K,A) .
+The given divisibility statement differs from
+what appears in
+theorem  4.1 at the primes dividing 2 and the infinite primes
+since at all other primes we have | ϕ ′ ​ ( 0 ) | = 1 |\phi^{\prime}(0)|=1 as well as A = A ′ A=A^{\prime} .
+Let us consider the order of the group A ⁡ ( K 𝔭 ) / 2 ​ A ​ ( K 𝔭 ) A(K_{{p}})/2A(K_{{p}}) 
+where 𝔭 {p} is a prime of K K , i.e. S 2 ​ ( K 𝔭 , A ) S^{2}(K_{{p}},A) .
+First assume that 𝔭 {p} is
+a prime dividing 2. From proposition  3.9 ,
+we have 
+ 
+
+ 
+ 
+ # A ( K 𝔭 ) / 2 A ( K 𝔭 ) = 2 g [ K 𝔭 : 𝐐 2 ] ⋅ # A ( K 𝔭 ) [ 2 ] \#A(K_{{p}})/2A(K_{{p}})=2^{g[K_{{p}}:{\bf Q}_{2}]}\cdot\#A(K_{{p}})[2] 
+ 
+ 
+ where g g is the dimension of A A . 
+ 
+ 
+ If K 𝔭 ≅ 𝐂 K_{{p}}\cong{\bf C} , then
+ A ⁡ ( K 𝔭 ) / 2 ​ A ​ ( K 𝔭 ) A(K_{{p}})/2A(K_{{p}}) is a trivial
+group.
+Let K 𝔭 ≅ 𝐑 K_{{p}}\cong{\bf R} .
+We have the following commutative diagram from the snake lemma 
+ 
+
+ 
+ 
+ 0 → ker → A ​ ( 𝐑 ) ​ [ 2 ] → H 1 ​ ( Gal ( 𝐂 / 𝐑 ) , Λ ) → ↓ ↓ ↓ 0 → 𝐑 g / Λ ∩ ( 𝐑 g ) → A ⁡ ( 𝐑 ) → H 1 ​ ( Gal ( 𝐂 / 𝐑 ) , Λ ) → 0 ↓ [ 2 ] ↓ [ 2 ] ↓ [ 2 ] 0 → 𝐑 g / Λ ∩ ( 𝐑 g ) → A ⁡ ( 𝐑 ) → H 1 ​ ( Gal ( 𝐂 / 𝐑 ) , Λ ) → 0 ↓ ↓ ↓ → 0 → A ⁡ ( 𝐑 ) / 2 ​ A ​ ( 𝐑 ) → H 1 ​ ( Gal ( 𝐂 / 𝐑 ) , Λ ) → 0 . \begin{array}[]{ccccccccc}0&\rightarrow&{\rm ker}&\rightarrow&A({\bf R})[2]&\rightarrow&H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),\Lambda)&\rightarrow&\\
+&&\downarrow&&\downarrow&&\downarrow&&\\
+0&\rightarrow&{\bf R}^{g}/\Lambda\cap({\bf R}^{g})&\rightarrow&A({\bf R})&\rightarrow&H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),\Lambda)&\rightarrow&0\\
+&&\;\;\;\;\;\downarrow[2]&&\;\;\;\;\;\downarrow[2]&&\;\;\;\;\;\downarrow[2]&&\\
+0&\rightarrow&{\bf R}^{g}/\Lambda\cap({\bf R}^{g})&\rightarrow&A({\bf R})&\rightarrow&H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),\Lambda)&\rightarrow&0\\
+&&\downarrow&&\downarrow&&\downarrow&&\\
+&\rightarrow&0&\rightarrow&A({\bf R})/2A({\bf R})&\rightarrow&H^{1}(\mathop{\rm Gal}({\bf C}/{\bf R}),\Lambda)&\rightarrow&0.\end{array} 
+ 
+ 
+ The center two short exact sequences appeared in the proof of
+lemma  3.10 .
+The size of the kernel of the 2-map from 𝐑 g / Λ ∩ ( 𝐑 g ) {\bf R}^{g}/\Lambda\cap({\bf R}^{g}) 
+to itself is 2 g 2^{g} .
+We see that the size of A ⁡ ( 𝐑 ) / 2 ​ A ​ ( 𝐑 ) A({\bf R})/2A({\bf R}) equals
+ # ​ A ​ ( 𝐑 ) ​ [ 2 ] / 2 g \#A({\bf R})[2]/2^{g} .
+Notice that if K 𝔭 K_{{p}} is isomorphic to 𝐂 {\bf C} or to 𝐑 {\bf R} 
+that we have 
+ 
+
+ 
+ 
+ # A ( K 𝔭 ) / 2 A ( K 𝔭 ) = # A ( K 𝔭 ) [ 2 ] / 2 g [ K 𝔭 : 𝐑 ] . \#A(K_{{p}})/2A(K_{{p}})=\#A(K_{{p}})[2]/2^{g[K_{{p}}:{\bf R}]}. 
+ 
+ 
+ So the contribution from
+the infinite
+primes and the primes dividing 2 is the following 
+ 
+
+ 
+ 
+ ∏ 𝔭 | ∞ # ​ A ​ ( K 𝔭 ) ​ [ 2 ] 2 g [ K 𝔭 : 𝐑 ] ⋅ ∏ 𝔭 | 2 2 g [ K 𝔭 : 𝐐 2 ] ⋅ # A ( K 𝔭 ) [ 2 ] # ​ I 2 ​ ( K 𝔭 , A ) \prod\limits_{{p}|\infty}\frac{\#A(K_{{p}})[2]}{2^{g[K_{{p}}:{\bf R}]}}\cdot\prod\limits_{{p}|2}\frac{2^{g[K_{{p}}:{\bf Q}_{2}]}\cdot\#A(K_{{p}})[2]}{\#I^{2}(K_{{p}},A)} 
+ 
+ 
+ 
+
+ 
+ 
+ = 2 g [ K : 𝐐 ] 2 g [ K : 𝐐 ] ⋅ ∏ 𝔭 | ∞ # A ( K 𝔭 ) [ 2 ] ⋅ ∏ 𝔭 | 2 # ​ A ​ ( K 𝔭 ) ​ [ 2 ] # ​ I 2 ​ ( K 𝔭 , A ) =\frac{2^{g[K:{\bf Q}]}}{2^{g[K:{\bf Q}]}}\cdot\prod\limits_{{p}|\infty}\#A(K_{{p}})[2]\cdot\prod\limits_{{p}|2}\frac{\#A(K_{{p}})[2]}{\#I^{2}(K_{{p}},A)} 
+ 
+ 
+ 
+
+ 
+ 
+ = ∏ 𝔭 | 2 or ​ ∞ # ​ A ​ ( K 𝔭 ) ​ [ 2 ] # ​ I 2 ​ ( K 𝔭 , A ) =\prod\limits_{{p}|2\atop{\rm or}\infty}\frac{\#A(K_{{p}})[2]}{\#I^{2}(K_{{p}},A)} 
+ 
+ 
+ since I 2 ​ ( K 𝔭 , A ) I^{2}(K_{{p}},A) is trivial for all infinite primes from
+lemma  3.10 . 
+ 
+ 
+   
+ 
+ 
+ 
+ 5.4 Examples 
+
+ 
+ Example I: A cubic field whose class group has 2-rank at least 13 
+ 
+ 
+ Mestre [ 16 ] has produced an elliptic curve E E of rank at least 14
+over 𝐐 {\bf Q} . A Weierstrass equation for the curve E E is given by 
+ 
+
+ 
+ 
+ Y 2 + 357573631 ​ Y = X 3 + 2597055 ​ X 2 − 549082 ​ X − 19608054 . Y^{2}+357573631Y=X^{3}+2597055X^{2}-549082X-19608054. 
+ 
+ 
+ The discriminant is odd, square-free and negative. The primes of bad
+reduction are those
+that divide
+the conductor of E E which are exactly the ones that divide the discriminant.
+There are no non-trivial 2-torsion points defined over 𝐐 {\bf Q} .
+Let us determine whether L = 𝐐 ⁡ ( E ⁡ [ 2 ] ) L={\bf Q}(E[2]) is an A 3 A_{3} - or an
+ S 3 S_{3} -extension of 𝐐 {\bf Q} .
+Choose another Weierstrass equation for E E of the form Y 2 = g Y^{2}=g 
+where g ∈ 𝐙 ⁡ [ X ] g\in{\bf Z}[X] ; the polynomial g g will be irreducible.
+The quotient of the discriminants of the
+two Weierstrass equations will be a square. The discriminant of the
+second will be 16 times the discriminant of the cubic polynomial g g .
+If g ⁡ ( α ) = 0 g(\alpha)=0 , then ( α , 0 ) (\alpha,0) is a 2-torsion point. The field
+ F = 𝐐 ⁡ ( α ) F={\bf Q}(\alpha) is a cubic extension of 𝐐 {\bf Q} 
+whose discriminant differs
+by a square from the discriminant of g g . Thus the discriminant of the
+field F F is not a square, so L L is an S 3 S_{3} -extension
+of 𝐐 {\bf Q} and F F is a non-Galois cubic extension of 𝐐 {\bf Q} . 
+ 
+ 
+ Let p p be an odd prime of bad reduction. The
+elliptic curve has type I ν I_{\nu} reduction (multiplicative)
+at p p with ν = 1 \nu=1 . So E ⁡ ( 𝐐 p unr ) / E 0 ​ ( 𝐐 p unr ) E({\bf Q}_{p}^{\rm unr})/E_{0}({\bf Q}_{p}^{\rm unr}) is trivial and
+the 2-torsion points defined over
+unramified extensions of 𝐐 p {\bf Q}_{p} are in E 0 E_{0} .
+From lemma  3.6 , all points of E ​ ( M p ) ​ [ 2 ] E(M_{p})[2] are in
+ ( τ − 1 ) ​ ( E ​ ( M p ) ) (\tau-1)(E(M_{p})) . From theorem  3.4 , the group
+ I 2 ​ ( 𝐐 p , E ) I^{2}({\bf Q}_{p},E) has the same size as E ​ ( 𝐐 p ) ​ [ 2 ] E({\bf Q}_{p})[2] . From
+lemma  3.1 and proposition  3.9 , the groups
+ C 2 ​ ( 𝐐 p , E ) C^{2}({\bf Q}_{p},E) and S 2 ​ ( 𝐐 p , E ) S^{2}({\bf Q}_{p},E) also have the same
+size as E ​ ( 𝐐 p ) ​ [ 2 ] E({\bf Q}_{p})[2] (which is 2). So
+ C 2 ​ ( 𝐐 p , E ) C^{2}({\bf Q}_{p},E) and S 2 ​ ( 𝐐 p , E ) S^{2}({\bf Q}_{p},E) are equal. 
+ 
+ 
+ At the prime
+2, the curve has supersingular good reduction and the reduced curve has
+5 points over 𝐅 2 {\bf F}_{2} .
+In fact the group E ​ ( 𝐐 2 ) ​ [ 2 ] E({\bf Q}_{2})[2] is trivial and so the group of
+unramified homomorphisms at the prime 2, namely C 2 ​ ( 𝐐 2 , E ) C^{2}({\bf Q}_{2},E) ,
+is trivial and E ⁡ ( 𝐐 2 ) / 2 ​ E ​ ( 𝐐 2 ) E({\bf Q}_{2})/2E({\bf Q}_{2}) , or S 2 ​ ( 𝐐 2 , E ) S^{2}({\bf Q}_{2},E) , has 2 elements.
+Since the discriminant is negative, we have L ∞ = 𝐑 ⁡ ( E ⁡ [ 2 ] ) ≅ 𝐂 L_{\infty}={\bf R}(E[2])\cong{\bf C} so from proposition  3.11 
+the group E ⁡ ( 𝐑 ) / 2 ​ E ​ ( 𝐑 ) E({\bf R})/2E({\bf R}) is trivial. So the three local groups
+are all trivial for the infinite prime. Thus for all primes but 2, all
+three local groups are the same. For the prime 2, the group C 2 ​ ( 𝐐 2 , E ) C^{2}({\bf Q}_{2},E) is contained in the group S 2 ​ ( 𝐐 2 , E ) S^{2}({\bf Q}_{2},E) with
+index 2. Therefore,
+the group of globally unramified homomorphisms, C 2 ​ ( 𝐐 , E ) C^{2}({\bf Q},E) ,
+is contained in
+the 2-Selmer group, S 2 ​ ( 𝐐 , E ) S^{2}({\bf Q},E) ,
+with index at most 2. To show it has index 2, we
+need to find an element of the Selmer group that restricts to the
+image of the non-trivial element of
+ E ⁡ ( 𝐐 2 ) / 2 ​ E ​ ( 𝐐 2 ) E({\bf Q}_{2})/2E({\bf Q}_{2}) in H 1 ​ ( 𝐐 2 , E ⁡ [ 2 ] ) H^{1}({\bf Q}_{2},E[2]) .
+There is a rational point with
+ X X -coordinate − 2561042 -2561042 . When multiplied by 5, one gets a point
+in the kernel of reduction.
+The valuation of the X X -coordinate of this second point
+at the prime 2 is − 2 -2 so it is in E 1 ​ ( 𝐐 2 ) E_{1}({\bf Q}_{2}) but not in
+ E 2 ​ ( 𝐐 2 ) E_{2}({\bf Q}_{2}) . The group E 2 ​ ( 𝐐 2 ) E_{2}({\bf Q}_{2}) is isomorphic to
+the additive group of the ring of integers in 𝐐 2 {\bf Q}_{2} and
+ E 1 ​ ( 𝐐 2 ) / E 2 ​ ( 𝐐 2 ) E_{1}({\bf Q}_{2})/E_{2}({\bf Q}_{2}) 
+has 2 elements (see [ 27 ] , chapter IV: proposition 3.2 and theorem 6.4).
+Therefore this point cannot be in 2 ​ E ​ ( 𝐐 2 ) 2E({\bf Q}_{2}) .
+This point
+maps to a homomorphism ramified at 2.
+So we know that C 2 ​ ( 𝐐 , E ) C^{2}({\bf Q},E) has rank at least 13. From
+theorem  5.3 ,
+since Cl ⁡ ( 𝐐 ) {\rm Cl}({\bf Q}) is trivial, the group C 2 ​ ( 𝐐 , E ) C^{2}({\bf Q},E) is
+isomorphic to the dual of
+ Cl ⁡ ( F ) / Cl ​ ( F ) 2 {\rm Cl}(F)/{\rm Cl}(F)^{2} .
+So using the generators that Mestre produced, we can show that the class group
+of F F has 2-rank at least 13, but we cannot show it is any greater than
+that. 
+ 
+ 
+ Example II: A curve of genus 2 whose Jacobian has rank 6 or 7
+over 𝐐 {\bf Q} . 
+ 
+ 
+ Let C C be the hyperelliptic curve defined over 𝐐 {\bf Q} by the equation
+ Y 2 = f Y^{2}=f where
+ f = X 5 + 16 ​ X 4 − 274 ​ X 3 + 817 ​ X 2 + 178 ​ X + 1 f=X^{5}+16X^{4}-274X^{3}+817X^{2}+178X+1 .
+Let J J be the Jacobian
+of the normalization of C C .
+Let { α i } \{\alpha_{i}\} be the the set of roots of f f . A basis for
+ J ⁡ [ 2 ] J[2] is the set of points
+ ( α i , 0 ) − ∞ (\alpha_{i},0)-\infty for i = 1 i=1 to 4.
+The point ( α 5 , 0 ) − ∞ (\alpha_{5},0)-\infty is the sum of the other 4.
+The 2-torsion points are all defined over
+the splitting field of f f which is the simplest quintic field L L with
+discriminant 941 4 941^{4} (see [ 24 ] ). Simplest quintic fields are
+Galois over 𝐐 {\bf Q} .
+The polynomial f f 
+has discriminant 941 4 ​ 191 2 941^{4}191^{2} .
+The primes we have to worry about are ∞ , 2 , 191 \infty,2,191 , and 941.
+We would like to show that J ⁡ ( 𝐐 ) J({\bf Q}) has rank 6 or 7. 
+ 
+ 
+ We have L ≅ F = 𝐐 ⁡ [ T ] / f ⁡ ( T ) L\cong F={\bf Q}[T]/f(T) in the notation of
+subsection  5.1 .
+The group H 1 ​ ( 𝐐 , J ​ [ 2 ] ) H^{1}({\bf Q},J[2]) is isomorphic to the kernel
+of the norm from L ∗ / L ∗ 2 L^{\ast}/L^{\ast 2} to 𝐐 ∗ / 𝐐 ∗ 2 {\bf Q}^{\ast}/{\bf Q}^{\ast 2} .
+If we compose this isomorphism with the coboundary embedding
+from J ⁡ ( 𝐐 ) / 2 ​ J ​ ( 𝐐 ) J({\bf Q})/2J({\bf Q}) to H 1 ​ ( 𝐐 , J ​ [ 2 ] ) H^{1}({\bf Q},J[2]) we get a map
+which is identical to the map X − T X-T which is defined as follows (see
+ [ 23 ] ).
+Pick a degree 0 divisor D = ∑ n i ​ R i D=\sum n_{i}R_{i} 
+of C C defined over 𝐐 {\bf Q} whose support
+does not contain any point of C C with Y = 0 Y=0 or the point ∞ \infty .
+Define 
+ 
+
+ 
+ 
+ ( X − T ) ​ ( D ) = ∏ ( X ⁡ ( R i ) − T ) n i . (X-T)(D)=\prod(X(R_{i})-T)^{n_{i}}. 
+ 
+ 
+ One can show that
+the image of a point ( x , y ) − ∞ (x,y)-\infty where y ≠ 0 y\neq 0 is x − T x-T 
+by finding the image of an
+equivalent divisor whose support does not contain ∞ \infty .
+Let L p = 𝐐 p ​ [ T ] / f ⁡ ( T ) L_{p}={\bf Q}_{p}[T]/f(T) . We similarly have embeddings of
+ J ⁡ ( 𝐐 p ) / 2 ​ J ​ ( 𝐐 p ) J({\bf Q}_{p})/2J({\bf Q}_{p}) into L p ∗ / L p ∗ 2 L_{p}^{\ast}/L_{p}^{\ast 2} by
+the map X − T X-T .
+If the prime p p of 𝐐 {\bf Q} splits in L L then L p L_{p} is isomorphic
+to the product of 5 copies of 𝐐 p {\bf Q}_{p} and the 2-torsion is rational
+over 𝐐 p {\bf Q}_{p} .
+Then we
+have 
+ 
+
+ 
+ 
+ L p ≅ 𝐐 p ​ [ T ] / f ⁡ ( T ) ≅ 𝐐 p × … × 𝐐 p ​ by ​ T ↦ ( α 1 , … , α 5 ) . L_{p}\cong{\bf Q}_{p}[T]/f(T)\cong{\bf Q}_{p}\times\ldots\times{\bf Q}_{p}\;\;{\rm by}\;\;T\mapsto(\alpha_{1},\ldots,\alpha_{5}). 
+ 
+ 
+ Again by finding the image of an equivalent divisor one can show that
+the point ( α i , 0 ) − ∞ (\alpha_{i},0)-\infty maps to α i − α j \alpha_{i}-\alpha_{j} at the
+ j j th component of ( 𝐐 p ∗ / 𝐐 p ∗ 2 ) 5 ({\bf Q}_{p}^{\ast}/{\bf Q}_{p}^{\ast 2})^{5} 
+for j ≠ i j\neq i and to the product of the other 4 entries
+at the i i th component. 
+ 
+ 
+ The 2-rank of
+the class group of L L is 4 (see [ 24 ] ).
+Since condition ( 5 ) (5) of lemma  5.1 is satisfied, the groups
+ H i ​ ( G , J ​ [ 2 ] ) H^{i}(G,J[2]) are trivial for all i i and for all G G contained in
+ Gal ( L / 𝐐 ) \mathop{\rm Gal}(L/{\bf Q}) .
+Therefore the group H 1 ​ ( 𝐐 , J ​ [ 2 ] ) H^{1}({\bf Q},J[2]) is isomorphic
+to both Hom Gal ( L / 𝐐 ) ( Gal ( L ¯ / L ) , J ⁡ [ 2 ] ) \mathop{\rm Hom}_{\mathop{\rm Gal}(L/{\bf Q})}(\mathop{\rm Gal}(\overline{L}/L),J[2]) and to the kernel
+of the norm from L ∗ / L ∗ 2 L^{\ast}/L^{\ast 2} to 𝐐 ∗ / 𝐐 ∗ 2 {\bf Q}^{\ast}/{\bf Q}^{\ast 2} .
+Thus, from theorem  5.3 , the group
+ C 2 ​ ( 𝐐 , J ) C^{2}({\bf Q},J) is isomorphic to the group of unramified elements in
+the kernel of the norm from
+ L ∗ / L ∗ 2 L^{\ast}/L^{\ast 2} to 𝐐 ∗ / 𝐐 ∗ 2 {\bf Q}^{\ast}/{\bf Q}^{\ast 2} .
+Since 𝐐 {\bf Q} has a trivial class group, we know C 2 ​ ( 𝐐 , J ) C^{2}({\bf Q},J) 
+is isomorphic to
+exactly one
+copy of the dual of Cl ⁡ ( L ) / Cl ​ ( L ) 2 {\rm Cl}(L)/{\rm Cl}(L)^{2} .
+Therefore C 2 ​ ( 𝐐 , J ) C^{2}({\bf Q},J) has rank 4.
+The roots of f f are all real, one is in the interval ( − 27 , − 28 ) (-27,-28) ,
+two are in ( − 1 , 0 ) (-1,0) ,
+one in ( 5 , 6 ) (5,6) and one in ( 6 , 7 ) (6,7) .
+Since there are 3 negative roots and 2 positive roots and they are units,
+the narrow and
+wide class numbers of L L are the same. 
+ 
+ 
+ The points ( − 17 , ± 1223 ) (-17,\pm 1223) , ( − 9 , ± 557 ) (-9,\pm 557) , ( − 6 , ± 317 ) (-6,\pm 317) , ( − 2 , ± 73 ) (-2,\pm 73) ,
+ ( 0 , ± 1 ) (0,\pm 1) and ( 4 , ± 37 ) (4,\pm 37) are all in
+ C ⁡ ( 𝐐 ) C({\bf Q}) .
+In this example, the notation ( n ) (n) will refer to
+the divisor ( n , f ⁡ ( n ) ) − ∞ (n,\sqrt{f(n)})-\infty and its image in
+ J ⁡ ( N ) / 2 ​ J ​ ( N ) J(N)/2J(N) over the appropriate field N N .
+Let us compute the local groups for the four interesting primes.
+We know from the proof of proposition  5.4 that the size of
+ J ⁡ ( 𝐑 ) / 2 ​ J ​ ( 𝐑 ) J({\bf R})/2J({\bf R}) 
+is the same as # ​ J ​ ( 𝐑 ) ​ [ 2 ] / 2 2 \#J({\bf R})[2]/2^{2} which is 4.
+If we map ( − 2 ) (-2) into ( L ∞ ∗ / L ∞ ∗ 2 ) 5 (L_{\infty}^{\ast}/L_{\infty}^{\ast 2})^{5} ,
+which is isomorphic to
+ ( 𝐑 ∗ / 𝐑 ∗ 2 ) 5 ({\bf R}^{\ast}/{\bf R}^{\ast 2})^{5} ,
+we get ( 1 , − 1 , − 1 , − 1 , − 1 ) (1,-1,-1,-1,-1) and if we map
+ ( 0 ) (0) we get ( 1 , 1 , 1 , − 1 , − 1 ) (1,1,1,-1,-1) . So ( − 2 ) (-2) and ( 0 ) (0) generate
+ J ⁡ ( 𝐑 ) / 2 ​ J ​ ( 𝐑 ) J({\bf R})/2J({\bf R}) .
+Now the prime 2 is inert in L L and so J ​ ( 𝐐 2 ) ​ [ 2 ] J({\bf Q}_{2})[2] is trivial.
+Thus the group C 2 ​ ( 𝐐 2 , J ) C^{2}({\bf Q}_{2},J) is trivial and
+from proposition  3.9 , the group
+ S 2 ​ ( 𝐐 2 , J ) S^{2}({\bf Q}_{2},J) 
+has rank 2. The prime 941 ramifies totally in L L and so
+ J ​ ( 𝐐 941 ) ​ [ 2 ] J({\bf Q}_{941})[2] is trivial
+as are the groups S 2 ​ ( 𝐐 941 , J ) S^{2}({\bf Q}_{941},J) and C 2 ​ ( 𝐐 941 , J ) C^{2}({\bf Q}_{941},J) 
+(and so this prime can be ignored). 
+ 
+ 
+ We have 
+ 
+
+ 
+ 
+ Y 2 = f = ( X − α 1 ) ​ … ​ ( X − α 5 ) ≡ ( X − 5 ) ​ ( X − 6 ) ​ ( X − 37 ) ​ ( X − 159 ) 2 ​ ( mod ​  191 ) . Y^{2}=f=(X-\alpha_{1})\ldots(X-\alpha_{5})\equiv(X-5)(X-6)(X-37)(X-159)^{2}({\rm mod}\;191). 
+ 
+ 
+ So the prime 191 splits in L L and so C 2 ​ ( 𝐐 191 , J ) C^{2}({\bf Q}_{191},J) and
+ S 2 ​ ( 𝐐 191 , J ) S^{2}({\bf Q}_{191},J) each have rank 4.
+In the following table we present a list of some rational points of
+ J ⁡ ( 𝐐 191 ) J({\bf Q}_{191}) and their images in
+ L 191 ∗ / L 191 ∗ 2 L_{191}^{\ast}/L_{191}^{\ast 2} 
+where π \pi is a prime element and − 1 -1 is a quadratic non-residue modulo
+191.
+Along the top is written x − α i x-\alpha_{i} 
+to remind us how to compute the i i th component. 
+ 
+ 
+ 
+
+ 
+ 
+ x − 5 x − 6 x − 37 x − α 4 x − α 5 ( α 1 ) 1 − 1 − 1 − 1 − 1 ( α 2 ) 1 1 1 − 1 − 1 ( α 3 ) 1 − 1 − 1 1 1 ( α 4 ) 1 1 − 1 π − π ( α 5 ) 1 1 − 1 π − π ( − 17 ) 1 − 1 − 1 1 1 ( − 9 ) 1 − 1 − 1 1 1 ( − 6 ) 1 − 1 − 1 1 1 ( − 2 ) 1 − 1 − 1 1 1 ( 0 ) − 1 − 1 1 1 1 ( 4 ) − 1 − 1 1 1 1 \begin{array}[]{rrrrrrr}&&x-5&x-6&x-37&x-\alpha_{4}&x-\alpha_{5}\\
+&(\alpha_{1})&1&-1&-1&-1&-1\\
+&(\alpha_{2})&1&1&1&-1&-1\\
+&(\alpha_{3})&1&-1&-1&1&1\\
+&(\alpha_{4})&1&1&-1&\pi&-\pi\\
+&(\alpha_{5})&1&1&-1&\pi&-\pi\\
+&(-17)&1&-1&-1&1&1\\
+&(-9)&1&-1&-1&1&1\\
+&(-6)&1&-1&-1&1&1\\
+&(-2)&1&-1&-1&1&1\\
+&(0)&-1&-1&1&1&1\\
+&(4)&-1&-1&1&1&1\end{array} 
+ 
+ 
+ 
+ 
+ We see that ( α 1 ) , ( α 4 ) , ( − 2 ) (\alpha_{1}),(\alpha_{4}),(-2) and ( 0 ) (0) form a basis for
+ J ⁡ ( 𝐐 191 ) / 2 ​ J ​ ( 𝐐 191 ) J({\bf Q}_{191})/2J({\bf Q}_{191}) and that I 2 ​ ( 𝐐 191 , J ) I^{2}({\bf Q}_{191},J) has rank 3.
+So our first estimates from theorem  4.1 
+show that C 2 ​ ( 𝐐 , J ) / I 2 ​ ( 𝐐 , J ) C^{2}({\bf Q},J)/I^{2}({\bf Q},J) has rank at most 1, from the prime 191,
+and S 2 ​ ( 𝐐 , J ) / I 2 ​ ( 𝐐 , J ) S^{2}({\bf Q},J)/I^{2}({\bf Q},J) 
+has rank at most 5, which is
+2 from the infinite prime, 2 from the prime 2 and 1 from
+the prime 191. Using the fact that the
+narrow and wide class numbers are the same, we see that we cannot
+have a quadratic extension of L L which is ramified only at ∞ \infty 
+therefore S 2 ​ ( 𝐐 , J ) / I 2 ​ ( 𝐐 , J ) S^{2}({\bf Q},J)/I^{2}({\bf Q},J) 
+has rank at most 3. Since C 2 ​ ( 𝐐 , J ) C^{2}({\bf Q},J) 
+has rank 4, we see from theorem  4.1 
+that the rank of S 2 ​ ( 𝐐 , J ) S^{2}({\bf Q},J) is between 3 and 7. 
+ 
+ 
+ At this point we will show that ( − 17 ) , ( − 9 ) , ( − 6 ) , ( − 2 ) , ( 0 ) (-17),(-9),(-6),(-2),(0) and ( 4 ) (4) 
+are all independent points of infinite order in J ⁡ ( 𝐐 ) J({\bf Q}) .
+The prime 37 splits in L L and we have 
+ 
+
+ 
+ 
+ Y 2 = f ≡ ( X − 4 ) ​ ( X − 8 ) ​ ( X − 12 ) ​ ( X − 16 ) ​ ( X − 18 ) ​ ( mod ​  37 ) . Y^{2}=f\equiv(X-4)(X-8)(X-12)(X-16)(X-18)\;({\rm mod}\;37). 
+ 
+ 
+ The following shows the images of the given rational points in
+ L 37 ∗ / L 37 ∗ 2 L_{37}^{\ast}/L_{37}^{\ast 2} ; where 2 is a quadratic non-residue of 37. 
+ 
+
+ 
+ 
+ x − 4 x − 8 x − 12 x − 16 x − 18 ( − 17 ) 1 1 2 1 2 ( − 9 ) 2 2 1 1 1 ( − 6 ) 1 2 2 2 2 ( 0 ) 1 2 1 1 2 ( − 2 ) 2 1 1 1 2 ( 4 ) 1 1 2 1 2 \begin{array}[]{rrccccc}&&x-4&x-8&x-12&x-16&x-18\\
+&(-17)&1&1&2&1&2\\
+&(-9)&2&2&1&1&1\\
+&(-6)&1&2&2&2&2\\
+&(0)&1&2&1&1&2\\
+&(-2)&2&1&1&1&2\\
+&(4)&1&1&2&1&2\end{array} 
+ 
+ 
+ Since none of the images of these points is trivial, none of them is a
+torsion point.
+Notice that ( − 17 ) , ( − 9 ) , ( − 6 ) , ( 0 ) (-17),(-9),(-6),(0) are all independent, and so are
+independent points of J ⁡ ( 𝐐 ) J({\bf Q}) of infinite order.
+We have the relations ( − 2 ) = ( − 9 ) + ( − 6 ) (-2)=(-9)+(-6) and ( 4 ) = ( − 17 ) (4)=(-17) in J ⁡ ( 𝐐 37 ) / 2 ​ J ​ ( 𝐐 37 ) J({\bf Q}_{37})/2J({\bf Q}_{37}) . 
+ 
+ 
+ The prime 73 also splits in L L and we have 
+ 
+
+ 
+ 
+ Y 2 = f ≡ ( X + 26 ) ​ ( X + 19 ) ​ ( X + 2 ) ​ ( X − 13 ) ​ ( X − 18 ) ​ ( mod ​  73 ) . Y^{2}=f\equiv(X+26)(X+19)(X+2)(X-13)(X-18)\;({\rm mod}\;73). 
+ 
+ 
+ The following shows the images of the given rational points in
+ L 73 ∗ / L 73 ∗ 2 L_{73}^{\ast}/L_{73}^{\ast 2} ; where 5 is a quadratic non-residue of 73. 
+ 
+
+ 
+ 
+ x + 26 x + 19 x + 2 x − 13 x − 18 ( − 17 ) 1 1 5 5 1 ( − 9 ) 5 5 5 5 1 ( − 6 ) 5 5 1 1 1 ( 0 ) 5 1 1 5 1 ( − 2 ) 1 5 5 5 5 ( 4 ) 5 1 1 1 5 \begin{array}[]{rrccccc}&&x+26&x+19&x+2&x-13&x-18\\
+&(-17)&1&1&5&5&1\\
+&(-9)&5&5&5&5&1\\
+&(-6)&5&5&1&1&1\\
+&(0)&5&1&1&5&1\\
+&(-2)&1&5&5&5&5\\
+&(4)&5&1&1&1&5\end{array} 
+ 
+ 
+ We see that ( − 2 ) (-2) is independent of ( − 17 ) , ( − 9 ) , ( − 6 ) , ( 0 ) (-17),(-9),(-6),(0) .
+Now if there is a dependence relation of ( 4 ) (4) on the others in
+ J ⁡ ( 𝐐 ) / 2 ​ J ​ ( 𝐐 ) J({\bf Q})/2J({\bf Q}) then the same relation holds in any
+ J ⁡ ( 𝐐 p ) / 2 ​ J ​ ( 𝐐 p ) J({\bf Q}_{p})/2J({\bf Q}_{p}) . Over 𝐐 37 {\bf Q}_{37} the only relations
+involving ( 4 ) (4) are ( 4 ) = ( − 17 ) (4)=(-17) and ( 4 ) = ( − 17 ) + ( − 2 ) + ( − 9 ) + ( − 6 ) (4)=(-17)+(-2)+(-9)+(-6) .
+Over 𝐐 73 {\bf Q}_{73} the only relations involving ( 4 ) (4) are
+ ( 4 ) = ( − 9 ) + ( − 2 ) (4)=(-9)+(-2) and ( 4 ) = ( − 17 ) + ( − 6 ) + ( − 2 ) (4)=(-17)+(-6)+(-2) . Since there is no intersection
+in relations locally, there is no relation globally. So the 6 points
+are independent and J ⁡ ( 𝐐 ) J({\bf Q}) has rank at least 6. If we could
+show that C 2 ​ ( 𝐐 , J ) / I 2 ​ ( 𝐐 , J ) C^{2}({\bf Q},J)/I^{2}({\bf Q},J) had rank 1, then we would
+know that J ⁡ ( 𝐐 ) J({\bf Q}) has rank exactly 6, but this is not the case.
+In fact C 2 ​ ( 𝐐 , J ) = I 2 ​ ( 𝐐 , J ) C^{2}({\bf Q},J)=I^{2}({\bf Q},J) .
+It is a straightforward computation to show that the images of the
+four independent points ( − 2 ) + ( − 6 ) , ( − 2 ) + ( − 9 ) , ( − 2 ) + ( − 17 ) , ( 0 ) + ( 4 ) (-2)+(-6),(-2)+(-9),(-2)+(-17),(0)+(4) are
+unramified at all primes. So
+ C 2 ​ ( 𝐐 , J ) C^{2}({\bf Q},J) is contained
+in S 2 ​ ( 𝐐 , J ) S^{2}({\bf Q},J) which has rank 6 or 7, as does the Mordell-Weil
+group of J J over 𝐐 {\bf Q} . 
+ 
+ 
+ Example III: C 2 ​ ( K , A ) C^{2}(K,A) is not always contained in S 2 ​ ( K , A ) S^{2}(K,A) 
+ 
+ 
+ In the examples that have been worked out in the literature like the
+ones above, the group of unramified homomorphisms is always contained
+in the Selmer group; see [ 7 , 20 , 30 ] and [ 27 ] ,
+p. 321, 10.9(e). This is not always the case, however. Let L L be a
+cyclic cubic extension of 𝐐 {\bf Q} with class number 4; such fields
+exist, like the one with conductor 163. Now C 2 ​ ( 𝐐 , E ) C^{2}({\bf Q},E) is
+ Hom Gal ( L / 𝐐 ) ( Gal ( H ⁡ ( L ) / L ) , E ⁡ [ 2 ] ) \mathop{\rm Hom}_{\mathop{\rm Gal}(L/{\bf Q})}(\mathop{\rm Gal}(H(L)/L),E[2]) where H ⁡ ( L ) H(L) is the
+Hilbert class field of L L . Since H 2 ​ ( Gal ( L / 𝐐 ) , E ⁡ [ 2 ] ) = 0 H^{2}(\mathop{\rm Gal}(L/{\bf Q}),E[2])=0 , there
+is only one possible Galois group Gal ( H ⁡ ( L ) / 𝐐 ) \mathop{\rm Gal}(H(L)/{\bf Q}) . Since A 4 A_{4} 
+contains V 4 V_{4} as a subgroup and the quotient acts on V 4 V_{4} as
+ Gal ( L / 𝐐 ) \mathop{\rm Gal}(L/{\bf Q}) acts on E ⁡ [ 2 ] E[2] , we know that A 4 A_{4} must be that group.
+Let 𝔯 {r} be a prime of H ⁡ ( L ) H(L) whose restriction to 𝐐 {\bf Q} is p p ,
+an odd prime, and assume that 𝔯 {r} is an unramified extension of p p 
+with a decomposition group of order two. By Tchebotarov’s density
+theorem, there are infinitely many such primes. Choose a polynomial
+ f ∈ 𝐙 ⁡ [ X ] f\in{\bf Z}[X] whose roots generate L L and assume p p does not
+divide the discriminant of f f . Let the following be the
+factorization of f f : 
+ 
+
+ 
+ 
+ f = ( X − α 1 ) ​ ( X − α 2 ) ​ ( X − α 3 ) f=(X-\alpha_{1})(X-\alpha_{2})(X-\alpha_{3}) 
+ 
+ 
+ and define g g in the following way: 
+ 
+
+ 
+ 
+ g = ( X − p ​ α 1 ) ​ ( X − p ​ α 2 ) ​ ( X − p ​ α 3 ) . g=(X-p\alpha_{1})(X-p\alpha_{2})(X-p\alpha_{3}). 
+ 
+ 
+ Let E E be the elliptic curve defined by the equation
+ Y 2 = g Y^{2}=g . The points T i = ( p ​ α i , 0 ) T_{i}=(p\alpha_{i},0) are the non-trivial 2-torsion
+points.
+There are four Gal ( L / 𝐐 ) \mathop{\rm Gal}(L/{\bf Q}) -invariant homomorphisms from Gal ( H ⁡ ( L ) / L ) \mathop{\rm Gal}(H(L)/L) 
+to
+ E ⁡ [ 2 ] E[2] ; these are the four elements of C 2 ​ ( 𝐐 , E ) C^{2}({\bf Q},E) .
+They restrict onto the four unramified homomorphisms in
+ Hom ( Gal ( 𝐐 ¯ 𝐩 / 𝐐 𝐩 ) , 𝐄 ⁡ [ 𝟐 ] ) \mathop{\rm Hom}(\mathop{\rm Gal}(\overline{\bf Q}_{p}/{\bf Q}_{p}),E[2]) .
+The 2-torsion points are representatives for
+ E ⁡ ( 𝐐 p ) / 2 ​ E ​ ( 𝐐 p ) E({\bf Q}_{p})/2E({\bf Q}_{p}) . These points are mapped
+to the homomorphisms that send an element ψ ∈ Gal ( 𝐐 ¯ 𝐩 / 𝐐 𝐩 ) \psi\in\mathop{\rm Gal}(\overline{\bf Q}_{p}/{\bf Q}_{p}) to ψ ​ 1 2 ​ T i − 1 2 ​ T i \psi\frac{1}{2}T_{i}-\frac{1}{2}T_{i} 
+where 1 2 ​ T i \frac{1}{2}T_{i} is a 4-torsion point. The coordinates of the
+4-torsion points lying over the point ( p ​ α 1 , 0 ) (p\alpha_{1},0) are 
+ 
+
+ 
+ 
+ ( p ​ α 1 ± p ​ ( α 1 − α 2 ) ​ ( α 1 − α 3 ) , ± p ​ ( α 1 − α 2 ) ​ ( α 1 − α 3 ) ​ ( p ⁡ ( α 1 − α 2 ) ± p ⁡ ( α 1 − α 3 ) ) CLOSE (p\alpha_{1}\pm p\sqrt{(\alpha_{1}-\alpha_{2})(\alpha_{1}-\alpha_{3})},\pm p\sqrt{(\alpha_{1}-\alpha_{2})(\alpha_{1}-\alpha_{3})}(\sqrt{p(\alpha_{1}-\alpha_{2})}\pm\sqrt{p(\alpha_{1}-\alpha_{3})}) 
+ 
+ 
+ where the first and third ± \pm must agree. From the Y Y -coordinates, it
+is clear that the 4-torsion
+points are defined over a ramified extension of 𝐐 p {\bf Q}_{p} . By symmetry,
+all three non-trivial 2-torsion points will map to ramified homomorphisms.
+So the sizes of S 2 ​ ( 𝐐 p , E ) S^{2}({\bf Q}_{p},E) and C 2 ​ ( 𝐐 p , E ) C^{2}({\bf Q}_{p},E) are each 4
+and they have trivial intersection.
+One could also show this by noticing that E E has type I 0 ∗ I_{0}^{\ast} 
+reduction over 𝐐 p {\bf Q}_{p} with E ⁡ ( 𝐐 p ) / 2 ​ E ​ ( 𝐐 p ) ≅ 𝐙 / 2 ​ 𝐙 × 𝐙 / 2 ​ 𝐙 E({\bf Q}_{p})/2E({\bf Q}_{p})\cong{\bf Z}/2{\bf Z}\times{\bf Z}/2{\bf Z} and using theorem  3.7 .
+Since
+the group C 2 ​ ( 𝐐 , E ) C^{2}({\bf Q},E) maps onto the group C 2 ​ ( 𝐐 p , E ) C^{2}({\bf Q}_{p},E) ,
+which has trivial intersection with
+the group S 2 ​ ( 𝐐 p , E ) S^{2}({\bf Q}_{p},E) ,
+the group C 2 ​ ( 𝐐 , E ) C^{2}({\bf Q},E) cannot
+be contained in the 2-Selmer group. 
+ 
+ 
+ 
+ 
+ References 
+
+ 
+ 
+ [1] 
+ 
+ M. Artin , Néron models, in: G. Cornell, J.H. Silverman (eds.),
+Arithmetic geometry, Springer-Verlag, New York, 1986, 213–230.
+
+ 
+ 
+ [2] 
+ 
+ M.F. Atiyah, C.T.C. Wall , Cohomology of groups, in: J.W.S. Cassels,
+A. Fröhlich (eds), Algebraic number theory, Academic Press, London,
+1967, 94–115.
+
+ 
+ 
+ [3] 
+ 
+ B.J. Birch, H.P.F. Swinnerton-Dyer , Notes on elliptic curves I,
+J. Reine Angew. Math. 212 1963, 7–25.
+
+ 
+ 
+ [4] 
+ 
+ A. Brumer, K. Kramer , The rank of elliptic curves, Duke Math.
+J. 44 1977, 715–743.
+
+ 
+ 
+ [5] 
+ 
+ H. Cohn , A
+device for generating fields of even class number, Proc. Amer.
+Math. Soc. 7 1956, 595–598.
+
+ 
+ 
+ [6] 
+ 
+ G. Cornell, J. Silverman (eds), Arithmetic geometry, Springer-Verlag,
+New York, 1986.
+
+ 
+ 
+ [7] 
+ 
+ H. Eisenbeis, G. Frey, B. Ommerborn , Computation of the 2-rank
+of pure cubic fields, Math. Comp. 32 1978, 559–569.
+
+ 
+ 
+ [8] 
+ 
+ E.V. Flynn , Descent via isogeny in dimension 2, preprint.
+
+ 
+ 
+ [9] 
+ 
+ D. Gordon, D. Grant , Computing the Mordell-Weil rank of Jacobians of
+curves of genus two, to appear in Trans. AMS.
+
+ 
+ 
+ [10] 
+ 
+ H. Koch , Galoissche Theorie der p-Erweiterungen, VEB Deutscher
+Verlag der Wissenschaften, Berlin, 1970.
+
+ 
+ 
+ [11] 
+ 
+ K. Kodaira , On compact analytic surfaces II, Ann. of Math. 77 
+1963, 563–626.
+
+ 
+ 
+ [12] 
+ 
+ S. Lang , Abelian varieties, Interscience, New York, 1959.
+
+ 
+ 
+ [13] 
+ 
+ A. Mattuck ,
+Abelian varieties over p-adic ground fields,
+Ann. of Math. 62 1955, 92–119.
+
+ 
+ 
+ [14] 
+ 
+ W.G. McCallum ,
+The arithmetic of Fermat curves, Math. Ann. 294 
+1992, 503–511.
+
+ 
+ 
+ [15] 
+ 
+ J.F. Mestre , Courbes elliptiques et groupes de classes d’idéaux
+de certains corps quadratiques,
+J. Reine Angew. Math.
+ 343 1983, 23–35.
+
+ 
+ 
+ [16] 
+ 
+ J.F. Mestre , Formules explicites et minorations de conducteurs,
+Compositio Math. 58 1986, 209–232.
+
+ 
+ 
+ [17] 
+ 
+ J.S. Milne , Arithmetic duality theorems, Academic Press, Inc.,
+Orlando, Florida, 1986.
+
+ 
+ 
+ [18] 
+ 
+ D. Mumford , Abelian varieties, Oxford University Press, Oxford, 1970.
+
+ 
+ 
+ [19] 
+ 
+ A. Néron , Modèles minimaux des variétés abéliennes
+sur les corps locaux et globaux, Publ. Math. Inst. Hautes Études Sci.
+ 21 1964, 361–482.
+
+ 
+ 
+ [20] 
+ 
+ J. Quer , Corps quadratiques de 3-rang 6 et courbes elliptiques de rang
+12, C. R. Acad. Sci. Paris Sér. I Math. 305 1987, 215–218.
+
+ 
+ 
+ [21] 
+ 
+ M. Rosen , Abelian Varieties over C ,
+in: G. Cornell, J.H. Silverman (eds.),
+Arithmetic geometry, Springer-Verlag, New York, 1986, 9–27.
+
+ 
+ 
+ [22] 
+ 
+ P. Satgé , Groupes de Selmer et corps cubiques, J. Number
+Theory 23 1986, 294–317.
+
+ 
+ 
+ [23] 
+ 
+ E. Schaefer , 2-descent on the Jacobians of hyperelliptic curves,
+to appear in J. Number Theory.
+
+ 
+ 
+ [24] 
+ 
+ R. Schoof, L. Washington , Quintic polynomials and real cyclotomic
+fields, Math. Comp. 50 1988, 543–556.
+
+ 
+ 
+ [25] 
+ 
+ J.P.Serre , Local Fields, Springer-Verlag, New York, 1979.
+
+ 
+ 
+ [26] 
+ 
+ D. Shanks , The simplest cubic fields, Math. Comp. 28 1974,
+1137–1152.
+
+ 
+ 
+ [27] 
+ 
+ J.H. Silverman , The arithmetic of elliptic curves, Springer-Verlag,
+New York, 1986.
+
+ 
+ 
+ [28] 
+ 
+ J. Tate , Algorithm for determining the type of a singular fiber in
+an elliptic pencil, in:
+Modular functions of one variable IV, Lecture Notes in Math.
+ 476 , Springer-Verlag, Berlin, 1975, 33–52.
+
+ 
+ 
+ [29] 
+ 
+ J. Vélu , Isogénies entre courbes elliptiques, C. R. Acad. Sci.
+Paris Sér. A 273 1971, 238–241.
+
+ 
+ 
+ [30] 
+ 
+ L.C. Washington , Class numbers of the simplest cubic fields, Math.
+Comp. 48 1987, 371–384.
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Edward F. Schaefer 
+ Santa Clara University 
+ Department of Mathematics 
+ Santa Clara, CA 95053 
+ U.S.A. 
+ eschaefer@scuacc.scu.edu 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ 
+ 
+ L
+ A 
+ T
+ E 
+ 
+ xml 
+ 
+ .
+ 
+ 
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ 
+ Click the "Report Issue" ( 
+ 
+ ) button, located in the page header. 
+ 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ 
+ 
+ 
+ 
+ 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ 
+ 
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

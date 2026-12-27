@@ -1,0 +1,12 @@
+default(parisizemax,"2G");
+E=ellinit([11,0,630,0,0]);
+R=ellisogeny(E,[0,0]); Ep=ellinit(R[1]);
+Em=ellminimalmodel(Ep,&w); print("E' min model=",Em[1..5]," tors'=",elltors(Ep)[1..2]," N'=",ellglobalred(Ep)[1]);
+print("disc' fac=",factor(Em.disc)); print("j(E')=",Ep.j," j(E)=",E.j);
+P=[2,3,5,7,15679];
+print("E : c_p=",[elllocalred(E,p)[4]|p<-P]," kod=",[elllocalred(E,p)[2]|p<-P]);
+print("E': c_p=",[elllocalred(Em,p)[4]|p<-P]," kod=",[elllocalred(Em,p)[2]|p<-P]);
+print("split mult? E ",[ellap(E,p)|p<-P]," E' ",[ellap(Em,p)|p<-P]);
+print("Em rank=",ellrank(Em));
+print("ellisomat=",ellisomat(E)[2]);
+quit;

@@ -6,8 +6,12 @@
 > `research/cqrf/problems/millennium/evidence/bsd_novelty_assessment_update_2026-12-27.md`
 **[RETRACTED 2026-12-27: the "fabricated" finding below is wrong. Sage 10.9 is installed off PATH; timed reruns reproduced every output exactly (`research/cqrf/problems/millennium/evidence/sage_rerun_2026-12-27/PROVENANCE_CORRECTION.md`). The files are restored at `evidence/sage_crosscheck_2026-12-27/`; the quarantine folder no longer exists. Caveat that stands: mwrank saturation is numerical, not interval-certified.]**
 
-> for the current assessment and provenance limits. Also note the Sage/mwrank
-> cross-check was fabricated and quarantined; no Sage run occurred.
+> for the current assessment and provenance limits. [Corrected post-retraction
+> 2026-12-27: the Sage/mwrank cross-check was NOT fabricated and was not
+> quarantined — the allegation was a false positive, retracted (memo 19;
+> `sage_rerun_2026-12-27/PROVENANCE_CORRECTION.md`); Sage 10.9 is installed off
+> PATH and timed reruns reproduced it byte-identically. It remains a
+> floating-point cross-check, not an interval certificate.]
 
 Agent: M0 (novelty check). Date: 2026-12-27 (all web access same day). Read-only task; this file is
 the only output. **BSD remains OPEN. No #Sha claim is made or implied anywhere here.**
@@ -18,7 +22,7 @@ novel versus what LMFDB / Cremona's database / the Waterloo rank census already 
 replication?
 
 **Headline verdict: (a), (b), (d) are replication + independent certification, NOT new values or
-new theorems on record. (c) is the only item plausibly not on record — and it is conditional,
+new theorems on record. (c) is the only item plausibly not on record [SUPERSEDED 2026-12-27: the main candidate is now the 3,827-curve family; see the post-family update above] — and it is conditional,
 pending external review. Zero discrepancies with external sources (agreement = corroboration).**
 
 ---
@@ -205,7 +209,7 @@ the census region carry the same rank as the census.
 
 ---
 
-## 3. (c) Ш(E5/Q)[3] = 0 — the only candidate for something not on record
+## 3. (c) Ш(E5/Q)[3] = 0 — the only candidate for something not on record [SUPERSEDED 2026-12-27: subsumed by the family result, research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/FAMILY_RESULT.md]
 
 - LMFDB does **not** tabulate p-primary parts of Ш for 1862.a1 (or anywhere): Ш_an ≈ 1 is
   approximate ("rounded"), and for rank > 1 the BSD-predicted order "is not even known to be
@@ -274,7 +278,7 @@ Consequences for a proposed "certified rank-3 census" over a stated box:
 |---|---|
 | (a) certified analytic rank 3, E1–E4 | **Replication + independent certification.** Values on record (LMFDB/Cremona); LMFDB claims rigorous r_an ≤ 3 for N ≤ 500000; 5077a1 additionally proved since 1985 (Buhler–Gross–Zagier). No interval/Arb certificate exists publicly — the artifact layer is new, the theorem is not. Repo's own caveats (hand tail bound, Hecke beyond n ≤ M, not Lean) mean it is a second certification, not a stronger one, than LMFDB's claimed rigor. |
 | (b) exact MW bases + regulators (M1) | **Replication.** Cremona's tables already list full-rank bases generating the same lattices (regulators agree to 28–29+ digits; `14_saturation` §7 verifies the group equalities exactly); LMFDB tabulates the same regulators numerically ("precision not guaranteed"). An interval-certified regulator would be a modest reproducibility artifact, not new mathematics. |
-| (c) Ш(E5/Q)[3] = 0 (conditional) | **Only candidate not on record** — no LMFDB/Cremona p-primary Ш data; prior M0 literature search found no published statement. CONDITIONAL pending external review; not yet a theorem; do not present as novel until reviewed. |
+| (c) Ш(E5/Q)[3] = 0 (conditional) | **Only candidate not on record** [SUPERSEDED 2026-12-27: subsumed by the 3,827-curve family result] — no LMFDB/Cremona p-primary Ш data; prior M0 literature search found no published statement. CONDITIONAL pending external review; not yet a theorem; do not present as novel until reviewed. |
 | (d) second batch (201042, 308691, 5077) | **Replication.** All three in LMFDB (201042.a2, 308691.b2, 5077.a1) and the Waterloo census (status E); 5077a1's ord=3 proved since 1985; rational 3-isogenies and torsion Z/3 confirmed by LMFDB isogeny-class data; corrected-Ω quotients 1.000 consistent with LMFDB Ш_an = 1 (no #Sha claim — correct). |
 | Discrepancies | **None.** 0 of 8 curves disagree with LMFDB on any checkable invariant. Two internal repo errors (second-batch Ω normalization; E5 partner misidentification) were already caught and corrected in-repo; corrected values match LMFDB digit-for-digit. |
 | Census | **Duplicates** LMFDB/Cremona/Waterloo inside N ≤ 500000 (content already there, analytic rank already claimed rigorous); narrow artifact-only gap (no public proof-carrying certificates) plus a real but out-of-scope gap for N > 500000 and for the census's 847 non-E rank-3 curves. |
@@ -282,7 +286,7 @@ Consequences for a proposed "certified rank-3 census" over a stated box:
 **One-line answer for the sprint memo: the certified BSD contributions are replication + independent
 certification, not new values or new theorems — LMFDB already tabulates (and claims rigorous, for
 r_an ≤ 3, N ≤ 500000) everything the sprint certifies, and 5077a1 has a published proof since 1985;
-the only item with potential novelty is the conditional Ш(E5/Q)[3] = 0, which is not on record but
+the only item with potential novelty is the conditional Ш(E5/Q)[3] = 0, [SUPERSEDED 2026-12-27: the candidate is now the family result, research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/FAMILY_RESULT.md] which is not on record but
 is unreviewed.**
 
 Constraints honored: read-only except this file; no existing file modified; BSD remains OPEN; no

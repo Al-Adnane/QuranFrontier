@@ -1,0 +1,546 @@
+{
+  "task": "T-002",
+  "title": "Independent audit of the 3,827-row sha3 family result (sha3_family_2026-12-27)",
+  "audited_at_utc": "2026-12-27T07:36:53+00:00",
+  "auditor": "scoped worker (OpenCode), read-only recomputation with Python 3 stdlib",
+  "repository_root": "/Users/mac/Desktop/QuranFrontier",
+  "method": "All checks recomputed from the stored evidence files with Python 3 (json/hashlib/fractions). No PARI/GP or Sage computations were re-run; rank and p3 checks audit the stored outputs and their internal consistency, not fresh descents. No evidence file was modified.",
+  "python_version": "3.15.2",
+  "checks": {
+    "1_label_sets_and_rank_distribution": {
+      "family_list_rows": 3827,
+      "results_rows": 3827,
+      "unique_labels_family_list": 3827,
+      "unique_labels_results": 3827,
+      "tsv_parse_problems": [],
+      "jsonl_parse_problems": [],
+      "missing_in_results": [],
+      "n_missing": 0,
+      "extra_in_results": [],
+      "n_extra": 0,
+      "rank_distribution_results": {
+        "2": 3811,
+        "3": 16
+      },
+      "rank_distribution_family_list": {
+        "2": 3811,
+        "3": 16
+      },
+      "rank_mismatch_tsv_vs_results": [],
+      "n_rank_mismatch": 0,
+      "status": "PASS"
+    },
+    "2_excess_recomputation": {
+      "rows_checked": 3827,
+      "formula": "excess = dim_sel_phi + dim_sel_phihat - (rank + 1)",
+      "n_stored_vs_recomputed_mismatch": 0,
+      "stored_vs_recomputed_mismatch_examples": [],
+      "n_nonzero_excess": 0,
+      "nonzero_excess_examples": [],
+      "excess_distribution": {
+        "0": 3827
+      },
+      "rows_with_error_field": [],
+      "selmer_splits_by_rank": {
+        "2": {
+          "(0, 3)": 981,
+          "(1, 2)": 1980,
+          "(2, 1)": 817,
+          "(3, 0)": 33
+        },
+        "3": {
+          "(2, 2)": 12,
+          "(3, 1)": 4
+        }
+      },
+      "status": "PASS"
+    },
+    "3_parity_and_local_spans": {
+      "rows_checked": 3827,
+      "local_prime_entries_checked": 17692,
+      "parity_rule": "parity_ok == (root_number == (-1)^(local_cassels_exp mod 2))  [as in tooling/sha3_family_run.py]",
+      "rank_parity_rule": "rank_parity_ok == (root_number == (-1)^(rank mod 2))",
+      "n_parity_flag_mismatch": 0,
+      "parity_flag_mismatch_examples": [],
+      "n_parity_violations": 0,
+      "parity_violation_examples": [],
+      "n_rank_parity_flag_mismatch": 0,
+      "rank_parity_flag_mismatch_examples": [],
+      "n_rank_parity_violations": 0,
+      "rank_parity_violation_examples": [],
+      "n_spans_ok_false": 0,
+      "spans_ok_false_examples": [],
+      "n_span_size_mismatch": 0,
+      "span_size_mismatch_examples": [],
+      "status": "PASS"
+    },
+    "4_rank_check": {
+      "chunks": {
+        "chunk_0": {
+          "out_data_rows": 638,
+          "gp_curves": 638,
+          "out_ends_EXIT=0": true,
+          "err_bytes": 0
+        },
+        "chunk_1": {
+          "out_data_rows": 638,
+          "gp_curves": 638,
+          "out_ends_EXIT=0": true,
+          "err_bytes": 0
+        },
+        "chunk_2": {
+          "out_data_rows": 638,
+          "gp_curves": 638,
+          "out_ends_EXIT=0": true,
+          "err_bytes": 0
+        },
+        "chunk_3": {
+          "out_data_rows": 638,
+          "gp_curves": 638,
+          "out_ends_EXIT=0": true,
+          "err_bytes": 0
+        },
+        "chunk_4": {
+          "out_data_rows": 638,
+          "gp_curves": 638,
+          "out_ends_EXIT=0": true,
+          "err_bytes": 0
+        },
+        "chunk_5": {
+          "out_data_rows": 637,
+          "gp_curves": 637,
+          "out_ends_EXIT=0": true,
+          "err_bytes": 0
+        }
+      },
+      "out_rows_parsed": 3827,
+      "out_parse_problems": [],
+      "missing_labels": [],
+      "n_missing": 0,
+      "extra_labels": [],
+      "n_extra": 0,
+      "n_lower_ne_upper": 0,
+      "lower_ne_upper_examples": [],
+      "n_lower_lt_upper": 0,
+      "n_table_rank_mismatch": 0,
+      "table_rank_mismatch_examples": [],
+      "n_sha2_indicator_nonzero": 0,
+      "sha2_indicator_nonzero_examples": [],
+      "sha2_indicator_histogram": {
+        "0": 3827
+      },
+      "n_upper_eq_table_rank": 3827,
+      "n_lower_eq_upper_eq_table_rank": 3827,
+      "gp_curve_vs_family_list_mismatches": [],
+      "n_gp_curve_mismatch": 0,
+      "gp_vs_out_order_mismatches": [],
+      "rank_check_result_json_vs_recomputed_diff": {},
+      "note": "Audited the stored PARI ellrank outputs (chunk_*.out) against results.jsonl ranks and the curve definitions in chunk_*.gp against family_list.tsv. ellrank was NOT re-run.",
+      "status": "PASS"
+    },
+    "5_p3_comparison": {
+      "comparison_curves_field": 3827,
+      "sage_p3_labels": 3827,
+      "sage_missing_labels": [],
+      "n_sage_missing": 0,
+      "sage_extra_labels": [],
+      "n_sage_extra": 0,
+      "mismatch_arrays": {
+        "dim_mismatch": [],
+        "tamagawa_mismatch": [],
+        "scaling_term_mismatch": []
+      },
+      "mismatch_counts": {
+        "n_dim_mismatch": 0,
+        "n_tamagawa_mismatch": 0,
+        "n_scaling_mismatch": 0
+      },
+      "phi0_neron_values_in_comparison": {
+        "3": 722,
+        "1": 3105
+      },
+      "phi0_neron_split_recomputed_from_u_in_results": {
+        "1": 3105,
+        "3": 722
+      },
+      "u_rule": "phi0_neron = 3^(v3(u_Ep) - v3(u_E))  [P3_FORMULA_CHECK.md: phi'(0)_N = u_E'/u_E on Velu models]",
+      "n_u_vs_sage_phi0_mismatch": 0,
+      "u_vs_sage_phi0_mismatch_examples": [],
+      "n_tamagawa_sage_vs_results_mismatch": 0,
+      "tamagawa_mismatch_examples": [],
+      "n_pred_dim_sage_vs_results_mismatch": 0,
+      "pred_dim_mismatch_examples": [],
+      "n_pred_dim_internal_recomputation_mismatch": 0,
+      "types_histogram_recomputed_from_sage_p3_matches_comparison": true,
+      "types_histogram_diff": {},
+      "types_total_curves": 3827,
+      "status": "PASS"
+    },
+    "6_output_hashes": {
+      "sums_file": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/OUTPUT_SHA256SUMS",
+      "relative_paths_resolved_against": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium",
+      "entries": [
+        {
+          "path": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/results.jsonl",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/results.jsonl",
+          "expected": "37fa86bf678775de85813a9db2178e24e610c73e05e0d34636027de66d1e36d2",
+          "actual": "37fa86bf678775de85813a9db2178e24e610c73e05e0d34636027de66d1e36d2",
+          "status": "MATCH"
+        },
+        {
+          "path": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/run.log",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/run.log",
+          "expected": "68601d4994813bd310cd04e1add8b35705414dae4fec8ffab61e78453ab32a13",
+          "actual": "68601d4994813bd310cd04e1add8b35705414dae4fec8ffab61e78453ab32a13",
+          "status": "MATCH"
+        },
+        {
+          "path": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/summary.txt",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/summary.txt",
+          "expected": "a9e94d7d75f06455b55bd0ce57d2b4d67f6b8c4c876c1d73155cf893f01e1572",
+          "actual": "a9e94d7d75f06455b55bd0ce57d2b4d67f6b8c4c876c1d73155cf893f01e1572",
+          "status": "MATCH"
+        },
+        {
+          "path": "tooling/allbigsha_check.py",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/allbigsha_check.py",
+          "expected": "2f946ef736e6bd11c9989dd029de00a9ec09e3c6a93f6c4a95da70294cea756d",
+          "actual": "2f946ef736e6bd11c9989dd029de00a9ec09e3c6a93f6c4a95da70294cea756d",
+          "status": "MATCH"
+        },
+        {
+          "path": "evidence/sha3_family_2026-12-27/allbigsha_comparison.json",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/allbigsha_comparison.json",
+          "expected": "74a42176144658333a69f86d7f4043d6245e47dd4e5e5ba1c42f006d83372ae2",
+          "actual": "74a42176144658333a69f86d7f4043d6245e47dd4e5e5ba1c42f006d83372ae2",
+          "status": "MATCH"
+        }
+      ],
+      "n_match": 5,
+      "n_mismatch": 0,
+      "n_not_found": 0,
+      "status": "PASS"
+    }
+  },
+  "supplementary": {
+    "3_extra_recomputations_from_results_fields": {
+      "note": "Stronger recomputations using the formulas in tooling/sha3_isogeny_descent.py: dim_alpha_formula per prime from c_E/c_Ep/mu3 (and u at p=3); cassels_ratio_exp = sum_p v3(c_Ep/c_E) + v3(u_Ep) - v3(u_E); local_cassels_exp = ratio - 1; dim_sel_phi = dim_sel_phihat + cassels_ratio_exp; local keys == S; mu3_in_Qp == (p != 3 and p % 3 == 1); local3 consistent with local['3']; conclusion string; Selmer splits vs FAMILY_RESULT.md.",
+      "n_local_keys_vs_S_mismatch": 0,
+      "n_mu3_flag_mismatch": 0,
+      "n_dim_alpha_formula_recomputation_mismatch": 0,
+      "dim_alpha_formula_mismatch_examples": [],
+      "n_cassels_ratio_exp_recomputation_mismatch": 0,
+      "cassels_ratio_exp_mismatch_examples": [],
+      "n_local_cassels_exp_recomputation_mismatch": 0,
+      "n_dim_sel_phi_relation_mismatch": 0,
+      "n_local3_vs_local3_mismatch": 0,
+      "n_conclusion_string_mismatch": 0,
+      "conclusion_mismatch_examples": [],
+      "selmer_splits_claimed_in_FAMILY_RESULT": {
+        "2": {
+          "(1, 2)": 1980,
+          "(0, 3)": 981,
+          "(2, 1)": 817,
+          "(3, 0)": 33
+        },
+        "3": {
+          "(2, 2)": 12,
+          "(3, 1)": 4
+        }
+      },
+      "status": "PASS"
+    },
+    "input_sha256sums_verification": {
+      "entries": [
+        {
+          "path": "tooling/sha3_isogeny_descent.py",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/sha3_isogeny_descent.py",
+          "expected": "6d8b48e0cc42cf2b979e718b74379c74ec6ac5c179255d86cff0d739a85b43b0",
+          "actual": "6d8b48e0cc42cf2b979e718b74379c74ec6ac5c179255d86cff0d739a85b43b0",
+          "status": "MATCH"
+        },
+        {
+          "path": "tooling/sha3_family_run.py",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/tooling/sha3_family_run.py",
+          "expected": "775ba9baad3a3769da94bb35b88e71cfbba243615b5fd4245eb0b9809cc76fc6",
+          "actual": "775ba9baad3a3769da94bb35b88e71cfbba243615b5fd4245eb0b9809cc76fc6",
+          "status": "MATCH"
+        },
+        {
+          "path": "evidence/sha3_family_2026-12-27/family_list.tsv",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/family_list.tsv",
+          "expected": "541fc3875932dc1d19171834a2730f29edb4ba371ae8564bac050eedbd1633aa",
+          "actual": "541fc3875932dc1d19171834a2730f29edb4ba371ae8564bac050eedbd1633aa",
+          "status": "MATCH"
+        },
+        {
+          "path": "evidence/sha3_family_2026-12-27/family_list.gp",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/family_list.gp",
+          "expected": "8697efa0b659dc97c3797fe7614ba6bd4db2a56e5443cbe4438111b9c6b0a133",
+          "actual": "8697efa0b659dc97c3797fe7614ba6bd4db2a56e5443cbe4438111b9c6b0a133",
+          "status": "MATCH"
+        }
+      ],
+      "status": "PASS"
+    },
+    "checks_sha256sums_verification": {
+      "entries": [
+        {
+          "path": "rank_check/chunk_0.gp",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_0.gp",
+          "expected": "243cf397fa2fecdcd5e8beb52d14c1c18af05b7f011699f95c5bf4eb3427e73c",
+          "actual": "243cf397fa2fecdcd5e8beb52d14c1c18af05b7f011699f95c5bf4eb3427e73c",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_1.gp",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_1.gp",
+          "expected": "1a4273962f757dd5c6799057f502d04cdc916977c8e6551593744bd6ba5f5541",
+          "actual": "1a4273962f757dd5c6799057f502d04cdc916977c8e6551593744bd6ba5f5541",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_2.gp",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_2.gp",
+          "expected": "ce14121f0b0b063ab7fbc422e7c07c76363971527657ec5f439c8821abc25e1d",
+          "actual": "ce14121f0b0b063ab7fbc422e7c07c76363971527657ec5f439c8821abc25e1d",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_3.gp",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_3.gp",
+          "expected": "15748326e5746a6aad41f2ab7fa661712aee4ea0cc529d2f3fc9f7c6544a4422",
+          "actual": "15748326e5746a6aad41f2ab7fa661712aee4ea0cc529d2f3fc9f7c6544a4422",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_4.gp",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_4.gp",
+          "expected": "ac77ec2556031f24af95ad1726ed108e2f5f8fd8cf7722f1aa7704ca164ed08d",
+          "actual": "ac77ec2556031f24af95ad1726ed108e2f5f8fd8cf7722f1aa7704ca164ed08d",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_5.gp",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_5.gp",
+          "expected": "f4fe6f99ff1bd1b2f462cce44395cbdda70ca6802e67314aea8b5eacb9a9b733",
+          "actual": "f4fe6f99ff1bd1b2f462cce44395cbdda70ca6802e67314aea8b5eacb9a9b733",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_0.out",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_0.out",
+          "expected": "36f0f25e0096dbe096110aa5e26b5cd2c318aaa3e132cf37c65d8c58c02a8a1a",
+          "actual": "36f0f25e0096dbe096110aa5e26b5cd2c318aaa3e132cf37c65d8c58c02a8a1a",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_1.out",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_1.out",
+          "expected": "a15ed3e7ad44bc92a4a166b4ab9398929664ceb3d0a4c6d0b2cffba34463352c",
+          "actual": "a15ed3e7ad44bc92a4a166b4ab9398929664ceb3d0a4c6d0b2cffba34463352c",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_2.out",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_2.out",
+          "expected": "52fefc1e50bac7f6b29545bed41bce6cdeb2cb983ed83ae476e3566af10379e2",
+          "actual": "52fefc1e50bac7f6b29545bed41bce6cdeb2cb983ed83ae476e3566af10379e2",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_3.out",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_3.out",
+          "expected": "0346060f0cd8936bbdbf908116d10e302e113ec45633378630f53bd5ec22c625",
+          "actual": "0346060f0cd8936bbdbf908116d10e302e113ec45633378630f53bd5ec22c625",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_4.out",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_4.out",
+          "expected": "ee7875cd398c4aff17d3d0faa69e02a524df14a5307b12216bfa865eadfa5198",
+          "actual": "ee7875cd398c4aff17d3d0faa69e02a524df14a5307b12216bfa865eadfa5198",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/chunk_5.out",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/chunk_5.out",
+          "expected": "47b22320c830ff3194662156081d013663b55df9f38579e1c3f082fadc69b593",
+          "actual": "47b22320c830ff3194662156081d013663b55df9f38579e1c3f082fadc69b593",
+          "status": "MATCH"
+        },
+        {
+          "path": "rank_check/rank_check_result.json",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/rank_check/rank_check_result.json",
+          "expected": "ef472dee1d4b63bdbd405949d8d521c93f84d945b11e889f8149fd913ddaf9f9",
+          "actual": "ef472dee1d4b63bdbd405949d8d521c93f84d945b11e889f8149fd913ddaf9f9",
+          "status": "MATCH"
+        },
+        {
+          "path": "p3_check/p3_check.sage",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/p3_check/p3_check.sage",
+          "expected": "729912645898ef7308eecc4582af72bd313df7de23e65330ae12de5c6beb8e61",
+          "actual": "729912645898ef7308eecc4582af72bd313df7de23e65330ae12de5c6beb8e61",
+          "status": "MATCH"
+        },
+        {
+          "path": "p3_check/p3_check.log",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/p3_check/p3_check.log",
+          "expected": "170b103777f3bd70c23cfb806abdd4dffbbfa6046780c0b964361bbe10492dbc",
+          "actual": "170b103777f3bd70c23cfb806abdd4dffbbfa6046780c0b964361bbe10492dbc",
+          "status": "MATCH"
+        },
+        {
+          "path": "p3_check/sage_p3.json",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/p3_check/sage_p3.json",
+          "expected": "365ff56f3dd36b9a19f4c88aaf24cc1ad5ed5994b2ea9efb5451328cdf9ad458",
+          "actual": "365ff56f3dd36b9a19f4c88aaf24cc1ad5ed5994b2ea9efb5451328cdf9ad458",
+          "status": "MATCH"
+        },
+        {
+          "path": "p3_check/p3_comparison.json",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/p3_check/p3_comparison.json",
+          "expected": "1e5b28c4ecde2dda54329c8f6857fb0146bf7303312e10dea0d6f5e5b7d7ed68",
+          "actual": "1e5b28c4ecde2dda54329c8f6857fb0146bf7303312e10dea0d6f5e5b7d7ed68",
+          "status": "MATCH"
+        },
+        {
+          "path": "P3_FORMULA_CHECK.md",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/P3_FORMULA_CHECK.md",
+          "expected": "1d612087adff2fec1a8cb437d393f8572da5e2e1504434c9d4226b475ba8d9de",
+          "actual": "1d612087adff2fec1a8cb437d393f8572da5e2e1504434c9d4226b475ba8d9de",
+          "status": "MATCH"
+        },
+        {
+          "path": "FAMILY_RESULT.md",
+          "resolved": "/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/FAMILY_RESULT.md",
+          "expected": "f1ba8be1c0f13fe79e2632c93a6e7e55f9b0ea656aebec18510bbc79b9aa7c6d",
+          "actual": "b63f3f2bb33e4a3f82f43b447541f3951631beafbe2490744e76821abe997a1f",
+          "status": "MISMATCH"
+        }
+      ],
+      "status": "FAIL"
+    },
+    "checks_sha256sums_mismatch_explanation": {
+      "file": "FAMILY_RESULT.md",
+      "expected_in_CHECKS_SHA256SUMS": "f1ba8be1c0f13fe79e2632c93a6e7e55f9b0ea656aebec18510bbc79b9aa7c6d",
+      "actual_working_tree": "b63f3f2bb33e4a3f82f43b447541f3951631beafbe2490744e76821abe997a1f",
+      "git_HEAD_version_sha256": "f1ba8be1c0f13fe79e2632c93a6e7e55f9b0ea656aebec18510bbc79b9aa7c6d",
+      "git_HEAD_matches_CHECKS_SHA256SUMS": true,
+      "git_diff_stat": ".../millennium/evidence/sha3_family_2026-12-27/FAMILY_RESULT.md        | 3 +++\n 1 file changed, 3 insertions(+)",
+      "conclusion": "The CHECKS_SHA256SUMS entry for FAMILY_RESULT.md matches the committed (git HEAD) version exactly. The working tree has 3 uncommitted added lines (the 'Update (2026-12-27): positive-rank detection test' section), which postdate the checksum file. This is a stale checksum for a narrative document, not a change to any computed data. All data/check artifacts (results.jsonl, rank_check/*, p3_check/*, family_list.*, tooling scripts) match their recorded hashes. No evidence file was modified by this audit.",
+      "commands": [
+        "git show HEAD:research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/FAMILY_RESULT.md | shasum -a 256",
+        "git diff --stat -- research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/FAMILY_RESULT.md"
+      ]
+    },
+    "tsv_vs_results_field_crosscheck": {
+      "fields": [
+        "a",
+        "T",
+        "rank",
+        "root_number",
+        "torsion"
+      ],
+      "n_mismatch": 0,
+      "mismatch_examples": [],
+      "note": "root_number in results.jsonl is passed through from family_list.tsv (PARI ellrootno at list generation); this cross-check is consistency, not an independent root-number computation.",
+      "status": "PASS"
+    },
+    "selmer_splits_vs_FAMILY_RESULT_claim": {
+      "recomputed": {
+        "2": {
+          "(0, 3)": 981,
+          "(1, 2)": 1980,
+          "(2, 1)": 817,
+          "(3, 0)": 33
+        },
+        "3": {
+          "(2, 2)": 12,
+          "(3, 1)": 4
+        }
+      },
+      "matches_claim": true
+    }
+  },
+  "limitations": [
+    "Read-only audit of stored artifacts: PARI ellrank and Sage were NOT re-run. Check 4 verifies the stored chunk outputs (labels, bounds, s-values, curve definitions, EXIT=0, empty stderr) and their agreement with results.jsonl; it does not re-derive the ranks.",
+    "Check 5 verifies p3_comparison.json against sage_p3.json and results.jsonl (per-curve and aggregate); the Sage computation itself was not re-run.",
+    "The per-row 'digest' field in results.jsonl is sha256 of the full internal descent record (including fields not stored in the jsonl, see tooling/sha3_isogeny_descent.py lines 338-339); it cannot be recomputed from results.jsonl alone and was NOT verified.",
+    "Root numbers are taken as stored (PARI ellrootno at family-list generation); no independent root-number computation was performed. The parity check therefore tests internal consistency of the local Cassels exponent with the stored root number, as the task specifies.",
+    "Mathematical correctness of Schaefer's lemma, Cassels' formula, and the descent implementation is cited, not re-proved; this audit checks arithmetic/consistency of the recorded outputs only.",
+    "The claim of 3,563 isogeny classes and the allbigsha comparison content were outside the task's six checks and were not audited (allbigsha file hashes were verified where listed in OUTPUT_SHA256SUMS)."
+  ],
+  "inputs": {
+    "family_list.tsv": {
+      "sha256": "541fc3875932dc1d19171834a2730f29edb4ba371ae8564bac050eedbd1633aa",
+      "bytes": 315790
+    },
+    "results.jsonl": {
+      "sha256": "37fa86bf678775de85813a9db2178e24e610c73e05e0d34636027de66d1e36d2",
+      "bytes": 4159771
+    },
+    "rank_check/rank_check_result.json": {
+      "sha256": "ef472dee1d4b63bdbd405949d8d521c93f84d945b11e889f8149fd913ddaf9f9",
+      "bytes": 257
+    },
+    "p3_check/p3_comparison.json": {
+      "sha256": "1e5b28c4ecde2dda54329c8f6857fb0146bf7303312e10dea0d6f5e5b7d7ed68",
+      "bytes": 2160
+    },
+    "p3_check/sage_p3.json": {
+      "sha256": "365ff56f3dd36b9a19f4c88aaf24cc1ad5ed5994b2ea9efb5451328cdf9ad458",
+      "bytes": 431321
+    }
+  },
+  "command_evidence": {
+    "audit_script": "/private/var/folders/7w/vjsfclmj3s7drbt7x9bcm_6c0000gn/T/opencode/t002_audit.py",
+    "audit_script_sha256": "df9ddc11c320f8b85e8915c85c9a91ec8e8f360d9555d9eaacd0e59576ef004d",
+    "invocation": "python3 /private/var/folders/7w/vjsfclmj3s7drbt7x9bcm_6c0000gn/T/opencode/t002_audit.py  (workdir: repository root)",
+    "what_it_does": [
+      "Checks 1-3, 5: parse family_list.tsv (7 columns) and results.jsonl; recompute excess, parity flags, span sizes, dim_alpha_formula, cassels exponents, u-based phi0_neron split, types histogram; cross-check sage_p3.json per label.",
+      "Check 4: parse rank_check/chunk_{0..5}.out (label, lower, upper, s) and chunk_{0..5}.gp (ellinit a-invariants + label); compare to family_list.tsv and results.jsonl; recompute every field of rank_check_result.json.",
+      "Check 6 + supplementary: sha256 of every file listed in OUTPUT_SHA256SUMS (relative paths resolved against research/cqrf/problems/millennium), INPUT_SHA256SUMS (same base), CHECKS_SHA256SUMS (base = evidence dir)."
+    ],
+    "shell_commands_used_for_mismatch_explanation": [
+      "stat -f '%Sm %N' -t '%Y-%m-%d %H:%M:%S' <CHECKS_SHA256SUMS> <FAMILY_RESULT.md> <P3_FORMULA_CHECK.md>",
+      "git log --oneline -3 -- research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/FAMILY_RESULT.md",
+      "git show HEAD:research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/FAMILY_RESULT.md | shasum -a 256",
+      "git diff -- research/cqrf/problems/millennium/evidence/sha3_family_2026-12-27/FAMILY_RESULT.md"
+    ],
+    "file_mtime_evidence": {
+      "CHECKS_SHA256SUMS": "2026-12-27 07:01:00 (local)",
+      "FAMILY_RESULT.md": "2026-12-27 07:19:53 (local)",
+      "P3_FORMULA_CHECK.md": "2026-12-27 06:59:50 (local)"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "informational",
+      "blocking": false,
+      "summary": "Supplementary only: CHECKS_SHA256SUMS is stale for FAMILY_RESULT.md (1 of 19 entries). The recorded hash equals the git HEAD version; the working tree adds a 3-line 'Update (2026-12-27): positive-rank detection test' section written after the checksum file. All computed-data artifacts match their hashes. None of the six required checks is affected.",
+      "recommended_action": "Owner may refresh the FAMILY_RESULT.md entry in CHECKS_SHA256SUMS (or commit the update and re-hash). Outside this worker's write scope; no action taken."
+    }
+  ],
+  "summary": {
+    "overall": "PASS",
+    "overall_scope": "The six required checks. Supplementary checks are reported separately; see findings F-1.",
+    "required_checks": {
+      "1_label_sets_and_rank_distribution": "PASS",
+      "2_excess_recomputation": "PASS",
+      "3_parity_and_local_spans": "PASS",
+      "4_rank_check": "PASS",
+      "5_p3_comparison": "PASS",
+      "6_output_hashes": "PASS"
+    },
+    "supplementary_checks": {
+      "3_extra_recomputations_from_results_fields": "PASS",
+      "input_sha256sums_verification": "PASS",
+      "checks_sha256sums_verification": "FAIL",
+      "tsv_vs_results_field_crosscheck": "PASS"
+    },
+    "headline": "All six required checks PASS: 3,827 unique labels match exactly (3,811 rank 2, 16 rank 3); excess recomputes to 0 on every row; parity/rank-parity flags and all local span sizes check out; stored PARI rank outputs give lower=upper=table rank with s=0 on all 3,827 curves; p3 comparison has zero mismatches and the phi0_neron split (3105 x 1, 722 x 3) matches the u values; all OUTPUT_SHA256SUMS entries match.",
+    "supplementary_note": "Extra recomputations (Cassels exponents, local dimensions, Selmer splits, TSV field cross-checks, INPUT/CHECKS hashes) all pass except one stale checksum on the narrative file FAMILY_RESULT.md, fully explained by a documented post-checksum edit (finding F-1)."
+  }
+}

@@ -1,0 +1,28 @@
+# Run of tooling/reproduce_sha3_note.sh on 2026-12-27 (wall time 11.7 s, 6 workers, exit 0)
+# command: cd research/cqrf/problems/millennium && bash tooling/reproduce_sha3_note.sh
+reproduce_sha3_note.sh  start 2026-12-27T07:53:22Z
+M=/Users/mac/Desktop/QuranFrontier/research/cqrf/problems/millennium
+gp: [2, 19, 1]   python: Python 3.14.8
+sha256 tooling/sha3_isogeny_descent.py 6d8b48e0cc42cf2b979e718b74379c74ec6ac5c179255d86cff0d739a85b43b0
+sha256 tooling/sha3_family_run.py      775ba9baad3a3769da94bb35b88e71cfbba243615b5fd4245eb0b9809cc76fc6
+work dir (kept): /var/folders/7w/vjsfclmj3s7drbt7x9bcm_6c0000gn/T//sha3_repro.2hbJjS
+block A computed in 2 s
+block B computed in 3 s (runner exit 0)
+block C computed in 6 s (runner exit 0)
+    A 1862a1_E5: rank 2 sel_phihat 1 sel_phi 2 excess 0  (stored digest differs, not compared)
+    A 201042o1: rank 3 sel_phihat 2 sel_phi 2 excess 0  (stored digest differs, not compared)
+    A 308691b1: rank 3 sel_phihat 2 sel_phi 2 excess 0  (stored digest differs, not compared)
+    A ctrl_14a1: rank 0 sel_phihat 1 sel_phi 0 excess 0  (stored digest differs, not compared)
+    A ctrl_1638j3: rank 0 sel_phihat 0 sel_phi 3 excess 2  (stored digest differs, not compared)
+    A ctrl_1953g3: rank 0 sel_phihat 0 sel_phi 3 excess 2  (stored digest differs, not compared)
+    A ctrl_2366d1: rank 0 sel_phihat 1 sel_phi 2 excess 2  (stored digest differs, not compared)
+    A ctrl_4914n1: rank 0 sel_phihat 0 sel_phi 3 excess 2  (stored digest differs, not compared)
+    A ctrl_5514a2: rank 0 sel_phihat 3 sel_phi 0 excess 2  (stored digest differs, not compared)
+[PASS] block A (9 certificates): 9/9 match
+[PASS] block B (28 rank-1 controls): 28/28 match
+[PASS] block C (50-curve family sample): 50/50 match
+OVERALL: PASS
+reproduce_sha3_note.sh  end 2026-12-27T07:53:34Z  exit 0
+
+# Negative test (same day): COMPARE_ONLY on a copy of the work dir with one control line removed and excess changed 0 -> 1 for one sample curve:
+#   block A PASS; block B FAIL (labelset: missing 148239e2); block C FAIL (155820i1 excess 0 1); OVERALL FAIL; exit 1

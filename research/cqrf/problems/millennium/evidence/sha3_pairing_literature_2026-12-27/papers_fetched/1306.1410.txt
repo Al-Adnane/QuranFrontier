@@ -1,0 +1,1184 @@
+                                               COMPUTING THE CASSELS–TATE PAIRING ON THE
+                                                  3-SELMER GROUP OF AN ELLIPTIC CURVE
+
+
+
+
+arXiv:1306.1410v1 [math.NT] 6 Jun 2013
+                                                                   TOM FISHER AND RACHEL NEWTON
+
+                                                Abstract. We extend the method of Cassels for computing the Cassels–Tate
+                                                pairing on the 2-Selmer group of an elliptic curve, to the case of 3-Selmer groups.
+                                                This requires significant modifications to both the local and global parts of the
+                                                calculation. Our method is practical in sufficiently small examples, and can be
+                                                used to improve the upper bound for the rank of an elliptic curve obtained by
+                                                3-descent.
+
+
+
+
+                                                                               Introduction
+                                            The determination of the Mordell–Weil group E(K) of an elliptic curve E over
+                                         a number field K is usually tackled by means of computing the n-Selmer group
+                                         S (n) (E/K) for some integer n ≥ 2. Since E(K)/nE(K) injects into S (n) (E/K),
+                                         and the latter is finite and effectively computable, this approach gives an upper
+                                         bound for the rank of E(K). However, this upper bound will not be sharp if the
+                                         Tate–Shafarevich group X(E/K) contains elements of order n.
+                                            Let p be a prime. The Kummer exact sequences for multiplication-by-p and
+                                         multiplication-by-p2 on E fit into a commutative diagram
+                                                             p2
+                                                   E(K)           / E(K)       / S (p2 ) (E/K)       / X(E/K)[p2 ]          /0
+
+                                                     p                                     α                p
+                                                                                                         
+                                                              p
+                                                   E(K)           / E(K)        / S (p) (E/K)         / X(E/K)[p]           / 0.
+
+                                         We therefore have inclusions
+                                         (1)                      E(K)/pE(K) ⊂ Im(α) ⊂ S (p) (E/K).
+                                         Cassels [7] constructed an alternating bilinear pairing
+                                         (2)                         S (p) (E/K) × S (p) (E/K) → Q/Z
+                                         whose kernel is the image of α. If we compute this pairing, and find it is non-
+                                         trivial, then by (1) we get a better upper bound for the rank of E(K) than was
+                                         obtained by computing S (p) (E/K). In such cases, we also learn that the p-torsion
+                                         of X(E/K) is non-trivial.
+                                           Date: 6th June 2013.
+                                                                                           1
+2                         TOM FISHER AND RACHEL NEWTON
+
+   Cassels [8] showed how to compute the pairing (2) in the case p = 2. We
+now generalise to the case p = 3. Therefore, as a starting point for our work,
+we rely on the algorithms for computing S (3) (E/K), as described in [34], and for
+representing its elements as plane cubics, as described in [11]. Cassels’ method (in
+the case p = 2) involves both a local part (computing a certain local pairing), and
+a global part (solving conics over the field of definition of a 2-torsion point of E).
+Both parts require significant modification when p > 2.
+   In the case p = 2, the local pairing turns out to be the Hilbert norm residue
+symbol. However, since the local pairing is symmetric and the Hilbert norm residue
+symbol is skew-symmetric, this cannot be true for p > 2. A further difficulty is
+that on passing to a finite extension of local fields, the values of the local pairing
+are multiplied by the degree of the field extension. So if [Kv (E[p]) : Kv ] is divisible
+by p, then we cannot reduce to the case, treated in [30], where E has all p-torsion
+points defined over Kv . In Section 2, we nonetheless show how to write the local
+pairing (for p odd) in terms of Hilbert norm residue symbols, and make this
+completely explicit in the case p = 3.
+   In Section 3, we generalise the global part of Cassels’ method to the case p = 3.
+In fact, we solve a more general problem about 3 × 3 × 3 cubes (as studied in [3],
+[14], [22], [29]), using the work of Haile [20] and Kuo [26] on the generalisation of
+Clifford algebras to cubic forms. Our solution to this more general problem works
+by reducing it to that of trivialising a 3 × 3 matrix algebra over a field L. In our
+application to computing the Cassels–Tate pairing, L is the field of definition of a
+3-torsion point of E.
+   The problem of trivialising an n × n matrix algebra (that is, given structure
+constants for an L-algebra known to be isomorphic to Matn (L), find such an
+isomorphism explicitly) is equivalent in the case n = 2 to solving a conic. For
+n > 2, this problem has been studied in [19, Section 5], [11, Paper III, Section 6],
+[24], with the result that practical algorithms are available if both n and the
+discriminant of the number field L are sufficiently small. However, since for us
+L is the field of definition of a 3-torsion point (which typically has degree 8), we
+have so far only been able to compute a few small examples.
+   In Section 4, we illustrate our work by computing the Cassels–Tate pairing
+on the 3-Selmer group of a specific elliptic curve E/Q. To make the example
+interesting E was chosen from Cremona’s tables [10] so that it does not admit any
+rational 3-isogenies and X(E/Q)[3] 6= 0. To make the computations practical we
+also chose E so that the degree 8 number field L has reasonably small discriminant.
+Strictly speaking, we only compute the pairing up to a global choice of sign, but
+this does not matter for applications.
+   Computing the pairing (2) gives the same information (in terms of improving
+our upper bound for the rank) as a p2 -descent. In [8], Cassels claims that his
+method (for p = 2) is more efficient than performing a 4-descent, as described
+in [27]. Subject to finding a better algorithm for trivialising matrix algebras
+                     COMPUTING THE CASSELS–TATE PAIRING                             3
+
+over number fields, our method (for p = 3) should also be more efficient than
+performing a 9-descent, as described in [13]. One advantage of computing the
+pairing, compared to performing a p2 -descent directly, is that fewer class group
+calculations are required. Another advantage is that we only need to compute
+the pairing on a basis for S (p) (E/K), whereas p2 -descent must be run on every
+element of S (p) (E/K).
+   The pairing (2) is, in fact, induced by a pairing
+                       h , i : X(E/K) × X(E/K) → Q/Z
+and this is the form in which the Cassels–Tate pairing is usually written. Follow-
+ing the terminology in [31], the original definition in [7, Section 3] is called the
+“homogeneous space definition” (see also [28, I, Remark 6.11], [16, Section 2.2]),
+whereas the variant used in [7, Section 6] is called the “Weil pairing definition”
+(see also [28, I, Proposition 6.9], [16, Section 2.2]). Both the method in [8] and
+our generalisation use the Weil pairing definition.
+   In Section 1, we use the description of H 1 (K, E[p]) in [34] to make the pairing
+explicit for p > 2. The formula we give is for hx, yi where x, y ∈ X(E/K) and
+py = 0. Since we do not require px = 0, our work might be described (following
+[36]) as doing a pn -descent for all n. We take p an odd prime, as the case p = 2 is
+already described in [8], [18], [36].
+   The Weil pairing definition was used in [6], where Cassels computed the pairing
+on the 3-isogeny Selmer groups of certain elliptic curves with j-invariant 0. This is
+currently being generalised to other isogenies of prime degree by the first author’s
+student M. van Beek. The homogeneous space definition has also been used for
+explicit computation, most notably in the Magma [5] implementation of the pairing
+on S (2) (E/Q) due to S. Donnelly. It might be interesting to investigate how this
+approach generalises to the case p = 3, but we have not done so.
+   We write H i (K, −) for the Galois cohomology group H i (Gal(K/K), −), and
+E[p] for the kernel of multiplication-by-p on E(K). The completion of a number
+field K at a place v is denoted Kv . We write MK for the set of all places of K.
+Since we take p an odd prime, we can ignore the infinite places.
+   A Magma file containing some of the formulae in Sections 3 and 4 may be found
+accompanying the arXiv version of this article.
+Acknowledgements. We thank Manjul Bhargava, Wei Ho and Hendrik Lenstra
+for useful mathematical conversations and for pointing out some of the references.
+All computer calculations in Sections 3 and 4 were performed using Magma [5].
+The second author is grateful for funding from DIAMANT.
+
+                        1. The Cassels–Tate pairing
+   Let K be a field of characteristic 0, and K its algebraic closure. Let E/K be an
+elliptic curve and p an odd prime. The p-torsion subgroup E[p] may be regarded as
+4                         TOM FISHER AND RACHEL NEWTON
+
+a 2-dimensional affine space over Fp . We write P(E[p]) for the set of lines passing
+through 0, and Λ for the set of lines not passing through 0. The étale algebra of
+X, a finite set with Galois action, is the K-algebra R = MapK (X, K) of all Galois
+equivariant maps from X to K. It is a product of field extensions of K, one for
+each Galois orbit of elements in X. We also write R = R ⊗K K = Map(X, K) for
+the K-algebra of all maps from X to K, and let Gal(K/K) act on these maps in
+the natural way, that is, by conjugation.
+  Let L+ , L, L′ and M be the étale algebras of P(E[p]), E[p] \ {0}, Λ and
+                         {(T, λ) ∈ (E[p] \ {0}) × Λ : T ∈ λ}.
+These are K-algebras of dimensions p + 1, p2 − 1, p2 − 1 and p(p2 − 1). There
+are natural inclusions L+ ⊂ L ⊂ M and L′ ⊂ M. We fix ν ∈ Z a primitive root
+mod p and let σν be the generator of Aut(L/L+ ) induced by multiplication-by-ν
+on E[p]. The inclusion L ⊂ M followed by the norm map NM/L′ is given by
+                                             Q
+                          (T 7→ αT ) 7→ (λ 7→ T ∈λ αT ).
+  Let w : E[p] → µp (L) be the map induced by the Weil pairing. This induces a
+group homomorphism
+(3)                        w1 : H 1 (K, E[p]) → L× /(L× )p .
+Explicitly, if ξ ∈ H 1 (K, E[p]) is represented by a cocycle (σ 7→ ξσ ) then by Hilbert’s
+                                   ×
+theorem 90, there exists γ ∈ L such that w(ξσ ) = σ(γ)/γ for all σ ∈ Gal(K/K).
+Then α = γ p belongs to L× and we define w1 (ξ) = α mod (L× )p .
+Lemma 1.1. The map w1 is injective and has image
+                                                        
+                                          ν       × p 
+                                 σν (α) ≡ α mod (L )
+              α ∈ L× /(L× )p                               .
+                            NM/L′ (α) ≡ 1   mod (L′× )p 
+
+Proof. Injectivity is proved in [15, Section 3] and [34, Corollary 5.1]. The image
+is described in [34, Corollary 5.9 and Proposition 5.10].                       
+  We now suppose K is a number field. Let C/K be a principal homogeneous
+space under E. Then C is a smooth curve of genus one with Jacobian E. We
+further suppose that C is everywhere locally soluble, that is, C(Kv ) 6= ∅ for all
+places v of K. We write “sum” for the natural isomorphism Pic0 (C) ∼     = E. We
+make frequent use of the fact that a divisor on C is principal if and only if it has
+degree 0 and sum 0.
+  For each 0 6= T ∈ E[p], there is a degree 0 divisor aT on C with sum(aT ) = T .
+Since C is everywhere locally soluble we can choose the divisors aT so that the
+map T 7→ aT is Galois equivariant. The proof of this, as given in [7, Lemma 7.1]
+or [36, Lemma 1], uses the local-to-global principle for the Brauer group of K(T ).
+Since sum(paT ) = pT = 0, there are rational functions fT ∈ K(C) with div(fT ) =
+                      COMPUTING THE CASSELS–TATE PAIRING                              5
+
+paT . By Hilbert’s theorem 90, we may scale the fT so that f = (T 7→ fT ) is
+Galois equivariant. Then f is an element of L(C) = L ⊗K K(C) = MapK (E[p] \
+{0}, K(C)).
+  The following lemma specifies a scaling of f that is unique up to multiplication
+by elements in the image of w1 . We abbreviate NM (C)/L′ (C) as NM/L′ .
+
+Lemma 1.2. Let f ∈ L(C) as above. After multiplying f by a suitable element
+of L× , there exist r ∈ L(C) and s ∈ L′ (C) such that
+
+(4)                 σν (f )/f ν = r p        and          NM/L′ (f ) = sp .
+
+Proof. We choose r ∈ L(C) and s ∈ L′ (C) satisfying
+                                                                        P
+              div(rT ) = aνT − νaT           and           div(sλ ) =    T ∈λ aT .
+
+Then (4) holds up to scalars. The construction of s uses the fact that the points
+on a line λ sum to zero, which in turn depends on the fact p is odd.
+   To remove the scalars, we use the result of Tate [7, Lemmas 5.1 and 6.1] that,
+since C is everywhere locally soluble, its class in H 1 (K, E) is divisible by p. If C
+and C1 correspond to classes x and x1 in H 1 (K, E) with px1 = x then there is a
+commutative diagram
+                                              π
+                                        C1          /C
+
+
+                                             [p]     
+                                        E           /E
+
+where π is a morphism defined over K, and the vertical maps are isomorphisms
+defined over K. We say that π : C1 → C is a p-covering. For b a divisor on E we
+have sum([p]∗ b) = p sum(b). So there exists g ∈ L(C1 ) with div(gT ) = π ∗ aT . We
+now scale f so that π ∗ f = g p , and scale r and s so that
+
+                   π ∗ r = σν (g)/g ν        and          π ∗ s = NM/L′ (g).
+
+It is then easy to check that (4) holds exactly.                                     
+
+ Let v be a place of K. By the Weil pairing, cup product and the local invariant
+map there is a pairing
+(5)                ( , )v : H 1 (Kv , E[p]) × H 1 (Kv , E[p]) → Q/Z.
+
+It is known (see [28, I, Theorem 3.2],[37]) that ( , )v is symmetric and non-
+degenerate, and that the image of E(Kv )/pE(Kv ) is a maximal isotropic subspace.
+The last of these facts is referred to as Tate local duality. The local analogue of (3)
+6                           TOM FISHER AND RACHEL NEWTON
+
+is a map w1,v that fits in a commutative diagram
+                                                     w1
+                                H 1 (K, E[p])               / L× /(L× )p
+
+                                  resv
+                                                    w1,v          
+                               H 1 (Kv , E[p])              / L× /(L× )p
+                                                              v     v
+
+where Lv = L ⊗K Kv . We write [ , ]v for the pairing induced by ( , )v on the
+image of w1,v . Since the local invariants of an element in Br(K) sum to zero, we
+have the “product formula” 1
+                                   X
+(6)                                     [α, β]v = 0
+                                             v∈MK
+
+for all α, β ∈ Im(w1 ).
+Theorem 1.3. Let x, y ∈ X(E/K) with py = 0. Let C/K be a principal homo-
+geneous space under E representing x, and let η ∈ S (p) (E/K) be an element that
+maps to y. Let f ∈ L(C) be scaled as in Lemma 1.2, and for each place v of K
+choose a point Pv ∈ C(Kv ), avoiding the zeros and poles of the rational functions
+fT . Then the Cassels–Tate pairing is given by
+                                   X
+(7)                       hx, yi =      [f (Pv ), w1(η)]v .
+                                              v∈MK
+
+Proof. We start by checking that (7) is well-defined as a function of x and η.
+Lemmas 1.1 and 1.2 show that f (Pv ) is in the image of w1,v , and so is a valid
+argument for [ , ]v . It is shown in [33, Theorem 2.3] that evaluating f on degree 0
+divisors gives an explicit realisation of the connecting map δv : E(Kv )/pE(Kv ) →
+H 1 (Kv , E[p]). So by Tate local duality each of the summands in (7) is independent
+of the choice of Pv ∈ C(Kv ). The pairing (7) is also independent of the choice of
+scaling of f as in Lemma 1.2, by the product formula (6).
+   Next, we check that (7) agrees with one of the standard definitions of the
+Cassels–Tate pairing. By the proof of Lemma 1.2, there is a p-covering π : C1 → C
+defined over K, and we may scale f so that π ∗ f = g p for some g ∈ L(C1 ). Since C is
+everywhere locally soluble, for each place v of K there is a p-covering πv : C1,v → C
+defined over Kv with C1,v (Kv ) 6= ∅. Now πv : C1,v → C is the twist of π : C1 → C
+by some ξv ∈ H 1 (Kv , E[p]). The “Weil pairing definition” of the Cassels–Tate
+pairing (see [7, Section 6], [16, Section 2.2] or [28, I, Proposition 6.9]) says that
+                                         X
+(8)                            hx, yi =      (ξv , resv η)v .
+                                               v∈MK
+
+    1This is analogous to the product formula for the Hilbert norm residue symbol.
+                      COMPUTING THE CASSELS–TATE PAIRING                              7
+
+  Let Pv ∈ πv (C1,v (Kv )). Since C1,v (Kv ) is infinite we may assume that Pv is not
+a zero or pole of f . By Lemma 1.4 applied over Kv we have
+                           w1,v (ξv ) ≡ f (Pv )    mod (L× p
+                                                         v) .
+
+It follows that the pairings (7) and (8) are the same.                               
+Lemma 1.4. Let C/K and f ∈ L(C)× be as before. Let π1 : C1 → C be a p-
+covering, and π2 : C2 → C its twist by ξ ∈ H 1 (K, E[p]). Suppose that for i = 1, 2
+we have πi∗ f = αi gip for some αi ∈ L× and gi ∈ L(Ci ). Then w1 (ξ) ≡ α2 /α1
+mod (L× )p .
+Proof. The proof is closely related to that of [33, Theorem 2.3]. There is an
+isomorphism ψ defined over K making the following diagram commute.
+                                              π2
+                                       C2          /C
+
+                                      ψ
+                                             π1
+                                       C1          /C
+
+Then ξ ∈ H 1 (K, E[p]) is represented by a cocycle (σ 7→ ξσ ) where σ(ψ)ψ −1 is
+                                                                 ×
+translation by ξσ ∈ E[p]. We have ψ ∗ g1 = γg2 for some γ ∈ L . By definition of
+the Weil pairing
+                       w(ξσ )g1 = (σ(ψ)ψ −1 )∗ g1 = (σ(γ)/γ)g1 .
+It follows that w(ξσ ) = σ(γ)/γ and so w1 (ξ) ≡ γ p ≡ α2 /α1 mod (L× )p .     
+  The formula (7) is in fact a finite sum. This may be seen by Tate local duality,
+and the following lemma. We write Ov ⊂ Lv for the product of valuation rings of
+the constituent fields, and lv for the product of residue fields.
+Lemma 1.5. Let C/K and f ∈ L(C)× be as in Theorem 1.3.
+   (i) If v ∤ p∞ is a prime of good reduction for E then
+                       Im(w1,v ◦ δv ) = Im(w1,v ) ∩ Ov× /(Ov× )p .
+   (ii) If v ∤ p∞ is a prime of good reduction for C, and f reduces mod v to
+        fe ∈ lv ( e
+                 C)× then
+                           f (Pv ) ∈ Im(w1,v ) ∩ Ov× /(Ov× )p
+       for all Pv ∈ C(Kv ) avoiding the zeros and poles of the fT .
+Proof. (i) It is well known that Im(δv ) is the unramified subgroup of H 1 (Kv , E[p]).
+See for example [34, Proposition 3.2], where this is proved under slightly weaker
+assumptions on v. We then use that Ov× /(Ov× )p is the kernel of the natural map
+            (L ⊗K Kv )× /{pth powers} → (L ⊗K Kvnr )× /{pth powers}.
+8                         TOM FISHER AND RACHEL NEWTON
+
+(ii) By (i) and the proof of Theorem 1.3 it suffices to prove this for just one choice
+of Pv . If the residue field kv of Kv is sufficiently large then there exists Pev ∈ C(k
+                                                                                    e v)
+avoiding the zeros and poles of the feT . We then use Hensel’s lemma to lift Pev to
+Pv ∈ C(Kv ), and see that f (Pv ) is a unit. If kv is too small then we rectify this
+by making an unramified extension.                                                      
+  We would like to use Theorem 1.3 to compute the Cassels–Tate pairing. There
+are essentially two problems.
+      • Computing the local pairing [ , ]v . This is the subject of Section 2.
+      • Computing the rational functions fT . In Section 3 we describe a method
+        for doing this in the case where p = 3 and C is a plane cubic.
+  In the case p = 2, the pairing [ , ]v can be written as a product of Hilbert
+norm residue symbols. This is used implicitly in Cassels’ paper [8], and a detailed
+proof is given in [18]. Our generalisation to the case p = 3 is necessarily more
+complicated since [ , ]v is symmetric, whereas the Hilbert norm residue symbol is
+skew-symmetric.
+  Cassels’ method for computing the fT requires us to solve conics over the field of
+definition of a 2-torsion point on E. The conics arise by a geometric construction
+that seems very special to the case p = 2. Nonetheless, we have found a practical
+method for reducing the problem in the case p = 3 to that of “trivialising a matrix
+algebra” over the field of definition of a 3-torsion point on E.
+
+                       2. Computing the local pairing
+  We keep the notation of Section 1, up to and including Lemma 1.1, but now
+take K a p-adic field. In this section, we compute the local pairing [ , ]K on the
+image of w1 . Since [ , ]K is symmetric, and p is odd, it is equivalent to compute
+the quadratic form ϕK : Im(w1 ) → 1p Z/Z satisfying
+(9)                     [α, β]K = ϕK (αβ) − ϕK (α) − ϕK (β)
+for all α, β ∈ Im(w1 ).
+   We fix ζp ∈ K a primitive pth root of unity.
+   Let T1 , . . . , Tm ∈ E[p] \ {0} be representatives for the Gal(K/K)-orbits. Then
+L = L1 × . . . × Lm where Lj = K(Tj ) ⊂ K. We write { , }j for the Hilbert norm
+residue symbol on Lj (ζp )× /(Lj (ζp )× )p . This takes values in µp .
+   Let ι : L′ ⊗K K(ζp ) ∼  = L ⊗K K(ζp ) be the isomorphism induced by the bijection
+                       E[p] \ {0} ↔ Λ
+(10)
+                                T 7→ {S ∈ E[p] : ep (S, T ) = ζp }
+This depends on the choice of ζp .
+  Let Indζp : µp ∼
+                 = 1p Z/Z be the isomorphism that maps ζp 7→ p1 .
+                      COMPUTING THE CASSELS–TATE PAIRING                               9
+
+Theorem 2.1. Assume p is an odd prime. Let α ∈ L represent an element in the
+image of w1 : H 1 (K, E[p]) → L× /(L× )p . Then we may associate to α an element
+α′ ∈ L′ such that for each 1 ≤ j ≤ m,
+                              
+                               Ind {α(T ), ι(α′ )(T )} if ι(α′ )(Tj ) 6= 0,
+                                   ζp      j        j j
+       [Lj (ζp ) : K]ϕK (α) =
+                               0                       otherwise.
+
+If p = 3 then we may take
+                            α′ = TrM/L′ (α) − 3NM/L′ (α)1/3
+where the cube root is chosen as specified in Proposition 2.16(i).
+
+Remark 2.2. Theorem 2.1 can be used to compute ϕK (α) in all cases, since the
+degree [Lj (ζp ) : K] is coprime to p for at least one j.
+  The proof of Theorem 2.1 uses several constructions from [11], the most impor-
+tant of which is described in Proposition 2.7 below.
+  Following [11], let R = MapK (E[p], K) be the étale algebra of E[p], and let
+R = Map(E[p], K) = R ⊗K K. Writing E[p] = {0} ∪ (E[p] \ {0}) there are
+decompositions R = K × L and R = K × L. The Weil pairing induces a map
+w : E[p] → µp (R) given by S 7→ (T 7→ ep (S, T )). There is then an exact sequence
+                                       w    ×   ∂      ×
+                            0−→E[p] −→ R −→ ∂R −→0
+where the map
+                        ×                                          ×
+                   ∂ : R → (R ⊗K R)× = Map(E[p] × E[p], K )
+is defined by ∂β(S, T ) = β(S)β(T )/β(S + T ) for all S, T ∈ E[p]. Taking Galois
+cohomology gives an injective group homomorphism
+                       w2 : H 1 (K, E[p]) → (R ⊗K R)× /∂R× .
+             ×
+  Let γ ∈ L be as described in the definition of w1 (see Section 1). We extend
+                     ×
+γ to an element of R by setting γ(0) = 1. Then ρ = ∂γ ∈ (R ⊗K R)× and
+w2 (ξ) = ρ mod ∂R× . It is convenient to summarise this situation as follows.
+
+Definition 2.3. Let ξ ∈ H 1 (K, E[p]). We call α ∈ L× , ρ ∈ (R ⊗K R)× compatible
+representatives for w1 (ξ) and w2 (ξ) if there exist a cocycle (σ 7→ ξσ ) ∈ Z 1 (K, E[p])
+                           ×
+representing ξ and γ ∈ R such that all of the following conditions are satisfied.
+    (i) For all σ ∈ GK and all T ∈ E[p], we have ep (ξσ , T ) = (σγ/γ)(T );
+   (ii) γ(0) = 1 and for all T ∈ E[p] \ {0}, γ(T )p = α(T );
+  (iii) ρ = ∂γ.
+10                              TOM FISHER AND RACHEL NEWTON
+
+Definition 2.4. Let ρ represent an element in the image of w2 . Following [11], we
+define a new multiplication ∗ρ on the K-vector space R as follows. For all f, g ∈ R
+and for all T ∈ E[p],
+                               X
+               (f ∗ρ g)(T ) =        ep1/2 (T1 , T2 )ρ(T1 , T2 )f (T1 )g(T2)
+                                    T1 +T2 =T
+       1/2
+where ep (T1 , T2 ) ∈ µp is the square root of the Weil pairing. For each T ∈ E[p],
+let δT ∈ R be the indicator function
+                                                
+                                                 1      if S = T,
+                                   δT (S) =
+                                                 0      if S 6= T.
+The indicator function δ0 is the identity for the multiplication ∗ρ . For all S, T ∈
+E[p], we have
+                        δS ∗ρ δT = e1/2
+                                     p (S, T )ρ(S, T )δS+T
+and therefore
+(11)                               δS ∗ρ δT = ep (S, T )δT ∗ρ δS
+since ρ is symmetric and ep is skew-symmetric.
+Lemma 2.5. Let ξ ∈ H 1(K, E[p]) and let α ∈ L× , ρ ∈ (R ⊗K R)× be compatible
+representatives for w1 (ξ) and w2 (ξ) respectively. Then for all T ∈ E[p] \ {0}, we
+have
+                        δTp = δT ∗ρ δT ∗ρ · · · ∗ρ δT = α(T )δ0 .
+                              |        {z           }
+                                             p times
+Therefore, δT is invertible with respect to the multiplication ∗ρ .
+                  ×
+Proof. Let γ ∈ R be as in Definition 2.3. Then
+                                                p−1                   p−1
+                                                Y                     Y   γ(T )γ(iT )
+            δT ∗ρ δT ∗ρ · · · ∗ρ δT =                 ρ(T, iT )δ0 =                      δ0
+            |        {z           }                                       γ((i + 1)T )
+                                                i=1                   i=1
+                      p times
+
+                                                γ(T )p      α(T )
+                                        =              δ0 =       δ0 = α(T )δ0 .
+                                                γ(pT )      γ(0)
+                                         ×
+Since α ∈ L× , we have α(T ) ∈ K and therefore δT is invertible.                              
+Definition 2.6. Denote by Aρ the algebra which is the K-vector space R =
+MapK (E[p], K) equipped with the new multiplication ∗ρ .
+Proposition 2.7. Let ξ ∈ H 1 (K, E[p]) and choose ρ ∈ (R ⊗K R)× such that
+w2 (ξ) = ρ mod ∂R× . Then Aρ is a central simple algebra of dimension p2 over
+K and ϕK (w1 (ξ)) = invK (Aρ ).
+                     COMPUTING THE CASSELS–TATE PAIRING                           11
+
+Proof. Let ObK : H 1 (K, E[p]) → Br(K) be the period-index obstruction map, as
+defined in [11], [30]. In [38], it is shown that the pairing
+                      H 1 (K, E[p]) × H 1 (K, E[p]) → Br(K)
+defined by cup-product and the Weil pairing, is also given by
+                    (ξ, η) 7→ ObK (ξ + η) − ObK (ξ) − ObK (η).
+Comparing with (9), we have ϕK (w1 (ξ)) = invK (ObK (ξ)).
+  In [11, Section 4.3], it is shown that ObK (ξ) is represented by a certain central
+simple algebra of dimension p2 over K. Then Lemmas 4.5, 3.10 and 3.11 of [11]
+show that this algebra is Aρ .                                                    
+  We will make use of the following lemma in our study of the central simple
+algebra Aρ .
+Lemma 2.8. Suppose that A, B ∈ GLn (K) satisfy An = B n = In and AB = ζn BA
+for some primitive nth root of unity ζn ∈ K.
+     (i) If C ∈ Matn (K) satisfies CB = ζn BC, then C n is a scalar matrix.
+    (ii) The matrices Ar B s for 0 ≤ r, s ≤ n − 1 form a basis for Matn (K) as a
+         K-vector space.
+Proof. (i) Since B n = In , all eigenvalues of B are nth roots of unity. If v is an
+eigenvector with eigenvalue λ, then A−m v is an eigenvector with eigenvalue ζnm λ.
+So B has n distinct eigenvalues, namely the nth roots of unity. Changing basis,
+we may assume that B = (bij ) is a diagonal matrix with bii = ζni . If C ∈ Matn (K)
+satisfies CB = ζn BC, then C is of the form (cij ) where cij = 0 unless j ≡ i + 1
+(mod n). Therefore, C n = c12 c23 . . . c(n−1)n cn1 In .
+   (ii) Both A and B act by conjugation on Matn (K). The matrix Ar B s is an
+eigenvector with eigenvalue ζ s for conjugation by A, and also an eigenvector with
+eigenvalue ζ −r for conjugation by B. Eigenvectors with distinct eigenvalues are
+linearly independent. Thus, the matrices Ar B s for 0 ≤ r, s ≤ n − 1 are a K-basis
+for Matn (K).                                                                     
+Proposition 2.9. Let ρ ∈ (R ⊗K R)× represent an element in the image of w2 .
+                        P
+For each λ ∈ Λ, let δλ = S∈λ δS be the indicator function of λ. Then
+                            δλp = δλ ∗ρ · · · ∗ρ δλ ∈ Kδ0 .
+                                  |      {z       }
+                                      p times
+
+Proof. We have δλ ∈ Aρ ⊗ K, which is the K-vector space Map(E[p], K) equipped
+with the multiplication ∗ρ . Proposition 2.7 tells us that Aρ is a central simple
+algebra of dimension p2 over K, so Aρ ⊗ K ∼= Matp (K). Under this isomorphism,
+12                         TOM FISHER AND RACHEL NEWTON
+
+the element δ0 is identified with the identity matrix Ip . By (10), there exists
+T ∈ E[p] \ {0} such that λ = {S ∈ E[p] : ep (S, T ) = ζp }. Let S ∈ λ. Then
+equation (11) gives
+                       δS ∗ρ δT = ep (S, T )δT ∗ρ δS = ζp δT ∗ρ δS ,
+and therefore δλ ∗ρ δT = ζp δT ∗ρ δλ . By Lemma 2.5, δS and δT are invertible. Now
+apply the first part of Lemma 2.8, with A and B scalar multiples of δS and δT ,
+and C = δλ to see that δλp ∈ Kδ0 .                                               
+     By Proposition 2.9, there exists α′ ∈ L′ defined by
+                            δλp = δλ ∗ρ · · · ∗ρ δλ = α′ (λ)δ0 .
+We prove Theorem 2.1 for this choice of α′ . The key step is the calculation of the
+local invariant of the central simple algebra Aρ . This is achieved by writing Aρ as
+a cyclic algebra (after a field extension). To this end, we recall the definition of a
+cyclic algebra and its relation to the Hilbert norm residue symbol, as defined in
+[35].
+Definition 2.10. Let ℓ/k be a cyclic field extension of degree n. Let σ be a
+generator of Gal(ℓ/k) and let b ∈ k × . Let χ : Gk ։ Gal(ℓ/k) → n1 Z/Z be
+the continuous character of the absolute Galois group of k which factors through
+Gal(ℓ/k) and sends σ to n1 (mod Z). Then the cyclic algebra (χ, b) is defined as
+                                    ( n−1                 )
+                                     X
+                           (χ, b) =       ai v i | ai ∈ ℓ
+                                            i=0
+                       n               −1
+with multiplication v = b and vav = σ(a) for all a ∈ ℓ. The algebra (χ, b) is a
+central simple algebra over k of dimension n2 .
+  The following definition of the Hilbert norm residue symbol is given in [35,
+Ch. XIV, §2].
+Definition 2.11. Suppose that K contains a primitive nth root of unity ζn . Let
+a, b ∈ K × and let α ∈ K satisfy αn = a. Define a continuous character χa : GK →
+1
+n
+  Z/Z by χa : (α 7→ ζni α) 7→ i/n (mod Z). Then the Hilbert norm residue symbol
+                                 n inv (χ ,b)
+{a, b}K is defined as {a, b}K = ζn K a .
+  Thus, if we can express the central simple algebra Aρ as a cyclic algebra then, by
+Proposition 2.7, we will have reduced the problem of computing ϕK to a Hilbert
+symbol computation. There are well-known explicit formulae for the Hilbert norm
+residue symbol for extensions of prime degree. See, for example, [35].
+Lemma 2.12. Let F/K be a finite extension of fields. Let α ∈ L× represent an
+element in the image of w1 . Then ϕF (α) = [F : K]ϕK (α).
+                        COMPUTING THE CASSELS–TATE PAIRING                                13
+
+Proof. Write LF = L ⊗K F = MapF (E[p]\{0}, K). The natural inclusion L ֒→ LF
+gives rise to a natural map L× /(L× )p → L×    × p
+                                          F /(LF ) which makes the following
+diagram commute.
+                                                  ObK
+              L× /(L× )p o
+                             w1
+                                  H 1 (K, E[p])         / Br(K) invK / Q/Z
+
+(12)                                 res                 res                    ×[F :K]
+                                                                         
+                             w1                   ObF              invF
+              L×    × p o
+               F /(LF )           H 1 (F, E[p])         / Br(F )          / Q/Z
+
+So if ξ ∈ H 1 (K, E[p]), and α ∈ L× represents w1 (ξ), then the same α also repre-
+sents w1 (res ξ). Thus,
+       ϕF (α) = invF (ObF (res ξ)) = [F : K] invK (ObK (ξ)) = [F : K]ϕK (α).
+                                                                                          
+  Lemma 2.12 shows that, in proving the first part of Theorem 2.1, we are free to
+replace K by Lj (ζp ). So it suffices to prove the following special case.
+Theorem 2.13. Suppose that T ∈ E[p] \ {0} is defined over K and that ζp ∈ K.
+Let ξ ∈ H 1 (K, E[p]) and let α ∈ L× , ρ ∈ (R ⊗K R)× be compatible representatives
+for w1 (ξ) and w2 (ξ) respectively. Write { , }K for the Hilbert norm residue symbol
+on K × /(K × )p taking values in µp . Define α′ ∈ L′ by δλp = δλ ∗ρ · · · ∗ρ δλ = α′ (λ)δ0
+                                                               |       {z     }
+for all λ ∈ Λ. Then                                                 p times
+                         
+                          Ind {α(T ), ι(α′)(T )}      if ι(α′ )(T ) 6= 0,
+                                ζp                K
+              ϕK (α) =
+                          0                           otherwise.
+
+Proof. Proposition 2.7 states that Aρ is a central simple algebra of dimension
+p2 over K, and that ϕK (α) = invK (Aρ ). The Artin-Wedderburn Theorem tells
+us that either Aρ is a division ring or Aρ ∼  = Matp (K) has local invariant zero.
+The multiplication on Aρ is understood to be that given by ∗ρ and henceforth
+we omit ∗ρ from the notation. Let ℓ = {S ∈ E[p] : ep (S, T ) = ζp } ∈ Λ and
+                   P
+recall that δℓ = S∈ℓ δS is the indicator function of ℓ. By definition of ι, we have
+ι(α′ )(T ) = α′ (ℓ). The element α′ ∈ L′ is defined by δλp = α′ (λ)δ0 for all λ ∈ Λ.
+So δℓ is invertible if and only if ι(α′ )(T ) = α′ (ℓ) 6= 0. If δℓ is not invertible,
+then Aρ is not a division ring and therefore ϕK (α) = invK (Aρ ) = 0. From now
+on, we will assume that δℓ is invertible. Applying (11) to each S ∈ ℓ, we see
+that δℓ δT = ζp δT δℓ . Lemma 2.5 shows that δTp = α(T )δ0 and consequently δT
+is invertible. The second part of Lemma 2.8 implies that the elements δℓr δTs for
+0 ≤ r, s ≤ p − 1 are linearly independent over K and therefore form a K-basis
+for Aρ .
+ 14                                 TOM FISHER AND RACHEL NEWTON
+
+   First, suppose that α(T ) p/ (K × )p . In this case, δT generates a degree p cyclic
+                              ∈
+ extension isomorphic to K( p α(T ))/K inside Aρ . Define χ = χα(T ) : GK → p1 Z/Z
+ as in Definition 2.11 and observe that Aρ ∼   = (χ, α′ (ℓ)) = (χ, ι(α′ )(T )) is a cyclic
+ algebra with local invariant equal to Indζp {α(T ), ι(α′)(T )}K .
+                                                        × p
+   Now suppose, on the contrary, that α(T ) ∈ (K     p    ) . In this case, the Hilbert
+                    ′
+ symbol {α(T ), ι(α )(T )}K is trivial and also δT − α(T )δ0 is a zero divisor in Aρ ,
+                                                      p
+
+
+ whereby ϕK (α) = invK (Aρ ) = 0.                                                       
+   In order to complete the proof of Theorem 2.1, it remains to characterise α′ in
+ the special case p = 3.
+ Proposition 2.14. Let ξ ∈ H 1 (K, E[3]) and let α ∈ L× , ρ ∈ (R ⊗K R)× be
+ compatible representatives for w1 (ξ) and w2 (ξ) respectively. If λ = {S1 , S2 , S3 } ∈ Λ
+ then δλ3 = α′ (λ)δ0 where
+                 α′ (λ) = α(S1 ) + α(S2 ) + α(S3 ) − 3ρ(S1 , S2 )ρ(S3 , −S3 ).
+ Proof. Since δλ3 ∈ Kδ0 , only the terms δSi δSj δSk where Si + Sj + Sk = 0 make a
+ contribution. Since the points on a line sum to zero, we have S1 + S2 + S3 = 0
+ and therefore,
+                 X 3 X                 X
+       δλ3 =        δS =        δS3 +             δSi δSj δSk
+                      S∈λ                S∈λ       {i,j,k}={1,2,3}
+                     X             X
+             =             δS3 +         (δSi δSj + δSj δSi )δ−Si −Sj
+                     S∈λ           i<j
+                     X           X  1/2             1/2
+                                                                 
+             =             δS3 +    e3 (Si , Sj ) + e3 (Sj , Si ) ρ(Si , Sj )δSi +Sj δ−Si −Sj
+                     S∈λ           i<j
+                                                        1/2
+ Since λ does not pass through zero, e3 (Si , Sj ) is a primitive cube root of unity
+                       1/2           1/2
+ and, consequently, e3 (Si , Sj ) + e3 (Sj , Si ) = −1. Lemma 2.5 shows that δS3 =
+ α(S)δ0 for all S ∈ λ. Therefore, δλ3 = α′ (λ)δ0 where
+                          X          X
+                α′ (λ) =    α(S) −       ρ(Si , Sj )ρ(Si + Sj , −Si − Sj ).
+                                   S∈λ            i<j
+                 ×
+      Let γ ∈ R be as in Definition 2.3. For i < j, we expand
+ρ(Si , Sj )ρ(Si + Sj , −Si − Sj ) = γ(Si )γ(Sj )γ(Si + Sj )−1 γ(Si + Sj )γ(−Si − Sj )γ(0)−1
+                                           = γ(Si )γ(Sj )γ(Sk )
+ where {i, j, k} = {1, 2, 3}. Therefore,
+                          X            Y
+              α′ (λ) =        α(S) − 3   γ(S)
+                                   S∈λ              S∈λ
+                            = α(S1 ) + α(S2 ) + α(S3 ) − 3ρ(S1 , S2 )ρ(S3 , −S3 ).
+                                                                                                
+                      COMPUTING THE CASSELS–TATE PAIRING                             15
+
+Corollary 2.15. In the case p = 3, Theorem 2.1 holds with α′ = TrM/L′ (α) −
+3NM/L′ (α)1/3 for some choice of cube root.
+
+Proof. With notation as in the previous proof we have
+     X                                Y           Y
+        α(S) = TrM/L′ (α)(λ) and          γ(S)3 =     α(S) = NM/L′ (α)(λ).
+       S∈λ                               S∈λ           S∈λ
+
+                                                                                     
+   If the only element x ∈ L′ satisfying x3 = 1 is the element 1 itself, then Corol-
+lary 2.15 defines α′ uniquely in the case p = 3. However, if L′ contains a non-trivial
+cube root of unity, then we must do more to pin down the correct choice of cube
+root of NM/L′ (α).
+
+Proposition 2.16. Let ξ ∈ H 1 (K, E[3]), and α ∈ L× a representative for w1 (ξ).
+    (i) There exist r ∈ L+ and s ∈ L′ such that NL/L+ (α) = r 3 , NM/L′ (α) = s3 ,
+        αNL+ /K (r) = rNM/L (s) and NL/K (α) = NL′ /K (s).
+   (ii) If r and s are as in (i) then there exists ρ ∈ (R ⊗K R)× , a representative
+        for w2 (ξ) compatible with α, such that for all λ = {S1 , S2 , S3 } ∈ Λ we have
+        s(λ) = ρ(S1 , S2 )ρ(S3 , −S3 ).
+
+Proof. (i) Let ρ ∈ (R ⊗K R)× be a representative for w2 (ξ) compatible with α,
+              ×
+and let γ ∈ R be as in Definition 2.3.
+                                            Q
+  We put r(±T ) = γ(T )γ(−T ) and s(λ) = T ∈λ γ(T ). It is easy to check that r
+and s are Galois equivariant, and so belong to L+ and L′ . We compute
+NL/L+ (α)(±T ) = α(T )α(−T ) = γ(T )3 γ(−T )3 = r(±T )3 ,
+                  Q             Q
+ NM/L′ (α)(λ) = T ∈λ α(T ) = T ∈λ γ(T )3 = s(λ)3 ,
+                        Q                         Q
+α(T )NL+ /K (r) = γ(T )3 06=P ∈E[3] γ(P ) = r(±T ) T ∈λ s(λ) = r(±T )NM/L (s)(T ),
+                  Q                   Q
+     NL/K (α) = 06=P ∈E[3] γ(P )3 = λ∈Λ s(λ) = NL′ /K (s).
+(ii) If r and s are chosen as in the proof of (i), then
+(13)                        s(λ) = ρ(S1 , S2 )ρ(S3 , −S3 ).
+for all λ = {S1 , S2 , S3 } ∈ Λ. We must show that this still holds, for some ρ
+compatible with α, whenever r and s satisfy the conditions in (i).
+       e = P(E[3]) ∪ Λ be the set of all lines in E[3]. We write Map(E[3], µ3 )/µ3
+   Let Λ
+for the quotient of Map(E[3], µ3 ) by the constant maps. We claim there is an
+exact sequence
+               Map(E[3], µ3)                 Map(E[3], µ3 )
+(14)                         → Map( e
+                                   Λ, µ3 ) →                × µ3
+                   µ3                            µ3
+16                        TOM FISHER AND RACHEL NEWTON
+                                      Q
+where the first map is θ 7→ (λ 7→     T ∈λ θ(T )) and second map is
+                                      Q                  Q
+                         φ 7→ (T 7→            e φ(λ),
+                                          T ∈λ∈Λ         λ∈Λ φ(λ)).
+
+The exactness is checked by linear algebra over F3 .
+   If we change our choices of r and s in (i), then they change by an element
+φ ∈ Map(Λ, e µ3 ). If both choices of r and s satisfy αNL+ /K (r) = rNM/L (s), then
+                          Q
+φ has the property that T ∈λ∈Λe φ(λ) is independent of T ∈ E[3]. If both choices
+                                                                    Q
+of s satisfy NL/K (α) = NL′ /K (s), then φ has the property that λ∈Λ φ(λ) = 1.
+So, by the exact sequence (14), there exists θ ∈ Map(E[3], µ3 ) with θ(0) = 1 and
+        Q                      e It is easy to write the map
+φ(λ) = T ∈λ θ(T ) for all λ ∈ Λ.
+              ∂θ : E[3] × E[3] → µ3 ;        (S, T ) 7→ θ(S)θ(T )/θ(S + T )
+in terms of φ. Hence, if φ is Galois equivariant then so is ∂θ.
+   Since R and L are the étale algebras of E[3] and E[3] \ {0}, we have R = K × L,
+and there is a natural inclusion L× ⊂ R× . We may then view w1 , as defined in (3),
+as a map w1 : H 1 (K, E[3]) → R× /(R× )3 . It fits in the exact sequence
+                     w           ∂                                    w
+     0−→E(K)[3] −→ µ3 (R) −→ (∂µ3 (R))GK −→H 1 (K, E[3]) −→
+                                                          1
+                                                            R× /(R× )3
+Lemma 1.1 states that w1 is injective. This means that (∂µ3 (R))GK = ∂(µ3 (R)).
+Therefore, multiplying θ ∈ µ3 (R) by w(T ) for some T ∈ E[3], we may assume that
+θ ∈ µ3 (R). In other words, θ itself and not just ∂θ is Galois equivariant. Then,
+replacing γ and ρ by γθ and ρ∂θ, we see that the conditions of Definition 2.3 are
+still satisfied, but now (13) holds for the new s.                             
+Corollary 2.17. In the case p = 3, let r and s be as described in Proposition 2.16.
+Then Theorem 2.1 holds with α′ = TrM/L′ (α) − 3s.
+Proof. Let ρ ∈ (R ⊗K R)× be as described in part (ii) of Proposition 2.16.
+Then for all λ = {S1 , S2 , S3 } ∈ Λ, we have s(λ) = ρ(S1 , S2 )ρ(S3 , −S3 ). Using
+                                            P
+this ρ in Proposition 2.14 we get α′ (λ) = 3i=1 α(Si ) − 3ρ(S1 , S2 )ρ(S3 , −S3 ) =
+TrM/L′ (α)(λ) − 3s(λ).                                                            
+Remark 2.18. In the case where [K(E[3]) : K] is coprime to 3, Lemma 2.12 allows
+us to reduce to the case where all the 3-torsion is defined over K. If S, T ∈ E[3] are
+a basis such that e3 (S, T ) = ζ3 , then we can choose γ in Definition 2.3 such that for
+0 ≤ a, b ≤ 2, γ(aS+bT ) = γ(S)a γ(T )b . Consequently, we obtain ι(α′ )(T ) = α(S)+
+α(S +T )+α(S −T )−3γ(S)γ(S +T )γ(S −T ) = α(S)NK(γ(T ))/K (1+γ(T )+γ(T )2).
+Thus, the relevant Hilbert norm residue symbol is {α(T ), α(S)} and, for n = 3,
+we recover the formula given in [30] for the period-index obstruction with full level
+n-structure.
+                      COMPUTING THE CASSELS–TATE PAIRING                            17
+
+                           3. Global computations
+   In this section, C ⊂ P2 will be a smooth plane cubic defined over a number
+field K. We suppose that C is everywhere locally soluble. We write “sum” for
+the isomorphism Pic0 (C) ∼  = E, where E is the Jacobian of C. The hyperplane
+section of C (i.e. intersection of C with a line) is a degree 3 effective K-rational
+divisor H on C, defined up to linear equivalence. If H ′ is another degree 3 effective
+K-rational divisor on C, then the linear system |H ′| can be used to define a new
+embedding C ⊂ P2 with hyperplane section H ′ .
+   We are interested in the following problem.
+
+Problem 3.1. Given a smooth plane cubic C ⊂ P2 with hyperplane section H,
+and a point P ∈ E(K), find equations for an embedding C → P2 whose image is
+a smooth plane cubic with hyperplane section H ′ satisfying sum(H ′ − H) = P .
+
+   As described in the proof of [36, Lemma 1], the K-rational effective divisors H ′
+in the required linear equivalence class correspond to the K-rational points on a
+certain Brauer-Severi surface V . Since C is everywhere locally soluble, so is V .
+By the Hasse principle for Brauer-Severi varieties we know that V (K) 6= ∅, and
+so H ′ exists. Writing down equations for V and then searching for a K-rational
+point is unlikely to be practical. We therefore take a different approach.
+   First, we explain how a solution to Problem 3.1 helps us compute the Cassels–
+Tate pairing. In Section 1, we take 0 6= T ∈ E[3] and, after extending our field
+K so that T ∈ E(K), aim to compute fT ∈ K(E) with div(fT ) = 3aT and
+sum(aT ) = T . Solving Problem 3.1 with P = T gives us aT in the form H ′ − H,
+and from this we can compute fT . To say a little about what fT looks like, we
+write K[x, y, z]d for the space of homogeneous polynomials of degree d, and L(D)
+for the Riemann-Roch space of a divisor D. We also suppose, for definiteness,
+that H = C ∩ {x = 0}. It is known (see for example [4, Theorem 7.3.1]) that for
+any d ≥ 1 the map
+                         K[x, y, z]d → L(dH) ;    f 7→ f /xd
+is surjective. Taking d = 3 shows we can write fT in the form f1 /x3 where f1 is
+a ternary cubic meeting C in divisor 3H ′ . By changing our choice of hyperplane
+section H, we could replace the denominator by the cube of any linear form.
+   We assume P 6= 0 (otherwise Problem 3.1 is trivial). The curve C may be
+embedded in P2 using either the linear system |H| or the linear system |H ′ |.
+The first of these gives the embedding we started with. Taking both embeddings
+together gives a map C → P2 × P2 . The image is defined by three bi-homogeneous
+forms of degree (1, 1). The coefficients may conveniently be arranged as a 3 × 3 × 3
+cube. These cubes have many fascinating properties. We first learnt of these from
+work of Bhargava and O’Neil (unpublished) and Bhargava and Ho [3]. See also
+[14], [22], [29].
+18                         TOM FISHER AND RACHEL NEWTON
+
+ If we arrange the coefficients of a 3 × 3 × 3 cube into three 3 × 3 matrices, say
+M1 , M2 , M3 , then
+(15)                     F (x, y, z) = det(xM1 + yM2 + zM3 )
+is a ternary cubic. Since we can slice the cube in three different directions, this
+gives us three different ternary cubics. As shown in [29, Theorem 1], two of these
+define the image of C under the embeddings corresponding to H and H ′. Moreover
+an isomorphism between these two plane cubics is given by the the 2 × 2 minors
+of the matrix of linear forms in (15). We can then adopt the point of view in
+Problem 3.1, namely that we have one curve with two different embeddings in P2 .
+   We are therefore interested in the following problem.
+Problem 3.2. Given a non-singular ternary cubic F ∈ K[x, y, z], find matrices
+M1 , M2 , M3 ∈ Mat3 (K) satisfying
+                        F (α, β, γ) = det(αM1 + βM2 + γM3 ).
+   This problem is also considered in [14], where an application to coding theory
+is suggested.
+   We label the coefficients of F by putting
+           F (x, y, z) = ax3 + by 3 + cz 3 + a2 x2 y + a3 x2 z
+                                 + b1 xy 2 + b3 y 2 z + c1 xz 2 + c2 yz 2 + mxyz.
+By a change of co-ordinates, we may assume c = F (0, 0, 1) 6= 0. Let AF be the
+free associative K-algebra on two indeterminates x and y subject to the relations
+deriving from the formal identity in α and β,
+                                  F (α, β, αx + βy) = 0.
+Explicitly, AF = K{x, y}/I where I is the ideal generated by the elements
+            cx3 + c1 x2 + a3 x + a,
+            c(x2 y + xyx + yx2 ) + c1 (xy + yx) + c2 x2 + mx + a3 y + a2 ,
+            c(xy 2 + yxy + y 2x) + c2 (xy + yx) + c1 y 2 + my + b3 x + b1 ,
+            cy 3 + c2 y 2 + b3 y + b.
+  In solving Problem 3.2, we are free to multiply F through by a scalar. If we
+scale so that F (0, 0, 1) = −1, then without loss of generality M3 = −I3 .
+Lemma 3.3. Let F ∈ K[x, y, z] be an irreducible ternary cubic with F (0, 0, 1) 6= 0,
+and let M1 , M2 ∈ Mat3 (K). The following are equivalent.
+      (i) F (α, β, γ) = λ det(αM1 + βM2 − γI3 ) for some λ ∈ K × .
+     (ii) There is a K-algebra homomorphism AF → Mat3 (K) with x 7→ M1 and
+          y 7→ M2 .
+                         COMPUTING THE CASSELS–TATE PAIRING                                19
+
+Proof. If (i) holds then γ 7→ F (α, β, γ) is a scalar multiple of the characteristic
+polynomial of αM1 + βM2 . So, by the Cayley-Hamilton theorem,
+
+(16)                              F (α, β, αM1 + βM2 ) = 0.
+
+Therefore, M1 and M2 satisfy the relations used to define AF . This proves (ii). If
+the minimal polynomial of αM1 +βM2 has degree 3 for infinitely many (α : β) ∈ P1
+then the converse is clear. Otherwise, after replacing M1 and M2 by suitable linear
+combinations, neither has minimal polynomial of degree 3. So M1 and M2 each
+have an eigenspace of dimension at least 2. Since these eigenspaces have non-
+trivial intersection, it follows by (16) that {F = 0} ⊂ P2 contains a line. This
+contradicts that F is irreducible.                                               
+
+   We have now reduced Problem 3.2 to finding a K-algebra homomorphism AF →
+Mat3 (K). Although the connection with Problem 3.2 is new, the algebra AF was
+previously studied by Kuo [26]. She showed that AF is an Azumaya algebra of
+rank 9 over its centre Z(AF ), and that Z(AF ) is isomorphic to the co-ordinate
+ring of the affine curve E \ {0}, where E is the Jacobian of C = {F = 0} ⊂ P2 .
+In particular we can specialise AF at any non-zero point of E to obtain a central
+simple algebra of dimension 9 over the field of definition of that point. In fact,
+Kuo only considered the special case c = 1 and a3 = b3 = c1 = c2 = 0, but the
+general case follows by making suitable changes of co-ordinates.
+   We put r = y(cx2 + c1 x + a3 ), s = −(cy 2 + c2 y + b3 ) and t = cx. Then, using the
+support for finitely presented algebras in Magma [5], we were able to check that
+the centre Z(AF ) is generated by2
+
+       ξ = c2 (xy)2 − (cy 2 + c2 y + b3 )(cx2 + c1 x + a3 ) + (cm − c1 c2 )xy + a3 b3
+
+and
+
+       η = rst + str + trs + a2 (st + ts) + b3 (tr + rt) + c1 (rs + sr)
+               + (b3 c1 − b1 c)r + (c1 a2 − c2 a)s + (a2 b3 − a3 b)t − 6abc + a2 b3 c1 .
+
+Moreover, the elements ξ and η satisfy
+
+(17)                   η 2 + A1 ξη + A3 η = ξ 3 + A2 ξ 2 + A4 ξ + A6 ,
+
+
+  2In fact, the elements δ                                                                2
+                             1 and δ2 in the proof of [26, Lemma 2.1] are equal, and ξ + m /3
+specialises to δ1 = δ2 = δ/2
+20                         TOM FISHER AND RACHEL NEWTON
+
+where
+
+           A1 = m,
+           A2 = −(a2 c2 + a3 b3 + b1 c1 ),
+           A3 = 9abc − (ab3 c2 + ba3 c1 + ca2 b1 ) − (a2 b3 c1 + a3 b1 c2 ),
+           A4 = −3(abc1 c2 + acb1 b3 + bca2 a3 )
+                 + a(b1 c22 + b23 c1 ) + b(a2 c21 + a23 c2 ) + c(a22 b3 + a3 b21 )
+                 + a2 c2 a3 b3 + b1 c1 a2 c2 + a3 b3 b1 c1 ,
+           A6 = −27a2 b2 c2 + 9abc(ab3 c2 + ca2 b1 + ba3 c1 ) + . . . + abcm3 .
+
+The polynomials Ai ∈ Z[a, b, c, . . . , m] are the coefficients of the Weierstrass equa-
+tion for the Jacobian specified in [2]. These were obtained by modifying the
+classical formulae in [1].
+   Let 0 6= P = (xP , yP ) ∈ E(K). Then the specialisation AF,P of AF at P is the
+quotient of AF by the extra relations xP = ξ and yP = η. By the work of Kuo
+cited above, AF,P is a central simple algebra over K of dimension 9. It therefore
+represents an element in Br(K)[3]. Kuo also shows that if C = {F = 0} ⊂ P2 has
+a K-rational point, then the Azumaya algebra AF splits. By our assumption that
+C is everywhere locally soluble, and the local-to-global principle for the Brauer
+group, it follows that AF,P ∼= Mat3 (K). If we can find such an isomorphism then
+this immediately gives us a K-algebra homomorphism AF → Mat3 (K) and hence,
+by Lemma 3.3, a solution to Problem 3.2.
+   The following lemma shows that the point P in the statement of Problem 3.1,
+and the point P in the above solution to Problem 3.2 are the same.
+
+Lemma 3.4. Suppose we solve Problem 3.2 by finding an isomorphism AF,P ∼     =
+Mat3 (K) for some 0 6= P ∈ E(K). Then the 3 × 3 × 3 cube we obtain defines a
+genus one curve C ⊂ P2 × P2 whose projections onto each factor are plane cubics
+with hyperplane sections H and H ′ satisfying sum(H − H ′ ) = P .
+
+Proof. For the proof, we may work over an algebraically closed field, and change
+coordinates so that C = E is an elliptic curve in Weierstrass form. Moving the
+point P to (x, y) = (0, 0), we may assume that E has Weierstrass equation
+
+(18)                           y 2 + a3 y = x3 + a2 x2 + a4 x.
+
+The image of (x, y) 7→ (1 : y : x) is defined by the ternary cubic
+
+                  F (x, y, z) = xy 2 + a3 x2 y − z 3 − a2 xz 2 − a4 x2 z.
+                       COMPUTING THE CASSELS–TATE PAIRING                               21
+
+Using (17) to compute the Jacobian, we recover the Weierstrass equation (18).
+Then AF,P ∼= Mat3 (K) via
+                                                       
+                       0 0 1                    0   0 0
+                                                       
+               x 7→  −a   0   0 ,      y →
+                                           7 −1 0 0 .
+                        3                              
+                      −a4 0 −a2                 0 −1 0
+In particular, we check that ξ 7→ 0 and η 7→ 0. The images of x, y and −1
+in Mat3 (K) form a 3 × 3 × 3 cube. Let Fi be the bi-homogeneous form whose
+coefficients are given by the ith rows of these matrices, as follows,
+            F1 (x1 , y1, z1 ; x2 , y2 , z2 ) = −z1 x2 + x1 z2 ,
+            F2 (x1 , y1, z1 ; x2 , y2 , z2 ) = −a3 x1 x2 − y1 x2 − z1 y2 ,
+            F3 (x1 , y1, z1 ; x2 , y2 , z2 ) = −a4 x1 x2 − y1 y2 − a2 x1 z2 − z1 z2 .
+Then F1 , F2 , F3 define the image of E → P2 × P2 via
+                     (x, y) 7→ ((1 : y : x), (1 : −(y + a3 )/x : x)).
+Projecting onto each factor gives two embeddings E ⊂ P2 with hyperplane sections
+H = 3.0 and H ′ = 2.0 + P . In particular, sum(H ′ − H) = P .                 
+  We have now reduced Problems 3.1 and 3.2 to the following problem.
+Problem 3.5. Let K be a number field. Given structure constants for a K-algebra
+A known to be isomorphic to Mat3 (K), find such an isomorphism explicitly.
+  We briefly discuss two algorithms for solving this problem.
+Norm equations. By a theorem of Wedderburn (see [25, Theorem 2.9.17]), every
+central simple algebra of dimension 9 is a cyclic algebra. By following the proof
+(see [19] or [21] for details), Problem 3.5 reduces to that of solving a norm equation
+for a cyclic cubic extension L/K. Algorithms for solving norm equations do exist
+(see [9, Section 7.5]), but as they involve computing the class group and units for
+L, they are rarely practical in the applications of interest to us.
+Minimisation and reduction. This approach was first suggested by M. Stoll,
+but with an ad hoc approach to the reduction. The “minimisation” stage is to
+compute a maximal order O in A, using the algorithm in [23], [32]. For the
+“reduction” stage we compute trivialisations A⊗K Kv ∼ = Mat3 (Kv ) for each infinite
+place v, and use this to embed O as a lattice in a Euclidean space of dimension
+dimQ (A) = 9[K : Q]. We then search for a zero-divisor in A by looking at
+short vectors in this lattice. Once a zero-divisor is found, it is easy to find an
+isomorphism A ∼ = Mat3 (K), as described for example in [19, Section 5]. In [11,
+Paper III, Section 6] it is shown that if K = Q then the shortest vector in the
+22                           TOM FISHER AND RACHEL NEWTON
+
+lattice is a zero-divisor. In practice, a zero-divisor can then be found by the LLL
+algorithm. In [24], a complexity-theoretic result is proved describing the behaviour
+of the algorithm over a general number field. The algorithm is only practical if
+the discriminant of K is sufficiently small.
+
+                                        4. Example
+  In this section, we illustrate our work by computing the Cassels–Tate pairing on
+the 3-Selmer group of the elliptic curve 17127b1 in [10]. This elliptic curve E/Q
+has Weierstrass equation
+(19)               y 2 + xy + y = x3 − x2 − 19163564x − 34134737802.
+The Galois representation ρE,3 : Gal(Q/Q) → GL2 (Z/3Z) is surjective. Therefore,
+the étale algebras L, L′ and M, defined in Section 1, are fields. We find that
+L = Q(u) and L′ = Q(v), where u and v are roots of X 8 − 5X 6 + 6X 4 − 3 = 0 and
+X 8 − 6X 4 + 19X 2 − 3 = 0. Moreover, M = L(θ) where θ3 = 2u6 − 6u4 − 3u2 + 1.
+The isomorphism ι : L′ (ζ3 ) ∼
+                             = L(ζ3 ) and embedding L′ ⊂ M are given by
+                      v 7→ 31 (2ζ3 + 1)(u7 − 4u5 + u3 + 3u),
+(20)
+                      v 7→ 31 (2u5 − 7u3 )θ−1 + 31 (u7 − 4u5 + u3 + 3u).
+  The bad primes of E are 3, 11 and 173. Let S the set of primes of L dividing
+these primes, and
+            L(S, 3) = {x ∈ L× /(L× )3 : ordp (x) ≡ 0 (mod 3) for all p 6∈ S}.
+By Lemma 1.5(i), we have
+                         S (3) (E/Q) ⊂ L(S, 3) ∩ Im(w1 ).
+We find that L(S, 3) ∩ Im(w1 ) ∼ = (Z/3Z)3 is generated by
+       α = 21 (u7 + u6 − 4u5 − 3u4 + 2u3 + 1),
+       β = 21 (u7 − 6u5 + 10u3 + 3u2 − 3u − 5),
+     γ = 21 (632u7 − 142u6 − 2275u5 + 642u4 + 629u3 − 720u2 + 1059u − 625),
+and that S (3) (E/Q) ∼= (Z/3Z)2 is the subgroup generated by α and γ. Moreover,
+for each of the primes p = 3, 11, 173, we find that H 1 (Qp , E[3]) ∼   = (Z/3Z)2 is
+generated by the images of β and γ.
+   Let α′ = TrM/L′ (α) − 3NM/L′ (α)1/3 . Since µ3 6⊂ L′ , there is no ambiguity in the
+choice of cube root. Explicitly,
+                 α′ = 61 (2v 7 − 2v 6 + v 5 − v 4 − 10v 3 + 19v 2 + 48v − 21).
+     Factoring into prime ideals in OL , we find
+        11OL = p1 p2 p33 ,        Np1 = Np2 = 11,        Np3 = 112 ,
+       173OL = q1 q2 q3 q4 q5 ,   Nq1 = Nq2 = 173,        Nq3 = Nq4 = Nq5 = 1732 .
+                         COMPUTING THE CASSELS–TATE PAIRING                             23
+
+For p = 11, 173 we work with the embeddings L ⊂ Qp corresponding to p1 and
+q1 . In other words, for both p = 11 and p = 173, we choose a torsion point
+0 6= T ∈ E[3] defined over Qp . By (20), this also gives an embedding L′ ⊂ Qp (ζ3 ).
+Let ϕp = ϕQp be as defined in Section 2. Then, up to a global choice of sign3,
+                              ϕp (α) = Indζ3 (α, α′)p ,
+where Indζ3 is the isomorphism µ3 ∼  = 13 Z/Z sending ζ3 7→ 13 , and ( , )p is the
+3-Hilbert norm residue symbol on Qp (ζ3 ). By Lemma 1.5(i), Tate local duality
+and the product formula (6), we have ϕ3 (α) + ϕ11 (α) + ϕ173 (α) = 0. We use this
+relation to compute ϕ3 (α) from ϕ11 (α) and ϕ173 (α). Repeating for α, β, γ, . . . we
+find that ϕp takes values:
+                           p    α   β   γ αβ βγ αγ αβγ
+                           3    0   1   0    0   −1     0     1
+                           11   0 −1 0       0    0     0     1
+                          173 0     0   0    0    1     0     1
+We have identified 31 Z/Z ∼= Z/3Z for readability. The final column is not needed in
+what follows, but was computed as a check on our calculations. Recalling that ϕp
+is a quadratic form, we can now read off using (9) that the associated symmetric
+bilinear form [ , ]p takes values:
+            [ , ]3   α     β    γ    [ , ]11 α β γ          [ , ]173 α β γ
+              α      0    −1 0          α     0 1 0           α      0 0 0
+              β      −1 −1 1            β     1 1 1           β      0 0 1
+              γ      0     1    0       γ     0 1 0           γ      0 1 0
+   These calculations are in agreement with the fact that, since α, γ ∈ S (3) (E/Q),
+we have [α, α]p = [α, γ]p = [γ, γ]p = 0 for all primes p. Since the local pairing (5)
+is non-degenerate, we could also have predicted in advance that [β, γ]p 6= 0 for
+p = 3, 11, 173.
+   The Selmer group elements α, γ, αγ, α/γ correspond to plane cubics Cm for
+m = 1, . . . , 4. We used the algorithms in [11], implemented in Magma, to compute
+the following equations for Cm .
+  12x3 + 7x2 y − x2 z + 20xy 2 − 99xyz + 24xz 2 + 43y 3 + 13y 2z − 17yz 2 + 80z 3 = 0
+9x3 − 26x2 y − 7x2 z + 47xy 2 − 25xyz + 105xz 2 + 16y 3 + 47y 2z + 27yz 2 + 54z 3 = 0
+x3 + 2x2 y − 15x2 z + 40xy 2 − 11xyz + 111xz 2 + 8y 3 + 91y 2z + 131yz 2 + 344z 3 = 0
+  4x3 − 2x2 y − x2 z − 9xy 2 − 41xyz + 97xz 2 + 29y 3 − 23y 2z + 257yz 2 + 282z 3 = 0
+  3This depends on the relationship between the embeddings (20) and the Weil pairing.
+24                            TOM FISHER AND RACHEL NEWTON
+
+These equations have been minimised and reduced (see [12]) and so, in particular,
+the Cm have the same primes of bad reduction as E.
+   In each case m = 1, . . . , 4, we used the method in Section 3 to compute a
+ternary cubic fm with coefficients in L meeting Cm in 3 non-collinear points each
+with multiplicity 3. In our example, L is a number field, but in general a similar
+calculation is necessary over each constituent field of L. The rational function
+fm /x3 has divisor 3H ′ − 3H, where H is the hyperplane section and H ′ is another
+effective divisor of degree 3. Then [H ′ −H] ∈ Pic0 (Cm ) ∼
+                                                          = E is a non-zero 3-torsion
+point defined over L. In our example, there are only two such points, say ±T . We
+can switch the sign by replacing fm by its Gal(L/L+ )-conjugate. Determining the
+right choice of sign takes some care; see Remark 4.1 below.
+   We scaled each fm so that (i) the rational function fm /x3 is as described in
+Lemma 1.2, (ii) the coefficients of fm are in OL , and (iii) fm and the ternary cubic
+defining Cm are linearly independent mod p for all primes p 6∈ S. In general,
+it might be necessary to enlarge S to achieve the last of these conditions. By
+Lemma 1.5, the only primes to contribute to the pairing will be p = 3, 11, 173.
+   The interested reader can find the fm in the accompanying Magma file. We
+have also included the formula for f1 in Appendix A.
+   Evaluating each fm at a Qp -point4 on Cm , we obtained the following elements
+of L×     × 3
+     p /(Lp ) , where Lp = L ⊗Q Qp .
+
+                                   p        f1       f2       f3      f4
+                                   3        γ     βγ          βγ 2 β 2 γ 2
+                                   11       γ2       1         γ      γ
+                                  173       β    β 2γ          1    β 2γ 2
+Using the entries in the column headed f1 , we compute
+                          hα, αi = [γ, α]3 + [γ 2 , α]11 + [β, α]173 = 0,
+(21)
+                          hα, γi = [γ, γ]3 + [γ 2 , γ]11 + [β, γ]173 = 1.
+Repeating for f2 , f3 , f4 , the Cassels–Tate pairing is given by
+                                    h, i         α        γ αγ α/γ
+                                        α        0        1     1    −1
+(22)                                    γ        −1 0 −1             −1
+                                       αγ        −1 1           0      1
+                                     α/γ         1        1 −1         0
+This is in agreement with the fact that the pairing is bilinear and alternating. Had
+we assumed these properties from the outset, it would only have been necessary
+     4We were careful to choose points that are not p-adically close to the zeros of f
+                                                                                         m.
+                      COMPUTING THE CASSELS–TATE PAIRING                            25
+
+to compute one non-zero value of the pairing. So the only reason for computing
+more than one of the fm was to help check our calculations.
+   In conclusion, the Cassels–Tate pairing on S (3) (E/Q) ∼
+                                                          = (Z/3Z)2 is non-zero,
+and hence non-degenerate. It follows that rank E(Q) = 0 and the 3-primary part
+of X(E/Q) is (Z/3Z)2 . The first of these facts could more easily be checked by
+2-descent. The second could have been checked using 9-descent (as described in
+[13]), but our method has the advantage of not requiring any class group and unit
+calculations beyond those needed for the 3-descent.
+Remark 4.1. Replacing fm by its Gal(L/L+ )-conjugate has the effect of changing
+the sign of every entry in the mth row of (22). We now explain how we made these
+sign choices in a consistent way. We limit ourselves to a few brief details, since for
+the applications in the last paragraph we only need that the pairing is non-zero.
+   We fix a 3-torsion point T ∈ E(L), written in terms of the Weierstrass equa-
+tion (19). Each plane cubic Cm corresponds to a pair of inverse elements in
+S (3) (E/Q). The choice of sign could be fixed by specifying an isomorphism
+Pic0 (Cm ) ∼= E or a covering map Cm → E. Instead, we scale the ternary cu-
+bic defining Cm so that it has the same invariants c4 and c6 as (19). This scaling
+is unique up to sign, and by [17, Theorem 2.5] the choice of sign corresponds to
+that in S (3) (E/Q). By specialising the sign ± to + in [17, Theorem 7.2], and using
+the torsion point T chosen above, we may scale the equations for the Cm so that
+they correspond to α, γ, αγ, α/γ ∈ L× /(L× )3 , rather than to the inverses of these
+elements. Then, when computing the ternary cubic fm in Section 3, we work with
+the algebra AF,P , where F is the equation for Cm we just fixed, and P is the image
+of T under the isomorphism between the elliptic curves (19) and (17) which when
+written in the form x = u2 x′ + r, y = u3 y ′ + u2 sx′ + t has u = +1.
+Remark 4.2. We have only computed the Cassels–Tate pairing up to a global
+choice of sign. To compute it exactly, we would have to fix a sign convention for
+the Weil pairing and check that the embeddings (20) are compatible with it. We
+would also have to expand on Remark 4.1.
+26                         TOM FISHER AND RACHEL NEWTON
+
+                               Appendix A. Formulae
+     The ternary cubic f1 in the example of Section 4 is
+
+      f1 = (10u7 − 8u6 − 56u5 + 42u4 + 60u3 − 39u2 + 36u − 29)x3
+         + 21 (76u7 − 30u6 − 321u5 + 136u4 + 173u3 − 70u2 + 213u − 103)x2 y
+         + 12 (−43u7 − 24u6 + 118u5 + 8u4 − 106u3 + 67u2 + 15u + 43)x2 z
+         + 21 (135u7 − 74u6 − 499u5 + 260u4 + 145u3 − 47u2 + 210u − 118)xy 2
+         + 12 (129u7 + 48u6 − 446u5 − 75u4 + 73u3 − 15u2 + 237u − 36)xyz
+         + 12 (83u7 − 19u6 − 200u5 + 192u4 − 27u3 + 78u2 + 54u − 82)xz 2
+         + 21 (15u7 − 40u6 − 32u5 + 79u4 − 87u3 + 47u2 − 27u + 32)y 3
+         + 21 (−61u7 + 46u6 + 295u5 − 260u4 − 299u3 + 149u2 − 300u + 240)y 2z
+         + 12 (−140u7 + 84u6 + 537u5 − 314u4 − 193u3 + 32u2 − 405u + 167)yz 2
+         + 12 (−105u7 − 86u6 + 276u5 + 158u4 + 26u3 − 11u2 − 189u − 115)z 3 .
+
+
+                                       References
+  [1] S.Y. An, S.Y. Kim, D.C. Marshall, S.H. Marshall, W.G. McCallum and A.R. Perlis,
+      Jacobians of genus one curves, J. Number Theory 90 (2001), no. 2, 304–315.
+  [2] M. Artin, F. Rodriguez-Villegas and J. Tate, On the Jacobians of plane cubics, Adv. Math.
+      198 (2005), no. 1, 366–382.
+  [3] M. Bhargava and W. Ho, On the average sizes of Selmer groups in families of elliptic
+      curves, in preparation.
+  [4] C. Birkenhake and H. Lange, Complex abelian varieties, Second edition, Grundlehren der
+      Mathematischen Wissenschaften, 302, Springer-Verlag, Berlin, 2004.
+  [5] W. Bosma, J. Cannon and C. Playoust, The Magma algebra system I: The user language,
+      J. Symb. Comp. 24, 235-265 (1997). See also http://magma.maths.usyd.edu.au/magma/
+  [6] J.W.S. Cassels, Arithmetic on curves of genus 1, I. On a conjecture of Selmer, J. reine
+      angew. Math. 202 1959 52–99.
+  [7] J.W.S. Cassels, Arithmetic on curves of genus 1, IV. Proof of the Hauptvermutung, J.
+      reine angew. Math. 211 (1962), 95–112.
+  [8] J.W.S. Cassels, Second descents for elliptic curves, J. reine angew. Math. 494 (1998),
+      101–127.
+  [9] H. Cohen, Advanced topics in computational number theory, Graduate Texts in Mathe-
+      matics, 193, Springer-Verlag, Berlin, 2000.
+ [10] J.E. Cremona, Algorithms for modular elliptic curves, Cambridge University Press, Cam-
+      bridge, 1997. See also http://www.warwick.ac.uk/~masgaj/ftp/data/
+ [11] J.E. Cremona, T.A. Fisher, C. O’Neil, D. Simon and M. Stoll, Explicit n-descent on elliptic
+      curves, I Algebra, J. reine angew. Math. 615 (2008) 121-155; II Geometry, J. reine angew.
+      Math. 632 (2009) 63-84; III Algorithms, preprint, http://arxiv.org/abs/1107.3516
+                       COMPUTING THE CASSELS–TATE PAIRING                                     27
+
+[12] J.E. Cremona, T.A. Fisher and M. Stoll, Minimisation and reduction of 2-, 3- and 4-
+     coverings of elliptic curves, Algebra & Number Theory 4 (2010), no. 6, 763-820.
+[13] B. Creutz, Second p-descents on elliptic curves, to appear in Math. Comp.,
+     http://dx.doi.org/10.1090/S0025-5718-2013-02713-5
+[14] A. Deajim and D. Grant, Space-time codes and non-associative division algebras arising
+     from elliptic curves, in Computational arithmetic geometry, K.E. Lauter and K.A. Ribet
+     (eds.), Contemp. Math., 463, Amer. Math. Soc., Providence, RI, 2008.
+[15] Z. Djabri, E.F. Schaefer and N.P. Smart, Computing the p-Selmer group of an elliptic
+     curve, Trans. Amer. Math. Soc. 352, 5583–5597 (2000).
+[16] T.A. Fisher, The Cassels–Tate pairing and the Platonic solids, J. Number Theory 98
+     (2003), no. 1, 105–155.
+[17] T.A. Fisher, Testing equivalence of ternary cubics, in Algorithmic number theory (ANTS
+     VII), F. Hess, S. Pauli, M. Pohst (eds.), Lecture Notes in Comput. Sci. 4076, Springer,
+     2006, 333-345.
+[18] T.A. Fisher, E.F. Schaefer and M. Stoll, The yoga of the Cassels–Tate pairing, LMS J.
+     Comput. Math. 13 (2010), 451–460.
+[19] W.A. de Graaf, M. Harrison, J. Pı́lniková and J. Schicho, A Lie algebra method for rational
+     parametrization of Severi-Brauer surfaces, J. Algebra 303 (2006), no. 2, 514–529.
+[20] D. Haile, On the Clifford algebra of a binary cubic form, Amer. J. Math. 106 (1984), no.
+     6, 1269–1280.
+[21] D. Haile, A useful proposition for division algebras of small degree, Proc. Amer. Math.
+     Soc. 106 (1989), no. 2, 317–319.
+[22] W. Ho, Orbit parametrizations of curves, Ph.D. thesis, Princeton University, 2009.
+[23] G. Ivanyos and L. Rónyai, Finding maximal orders in semisimple algebras over Q, Comput.
+     Complexity 3 (1993), no. 3, 245–261.
+[24] G. Ivanyos, L. Rónyai and J. Schicho, Splitting full matrix algebras over algebraic number
+     fields, J. Algebra 354 (2012), 211–223.
+[25] N. Jacobson, Finite-dimensional division algebras over fields, Springer-Verlag, Berlin,
+     1996.
+[26] J.-M. Kuo, On an algebra associated to a ternary cubic curve, J. Algebra 330 (2011),
+     86–102.
+[27] J.R. Merriman, S. Siksek and N.P. Smart, Explicit 4-descents on an elliptic curve, Acta
+     Arith. 77 (1996), no. 4, 385–404.
+[28] J.S. Milne, Arithmetic duality theorems, Second edition, BookSurge, LLC, Charleston, SC,
+     2006.
+[29] K.O. Ng, The classification of (3, 3, 3)-trilinear forms, J. reine angew. Math. 468 (1995),
+     49–75.
+[30] C. O’Neil, The period-index obstruction for elliptic curves, J. Number Theory 95 (2002),
+     no. 2, 329–339.
+[31] B. Poonen and M. Stoll, The Cassels–Tate pairing on polarized abelian varieties, Ann. of
+     Math. (2) 150 (1999), no. 3, 1109–1149.
+[32] L. Rónyai, Computing the structure of finite algebras, J. Symbolic Comput. 9 (1990), no.
+     3, 355–373.
+28                         TOM FISHER AND RACHEL NEWTON
+
+ [33] E.F. Schaefer, Computing a Selmer group of a Jacobian using functions on the curve.
+      Math. Ann. 310 (1998), no. 3, 447–471.
+ [34] E.F. Schaefer and M. Stoll, How to do a p-descent on an elliptic curve, Trans. Amer.
+      Math. Soc. 356 (2004), no. 3, 1209–1231.
+ [35] J.-P. Serre, Local Fields, Graduate Texts in Mathematics, 67, Springer-Verlag, New York,
+      1979.
+ [36] H.P.F. Swinnerton-Dyer, 2n -descent on elliptic curves for all n, to appear in J. Lond.
+      Math. Soc., http://dx.doi.org/10.1112/jlms/jds063
+ [37] J. Tate, Duality theorems in Galois cohomology over number fields, Proc. Internat. Congr.
+      Mathematicians (Stockholm, 1962) pp. 288–295, Inst. Mittag-Leffler, Djursholm 1963.
+ [38] Ju. G. Zarhin, Noncommutative cohomology and Mumford groups, Mat. Zametki 15
+      (1974), 415–419; English translation: Math. Notes 15 (1974), 241–244.
+
+  University of Cambridge, DPMMS, Centre for Mathematical Sciences, Wilber-
+force Road, Cambridge CB3 0WB, UK
+  E-mail address: T.A.Fisher@dpmms.cam.ac.uk
+
+  University of Leiden, Mathematical Institute, PO Box 9512, 2300 RA Leiden,
+The Netherlands
+  E-mail address: newtonrd@math.leidenuniv.nl
+

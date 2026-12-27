@@ -1,0 +1,13 @@
+default(parisizemax,"3G");
+read("ct_setup.gp");
+ct_init(2,30);
+ct_galois();
+a=2; r=ct_lift(a); xi=r[1]; b=r[2];
+n3=xi*ct_sig(xi)*ct_sig2(xi);
+print("N_{M/L1}(xi)/a = ", n3/a);
+print("is rational norm eq: ", n3==a);
+print("sigma(b)/(b a) cube:", ct_iscubeM(ct_sig(b)/(a*b)));
+print("sigma(b)/(b)/N cube:", ct_iscubeM(ct_sig(b)/(b*n3)));
+print("sig3: ", ct_sig(ct_sig2(xi))==xi);
+print("sigma^3 id on b? ", ct_sig(ct_sig2(b))==b);
+quit;

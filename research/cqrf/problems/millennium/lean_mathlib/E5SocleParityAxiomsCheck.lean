@@ -1,0 +1,14 @@
+import E5SocleParity
+open E5SocleParity
+#print axioms pow_smul_eq_zero_of_socle_trivial
+#print axioms primary_group_trivial_of_socle_trivial
+#print axioms not_dvd_card_of_no_order_p
+#print axioms finite_socle_trivial_primary_part_trivial
+#print axioms alt_anti
+#print axioms alt_rank_even_aux
+#print axioms alt_rank_even
+#print axioms alt_nondeg_finrank_even
+#print axioms alt_eq_zero_of_basis_pair
+#print axioms alt_nondeg_basis_pair_ne_zero
+#print axioms zmod_alt_nondeg_finrank_even
+#print axioms zmod3_sq_alt_nondeg_ne_zero

@@ -1,0 +1,1712 @@
+                                                  SECOND ISOGENY DESCENTS AND THE BIRCH AND
+                                                    SWINNERTON-DYER CONJECTURAL FORMULA
+
+
+
+
+arXiv:1105.4018v2 [math.NT] 17 Sep 2012
+                                                                  BRENDAN CREUTZ AND ROBERT L. MILLER
+
+
+                                                 Abstract. Let ϕ : E → E ′ be an isogeny of prime degree ℓ between elliptic curves
+                                                 defined over a number field. We describe how to perform ϕ-descents on the nontrivial
+                                                 elements in the Shafarevich-Tate group of E ′ which are killed by the dual isogeny ϕ′ .
+                                                 This makes computation of ℓ-Selmer groups of elliptic curves admitting an ℓ-isogeny
+                                                 over Q feasible for ℓ = 5, 7 in cases where a ϕ-descent on E is insufficient and a full
+                                                 ℓ-descent would be infeasible. As an application we complete the verification of the
+                                                 full Birch and Swinnerton-Dyer conjectural formula for all elliptic curves over Q of
+                                                 rank zero or one and conductor less than 5000.
+
+
+
+
+                                                                                 1. Introduction
+                                             Let E/k be an elliptic curve over a number field k. The Mordell-Weil group E(k)
+                                          of rational points on E is known [23, 30] to be a finitely generated abelian group. Let
+                                          L(E/k, s) be the Hasse-Weil L-function of E. When k = Q it is known [31, 4] to be
+                                          an entire function on the complex plane. Its order of vanishing at s = 1 is called the
+                                          analytic rank, denoted ran (E/Q). Birch and Swinnerton-Dyer have conjectured [2] that
+                                          rank(E(Q)) = ran (E/Q), that the Shafarevich-Tate group X(E/Q) is finite and that
+                                          its order is related to the leading term of the Taylor expansion of L(E/Q, s) at s = 1
+                                          by a formula recalled below.
+                                             For any ℓ ≥ 2, the Mordell-Weil and Shafarevich-Tate groups are also related by an
+                                          exact sequence of finite abelian groups
+                                                             0 → E(k)/ℓE(k) → Sel(ℓ) (E/k) → X(E/k)[ℓ] → 0 .
+                                          The middle term is the ℓ-Selmer group of E. Its computation is referred to as an ℓ-
+                                          descent on E. This gives an unconditional bound on the Mordell-Weil rank or, when
+                                          the rank is known (e.g. for elliptic curves over Q of analytic rank 0 or 1), information
+                                          on the ℓ-torsion in the Shafarevich-Tate group. A detailed description of how to do an
+                                          ℓ-descent when ℓ is a prime is given in [26]. In practice, ℓ-descents typically require class
+                                          and unit group information in an extension of k obtained by adjoining the coordinates
+                                          of one or more nontrivial points in E[ℓ]. So, even over Q, ℓ-descents are not usually
+                                          feasible for primes larger than 3.
+
+                                            Date: 17 September 2012.
+                                                                                           1
+2                      BRENDAN CREUTZ AND ROBERT L. MILLER
+
+   When E admits an isogeny ϕ : E → E ′ of degree ℓ one can compute Selmer groups
+associated to ϕ and the dual isogeny ϕ′ . The two are related by a 5-term exact sequence
+(see (2.2) below), which often allows one to compute the full ℓ-Selmer group. The
+advantage to this approach is that, generically, a full ℓ-descent would require working
+with an extension of degree ℓ2 −ℓ (assuming E admits an ℓ-isogeny), whereas the ϕ- and
+ϕ′ -Selmer groups can be determined from class and unit group information in extensions
+of degree ℓ − 1. In many cases, the ϕ- and ϕ′ -Selmer groups can actually be determined
+with very little explicit computation. For details in various specific cases, the reader
+may wish to consult [1, 8, 13, 14, 17, 27, 28, 29]. General treatments are given in [26]
+and [22], the latter also containing a recent and rather thorough review of the existing
+literature. The disadvantages are that this does not apply to general elliptic curves
+and that, even when it does, it may fail to yield sufficient information to compute the
+ℓ-Selmer group.
+   The latter issue can be dealt with if one can determine the subgroup
+                            ϕ (X(E/k)[ℓ]) ⊂ X(E ′ /k)[ϕ′ ] .
+In principle this can be achieved by computing the Cassels pairing [5] on X(E ′ /k)[ϕ′ ] ×
+X(E ′ /k)[ϕ′ ]. When E[ℓ] ≃ Z/ℓZ × µℓ as a Galois module, the pairing can be evaluated
+by writing it as a sum of local pairings [15]. However, such splittings do not occur
+generically; over Q this is only possible for ℓ ≤ 5. In general one can try to reduce to
+the split case by passing to an appropriate extension [15, Section 2.5], but there is no
+guarantee that this will yield the required information over Q.
+   In this paper we give an alternative method for computing the subgroup ϕ (X(E/k)[ℓ]),
+analogous to the approach for computing ℓ2 -Selmer groups developed in [11, 12]. Given
+C ∈ X(E ′ /k)[ϕ′ ] we compute a finite set, called the ϕ-Selmer set of C, which consists
+of certain everywhere locally solvable coverings of C. This set is nonempty precisely
+when C admits a lift to X(E/k)[ℓ]. We refer to our method as a second ϕ-descent.
+Together with ϕ- and ϕ′ -descents on E ′ and E, this always allows one to determine the
+ℓ-Selmer group. All of the descents involved require class and unit group information
+in extensions of degree at most ℓ, making computation of ℓ-Selmer groups of general
+elliptic curves admitting an ℓ-isogeny over Q feasible in practice for ℓ = 5, 7.
+   As an application we complete the proof of the following theorem.
+Theorem 1.1. Let E be an elliptic curve over Q of conductor N < 5000 and such that
+ran (E/Q) ≤ 1. Then the full Birch and Swinnerton-Dyer conjecture holds for E. This
+means that ran (E/Q) is equal to the rank of E(Q), X(E/Q) is finite and that
+                                     Q
+             L(r) (E/Q, 1)    Ω(E) · p cp (E) · Reg(E(Q)) · #X(E/Q)
+                           =                                          ,
+                   r!                         #E(Q)2tors
+where cp (E) denotes the Tamagawa number at the prime p, Reg(E(Q)) is the regulator
+of E and Ω(E) is the integral over E(R) of the absolute value of the minimal invariant
+differential of E.
+                              SECOND DESCENT AND BSD                                    3
+
+   Several remarks are in order. Firstly we note that the bound of 5000 on the conductor
+is an arbitrary one, but it seemed to provide a good balance between challenge and
+feasibility. The restriction on the rank is less so. If ran (E/Q) ≤ 1 then it is known
+[19, 31, 4] that ran (E/Q) is equal to the rank of E(Q) and X(E/Q) is finite. However,
+there is no curve of rank greater than one for which X(E/Q) is known to be finite.
+The rank conjecture has been verified by John Cremona [9] for many individual curves
+with ran (E/Q) ≤ 3, in particular for all curves of conductor up to 130,000. Thus the
+hypothesis in Theorem 1.1 that ran (E/Q) ≤ 1 can be stated in terms of the algebraic
+rank instead. However, there is no curve of algebraic rank greater than three for which
+the rank conjecture is known, as there is no known method for proving that the analytic
+rank is what it appears to be in such cases.
+   Theorem 1.1 extends the efforts begun in [18], where the authors proved the ℓ-part
+of BSD (i.e. the claim that the order of X(E/Q) predicted by the formula is a rational
+number and that the exponent of ℓ in its prime factorization is the same as the expo-
+nent of the actual order of X(E/Q)) for such curves of conductor up to 1000 without
+complex multiplication, for ℓ = 2 and  Q for ℓ such that the mod-ℓ Galois representation
+attached to E is irreducible and ℓ ∤ p cp (E). In [21] the second author extended this
+to such curves of conductor up to 5000 for ℓ = 2, 3 and for all ℓ ≥ 5 such that the
+mod-ℓ representation is irreducible, regardless of complex multiplication or Tamagawa
+numbers.
+   The restriction to irreducible mod ℓ representations above owes itself to a result of
+Kolyvagin [19] which allows one to obtain upper bounds for ordℓ (#X(E/Q)) through
+suitable Heegner index computations. Neither Kolyvagin’s original result nor any of its
+various extensions (e.g. [18, 3.2 – 3.5] or [21, 5.1 – 5.4]) yield effective upper bounds
+when E has CM and reducible mod ℓ representation or when ℓ | #E ′ (Q)tors for some
+Q-isogenous curve E ′ . The remaining CM curves were dealt with in [22] by means of
+ℓ-isogeny descent, using knowledge of class groups of cyclotomic fields to avoid much
+of the explicit computation. In the remaining cases ℓ | #E ′ (Q)tors , so ℓ ≤ 7. For the
+majority of these the ℓ-primary part of X was computed in [13, 14] by an ℓ-isogeny
+descent. However, for the eleven pairs (E, ℓ) listed in Table 1 (the first entry in each
+pair is an isogeny class labeled as in the Cremona database [9]), this was insufficient.
+We use second ℓ-isogeny descents to compute X(E/Q)[ℓ∞ ] for these 11 remaining cases
+and complete the proof of Theorem 1.1.
+Remark 1.2. Some of the 11 pairs in Table 1 may have been handled independently
+by other authors using alternative means. We note in particular that (570l,5) has been
+dealt with by computation of the Cassels-Tate pairing [15, sec. 2.5].
+
+1.1. Organization. Section 2 gives definitions and basic properties of the ϕ-coverings
+we aim to compute. In Section 3 we define a descent map which ultimately gives
+a more concrete realization of these abstractly defined objects. We then develop a
+cohomological description of the descent map and use this to derive several important
+4                       BRENDAN CREUTZ AND ROBERT L. MILLER
+
+                         Table 1. Remaining isogeny classes
+
+                                  E       ℓ E         ℓ
+                                  546f    7 1938j     5
+                                  570l    5 1950y     5
+                                  858k    7 2370m     5
+                                  870i    5 2550be 5
+                                  1050o 5 3270h       5
+                                  1230k 7
+
+
+properties in Section 4. In Section 5 we show how to write down explicit models in
+projective space for the coverings parametrized by our descent. In particular, this gives
+an explicit inverse to the descent map.
+   In Section 6 we give an algorithm for computing the ϕ-Selmer set of an element
+in X(E ′ /k)[ϕ]. With the material of the preceding sections this is a rather standard
+reduction to computational algebraic number theory. Following this we introduce a
+fake Selmer set which is easier to compute, but may differ from the genuine Selmer set
+slightly. We conclude with the proof of Theorem 1.1 and some explicit examples. In
+two of these we use a second ℓ-isogeny descent to determine the ℓ-primary part of the
+Shafarevich-Tate group with ℓ = 5 or 7. In a third, we give an example where a second
+isogeny descent is needed to compute the analytic order of X. Namely, we find a gener-
+ator of the Mordell-Weil group of canonical height approximately 242 by writing down
+an explicit model for a degree 25 covering of E, and use this to compute the regulator.
+This last example makes essential use of recent work by Fisher on minimization and
+reduction of genus one normal curves of degree 5 [16].
+
+
+1.2. Notation. Throughout ℓ will denote an odd prime, n will denote an integer and
+K will denote a perfect field of characteristic not dividing nℓ with algebraic closure
+K̄ and with absolute Galois group GK . The symbol k will denote a number field; the
+completion of k at a prime v will be denoted kv .
+   For a projective curve C/K and a commutative K-algebra A we use C ⊗K A to denote
+the extensions of scalars C ×Spec K Spec A. In the special case that A = K̄ this will also
+be denoted by C̄. The function field of C is denoted κ(C). We use Div(C) to denote the
+group of K-rational divisors on C. If P ∈ C(K̄) is a point, the corresponding divisor
+in Div(C̄) will be denoted [P ]. The quotient of Div(C) by the subgroup of K-rational
+principal divisors is denoted by Pic(C). The group of K-rational divisor classes on C is
+Pic(C̄)GK . We remind the reader that the obvious map Pic(C) → Pic(C̄)GK is injective,
+but may fail to be surjective.
+                               SECOND DESCENT AND BSD                                     5
+
+                                    2. ϕ-coverings
+    A K-torsor under E is a smooth, projective curve C/K together with algebraic group
+action of E on C which is defined over K and is simply transitive on K̄-points (we will
+always assume the action of E is fixed even if it is not explicitly given in the notation).
+Any point P ∈ C(K̄) gives an isomorphism (defined over the field of definition of P )
+ψP : C ≃ E sending a point Q ∈ C(K̄) to the unique R ∈ E(K̄) such that Q = P + R.
+We say that an isomorphism of curves ψ : C ≃ E is compatible with the torsor structure
+if it is of this type. The K-isomorphism classes of K-torsors under E are parameterized
+by the Weil-Châtelet group, H1 (K, E). A K-torsor under E is trivial (i.e. isomorphic
+to E acting on itself by translations) if and only if it has a K-rational point. Hence, for
+a number field k, the Tate-Shafarevich group,
+                                                    M               
+                        X(E/k) = ker H1 (k, E) →          H1 (kv , E) ,
+
+parameterizes isomorphism classes of everywhere locally solvable torsors.
+
+Definition 2.1. Let ϕ : E → E ′ be an isogeny of elliptic curves defined over K of degree
+not divisible by the characteristic of K, and let C be a K-torsor under E ′ . A ϕ-covering
+                                     π
+of C is a morphism of curves D → C defined over K which fits into a commutative
+diagram
+                                                ψD
+                                       D             /E
+
+                                            π              ϕ
+                                               ψC
+                                                       
+                                       C             / E′
+
+where ψC and ψD are isomorphisms of curves defined over K̄, with ψC compatible with
+the torsor structure on C. Two ϕ-coverings of C are isomorphic if they are K-isomorphic
+as C-schemes. The set of all K-isomorphism classes of ϕ-coverings of C defined over
+K is denoted by Cov(ϕ) (C/K). If K = k is a number field, we define the ϕ-Selmer set
+of C, denoted Sel(ϕ) (C/k), to be the set of all isomorphism classes of ϕ-coverings of C
+which are everywhere locally solvable.
+
+   Since the possible choices for ψC differ by translations and ϕ is surjective on K̄-
+points, all ϕ-coverings of C are K̄-isomorphic as C-schemes. Geometrically they are
+Galois coverings of C with group isomorphic to E[ϕ]. So by the twisting principle
+Cov(ϕ) (C/K) is, if nonempty, a principal homogeneous space for H1 (K, E[ϕ]), with the
+                                                π
+action given by twisting. Every ϕ-covering D → C comes equipped with the structure
+of a K-torsor under E. Indeed, any isomorphism ψD as in the definition gives an action
+                                       −1
+of E on D via D × E ∋ (Q, P ) 7→ ψD       (ψD (Q) + P ) ∈ D. The isomorphism class of
+the torsor does not depend on ψD as we have assumed that ψC is compatible with the
+torsor structure on C.
+6                       BRENDAN CREUTZ AND ROBERT L. MILLER
+
+   The map ϕ : E → E ′ gives E the structure of a ϕ-covering of E ′ (considered as the
+trivial torsor). Considering the elements of Cov(ϕ) (E ′ /K) as twists of this canonical ele-
+ment gives a canonical identification Cov(ϕ) (E ′ /K) = H1 (K, E[ϕ]). Thus, Cov(ϕ) (E ′ /K)
+is an abelian group.
+   The ϕ-Selmer set is finite and, at least in principle, computable [7]. We refer to its
+computation as a ϕ-descent on C. This also applies when C = E ′ . In this case the
+ϕ-Selmer set is a finite abelian group, and it sits in an exact sequence
+(2.1)            0 → E ′ (k)/ϕE(k) → Sel(ϕ) (E ′ /k) → X(k, E)[ϕ] → 0
+(see [28, Theorem X.4.2]).
+Remark 2.2. The reader is cautioned that the middle term in (2.1) is almost always
+referred to as the ϕ-Selmer group of E (with E rather than E ′ present in the notation).
+This is reasonable given that it is a subgroup of H1 (k, E[ϕ]). However, we find it
+convenient to adopt this nonstandard notation since in our interpretation of coverings
+it is the codomain of the covering map which plays the primary role.
+  Our interest in ϕ-descents stems from the following relation to ϕ-divisibility in the
+Shafarevich-Tate group.
+Lemma 2.3. Suppose C is a k-torsor under E ′ defined over a number field k. Then
+C ∈ ϕX(E/k) if and only if Sel(ϕ) (C/k) 6= ∅.
+Proof. We may assume C ∈ X(E ′ /k), otherwise the statement is trivial. Suppose C is
+killed by n and consider the following commutative diagram.
+                       Sel(n◦ϕ) (E ′ /k)    / X(E/k)[n ◦ ϕ]        /0
+
+                                   ϕ∗                    ϕ
+                                                    
+                        Sel(n) (E ′ /k)       / X(E ′ /k)[n]       /0
+                                                                        π
+By the exact sequence (2.1), C admits a lift to an n-covering C → E ′ in the n-Selmer
+group of E ′ . Each choice of lift gives a map Sel(ϕ) (C/k) ∋ (D, ρ) 7→ (D, π ◦ ρ) ∈
+Sel(n◦ϕ) (E ′ /k). The image of this map is exactly the fiber above (C, π) under the map
+denoted ϕ∗ in the diagram above. From this one deduces the result from commutativity
+and the fact that the horizontal maps are surjective.                                  
+  The dual isogeny ϕ′ : E ′ → E satisfies ϕ ◦ ϕ′ = deg(ϕ). There is also a Selmer group
+associated to ϕ′ . It is related to the ϕ- and deg(ϕ)-Selmer groups by the 5-term exact
+sequence [26, Lemma 6.1],
+                     E ′ (k)[ϕ′ ]
+(2.2)     0→                        → Sel(ϕ) (E ′ /k) → Sel(deg(ϕ)) (E/k)
+               ϕ (E(k)[deg(ϕ)])
+                                               ′                 X(E ′ /k)[ϕ′ ]
+                                       → Sel(ϕ ) (E/k) →                        → 0.
+                                                            ϕ (X(E/k)[deg(ϕ)])
+                               SECOND DESCENT AND BSD                                     7
+                                               ′
+  It is also worth noting that the order of Sel(ϕ ) (E/k) can be computed from the order of
+Sel(ϕ) (E ′ /k) using a formula of Cassels in [6], and vice versa. Lemma 2.3 shows that one
+can compute the final term in (2.2) by doing ϕ-descents on the elements of X(E ′ /k)[ϕ′ ].
+Together with the ϕ- and ϕ′ -descents on E ′ and E, this allows for computation of the
+deg(ϕ)-Selmer group. Since the elements of X(E ′ /k)[ϕ′ ] would presumably be obtained
+by the ϕ′ -descent on E we refer to this as a second isogeny descent on E.
+Remark 2.4. For C ∈ X(E ′ /k) it is well known that the condition in Lemma 2.3 is
+equivalent to requiring that C pair trivially with all elements of X(E ′ /k)[ϕ′ ] under the
+Cassels pairing defined in [5]. The fact that the pairing is alternating implies that the
+order of the final term in (2.2) is a square whose prime factors divide deg(ϕ).
+2.1. ℓ-isogeny coverings. For the remainder of the paper we assume that deg(ϕ) is
+                              π
+an odd prime ℓ and let C → E be a ϕ′ -covering of an elliptic curve E defined over K.
+By definition there is an isomorphism ψC : C ≃ E ′ such that π = ϕ′ ◦ ψC , which gives
+C the structure of a K-torsor under E ′ . Let X = π −1 (0E ) denote the set of points
+lying above the identity on E. The action of E ′ on C restricts to an action of E ′ [ϕ′ ]
+on X. Moreover, π ∗ [0E ] is a K-rational divisor of degree ℓ on C. The linear system
+corresponding to π ∗ [0E ] gives an embedding of C in Pℓ−1 as a genus one normal curve of
+degree ℓ. We remind the reader that a genus one normal curve of degree n ≥ 3 defined
+over K is a smooth projective curve of genus one embedded in Pn−1 via the complete
+linear system associated to some K-rational effective divisor of degree n (see [10, I,
+Section 1.3]).
+         ρ
+   If D → C is a ϕ-covering of C, then composing the covering maps gives D the
+structure of ℓ-covering of E. This results in a map (which depends on both C and the
+map π)
+                   Ψπ : Cov(ϕ) (C/K) → Cov(ℓ) (E/K) ≃ H1 (K, E[ℓ]) .
+                                  (ϕ)
+Definition 2.5. We define Cov0 (C/K) ⊂ Cov(ϕ) (C/K) to be the subset consisting
+of elements D, such that Ψπ (D) is self orthogonal with respect to the Weil-pairing cup
+product
+                                        ∪                    e
+   ∪ℓ : H1 (K, E[ℓ]) × H1 (K, E[ℓ]) −→ H2 (K, E[ℓ] ⊗ E[ℓ]) −→
+                                                            ℓ
+                                                              H2 (K, µℓ ) = Br(K)[ℓ] .
+                                 (ϕ)
+Remark 2.6. Equivalently, Cov0 (C/K) is the set of isomorphism classes of ϕ-coverings
+which map via Ψπ into the kernel of the obstruction map, Obℓ : H1 (K, E[ℓ]) → Br(K),
+considered in [10]. Indeed, it is known that Obℓ is quadratic and that the associated
+bilinear form is the cup product ∪ℓ figuring in our definition.
+  If k is a number field and D ∈ Cov(ϕ) (C/k) is everywhere locally solvable, the local
+                                                             (ϕ)
+global principle for the Brauer group of k shows that D ∈ Cov0 (C/k). In other words,
+                    (ϕ)
+Sel(ϕ) (C/k) ⊂ Cov0 (C/k).
+                                                   (ϕ)
+  We also have a geometric description of Cov0 (C/K).
+8                        BRENDAN CREUTZ AND ROBERT L. MILLER
+
+                                                                  (ϕ)
+Lemma 2.7. Let D ∈ Cov(ϕ) (C/K). Then D ∈ Cov0 (C/K) if and only if there is a
+model for D as a genus one normal curve of degree ℓ in Pℓ−1 defined over K with the
+property that the pull-back of any x ∈ X ⊂ C is a hyperplane section.
+
+Proof. Fix isomorphisms ψD : D → E and ψC : C → E ′ (defined over K̄) such that the
+diagram
+                                               ρ            π
+                                       D             /C          /E
+
+                                     ψD             ψC
+                                                       
+                                       E             / E′        /E
+                                               ϕ            ϕ′
+
+commutes. The ℓ-covering (D, π ◦ ρ) is self orthogonal with respect to the Weil pairing
+                                ∗
+cup product if and only if ψD     (ℓ[0E ]) is linearly equivalent to some K-rational divisor
+(see [10],[11]). On the other hand, D admits a model as in the statement of the lemma
+if and only if ρ∗ [x] is linearly equivalent to some K-rational divisor, for each x ∈ X.
+                                                   ∗
+It thus suffices to show that for all x ∈ X, ψD      (ℓ[0E ]) and ρ∗ [x] are linearly equivalent.
+For this we may work geometrically. The problem is then equivalent to showing that
+for any ϕ′ -torsion point P ∈ E ′ [ϕ′ ], the pull-back of P under ϕ is linearly equivalent to
+ℓ[0E ]. This follows from the well-known fact that two divisors on an elliptic curve are
+linearly equivalent if and only if they have the same degree and the same sum. Indeed,
+the divisors in question both have degree ℓ and sum to 0E in the group E(K̄).                  
+
+                                   3. The Descent Map
+                                                    (ϕ)
+   In this section we define a map on Cov0 (C/K) taking values in a quotient of the
+multiplicative group of a certain étale K-algebra. Ultimately we will see that this map is
+                                                        (ϕ)
+injective. Its image gives a concrete realization of Cov0 (C/K) which is more amenable
+to computation.
+                                                                      π
+3.1. GK -sets and étale algebras. Recall that C → E is a ϕ′ -covering of E and
+X = π −1 (0E ) is a torsor under E ′ [ϕ′ ]. Define Y to be the set of divisors on C,
+     Y = (ℓ − 2)[x] + [x + P ] + [x − P ] ∈ Div(C̄) : x ∈ X, P ∈ E ′ [ϕ′ ]/{±1} .
+          
+
+Then Y is a GK -set of hyperplane sections of C ⊂ Pℓ−1 that are supported entirely
+on X. Use F = MapK (X, K̄) and H = MapK (Y, K̄) to denote the étale K-algebras
+corresponding to X and Y . We will identify K with the subalgebras of constant maps
+in F and in H. The action of GK on Y is determined by the action of GK on X. This
+induces a ‘norm map,’
+                                                           !
+                                    X              Y
+  ∂ : F = MapK (X, K̄) ∋ ϕ 7→ (y =      nx [x]) 7→   ϕ(x)nx ∈ MapK (Y, K̄) = H .
+                                              x∈X                x∈X
+                                SECOND DESCENT AND BSD                                       9
+
+  As a GK -set, Y splits as the union of (at least) the two GK -stable subsets,
+            Y1 = {ℓ[x] : x ∈ X} ,
+            Y2 = {(ℓ − 2)[x] + [x + P ] + [x − P ] : x ∈ X, 0 6= P ∈ E ′ [ϕ′ ]} .
+This gives rise to a splitting of H as H ≃ H1 × H2 := MapK (Y1 , K̄) × MapK (Y2 , K̄).
+As GK -sets Y1 and X are isomorphic, so we may identify H1 with F . The ‘norm map’
+∂ also splits as ∂ = (∂1 , ∂2 ), where ∂1 : F ∋ α 7→ αℓ ∈ F ≃ H1 and ∂2 : F → H2 .
+Remark 3.1. For ℓ = 3, X is a set of three colinear points on C ⊂ P2 and Y2 is a
+singleton containing the line through these three points. The map ∂2 : F → H2 is the
+usual norm NF/K : F → K.
+3.2. The descent map. Let [x] ∈ Div(C ⊗K F ) = MapK (X, Div(C)) denote the map
+x 7→ [x]. Similarly define [y] ∈ Div(C ⊗K H) = MapK (Y, Div(C)) to be [y] : y 7→
+y. Choose a linear form l ∈ H[u1, . . . , uℓ ] cutting out the divisor [y]. This means
+that l is a Galois equivariant family of linear forms parametrized by the GK -set Y ,
+with the property that evaluating the coefficients of l at y ∈ Y yields a linear form
+ly ∈ K̄[u1 , . . . , uℓ ] defining the hyperplane section y ∈ Div(C̄). Note that under the
+splitting, H ≃ F × H2 , we have l = (l1 , l2 ) and the divisor defined by l1 is ℓ[x].
+                              P
+Lemma 3.2. Let d = P nP [P ] ∈ Div(C) be any K-rational divisor on C with support
+disjoint from X.
+    (1) Evaluating l on d gives a well defined element l(d) := P l(P )nP ∈ H × /K × .
+                                                                  Q
+    (2) l induces a unique homomorphism
+                                                 H×
+                                 l : Pic(C) → × × .
+                                               K ∂F
+        with the property that for all d as above, the image of the class of d is equal to
+        the class of l(d).
+Remark 3.3. Results of this type are well known. This particular statement is a special
+case of [11, Proposition 3.1] (or [12, Proposition 2.1]).
+Proof. If K ′ /K is any extension and h ∈ κ(C ⊗K K ′ )× is a rational function, then the
+rule                        X                  Y
+                        d=      nP P 7→ h(d) =   h(P )nP ∈ K ′× .
+defines a homomorphism from the group of K ′ -rational divisors with support disjoint
+from the support of div(h) to K ′× . Given d as in the statement we can choose a linear
+form u ∈ K[u1 , . . . , uℓ ] such that d and the hyperplane section defined by u have disjoint
+supports. Then l/u ∈ κ(C ⊗ H) is a Galois equivariant family of rational functions.
+The corresponding homomorphisms patch together to give a homomorphism from the
+group of K-rational divisors with support disjoint from X and the support of div(u)
+to H × . Modulo the choice for u we get a well defined homomorphism from K-rational
+divisors with support disjoint from X to H × /K × . This proves the first statement.
+10                       BRENDAN CREUTZ AND ROBERT L. MILLER
+
+     For the second, define
+                                                     H×
+                                   l : Pic(C) →
+                                                  K × ∂(F × )
+by setting the value of l on Ξ ∈ Pic(C) equal to the class of l(d), where d ∈ Div(C)
+is any K-rational divisor representing Ξ with support disjoint from X. If this is well-
+defined, then it is clearly the unique homomorphism with the stated property. That
+such d exists follows from [20, page 166] where it is shown that any K-rational divisor
+class which is represented by a K-rational divisor contains a K-rational divisor avoiding
+a given finite set.
+   Next we use Weil reciprocity to show that the result does not depend on the choice
+for d. Let h ∈ κ(C)× be any rational function whose zeros and poles are disjoint from
+X and choose a linear form u ∈ K[u1 , . . . , uℓ ] whose corresponding divisor has support
+disjoint from X and the support of div(h). Weil reciprocity gives
+                                         
+                      l                       l         h(div(l))
+                        (div(h)) = h div             =            ∈ H×
+                      u                      u          h(div(u))
+  Define α ∈ MapK (X, K̄ × ) = F × by α : X ∋ x 7→                 ×
+                                                   P h(x) ∈ K̄ . Now consider
+                  ×     ×
+∂(α) ∈ MapK (Y, K̄ ) = H . The value of ∂(α) at y = nx [x] ∈ Y is
+                        Y           Y
+                ∂(α)y =    α(x)nx =    h(x)nx = h(y) = h(div(ly )) .
+This shows that h(l) = ∂(α) ∈ ∂(F × ). On the other hand, h(div(u)) clearly lies in K × .
+So ul (div(h)) ∈ K × ∂F × which shows that the homomorphism is well defined.          
+  It is worth noting that for a point P ∈ C(K) \ X, the image of the class of [P ] in
+Pic(C) under this homomorphism is given by evaluating l on any choice of homogeneous
+coordinates in K for P . In general one must use the moving lemma to find a linearly
+equivalent divisor with support disjoint from X. We will abuse notation slightly by
+writing l(P ) for the image of the class of [P ].
+Proposition 3.4. The choice of l induces a well defined map
+                                       (ϕ)               H×
+                                Φ : Cov0 (C/K) −→               ,
+                                                       K × ∂F ×
+                                          (ϕ)
+with the property that if (D, ρ) ∈ Cov0 (C/K) and K ⊂ K ′ is any extension of fields
+with Q ∈ D(K ′ ), then
+                       Φ((D, ρ)) ≡ l(ρ(Q))      mod K ′× ∂(F ⊗K K ′ )× .
+                          (ϕ)
+Proof. Let (D, ρ) ∈ Cov0 (C/K). By Lemma 2.7 we have a model for (D, ρ) as a genus
+one normal curve of degree ℓ in Pℓ−1 = Pℓ−1 (z1 : · · · : zℓ ) such that the pull-back of
+any x ∈ X is a hyperplane section of D, defined by the vanishing of some linear form
+hx ∈ K̄[z1 , . . . , zℓ ]. Moreover, these hx may be chosen so that they patch together to
+give a linear form h ∈ F [z1 , . . . , zℓ ] cutting out the divisor ρ∗ [x] on D ⊗K F . Since the
+                                 SECOND DESCENT AND BSD                                       11
+
+zero divisor of l is [y] = ∂[x] ∈ Div(C ⊗K H) we see that ∂h and l ◦ ρ cut out the same
+divisor on D. Hence there exists some ∆ ∈ H × such that
+(3.1)                                   l ◦ ρ = ∆ · ∂h ,
+in the homogeneous coordinate ring of D ⊗K H. We define Φ((D, ρ)) to be the class of
+∆ in H × /K × ∂F × . Note that a different choice for h would alter ∆ by an element of
+K × ∂F × .
+   Let us show that this does not depend on the model. Suppose (D ′ , ρ′ ) is isomorphic
+to (D, ρ). As above let h ∈ F [z1 , . . . , zℓ ] be a linear form cutting out the divisor ρ∗ [x]
+on D ⊗K F . By assumption we have an isomorphism of coverings ψ : D ′ → D defined
+over K (i.e. such that ρ′ = ρ ◦ ψ). In the coordinate ring of D ′ ⊗K H we have
+(3.2)            ∆ · ∂(h ◦ ψ) = ψ ∗ (∆∂h) = ψ ∗ (l ◦ ρ) = l ◦ ρ ◦ ψ = l ◦ ρ′ .
+The divisor on D ′ cut out by h ◦ ψ is ρ′∗ [x], so the extremal terms in (3.2) define the
+image of (D ′ , π ′ ) under the descent map. Thus the image of (D ′ , π ′ ) is also the class of
+∆, which shows that Φ is well-defined.
+   It remains to show that Φ hasPthe stated property. For this let Q ∈ D(K ′ ). There
+exists a K ′ -rational divisor d = i ni Qi on D linearly equivalent to [Q] and such that
+the support of d contains no points lying above
+                                              P X. The divisor [ρ(Q)] on C is linearly
+                        ′
+equivalent to the K -rational divisor ρ∗ d := i ni [ρ(Qi )] (e.g. [28, II.3.6]). So l(ρ(Q)) is
+represented by l(ρ∗ d). On the other hand, the relation (3.1) defining ∆ gives, l(ρ∗ d) =
+∆ · ∂h(d), since deg(d) = 1. Now since d is K ′ -rational, ∂h(d) ∈ K ′× ∂(F ⊗K K ′ )× . So
+l(ρ(Q)) is represented by ∆ as required.                                                      
+
+3.3. Image of the descent map. Recall that we identify K with the constant maps
+in F and H. Under this identification we have ∂(a) = aℓ , for all a ∈ K. Thus
+K × ⊂ ∂ K̄ × ⊂ ∂ F̄ × . We define a subgroup
+                                            × GK
+                                              
+                                 0     ∂ F̄                H×
+(3.3)                          HK   =               ⊂             ,
+                                       K × ∂F ×          K × ∂F ×
+and a subset
+                                                          G
+                                            l(P ) · ∂ F̄ × K
+(3.4)                              HK =                        ,
+                                               K × ∂F ×
+where P ∈ C(K̄) is any point.
+   The defining property of Φ and the next lemma show that the image of Φ is contained
+in HK . Ultimately we will see that HK is equal to the image of Φ.
+Lemma 3.5. HK does not depend on the choice for P ∈ C(K̄).
+                                                           (ϕ)
+Proof. Let P ′ ∈ C(K̄) and choose some (D, ρ) ∈ Cov0 (C̄/K̄). Fix a model for D in
+Pℓ−1 as above and let h be a linear form with coefficients in F̄ defining the divisor ρ∗ [x].
+12                         BRENDAN CREUTZ AND ROBERT L. MILLER
+
+Then, for some ∆ ∈ H̄ × , we have l ◦ ρ = ∆∂h in the coordinate ring of D ⊗K̄ H̄. If
+Q, Q′ are points of D lying above P and P ′ , we have
+                                                      
+                         l(P )     ∂h(Q)        h(Q)
+                                 =         =∂            ∈ ∂ F̄ × .
+                         l(P ′ )   ∂h(Q′ )      h(Q′ )
+This shows that the coset l(P ) · ∂ F̄ × does not depend on P . The same holds for its
+GK -invariant subset, which proves the lemma.                                       
+     The next lemma shows that non membership in HK is stable under base change.
+Lemma 3.6. Suppose that K ′ is an extension of K and ∆ ∈ H × is such that ∆ ⊗K 1
+represents a class in HK ′ . Then the class of ∆ in H × /K × ∂F × lies in HK .
+Proof. The assumptions imply that in (H̄ ⊗K̄ K̄ ′ )× we have
+                                           ∆
+                                               ⊗ 1 = ∂α ,
+                                         l(P )
+for some α ∈ (F̄ ⊗K̄ K̄ ′ )× ≃ x∈X K̄ ′× depending on P ∈ C(K̄). For x ∈ X we have
+                                 Q
+∆x /lx (P ) = αxℓ in K̄ ′ . This shows that αx is algebraic over K̄, and hence lies in K̄.
+Thus α ∈ F̄ and we have ∆ = l(P )∂(α) in H̄. This shows that ∆ represents a class in
+HK .                                                                                    
+
+                                 4. Towards Cohomology
+4.1. Affine maps. We say that a map f : X → K̄ × is affine if
+        for all x ∈ X and P, Q ∈ E ′ [ϕ′ ], f (x + P ) · f (x + Q) = f (x) · f (x + P + Q) .
+An easy calculation shows that this is actually equivalent to the a priori weaker condition
+                 for all x ∈ X and P ∈ E ′ [ϕ′ ], f (x + P ) · f (x − P ) = f (x)2 .
+This results in the following.
+Lemma 4.1. A map α ∈ µℓ (F̄ ) = Map(X, µℓ ) is affine if and only if ∂2 (α) = 1.
+Proof. α lies in the kernel of ∂2 if and only if for every y = (ℓ−2)[x]+[x+P ]+[x−P ] ∈ Y2
+we have α(x)ℓ−2 α(x + P )α(x − P ) = 1.                                                 
+  Let Aff(X, µℓ ) denote the GK -module of affine maps from X to µℓ . Given an affine
+map α ∈ Aff(X, µℓ ) and x ∈ X, projecting onto the linear part gives a well defined
+homomorphism (P 7→ α(x + P )/α(x)) ∈ Hom(E ′ [ϕ′ ], µℓ ). Since α is affine this does not
+depend on the choice for x ∈ X, so we get a morphism of GK -modules λ : Aff(X, µℓ ) →
+Hom(E ′ [ϕ′ ], µℓ ) whose kernel consists of the constant maps. Using the ϕ-Weil pairing
+we have an identification
+(4.1)                       E[ϕ] ∋ P 7→ eϕ (P, ·) ∈ Hom(E ′ [ϕ′ ], µℓ ) .
+                                        SECOND DESCENT AND BSD                                             13
+
+This gives an exact sequence of GK -modules
+                                                    λ
+(4.2)              1 → µℓ → Aff(X, µℓ ) −→ Hom(E ′ [ϕ′ ], µℓ ) = E[ϕ] → 0 .
+  Taking Galois cohomology of (4.2) and identifying H2 (K, µℓ ) with Br(K)[ℓ], we obtain
+the following exact sequence
+                                                                                  Υ
+(4.3)           H1 (K, µℓ ) → H1 (K, Aff(X, µℓ )) → H1 (K, E[ϕ]) → Br(K)[ℓ] .
+Lemma 4.2. There is an isomorphism
+                                              G
+                                        ∂ F̄ × K      0
+(4.4)                     Φ0 : ker(Υ) ≃    ×    ×
+                                                  = HK  .
+                                        K ∂F
+Proof. Lemma 4.1 gives a morphism of short exact sequences,
+                                                          / K̄ ×   ℓ   / K̄ ×
+(4.5)                      1            / µℓ                                          /1
+
+
+                                                                          
+                                                          / F̄ ×   ∂   / ∂ F̄ ×
+                           1       / Aff(X, µℓ )                                      / 1,
+
+where the copies of K̄ × are embedded as the constant maps. Taking Galois cohomology
+gives a morphism of long exact sequences,
+           / µℓ (K)              / K×      ℓ      / K×                  / H1 (K, µℓ )        / H1 (K, K̄ × ) = 0
+1
+
+                                                                           
+        / Aff K (X, µℓ )         / F×      ∂/       × GK           / H1 (K, Aff(X, µℓ ))     / H1 (K, F̄ × ) = 0,
+1                                               (∂ F̄ )
+                                                                                     0
+where the equalities follow from Hilbert’s Theorem 90. From this we see that HK        is
+                               1                                  1
+isomorphic to the quotient of H (K, Aff(X, µℓ )) by the image of H (K, µℓ ). On the other
+hand, the latter is isomorphic to the kernel of Υ by exactness of (4.3).               
+    For any x0 ∈ X we can use the ϕ-Weil pairing to define a map
+                               E[ϕ] × X ∋ (P, x) 7→ eϕ (P, x − x0 ) ∈ µℓ .
+A different choice of x0 gives a map which differs by a constant. Nondegeneracy of the
+Weil pairing shows that we have a well defined embedding
+(4.6)                           E[ϕ] ∋ P 7→ eϕ (P, x − x0 ) ∈ µℓ (F̄ )/µℓ .
+    The following lemma gives an alternative description of this embedding.
+                                  (ϕ)
+Lemma 4.3. Let D ∈ Cov0 (C/K̄) (nb: over K̄, not K) and let h denote a linear form
+(with coefficients in F̄ ) defining the pull-back of [x]. For any P ∈ E[ϕ], the image of
+                                                                                       +Q)
+P under the composition E[ϕ] ֒→ µℓ (F̄ )/µℓ ֒→ F̄ × /K̄ × is equal to the class of h(P
+                                                                                     h(Q)
+                                                                                           ,
+where Q ∈ D is any point chosen so that h(Q) and h(P + Q) are both defined and
+invertible in F̄ .
+14                       BRENDAN CREUTZ AND ROBERT L. MILLER
+
+Proof. Fix isomorphisms ψD : D → E and ψ : C → E ′ (defined over K̄) such that the
+diagram
+                                                  ρ             π
+                                         D             /C             /E
+
+                                      ψD               ψ
+                                                        
+                                         E            / E′            /E
+                                                  ϕ             ϕ′
+
+commutes. Let x0 be the preimage of 0E ′ under ψ, and let Q0 be any preimage of
+x0 under ρ. If x ∈ X, evaluating the coefficients of h at x gives a linear form hx
+defining the pull-back of [x] by ρ. Consider the function hx /hx0 ∈ κ(D̄)× and its
+                 −1 ∗
+image gx = (ψD      ) (hx /hx0 ) ∈ κ(Ē)× . The divisor of hx /hx0 is ρ∗ [x] − ρ∗ [x0 ], so by
+commutativity div(gx ) = ϕ∗ [(x − x0 )] − ϕ∗ [0E ′ ]. By definition of the ϕ-Weil pairing [28,
+III.8, exer. 3.15], for any P ∈ E[ϕ],
+                                                              gx (P + R)
+                                eϕ (P, x − x0 ) =                        ,
+                                                                 gx (R)
+where R ∈ E is any point chosen so that both numerator and denominator are defined
+and nonzero. Thus, we have
+                                                        −1           −1
+                                               hx (P + ψD  (R))hx0 (ψD  (R))
+(4.7)                 eϕ (P, x − x0 ) =             −1               −1      .
+                                               hx (ψD (R))hx0 (P + ψD (R))
+Considered as an element of F̄ × = Map(X, K̄ × ) modulo the constant maps, the right-
+hand side of (4.7) is represented by the map
+                                −1                       −1      
+                       h(P + ψD    (R))        hx (P + ψD    (R))
+                             −1         = x 7→         −1           .
+                         h(ψD   (R))              hx (ψD  (R))
+On the other hand, the left-hand side of (4.7) represents the image of P in µℓ (F̄ )/µℓ ,
+so we are done.                                                                       
+
+4.2. Some diagrams. The maps in (4.2) and (4.6) fit together to give a commutative
+and exact diagram:
+(4.8)                         µ ℓ_                   µ ℓ_
+
+                                                       
+                                                                     ∂2
+                  1      / Aff(X, µℓ )            / µℓ (F̄ )              / ∂2 (µℓ (F̄ ))   /1
+
+
+                                                        
+                                                                     ∂2
+                  1         / E[ϕ]                 / µℓ (F̄ )             / ∂2 (µℓ (F̄ ))   /1
+                                                       µℓ
+
+
+                                                       
+                               1                       1
+                                 SECOND DESCENT AND BSD                                                      15
+
+  Taking Galois cohomology and making the identifications described below yields an-
+other commutative and exact diagram:
+(4.9)                               1                           1
+
+                                                                    
+                                               pr1                            ∂2,∗
+               0       / κK       / H0                   /     F×                    / H1 (K, ∂2 µℓ (F̄ ))
+                                         K                   K × F ×ℓ
+
+
+                                                            
+                                                                              ∂2,∗
+               0       / κK   / H1 (K, E[ϕ])         / H1 (K, µℓ (F̄ ) )             / H1 (K, ∂2 µℓ (F̄ ))
+                                                                         µℓ
+
+                                         Υ
+                                                                
+                                Br(K)[ℓ]                Br(K)[ℓ]
+
+  where the map pr1 is induced by the projection pr1 : H × ≃ F × × H2× → F × and
+      H0 (K,∂2 µℓ (F̄ ))
+κK ≃  0  µℓ F̄  .
+        ∂2 H   K, µ
+                   ℓ
+
+   The bottom row of (4.9) is obtained directly by taking Galois cohomology of the
+bottom row of (4.8). Using Hilbert’s Theorem 90 we may identify the quotient of
+H1 (K, µℓ (F̄ )) by H1 (K, µℓ ) with F × /K × F ×ℓ . Using Lemma 4.2 we identify the quotient
+of H1 (K, Aff(X, µℓ )) by H1 (K, µℓ ) with HK    0
+                                                    . The top row of (4.9) is then seen to be
+the quotient of the long exact sequence coming from the top row of (4.8) by the images
+of H1 (K, µℓ ). A completely formal diagram chase shows that the rows of (4.9) have
+isomorphic kernels (so that κK is the kernel of the top row as well).
+                                                                              0
+   Recall that the image of Φ is contained in HK which is a coset of HK         (see (3.3) and
+                                 0                          ×   × ×ℓ
+(3.4)). We define FK and FK to be their images in F /K F under pr1 . By (4.9) we
+have that
+                        FK0 = δ ∈ F × /K × F ×ℓ : ∂2,∗ (δ) = 0
+                                
+
+                             ⊂ δ ∈ F × /K × F ×ℓ : ∂2 (δ) ∈ H2×ℓ
+                                
+
+                             ⊂ δ ∈ F × /K × F ×ℓ : NF/K (δ) ∈ K ×ℓ .
+                                
+
+  For ℓ = 3, it is relatively easy to show that all three sets are equal (Recall that in this
+case ∂2 = NF/K ). Since FK is a coset of FK0 , we find that there exist constants c ∈ K ×
+and β ∈ H2× such that
+                       FK ⊂ δ ∈ F × /K × F ×ℓ : ∂2 (δ) ∈ βH2×ℓ
+                              
+(4.10)
+                           ⊂ δ ∈ F × /K × F ×ℓ : NF/K (δ) ∈ cK ×ℓ .
+                              
+
+   These constants can be computed as follows. The
+                                                P linear form l1 cuts out the divisor
+ℓ[x]. Its norm evidently cuts out the divisor ℓ x∈X [x] = ℓπ ∗ [0E ]. The model for
+C ⊂ Pℓ−1 is given by the embedding corresponding to π ∗ [0E ], so ℓπ ∗ [0E ] is ℓ times a
+16                       BRENDAN CREUTZ AND ROBERT L. MILLER
+
+hyperplane section. If this hyperplane is defined by, say h ∈ K[u1 , . . . , uℓ ], then, for
+some c ∈ K × , we have a relation NF/K (l1 ) = chℓ in the homogeneous coordinate ring
+of C. Similarly ∂2 ([x]) = [y] from which it follows that there exists β ∈ H2× such that
+∂2 (l1 ) = βlℓ2 in the coordinate ring.
+
+4.3. Relation to the descent map. We now relate diagram (4.9) to the descent map
+of the previous section.
+Lemma 4.4. For any ξ ∈ H1 (K, E[ϕ]), Υ(ξ) = −ξ ∪ϕ C.
+                      (ϕ)
+Corollary 4.5. Cov0 (C/K) is either empty or is a principal homogeneous space for
+ 0
+HK under the action of twisting.
+Remark 4.6. If k is a number field and C is everywhere locally solvable, then it is
+                           (ϕ)
+possible to show that Cov0 (C/k) 6= ∅. This follows from the fact that any element
+    1
+in H (k, Aff(X, µℓ )) which becomes trivial everywhere locally is itself trivial (c.f. [11,
+Theorem 2.5]).
+
+Proof of Lemma 4.4. Let ξ ∈ H1 (K, E[ϕ]), and let ψ : C → E ′ be an isomorphism (de-
+                                                                                  ′
+fined over some extension of K) such that ϕ′ ◦ψ = π. The class of −C in Cov(ϕ ) (E/K) =
+H1 (K, E ′[ϕ′ ]) is represented by the cocycle GK ∋ σ 7→ ψ −ψ σ ∈ E ′ [ϕ′ ]. The cup product
+−ξ ∪ϕ C = −C ∪ϕ′ ξ is represented by the 2-cocycle
+              GK × GK ∋ (σ, τ ) 7→ eϕ′ (ψ − ψ τ , ξστ ) = eϕ (ξστ , ψ τ − ψ) ∈ µℓ .
+
+  The value of the connecting homomorphism Υ on ξ is defined by choosing a lift of
+ξ under (4.2) to a cochain with values in Aff(X, µℓ ), and then taking its coboundary.
+So Υ(ξ) is represented by the coboundary of the 1-cochain GK ∋ σ 7→ eϕ (ξσ , ψ(·)) ∈
+Aff(X, µℓ ), which is the 2-cocycle
+                                                    eϕ (ξσ , ψ)τ · eϕ (ξτ , ψ)
+                   η : GK × GK ∋ (σ, τ ) 7→                                    ∈ µℓ .
+                                                           eϕ (ξστ , ψ)
+Using Galois equivariance of the Weil pairing and that ξ is a 1-cocycle, this simplifies
+to
+
+                                         eϕ (ξστ , ψ τ )
+                            η(σ, τ ) =                   = eϕ (ξστ , ψ τ − ψ) .
+                                         eϕ (ξστ , ψ)
+This is same as the cup product computed above, which proves the lemma.                   
+
+Proof of corollary 4.5. Recall that H1 (K, E[ϕ]) acts simply transitively on Cov(ϕ) (C/K)
+                                                                              0
+by twisting. We need only show that this restricts to a transitive action of HK ≃ ker(Υ)
+       (ϕ)                      (ϕ)                 1
+on Cov0 (C/K). Let D ∈ Cov (C/K) and ξ ∈ H (K, E[ϕ]). After identifying all with
+                               SECOND DESCENT AND BSD                                    17
+
+their images in Cov(ℓ) (E/K), the twist of D by ξ is the class of D + ξ. For the cup
+                      (ϕ)
+products defining Cov0 (C/K) we have
+                 (D + ξ) ∪ℓ (D + ξ) − D ∪ℓ D = 2D ∪ℓ ξ + ξ ∪ℓ ξ
+                                             = 2ξ ∪ϕ ϕ∗ D + ξ ∪ϕ ϕ∗ ξ
+                                             = 2ξ ∪ϕ C .
+The desired conclusion follows.                                                          
+                                                                    (ϕ)
+Proposition 4.7. The descent map Φ is affine: if (D, ρ) ∈ Cov0 (C/K), ξ ∈ ker(Υ)
+and (Dξ , ρξ ) is the twist of (D, ρ) by ξ, then
+                            Φ((Dξ , ρξ )) = Φ((D, ρ)) · Φ0 (ξ) ,
+where Φ0 is the isomorphism in (4.4).
+                                                            (ϕ)
+Corollary 4.8. The descent map Φ is injective. If Cov0 (C/K) is nonempty, then its
+image is equal to HK (which was defined in (3.4)).
+
+Proof of Proposition 4.7. Let ξ ∈ ker(Υ), and fix models for (D, ρ) and (Dξ , ρξ ) as genus
+one normal curves of degree ℓ in Pℓ−1 . We can also fix equations for an isomorphism (of
+coverings) ψ : Dξ → D defined over K̄, with the property that ψ σ (Q) = ψ(Q) + ξσ for
+all Q ∈ Dξ and σ ∈ GK .
+   Choose linear forms h and hξ with coefficients in F defining the pull-backs of [x] ∈
+Div(C ⊗K F ) by ρ and ρξ , respectively. For some ∆, ∆ξ ∈ H × , necessarily representing
+the images of (D, ρ) and (Dξ , ρξ ) under Φ, we have
+                           ∆ · ∂h = l ◦ ρ and ∆ξ · ∂hξ = l ◦ ρξ
+in the coordinate rings of D ⊗K H and Dξ ⊗K H, respectively. Applying ψ ∗ to the first
+relation and comparing with the second gives
+                                  ∆ · ∂(h ◦ ψ) = ∆ξ · ∂hξ
+in the coordinate ring of Dξ . Specializing to a point Q in Dξ (K̄) not lying above any
+x ∈ X ⊂ C (i.e. so that both hξ and h ◦ ψ are invertible at Q) we have
+                           ∆ξ       h(ψ(Q)) 
+                                =∂              ∈ (∂ F̄ × )GK .
+                            ∆          hξ (Q)
+Note that hξ (Q) and h(ψ(Q)) depend on a choice of homogeneous coordinates for Q,
+                                                                             ×
+but that their ratio does not. This is GK -invariant since ∆ and ∆ξ are in H
+                                                                            . Un-
+                                                                                
+                                                                                   h(ψ(Q))
+der the isomorphism (∂ F̄ × )GK /∂F × ≃ H1 (K, Aff(X, µℓ )) implicit in (4.4), ∂    hξ (Q)
+corresponds to the class of the 1-cocycle
+                                    σ          
+                             h(ψ(Q))       hξ (Q)
+           η : GK ∋ σ 7→                            ∈ µℓ (F̄ ) = Map(X, µℓ ) ,
+                              hξ (Q)      h(ψ(Q))
+18                          BRENDAN CREUTZ AND ROBERT L. MILLER
+
+which a priori takes values in Aff(X, µℓ ) ⊂ µℓ (F̄ ). We need to show that the image of
+this cocycle under the map induced by Aff(X, µℓ ) → E[ϕ] is cohomologous to ξ. For
+this we make use of the following commutative diagram.
+
+                                                                        
+(4.11)                       Aff(X, µℓ )                 / µℓ (F̄ )                / F̄ ×
+
+
+                                                                                        
+                                                                     
+                                 E[ϕ]                / µℓ (F̄ )/µℓ              / F̄ × /K̄ ×
+
+Here the left square is the same as in diagram (4.8). Since the horizontal maps are all
+injective, it will be enough to show that, for any σ ∈ GK , the images of ξσ and ησ in
+the lower-right corner are equal.
+   Using the fact that h and hξ are defined over H and rearranging, we have
+                                    h(ψ σ (Qσ ))
+                                                          
+                                                    hξ (Q)
+                            ησ =                               .
+                                     h(ψ(Q))        hξ (Qσ )
+Making use of the fact that ψ σ (Qσ ) = ψ(Qσ ) + ξσ we can rewrite this as
+                 h(ψ(Q) + ξσ + (ψ(Qσ ) − ψ(Q)) )       hξ (Qσ + (Q − Qσ ))
+                                                                        
+         ησ =                                                                .
+                             h(ψ(Q))                          hξ (Qσ )
+By Lemma 4.3 this represents the image of
+                            ξσ + (ψ(Qσ ) − ψ(Q)) − (Qσ − Q) ∈ E[ϕ]
+under the embedding given by the bottom row of (4.11). But
+                                 (ψ(Qσ ) − ψ(Q)) − (Qσ − Q) = 0E ,
+(see [28, X.3.5]) so the images of ησ and ξσ in the lower right corner of (4.11) are equal.
+From this the proposition follows.                                                       
+                                                    (ϕ)                               0
+Proof of corollary 4.8. Note that Cov0 (C/K) is a principal homogeneous space for HK
+by corollary 4.5. The fact that Φ is affine and that Φ0 is an isomorphism imply that
+                                                 0                     0
+Φ is injective and that its image is a coset of HK . HK is a coset of HK containing the
+image of Φ, so the two must be equal.                                                
+Proposition 4.9. The following diagram is commutative.
+
+                Pic0 (C)              / Pic0 (C̄)GK
+                             
+                                                                                              E ′ (K)
+                        l                                                                            δϕ
+                                             Φ−1
+                                                                                                 
+                   0
+                  HK
+                                               0
+                                                                  / ker(Υ)           / H1 (K, E[ϕ])
+
+Here δϕ is the connecting homomorphism in the Kummer sequence.
+                                  SECOND DESCENT AND BSD                                       19
+
+Proof of Proposition 4.9. Let P ∈ Pic0 (C) ⊂ E ′ (K) and choose a representative d ∈
+                                         Write d as a difference d = d1 − d2 of effective
+Div(C) whose support is disjoint from X. P
+divisors and write each di as a sum di = nj=1 Qi,j of n = deg(d1 ) = deg(d2 ) (possibly
+                                                                (ϕ)
+non-distinct) points on C. Now choose any (D, ρ) ∈ Cov0 (C/K̄) and a linear form h
+with coefficients in F̄ defining the pull-back of [x]. For each Qi,j in the support of d,
+choose a point Ri,j ∈ D such that ρ(Ri,j ) = Qi,j . These choices are such that, as points
+on E ′ ,
+                                                                      
+                                   ϕ Ri,j − Ri′ ,j ′ = Qi,j − Qi′ ,j ′ ,
+                                          P                        
+                                              n
+for any i, j, i′ , j ′ . In particular, ϕ     j=1   (R1,j − R 2,j )   = d. So the image of P under
+the connecting homomorphism is given by the cocycle
+                                 n                     n
+                                                                         !
+                               X                      X
+                                      σ      σ
+                         σ 7→      (R1,j − R2,j  )−       (R1,j − R2,j ) ∈ E[ϕ] .
+                           j=1                  j=1
+
+  On the other hand, the image of P under l is represented by
+                                          n
+                                  l(d1 ) Y l(Q1,j )
+                                        =             ∈ H× .
+                                  l(d2 ) j=1 l(Q2,j )
+
+The condition defining the image of (D, ρ) under the descent map is, in the coordinate
+ring of D ⊗K H, l ◦ ρ = Φ((D, ρ)) · ∂h. Since deg(d) = 0, this gives
+                 n               n                n
+                                                              !
+                Y   l(Q1,j ) Y ∂h(R1,j )         Y   h(R1,j )
+                              =               =∂                ∈ ∂ F̄ × .
+                j=1
+                    l(Q 2,j )   j=1
+                                    ∂h(R2,j )    j=1
+                                                     h(R2,j )
+
+   Under the isomorphism (∂ F̄ × )GK /K × ∂F × ≃ H1 (K, Aff(X, µℓ ))/K × , l(P ) is sent to
+the class of the cocycle σ 7→ ασ /α , where α ∈ F̄ × is any
+                                                        Q element such   that ∂α represents
+                                                            n   h(R1,j )
+l(P ). The argument above shows we may take α =             j=1 h(R2,j ) . Hence, the image of
+P in H1 (K, Aff(X, µℓ ))/K × is represented by the cocycle η sending σ ∈ GK to
+                 n
+                               !σ          n
+                                                      !
+                Y h(R1,j )               Y h(R2,j )
+         ησ =                        ·
+                j=1
+                    h(R  2,j )           j=1
+                                             h(R1,j )
+                 n
+                                 !         n
+                                                      !
+                Y   hσ (R1,j
+                           σ
+                               )         Y   h(R2,j )
+            =              σ
+                                     ·
+                j=1
+                    hσ (R2,j   )         j=1
+                                             h(R1,j )
+                 n
+                                                      !    n
+                                                                                     !
+                Y hσ (R2,j σ
+                                + (R1,jσ       σ
+                                            − R2,j ))     Y h(R1,j + (R2,j − R1,j ))
+            =                     σ (Rσ )
+                                                        ·                              .
+                j=1
+                                h      2,j                j=1
+                                                                    h(R1,j )
+
+Note that both h and hσ are linear forms satisfying the hypothesis of Lemma 4.3. Ap-
+plying this lemma as was done in the proof of proposition 4.7, to each factor appearing,
+20                          BRENDAN CREUTZ AND ROBERT L. MILLER
+
+we see that the image of ησ in H1 (K, E[ϕ]) is equal to the class of the cocycle
+                           X n
+                                   σ      σ
+                                                                
+                GK ∋ σ 7→       (R1,j − R2,j ) − ((R1,j − R2,j ) ∈ E[ϕ] .
+                                 j=1
+
+This is the same as the image under the connecting homomorphism, so the diagram
+commutes.                                                                     
+
+                              5. Inverse of the descent map
+     The purpose of this section is to prove the following theorem.
+Theorem 5.1. Given ∆ ∈ HK we can explicitly compute a set of ℓ(ℓ − 3)/2 quadrics
+(when ℓ = 3, a ternary cubic) with coefficients in K which define a genus one normal
+curve D∆ of degree ℓ in Pℓ−1 and a tuple ρ∆ of homogeneous forms of degree ℓ which
+define a morphism D∆ → C ⊂ Pℓ−1 giving D∆ the structure of a ϕ-covering of C.
+                                             (ϕ)
+Moreover, the class of (D∆ , ρ∆ ) lies in Cov0 (C/K) and its image under Φ is ∆.
+  The construction gives an explicit inverse to the descent map, and hence the following
+                                              (ϕ)
+corollary. This removes the assumption Cov0 (C/K) 6= ∅ in corollary 4.8.
+                                                                                                (ϕ)
+Corollary 5.2. The descent map Φ gives an isomorphism of affine spaces Φ : Cov0 (C/K) ≃
+HK .
+   Let PX be the projective space over K whose coordinates correspond to the elements
+of X. We have an identification of (F \ {0})/K × and PX (K). The action of F × on (F \
+{0})/K × by multiplication corresponds to an action of F × on PX by K-automorphisms.
+   Given ∆ ∈ H × , we can define a scheme D̃∆ ⊂ PX × C by the rule
+           (z, (u1 : · · · : uℓ )) ∈ D̃∆ ⇔ ∃ a ∈ K × such that l(u1 , . . . , uℓ ) = a∆∂(z) .
+   This condition is invariant under scaling and the action of the Galois group, so D̃∆
+is defined over K. Moreover, the action of α ∈ F × on PX induces a K-isomorphism
+D̃∂(α)∆ ≃ D̃∆ . Thus D̃∆ only depends on the class of ∆ in H × /K × ∂F × . Define
+D∆ ⊂ PX to be the image of D̃∆ under the projection of PX × C onto the first factor.
+Then D̃∆ is the graph of a morphism ρ∆ : D∆ → C.
+   The following lemma gives some justification for this construction.
+                                                                                      (ϕ)
+Lemma 5.3. If (D∆ , ρ∆ ) is a ϕ-covering of C, then its class lies in Cov0 (C/K) and
+its image under Φ is represented by ∆.
+Proof. For the first statement it is enough to show that the pull back of any x ∈ X
+is a hyperplane section of D∆ (see Lemma 2.7). For this we can work geometrically.
+Over K̄, l1 splits as (lx )x∈X where lx defines the hyperosculating plane to C at x. The
+condition defining D̃∆ gives lx = a∆x zxℓ , for x ∈ X. From this it is clear that the fiber
+above x ∈ X is cut out by the hyperplane zx = 0. This proves the first statement.
+                                     SECOND DESCENT AND BSD                                           21
+
+It also shows that z is a linear form defining the pullback of [x] under ρ∆ . From the
+defining equation we see that l ◦ ρ∆ = a∆∂(z), from which it follows that Φ((D∆ , π∆ ))
+is represented by ∆.                                                                 
+  To make the construction more explicit, we can proceed as follows. Suppose ∆ =
+(∆1 , ∆2 ) ∈ F × × H2× ≃ H × . The equation l(u1 , . . . , uℓ ) = ∆a∂(z), where a ∈ K × ,
+z ∈ F × splits as a pair of equations
+(5.1)        l1 (u1 , . . . , uℓ ) = ∆1 az ℓ                   l2 (u1 , . . . , uℓ ) = ∆2 a∂2 (z) ,
+over F and H2 , respectively. In terms of a basis for F over K, z ℓ and ∂2 (z) can be
+written as forms of degree ℓ in K[z1 , . . . , zℓ ].
+  When ℓ = 3, writing l1 (u1, . . . , uℓ ) = ∆1 az ℓ in terms of this basis and comparing
+coefficients yields 3 equations, linear in the ui , cubic in zj and with coefficients in K.
+Together with l2 = a∆2 ∂2 (z) we have 4 equations of this form (recall H2 = K when
+ℓ = 3). Using linear algebra this system of equations reduces to
+                                           u1 = ρ1 (z1 , z2 , z3 ),
+                                           u2 = ρ2 (z1 , z2 , z3 ),
+                                           u3 = ρ3 (z1 , z2 , z3 ),
+                                               0 = f (z1 , z2 , z3 ),
+where all forms on the right hand side are of degree 3. Then D∆ is the plane cubic with
+homogeneous ideal generated by f and the ρi define a map to P2 (which contains C).
+   When ℓ ≥ 5 the same approach will yield homogeneous forms of degree ℓ. This is
+perfectly acceptable for defining ρ∆ , however the model for D∆ should be defined as an
+intersection of quadrics (see [10, I.1.3]). Since F is a subalgebra of H2 we may consider
+both equations in (5.1) as being defined over H2 . There is a quadratic form Q(z) with
+coefficients in H2 such that ∂2 (z) = z ℓ−2 Q(z) (this is clear from the definition of Y2 and
+∂2 ). To get something homogeneous we take the ratio of the two equations in (5.1) and
+multiply through by z 2 . This gives
+                                     l2 (u) 2 ∆2
+(5.2)                                       z =    Q(z) .
+                                     l1 (u)     ∆1
+Writing this out in a basis for H2 over K (extending that for F over K used above)
+yields ℓ(ℓ − 1)/2 quadrics in z whose coefficients are K-rational rational functions on C.
+Elimination will result in some number of quadrics in z with coefficients in K. Then D∆
+is the subscheme of PX ≃ Pℓ−1 whose homogeneous ideal is generated by these quadrics,
+and ρ∆ is obtained as above.
+Remark 5.4. From this explicit construction it is not a priori clear that ρ∆ maps D∆
+to C. That this is so will become evident in the proof of Theorem 5.1 below.
+Lemma 5.5. Elimination of u1 , . . . , uℓ from the ℓ(ℓ − 1)/2 quadrics above results in
+ℓ(ℓ − 3)/2 linearly independent quadrics with coefficients in K.
+22                          BRENDAN CREUTZ AND ROBERT L. MILLER
+
+Proof. To prove this we may work geometrically. Over K̄ the linear form l splits as
+l = (l(x,P )), where x ∈ X, P ∈ E ′ [ϕ′ ]/{±1} and l(x,P ) cuts out the divisor (ℓ − 2)[x] +
+[x + P ] + [x − P ] on C. For distinct (x, P ) we have distinct rational functions
+                                                   l(x,P )
+                                       G(x,P ) =           ∈ κ(C̄)× ,
+                                                   l(x,0)
+with divisors [x + P ] + [x − P ] − 2[x]. In particular, for any x, the functions G(x,P ) lie
+in the Riemann-Roch space L(2[x]), which has dimension 2. If we fix P0 ∈ E ′ [ϕ′ ] \ {0},
+                    ′ ′ ]\{0}
+then for any P ∈ E [ϕ{±1}
+                              , we can find aP , bP ∈ K̄ such that
+                                       G(x,P ) = aP G(x,P0 ) + bP .
+The functions G(x,P ) have distinct divisors, so aP , bP 6= 0, for P 6= P0 .
+  In an appropriate basis for F̄ over K̄, the homogeneous equation (5.2) corresponds
+to a system of equations
+                                G(x,P ) · zx2 = ∆(x,P ) /∆(x,0) · zx+P zx−P ,
+                                           ′   ′
+parametrized by (x, P ) ∈ X × E [ϕ    ]\{0}
+                                    {±1}
+                                            . Using the relations above to eliminate the
+G(x,P ) we obtain a set of quadrics
+                         ∆(x,P0 )                            ∆(x,P )
+                    aP            · zx+P0 zx−P0 + bP · zx2 =         · zx+P zx−P ,
+                         ∆(x,0)                              ∆(x,0)
+                            ′   ′
+parametrized by P ∈ E [ϕ {±1}
+                            ]\{0,±P0 }
+                                       and with coefficients in K̄. The coefficients here are
+all nonzero elements
+                ′ ′ of K̄, so the quadrics are linearly independent. Thus, we have a
+set of #X · # E [ϕ {±1}
+                    ]\{0,±P0 }
+                                 = ℓ(ℓ − 3)/2 independent quadrics as required.            
+
+     It remains to prove that (D∆ , ρ∆ ) is in fact a ϕ-covering of C.
+Proof of Theorem 5.1. Fix an isomorphism (over K̄) of C and E ′ and use it to identify
+the two. We may arrange for this isomorphism to identify X and E ′ [ϕ′ ]. Let us compute
+                                                                  (ϕ)                   ϕ
+the image under the descent map of the ϕ-covering in Cov0 (C/K̄) given by E → E ′ =
+C. For this we should embed E in Pℓ−1 in such a way that the pull back of any flex point
+is a hyperplane section. This amounts to finding a basis for the Riemann-Roch space
+of the divisor ϕ∗ [0E ′ ], which has dimension ℓ = #E ′ [ϕ′ ]. For each x ∈ E ′ [ϕ′ ] choose a
+function Gx ∈ κ(Ē) with div(Gx ) = ϕ∗ [x] − ϕ∗ [0E ′ ]. The standard construction of the
+ϕ-Weil pairing shows that such functions exist. Nondegeneracy of the pairing shows
+that the Gx are linearly independent, and hence form a basis for L(ϕ∗ [0E ′ ]).
+   This gives an embedding g : E ∋ Q 7→ (Gx (Q))x∈E ′[ϕ′ ] ∈ PX . It is evident that the
+pull back of any x ∈ E ′ [ϕ′ ] is the hyperplane section of g(E) cut out by zx = 0. Let
+Q ∈ E \ E[ℓ]. Then ϕ(Q) ∈      / E ′ [ϕ′ ], so l(ϕ(Q)) is invertible in H̄. The image of (E, ϕ)
+under the descent map is represented by the ¯        ∆ ∈ H̄ × such that l(ϕ(Q)) = ¯ ∆∂(g(Q)).
+                    ¯
+This implies that ∆ represents a class in HK̄ .
+                                 SECOND DESCENT AND BSD                                      23
+
+            ρ¯
+            ∆
+   Let D∆¯ −→  Pℓ−1 be as defined by the construction above. It is clear that ρ∆¯ ◦ g = ϕ
+on E \ E[ℓ], and that the image of this open subscheme under g is contained in D∆¯ .
+Since D∆¯ is complete, this is then true on all of E. Thus g(E) ⊂ D∆¯ and ρ∆¯ ◦ g = ϕ.
+By definition g(E) is a genus one normal curve of degree ℓ. Its homogeneous coordinate
+ring is generated by a K̄-vector space of quadrics of dimension ℓ(ℓ − 3)/2 (resp. a
+ternary cubic for ℓ = 3). We already have such collection of quadrics (resp. a ternary
+cubic) which vanish on D∆¯ , so g(E) = D∆¯ . This proves the theorem for ∆. ¯
+                                                                              ρ∆
+   Now let ∆ ∈ H × be a representative for some class in HK , and let D∆ −→ Pℓ−1 be
+as given by the construction. Since ∆ ¯ represents a class in HK̄ , the ratio ∆/∆¯ lies in
+    ×                                                   ℓ−1
+∂ F̄ . Therefore D∆ and D∆¯ are K̄-isomorphic as a P -schemes. It follows that ρ∆
+gives D∆ the structure of a ϕ-covering of C ⊂ Pℓ−1 . The theorem then follows from
+Lemma 5.3.                                                                              
+
+                            6. Computing the Selmer Set
+   We now specialize to the case that K = k is a number field. The material of the
+preceding sections can be applied both to k and to any completion kv . To objects defined
+over k we attach subscripts v to denote the corresponding object over kv obtained by
+                                               ′
+extension of scalars. We assume C ∈ Sel(ϕ ) (E/k) and is embedded in Pℓ−1 using the
+linear system corresponding to the pull back of [0E ] under the covering map. Since C
+is everywhere locally solvable, the natural map Pic(C) → Pic(C̄)Gk is an isomorphism.
+We assume that the constants c ∈ k × and β ∈ H2× (defined by (4.10)) are integral
+and that all coefficients involved in the linear form l are likewise integral. This can be
+achieved by scaling.
+   Functoriality of l gives rise to the following commutative diagram.
+                                                l                  H×
+                                Pic(C)                       /
+                                                                 k × ∂F ×
+                                                                         Q
+                                                                             resv
+                                              Q                     
+                           Q                        lv       Q      Hv×
+                               Pic(C ⊗k kv )             /
+                                                                  kv× ∂Fv×
+
+We make identifications Pic1 (C ⊗k kv ) = C(kv ) and Pic0 (C ⊗k kv ) = E ′ (kv ).
+Definition 6.1. We define the algebraic ϕ-Selmer set of C to be
+                 (ϕ)
+           Selalg (C/k) = {∆ ∈ Hk : for all primes v, resv (∆) ∈ l(C(kv ))} .
+We define the algebraic ϕ-Selmer group of E ′ to be
+            (ϕ)
+         Selalg (E ′ /k) = ∆ ∈ Hk0 : for all primes v, resv (∆) ∈ l(E ′ (kv )) .
+                          
+
+                                        (ϕ)
+  Proposition 4.9 shows that Selalg (E ′ /k) is isomorphic to the ϕ-Selmer group of E ′ .
+The ϕ-Selmer set of C is an affine space for the ϕ-Selmer group of E ′ . It is also evident
+        (ϕ)                                   (ϕ)
+that Selalg (C/k) is an affine space over Selalg (E ′ /k) (i.e. a coset inside H × /k × ∂F × ).
+24                        BRENDAN CREUTZ AND ROBERT L. MILLER
+
+Propositions 3.4, 4.7 and Corollary 4.8 show that the descent map gives an isomorphism
+of affine spaces
+                                                   (ϕ)
+                           Φ : Sel(ϕ) (C/k) −→ Selalg (C/k) .
+   To perform a ϕ-descent on C it thus suffices to compute the algebraic ϕ-Selmer set.
+Using the method of section 5, one can then construct explicit models for the elements
+of the ϕ-Selmer set as genus one normal curves of degree ℓ in Pℓ−1 . An algorithm for
+computing the algebraic Selmer set is given in Theorem 6.2 below. For its statement
+we require the following notation.
+   Let F ′ denote the splitting field of X. Over this field l1 splits as (lx )x∈X . We say that
+l1 has bad reduction at a prime v of k if there a prime w of F ′ above v and some x ∈ X
+such that lx ≡ 0 mod w.
+   Let S be the finite set of primes of k consisting of those primes such that
+     (1) v | ℓ · c, or
+     (2) C has bad reduction at v, or
+     (3) l1 has bad reduction at v, or
+     (4) v ramifies in F .
+Theorem 6.2. The following algorithm returns a set of representatives in H × for the
+algebraic ϕ-Selmer set of C.
+                (ϕ)
+   Compute Selalg (C/k):
+     (1) Compute a finite subset V1 ⊂ F × of representatives for the subgroup of F × /k × F ×ℓ
+         which is unramified outside S.
+     (2) Compute the finite set
+                        V2 := (δ, ε) ∈ V1 × H2× : ∂2 (δ) = βεℓ .
+                              
+
+     (3) For each prime v ∈ S compute
+             Gv := lv (C(kv )) ⊂ (δ, ε) ∈ Fv× × Hv× : ∂2 (δ) = βεℓ /kv× ∂Fv× .
+                                
+
+     (4) Return the set
+                   V3 := {(δ, ε) ∈ V2 : resv (δ, ε) ∈ Gv , for all v ∈ S } .
+   For the most part the steps in this algorithm are typical of explicit descents. The
+first step can be achieved by computing certain S-unit and class group information in
+F (see for example [24, Proposition 12.8]). The second step requires only extracting
+ℓ-th roots in H2× . By (4.10) Hkv is contained in the set
+                        (δ, ε) ∈ Fv× × Hv× : ∂2 (δ) = βεℓ /kv× ∂Fv× .
+                      
+
+By Hensel’s lemma this set is finite and lv : C(kv ) → Hkv is locally constant. The sizes
+of the local images in step (3) can be determined a priori. To compute Gv in practice
+we compute the images of random kv -points (given up to sufficient precision) until their
+images generate a sufficiently large space. For further details we refer the reader to the
+                                SECOND DESCENT AND BSD                                       25
+
+discussion of the analogous situations considered in [26, 11]. The fourth step can be
+reduced to linear algebra over Fℓ .
+  The proof of Theorem 6.2 will make use of the next few lemmas.
+Lemma 6.3. Suppose v is a prime of k that does not divide ℓ and does not ramify in
+F . Then an element of Hk0v is unramified if and only if its image in Fk0v is unramified.
+Proof. Let kvnr be the maximal unramified extension of kv . Recall that the kernel of the
+map pr1 : Hk0vnr → Fk0vnr is denoted by κkvnr . If v is unramified in F and does not divide ℓ,
+then all points of X are defined over kvnr . This follows from the criterion of Néron-Ogg-
+Shafarevich. We claim that κkvnr is then trivial. Indeed, since the action of the inertia
+group on X is trivial, κkvnr reduces to the quotient of ∂2 µℓ (F̄v ) by ∂2 (µℓ (F̄v )/µℓ ). But
+µℓ (F̄v ) and µℓ (F̄v )/µℓ have the same image since µℓ ⊂ ker ∂2 .
+   Now consider the following diagram with exact rows
+                         0      / κk         / H0      / F0       /0
+                                       v         kv        kv
+
+
+
+                                                         
+                         0      / κknr       / H0 nr   / F 0nr    / 0.
+                                   v            kv        kv
+
+By definition, the unramified subgroups are the kernels of these vertical maps. So it
+will suffice to show that Hk0vnr → Fk0vnr is injective. This follows from exactness since, as
+we have just seen, the lower-left term is trivial.                                         
+Lemma 6.4. If v ∤ ℓ, and ℓ does not divide the product of the Tamagawa numbers of E
+and E ′ at v, then lv (E ′ (kv )) ⊂ Hk0v ⊂ H1 (kv , E[ϕ]) is equal to the unramified subgroup,
+                  H1nr (k, E[ϕ]) := ker H1 (kv , E[ϕ]) → H1 (kvnr , E[ϕ]) .
+                                                                           
+
+Proof. Proposition 4.9 shows that lv (E ′ (kv )) equals the image of the connecting homo-
+morphism E ′ (kv ) → H1 (kv , E[ϕ]), which is itself equal to the unramified subgroup by
+[25, Lemma 3.1] and [26, Lemma 3.1].                                                   
+Lemma 6.5. For v ∈   / S, lv (C(kv )) and pr1 lv (C(kv )) are unramified in Hv× /kv× ∂Fv× and
+ ×   × ×ℓ
+Fv /kv Fv , respectively.
+Proof. Let v ∈/ S and let F ′ denote the splitting field of X. By Lemma 6.3 it suffices to
+prove the statement for pr1 lv (C(kv )). Let P ∈ C(kv ) \ X be given by primitive integral
+coordinates. Then pr1 lv (P ) = l1 (P ) ∈ Fv× . The algebra Fv splits as a product of finite
+extensions of kv . Since v ∤ ℓ it is enough to show that l1 (P ) has valuation divisible by
+ℓ in each factor. If Kw is some factor, we have an unramified tower of field extensions
+kv ⊂ Kw ⊂ Fw′ , where w|w|v is some prime of F ′ . Over F ′ , l1 splits as a tuple of linear
+forms lx with coefficients in F ′ , each defining the hyperosculating plane to C at x ∈ X.
+Since the extensions are unramified it will suffice to show that
+                        ordw (lx (P )) ≡ 0    mod ℓ , for each x ∈ X.
+26                        BRENDAN CREUTZ AND ROBERT L. MILLER
+
+For this one makes use of the norm condition corresponding to the constant c ∈ K × .
+We have
+                                     !
+  X                         Y
+      ordw (lx (P )) = ordw   lx (P ) ≡ ordw (NF/K (l1 (P ))) ≡ ordw (c) ≡ 0 mod ℓ .
+     x∈X                        x∈X
+
+   It will suffice to show that at most one summand can be nonzero, for then all must
+be divisible by ℓ. By assumption the special fiber of (an integral model for) C ⊗kv Fw′
+is nonsingular, so the points x mod w are distinct. Each linear form lx reduces mod
+w to define the hyperosculating plane to the special fiber at the point x mod w. So
+ordw (lx (P )) > 0 if and only if P ≡ x mod w. Since the x ∈ X have distinct reductions,
+this can occur for at most one x.                                                     
+Proposition 6.6.
+                                (                                              )
+                  (ϕ)                         ∆ is unramified outside S,
+               Selalg (C/k) =    ∆ ∈ Hk :                                          .
+                                             ∀v ∈ S , resv (∆) ∈ lv (C(kv ))
+Proof. Let Z be the set in the proposition. It is clear from the preceding lemmas that
+   (ϕ)
+Selalg (C/k) is contained in Z. For the other containment, let ∆ ∈ Z and v ∈      / S. We
+need to show that resv (∆) ∈ lv (C(kv )). For any ∆ = lv (Q) ∈ lv (C(kv )), the ratio ∆/∆′
+                                                    ′
+
+is unramified and lies in Hk0v . It follows from Lemma 6.4 that ∆/∆′ = lv (P ) for some
+P ∈ E ′ (kv ). Since the descent map is affine we have ∆ = lv (Q + P ) ∈ lv (C(kv )).   
+Proof of Theorem 6.2. Suppose ∆ ∈ V3 . Step (4) ensures that for all v ∈ S, resv (∆) ∈
+lv C(kv ). Moreover, since S is not empty this also ensures that ∆ represents a class in Hk
+(cf. Lemma 3.6). By Lemma 6.3, step (1) ensures that ∆ is unramified outside S. Propo-
+                                                        (ϕ)
+sition 6.6 then shows that ∆ represents a class in Selalg (C/k). This shows that the algo-
+rithm computes a subset of the algebraic ϕ-Selmer set. The reverse containment follows
+from the fact (see (4.10)) that Hk is a subset of (δ, ε) ∈ F × × H2× : ∂2 (δ) = βεℓ /k × ∂F × .
+                                                                                          
+
+6.1. The Fake Selmer Set. In practice it is often easier to compute the image of
+                                                        ×         ×
+the algebraic Selmer set under the projection pr1 : k×H∂F × → k×FF ×ℓ . Recall that the
+                                 ×
+composition pr1 ◦l : Pic(C) → k×FF ×ℓ is given by l1 .
+Definition 6.7. We define the fake ϕ-Selmer set of C to be
+               (ϕ)
+            Self ake (C/k) = {δ ∈ Fk : for all primes v, resv (δ) ∈ l1,v (C(kv ))} .
+     The projection pr1 induces a map
+                                      (ϕ)              (ϕ)
+                             pr1 : Selalg (C/k) −→ Self ake (C/k) .
+In general this can fail to be injective or surjective (it is possible to construct examples
+of both phenomena). Nevertheless, the fake Selmer set often yields useful information
+                               SECOND DESCENT AND BSD                                     27
+
+on the genuine Selmer set. For example, if the fake Selmer set is empty, then so is the
+Selmer set.
+  From (4.10) it follows that the fake ϕ-Selmer set is contained in the sets
+                                                                      
+                                      δ is unramified   outside  S,
+                            F×
+                    
+                                                                      
+                                                                       
+                                                          ×ℓ
+                      δ ∈ × ×ℓ :             ∂2 (δ) ∈ βH2
+                         k F                                          
+                                     ∀v ∈ S , resv (δ) ∈ l1,v (C(kv ))
+                                                                      
+                                                                      
+                                      δ is unramified   outside  S,
+                            F×
+                    
+                                                                      
+                                                                       
+                 ⊂ δ ∈ × ×ℓ :                               ×ℓ           .
+                                            NF/K (δ) ∈ ck
+                         k F                                          
+                                     ∀v ∈ S , resv (δ) ∈ l1,v (C(kv ))
+                                                                      
+
+In particular, if either of these sets is empty, then so is the ϕ-Selmer set of C.
+
+                                      7. Examples
+  We have implemented the algorithm of Theorem 6.2 in the computer algebra system
+Magma [3], for ℓ = 3, 5, 7 and k = Q. This was used for all computations below.
+
+7.1. Proof of Theorem 1.1. As described in the introduction, the proof of Theorem
+1.1 has been reduced to determination of ℓ-primary parts of X for the 11 isogeny
+classes in table 1. For each the situation is similar. All are of rank 0, the mod-ℓ
+Galois representation is reducible, and the optimal curve E has a Q-rational ℓ-torsion
+point. The quotient by the cyclic subgroup generated by this point gives an ℓ-isogeny
+ϕ : E → E ′ . It is a well known result of Cassels [6] that the ℓ-part of the BSD conjecture
+is invariant under isogeny, so it suffices to determine the order of X(E/Q)[ℓ]. The order
+predicted by the conjecture is 1, while that of X(E ′ /Q) is ℓ2 .
+   Since E(Q) ≃ Z/ℓZ one can perform ϕ- and ϕ′ -descents on E ′ and E more or less
+by hand using the method described in [13, 14]. One gets that Sel(ϕ) (E ′ /Q) = 0 while
+      ′
+Sel(ϕ ) (E/Q) is presented as a 3-dimensional subgroup of Q× /Q×ℓ . This establishes that
+X(E ′ /Q)[ℓ] ≃ Z/ℓZ × Z/ℓZ, however it is not sufficient to show that X(E/Q)[ℓ] = 0
+or, what is equivalent, that X(E ′ /Q)[ℓ∞ ] = X(E ′ /Q)[ℓ].
+   The description in [13, 14] also gives models for the elements of X(E ′ /Q)[ϕ′ ] as
+everywhere locally solvable genus one normal curves of degree ℓ. A second ϕ-descent
+on any of the nontrivial elements C gives Sel(ϕ) (C/Q) = ∅ (in all 11 cases it was in fact
+sufficient to compute fake Selmer sets). From this it follows that ϕ(X(E/Q)[ℓ]) = 0
+and hence that that X(E/Q)[ℓ] = 0. Two explicit examples are given below; the
+computations for the others are similar.
+Remark 7.1. Since the order of X(E ′ /Q)[ϕ′ ]/ϕ(X(E/Q)[ℓ]) must be a square, it
+suffices to do the second ϕ-descent on just one nontrivial element of X(E ′ /Q)[ϕ′ ].
+28                       BRENDAN CREUTZ AND ROBERT L. MILLER
+
+7.2. The pair (1950y, 5). Let E denote the elliptic curve labeled 1950y1 in Cremona’s
+database. The Mordell-Weil group is cyclic of order 5. Denote the corresponding
+isogeny by ϕ : E → E ′ . The method for ϕ and ϕ′ -descents described in [13, 14]
+                                                                  ′
+gives Sel(ϕ) (E ′ /Q) = 0 and an explicit isomorphism of Sel(ϕ ) (E/Q) with the subgroup
+of Q× /Q×5 generated by 2, 3 and 13. The image of E(Q) under the connecting homo-
+morphism is generated by 2 · 3 · 132. This implies that the F5 -dimensions of X(E/Q)[ϕ]
+and X(E ′ /Q)[ϕ′ ] are 0 and 2, respectively.
+   The classes of 2±1 modulo Q×5 are represented by the genus one normal curve:
+                                                               
+                                                        2
+                            
+                               2u 1 u 2 − u 3 u 5 − 6u 4   = 0 
+                                                                
+                                                               
+                                                        2
+                                4u   u   − u   u   − 6u     = 0
+                                                               
+                                   1 5       2 4
+                                                               
+                            
+                                                       3       
+                                                                
+                        C:     13u1u4 − 6u2 u3 + 2u5 = 0  2       ⊂ P4 .
+                                                               
+                               13u1u3 + u22 − 12u4u5 = 0 
+                            
+                                                               
+                            
+                                                               
+                                                                
+                                                               
+                                   2
+                               26u1 + u2 u5 − 36u3u4 = 0
+                                                               
+
+This has good reduction outside the primes dividing 1950. The action of E ′ [ϕ′ ] = µ5
+on C is, after identifying Q ∈ E ′ [ϕ′ ] with ζ ∈ µ5 , given by
+               Q + (x1 : x2 : x3 : x4 : x5 ) = (x1 : ζx2 : ζ 2x3 : ζ 3x4 : ζ 4 x5 ) .
+The quotient by this action gives C the structure of a ϕ′ -covering of E (well defined
+up to composition with a translation by a point in E(Q) ≃ Z/5Z). To prove that
+X(E/Q)[5] = 0 it suffices to show that the ϕ-Selmer set of C is empty.
+  The quotient evidently identifies the points lying on any given coordinate hyperplane.
+Let F = Q(θ), where θ is a 5-th root of 2. The hyperplane {x1 = 0} intersects C
+transversely at the point P = (0 : −6θ3 : −θ2 : θ : 6) and at each of its GQ -conjugates.
+These 5 points form a torsor X under E ′ [ϕ′ ] = µ5 . They are flex points; the linear form
+                l1 = 1871u1 + 330θu2 + 1224θ2u3 + 1224θ3u4 + 330θ4 u5
+defines a hyperplane meeting C at P with multiplicity 5.
+  One can check that NF/Q (l1 ) ≡ u51 modulo the homogeneous ideal of C, so the constant
+c ∈ Q× corresponding to our choice for l1 is 1. l1 has good reduction at all primes, so
+the fake Selmer set is contained in the set
+                 (                                                         )
+                          F×         δ is unramified outside {2, 3, 5, 13}
+            V := δ ∈ × ×5 :                                                  .
+                        Q F                  and NF/Q (δ) ∈ Q×5
+  F has class number 1, so to compute V we only need generators of a subgroup of the
+{2, 3, 5, 13}-unit group of F of finite index prime to 5. This can be achieved through
+standard algorithms. One finds that V is a cyclic group of order 5, generated by the
+unit α = θ3 + θ2 − 1.
+  To cut this down any further we need to make use of the local conditions at the
+primes in {2, 3, 5, 13}. First we consider p = 3. E has split multiplicative reduction and
+                                 SECOND DESCENT AND BSD                                      29
+
+the Tamagawa numbers of E and E ′ at 3 satisfy c3 (E)/c3 (E ′ ) = 5. This implies that
+E ′ (Q3 )/ϕ(E(Q3 )) = 0 (see for example [22, Section 3]). It follows that the local image
+l1,3 (C(Q3 )) ⊂ F3× /Q×  ×5
+                      3 F3  consists of a single element. The F3 -point (2 : 1 : 1 : 2 : 1) on
+C is nonsingular. So it lifts to a Q3 -point in the 3-adic neighborhood
+
+
+         U = (2 + O(3) : 1 + O(3) : 1 + O(3) : 2 + O(3) : 1 + O(3)) ⊂ P4 (Q3 ) .
+
+
+One can check that l1 (2, 1, 1, 2, 1) is a unit in F3 (i.e. has valuation 0 in each factor
+of F3 ). Hence for every P ∈ U, the class of l1 (P ) in F3 /F3×5 is the same. A direct
+computation shows that l1 (2, 1, 1, 2, 1) ≡ α2 6≡ 1 mod Q×     ×5
+                                                            3 F3 . It follows that the fake
+Selmer set must be contained in {α2 } ⊂ V .
+  We now consider the local condition at p = 5. We have dim E ′ (Q5 )/ϕ(E(Q5 )) = 1.
+As above we find neighborhoods
+
+
+   U1 := (59 + O(53 ) : 65 + O(53) : 14 + O(53 ) : 49 + O(53) : 1 + O(53 )) ⊂ P4 (Q5 ) ,
+   U2 := (109 + O(53) : 10 + O(53) : 29 + O(53) : 89 + O(53) : 1 + O(53 )) ⊂ P4 (Q5 ) ,
+
+
+which contain points in C(Q5 ). Evaluating l1 at the coordinates of any point in either
+neighborhood gives a unit in F5 . Here F5 /Q5 is a totally ramified field extension, so the
+class of a unit modulo 5-th powers is determined by it class modulo 53 . Hence, l1,5 is con-
+stant on these neighborhoods. If a = l1,5 (59, 65, 14, 49, 1) and b = l1,5 (109, 10, 29, 89, 1),
+then l1,5 (C(Q5 )) is the affine line in F5× /Q×  ×5
+                                               5 F5   consisting of classes represented by
+some am · bn with m + n mod 5 ≡ 1. One can check that res5 (α2 ) does not lie on this
+line. This shows that the fake ϕ-Selmer set is empty.
+  Specifically, this shows that there exists no ϕ-covering of C that is locally solvable
+outside {2, 13} (since we didn’t use the local conditions there). From Lemma 2.3 and
+remark 2.4 it follows that X(E/Q)[5] = 0 as expected.
+
+
+
+
+7.3. The pair (1230k, 7). Let E be the curve labeled 1230k1 in Cremona’s Database.
+As above E(Q) is cyclic of order 7. We let ϕ : E → E ′ by the quotient of E by E(Q).
+Fisher’s method for 7-isogeny descent gives an explicit isomorphism of the ϕ′ -Selmer
+group of E with the subgroup of Q× /Q×7 generated by {2, 3, 5}. Up to sign, the class
+in X(E ′ /Q)[ϕ′ ] corresponding 9Q×7 is represented by the curve:
+30                      BRENDAN CREUTZ AND ROBERT L. MILLER
+
+
+                                                          
+                         
+                            5u21 − 3u3 u6 + u2 u7      =0 
+                                                           
+                                                          
+                           10u21 − 3u4 u5 + 12u2 u7     =0 
+                         
+                                                          
+                         
+                                                          
+                                                           
+                                                          
+                              6u22 + u1 u3 − u4 u7      =0 
+                         
+                                                          
+                         
+                                                          
+                                                           
+                                                          
+                             2u22 + 2u1 u3 − u5 u6      =0 
+                         
+                                                          
+                         
+                                                          
+                                                           
+                                                          
+                             6u23 + u2 u4 − 5u1 u5
+                                                          
+                         
+                         
+                         
+                                                       =0 
+                                                           
+                                                           
+                                                           
+                            3u23 + 3u2 u4 − 5u6 u7
+                                                          
+                         
+                         
+                         
+                                                       =0 
+                                                           
+                                                           
+                                                           
+                          u2 + u u − 10u u
+                                                          
+                                                        =0 
+                               4    3 5        2 6
+                      C:      2
+                                                             ⊂ P6 .
+                         
+                         
+                          3u4 + 18u3 u5 − 50u1 u7      =0 
+                                                           
+                                                           
+                            3u25 + u4 u6 − 10u3u7
+                                                          
+                         
+                         
+                         
+                                                       =0 
+                                                           
+                                                           
+                                                           
+                           50u1u2 − 3u25 − 6u4u6
+                                                          
+                         
+                         
+                         
+                                                       =0 
+                                                           
+                                                           
+                                                           
+                             5u1u4 − 6u26 − u5u7
+                                                          
+                                                        =0 
+                         
+                                                          
+                         
+                                                          
+                                                           
+                                                          
+                             5u2 u3 − u26 − u5 u7       =0 
+                         
+                                                          
+                         
+                                                          
+                                                           
+                                                          
+                             3u2u5 − u1 u6 − 2u27       =0 
+                         
+                                                          
+                         
+                                                          
+                                                           
+                                                          
+                            3u3 u4 − 6u1u6 − 2u27       =0
+                                                          
+
+   The first ϕ-descent shows that this curve violates the Hasse principle. The second
+ϕ-descent shows that it does not lift to an element of order 7 in X(E/Q).
+   Any coordinate hyperplane intersects C in 7 distinct flexes. The most convenient to
+work with are those given by P = (0 : θ5 : −θ4 : −6θ3 : 6θ2 : 3θ : −9) defined over
+F = Q(θ), where θ is a 7-th root of 9. The 7 possible choices correspond to the 7
+distinct lifts of the class represented by C to the ϕ′ -Selmer group.
+   The hyperplane defined by
+l1 = 250111u1−209538θu2 +102354θ2u3 −29225θ3 u4 +29225θ4u5 −34118θ5 u6 +23282θ6u7 ,
+meets C at P with multiplicity 7. Modulo the homogeneous ideal of C we have
+NF/Q (l1 ) ≡ (41−2 u1 )7 , so again we may take c = 1. We then compute the class group
+of F (it is trivial) and generators for a finite, and prime to 7, index subgroup of the
+{2, 3, 5, 7, 41}-unit group of F . Using these we determine representatives in F × for the
+subset of the unramified outside {2, 3, 5, 7, 41}-subgroup of F × /Q× F ×7 consisting of ele-
+ments whose norm is a 7-th power. This gives a 5-dimensional space which contains the
+fake ϕ-Selmer set. As in the previous example, the local conditions for p ∈ {2, 3, 5, 7, 41}
+can then be used to reduce this to the empty set, establishing that the ϕ-Selmer set of
+C is empty as well.
+
+7.4. A full 5-descent. Consider the elliptic curve E/Q with Weierstrass equation
+              y 2 + xy + y = x3 + x2 − 12241995603x + 781027222459441 .
+                                          SECOND DESCENT AND BSD                                                          31
+
+An L-function computation shows that E has rank 1. Solving for Reg(E(Q))·#X(E/Q)
+in the conjectural formula yields 242.0138.... This suggests that any point of infinite
+order in E(Q) will be very large. We do first and second 5-isogeny descents to compute
+a generating set for E(Q).
+  E(Q) contains the point P = (−49091 : 35573052 : 1) of order 5. The quotient of E
+by the subgroup generated by P gives a 5-isogeny ϕ : E → E ′ . The ϕ- and ϕ′ -Selmer
+groups of E ′ and E have dimensions 0 and 2, respectively. This confirms the fact that
+E and E ′ have rank 1 and that there is no nontrivial 5-torsion in X for either curve.
+The genus one normal curve
+
+                                                                              
+                                
+                                  163u1u5 − u2 u4 − u23                    =0 
+                                                                               
+                                                                              
+                                             2
+                                 u1 u3 + u2 − 326u4u5                      =0 
+                                
+                                                                              
+                                                                              
+                                                                               
+                             C:   u21 + 467u2u5 − 2u3u4                     =0   ⊂ P4 ,
+                                                                              
+                                  u1 u2 − 467u3 u5 − 2u24                   =0 
+                                
+                                                                              
+                                
+                                                                              
+                                                                               
+                                                                              
+                                  u1 u4 − u2 u3 + 76121u25                  =0
+                                                                              
+
+
+
+together with the appropriate covering map C → E, represents the image of a generator
+                                                                                ′
+of the free part of E(Q) under the connecting homomorphism E(Q) → Sel(ϕ ) (E/Q).
+We know C(Q) is nonempty, but a naive search still reveals no Q-points. A ϕ-descent on
+C computes that the algebraic ϕ-Selmer set has size 1 (this is in agreement with the fact
+that ϕ-Selmer group of E ′ is trivial). Using the method of section 5 we construct the
+corresponding ϕ-covering. To ensure the coefficients of our model are manageable we use
+the minimization and reduction algorithms for genus one normal curves implemented
+in Magma by Fisher [16]. What we obtain is the curve D ⊂ P4 with defining equations
+
+
+      5z1 z2 − 2z1 z3 + 3z1 z4 + 4z1 z5 − 5z22 − 8z2 z3 + 8z2 z4 − 4z2 z5 − 5z3 z4 + z3 z5 + 6z42 − 2z4 z5 + z52 = 0 ,
+      4z1 z2 + 4z1 z3 + 3z1 z5 − 4z22 − 7z2 z3 − z2 z4 − 4z32 − 8z3 z5 + 8z42 − z4 z5 + 4z52 = 0 ,
+      3z1 z2 − 10z1 z3 + z1 z4 + 3z1 z5 − 3z22 + 6z2 z3 − 6z2 z4 + 3z2 z5 − 6z3 z5 − z42 − 3z4 z5 + 4z52 = 0 ,
+      5z1 z2 + 2z1 z3 + 3z1 z4 + 3z1 z5 − z22 + 4z2 z3 + 3z2 z4 − 8z2 z5 + 3z3 z4 − 3z3 z5 + 2z42 − 6z4 z5 − 2z52 = 0 ,
+      4z12 + 9z1 z2 − z1 z3 − 5z1 z4 + 2z1 z5 − 9z22 − z2 z3 − z2 z4 + 9z2 z5 − 3z3 z5 − 2z42 + 3z4 z5 − 10z52 = 0 ,
+
+
+
+                                                                 π
+ together with a degree 5 covering map D → C. In a couple minutes one finds the
+rational point
+
+
+ Q = (8576638489 : 4495315592 : 7115424631 : −2573365369 : 8465644680) ∈ D(Q) .
+32                           BRENDAN CREUTZ AND ROBERT L. MILLER
+
+As expected the coordinates of the image π(Q) ∈ C(Q) have approximately 5 times as
+many digits; they are
+            u1 = −47781179424001250276101034444306427793974640994508803 ,
+            u2 = −36805769809432466564750059701585425584354450037869765 ,
+            u3 = 11567437127698252390861515883750795832342708671332291 ,
+            u4 = 24705602119472788155755723752744787614294729359169672 ,
+            u5 = 99572421720530424479069471725920845332991347451591 .
+The image of Q under the composition D → C → E has infinite order. One can
+check directly that the canonical height of the point1 is 242.0138... and that it, together
+with the torsion point P , generates E(Q). Its image under ϕ generates E ′ (Q) (since
+E ′ (Q)/ϕ(E(Q)) ⊂ Sel(ϕ) (E ′ /Q) = 0). In particular, the smallest nontrivial point on E ′
+has canonical height 5 · 242.0138... = 1210.069... . So it would have been no easier to
+work on the isogenous curve.
+    Finding the generator via a 4-descent on E would likely have required searching for
+points on a 4-covering up to the impractical naive height of 1013 . One could potentially
+improve this by extending to either an 8- or a 12-descent (both implemented in Magma).
+The later requires class and unit group computations in a number field of degree 8 and
+relatively large discriminant. While not entirely infeasible this would take a significant
+amount of time, even without requiring that the computations be performed rigorously.
+The 8-descent runs into problems factorizing a 1600 digit integer which plays much the
+same role as our constant c ∈ Q× . By way of contrast, our computation was complete
+in about one minute (the majority of which was spent searching for points on D).
+
+                                            References
+ [1] A. Bandini: Three-descent and the Birch and Swinnerton-Dyer conjecture, Rocky Mountain J.
+     Math. 34 (2004), 13-27.
+ [2] B.J. Birch, H.P.F. Swinnerton-Dyer: Notes on elliptic curves. II, J. Reine Angew. Math. 218
+     (1965), 79–108.
+ [3] W. Bosma, J. Cannon, C. Playoust: The Magma algebra system. I. The user language, J. Symbolic
+     Comput. 24 (1997), 235–265.
+ [4] C. Breuil, B. Conrad, F. Diamond, R. Taylor: On the modularity of elliptic curves over Q: wild
+     3-adic exercises, J. Amer. Math. Soc. 14 (2001), no. 4, 843–939.
+ [5] J.W.S. Cassels: Arithmetic on curves of genus 1. IV. Proof of the Hauptvermutung, J. Reine
+     Angew. Math. 211 (1962), 95-112.
+ [6] J.W.S. Cassels: Arithmetic on curves of genus 1. VIII. On conjectures of Birch and Swinnerton-
+     Dyer, J. Reine Angew. Math. 217 (1965), 180–189.
+ [7] C. Chevalley, A. Weil: Un théorème d’arithmtı́que sur les courbes algébriques, C.R. Acad. Sci.
+     Paris 195 (1932), 570–572.
+     1For the reader’s sake the actual coordinates are omitted.The naive logarithmic height of the x-
+coordinate is just over 100. As one could have anticipated, this is approximately 10 times that of the
+coordinates of Q itself.
+                                    SECOND DESCENT AND BSD                                            33
+
+ [8] H. Cohen and F. Pazuki, Elementary 3-descent by 3-isogeny, Acta Arith. 140 (2009), 369-404.
+ [9] J.E.       Cremona:         Elliptic      curves        database,       available      online     at
+     http://www.warwick.ac.uk/staff/J.E.Cremona/ftp/data/INDEX.html
+[10] J.E. Cremona, T.A. Fisher, C. O’Neil, D. Simon, M. Stoll: Explicit n-descent on elliptic curves, I.
+     Algebra, J. Reine Angew. Math. 615 (2008), 121–155; II. Geometry, J. Reine Angew. Math. 632
+     (2009), 63–84; III. Algorithms, arXiv:1107.3516
+[11] B. Creutz: Explicit second p-descent on elliptic curves, Ph.D. thesis, Jacobs University (2010).
+[12] B. Creutz: Second p-descents on elliptic curves, to appear in Math. Comp. arXiv:1209.3085.
+[13] T.A. Fisher: On 5 and 7 descents for elliptic curves, Ph.D. thesis, University of Cambridge (2000).
+[14] T.A. Fisher: Some examples of 5 and 7 descent for elliptic curves over Q, J. Eur. Math. Soc. 3
+     (2001), 169–201.
+[15] T.A. Fisher: The Cassels-Tate pairing and the Platonic solids, J. Number Theory 98 (2003), 105–
+     155.
+[16] T.A. Fisher: Minimisation and reduction of 5-coverings of elliptic curves, to appear in Algebra
+     and Number Theory, arXiv:1112.5131.
+[17] E.V. Flynn and C. Grattoni: Descent via isogeny on elliptic curves with large rational torsion
+     subgroups, J. Symbolic Comput. 43 (2008), 293-303.
+[18] G. Grigorov, A. Jorza, S. Patrikis, W. Stein, C. Tarniţǎ-Pǎtraşcu: Computational verification of
+     the Birch and Swinnerton-Dyer conjecture for individual elliptic curves, Math. Comp. 78 (2009),
+     no. 268, 2397–2425.
+[19] V.A. Kolyvagin: Euler systems, The Grothendieck Festschrift, Vol. II, Progr. Math., 87, Birkhäuser
+     Boston, (1990) 435–483.
+[20] S. Lang: Abelian Varieties, Springer–Verlag, New York 1983.
+[21] R.L. Miller: Proving the Birch and Swinnerton-Dyer conjecture for specific elliptic curves of ana-
+     lytic rank zero and one, LMS J. Comput. Math. 14 (2011), 327–350.
+[22] R.L. Miller, M. Stoll: Explicit isogeny descent on elliptic curves, to appear in Math. Comp. (2012).
+[23] L.J. Mordell: On the rational solutions of the indeterminate equations of the 3rd and 4th degrees,
+     Proc. Camb. Phil. Soc. 21 (1922), 179–192.
+[24] B. Poonen and E.F. Schaefer: Explicit descent for Jacobians of cyclic covers of the projective line,
+     J. Reine Angew. 488 (1997), 141-188.
+[25] E.F. Schaefer: Class groups and Selmer groups, J. Number Theory 56 (1996) 79–114.
+[26] E.F. Schaefer, M. Stoll: How to do a p-descent on an elliptic curve, Trans. Amer. Math. Soc. 356
+     (2004), 1209–1231.
+[27] E.S. Selmer: The diophantine equation ax3 + by 3 + cz 3 = 0, Acta. Arith. 85 (1951), 203-362.
+[28] J.H. Silverman: The arithmetic of elliptic curves, Springer Graduate Texts in Mathematics 106,
+     Springer-Verlag, New York Berlin Heidelberg Tokyo, 1986.
+[29] N.M. Stephens: The diophantine equation X 3 + Y 3 = DZ 3 and the conjectures of Birch and
+     Swinnerton-Dyer, J. Reine Angew. Math. 231 (1968), 121-162.
+[30] A. Weil: Sur un théorème de Mordell, Bull. Sci. Math. 54 (1930), 182–191.
+[31] A.J. Wiles: Modular elliptic curves and Fermat’s last theorem, Ann. of Math. (2) 2 (1995), no. 3,
+     443–551.
+
+  School of Mathematics and Statistics, Carslaw Building F07, University of Sydney,
+NSW 2006, Australia
+  E-mail address: brendan.creutz@sydney.edu.au
+
+  Mathematical Sciences Research Institute, Berkeley, CA, U.S.A.
+  E-mail address: rlm@rlmiller.org
+
