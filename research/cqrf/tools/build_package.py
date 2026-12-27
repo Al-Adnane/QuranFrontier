@@ -21,10 +21,10 @@ OUT = ROOT / "dist" / "quran-model"
 C = "research/cqrf/"
 VERSION = "0.1.0"
 
-CODE = [*(C + f"core/{n}.py" for n in ("discipline_map", "guardrails", "naskh_audit", "normalizer", "store_paths")),
+CODE = [*(C + f"core/{n}.py" for n in ("discipline_map", "naskh_audit", "normalizer", "store_paths")),
         *(C + f"qmath/{n}.py" for n in ("__init__", "audit", "dispute", "errors", "formula", "kernel", "lean",
                                         "layers", "model", "records", "render", "store", "text", "verse", "worlds")),
-        C + "tools/draft_to_sura.py", *(C + f"ml/{n}.py" for n in ("autonomous", "cli", "one", "fatiha_master"))]
+        C + "tools/draft_to_sura.py", *(C + f"ml/{n}.py" for n in ("cli", "one", "fatiha_master"))]
 
 ATTRIBUTION = """Commentary passages and word sciences: Tafsir Center for Quranic Studies
 (tafsircenter/tafsir-mcp-data), CC BY 4.0. Commentaries quoted: al-Saʿdi, al-Tabari, Ibn Kathir, al-Baghawi.
@@ -40,7 +40,6 @@ layers, and estimates from a trained part. For al-Fatiha and juz' 30 it also giv
 sources. Every verse also has a formula of its grammar. Works offline after installation.
 
     python3 -m pip install quran_model-{v}-py3-none-any.whl
-    quran-model auto 2:255
     quran-model page al-fatiha.html    # al-Fatiha in symbols only: open it first
     quran-model translate 2:255
     quran-model fatiha
