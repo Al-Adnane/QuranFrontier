@@ -135,7 +135,7 @@ TAXONOMY: List[Dict[str, Any]] = [
     {"layer": 6, "name": "Tafsīr bi-l-Dirāyah / al-Raʾy", "key": "tafsir_ray", "bucket": COVERED,
      "note": "al-Jalālayn, al-Rāzī"},
     {"layer": 6, "name": "Tawjīh al-Qirāʾāt", "key": None, "bucket": ABSENT,
-     "note": "how variant readings bear on meaning; needs a qirāʾāt-tafsīr work"},
+     "note": "how variant readings bear on meaning"},
     {"layer": 6, "name": "Dafʿ Īhām al-Ikhtilāf", "key": None, "bucket": PARTIAL,
      "note": "al-Itqān, chapter 48, al-Rāzī and al-Qurṭubī where they reconcile verses"},
     {"layer": 6, "name": "Tafsīr Mawḍūʿī", "key": "mawdui", "bucket": DECLARED_ONLY,
@@ -203,6 +203,23 @@ TAXONOMY: List[Dict[str, Any]] = [
     {"layer": 10, "name": "Iqāmat al-Qisṭ", "key": None, "bucket": NOT_REPRESENTABLE,
      "note": "enacting justice; outside the text entirely"},
 ]
+
+
+#: works read verse by verse (data/book_evidence_snapshot.json): an entry means the book
+#: quotes the verse where it treats the subject, not that the verse has the property
+_BOOK_NOTES = {
+    "Kayfiyyat al-Waḥy": "al-Itqān", "Awāʾil wa Awākhir al-Nuzūl": "al-Itqān",
+    "Ḥaḍarī wa Safarī / Laylī wa Nahārī": "al-Itqān", "Tārīkh al-Jamʿ wa al-Tadwīn": "al-Itqān",
+    "Shawādhdh al-Qirāʾāt": "al-Muḥtasab", "Muʿarrab / Dakhīl": "al-Itqān",
+    "Wujūh wa al-Naẓāʾir": "Nuzhat al-Aʿyun al-Nawāẓir", "Amthāl al-Qurʾān": "al-Jāmiʿ fī Amthāl al-Qurʾān",
+    "Aqsām al-Qurʾān": "al-Tibyān fī Aymān al-Qurʾān", "Tawjīh al-Qirāʾāt": "al-Ḥujja (section headings)",
+    "Dafʿ Īhām al-Ikhtilāf": "Dafʿ Īhām al-Iḍṭirāb", "Isrāʾīliyyāt Analysis": "Abū Shahba",
+    "Tafsīr Ishārī": "Tafsīr al-Tustarī", "Nāsikh wa al-Mansūkh": "al-Naḥḥās",
+    "Muḥkam / Mutashābih": "al-Itqān", "Qaṣaṣ al-Qurʾān": "Qiṣaṣ al-Anbiyāʾ",
+}
+for _row in TAXONOMY:
+    if _row["name"] in _BOOK_NOTES:
+        _row["note"] += f"; verses quoted in {_BOOK_NOTES[_row['name']]}"
 
 LAYERS = {
     1: "Epistemic & historical foundations",

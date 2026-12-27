@@ -40,6 +40,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from research.cqrf.core import (fawasil, mutashabih, naskh_audit, tawjih, usul_signals,
                                 waqf, waqf_marks, waqf_tiers)
 from research.cqrf.core import content_evidence
+from research.cqrf.core.discipline_map import TAXONOMY
 from research.cqrf.core.classical_sources import QIRAAT_READERS
 from research.cqrf.core.fetch_verse import evidence_from_fetch, fetch_verse
 
@@ -598,10 +599,33 @@ def _layer_sources() -> Dict[str, Dict[str, str]]:
     return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
 
 
+@lru_cache(maxsize=1)
+def _book_evidence() -> Dict[str, Dict[str, str]]:
+    """layer name -> verse -> the named book, its page, and that it quotes the verse.
+
+    Built by tools/build_book_evidence.py. A verse no book quotes, or one whose quotation
+    fits several verses, gets nothing: the cell stays unmodelled, never "silent"."""
+    f = Path(__file__).resolve().parents[1] / "data" / "book_evidence_snapshot.json"
+    if not f.is_file():
+        return {}
+    snap = json.loads(f.read_text(encoding="utf-8"))
+    out: Dict[str, Dict[str, str]] = {}
+    for verse, entries in snap["verses"].items():
+        for e in entries:
+            name = TAXONOMY[e["layer"] - 1]["name"]
+            where = "/".join(str(x) for x in (e["vol"], e["page"]) if x is not None)
+            took = "quotes the verse" if e["quote"] else "heads a section with the verse"
+            out.setdefault(name, {})[verse] = f"{snap['books'][str(e['book'])]['name']} · {where} {took}"
+    return out
+
+
 def sourced(surah: int, ayah: int) -> Dict[str, str]:
     """layer name -> the source that addresses that subject at this verse."""
     v = f"{surah}:{ayah}"
     out = {name: hits[v] for name, hits in _layer_sources().items() if v in hits}
+    for name, hits in _book_evidence().items():
+        if v in hits:
+            out.setdefault(name, hits[v])
     for name, disc in _BY_DISCIPLINE.items():
         if e := content_evidence.evidence(disc, surah, ayah):
             out[name] = e

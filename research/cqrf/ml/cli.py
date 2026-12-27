@@ -2,6 +2,9 @@
 
     quran-model info
     quran-model verse 112:1 [--reading asim.hafs] [--json]
+    quran-model translate 2:255 [--all] [--json]
+    quran-model layers 112:1 [--all]
+    quran-model fatiha [--math] [--reading nafi.warsh]
     quran-model prove "A u:B. un(u) -> u = b1" --sources saadi
     quran-model symbols [TEXT]
     quran-model selftest
@@ -9,10 +12,12 @@
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import sys
 from typing import List, Optional
 
+from research.cqrf.ml import one
 from research.cqrf.qmath import audit, model, store, verse
 from research.cqrf.qmath.errors import QMathError
 from research.cqrf.qmath.formula import check
@@ -67,6 +72,76 @@ def show_verse(a: argparse.Namespace) -> int:
     return 0
 
 
+def _record(verse_key: str):
+    try:
+        return one.record(verse_key)
+    except KeyError:
+        print(f"{verse_key}: no such verse")
+        return None
+
+
+def _print_layers(fields, everything: bool) -> None:
+    count = collections.Counter(f["status"] for f in fields)
+    print("layers: " + "  ".join(f"{k}: {v}" for k, v in sorted(count.items())))
+    for f in fields:
+        if f["evidence"]:
+            print(f"  {f['field']} — {f['status']}: {'; '.join(f['evidence'])}")
+        elif everything:
+            print(f"  {f['field']} — {f['status']}")
+
+
+def show_layers(a: argparse.Namespace) -> int:
+    """What is on file for a verse in each of the 57 layers. An entry says a named source takes
+    up the verse on that subject, not that the verse has the property."""
+    r = _record(a.verse)
+    if r is None:
+        return 1
+    print(a.verse)
+    _print_layers(r["fieldLayer"], a.all)
+    return 0
+
+
+def translate(a: argparse.Namespace) -> int:
+    """The whole answer for one verse: formulas, all 57 layers, and what the trained part estimates."""
+    r = _record(a.verse)
+    if r is None:
+        return 1
+    if a.json:
+        print(json.dumps(r, ensure_ascii=False, indent=2))
+        return 0
+    f = r["formalLayer"]
+    print(f"{a.verse}\n{r['textUthmani']}")
+    print(f"letters: l = {f['ell']}, a = {f['alpha']}, words = {f['wordCount']}")
+    g = r["grammarFormula"]
+    print(f"\ngrammar (function of each word, not meaning):\n  {g.get('formula') or '?'}")
+    if g.get("unclassified"):
+        print(f"  words with no term: {g['unclassified']}")
+    m = r["formulas"]
+    if m["status"] == "computed":
+        print("\nformulas (written from the wording and the commentaries, then proved):")
+        for x in [*m["wording"], *m["commentary"]]:
+            print(f"  {x.get('force') or x.get('mark')} {x['formula']}" + (f"   [{x['source']}]" if "source" in x else ""))
+    else:
+        print("\nformulas: none written for this verse yet")
+    print()
+    _print_layers(r["fieldLayer"], a.all)
+    g = r["meaningLayer"]
+    print("\nestimates of the trained part (learned from this project's own unreviewed labels, not commentary;\n"
+          "on held-out verses about 1 estimate in 4 matched a topic label, and 1 in 5 a concept label):")
+    if g["abstained"]:
+        print("  none above the threshold")
+    for x in [*g["domainProfile"], *g["conceptProfile"]]:
+        print(f"  {x.get('domain') or x.get('concept')}: {x['probability']}")
+    print("\n" + WARNING)
+    return 0
+
+
+def fatiha(a: argparse.Namespace) -> int:
+    """al-Fātiḥa's own model: formulas, sound, pauses, links between verses, and its checks."""
+    from research.cqrf.ml import fatiha_master
+    return fatiha_master.main(["--reading", a.reading] + (["--math"] if a.math else []))
+
+
 def prove(a: argparse.Namespace) -> int:
     from research.cqrf.tools.draft_to_sura import parse
     formula = parse(a.formula)
@@ -117,6 +192,10 @@ def selftest(_: argparse.Namespace) -> int:
                 bad.append(f"{n}.{t['id']} {c['sources']}: expected {want}, got {r.verdict.value}")
         print(f"sura {n:3}  {len(s.claims):4} claims  {len(s.theorems):2} theorems  ok" if not bad else f"sura {n:3}  checked",
               flush=True)
+    from research.cqrf.ml import fatiha_master
+    failed = [k for k, ok in fatiha_master.verify(fatiha_master.build()).items() if not ok]
+    bad += [f"al-Fatiha: {k}" for k in failed]
+    print(f"al-Fatiha checks: {'ok' if not failed else 'failed'}")
     for b in bad:
         print("FAIL", b)
     print("self-test passed" if not bad else f"self-test FAILED: {len(bad)}")
@@ -134,6 +213,19 @@ def main(argv: Optional[List[str]] = None) -> int:
     v.add_argument("--json", action="store_true")
     v.add_argument("--plain", action="store_true", help="spell each formula out in words")
     v.set_defaults(run=show_verse)
+    t = sub.add_parser("translate")
+    t.add_argument("verse")
+    t.add_argument("--all", action="store_true", help="also list the layers with nothing on file")
+    t.add_argument("--json", action="store_true")
+    t.set_defaults(run=translate)
+    fa = sub.add_parser("fatiha")
+    fa.add_argument("--reading", default="asim.hafs", choices=["asim.hafs", "nafi.warsh"])
+    fa.add_argument("--math", action="store_true", help="symbols only")
+    fa.set_defaults(run=fatiha)
+    ly = sub.add_parser("layers")
+    ly.add_argument("verse")
+    ly.add_argument("--all", action="store_true", help="also list the layers with nothing on file")
+    ly.set_defaults(run=show_layers)
     q = sub.add_parser("prove")
     q.add_argument("formula")
     q.add_argument("--sources", default="saadi")

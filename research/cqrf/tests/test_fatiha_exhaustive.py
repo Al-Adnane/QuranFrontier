@@ -35,7 +35,8 @@ def test_coverage_tally_matches_the_inventory():
         # waqf, faḍāʾil, partitions) now fills eight layer cells of the Fātiḥa record.
         # 51 → 80 → 70 on 2026-12-26 (70: empty layers got sources): a commentary held for a verse no longer attests a subject. The 29
         # newly empty cells are maʿānī 5, bayān 5, badīʿ 7, qiṣaṣ 7, aḥkām 4, maʾthūr 1.
-        assert v["emptyingInventory"]["cellsWithoutFile"] == 70, r
+        # 70 → 67: al-Wujūh wa al-Naẓāʾir has an entry at 1:4, 1:6 and 1:7 (Ibn al-Jawzī).
+        assert v["emptyingInventory"]["cellsWithoutFile"] == 67, r
         assert t["en"] == 14, t
         assert t["fibres"] == 4, t
 
@@ -72,8 +73,8 @@ def test_empty_cells_are_enumerated_verbatim():
         inv = v["emptyingInventory"]
         empty = [c for c in v["cells"] if c["glyph"] == "?"]
         # 59 → 51 on 2026-12-25 (see test_coverage_tally_matches_the_inventory)
-        assert len(empty) == 70
-        assert len(inv["emptyCells"]) == 70
+        assert len(empty) == 67
+        assert len(inv["emptyCells"]) == 67
 
 
 def test_check_passes_without_drift():

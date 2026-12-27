@@ -85,7 +85,10 @@ def _direct(rec: Mapping[str, Any]) -> Dict[str, Tuple[bool, str]]:
         "Imālah, Tashīl, Naql": (bool(ly.get("qiraatFeatures")), "layers.qiraatFeatures"),
         "Waqf wa al-Ibtidāʾ": (bool(ly.get("waqfPositions") or ly.get("waqfMarks")
                                     or ly.get("waqfTiers")), "layers.waqf"),
-        "Tawjīh al-Qirāʾāt": (bool((ly.get("tawjih") or {}).get("notes")), "layers.tawjih"),
+        "Tawjīh al-Qirāʾāt": (
+            (True, "layers.tawjih") if (ly.get("tawjih") or {}).get("notes") else
+            (True, ly["sourced"]["Tawjīh al-Qirāʾāt"]) if "Tawjīh al-Qirāʾāt" in (ly.get("sourced") or {})
+            else (False, "layers.tawjih")),
     }
 
 

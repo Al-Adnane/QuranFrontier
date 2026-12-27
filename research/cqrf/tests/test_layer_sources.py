@@ -10,11 +10,11 @@ FILLED = [
     ("Dafʿ Īhām al-Ikhtilāf", 89, 11), ("Isrāʾīliyyāt Analysis", 18, 84),
     ("Tafsīr Ishārī", 24, 35), ("Tafsīr Adabī Ijtimāʿī", 103, 2),
     ("Muḥkam / Mutashābih", 7, 54), ("Muṭlaq / Muqayyad", 4, 92),
+    ("Shawādhdh al-Qirāʾāt", 2, 258),     # al-Muḥtasab: the reading of Ibn al-Sumayfaʿ
 ]
 #: false hits an earlier, looser rule produced
 EMPTY = [
     ("Aqsām al-Qurʾān", 14, 45),          # people swearing, not an oath of the verse
-    ("Shawādhdh al-Qirāʾāt", 2, 258),     # "shādhdh" said of a line of poetry
     ("Muʿarrab / Dakhīl", 26, 225),       # an editor's footnote on a word in a poem
     ("Dafʿ Īhām al-Ikhtilāf", 12, 27),    # reconciles two opinions, not two verses
     ("Muḥkam / Mutashābih", 20, 4),       # the remark is about 112:1

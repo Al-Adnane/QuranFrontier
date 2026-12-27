@@ -37,9 +37,13 @@ from sklearn.metrics import f1_score, precision_score, recall_score
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.preprocessing import MultiLabelBinarizer
 
-from research.cqrf.core import discipline_map
+from research.cqrf.core import discipline_map, math_translation, verse_inputs
 from research.cqrf.core.abjad import ABJAD_MASHRIQI
 from research.cqrf.ml import fatiha_master
+from research.cqrf.qmath import layers as qlayers
+from research.cqrf.qmath import model as qmodel
+from research.cqrf.qmath import store as qstore
+from research.cqrf.qmath import verse as qverse
 from research.cqrf.core.guardrails import assert_epistemologically_safe
 from research.cqrf.core.normalizer import ARABIC_ALPHABET_28 as S28, normalize_sigma28
 
@@ -128,6 +132,41 @@ def _citations(record: Dict[str, Any], limit: int = 8) -> List[Dict[str, str]]:
             seen.add(sig)
             uniq.append(c)
     return uniq[:limit]
+
+
+@functools.lru_cache(maxsize=8)
+def _sura_records(surah: int) -> Dict[str, Dict[str, Any]]:
+    """One surah's records, so that a question about one verse does not load all 6,236."""
+    return {r["verseKey"]: r for r in qstore.sura_records(surah)}
+
+
+@functools.lru_cache(maxsize=8)
+def _claimed(surah: int) -> Dict[str, Any]:
+    """The 57-layer cells of an encoded surah, its formulas counted."""
+    return {"cells": qmodel.load(surah, qmodel.signature()).cells}
+
+
+@functools.lru_cache(maxsize=1)
+def _corpus_coverage() -> List[Dict[str, Any]]:
+    return discipline_map.build_coverage([])["disciplines"]
+
+
+def layers57(verse_key: str, record: Dict[str, Any], reading: str) -> List[Dict[str, Any]]:
+    """Every one of the 57 layers at this verse: its status and what is on file."""
+    surah = int(verse_key.split(":")[0])
+    cells = ([c for c in _claimed(surah)["cells"] if c.locus == verse_key]
+             if surah in qmodel.available() else qlayers.cells(verse_key, record, {}))
+    out = {c.layer: {"id": c.layer, "name": qlayers.BY_ID[c.layer].name, "status": c.status.value,
+                     "evidence": list(c.evidence)} for c in cells}
+    if verse_key in fatiha_master.VERSES:
+        # al-Fātiḥa's own model knows more for a few layers (pauses, readings, revelation)
+        rows = {name: r for name, _, r, _, _ in fatiha_master.LAYERS}
+        for c in fatiha_master.verse(verse_key, reading)["layers"]:
+            if len(rows[c["layer"]]) == 1 and c["status"] == "attested":
+                x = out[qlayers.BY_NAME[rows[c["layer"]][0]].id]
+                if x["status"] not in ("attested", "not representable"):
+                    x.update(status="attested", evidence=c["evidence"])
+    return list(out.values())
 
 
 class QuranMathTranslator:
@@ -354,10 +393,10 @@ class QuranMathTranslator:
     def translate_verse(self, verse_key: str, reading: str = "asim.hafs") -> Dict[str, Any]:
         assert self.word_vec is not None and self.char_vec is not None
         assert self.domain_clf is not None and self.concept_clf is not None and self.field_clf is not None
-        records = _load_records()
-        if verse_key not in records:
+        head = verse_key.split(":")[0]
+        r = _sura_records(int(head)).get(verse_key) if head.isdigit() and 1 <= int(head) <= 114 else None
+        if r is None:
             raise KeyError(f"verse {verse_key} not in stored corpus")
-        r = records[verse_key]
         m = r["level4_auxiliaryMetrics"]
         lf = m["letterFunctionals"]
         ell, alpha = lf["ell"], lf["alpha"]
@@ -385,7 +424,8 @@ class QuranMathTranslator:
                       if Pf[i] >= self.field_threshold]
 
         # all 57 CQRF fields with their measured bucket
-        coverage = discipline_map.build_coverage([])["disciplines"]
+        coverage = _corpus_coverage()
+        here = {x["name"]: x for x in layers57(verse_key, r, reading)}
         field_catalogue = []
         pd_state = ((r.get("level2_classicalScholarship") or {}).get("reception") or {}).get("perDiscipline") or {}
         field_probs = {field_names[i]: float(Pf[i]) for i in range(len(field_names))}
@@ -396,6 +436,8 @@ class QuranMathTranslator:
                 "bucket": row.get("bucket"),
                 "measuredFrom": row.get("measuredFrom"),
             }
+            # "bucket" is about the corpus as a whole; "status" and "evidence" are about this verse
+            entry.update(status=here[row["name"]]["status"], evidence=here[row["name"]]["evidence"])
             if key in pd_state:
                 entry["verseState"] = pd_state[key]
             if key in field_probs:
@@ -414,12 +456,17 @@ class QuranMathTranslator:
                 "wordCount": m["wordCount"],
                 "explicitFormalStatements": FORMAL_STATEMENTS.get(verse_key),
             },
+            # The grammar of every verse as one formula over its word positions (grammatical function, not meaning).
+            "grammarFormula": math_translation.structure((r.get("wordSciences") or {}).get("irab") or {},
+                                                         verse_inputs.for_verse(verse_key)["words"]),
             # Meaning as formulas. None where no rendering has been written yet.
             "mathLayer": (fatiha_master.translate(verse_key, reading)
                           if verse_key in fatiha_master.VERSES else None),
             # Al-Fātiḥa only: 31 layers routed by kind, sound, pauses.
             "layerModel": ({k: v for k, v in fatiha_master.verse(verse_key, reading).items() if k != "math"}
                            if verse_key in fatiha_master.VERSES else None),
+            # The wording and the commentaries as proved formulas, where the sura is encoded.
+            "formulas": qverse.meaning(verse_key, reading),
             "meaningLayer": {
                 "status": "LEARNED_FROM_REPOSITORY_LABELS",
                 "domainProfile": [{"domain": n, "probability": round(p, 4)} for n, p in top_domains],

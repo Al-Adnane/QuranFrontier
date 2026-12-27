@@ -253,7 +253,8 @@ def test_theology_and_refutation_cells_cite_al_saadi(m):
     # makkī/madanī, fawāṣil, rasm, waqf, faḍāʾil and partitions, so eight layer cells
     # that were unknown (`?`) have a known glyph.
     # 51 → 80 → 70 on 2026-12-26 (70: empty layers got sources): see test_fatiha_exhaustive.
-    assert sum(c["glyph"] == "?" for v in m["verses"] for c in v["layers"]) == 70
+    # 70 → 67: al-Wujūh wa al-Naẓāʾir now has an entry at 1:4, 1:6 and 1:7 (Ibn al-Jawzī).
+    assert sum(c["glyph"] == "?" for v in m["verses"] for c in v["layers"]) == 67
 
 
 def _said(reading, i, key="sound"):
