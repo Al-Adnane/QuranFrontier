@@ -1,0 +1,209 @@
+sura 75
+
+const s75_msg B | the Messenger as addressed in sura 75
+const s75_adi B | ʿAdī ibn Rabīʿa
+const s75_la O | what the word la does before the oath in 75:1
+const s75_lopn O | it opens the speech and draws attention to what follows
+const s75_lrd O | it answers and rejects what some had said before
+const s75_lsl O | it is a connective that adds no negation
+const s75_lnf O | it comes before the oath to stress a denial
+const s75_nsw O | what levelling his fingertips means in 75:4
+const s75_fine O | restoring the fingertips and so the whole body
+const s75_hoof O | making the fingers one piece like a camel's foot
+const s75_fjr O | what going on in wickedness ahead means in 75:5
+const s75_lie O | denying the raising that lies ahead of him
+const s75_sins O | going on in sins and putting off repentance
+const s75_mdh O | what maʿadhir denotes in 75:15
+const s75_exc O | excuses
+const s75_crt O | curtains, a view al-Baghawī and Ibn Kathīr only report
+const s75_flw O | what following its recitation means in 75:18
+const s75_lstn O | listening until Gabriel finishes and then reciting it
+const s75_act O | acting on its commands and prohibitions
+const s75_bsr O | the sight of people on that Day
+const s75_raq O | who is meant by the one asked for in who will be the raqi
+const s75_heal O | someone who will treat and heal the dying
+const s75_angr O | the angel who will take the soul up
+
+pred s75_rise O | will surely come, people rising from their graves
+pred s75_blam B | has a soul that blames its owner
+pred s75_thnk B | supposes that his bones will not be gathered
+pred s75_dny B | denies the Day of Resurrection
+pred s75_gthr B | will have his bones gathered after death
+pred s75_wfjr B | wants to go on in wickedness ahead of him
+pred s75_askw B | asks when the Day of Resurrection is, not believing it
+pred s75_dazl O | is dazzled by the terror
+pred s75_eclp O | loses its light
+pred s75_jond O,O | are joined together with
+pred s75_thrw O | is thrown into the Fire
+pred s75_flee B | says where is the escape
+pred s75_nref B | has no refuge from God
+pred s75_stle B | ends and settles before his Lord
+pred s75_told B | is told of all his deeds, early and late
+pred s75_tlft B | is told also of the practices he left behind him
+pred s75_wit B | is a witness against himself
+pred s75_offr B | offers his excuses
+pred s75_acpt B | has his excuses accepted
+pred s75_fhry B | is forbidden to move his tongue with it in haste
+pred s75_clct O | is gathered in the Messenger's breast and recited, as God has taken on
+pred s75_cflw B | is commanded to follow its recitation
+pred s75_bymn O | has its meanings made clear by God
+pred s75_byrl O | has its lawful, unlawful and rulings made clear by God
+pred s75_bytg O | is made clear on the Messenger's tongue
+pred s75_adr B | is one of those addressed in 75:20
+pred s75_lvwr B | loves the hasty life of this world
+pred s75_lvak B | leaves aside the hereafter
+pred s75_brgt B | is one whose face is radiant that Day
+pred s75_fair B | has a face fair and bright from bliss
+pred s75_seel B | looks at his Lord
+pred s75_glom B | is one whose face is gloomy that Day
+pred s75_dark B | has a face frowning and darkened
+pred s75_expc B | expects a calamity to be done to him
+pred s75_dyng B | is at the point of death
+pred s75_thrt B | has his soul reach the collar bones
+pred s75_part B | knows it is the parting from this world
+pred s75_hrds B | has hardships gathered and wound together on him
+pred s75_twow B | has the last agony of this world joined to the terror of the next
+pred s75_drvn B | is driven that Day to his Lord
+pred s75_obst B | is the stubborn denier of whom 75:31 speaks
+pred s75_blvd B | held the message true
+pred s75_dnyt B | denied the truth and turned away
+pred s75_strt B | went to his people swaggering
+pred s75_cfre B | went to his people with nothing on his mind
+pred s75_woe B | is threatened with woe upon woe
+pred s75_idle B | is left neglected, neither commanded nor forbidden
+pred s75_rsd B | will be raised from his grave
+pred s75_drop B | was a drop of fluid
+pred s75_shpd B | was a clot, then was created and proportioned
+pred s75_kids B | has had male and female children made from him
+pred s75_maker B | made the two sexes from the man He created by stages
+
+oath 75:1
+oath 75:2
+utter ask 75:3
+utter ask 75:6
+utter ask 75:10
+utter prohibit 75:16
+utter command 75:18
+utter ask 75:27
+utter ask 75:36
+utter ask 75:40
+
+claim 75:1 | s75_la = s75_lopn & s75_lopn != s75_lrd & s75_lopn != s75_lsl | la here is neither negation nor redundant but opens the speech | ليست {لا} ها هنا نافية ولا زائدة، وإنَّما أتي بها للاستفتاح
+claim 75:1 | s75_rise(yqm) | what is sworn by is what is sworn to: the raising after death | وهو البعث بعد الموت
+claim 75:1 @tabari/75:1 | s75_la = s75_lrd & s75_lrd != s75_lopn & s75_lrd != s75_lsl | the soundest view: la rejects earlier words and the oath then begins | وجعَل "لا" ردًّا لكلامٍ قد كان تقدَّمه من قومٍ
+claim 75:1 @baghawi/75:2 | s75_la = s75_lsl & s75_lsl != s75_lrd & s75_lsl != s75_lopn | the sound view: He swore by both and la is a connective | وَ"لَا" صِلَةَ فِيهِمَا
+claim 75:1 @kathir/75:1 | s75_la = s75_lnf & s75_lnf != s75_lrd | when what is sworn to is a denial, la may come before the oath to stress it | جاز الإتيان بلا قبل القسم لتأكيد النفي
+claim 75:2 | A u:B. si(u) -> s75_blam(u) | it takes in all souls, good and wicked | وهي جميع النفوس الخيِّرة والفاجرة
+claim 75:2 @tabari/75:2 | A u:B. si(u) -> s75_blam(u) | the soul that blames its owner for good and evil and regrets what passed | تلومُ صاحبَها على الخيرِ والشرِّ، وتَنْدَمُ على ما فات
+claim 75:3 | A u:B. s75_dny(u) -> s75_thnk(u) | some stubborn people deny the Day | بعض المعاندين يكذِّبون
+claim 75:3 @tabari/75:3 | A u:B. hmn(u) -> s75_gthr(u) | does he suppose We cannot gather his scattered bones | أن لن نقْدِرَ على جمعِ عظامه بعد تَفَرُّقها
+claim 75:3 @baghawi/75:3 | s75_thnk(s75_adi) | as he reports, it was sent down on ʿAdī ibn Rabīʿa | نَزَلَتْ فِي عَدِيِّ بْنِ رَبِيعَةَ
+claim 75:4 | s75_nsw = s75_fine & s75_fine != s75_hoof | yes, We are able to level his fingertips and bones, which means the whole body | أي: أطراف أصابعه وعظامه
+claim 75:4 @tabari/75:3 | s75_nsw = s75_hoof & s75_hoof != s75_fine | We are able to do more: make his fingers one thing like a camel's foot | فنجعَلَها شيئًا واحدًا كخفِّ البعيرِ، أو حافرِ الحمارِ
+claim 75:4 @baghawi/75:4 | s75_nsw = s75_hoof & s75_hoof != s75_fine | the view of most commentators: the fingers made one like a camel's foot | فنجعل أَصَابِعَ يَدَيْهِ وَرِجْلَيْهِ شَيْئًا وَاحِدًا كَخُفِّ الْبَعِيرِ
+claim 75:5 | s75_fjr = s75_lie & s75_lie != s75_sins & (A u:B. s75_dny(u) -> s75_wfjr(u)) | wickedness is deliberate lying | والفجور: الكذب مع التعمُّد
+claim 75:5 @tabari/75:5 | s75_fjr = s75_sins & s75_sins != s75_lie | he wants to press on in disobedience and keeps putting off repentance | يريد أن يَمضِىَ أمامه قُدُمًا في معاصى الله
+claim 75:5 @baghawi/75:5 | s75_fjr = s75_sins & s75_sins != s75_lie | he goes on in sins as long as he lives | يَمْضِي قُدُمًا
+claim 75:5 @kathir/75:5 | s75_fjr = s75_lie & s75_lie != s75_sins | the more apparent meaning: the disbeliever who denies the Day of reckoning | هو الكافر يكذب بيوم الحساب … وهذا هو الأظهر من المراد
+claim 75:6 | A u:B. s75_dny(u) -> s75_askw(u) | his intent is to deny the raising ahead of him | لأنَّ إرادته وقصده التكذيبُ … بما أمامه من البعث
+claim 75:6 @baghawi/75:6 | A u:B. s75_dny(u) -> s75_askw(u) | when will it be, in denial of it | تَكْذِيبًا بِهِ
+claim 75:6 @kathir/75:6 | A u:B. s75_dny(u) -> s75_askw(u) | a question of one who finds it far off and denies it | سؤال استبعاد لوقوعه وتكذيب لوجوده
+claim 75:7 | s75_dazl(s75_bsr) | at the Resurrection eyes stare and do not blink from the terror | برقت الأبصار من الهول العظيم وشخصت
+claim 75:7 @tabari/75:7 | s75_dazl(s75_bsr) | it is terrified and opened wide from the horror of the Day and of death | فَزِع فشُقَّ وفُتِح من هول يوم
+claim 75:8 | s75_eclp(qmr) | its light and power go | أي: ذهب نورُه وسُلطانه
+claim 75:8 @tabari/75:8 | s75_eclp(qmr) | the light of the moon goes | ذهَب ضوء القمر
+claim 75:8 @baghawi/75:8 | s75_eclp(qmr) | it darkens and its light goes | أَظْلَمَ وَذَهَبَ نُورُهُ
+claim 75:9 | s75_jond(shms,qmr) & s75_thrw(shms) & s75_thrw(qmr) | the two are joined, then thrown into the Fire | فيجمع الله بينهما يوم القيامةِ … ثم يقذفان في النار
+claim 75:9 @tabari/75:9 | s75_jond(shms,qmr) & s75_eclp(shms) & s75_eclp(qmr) | they are joined in the loss of light | وجمع بينَ … الشمسِ والقمر في ذهاب الضوء
+claim 75:9 @kathir/75:9 | wrp81(shms) & wrp81(qmr) | as he reports from Mujahid, both are wound up | قال مجاهد: كُوِّرا
+claim 75:10 | A u:B. hmn(u) -> s75_flee(u) | man, seeing the terrors, asks where is the deliverance from what has come upon us | أين الخلاص والفكاك
+claim 75:10 @baghawi/75:10 | A u:B. s75_dny(u) -> s75_flee(u) | man here is the disbelieving denier | أَيِ الْكَافِرُ الْمُكَذِّبُ
+claim 75:11 | A u:B. hmn(u) -> s75_nref(u) | no one has a refuge apart from God | لا ملجأ لأحدٍ دون الله
+claim 75:11 @tabari/75:11 | A u:B. hmn(u) -> s75_nref(u) | no flight will save him from God's command | لأنه لا ينجيه فرارُه
+claim 75:11 @baghawi/75:11 | A u:B. hmn(u) -> s75_nref(u) | no fortress and no shelter | لَا حِصْنَ وَلَا حِرْزَ وَلَا مَلْجَأَ
+claim 75:12 | A u:B. hmn(u) -> s75_stle(u) | every servant must be stood there to be requited | بل لا بدَّ من إيقافه
+claim 75:12 @tabari/75:12 | A u:B. hmn(u) -> s75_stle(u) | to your Lord is the settling that day | إلى ربِّكَ أَيُّها الإنسانُ يومئذٍ الاستقرارُ
+claim 75:12 @kathir/75:12 | A u:B. hmn(u) -> s75_stle(u) | the return and the destination | المرجع والمصير
+claim 75:13 | A u:B. hmn(u) -> s75_told(u) | all his work, good and bad, early and late | بجميع عمله الحسن والسيئ، في أول وقته وآخره
+claim 75:13 @tabari/75:13 | A u:B. hmn(u) -> s75_told(u) & s75_tlft(u) | all he sent ahead and all he left after him of good or bad practice | وأَخَّر بعده، مِن سُنَّةٍ حسنةٍ أو سيئةٍ
+claim 75:13 @kathir/75:13 | A u:B. hmn(u) -> s75_told(u) | all his deeds, old and new, small and great | يخبر بجميع أعماله قديمها وحديثها
+claim 75:14 | A u:B. hmn(u) -> s75_wit(u) | a witness and reckoner | أي: شاهدٌ ومحاسبٌ
+claim 75:14 @tabari/75:14 | A u:B. hmn(u) -> s75_wit(u) | watchers from himself observe and testify against him | من نفسه رُقَبَاءُ يَرْقُبُونه بعمله
+claim 75:14 @kathir/75:14 | A u:B. hmn(u) -> s75_wit(u) | he witnesses against himself, knowing what he did | هو شهيد على نفسه عالم بما فعله
+claim 75:15 | s75_mdh = s75_exc & s75_exc != s75_crt & (A u:B. hmn(u) & s75_offr(u) -> ~s75_acpt(u)) | they are excuses that are not accepted | فإنَّها معاذيرُ لا تُقبل
+claim 75:15 @tabari/75:15 | s75_mdh = s75_exc & s75_exc != s75_crt | the soundest view: even if he makes excuses | معناه: ولو اعتذر
+claim 75:15 @baghawi/75:15 | s75_mdh = s75_exc & s75_exc != s75_crt | a witness testifies against him even if he excuses himself and argues | وَلَوِ اعْتَذَرَ وَجَادَلَ عَنْ نَفْسِهِ لَمْ يَنْفَعْهُ
+claim 75:15 @kathir/75:15 | s75_mdh = s75_exc & s75_exc != s75_crt | the sound view is that of Mujahid and his companions | والصحيح قول مجاهد وأصحابه
+claim 75:16 | s75_fhry(s75_msg) | God forbade him to recite along with Gabriel before he finished | فنهاه الله عن ذلك
+claim 75:16 @tabari/75:16 | s75_fhry(s75_msg) | do not move your tongue with the Quran to hasten it | لا تُحرِّك يا محمدُ بالقرآنِ لسانَك لِتَعْجَلَ به
+claim 75:17 | s75_clct(qrn) | God guarantees that he will keep it and recite it | ضمن له تعالى أنَّه لا بدَّ أن يحفظَه ويقرأه
+claim 75:17 @tabari/75:17 | s75_clct(qrn) | it is on Us to gather this Quran in your breast | إِنَّ علينا جمعَ هذا القرآنِ في صَدْرِك
+claim 75:17 @kathir/75:17 | s75_clct(qrn) | in your breast, and that you recite it | أي: في صدرك
+claim 75:18 | s75_flw = s75_lstn & s75_lstn != s75_act & s75_cflw(s75_msg) | when Gabriel has finished, follow what he recited and recite it | إذا أكمل جبريلُ ما يوحى إليك
+claim 75:18 @tabari/75:18 | s75_flw = s75_act & s75_act != s75_lstn & s75_cflw(s75_msg) | the soundest view: act on what is in it of command and prohibition | فاعْمَلْ بما فيه من الأمرِ والنَّهْي
+claim 75:18 @kathir/75:18 | s75_flw = s75_lstn & s75_lstn != s75_act & s75_cflw(s75_msg) | listen to it then recite it as he taught you | فاستمع له ثم اقرأه كما أقرأك
+claim 75:19 | s75_bymn(qrn) | making clear its meanings | أي: بيان معانيه
+claim 75:19 @tabari/75:19 | s75_byrl(qrn) | making clear its lawful, unlawful and rulings | بيانَ ما فيه مِن حلالِه وحرامِه وأحكامِه
+claim 75:19 @baghawi/75:19 | s75_bytg(qrn) | it is on Us to make it clear on your tongue | أَنْ نُبَيِّنَهُ بِلِسَانِكَ
+claim 75:19 @kathir/75:19 | s75_bymn(qrn) | We make it clear to you and inspire you with its meaning | نبينه لك ونوضحه ونلهمك معناه
+claim 75:20 | A u:B. s75_adr(u) -> s75_lvwr(u) | what made you heedless is that you love the hasty life and strive for its pleasures | وتسعون فيما يحصِّلها وفي لذَّاتها وشهواتها
+claim 75:20 @tabari/75:21 | A u:B. s75_adr(u) -> s75_lvwr(u) | love of this hasty world and preferring its desires | محبتُكم الدنيا العاجلةَ، وإيثارُكم شهواتِها
+claim 75:21 | A u:B. s75_adr(u) -> s75_lvak(u) | you prefer it to the hereafter and leave working for it | فتذرون العمل لها
+claim 75:21 @baghawi/75:21 | A u:B. s75_adr(u) -> s75_lvak(u) | they choose this world over the outcome | يَخْتَارُونَ الدُّنْيَا عَلَى الْعُقْبَى
+claim 75:22 | A u:B. s75_brgt(u) -> s75_fair(u) | fair and splendid with light from the bliss | أي: حسنة بهيَّة لها رونقٌ ونورٌ
+claim 75:22 @tabari/75:22 | A u:B. s75_brgt(u) -> s75_fair(u) | fair and beautiful from bliss | حسنةٌ جميلةٌ من النعيمِ
+claim 75:22 @kathir/75:22 | A u:B. s75_brgt(u) -> s75_fair(u) | fair, splendid, shining and glad | حسنة بهية مشرقة مسرورة
+claim 75:23 | A u:B. s75_brgt(u) -> s75_seel(u) | they look to their Lord according to their ranks | أي: ينظرون إلى ربِّهم
+claim 75:23 @tabari/75:23 | A u:B. s75_brgt(u) -> s75_seel(u) | the soundest view: they look at their Creator | أنها تَنْظُرُ إلى خالقِها
+claim 75:23 @baghawi/75:23 | A u:B. s75_brgt(u) -> s75_seel(u) | as he reports from Ibn Abbas and most people, with their eyes and no veil | تَنْظُرُ إِلَى رَبِّهَا عَيَانًا بِلَا حِجَابٍ
+claim 75:23 @kathir/75:23 | A u:B. s75_brgt(u) -> s75_seel(u) | they see Him with their own eyes | أي: تراه عيانًا
+claim 75:24 | A u:B. s75_glom(u) -> s75_dark(u) | frowning, clouded, humbled and abased | معبسةٌ كدرةٌ
+claim 75:24 @tabari/75:24 | A u:B. s75_glom(u) -> s75_dark(u) | changed in colour, blackened and grim | مُسْوَدَّةٌ كالحةٌ
+claim 75:24 @baghawi/75:24 | A u:B. s75_glom(u) -> s75_dark(u) | grim and darkened | عَابِسَةٌ كَالِحَةٌ
+claim 75:25 | A u:B. s75_glom(u) -> s75_expc(u) | a severe punishment and painful torment | عقوبةٌ شديدةٌ وعذابٌ أليمٌ
+claim 75:25 @tabari/75:25 | A u:B. s75_glom(u) -> s75_expc(u) | it knows that a calamity will be done to it | تعلم أنه يُفْعَلُ بها داهيةٌ
+claim 75:25 @kathir/75:25 | A u:B. s75_glom(u) -> s75_expc(u) | it is certain of it | أي: تستيقن
+claim 75:26 | A u:B. s75_dyng(u) -> s75_thrt(u) | God admonishes with the dying man whose soul reaches the collar bones | وأنَّه إذا بلغت روحه
+claim 75:26 @tabari/75:26 | A u:B. s75_dyng(u) -> s75_thrt(u) | when the soul of one of them reaches the collar bones at death | إذا بلَغتْ نفسُ أحدِهم التراقِىَ عندَ مماتِه
+claim 75:26 @baghawi/75:26 | A u:B. s75_dyng(u) -> s75_thrt(u) | it stands for being at the brink of death | عَنِ الْإِشْرَافِ عَلَى الْمَوْتِ
+claim 75:27 | s75_raq = s75_heal & s75_heal != s75_angr | who will recite a healing over him, since ordinary means have failed | أي: من يرقيه، من الرُّقية
+claim 75:27 @tabari/75:27 | s75_raq = s75_heal & s75_heal != s75_angr | his family say who will heal him | وقال أهلُه: مَن راقٍ
+claim 75:27 @baghawi/75:27 | s75_raq = s75_heal & s75_heal != s75_angr | those present ask for a physician to treat him | هَلْ مِنْ طَبِيبٍ يَرْقِيهِ
+claim 75:28 | A u:B. s75_dyng(u) -> s75_part(u) | the parting from this world | {وظنَّ أنَّه الفراقُ}: للدنيا
+claim 75:28 @tabari/75:28 | A u:B. s75_dyng(u) -> s75_part(u) | he is certain it is parting from world, family, wealth and child | وأَيْقَن الذي قد نزَل ذلك به
+claim 75:29 | A u:B. s75_dyng(u) -> s75_hrds(u) | the hardships gathered and wound together | أي: اجتمعت الشدائد والتفَّت
+claim 75:29 @tabari/75:29 | A u:B. s75_dyng(u) -> s75_twow(u) | the soundest view: the agony of death with the terror of what comes after | والْتَفَّتْ ساقُ الدنيا بساقِ الآخرة
+claim 75:29 @baghawi/75:29 | A u:B. s75_dyng(u) -> s75_hrds(u) | as he reports from Qatada, one hardship with another | الشِّدَّةُ بِالشِّدَّةِ
+claim 75:30 | A u:B. s75_dyng(u) -> s75_drvn(u) | you are driven to God to be requited for your works | فتساق إلى الله تعالى
+claim 75:30 @baghawi/75:30 | A u:B. s75_dyng(u) -> s75_drvn(u) | the return of the servants is to God, they are driven to Him | يُسَاقُونَ إِلَيْهِ
+claim 75:31 | A u:B. s75_obst(u) -> ~s75_blvd(u) & ~slw(u) | he did not believe in God and what follows, nor pray | أي لا آمن بالله وملائكته
+claim 75:31 @baghawi/75:31 | ~s75_blvd(abj) & ~slw(abj) | it means Abu Jahl | يَعْنِي: أَبَا جَهْلٍ
+claim 75:32 | A u:B. s75_obst(u) -> s75_dnyt(u) | he denied the truth and turned from command and prohibition | {ولكن كذَّبَ}: بالحقِّ
+claim 75:32 @tabari/75:32 | A u:B. s75_obst(u) -> s75_dnyt(u) | he denied God's book and turned from obeying God | كذَّب بكتابِ اللهِ، وتولَّى عن طاعةِ اللهِ
+claim 75:33 | A u:B. s75_obst(u) -> s75_cfre(u) | with nothing on his mind | أي: ليس على بَالِه شيءٌ
+claim 75:33 @tabari/75:33 | A u:B. s75_obst(u) -> s75_strt(u) | strutting in his walk | يَتَبَخْتَرُ في مِشْيَتِهِ
+claim 75:33 @baghawi/75:33 | A u:B. s75_obst(u) -> s75_strt(u) | he swaggers proudly | يَتَبَخْتَرُ وَيَخْتَالُ فِي مِشْيَتِهِ
+claim 75:34 | A u:B. s75_obst(u) -> s75_woe(u) | words of threat | وهذه كلماتُ وعيدٍ
+claim 75:34 @tabari/75:34 | s75_woe(abj) | a threat upon a threat from God to Abu Jahl | هذا وعيدٌ مِن اللهِ عزَّ وجلَّ على وعيدٍ لأبي جهلٍ
+claim 75:35 | A u:B. s75_obst(u) -> s75_woe(u) | repeated to repeat the threat | كرَّرها لتكرير وعيدِهِ
+claim 75:35 @baghawi/75:35 | s75_woe(abj) | a threat upon a threat to Abu Jahl | هَذَا وَعِيدٌ عَلَى وَعِيدٍ مِنَ اللَّهِ عَزَّ وَجَلَّ لِأَبِي جَهْلٍ
+claim 75:36 | A u:B. hmn(u) -> ~s75_idle(u) | he is not left uncommanded and unrequited, that supposition is false | لا يؤمر ولا ينهى ولا يُثاب ولا يعاقب
+claim 75:36 @tabari/75:36 | A u:B. hmn(u) -> ~s75_idle(u) | does the disbeliever think he is left neither commanded nor forbidden | أن يُتْرَكَ هَمَلًا
+claim 75:36 @kathir/75:36 | A u:B. hmn(u) -> ~s75_idle(u) & s75_rsd(u) | the verse takes in both: he is commanded in this world and raised from the grave | والظاهر أن الآية تعم الحالين
+claim 75:37 @kathir/75:37 | A u:B. hmn(u) -> s75_drop(u) | was man not a weak drop of lowly fluid | أما كان الإنسان نطفة ضعيفة من ماء مهين
+claim 75:37 @baghawi/75:37 | A u:B. hmn(u) -> s75_drop(u) | poured into the womb | تُصَبُّ فِي الرَّحِمِ
+claim 75:38 | A u:B. hmn(u) -> s75_shpd(u) | then a clot of blood, from which God created and perfected the living being | أي: أتقنه وأحكمه
+claim 75:38 @tabari/75:38 | A u:B. hmn(u) -> s75_shpd(u) | after a drop he was blood, then God made him a whole human being | ثم سَوَّاه بشرًا سَوِيًّا
+claim 75:39 | s75_maker(b1) | the One who created man and took him through these stages | أي: الذي خلق الإنسان وطوَّره إلى هذه الأطوار المختلفة
+claim 75:39 @tabari/75:39 | A u:B. hmn(u) -> s75_kids(u) | from this man He made children, male and female | أولادًا له؛ ذكورًا وإناثًا
+claim 75:40 | abl86(b1) | yes, He is able to give life to the dead | بلى إنَّه على كلِّ شيءٍ قديرٌ
+claim 75:40 @tabari/75:40 | abl86(b1) | it is known that the One who did the first is able to revive | بقادرٍ على أن يُحيِيَ الموتى
+
+dispute D1 75:1 {s75_la = s75_lopn} {s75_la = s75_lrd}
+dispute D2 75:1 {s75_la = s75_lrd} {s75_la = s75_lsl}
+dispute D3 75:4 {s75_nsw = s75_fine} {s75_nsw = s75_hoof}
+dispute D4 75:5 {s75_fjr = s75_lie} {s75_fjr = s75_sins}
+dispute D5 75:18 {s75_flw = s75_lstn} {s75_flw = s75_act}
+
+theorem T1 | A u:B. s75_glom(u) -> s75_dark(u) & s75_expc(u) | the gloomy faces are darkened and expect a calamity | saadi tabari
+theorem T2 | A u:B. s75_brgt(u) -> s75_fair(u) & s75_seel(u) | the radiant faces are fair and look at their Lord | saadi tabari kathir

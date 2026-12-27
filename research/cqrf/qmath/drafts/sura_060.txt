@@ -1,0 +1,298 @@
+sura 60
+# Sources: al-Saʿdī, al-Ṭabarī, Ibn Kathīr, al-Baghawī (local Tafsir Center database).
+
+# constants
+const s60_htb B | Ḥāṭib ibn Abī Baltaʿa, whom the commentators name at 60:1
+
+# 60:1
+pred s60_noally B | is forbidden to take the enemy of God and his own enemy as allies and to offer them affection
+pred s60_ally B | takes those enemies as allies by offering them affection
+pred s60_stray B | has strayed from the even way
+pred s60_enemy B | is one of the unbelievers whom 60:1 names the enemy of God and of the believers
+pred s60_expel B | drives out the Messenger and the believers because they believe in God
+pred s60_letter B | wrote to the people of Mecca to tell them of the Messenger's plan to march on them
+pred s60_noapost B | did what he did without doubt, hypocrisy or apostasy
+utter call 60:1
+utter prohibit 60:1
+claim 60:1 | A u:B. w_believes(u) -> s60_noally(u) | a severe prohibition of allying with the unbelievers and offering them affection | النهيُ الشديد عن موالاة الكفَّار من المشركين وغيرهم
+claim 60:1 | A u:B. s60_enemy(u) -> w_disbeliever(u) | they have denied the truth that came to the believers | قد كفروا بما جاء المؤمنين من الحقِّ
+claim 60:1 | A u:B. s60_enemy(u) -> s60_expel(u) | they drive out the Messenger and the believers for no fault but faith | ولا ذنبَ لكم في ذلك عندهم إلاَّ أنكم تؤمنون
+claim 60:1 | kno7(b1) | God knows what is hidden and what is declared | أنَّ الله عالمٌ بما تخفون وما تعلنون
+claim 60:1 | A u:B. w_believes(u) & s60_ally(u) -> s60_stray(u) | whoever allies with the unbelievers after the warning has gone against law, reason and manliness | لأنَّه سلك مسلكاً مخالفاً للشرع وللعقل
+claim 60:1 #asbab | s60_letter(s60_htb) | many commentators mention that it came down about Ḥāṭib, who wrote to the people of Mecca | فكتب حاطبٌ إلى المشركين
+claim 60:1 #asbab | s60_noapost(s60_htb) | he did it to gain a favour with them, not out of doubt or hypocrisy | لا شكًّا ونفاقاً
+claim 60:1 @tabari/60:1 | A u:B. w_believes(u) -> s60_noally(u) | do not take My enemies among the polytheists and your enemies as helpers | لا تتخِذُوا عدوِّي مِن المشركين وعدوَّكم
+claim 60:1 @tabari/60:1 | A u:B. s60_enemy(u) -> w_disbeliever(u) | these polytheists have denied God, His messenger and His book | وذلك كفرُهم باللَّهِ ورسولِه
+claim 60:1 @tabari/60:1 | A u:B. s60_enemy(u) -> s60_expel(u) | the polytheists of Quraysh drove the Messenger and his companions out of Mecca | وذلك إخراجُ مشركي قريشٍ رسولَ اللَّهِ
+claim 60:1 @tabari/60:1 | kno7(b1) | I know better than you what some of you hid from others and what you declared | وأنا أعلمُ منكم بما أَخْفى بعضُكم مِن بعضٍ
+claim 60:1 @tabari/60:1 | A u:B. w_believes(u) & s60_ally(u) -> s60_stray(u) | whoever secretly offers the polytheists affection has left the way God made to the Garden | جار عن قصدِ السبيلِ
+claim 60:1 @tabari/60:1 #asbab | s60_letter(s60_htb) | the reports say these verses came down about Ḥāṭib, who wrote to Quraysh | نزَلت في شأنِ حاطبِ بنِ أبي بلتعةَ
+claim 60:1 @kathir/60:1 | A u:B. w_believes(u) -> s60_noally(u) | God legislated enmity to the fighting polytheists and forbade taking them as allies | ونهى أن يتخذوا أولياء وأصدقاء
+claim 60:1 @kathir/60:1 | A u:B. s60_enemy(u) -> s60_expel(u) | they drove out the Messenger and his companions out of hatred for their pure worship of God | أخرجوا الرسول وأصحابه من بين أظهرهم
+claim 60:1 @kathir/60:1 | kno7(b1) | God knows the secrets, the consciences and what is open | وأنا العالم بالسرائر والضمائر والظواهر
+claim 60:1 @kathir/60:1 #asbab | s60_letter(s60_htb) | the cause of the revelation of the opening of the sura was the story of Ḥāṭib | قصة حاطب بن أبي بلتعة
+claim 60:1 @baghawi/60:1 | A u:B. s60_enemy(u) -> w_disbeliever(u) | their state is that they have denied the Qur'an | أَنَّهُمْ كَفَرُوا {بِمَا جَاءَكُمْ مِنَ الْحَقِّ} يَعْنِي الْقُرْآنَ
+claim 60:1 @baghawi/60:1 | A u:B. s60_enemy(u) -> s60_expel(u) | they drive the Messenger and the believers out of Mecca because they believed | يَفْعَلُونَ ذَلِكَ لِإِيمَانِكُمْ
+claim 60:1 @baghawi/60:1 | A u:B. w_believes(u) & s60_ally(u) -> s60_stray(u) | whoever does it has missed the path of guidance | أَخْطَأَ طَرِيقَ الْهُدَى
+claim 60:1 @baghawi/60:1 #asbab | s60_letter(s60_htb) | the commentators said the verse came down about Ḥāṭib | نَزَلَتِ الْآيَةُ فِي حَاطِبِ بْنِ أَبِي بَلْتَعَةَ
+
+# 60:2
+pred s60_harm B | on gaining hold of the believers shows himself their enemy and harms them with hand and tongue
+pred s60_wishkfr B | wishes that the believers would disbelieve
+claim 60:2 | A u:B. s60_enemy(u) -> s60_harm(u) | if they find the chance they strike and kill and revile | {ويَبْسُطوا إليكم أيدِيَهم}: بالقتل والضَّرب
+claim 60:2 | A u:B. s60_enemy(u) -> s60_wishkfr(u) | your disbelief is the utmost of what they want of you | فإنَّ هذا غاية ما يريدون منكم
+claim 60:2 @tabari/60:2 | A u:B. s60_enemy(u) -> s60_harm(u) | they would be at war with you, fighting with their hands and reviling with their tongues | يكونوا لكم حربًا وأعداءً
+claim 60:2 @tabari/60:2 | A u:B. s60_enemy(u) -> s60_wishkfr(u) | they wish you would disbelieve in your Lord and be as they are | وتمنَّوا لكم أن تَكْفُروا بربِّكم
+claim 60:2 @kathir/60:2 | A u:B. s60_enemy(u) -> s60_harm(u) | had they power over you they would spare no harm in word or deed | لو قدروا عليكم لما اتقوا فيكم من أذى
+claim 60:2 @baghawi/60:2 | A u:B. s60_enemy(u) -> s60_harm(u) | with beating, killing and insult | بِالضَّرْبِ وَالْقَتْلِ
+claim 60:2 @baghawi/60:2 | A u:B. s60_enemy(u) -> s60_wishkfr(u) | they wish you would disbelieve as they disbelieved | {وَوَدُّوا لَوْ تَكْفُرُونَ} كَمَا كَفَرُوا
+
+# 60:3
+pred s60_nokin B | is not helped against God on the Day of Resurrection by kin or children for whom he disobeyed
+pred s60_separate B | decides between them on the Day of Resurrection
+claim 60:3 | A u:B. w_believes(u) -> s60_nokin(u) | kin and wealth will avail nothing against God for one who allies for their sake | فلن تغنيَ عنكم أَموالُكم ولا أولادُكم من الله شيئاً
+claim 60:3 | A u:B. w_believes(u) -> sees(b1,u) | God sees what you do, so He warned you | {والله بما تعملون بصيرٌ} فلذلك حذَّركم
+claim 60:3 @tabari/60:3 | A u:B. w_believes(u) -> s60_nokin(u) | they will not avail you with God or push His punishment from you if you disobeyed Him | فإنه لن تنفَعَكم أرحامُكم ولا أولادُكم عندَ اللَّهِ يومَ القيامةِ
+claim 60:3 @tabari/60:3 | s60_separate(b1) | your Lord parts you, the obedient to the Garden and the disobedient to the Fire | بأن يُدْخِلَ أهلَ طاعتِه الجنةَ
+claim 60:3 @tabari/60:3 | A u:B. w_believes(u) -> sees(b1,u) | nothing of your deeds is hidden from Him and He will repay them | لا يَخْفَى عليه منها شيءٌ
+claim 60:3 @kathir/60:3 | A u:B. w_believes(u) -> s60_nokin(u) | your kin will not benefit you with God if He wills you ill | قراباتكم لا تنفعكم عند الله
+claim 60:3 @baghawi/60:3 | A u:B. w_believes(u) -> s60_nokin(u) | do not let kin in Mecca carry you to betraying the Messenger, for they will not benefit you | فَلَنْ تَنْفَعَكُمْ أَرْحَامُكُمْ
+claim 60:3 @baghawi/60:3 | s60_separate(b1) | He admits the obedient into the Garden and the disobedient into the Fire | فَيُدْخِلُ أَهْلَ طَاعَتِهِ الْجَنَّةَ
+
+# 60:4
+const s60_ibr B | Abraham, peace be upon him
+const s60_wth O | what the words those with him in 60:4 denote
+const s60_fol O | the believers who followed Abraham
+const s60_pro O | the prophets with Abraham
+pred s60_follow B | has in Abraham and those with him a good example to follow
+pred s60_disown B | disowns his idolatrous people and what they worship, with enmity until they believe in God alone
+pred s60_noexample B | is not to imitate Abraham in saying he would ask forgiveness for his idolatrous father
+pred s60_nopower B | cannot ward off from his father anything of God's punishment
+pred s60_trustret B | relies on God and returns to Him, to whom is the final return
+claim 60:4 | A u:B. w_believes(u) -> s60_follow(u) | a sound model for the company of believers in Abraham and those with him | قدوةٌ صالحةٌ وائتمامٌ ينفعكم
+claim 60:4 | s60_wth = s60_fol & s60_fol != s60_pro | those with him are the believers | {في إبراهيم والذين معه}: من المؤمنين
+claim 60:4 @tabari/60:4 | s60_wth = s60_pro & s60_fol != s60_pro | those with him are prophets of God | {وَالَّذِينَ مَعَهُ} من أنبياءِ اللَّهِ
+claim 60:4 @kathir/60:4 | s60_wth = s60_fol & s60_fol != s60_pro | his followers who believed with him | وأتباعه الذين آمنوا معه
+claim 60:4 @baghawi/60:4 | s60_wth = s60_fol & s60_fol != s60_pro | those with him from among the people of faith | مِنْ أَهْلِ الْإِيمَانِ
+claim 60:4 | s60_disown(s60_ibr) | Abraham and the believers disowned their idolatrous people and what they worshipped | تبرأ إبراهيم عليه السلام ومَنْ معه من المؤمنين من قومهم المشركين
+claim 60:4 | A u:B. w_believes(u) -> s60_noexample(u) | believers may not pray for idolaters and claim to follow Abraham in it | فليس لكم أن تدعوا للمشركين
+claim 60:4 | s60_nopower(s60_ibr) | I do not possess for you anything against God | أني لا {أملِكُ لك من اللهِ من شيءٍ}
+claim 60:4 | s60_trustret(s60_ibr) | they relied on God and returned to His obedience | اعتمدنا عليك في جلب ما ينفعنا ودفع ما يضرُّنا
+claim 60:4 @tabari/60:4 | A u:B. w_believes(u) -> s60_follow(u) | a good model for you believers in Abraham the friend of the Merciful | قدوةٌ حسنةٌ، {فِي إِبْرَاهِيمَ} خليلِ الرحمنِ، تَقْتَدون به
+claim 60:4 @tabari/60:4 | s60_disown(s60_ibr) | O people, we are clear of you and of the gods you worship beside God | إنا برآءُ منكم ومن الذين تَعْبُدون من دونِ اللَّهِ
+claim 60:4 @tabari/60:4 | A u:B. w_believes(u) -> s60_noexample(u) | there is no model for you in it, for it was from a promise made before he knew his father was God's enemy | فإنه لا أُسوةَ لكم فيه في ذلك
+claim 60:4 @tabari/60:4 | s60_nopower(s60_ibr) | I cannot push from you any punishment of God | وما أدفَعُ عنك من اللَّهِ من عقوبةٍ
+claim 60:4 @tabari/60:4 | s60_trustret(s60_ibr) | we turned back in repentance from what You dislike to what You love | وإليك رجَعْنا بالتوبةِ
+claim 60:4 @kathir/60:4 | A u:B. w_believes(u) -> s60_follow(u) | God tells His believing servants, commanded to break with the unbelievers, that they have a model | يقول تعالى لعباده المؤمنين الذين أمرهم بمصارمة الكافرين
+claim 60:4 @kathir/60:4 | s60_disown(s60_ibr) | we shall always be clear of you and hate you as long as you remain in unbelief | ما دمتم على كفركم فنحن أبدًا نتبرأ منكم ونبغضكم
+claim 60:4 @kathir/60:4 | A u:B. w_believes(u) -> s60_noexample(u) | there is no model for you in asking forgiveness for the idolaters | ليس لكم في ذلك أسوة؛ أي: في الاستغفار للمشركين
+claim 60:4 @kathir/60:4 | s60_trustret(s60_ibr) | we rely on You in all affairs and have committed them to You | توكلنا عليك في جميع الأمور
+claim 60:4 @baghawi/60:4 | A u:B. w_believes(u) -> s60_follow(u) | He commands Ḥāṭib and the believers to follow Abraham in disowning the idolaters | يَأْمُرُ حَاطِبًا وَالْمُؤْمِنِينَ بِالِاقْتِدَاءِ بِإِبْرَاهِيمَ
+claim 60:4 @baghawi/60:4 | A u:B. w_believes(u) -> s60_noexample(u) | a good model in all his affairs except asking forgiveness for his idolatrous father | إِلَّا فِي اسْتِغْفَارِهِ لِأَبِيهِ الْمُشْرِكِ
+claim 60:4 @baghawi/60:4 | s60_nopower(s60_ibr) | I cannot avail you or push God's punishment from you | مَا أُغْنِي عَنْكَ وَلَا أَدْفَعُ عَنْكَ عَذَابَ اللَّهِ
+dispute D1 60:4 {s60_wth = s60_fol} {s60_wth = s60_pro}
+
+# 60:5
+pred s60_nofitna B | asks that the unbelievers not be given power over him and so think themselves in the right
+pred s60_askfg B | asks God to forgive him
+pred s60_azhk B | is the Mighty and the Wise
+utter request 60:5
+claim 60:5 | s60_nofitna(s60_ibr) | do not give them power over us for our sins so that they try us | لا تسلِّطْهم علينا بذنوبنا، فيفتنونا
+claim 60:5 | s60_askfg(s60_ibr) | forgive us the sins we committed and what we fell short of | {واغفِرْ لنا}: ما اقترفنا من الذُّنوب
+claim 60:5 | s60_azhk(b1) | the Mighty who overcomes all and the Wise who puts things in their places | {الحكيمُ}: الذي يضع الأشياء مواضعها
+claim 60:5 @tabari/60:5 | s60_nofitna(s60_ibr) | do not set them over us so that they think they are on truth and we on falsehood | بأن تُسلِّطَهم علينا، فيرَوا أنهم على حقٍّ
+claim 60:5 @tabari/60:5 | s60_askfg(s60_ibr) | cover our sins by pardoning them | واستُرْ علينا ذُنوبنَا
+claim 60:5 @tabari/60:5 | s60_azhk(b1) | severe in retribution and wise in managing His creation | الحكيمُ في تدبيرِه خلقَه
+claim 60:5 @kathir/60:5 | s60_azhk(b1) | the one who seeks His side is not wronged, wise in His words, deeds, law and decree | الذي لا يضام من لاذ بجنابك
+claim 60:5 @baghawi/60:5 | s60_nofitna(s60_ibr) | he reports al-Zajjāj and Mujāhid on not letting them prevail or punishing by their hands | لَا تُظْهِرْهُمْ عَلَيْنَا فَيَظُنُّوا أَنَّهُمْ عَلَى الْحَقِّ
+
+# 60:6
+pred s60_hopes B | hopes for God and the Last Day
+pred s60_turnaway B | turns away from following the messengers and obeying God
+pred s60_ghani B | is free of all need and praised
+pred s60_selfharm B | harms only himself and not God
+claim 60:6 | A u:B. s60_hopes(u) -> s60_follow(u) | the model is easy for one who hopes for God and the Last Day | وإنما تسهل على من {كان يرجو اللهَ واليومَ الآخرَ}
+claim 60:6 | A u:B. s60_turnaway(u) -> s60_selfharm(u) & s60_ghani(b1) | one who turns away harms only himself, for God needs none of His creation | فلن يضرَّ إلاَّ نفسه
+claim 60:6 @tabari/60:6 | A u:B. s60_hopes(u) -> s60_follow(u) | for those of you who hope for God's reward and safety on the Last Day | لمن كان منكم يرجو
+claim 60:6 @tabari/60:6 | A u:B. s60_turnaway(u) -> s60_ghani(b1) | God needs not his faith or obedience nor any of His creation | فإن اللَّهَ هو الغنيُّ عن إيمانِه به
+claim 60:6 @kathir/60:6 | A u:B. s60_hopes(u) -> s60_follow(u) | an incitement for everyone who affirms God and the return | تهييج إلى ذلك لكل مُقر بالله والمعاد
+claim 60:6 @kathir/60:6 | A u:B. s60_turnaway(u) -> s60_ghani(b1) | whoever turns from what God commanded, God is perfect in His freedom from need | الغني الذي قد كمل في غناه
+claim 60:6 @baghawi/60:6 | A u:B. s60_hopes(u) -> s60_follow(u) | this model is for one who fears God and the punishment of the hereafter | هَذِهِ الْأُسْوَةَ لِمَنْ يَخَافُ اللَّهَ
+claim 60:6 @baghawi/60:6 | A u:B. s60_turnaway(u) -> s60_ghani(b1) | whoever turns from faith and allies the unbelievers, God needs not His creation | يُعْرِضْ عَنِ الْإِيمَانِ وَيُوَالِ الْكُفَّارَ
+
+# 60:7
+const s60_abs B | Abū Sufyān ibn Ḥarb
+pred s60_reconciled B | came to affection with the believers by embracing the faith
+pred s60_joins B | can bring affection between hearts that were hostile
+pred s60_forgmerc B | is forgiving and merciful to one who turns back from his sin
+pred s60_meant7 B | is one of those about whom the hope of affection in 60:7 came down
+claim 60:7 | E u:B. s60_enemy(u) & s60_reconciled(u) | a glad sign that some of the idolaters then hostile would embrace Islam, and this happened | إشارةٌ وبشارةٌ بإسلام … بعض المشركين
+claim 60:7 | s67_qdr(b1) | He is able to do all things, including guiding and turning hearts | {والله قديرٌ}: على كلِّ شيءٍ
+claim 60:7 | s60_forgmerc(b1) | no sin is too great for Him to forgive | لا يتعاظمُهُ ذنبٌ أن يغفِرَه
+claim 60:7 @tabari/60:7 | E u:B. s60_enemy(u) & s60_reconciled(u) | God did that, many of them embraced Islam and became their allies | بأن أسلَم كثيرٌ منهم
+claim 60:7 @tabari/60:7 | s60_joins(b1) | God is able to put affection between you and the idolaters you held as enemies | واللَّهُ ذو قدرةٍ على أن يجعلَ بينَكم وبينَ الذين عاديتُم من المشرِكين مودةً
+claim 60:7 @tabari/60:7 | s60_forgmerc(b1) | forgiving the fault of one who offered the idolaters affection if he repents of it | غفورٌ لخطيئةِ مَن ألقَى إلى المشرِكين بالمودةِ إذا تاب منها
+claim 60:7 @kathir/60:7 | s60_joins(b1) | He joins hearts after enmity and harshness | فيؤلف بين القلوب بعد العداوة
+claim 60:7 @kathir/60:7 | s60_forgmerc(b1) | He forgives the unbelievers their unbelief if they repent and submit | يغفر للكافرين كفرهم إذا تابوا منه
+claim 60:7 @kathir/60:7 #asbab | s60_meant7(s60_abs) | he prefers the report of Ibn Shihāb that Abū Sufyān is one of those meant | وأحسن من هذا ما رواه ابن أبي حاتم … وهو ممن أنزل الله فيه
+claim 60:7 @baghawi/60:7 | E u:B. s60_enemy(u) & s60_reconciled(u) | God did that, many of the unbelievers of Mecca embraced Islam and intermarried with them | فَفَعَلَ اللَّهُ ذَلِكَ بِأَنْ أَسْلَمَ كَثِيرٌ مِنْهُمْ
+
+# 60:8
+pred s60_peaceable B | neither fought the believers for their religion nor drove them from their homes
+pred s60_maybirr B,B | is not forbidden to be good and just to
+pred s60_just B | is one of the just
+pred s60_loved B | is loved by God
+pred s60_noabrog O | is not abrogated
+const s60_r8 O | the permission of 60:8
+claim 60:8 | A u:B,v:B. w_believes(u) & s60_peaceable(v) -> s60_maybirr(u,v) | keeping ties and justice toward idolaters, kin or others, who did not rise to fight or expel | لا ينهاكم الله عن البرِّ والصِّلة
+claim 60:8 @tabari/60:8 | A u:B,v:B. w_believes(u) & s60_peaceable(v) -> s60_maybirr(u,v) | the soundest view is that all of every community and religion who did not fight you are meant | من جميعِ أصنافِ المللِ والأديانِ
+claim 60:8 @tabari/60:8 | s60_noabrog(s60_r8) | there is no meaning in saying it is abrogated | ولا معنَى لقولِ مَن قال: ذلك مَنْسُوخٌ
+claim 60:8 @tabari/60:8 | A u:B. s60_just(u) -> s60_loved(u) | God loves the fair who give people their right | إِنَّ اللَّهَ يُحبُّ المنصِفين
+claim 60:8 @kathir/60:8 | A u:B,v:B. w_believes(u) & s60_peaceable(v) -> s60_maybirr(u,v) | He does not forbid kindness to unbelievers who do not fight you, such as their women and weak | كالنساء والضعفة منهم
+claim 60:8 @baghawi/60:8 | A u:B,v:B. w_believes(u) & s60_peaceable(v) -> s60_maybirr(u,v) | a licence to keep ties with those who did not show the believers enmity or fight them | ثُمَّ رَخَّصَ اللَّهُ تَعَالَى فِي صِلَةِ الَّذِينَ لم يعادوا الْمُؤْمِنِينَ
+
+# 60:9
+pred s60_hostile B | fought the believers for their religion, drove them out, or helped to drive them out
+pred s60_noallyh B,B | is forbidden to take as ally, with help and affection,
+pred s60_allyh B | takes as allies those who fought the believers or drove them out
+pred s71_wrong B | is one of the wrongdoers
+claim 60:9 | A u:B,v:B. w_believes(u) & s60_hostile(v) -> s60_noallyh(u,v) | God forbids supporting and loving them in word and deed | {أن تَوَلَّوهم}: بالنصرة والموَّدة بالقول والفعل
+claim 60:9 | A u:B. s60_allyh(u) -> s71_wrong(u) | the wrong is in the measure of the alliance, and complete alliance is unbelief | وذلك الظلمُ يكون بحسب التولِّي
+claim 60:9 @tabari/60:9 | A u:B,v:B. w_believes(u) & s60_hostile(v) -> s60_noallyh(u,v) | God forbids you to be allies and helpers of the unbelievers of Mecca who fought you | أن تولَّوهم فتكونوا لهم أولياءَ ونصراءَ
+claim 60:9 @tabari/60:9 | A u:B. s60_allyh(u) -> s71_wrong(u) | they took allies they may not take and put their alliance out of its place | ووضَعوا ولا يتَهم في غيرِ موضِعِها
+claim 60:9 @kathir/60:9 | A u:B,v:B. w_believes(u) & s60_hostile(v) -> s60_noallyh(u,v) | God forbids allying with those who set themselves in enmity and commands enmity to them | ينهاكم الله - عز وجل - عن موالاتهم
+claim 60:9 @kathir/60:9 | A u:B. s60_allyh(u) -> s71_wrong(u) | a confirmed threat on allying with them | ثم أكَّد الوعيد على موالاتهم
+claim 60:9 @baghawi/60:9 | A u:B,v:B. w_believes(u) & s60_hostile(v) -> s60_noallyh(u,v) | those whose ties He forbade are the idolaters of Mecca | ذَكَرَ الَّذِينَ نَهَاهُمْ عَنْ صِلَتِهِمْ … وَهُمْ مُشْرِكُو مَكَّةَ
+
+# 60:10
+const s60_r10 O | the ruling of 60:10 on the women who emigrate
+pred s60_emiw B | is a believing woman who has emigrated and been found a believer
+pred s60_examine B | is commanded to examine the believing women who come to him as emigrants
+pred s60_knowfaith B | knows best whether those women believe
+pred s60_noreturn B | is not to send them back to the unbelievers
+pred s60_unlawkfr B | is not lawful to an unbelieving man, nor he to her
+pred s60_repaykfr B | is to give the unbelieving husband what he spent as her dower
+pred s60_maywed B | is not blamed for marrying her once he gives her dower
+pred s60_nokeep B | is not to keep an unbelieving woman in the bond of marriage
+pred s60_askback B | may ask back what he spent on a wife who goes over to the unbelievers, as they may ask what they spent
+pred s60_godrule O | is God's judgement between them
+pred s60_hudaybiya O | came down in connection with the treaty of al-Ḥudaybiya
+const s60_faith O | the faith of another person
+pred s60_knowable O | can be known with certainty
+pred s60_spoils B | breaks up another man's marriage, by suckling or otherwise
+pred s60_liable B | owes the dower as compensation when he spoils another man's marriage
+utter command 60:10
+utter prohibit 60:10
+claim 60:10 #asbab | s60_hudaybiya(s60_r10) | the treaty of al-Ḥudaybiya had agreed to return whoever came as a Muslim | لما كان صلح الحديبية؛ صالَحَ النبيُّ
+claim 60:10 | A u:B. w_believes(u) -> s60_examine(u) | when in doubt they test the women with solemn oaths and the like | أن يمتحنوهنَّ ويختبروهنَّ
+claim 60:10 | s60_godrule(s60_r10) | the ruling God has made clear is God's ruling | أي: ذلكم الحكم الذي ذكره الله وبيَّنه لكم حكمُ الله
+claim 60:10 | s76_knows(b1) | He knows what rulings suit you and legislates by His wisdom and mercy | فيعلم تعالى ما يصلح لكم من الأحكام
+claim 60:10 | A u:B,v:B. w_believes(u) & s60_emiw(v) -> s60_noreturn(u) | if found truthful they are not sent back to the unbelievers | فلا يَرْجِعوهنَّ إلى الكفار
+claim 60:10 | A u:B. s60_emiw(u) -> s60_unlawkfr(u) | a great harm the lawgiver took into account | {لا هنَّ حلٌّ لهم ولا هم يَحِلُّون لهنَّ}: فهذه مفسدةٌ كبيرةٌ
+claim 60:10 | A u:B. w_believes(u) -> s60_repaykfr(u) & s60_maywed(u) | the unbelievers are given what they spent, and Muslims may then marry them on giving their dowers | يُعطوا الكفار أزواجهنَّ ما أنفقوا عليهنَّ من المهر
+claim 60:10 | A u:B. w_believes(u) -> s60_nokeep(u) | the unbelieving woman, other than of the People of the Book, is not lawful to a Muslim while she remains so | فكذلك الكافرة لا تحلُّ للمسلم [أن يمسكها] ما دامت على كفرها
+claim 60:10 | A u:B. w_believes(u) -> s60_askback(u) | Muslims are entitled to take back what went to the unbelievers | استحقَّ المسلمون أن يأخذوا مقابلة ما ذهب من زوجاتهم إلى الكفار
+claim 60:10 | A u:B. s60_spoils(u) -> s60_liable(u) | he derives that a man who spoils another's marriage must guarantee the dower | فإذا أفسد مفسدٌ نكاح امرأة رجل برضاع أو غيره؛ كان عليه ضمانُ المهرِ
+claim 60:10 @tabari/60:10 #asbab | s60_hudaybiya(s60_r10) | the treaty was to return Muslims who came, and that term was annulled for women | لأن العهدَ كان جرَى بينَ رسولِ اللَّهِ
+claim 60:10 @tabari/60:10 | A u:B. w_believes(u) -> s60_examine(u) | when believing women come from the land of unbelief, examine them | يأيُّها الذين آمَنوا إذا جاءكم النساءُ المؤمناتُ مهاجراتٍ من دارِ الكفرِ إلى دارِ الإسلامِ، فامْتَحِنوهن
+claim 60:10 @tabari/60:10 | s60_knowfaith(b1) | God knows best the faith of those who come to you | اللَّهُ أعلمُ بإيمانِ مَن جاء من النساءِ مهاجراتٍ إليكم
+claim 60:10 @tabari/60:10 | A u:B,v:B. w_believes(u) & s60_emiw(v) -> s60_noreturn(u) | if they affirm what makes faith sound, do not return them | فلا تردُّوهنَّ عندَ ذلك إلى الكفارِ
+claim 60:10 @tabari/60:10 | A u:B. s60_emiw(u) -> s60_unlawkfr(u) | neither are the believing women lawful to the unbelievers nor they to them | لا المؤمناتُ حلٌّ للكفارِ، ولا الكفارُ يَحِلُّون للمؤمناتِ
+claim 60:10 @tabari/60:10 | A u:B. w_believes(u) -> s60_repaykfr(u) & s60_maywed(u) | give the idolaters the dower, and there is no blame in marrying these emigrants though they had husbands in the land of war | ولا حرجَ عليكم أيُّها المؤمنون أن تَنْكِحوا هؤلاء المهاجراتِ
+claim 60:10 @tabari/60:10 | A u:B. w_believes(u) -> s60_nokeep(u) | a prohibition of marriage with idol-worshipping women and a command to part from them | وأمرٌ لهم بفراقِهن
+claim 60:10 @tabari/60:10 | A u:B. w_believes(u) -> s60_askback(u) | ask what you spent as dower from whoever among them marries your wives who joined them | واسألوا أيُّها المؤمنون الذين ذهبَتْ أزواجُهم
+claim 60:10 @tabari/60:10 | s60_godrule(s60_r10) | this is God's judgement between you, so do not transgress it | حكمُ اللَّهِ يَحْكُمُ بينَكم فلا تَعْتَدُوه
+claim 60:10 @kathir/60:10 #asbab | s60_hudaybiya(s60_r10) | the treaty of al-Ḥudaybiya between the Messenger and Quraysh | ذكر صلح الحديبية
+claim 60:10 @kathir/60:10 | A u:B. w_believes(u) -> s60_examine(u) | God commanded His believing servants to test the emigrant women | أمر عباده المؤمنين إذا جاءهم النساء مهاجرات أن يمتحنوهن
+claim 60:10 @kathir/60:10 | s60_knowable(s60_faith) | the verse shows that faith can be known with certainty | فيه دلالة على أن الإيمان يمكن الاطلاع عليه يقينًا
+claim 60:10 @kathir/60:10 | A u:B. s60_emiw(u) -> s60_unlawkfr(u) | this verse forbade Muslim women to idolaters, which had been allowed at the start of Islam | هي التي حرمت المسلمات على المشركين
+claim 60:10 @kathir/60:10 | A u:B. w_believes(u) -> s60_repaykfr(u) & s60_maywed(u) | pay the husbands their dowers, and marry the women on its conditions of waiting period and guardian | أي: تزوجوهن بشرطه من انقضاء العدة
+claim 60:10 @kathir/60:10 | A u:B. w_believes(u) -> s60_nokeep(u) | God forbids His believing servants to marry idolatrous women or remain with them | تحريم من الله - عز وجل - على عباده المؤمنين نكاح المشركات
+claim 60:10 @kathir/60:10 | A u:B. w_believes(u) -> s60_askback(u) | claim what you spent on wives who go to the unbelievers, and let them claim | وطالبوا بما أنفقتم على أزواجكم
+claim 60:10 @kathir/60:10 | s60_godrule(s60_r10) | the treaty and the exception of women from it are God's judgement | هو حكم الله يحكم به بين خلقه
+claim 60:10 @baghawi/60:10 #asbab | s60_hudaybiya(s60_r10) | the idolaters had made it a term at al-Ḥudaybiya to have their people returned | حَتَّى إِذَا كَانَ بِالْحُدَيْبِيَةِ
+claim 60:10 @baghawi/60:10 | s60_knowfaith(b1) | the test is for you and God knows them best | وَاللَّهِ أَعْلَمُ بِهِنَّ
+claim 60:10 @baghawi/60:10 | A u:B. s60_emiw(u) -> s60_unlawkfr(u) | God has not made a believing woman lawful to an unbeliever | مَا أَحَلَّ اللَّهُ مُؤْمِنَةً لِكَافِرٍ
+claim 60:10 @baghawi/60:10 | A u:B. w_believes(u) -> s60_repaykfr(u) & s60_maywed(u) | God permitted Muslims to marry them though they had husbands, for Islam parted them | أَبَاحَ اللَّهُ نِكَاحَهُنَّ لِلْمُسْلِمِينَ
+claim 60:10 @baghawi/60:10 | A u:B. w_believes(u) -> s60_nokeep(u) | God forbade the believers to stay married to idolatrous women | نَهَى اللَّهُ الْمُؤْمِنِينَ عَنِ الْمُقَامِ عَلَى نِكَاحِ الْمُشْرِكَاتِ
+claim 60:10 @baghawi/60:10 | A u:B. w_believes(u) -> s60_askback(u) | if a woman of yours joins the idolaters as an apostate, ask for the dower | فَاسْأَلُوا مَا أَنْفَقْتُمْ مِنَ الْمَهْرِ
+
+# 60:11
+const s60_comp O | the compensation of 60:11 for a wife lost to the unbelievers
+pred s60_lostwife B | has a wife who went over to the unbelievers
+pred s60_compensate B | is to be given the like of what he spent when the believers gain from the unbelievers
+pred s60_mindful B | is commanded to be mindful of God in whom he believes
+pred s60_frombooty O | is paid from the booty
+pred s60_fromany O | may be paid from any gain held from the unbelievers, booty or dower, none being singled out
+pred s60_dowerfirst O | is paid first from the dowers withheld, and from booty only if that cannot be done
+pred s60_difflater O | is disputed as to whether it is still applied or abrogated
+utter command 60:11
+claim 60:11 | A u:B. w_believes(u) & s60_lostwife(u) -> s60_compensate(u) | the Muslims are to give the man whose wife left as an apostate the like of what he spent | فعلى المسلمين أن يعطوه
+claim 60:11 | s60_frombooty(s60_comp) | he is given it from the booty | من الغنيمة بدل ما أنفق
+claim 60:11 | A u:B. w_believes(u) -> s60_mindful(u) | your faith requires you to keep to piety always | فإيمانكم بالله يقتضي منكم أن تكونوا ملازمين للتقوى
+claim 60:11 @tabari/60:11 | A u:B. w_believes(u) & s60_lostwife(u) -> s60_compensate(u) | God commanded the believers to give one whose wife fled to unbelief what he spent, when they gain from the unbelievers | أن يُعْطوا مَن فرَّت زوجتُه
+claim 60:11 @tabari/60:11 | s60_fromany(s60_comp) | He did not single out one property over another | ولم يَخْصُصْ إيتاءَهم ذلك مِن مالٍ دونَ مالٍ
+claim 60:11 @tabari/60:11 | A u:B. w_believes(u) -> s60_mindful(u) | fear God by performing His duties and avoiding disobedience | فاتقوه بأداءِ فرائضِه واجتنابِ معاصيه
+claim 60:11 @kathir/60:11 | A u:B. w_believes(u) & s60_lostwife(u) -> s60_compensate(u) | the believers return to her husband what he spent on her | ردَّ المؤمنون إلى زوجها النفقة التي أنفق عليها
+claim 60:11 @kathir/60:11 | s60_dowerfirst(s60_comp) | if the first way is possible it has priority, otherwise from the booty | لأنه إن أمكن الأول فهو الأولى وإلا فمن الغنائم
+claim 60:11 @baghawi/60:11 | A u:B. w_believes(u) & s60_lostwife(u) -> s60_compensate(u) | give those of you whose wives went to the unbelievers the like of what they spent | {فَآتُوا الَّذِينَ ذَهَبَتْ أَزْوَاجُهُمْ} إِلَى الْكُفَّارِ مِنْكُمْ
+claim 60:11 @baghawi/60:11 | s60_frombooty(s60_comp) | from the booty that came into your hands from the unbelievers | مِنَ الْغَنَائِمِ الَّتِي صَارَتْ فِي أَيْدِيكُمْ
+claim 60:11 @baghawi/60:11 | s60_difflater(s60_comp) | he reports that they differed whether returning the wealth is still required | وَاخْتَلَفُوا فِي أَنَّهُ هَلْ يَجِبُ الْعَمَلُ بِهِ الْيَوْمَ
+
+# 60:12
+const s60_r12 O | the pledge of the women in 60:12
+const s60_buh O | what the fabricated lie between their hands and feet denotes in 60:12
+const s60_anylie O | every lie fabricated against another, whether it touches their husbands or others
+const s60_child O | attributing to their husbands a child who is not theirs
+pred s60_pledger B | is a believing woman who comes pledging not to associate, steal, fornicate, kill her children, lie about offspring or others, or disobey in what is right
+pred s60_accept B | is commanded to accept her pledge and ask God to forgive her
+pred s60_shared O | binds women and men alike in duties due at all times
+pred s60_shortfall B | is a wife whose husband falls short in maintaining her
+pred s60_maytake B | may take from her husband's money what suffices her and her children when he falls short
+pred s60_conquest O | came down on the day of the conquest of Mecca
+utter command 60:12
+claim 60:12 | A u:B. s60_pledger(u) -> s60_accept(b6) | when they commit to all these terms accept their pledge and seek forgiveness for their shortcomings | {فبايِعْهُنَّ}: إذا التزمنَ بجميع ما ذُكِر
+claim 60:12 | s60_shared(s60_r12) | they pledge to carry out duties common to males and females at all times | الواجبات المشتركة التي تجب على الذُّكور والنساء
+claim 60:12 | s60_buh = s60_anylie & s60_anylie != s60_child | they are not to fabricate in any case, concerning their husbands or others | لا يفترين بكلِّ حالة
+claim 60:12 | s60_forgmerc(b1) | much forgiving to the disobedient and repentant and His mercy covers all | {إنَّ الله غفورٌ}؛ أي: كثير المغفرة للعاصين
+claim 60:12 @tabari/60:12 | s60_buh = s60_child & s60_anylie != s60_child | the meaning is only that they do not attach to their husbands children that are not theirs | وإنما معنى الكلامِ: ولا يُلْحِقْن بأزواجِهنَّ غيرَ أولادِهم
+claim 60:12 @tabari/60:12 | A u:B. s60_pledger(u) -> s60_accept(b6) | when they come pledging on these terms, accept and ask God to pardon their sins | إذا جاءك المؤمناتُ يُبايِعْنك على هذه الشروطِ، فبايِعْهن
+claim 60:12 @tabari/60:12 | s60_forgmerc(b1) | God veils the sins of one who repents and does not punish him after repentance | ذو سترٍ على ذنوبِ مَن تاب إليه
+claim 60:12 @kathir/60:12 | A u:B. s60_pledger(u) -> s60_accept(b6) | accept the pledge of those of them who come on these terms | من جاءك منهن يبايع على هذه الشروط فبايعها
+claim 60:12 @kathir/60:12 | s60_buh = s60_child & s60_anylie != s60_child | he cites Ibn ʿAbbās and supports it with a hadith | يعني لا يلحقن بأزواجهن غير أولادهم … ويؤيد هذا الحديث
+claim 60:12 @kathir/60:12 | A u:B. s60_shortfall(u) -> s60_maytake(u) | if the husband falls short in maintenance she may take from his wealth what is customary | فلها أن تأكل من ماله بالمعروف
+claim 60:12 @baghawi/60:12 | s60_buh = s60_child & s60_anylie != s60_child | not fornication but taking up a foundling and telling the husband it is his | بَلِ الْمُرَادُ مِنْهُ أَنَّ تَلْتَقِطَ مَوْلُودًا
+claim 60:12 @baghawi/60:12 | A u:B. s60_pledger(u) -> s60_accept(b6) | if they pledge to you then accept their pledge | إِذَا بَايَعْنَكَ فَبَايِعْهُنَّ
+claim 60:12 @baghawi/60:12 #asbab | s60_conquest(s60_r12) | this was the day of the conquest of Mecca | وَذَلِكَ يَوْمَ فَتْحِ مَكَّةَ
+dispute D2 60:12 {s60_buh = s60_anylie} {s60_buh = s60_child}
+
+# 60:13
+const s60_gh O | the people with whom God is angry in 60:13
+const s58_yhd O | the Jews
+const s60_allk O | unbelievers of every kind
+const s60_cmp O | what the unbelievers and the people of the graves denote in the comparison of 60:13
+const s60_dead O | unbelievers who have died and seen that they have no share
+const s60_live O | living unbelievers who despair of the dead returning
+pred s60_nowrath B | is forbidden to take as allies a people with whom God is angry
+pred s60_wrathed B | is one of those with whom God is angry
+pred s60_despair B | has despaired of any good or reward of the hereafter
+pred s60_newsjews O | came down about poor Muslims who passed news of the Muslims to the Jews
+const s60_r13 O | the prohibition of 60:13
+utter call 60:13
+utter prohibit 60:13
+claim 60:13 | A u:B. w_believes(u) -> s60_nowrath(u) | do not ally them, lest you share their evil and lose the good of the hereafter | فاحذروا أن تَتَوَلَّوهم
+claim 60:13 | s60_gh = s60_allk & s60_allk != s58_yhd | it includes every kind of unbeliever | وهذا شاملٌ لجميع أصناف الكفار
+claim 60:13 | A u:B. s60_wrathed(u) -> s60_despair(u) | they are deprived of the good of the hereafter and have no share in it | قد حُرِموا من خير الآخرة
+claim 60:13 | s60_cmp = s60_dead | s60_cmp = s60_live | as those who reached the other world and saw, or possibly as the deniers despair of the dead returning | حين أفضوا إلى الدار الآخرة … ويُحتمل أنَّ المعنى
+claim 60:13 @tabari/60:13 | A u:B. w_believes(u) -> s60_nowrath(u) | believers are not to ally a people God is angry with | لا تَتَوَلَّوْا قَوْمًا غَضِبَ اللَّهُ عَلَيْهِمْ} مِن اليهودِ
+claim 60:13 @tabari/60:13 | s60_gh = s58_yhd & s60_allk != s58_yhd | the people God is angry with are the Jews | غَضِبَ اللَّهُ عَلَيْهِمْ} مِن اليهودِ
+claim 60:13 @tabari/60:13 | A u:B. s60_wrathed(u) -> s60_despair(u) | they despair of God's reward for denying His messenger knowing he is a prophet | مِن ثوابِ اللَّهِ لهم في الآخرةِ وكرامتِه
+claim 60:13 @tabari/60:13 | s60_cmp = s60_dead & s60_dead != s60_live | the sounder view is the unbelievers before them who perished and became people of the graves | الذين مضَوْا قبلَهم فهلَكوا، فصاروا أصحابَ القبورِ
+claim 60:13 @kathir/60:13 | A u:B. w_believes(u) -> s60_nowrath(u) | God forbids allying the unbelievers at the end of the sura as at its start | ينهى تبارك وتعالى عن موالاة الكافرين
+claim 60:13 @kathir/60:13 | s60_gh = s60_allk & s60_allk != s58_yhd | the Jews, the Christians and the rest of the unbelievers God is angry with | اليهود والنصارى وسائر الكفار ممن غضب الله عليه
+claim 60:13 @kathir/60:13 | s60_cmp = s60_dead | s60_cmp = s60_live | he gives two views, the living despairing of their dead and the dead despairing of all good | فيه قولان
+claim 60:13 @baghawi/60:13 | A u:B. w_believes(u) -> s60_nowrath(u) | God forbade the poor Muslims to pass news to the Jews | فَنَهَاهُمُ اللَّهُ عَنْ ذَلِكَ
+claim 60:13 @baghawi/60:13 | s60_gh = s58_yhd & s60_allk != s58_yhd | they are the Jews | وَهَمُّ الْيَهُودُ
+claim 60:13 @baghawi/60:13 | s60_cmp = s60_dead | as the unbelievers who died and lie in graves despair of any share | أَيْ: كَمَا يَئِسَ الْكُفَّارُ الَّذِينَ مَاتُوا وَصَارُوا فِي الْقُبُورِ
+claim 60:13 @baghawi/60:13 #asbab | s60_newsjews(s60_r13) | poor Muslims used to tell the Jews the news of the Muslims to get some of their fruit | أَنَّ أُنَاسًا مِنْ فُقَرَاءِ الْمُسْلِمِينَ كَانُوا يُخْبِرُونَ الْيَهُودَ
+dispute D3 60:13 {s60_gh = s60_allk} {s60_gh = s58_yhd}

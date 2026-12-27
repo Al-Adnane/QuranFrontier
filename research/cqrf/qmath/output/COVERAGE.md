@@ -29,17 +29,17 @@ Claims entered by hand for individual suras are not included.
 | 19 | Ishtiqāq wa Ṣarf | 0 | 6236 | 0 | 0 | 0 | 0 |
 | 20 | Naḥw wa Iʿrāb | 0 | 6236 | 0 | 0 | 0 | 0 |
 | 21 | Wujūh wa al-Naẓāʾir | 1901 | 0 | 0 | 4335 | 0 | 0 |
-| 22 | ʿIlm al-Maʿānī | 614 | 0 | 0 | 5622 | 0 | 0 |
-| 23 | ʿIlm al-Bayān | 900 | 0 | 0 | 5336 | 0 | 0 |
-| 24 | ʿIlm al-Badīʿ | 121 | 0 | 0 | 6115 | 0 | 0 |
+| 22 | ʿIlm al-Maʿānī | 2859 | 0 | 0 | 3377 | 0 | 0 |
+| 23 | ʿIlm al-Bayān | 3517 | 0 | 0 | 2719 | 0 | 0 |
+| 24 | ʿIlm al-Badīʿ | 451 | 0 | 0 | 5785 | 0 | 0 |
 | 25 | ʿIlm al-Munāsabāt | 6236 | 0 | 0 | 0 | 0 | 0 |
 | 26 | Naẓm al-Durar / Ring Composition | 0 | 0 | 0 | 6236 | 0 | 0 |
 | 27 | Amthāl al-Qurʾān | 128 | 0 | 0 | 6108 | 0 | 0 |
 | 28 | Aqsām al-Qurʾān | 365 | 0 | 0 | 5871 | 0 | 0 |
 | 29 | Wujūh al-Iʿjāz | 0 | 0 | 0 | 0 | 0 | 6236 |
-| 30 | Tafsīr bi-l-Maʾthūr | 5471 | 0 | 0 | 765 | 0 | 0 |
+| 30 | Tafsīr bi-l-Maʾthūr | 5560 | 0 | 0 | 676 | 0 | 0 |
 | 31 | Tafsīr bi-l-Dirāyah / al-Raʾy | 6236 | 0 | 0 | 0 | 0 | 0 |
-| 32 | Tawjīh al-Qirāʾāt | 1531 | 0 | 0 | 4705 | 0 | 0 |
+| 32 | Tawjīh al-Qirāʾāt | 1546 | 0 | 0 | 4690 | 0 | 0 |
 | 33 | Dafʿ Īhām al-Ikhtilāf | 244 | 0 | 0 | 5992 | 0 | 0 |
 | 34 | Tafsīr Mawḍūʿī | 0 | 0 | 0 | 6236 | 0 | 0 |
 | 35 | Isrāʾīliyyāt Analysis | 117 | 0 | 0 | 6119 | 0 | 0 |
@@ -50,9 +50,9 @@ Claims entered by hand for individual suras are not included.
 | 40 | Āyāt al-Aḥkām | 1272 | 0 | 0 | 4964 | 0 | 0 |
 | 41 | Nāsikh wa al-Mansūkh | 410 | 0 | 0 | 5826 | 0 | 0 |
 | 42 | Muḥkam / Mutashābih | 75 | 0 | 0 | 6161 | 0 | 0 |
-| 43 | ʿĀmm / Khāṣṣ | 442 | 0 | 0 | 5794 | 0 | 0 |
+| 43 | ʿĀmm / Khāṣṣ | 513 | 0 | 0 | 5723 | 0 | 0 |
 | 44 | Muṭlaq / Muqayyad | 11 | 0 | 0 | 6225 | 0 | 0 |
-| 45 | Manṭūq / Mafhūm | 6 | 0 | 0 | 6230 | 0 | 0 |
+| 45 | Manṭūq / Mafhūm | 13 | 0 | 0 | 6223 | 0 | 0 |
 | 46 | Maqāṣid al-Qurʾān | 0 | 0 | 0 | 0 | 0 | 6236 |
 | 47 | Maqāṣid al-Sharīʿah | 0 | 0 | 0 | 0 | 0 | 6236 |
 | 48 | Qaṣaṣ al-Qurʾān | 870 | 0 | 0 | 5366 | 0 | 0 |

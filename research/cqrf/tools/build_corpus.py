@@ -477,6 +477,9 @@ def build(surah: int = 2, a: int = 1, b: int = 286) -> Dict:
 
     # hash the CONTENT, excluding volatile fields (per-record build timestamps)
     canonical = [{k: v for k, v in r.items() if k != "generatedAt"} for r in records]
+    # hash the records as a reader of the file sees them: in memory the per-word maps are
+    # keyed by int (2 sorts before 10), in the saved JSON by str ("10" sorts before "2")
+    canonical = json.loads(json.dumps(canonical, ensure_ascii=False))
     body = json.dumps(canonical, ensure_ascii=False, sort_keys=True)
 
     scored = [r for r in records

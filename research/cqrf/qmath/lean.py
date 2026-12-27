@@ -25,9 +25,55 @@ class Theorem:
     holds: bool                         # True: they hold together in some world. False: they cannot
     before: str = ""                    # definitions used by the proof only
 
+    def __post_init__(self) -> None:
+        if self.holds and self.statement.startswith(" :\n    ∃ ("):
+            _bundle(self)
+
     @property
     def text(self) -> str:
         return f"{self.before}theorem {self.name}{self.statement} := {self.proof}\n"
+
+
+_PART = 100      # witnesses in one structure: Lean's cost of declaring one grows with the square
+
+
+def _bundle(t: Theorem) -> None:
+    """State a world as `∃ sorts, ∃ zz0 zz1 …, …`, the other witnesses being the fields of a few
+    structures, and prove each formula by itself. With one `∃` per witness Lean copies every formula
+    once per witness, which for a shared world of hundreds of symbols takes more than 10 GB. The
+    formulas are the same."""
+    head, body = t.statement.split(",\n      ", 1)
+    fields = [(n, ty) for names, ty in re.findall(r"\((\w+(?: \w+)*) : ([^()]*)\)", head) for n in names.split()]
+    sorts = [n for n, ty in fields if ty == "Type"]
+    rest = [(n, ty) for n, ty in fields if ty != "Type"]
+    parts = [rest[i:i + _PART] for i in range(0, len(rest), _PART)]
+    where = {n: f"zz{k}" for k, part in enumerate(parts) for n, _ in part}
+    formulas = body.split(" ∧\n      ")
+    ns = "W_" + t.name[len("world_"):]
+
+    def of_world(f: str) -> str:
+        bound = set(re.findall(r"\((\w+) : ", f))              # a quantified variable hides a field
+        return re.sub(r"(?<![\w.'])\w+(?![\w'])",
+                      lambda m: f"{where[m[0]]}.{m[0]}" if m[0] in where and m[0] not in bound else m[0], f)
+
+    # elaboration time budget only: the default is too small for statements of this length
+    budget = "set_option maxHeartbeats 4000000 in\n"
+    given, over = " ".join(sorts), f"({' '.join(sorts)} : Type)"
+    structures = "".join(f"{budget}structure {ns}.Part{k} {over} : Type where\n  make_part ::\n"
+                         + "".join(f"  {n} : {ty}\n" for n, ty in part) for k, part in enumerate(parts))
+    lemmas = "".join(f"private theorem holds{i} : {f} := by decide +kernel\n" for i, f in enumerate(formulas))
+    witnesses = [f"{ns}.{n}" for n in sorts] \
+        + ["{ " + ", ".join(f"{n} := {ns}.{n}" for n, _ in part) + " }" for part in parts] \
+        + [f"{ns}.holds{i}" for i in range(len(formulas))]
+    statement = (f" :\n    ∃ {over}" + "".join(f" (zz{k} : {ns}.Part{k} {given})" for k in range(len(parts)))
+                 + ",\n      " + " ∧\n      ".join(map(of_world, formulas)))
+    for field, value in (
+            ("name", t.name + "_w"),                        # a new name, so that an old file counts as stale
+            ("statement", statement.replace(" :\n    ∃ (", " : ∃ (", 1)),
+            ("proof", f"⟨{', '.join(witnesses)}⟩"),
+            ("before", f"{t.before}{structures}namespace {ns}\n{lemmas}end {ns}\n"
+                       f"{budget}set_option autoImplicit false in\n")):
+        object.__setattr__(t, field, value)
 
 
 def _name(s: Sura, t: Dict[str, Any], i: int) -> str:

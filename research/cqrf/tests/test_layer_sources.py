@@ -35,3 +35,48 @@ def test_loose_hits_stay_empty(layer, s, a):
 @pytest.mark.parametrize("layer", ["Naẓm al-Durar / Ring Composition", "Tafsīr Mawḍūʿī", "ʿIlm al-Qiṣaṣ"])
 def test_layers_with_no_source_are_not_filled_here(layer):
     assert layer not in R._layer_sources()
+
+
+#: further works read with the same terms (record_layers._FURTHER), and al-Kirmānī
+@pytest.mark.parametrize("discipline,s,a,work", [
+    ("maani", 70, 17, "Ibn ʿĀshūr"), ("bayan", 55, 38, "Ibn ʿĀshūr"),
+    ("amm_khass", 4, 92, "al-Jaṣṣāṣ"), ("mantuk_mafhum", 4, 25, "Ibn al-ʿArabī"),
+    ("tafsir_mathur", 11, 47, "Ibn Kathīr"),
+])
+def test_further_works_name_the_term(discipline, s, a, work):
+    e = R._term_evidence(discipline, s, a)
+    assert e and "term «" in e and e.startswith(work)
+
+
+@pytest.mark.parametrize("discipline,s,a", [
+    ("amm_khass", 4, 58),       # al-Jaṣṣāṣ: the remark is about a ḥadīth
+    ("amm_khass", 2, 204),      # about 49:6
+    ("amm_khass", 2, 286),      # about 18:24 and 20:14
+    ("badi", 21, 73),           # al-Ālūsī: grammatical «مشاكلة»
+    ("badi", 2, 87),
+])
+def test_further_works_loose_hits_stay_empty(discipline, s, a):
+    assert R._term_evidence(discipline, s, a) is None
+
+
+@pytest.mark.parametrize("text", ["والتقوى لا للحصر", "أولى الهمزة لا للاختصاص"])
+def test_a_denied_term_is_recognised(text):
+    m = R.content_evidence.TERMS["maani"].search(text)
+    assert m and R._DENIED.search(text[:m.start()])
+
+
+def test_kirmani_needs_a_reading():
+    assert "al-Kirmānī" in R.sourced(6, 154)["Tawjīh al-Qirāʾāt"]
+    assert R._kirmani_tawjih("65:2") is None       # «قرأ رسول الله» is a recitation
+    assert R._kirmani_tawjih("15:90") is None      # parsing only, no reading named
+
+
+def test_a_missing_work_gives_nothing(monkeypatch, tmp_path):
+    monkeypatch.setattr(R, "JSON_STORE", tmp_path)
+    R._further_texts.cache_clear()
+    assert R._further_texts("aljasas") == ({}, {})
+    monkeypatch.setattr(R.content_evidence, "APP_STORE", tmp_path)
+    R.content_evidence._spans.cache_clear()
+    assert R.content_evidence._spans("ibn-aashoor", 70) == ({}, {})
+    R._further_texts.cache_clear()
+    R.content_evidence._spans.cache_clear()

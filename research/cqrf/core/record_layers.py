@@ -464,6 +464,115 @@ def _app_verses(slug: str, surah: int) -> Set[str]:
     return set(json.loads(p.read_text("utf-8")).get("spans") or {}) if p.is_file() else set()
 
 
+# ── further works on disk, read with the same terms (content_evidence.TERMS) ─────────
+_JSON_AHKAM = (("aljasas", "al-Jaṣṣāṣ, Aḥkām al-Qurʾān"),
+               ("ahkam-ibn-alarabee", "Ibn al-ʿArabī, Aḥkām al-Qurʾān"))
+_APP_BALAGHA = (("ibn-aashoor", "Ibn ʿĀshūr, al-Taḥrīr wa-l-Tanwīr"),
+                ("alaloosi", "al-Ālūsī, Rūḥ al-Maʿānī"))
+#: discipline → works read only when content_evidence.SOURCES gave nothing
+_FURTHER = {"maani": _APP_BALAGHA, "bayan": _APP_BALAGHA,
+            # al-Ālūsī is not read for badīʿ: his «مشاكلة» is often grammatical agreement
+            "badi": _APP_BALAGHA[:1],
+            "amm_khass": _JSON_AHKAM, "mantuk_mafhum": _JSON_AHKAM,
+            "tafsir_mathur": (("kathir", "Ibn Kathīr, Tafsīr al-Qurʾān al-ʿAẓīm"),)}
+#: the aḥkām works argue from many verses at once: the term must stand beside this one
+_TIED = {"amm_khass", "mantuk_mafhum"}
+#: «لا للحصر» denies the device
+_DENIED = re.compile(r"(?<!\S)و?(?:لا|ليس|غير)\s+$")
+_EDITOR_NOTE = re.compile(r"¬.*?¥|<[^>]+>", re.S)
+
+
+@lru_cache(maxsize=4)          # three works
+def _further_texts(slug: str) -> Tuple[Dict[str, str], Dict[str, int]]:
+    """For the works content_evidence._spans does not read: verse → passage without vowel
+    marks, and verse → how many verses share it. A missing store gives nothing."""
+    raw: Dict[str, str] = {}
+    if slug == "kathir":
+        try:
+            con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+        except Exception:
+            return {}, {}
+        try:
+            raw = {f"{s}:{a}": _EDITOR_NOTE.sub(" ", t or "") for s, a, t in
+                   con.execute("SELECT sura, aya, tafsir FROM tafsir_katheer")}
+        except Exception:
+            return {}, {}
+        finally:
+            con.close()
+    else:
+        for p in sorted((JSON_STORE / slug).glob("*.json")):
+            for v, span in (json.loads(p.read_text("utf-8")).get("spans") or {}).items():
+                raw[v] = span.get("text") or ""
+    texts = {v: content_evidence._DIAC.sub("", t) for v, t in raw.items()}
+    n: Dict[str, int] = {}
+    for t in texts.values():
+        n[t] = n.get(t, 0) + 1
+    return texts, {v: n[t] for v, t in texts.items()}
+
+
+def _beside_verse(verse: str, window: str) -> bool:
+    """Two neighbouring words of the verse stand in the window (consonantal skeleton)."""
+    from research.cqrf.tools.build_layer_sources import skel
+    words = skel(" ".join(w for w, _ in _verse_words().get(verse, [])))
+    around = " " + " ".join(skel(window)) + " "
+    return any(f" {a} {b} " in around for a, b in zip(words, words[1:]))
+
+
+@lru_cache(maxsize=1)
+def _verse_words() -> Dict[str, List[Tuple[str, int]]]:
+    try:
+        con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    except Exception:
+        return {}
+    try:
+        out: Dict[str, List[Tuple[str, int]]] = {}
+        for s, a, w, n in con.execute("SELECT surahNo, ayahNo, wordText, wordNo FROM "
+                                      "word_statistics ORDER BY surahNo, ayahNo, wordNo"):
+            out.setdefault(f"{s}:{a}", []).append((w or "", n))
+        return out
+    except Exception:
+        return {}
+    finally:
+        con.close()
+
+
+def _term_evidence(disc: str, surah: int, ayah: int) -> Optional[str]:
+    """content_evidence first; then the further works, under the same terms and format,
+    skipping a denied term and, in the aḥkām works, one that is not beside this verse."""
+    hit = content_evidence.evidence(disc, surah, ayah)
+    if hit:
+        return hit
+    v = f"{surah}:{ayah}"
+    for slug, who in _FURTHER.get(disc, ()):
+        texts, shared = (content_evidence._spans(slug, surah) if (slug, who) in _APP_BALAGHA
+                         else _further_texts(slug))
+        text = texts.get(v, "")
+        for m in content_evidence.TERMS[disc].finditer(text):
+            if _DENIED.search(text[max(0, m.start() - 8):m.start()]):
+                continue
+            if disc in _TIED and not _beside_verse(v, text[max(0, m.start() - 150):m.end() + 150]):
+                continue
+            around = " ".join(text[max(0, m.start() - 40):m.end() + 40].split())
+            reach = (f"passage shared by {shared[v]} verses" if shared[v] > 1
+                     else "this verse's passage")
+            return f"{who} · term «{m.group(0)}» · {reach} · …{around}…"
+    return None
+
+
+#: al-Kirmānī's passage must speak of a reading; «قرأ رسول الله» reports a recitation
+_READING = content_evidence._rx(
+    "قرئ", "وقرئت", "قرئت", "يقرأ", "قرأ(?! رسول)", "قراءة", "القراءة")
+
+
+def _kirmani_tawjih(verse: str) -> Optional[str]:
+    """al-Kirmānī on the readings (tawjih._kirmani), where the passage names a reading."""
+    hit = _safe_call(tawjih._kirmani, default={}).get(verse)
+    m = hit and _READING.search(content_evidence._DIAC.sub("", hit["text"]))
+    if not m:
+        return None
+    return f"al-Kirmānī, Mafātīḥ al-Aghānī · {hit['locator']} · term «{m.group(0)}»"
+
+
 def evidence(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str, str]:
     """discipline id → the source that gives verse-level evidence for it here."""
     v = f"{surah}:{ayah}"
@@ -518,7 +627,7 @@ def evidence(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str, str
         ev.setdefault("fadail", "quran_tafsircenter.db · surah_content.surahFadael (surah-level)")
     # General works: the passage must use the subject's own terms (content_evidence).
     for disc in content_evidence.SOURCES:
-        hit = content_evidence.evidence(disc, surah, ayah)
+        hit = _term_evidence(disc, surah, ayah)
         if hit:
             ev.setdefault(disc, hit)
     for field in ("maani", "bayan", "badi"):
@@ -627,8 +736,10 @@ def sourced(surah: int, ayah: int) -> Dict[str, str]:
         if v in hits:
             out.setdefault(name, hits[v])
     for name, disc in _BY_DISCIPLINE.items():
-        if e := content_evidence.evidence(disc, surah, ayah):
+        if e := _term_evidence(disc, surah, ayah):
             out[name] = e
+    if "Tawjīh al-Qirāʾāt" not in out and (e := _kirmani_tawjih(v)):
+        out["Tawjīh al-Qirāʾāt"] = e
     return out
 
 
@@ -690,7 +801,7 @@ def layers_block(surah: int, ayah: int, *, fetch_ext: bool = False) -> Dict[str,
         "divisions": divisions,
         "qiraatFeatures": _safe_call(qiraat_features, surah, ayah, default={}),
         "balaghaTerms": {f: e for f in ("maani", "bayan", "badi")
-                         if (e := content_evidence.evidence(f, surah, ayah))},
+                         if (e := _term_evidence(f, surah, ayah))},
         "sourced": sourced(surah, ayah),
         "mutashabihLafzi": {
             "pairs": [{"with": p["b"] if p["a"] == v else p["a"], "ratio": p["ratio"],

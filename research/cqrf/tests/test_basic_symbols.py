@@ -62,5 +62,22 @@ def test_writing_the_symbols_out_changes_no_verdict():
 def test_the_page_shows_every_definition():
     sig = model.signature()
     flat = re.sub(r"\s|<[^>]+>", "", fp.OUT.read_text(encoding="utf-8"))
+    sig_used = set().union(*(symbols(f, sig) for f in _trees()))
     for name, d in DEFS.items():
+        if name not in sig_used:
+            continue
         assert re.sub(r"\s", "", show(fp.definition(name, d), sig)) in flat, name
+
+
+def test_the_definitions_of_99_and_103_change_no_verdict():
+    sig = model.signature()
+    p = Prover(sig)
+    for n in (99, 103):
+        sura = store.load_json(store.DATA / f"sura_{n:03d}.json")
+        claims = model.load(n, sig).claims
+        for source in sorted({c.source for c in claims if c.source}):
+            th = theory(claims, "asim.hafs", [source])
+            out = {k: unfold(f, DEFS) for k, f in th.items()}
+            for t in sura["theorems"]:
+                assert p.prove(th, t["formula"]).verdict == p.prove(out, unfold(t["formula"], DEFS)).verdict, \
+                    (n, source, t["id"])

@@ -9,6 +9,7 @@ import pytest
 from research.cqrf.ml import certify as C
 from research.cqrf.qmath import lean, worlds
 from research.cqrf.qmath.errors import QMathError
+from research.cqrf.qmath.formula import to_lean
 from research.cqrf.qmath.kernel import Prover, question
 from research.cqrf.qmath.model import signature
 
@@ -70,6 +71,20 @@ def test_a_world_with_more_than_two_of_a_kind():
     sig = signature()
     fs = [["!=", "b1", "b2"], ["!=", "b2", "b3"], ["!=", "b1", "b3"]]
     assert worlds.find(fs, sig)[0] == {"B": 3}
+
+
+def test_a_world_is_checked_formula_by_formula(tmp_path):
+    t = worlds.world([["!=", "b1", "b2"], ["!=", "b2", "b3"], ["!=", "b1", "b3"]], signature())
+    assert t.statement.count("zz0.b") == 6                     # every formula is in the one statement
+    q = tmp_path / "World.lean"
+    q.write_text(f"{t.text}#print axioms {t.name}\n", encoding="utf-8")
+    lean.verify(q, [t.name])
+    wrong = re.sub(r"abbrev b3 : B := \d", lambda m: re.search(r"abbrev b1 : B := \d", t.before)[0].replace("b1", "b3"),
+                   t.text)
+    assert wrong != t.text
+    q.write_text(f"{wrong}#print axioms {t.name}\n", encoding="utf-8")
+    with pytest.raises(QMathError, match="Lean rejected"):     # now b1 = b3, so one formula is false
+        lean.verify(q, [t.name])
 
 
 def test_prove_answers_only_with_lean_behind_it(monkeypatch):

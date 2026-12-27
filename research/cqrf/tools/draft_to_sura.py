@@ -174,7 +174,8 @@ def _glyph(base: str, taken: set) -> str:
     return f"{base}{str(i).translate(_SUB)}"
 
 
-def build(n: int, saadi_cache: Dict[str, str]) -> Tuple[Dict[str, Any], int]:
+def build(n: int, saadi_cache: Dict[str, str], local_db: bool = False) -> Tuple[Dict[str, Any], int]:
+    """`local_db`: the al-Saʿdī text is the local Tafsir Center database's, and Lean was not run."""
     path = DRAFTS / f"sura_{n:03d}.txt"
     lines = [ln.split("  #")[0].rstrip() for ln in path.read_text(encoding="utf-8").splitlines()]
     lines = [ln for ln in lines if ln.strip() and not ln.lstrip().startswith("#")]
@@ -242,7 +243,8 @@ def build(n: int, saadi_cache: Dict[str, str]) -> Tuple[Dict[str, Any], int]:
                 text = saadi_cache.get(at)
                 if not text:
                     raise DraftError(f"no al-Saʿdī text for {at}")
-                pas[pid] = {**SAADI, "url": f"https://quran.com/{at}/tafsirs/91",
+                pas[pid] = {**SAADI, "url": "Tafsir Center database (local store)" if local_db
+                            else f"https://quran.com/{at}/tafsirs/91",
                             "text": text, "sha256": store.sha(text)}
             sura["claims"].append({
                 "id": f"C{len(sura['claims']) + 1}", "locus": locus, "readings": [READING],
@@ -269,6 +271,8 @@ def build(n: int, saadi_cache: Dict[str, str]) -> Tuple[Dict[str, Any], int]:
     sura["theoryContexts"] = [{"reading": READING, "sources": [u]} for u in used]
     sura["review"] = {**REVIEW, "writtenBy": "machine (Claude), from " + ", ".join(
         {**OTHERS, "saadi": SAADI}[u]["author"].split(" (")[0] for u in used)}
+    if local_db:
+        sura["review"]["checked"] = sura["review"]["checked"].replace("proved by Z3 and Lean", "proved by Z3; Lean not run")
     sig_path.write_text(json.dumps(sig, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     pas_path.write_text(json.dumps(pas, ensure_ascii=False, indent=1), encoding="utf-8")
     (store.DATA / f"sura_{n:03d}.json").write_text(
@@ -280,10 +284,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("suras", type=int, nargs="+")
     ap.add_argument("--saadi", required=True, help="JSON cache: verse key -> al-Saʿdī text")
+    ap.add_argument("--local-db", action="store_true", help="al-Saʿdī text is from the local database; Lean not run")
     a = ap.parse_args()
     cache = json.loads(Path(a.saadi).read_text(encoding="utf-8"))
     for n in a.suras:
-        s, added = build(n, cache)
+        s, added = build(n, cache, a.local_db)
         print(f"sura {n}: {len(s['claims'])} claims, {len(s['theorems'])} theorems, "
               f"{len(s['utterances'])} oaths, {added} new symbols")
     return 0

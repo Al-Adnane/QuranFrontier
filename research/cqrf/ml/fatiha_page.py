@@ -469,6 +469,8 @@ def check_world(m: Dict[str, Any]) -> None:
     trees.update(theory(qmodel.load(1, qmodel.signature()).claims, m["reading"], ["saadi"]))
     bad = [k for k, t in trees.items() if not holds(t)]
     for name, d in fatiha_master._raw()["definitions"].items():
+        if name not in WORLD:                 # a definition other suras use
+            continue
         for row in product(*(DOMAIN[s] for _, s in d["vars"])):
             env = {v: x for (v, _), x in zip(d["vars"], row)}
             if (row in WORLD[name]) != holds(d["body"], env=env):
